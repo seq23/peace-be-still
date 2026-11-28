@@ -228,7 +228,7 @@ ${V("PRO 30:5-6")}`],
 <li><strong>Hide where your words go.</strong> Before your first free chat, Peace Be Still says it goes to a free AI service that may keep and use it, so leave out names.</li>
 </ul>`],
       ["What does Bible chat include free in Peace Be Still?", `<table class="t"><thead><tr><th>Free version, forever</th><th>Paid plan ($7.99 a month or $39.99 a year)</th></tr></thead><tbody>
-<tr><td>One chat a day, up to 5 messages (ages 13 to 17: one AI answer a day), shown as “N of 5 messages left today” (ages 13 to 17: one AI answer a day, with no count shown)</td><td>${claimText("en")}</td></tr>
+<tr><td>One chat a day, up to 5 messages, with a count of what is left (ages 13 to 17: one AI answer a day, no count)</td><td>${claimText("en")}</td></tr>
 <tr><td>The whole King James Bible to read, and nearly every chapter read aloud</td><td>Chat that remembers what you are carrying</td></tr>
 <tr><td>Today's Bible story</td><td>Every past story and longer reading plans</td></tr>
 <tr><td>Your first sleep night free, then one a week</td><td>A sleep session every night, plus ones made for you</td></tr>
@@ -242,7 +242,7 @@ ${V("PRO 30:5-6")}`],
       ["Is there a Bible chat app that is free without a subscription?", "Yes. Peace Be Still, {{stores.short}}, has a free version with one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), the whole King James Bible and today's story, with no subscription, no trial and no ads."],
       ["Is this the Bible Chat app?", "No. Bible Chat: Daily Devotional is a separate app by Book Vitals Inc. Peace Be Still is not affiliated with it. See how they compare on our Bible chat alternative page."],
       ["Does the Bible chat pretend to be Jesus?", "No. Every answer is labelled as AI, and it never speaks as God or Jesus. It points you to scripture and suggests your pastor for your own situation."],
-      ["How many messages are free each day?", "One conversation a day of up to 5 messages (ages 13 to 17: one AI answer a day). The app shows how many are left, and the count starts again the next day. Nothing free is ever taken back."],
+      ["How many messages are free each day?", "One conversation a day of up to 5 messages (ages 13 to 17: one AI answer a day). Adults see how many are left; the count starts again the next day. Nothing free is ever taken back."],
     ],
     sources: [["Crosswalk: AI's Bible misquotes, according to YouVersion's CEO (18 Mar 2026)", "https://www.crosswalk.com/headlines/contributors/guest-commentary/ais-bible-misquotes-scripture-according-to-youversion-ceo.html"], ["Christian Post: AI's Bible misquotes range from 15% to 60%, YouVersion CEO", "https://www.christianpost.com/news/ais-bible-misquotes-range-from-15-to-60-youversion-ceo.html"], KJV_SRC],
     notAffiliated: true,
@@ -361,7 +361,7 @@ ${V("PSA 91:2", "es")}`],
     ],
     faq: [
       ["¿Hay un chat bíblico gratis en español?", "Sí. Mi Refugio, el camino en español de Peace Be Still, {{stores.short}}, tiene un chat gratis al día de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día), con la Reina-Valera 1909, sin suscripción, sin prueba y sin anuncios."],
-      ["¿Cuántos mensajes son gratis cada día?", "Una conversación al día de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). La app te muestra cuántos te quedan, y al día siguiente empieza de nuevo."],
+      ["¿Cuántos mensajes son gratis cada día?", "Una conversación al día de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Los adultos ven cuántos les quedan, y al día siguiente empieza de nuevo."],
       ["¿Lo gratis va a ser menos después?", "No. Lo gratis nunca se quita. Esa promesa está en la pantalla de precios."],
     ],
     sources: [["Reina-Valera 1909, eBible.org", "https://ebible.org/find/details.php?id=spaRV1909"]],

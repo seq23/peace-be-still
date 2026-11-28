@@ -325,7 +325,7 @@ test('every listing, App Store and Google Play, in every language, states the fr
   }
 });
 
-test('every free chat count in an English or Spanish store, review or legal file carries the teen line (one AI answer a day)', () => {
+test('every free chat count in a store, review or legal file, in every language, carries the teen line (one AI answer a day)', () => {
   const counts = { free: FREE_CHAT_MESSAGES, teenDaily: teenAnswersDaily(read('worker/src/index.ts')) };
   assert.equal(counts.teenDaily, 1, 'TEEN_AI_ANSWERS_DAILY read from the worker');
   // The rule catches the old copy in both languages, and a teen line in the wrong language.
@@ -333,17 +333,29 @@ test('every free chat count in an English or Spanish store, review or legal file
   assert.equal(teenChatGaps('La historia de hoy. Un chat al día, de hasta 5 mensajes. Tu primera noche.', counts).length, 1, 'old Spanish copy');
   assert.equal(teenChatGaps('Un chat al día, de hasta 5 mensajes (ages 13 to 17: one AI answer a day).', counts).length, 1, 'English teen line on a Spanish count');
   assert.deepEqual(teenChatGaps('One chat a day, up to 5 messages (ages 13 to 17: one AI answer a day).', counts), []);
+  // Korean and Chinese: the old listing lines fail, the #169 words pass, and Simplified words never pass a Traditional count.
+  assert.equal(teenChatGaps('하루 한 번, 메시지 5개까지 성경 대화. 새벽기도 40일', counts).length, 1, 'old Korean copy');
+  assert.equal(teenChatGaps('每天一次聊天，最多 5 条消息。可以保存经文', counts).length, 1, 'old Simplified copy');
+  assert.equal(teenChatGaps('每天一次聊天，最多 5 條訊息。可以儲存經文', counts).length, 1, 'old Traditional copy');
+  assert.equal(teenChatGaps('最多 5 條訊息（13 至 17 岁每天可以得到一次回答）。', counts).length, 1, 'Simplified teen line on a Traditional count');
+  assert.deepEqual(teenChatGaps('메시지 5개까지 성경 대화(13~17세는 하루 한 번 답을 받아요). 最多 5 条消息（13 至 17 岁每天可以得到一次回答）。最多 5 條訊息（13 至 17 歲每天可以得到一次回答）。', counts), []);
+  assert.equal(teenChatGaps('每天前 50 条消息是私密的。매일 처음 50개의 메시지는 비공개예요.', counts).length, 0, 'the paid count is not the free one');
   // Every Markdown file under store/ and legal/, so a new listing or page is read without being named here.
   const walk = (dir: string): string[] => readdirSync(join(ROOT, dir)).flatMap(f => statSync(join(ROOT, dir, f)).isDirectory() ? walk(`${dir}/${f}`) : f.endsWith('.md') ? [`${dir}/${f}`] : []);
   const files = [...walk('store'), ...walk('legal')];
-  let seen = 0;
+  // With no teen words (an unknown daily number) every stated count is a gap: that is how many counts each language has.
+  const stated = (text: string, langs: string[]) => teenChatGaps(text, { ...counts, teenDaily: NaN, langs }).length;
+  let seen = 0, seenKoZh = 0;
   for (const f of files) {
     const text = read(f);
-    seen += [...text.matchAll(new RegExp(`(?<![\\p{N}.,])${FREE_CHAT_MESSAGES} (?:messages|mensajes)(?![\\p{L}])`, 'gu'))].length;
+    seen += stated(text, ['en', 'es']);
+    seenKoZh += stated(text, ['ko', 'zh-Hans', 'zh-Hant']);
     assert.deepEqual(teenChatGaps(text, counts), [], `${f}: a free chat count with no teen line`);
   }
   // 2 App Store + 2 Play listings, 9 counts on the 7 Play custom listings, 2 privacy + 2 terms: never a pass on nothing read.
-  assert.ok(seen >= 17, `only ${seen} free counts read in ${files.length} files`);
+  assert.ok(seen >= 17, `only ${seen} English and Spanish free counts read in ${files.length} files`);
+  // The ko, zh-Hans and zh-Hant listings on the App Store and on Google Play: one count each.
+  assert.ok(seenKoZh >= 6, `only ${seenKoZh} Korean and Chinese free counts read`);
 });
 
 test('what\'s new: every store language, within Play\'s 500 characters, and never Write your own night where phones do not show it', () => {

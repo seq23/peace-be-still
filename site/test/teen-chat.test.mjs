@@ -18,14 +18,23 @@ test("the check catches a bare count in either language and passes one with its 
   assert.equal(teenChatGaps("hasta 5 mensajes (ages 13 to 17: one AI answer a day)", counts).length, 1, "English teen line on a Spanish count");
   assert.equal(teenChatGaps("up to 5 messages (<b>ages 13 to 17: one AI answer a day</b>)", counts).length, 0, "HTML read as words");
   assert.equal(teenChatGaps("Private for your first 50 messages each day", counts).length, 0, "the paid count is not the free one");
+  assert.equal(teenChatGaps("하루 한 번의 채팅(메시지 5개까지), 첫날 밤", counts).length, 1, "a Korean count");
+  assert.equal(teenChatGaps("每天一次聊天（最多 5 条消息）、第一晚", counts).length, 1, "a Chinese count");
 });
 
-test("every free chat count on every page in site/public carries the teen line", () => {
+// The Korean and Chinese landings state the count with no teen line yet: their source is rewritten by the open
+// Korean/Chinese PR (#169: site/content/diaspora-zh.mjs, site/public/ko/ and zh/), so it adds the line there. Each page
+// here must still have a gap: once one is fixed, this test fails until its entry is removed, so the list only shrinks.
+const OPEN_KO_ZH = ["ko/index.html", "zh/index.html"];
+
+test("every free chat count on every page in site/public carries the teen line, in every language", () => {
   const pages = [];
   (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(html|txt|xml|json)$/.test(f)) pages.push(p); } })(PUB);
   assert.ok(pages.length > 100, `only ${pages.length} pages read`);
   const stated = pages.filter((p) => new RegExp(`(?<![\\p{N}.,])${counts.free} (?:messages|mensajes)(?![\\p{L}])`, "u").test(readFileSync(p, "utf8")));
   assert.ok(stated.length >= 30, `only ${stated.length} pages state the free count`);
-  const hits = pages.flatMap((p) => teenChatGaps(readFileSync(p, "utf8"), counts).map((h) => `${p.slice(PUB.length)}: ${h}`));
+  const gaps = (p) => teenChatGaps(readFileSync(p, "utf8"), counts).map((h) => `${p.slice(PUB.length)}: ${h}`);
+  const hits = pages.filter((p) => !OPEN_KO_ZH.includes(p.slice(PUB.length))).flatMap(gaps);
   assert.deepEqual(hits, []);
+  for (const page of OPEN_KO_ZH) assert.ok(gaps(join(PUB, page)).length, `${page} now has its teen line: remove it from OPEN_KO_ZH`);
 });
