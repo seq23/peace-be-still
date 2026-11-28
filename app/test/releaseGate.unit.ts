@@ -173,6 +173,8 @@ function playCustomIssues(l: PlayCustom): string[] {
     // (teen chat gets no paid capacity, her ruling 23 Nov 2026).
     if (/unlimited|ilimitado/i.test(all) && !wordsFor(es ? 'es' : s.locale).paid.test(s.full)) out.push(`${at}: unlimited chat without its private count`);
     if (l.slug === 'young-faith' && /unlimited|ilimitado|chat that remembers/i.test(all)) out.push(`${at}: sells teens chat they do not get`);
+    // A teen gets one AI answer a day (TEEN_AI_ANSWERS_DAILY in worker/src/index.ts), never the adult 5 messages.
+    if (l.slug === 'young-faith' && /\b5 (messages|mensajes)\b/i.test(all)) out.push(`${at}: promises teens 5 chat messages; they get one AI answer a day`);
   }
   return out;
 }
@@ -515,6 +517,7 @@ test('Google Play custom listings: one per App Store custom page, true on Androi
   assert.ok(bent({ full: `${good.sections[0].full}\nRecord it in your own voice.` }).length, 'a recording');
   assert.ok(playCustomIssues({ ...good, param: 'Grief Page' }).length, 'bad URL parameter');
   assert.ok(bent({ full: `${good.sections[0].full}\nUnlimited Bible chat.` }, { ...good, slug: 'young-faith', param: 'young-faith', url: good.url.replace('grief', 'young-faith') }).length, 'teen sold chat');
+  assert.ok(bent({ full: `${good.sections[0].full}\nOne chat a day, up to 5 messages.` }, { ...good, slug: 'young-faith', param: 'young-faith', url: good.url.replace('grief', 'young-faith') }).length, 'teen promised 5 messages');
   // Every App Store custom page has its Play listing, and each listing passes.
   assert.deepEqual(playCustom.map(l => l.slug).sort(), pages.map(p => p.slug).sort());
   assert.deepEqual(playCustom.flatMap(playCustomIssues), []);

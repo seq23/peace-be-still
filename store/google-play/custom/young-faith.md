@@ -14,7 +14,7 @@ For ages 13 to 17.
 
 Young Faith gives you a short Bible story every day, a declaration to say out loud and the whole King James Bible to read, with every verse quoted word for word.
 
-Free, and it stays free: the whole Bible to read, and nearly every chapter read aloud. Today's story. One chat a day, up to 5 messages, with every answer marked AI. Your first sleep night, then one a week. A journal and saved verses.
+Free, and it stays free: the whole Bible to read, and nearly every chapter read aloud. Today's story. One AI answer a day in chat, marked AI. Your first sleep night, then one a week. A journal and saved verses.
 
 A paid plan adds a session every night, every past story, longer reading plans, declaration topics and offline listening.
 
