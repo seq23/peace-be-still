@@ -321,7 +321,9 @@ const FREE_COUNT = (free) => [
 ];
 /** Each free count in `text` ("5 messages", "5 mensajes", "메시지 5개", "5 条消息", "5 條訊息") with no teen line of
  *  its language within TEEN_WINDOW characters after it, as a short excerpt; [] when every count has one. HTML is read
- *  as its words. `langs` limits which languages are read (default: all five). */
+ *  as its words. `langs` limits which languages are read (default: all five).
+ * @param {string} text
+ * @param {{ free: number, teenDaily: number, langs?: string[] | null }} opts */
 export function teenChatGaps(text, { free, teenDaily, langs = null }) {
   const plain = String(text).replace(/<[^>]+>/g, " ").replace(/&nbsp;|\s+/g, " "); // a tag is a word break (table cells)
   const teen = TEEN_CHAT_WORDS[teenDaily];
