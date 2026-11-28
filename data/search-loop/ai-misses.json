@@ -43,6 +43,13 @@
       "week": "2026-W48",
       "misses": 7,
       "rejected": 0
+    },
+    {
+      "at": "2026-11-28T18:23:56.491Z",
+      "status": "read",
+      "week": "2026-W48",
+      "misses": 7,
+      "rejected": 0
     }
   ]
 }

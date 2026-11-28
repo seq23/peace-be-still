@@ -128,6 +128,20 @@
           "OAI-SearchBot (ChatGPT search)": 2
         }
       }
+    },
+    "2026-11-28": {
+      "ai_visitors": {
+        "total": 0,
+        "by_engine": {},
+        "by_path": {},
+        "source": "web-analytics"
+      },
+      "ai_bot_hits": {
+        "total": 1,
+        "by_bot": {
+          "OAI-SearchBot (ChatGPT search)": 1
+        }
+      }
     }
   }
 }
