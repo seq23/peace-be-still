@@ -147,7 +147,8 @@ test("a landing page's Google Play link opens its custom store listing, and stay
 test("every Play listing a page links is one of our custom store listings (store/google-play/custom), one per App Store page", () => {
   const { custom_pages: pages } = storeConfig();
   const dir = new URL("../../store/google-play/custom/", import.meta.url).pathname;
-  for (const c of pages) {
+  // A page not yet in either store (no ppid: the Korean and Chinese pages until 1.0.1) has no listing to link.
+  for (const c of pages.filter((x) => x.ppid)) {
     assert.equal(c.play_listing, c.page, `${c.page}: Play listing parameter`);
     assert.match(readFileSync(join(dir, `${c.play_listing}.md`), "utf8"), new RegExp(`^URL parameter: ${c.play_listing}$`, "m"), c.page);
   }
@@ -156,9 +157,17 @@ test("every Play listing a page links is one of our custom store listings (store
 test("every custom product page mapping lands on a real page", () => {
   const pub = new URL("../public/", import.meta.url).pathname;
   const { custom_pages: pages } = storeConfig();
-  assert.equal(pages.length, 8);
+  assert.equal(pages.length, 10);
+  // The 8 launch pages have their App Store Connect ids; the Korean and Chinese pages (made with 1.0.1, PBS #169) have
+  // none yet: never an empty or made-up id that would build a ?ppid= link, and no landing page links them.
+  const NEW = ["saebyeok", "chinese-bible"];
+  assert.deepEqual(pages.filter((c) => !("ppid" in c)).map((c) => c.page), NEW);
+  for (const c of pages.filter((x) => NEW.includes(x.page))) {
+    assert.ok(!c.play_listing && !c.paths.length && !c.prefixes && !c.doors, `${c.page}: no store page and no landing page link yet`);
+    assert.ok(statSync(join(pub, c.site_page)).isDirectory(), `${c.page}: site_page ${c.site_page}`);
+  }
   let checked = 0;
-  for (const c of pages) {
+  for (const c of pages.filter((x) => !NEW.includes(x.page))) {
     assert.match(c.ppid, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/, c.page);
     for (const path of c.paths) { assert.ok(existsSync(join(pub, path, "index.html")), `${c.page}: ${path} is not a page`); checked++; }
     for (const pre of c.prefixes || []) { assert.ok(statSync(join(pub, pre)).isDirectory(), `${c.page}: ${pre}`); checked++; }
