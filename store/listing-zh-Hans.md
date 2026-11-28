@@ -3,7 +3,7 @@
 Name: Peace Be Still
 Subtitle: 和合本圣经与圣经聊天
 Keywords: 圣经,祷告,灵修,基督教,基督徒,读经,经文,诗篇,睡前
-Unassigned keywords:
+Unassigned keywords: 睡前
 Promotional text: 整本和合本圣经免费读。心里有事，可以用中文聊一聊，回答会引用和合本经文。没有试用期，也没有广告。
 Category: Reference (primary), Health & Fitness (secondary)
 Age rating: 13+ (questionnaire answers in store/privacy-label.md)

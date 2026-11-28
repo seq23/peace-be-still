@@ -201,6 +201,8 @@ const TEEN_WORDS: Record<number, { ko: RegExp; 'zh-Hans': RegExp; 'zh-Hant': Reg
 const MESSAGE_COUNT = /메시지 (\d+)개|(\d+)개의 메시지|(\d+) [条條](?:消息|訊息)/g;
 // Another app's name never sells: KakaoTalk only as the card's share destination in the full description.
 const KAKAO = /카카오|kakao/i;
+// "Free for N days" reads as a trial (the brand bans trial wording; review N1): 새벽기도 is free for good and repeats.
+const FREE_FOR_DAYS = /\d+\s*일\s*동안\s*무료|\d+\s*天(?:内)?免[费費]|免[费費]\s*\d+\s*天/;
 // What stays English in 1.0.1 (Bible listening, the sleep sessions, today's story) is said on every community page.
 const ENGLISH_LINE: Record<string, RegExp> = { ko: /영어예요/, 'zh-Hans': /是英语的|都是英语/, 'zh-Hant': /是英語的|都是英語/ };
 // Simplified and Traditional never share a page: each script's own characters, from the app's two Chinese string files.
@@ -225,6 +227,7 @@ function communityIssues(slug: string, at: string, tongue: string, short: string
     if (!teen || !teen.test(all)) out.push(`${at}: states the free ${FREE_CHAT_MESSAGES} messages without a teen's ${TEEN_AI_ANSWERS_DAILY} answer a day`);
   }
   if (!ENGLISH_LINE[t].test(all)) out.push(`${at}: does not say what stays English`);
+  if (FREE_FOR_DAYS.test(all)) out.push(`${at}: "${all.match(FREE_FOR_DAYS)![0]}" reads as a free trial`);
   for (const title of ownNightTitles()) if (all.includes(title)) out.push(`${at}: names ${title}, which Korean and Chinese phones never show`);
   out.push(...scriptIssues(all, t).map(x => `${at}: ${x}`));
   return out;
@@ -624,7 +627,7 @@ type ShotLog = { id: string; caption: string; text: string; onScreen?: string; v
 const appleRecord = () => JSON.parse(read('store/app-store/shots.json')) as { bad: unknown[]; log: ShotLog[] };
 const captionsIn = (p: Page, locale: string) => locale === 'zh-Hant' ? p.hant!.captions : p.captions;
 
-test('community rules catch what they name: KakaoTalk outside the description, a count the app does not enforce, the free count without the teen line, no English line, Write your own night, mixed scripts', () => {
+test('community rules catch what they name: KakaoTalk outside the description, a count the app does not enforce, the free count without the teen line, no English line, Write your own night, mixed scripts, free-for-N-days', () => {
   assert.ok(Number.isInteger(TEEN_AI_ANSWERS_DAILY) && TEEN_AI_ANSWERS_DAILY > 0, 'TEEN_AI_ANSWERS_DAILY read from worker/src/index.ts');
   const ko = playCustom.find(l => l.slug === 'saebyeok')!.sections.find(s => s.locale === 'ko-KR')!;
   const zh = playCustom.find(l => l.slug === 'chinese-bible')!.sections.find(s => s.locale === 'zh-TW')!;
@@ -639,6 +642,8 @@ test('community rules catch what they name: KakaoTalk outside the description, a
   assert.ok(one('chinese-bible', 'zh-TW', [zh.title, zh.short], `${zh.full}\n${ownNightTitles()[4]}`).length, 'Write your own night on a Chinese page');
   assert.ok(one('chinese-bible', 'zh-TW', [zh.title, '整本和合本圣经免费读'], zh.full).length, 'Simplified characters on the Traditional slot');
   assert.ok(one('chinese-bible', 'zh-CN', ['和合本聖經'], '').length, 'Traditional characters on a Simplified slot');
+  assert.ok(one('saebyeok', 'ko-KR', [ko.title, '새벽마다 말씀 한 구절, 40일 동안 무료예요'], ko.full).length, 'free for 40 days (reads as a trial)');
+  assert.ok(one('chinese-bible', 'zh-CN', ['和合本圣经，30 天免费'], '').length, 'zh: free for 30 days');
 });
 
 test('the Korean and Chinese community pages: every field, tied to 1.0.1, their own link, Apple\'s limits and the community rules', () => {
@@ -647,7 +652,9 @@ test('the Korean and Chinese community pages: every field, tied to 1.0.1, their 
     const page = pages.find(p => p.slug === slug);
     assert.ok(page, `missing store/custom/${slug}.md`);
     assert.equal(page.door, "God's Word", slug);
-    assert.equal(field(page.text, 'Deep link'), `https://peacebestillapp.com/open/${slug}`, `${slug}: its own link`);
+    assert.equal(field(page.text, 'Post link'), `https://peacebestillapp.com/open/${slug}`, `${slug}: its own link`);
+    // The App Store Deep link opens an installed app; with no universal links it would bounce back to the store (review N2).
+    assert.match(field(page.text, 'Deep link') ?? '', /^none \(/, `${slug}: the App Store Connect Deep link stays empty until universal links ship`);
     assert.match(field(page.text, 'Live with') ?? '', /^1\.0\.1 /, `${slug}: tied to 1.0.1, the build with these screens`);
     assert.equal(page.locale, tongue, `${slug}: keywords from the ${tongue} field`);
     const entry = store.find(c => c.page === slug);

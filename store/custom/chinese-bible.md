@@ -1,13 +1,14 @@
 # 和合本圣经 · 中文圣经聊天
 
 Door: God's Word
-Deep link: https://peacebestillapp.com/open/chinese-bible
+Deep link: none (the App Store Connect field stays empty until the app has universal links: the app has no associated domains, so an installed app would bounce back to the store)
+Post link: https://peacebestillapp.com/open/chinese-bible
 Live with: 1.0.1 (Chinese screens, the 1919 和合本 Bible and chat in Chinese ship in 1.0.1: the page is made in App Store Connect with that version and never shown beside 1.0.0)
 Localizations: en-US and zh-Hans in Simplified (the zh-Hans pictures), zh-Hant in Traditional (the zh-Hant pictures); never both scripts in one version
 Pictures: store/app-store/custom/chinese-bible/zh-Hans · store/app-store/custom/chinese-bible/zh-Hant
 Keywords locale: zh-Hans
-Keywords assigned: 圣经,祷告,灵修,基督教,基督徒,读经,经文,诗篇,睡前
-Keywords assigned zh-Hant: 聖經,禱告,靈修,基督教,基督徒,讀經,經文,詩篇,睡前
+Keywords assigned: 圣经,祷告,灵修,基督教,基督徒,读经,经文,诗篇
+Keywords assigned zh-Hant: 聖經,禱告,靈修,基督教,基督徒,讀經,經文,詩篇
 Promotional text: 整本和合本圣经免费读，每天一节经文和一句简短的祷告。心里有事，可以用中文聊一聊。听经、助眠音频和今日故事是英语的。没有试用期，也没有广告。
 Promotional text zh-Hant: 整本和合本聖經免費讀，每天一節經文和一句簡短的禱告。心裡有事，可以用中文聊一聊。聽經、助眠音訊和今日故事是英語的。沒有試用期，也沒有廣告。
 Screenshot 1: 整本和合本圣经，免费读
