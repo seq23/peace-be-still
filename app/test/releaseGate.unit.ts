@@ -556,10 +556,10 @@ test('a sleep session is 助眠音频 / 音频 in every Chinese store file and s
   const zh = record.log.filter(l => /zh-Han[st]/.test(l.id));
   const custom = zh.filter(l => l.id.startsWith('chinese-bible-'));
   assert.equal(zh.length - custom.length, 8, 'shots.json has the 8 Chinese default-page screens');
-  assert.equal(custom.length, 8, 'shots.json has the 8 Chinese community-page screens (4 Simplified, 4 Traditional)');
+  assert.equal(custom.length, 10, 'shots.json has the 10 Chinese community-page screens (5 Simplified, 5 Traditional)');
   for (const l of zh) assert.doesNotMatch(`${l.caption}\n${l.text}`, /[时時]段/, l.id);
   const play = playShots.log.filter(l => /-zh-(?:CN|TW)-/.test(l.id));
-  assert.equal(play.length, 8, 'the Play record has the 8 Chinese community-listing screens');
+  assert.equal(play.length, 10, 'the Play record has the 10 Chinese community-listing screens');
   for (const l of play) assert.doesNotMatch(`${l.caption}\n${l.onScreen}`, /[时時]段/, l.id);
   for (const f of files.slice(0, 4)) assert.match(read(f), /助眠音[频訊頻]/, `${f} names the sleep audio`);
 });
@@ -714,5 +714,23 @@ test('every verse on a community page screen is the stored 개역한글 or 和�
       assert.deepEqual(scriptureIssues(ref, tr, shown, true), [], `${e.id}: store/scripture.md`);
       assert.ok((e.onScreen ?? '').replace(/\s+/g, '').includes(shown.replace(/\s+/g, '')), `${e.id}: the screen does not show ${e.verse} word for word`);
     }
+  }
+});
+
+test('the community chat screens show one real answer per language, as the live worker gave it, and no English anywhere', () => {
+  const records = [...appleRecord().log, ...(playShots.log as unknown as ShotLog[])].filter(e => Object.keys(COMMUNITY_PAGES).some(p => e.id.startsWith(`${p}-`)));
+  // No English on any community screen: only the app's name and "AI" (the chat header once said "AI · KJV 구절", #171).
+  for (const e of records) assert.doesNotMatch((e.onScreen ?? '').replace(/Peace Be Still|\bAI\b/g, ''), /[A-Za-z]{2,}/, `${e.id}: English on a ${e.id} screen`);
+  for (const [slug, { apple, play }] of Object.entries(COMMUNITY_PAGES)) for (const locale of [...apple, ...play]) {
+    const lang = /^ko/.test(locale) ? 'ko' : /^zh-(?:Hant|TW)/.test(locale) ? 'zh-Hant' : 'zh-Hans';
+    const saved = JSON.parse(read(`scripts/store-shots/chat/${lang}.json`)) as { note: string; request: { language: string; messages: { text: string }[] }; response: { kind: string; ai: boolean; text: string } };
+    assert.match(saved.note, /TEST/, `${lang}: the store-shot question is marked TEST`);
+    assert.equal(saved.request.language, lang);
+    assert.ok(saved.response.kind === 'answer' && saved.response.ai && saved.response.text.length > 40, `${lang}: a real AI answer, not a busy or fixed reply`);
+    const chat = records.find(e => e.id.startsWith(`${slug}-${locale}-`) && /-chat$/.test(e.id));
+    assert.ok(chat, `${slug} ${locale}: no chat screen`);
+    const flat = (t: string) => t.replace(/\s+/g, '');
+    assert.ok(flat(chat.onScreen ?? '').includes(flat(saved.request.messages[0].text)), `${chat.id}: the question asked is on screen`);
+    assert.ok(flat(chat.onScreen ?? '').includes(flat(saved.response.text).slice(0, 60)), `${chat.id}: the saved answer, word for word, is on screen`);
   }
 });

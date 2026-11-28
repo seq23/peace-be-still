@@ -52,25 +52,34 @@ const MOMENT = "I hear Marcus' voice on the phone, his words tumbling out in exc
 
 // The Korean and Chinese community pages, the same screens on the App Store page (ko; zh-Hans and zh-Hant) and the
 // Play listing (ko-KR; zh-CN and zh-TW). 새벽 말씀 is seen at 5 AM, the hour the dawn reminder is set for.
+// The chat screen shows one real answer per language: a plain question asked of the live chat worker on 28 Nov 2026
+// (marked TEST in its user agent), saved raw in scripts/store-shots/chat/<language>.json and replayed here as the
+// token and chat replies, never written or edited by hand. A weak answer is asked again, never edited.
+const CHAT = Object.fromEntries(['ko', 'zh-Hans', 'zh-Hant'].map((l) => [l, JSON.parse(readFileSync(fileURLToPath(new URL(`chat/${l}.json`, import.meta.url)), 'utf8'))]));
+const UI = (l) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../app/src/i18n/${l}.json`, import.meta.url)), 'utf8'));
+const chatMust = (l) => CHAT[l].response.text.slice(0, 16);
 const CJK = {
   saebyeok: { ko: ['ko', 'ko-KR'], rows: { ko: [
     ['01', 'dawn', '/today/declaration', 'dark', '새벽기도 40일, 매일 새벽 말씀과 기도', '개역한글판 (대한성서공회 번역, 1961)', { hour: '5', verse: 'PSA 5:3 KRV' }],
-    ['02', 'bible', BIBLE_23, 'light', '개역한글 성경 전체를 무료로', '여호와는 나의 목자시니', { hour: '5', verse: 'PSA 23:1 KRV' }],
-    ['03', 'plans', '/today/plans', 'light', '7일 읽기 계획도 무료예요', '쉼의 한 주', { hour: '5' }],
-    ['04', 'grief', '/grief', 'light', '사랑하는 사람을 잃은 날들에', '사랑하는 사람을 잃었을 때', { hour: '5' }],
+    ['02', 'chat', '/chat', 'light', '마음에 걸린 것은 한국어로 물어보세요', chatMust('ko'), { hour: '5', chat: 'ko', verse: 'PSA 56:3 KRV' }],
+    ['03', 'bible', BIBLE_23, 'light', '개역한글 성경 전체를 무료로', '여호와는 나의 목자시니', { hour: '5', verse: 'PSA 23:1 KRV' }],
+    ['04', 'plans', '/today/plans', 'light', '7일 읽기 계획도 무료예요', '쉼의 한 주', { hour: '5' }],
+    ['05', 'grief', '/grief', 'light', '사랑하는 사람을 잃은 날들에', '사랑하는 사람을 잃었을 때', { hour: '5' }],
   ] } },
   'chinese-bible': { 'zh-Hans': ['zh-Hans', 'zh-CN'], 'zh-Hant': ['zh-Hant', 'zh-TW'], rows: {
     'zh-Hans': [
       ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '耶和华是我的牧者', { verse: 'PSA 23:1 CUVS' }],
-      ['02', 'declaration', '/today/declaration', 'light', '每天一节经文和一句祷告', '和合本（1919年版，公有领域）', { hour: '7' }],
-      ['03', 'plans', '/today/plans', 'light', '七天读经计划，免费', '安息的一周'],
-      ['04', 'grief', '/grief', 'light', '失去亲人的日子里', '诗篇 34:18', { verse: 'PSA 34:18 CUVS' }],
+      ['02', 'chat', '/chat', 'light', '心里有事，用中文聊一聊', chatMust('zh-Hans'), { chat: 'zh-Hans', verse: 'PSA 56:3 CUVS' }],
+      ['03', 'declaration', '/today/declaration', 'light', '每天一节经文和一句祷告', '和合本（1919年版，公有领域）', { hour: '7' }],
+      ['04', 'plans', '/today/plans', 'light', '七天读经计划，免费', '安息的一周'],
+      ['05', 'grief', '/grief', 'light', '失去亲人的日子里', '诗篇 34:18', { verse: 'PSA 34:18 CUVS' }],
     ],
     'zh-Hant': [
       ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '耶和華是我的牧者', { verse: 'PSA 23:1 CUV' }],
-      ['02', 'declaration', '/today/declaration', 'light', '每天一節經文和一句禱告', '和合本（1919年版，公有領域）', { hour: '7' }],
-      ['03', 'plans', '/today/plans', 'light', '七天讀經計畫，免費', '安息的一週'],
-      ['04', 'grief', '/grief', 'light', '失去親人的日子裡', '詩篇 34:18', { verse: 'PSA 34:18 CUV' }],
+      ['02', 'chat', '/chat', 'light', '心裡有事，用中文聊一聊', chatMust('zh-Hant'), { chat: 'zh-Hant', verse: 'PSA 139:1-4 CUV' }],
+      ['03', 'declaration', '/today/declaration', 'light', '每天一節經文和一句禱告', '和合本（1919年版，公有領域）', { hour: '7' }],
+      ['04', 'plans', '/today/plans', 'light', '七天讀經計畫，免費', '安息的一週'],
+      ['05', 'grief', '/grief', 'light', '失去親人的日子裡', '詩篇 34:18', { verse: 'PSA 34:18 CUV' }],
     ],
   } },
 };
@@ -202,8 +211,8 @@ const FEATURE = {
 };
 // Words a Play shot must never show: Apple's billing and account words, and the recording Android cannot make.
 const NOT_ON_ANDROID = /\bApple\b|App Store|iPhone|Restore Purchases|Restaurar compras|Ask to Buy|My voice|Mi voz|녹음|录音|錄音/;
-// A Korean or Chinese screen shows no English, except the app's name, "AI" and the KJV the app names as English.
-const ENGLISH = (text) => text.replace(/Peace Be Still|\bAI\b|\bKJV\b/g, '').match(/[A-Za-z]{2,}(?:[ '’-]+[A-Za-z]+)*/)?.[0] ?? null;
+// A Korean or Chinese screen shows no English, except the app's name and "AI" (a Korean or Chinese chat quotes 개역한글 or 和合本, never KJV).
+const ENGLISH = (text) => text.replace(/Peace Be Still|\bAI\b/g, '').match(/[A-Za-z]{2,}(?:[ '’-]+[A-Za-z]+)*/)?.[0] ?? null;
 const CJK_LOCALE = /^(?:ko|zh)/;
 const MARK = (line) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="56" height="56"><rect width="64" height="64" rx="15" fill="#16252F"/><path d="M14 27 q6 -8 12 0 t12 0 t12 0" fill="none" stroke="#F4F0E6" stroke-opacity="0.62" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 41 H50" fill="none" stroke="${line}" stroke-width="4.5" stroke-linecap="round"/></svg>`;
 // Korean and Chinese lines: Noto Serif in that script for the title, Noto Sans for the line (the brand faces have no Hangul or Han).
@@ -274,6 +283,14 @@ for (const shot of LIST) {
     await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' } }));
     await ctx.route('**/api/own-night/scene', (r) => r.fulfill({ json: { kind: 'scene', scene: MOMENT, remaining: 49 } }));
   }
+  // The chat's two calls are the saved real replies (CORS headers as the worker sends them; a preflight is answered too).
+  if (shot.chat) {
+    const reply = (json) => (r) => r.request().method() === 'OPTIONS'
+      ? r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'POST, OPTIONS' } })
+      : r.fulfill({ json, headers: { 'access-control-allow-origin': '*' } });
+    await ctx.route('**/api/token', reply({ token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' }));
+    await ctx.route('**/api/chat', reply(CHAT[shot.chat].response));
+  }
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
@@ -285,6 +302,14 @@ for (const shot of LIST) {
     await page.getByRole('button', { name: 'Write my moment' }).click();
     await page.getByText(MOMENT.slice(0, 40)).first().waitFor({ timeout: 15000 }).catch(() => undefined);
     await page.waitForTimeout(1200);
+  }
+  if (shot.chat) {
+    const ui = UI(shot.chat);
+    await page.getByTestId('free-continue').click().catch(() => undefined);
+    await page.getByLabel(ui['chat.input']).fill(CHAT[shot.chat].request.messages[0].text);
+    await page.getByRole('button', { name: ui['chat.send'] }).click();
+    await page.getByText(chatMust(shot.chat)).first().waitFor({ timeout: 15000 }).catch((e) => errors.push(`chat answer: ${String(e).slice(0, 120)}`));
+    await page.waitForTimeout(1500);
   }
   for (const label of shot.tap ?? []) { await page.getByText(label, { exact: true }).first().click().catch((e) => errors.push(`tap "${label}": ${String(e).slice(0, 120)}`)); await settle(page); }
   // Bring the line to `gap` px below the top of its scrolling list (the card around it stays whole).

@@ -1,0 +1,38 @@
+{
+  "asked": "2026-11-28T17:40:37.428Z",
+  "note": "TEST: store screenshot question, real answer from the live chat worker",
+  "request": {
+    "conversation": "25552eec-0701-46c7-85f9-046225540014",
+    "messages": [
+      {
+        "role": "user",
+        "text": "요즘 새벽에 자꾸 잠이 깨고 마음이 불안해요. 이럴 때 붙들 말씀이 있을까요?"
+      }
+    ],
+    "door": "faith",
+    "voice": "plain",
+    "language": "ko",
+    "journey": "saebyeok",
+    "freeConsent": true,
+    "region": "KR"
+  },
+  "status": 200,
+  "response": {
+    "kind": "answer",
+    "ai": true,
+    "text": "새벽에 눈이 떠지고 마음이 조급해질 때가 있습니다. 잠 못 이루는 그 시간에 하나님께 마음을 털어놓아 보세요. 성경은 우리가 두려움에 사로잡힐 때 하나님을 의지하라고 말씀합니다 (시편 56:3). 주님, 불안한 마음을 아시오니 평안으로 채워 주소서.",
+    "scripture": [
+      {
+        "ref": "시편 56:3",
+        "translation": "KRV",
+        "text": "내가 두려워하는 날에는 주를 의지하리이다",
+        "book": "PSA",
+        "chapter": 56,
+        "verse": 3
+      }
+    ],
+    "remaining": 4,
+    "reminder": false,
+    "limit": 5
+  }
+}
