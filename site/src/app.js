@@ -16,6 +16,8 @@
 //    is dropped, so the target never carries anything else from the request. While a store has no URL, /api/go/
 //    answers 302 to /#get-the-app and counts nothing. /api/go/ is never a page view (4). A failed count never
 //    stops the 302. GET /api/social-visits answers the 28-day taps in its "store" block.
+// 6) /open/<page>: each custom store page's one link (store.json custom_pages[].page; openTarget): iPhone to
+//    /api/go/app-store with its ppid, Android to /api/go/google-play with its listing, anything else to its site page.
 import STORE from "../config/store.json" with { type: "json" };
 import CAMPAIGNS from "../config/campaigns.json" with { type: "json" };
 import { storeTarget } from "../content/store-links.mjs";
@@ -154,6 +156,28 @@ export async function countVisit(request, env) {
   return true;
 }
 
+// ---- /open/<page>: one link per custom store page --------------------------------------------
+// The link a post or the App Store "Deep link" field gives for a custom page (store.json custom_pages[].page).
+// An iPhone goes to the App Store with that page's ppid, an Android phone to Google Play with that page's
+// listing (when it has one), both through /api/go/ (so the tap is counted and only store.json's own values reach the
+// store); anything else (a laptop) gets the page's site page. A page with no store page yet (no ppid, no Play
+// listing: the Korean and Chinese pages until 1.0.1) sends everyone to its site page. Unknown pages: null (404).
+const sitePage = (c) => `https://${APEX}/${c.site_page ?? c.prefixes?.[0] ?? c.paths?.[0] ?? ""}`;
+export function openTarget(url, userAgent = "", store = STORE) {
+  const m = url.pathname.match(/^\/open\/([a-z0-9-]+)\/?$/);
+  const c = m && (store.custom_pages || []).find((x) => x.page === m[1]);
+  if (!c) return null;
+  const kind = /\b(?:iPhone|iPad|iPod)\b/.test(userAgent) ? "ios" : /\bAndroid\b/.test(userAgent) ? "play" : null;
+  if (!kind || (!c.ppid && !c.play_listing)) return sitePage(c);
+  const q = new URLSearchParams();
+  const ct = url.searchParams.get("ct");
+  if (ct) q.set("ct", ct);
+  if (kind === "ios" && c.ppid) q.set("ppid", c.ppid);
+  if (kind === "play" && c.play_listing) q.set("listing", c.play_listing);
+  const s = q.toString();
+  return `https://${APEX}${kind === "ios" ? "/api/go/app-store" : "/api/go/google-play"}${s ? `?${s}` : ""}`;
+}
+
 // ---- store-page visits (taps on a store badge) ---------------------------------------------
 const GO_PATHS = { "/api/go/app-store": "ios", "/api/go/google-play": "play" };
 export const TAP_SOURCES = [...SOCIAL, "direct"];
@@ -242,6 +266,8 @@ async function route(request, env) {
     if (request.method !== "GET") return new Response("Method not allowed", { status: 405, headers: { Allow: "GET" } });
     return readVisits(url, env);
   }
+  const open = openTarget(url, request.headers.get("User-Agent") || "");
+  if (open) return new Response(null, { status: 302, headers: { Location: open, "Cache-Control": "no-store", Vary: "User-Agent" } });
   const go = goTarget(url);
   if (go) return new Response(null, { status: 302, headers: { Location: go.location, "Cache-Control": "no-store" } });
   if (p === "/waitlist/remove" || p === "/es/waitlist/remove") return removeForm(p.startsWith("/es/") ? "es" : "en", url.searchParams.get("t"));
