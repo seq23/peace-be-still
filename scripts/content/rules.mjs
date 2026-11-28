@@ -298,3 +298,27 @@ export function checkDeclaration(d, lang) {
   c.first_person = /\b(I|my|me|I'm|I will)\b/.test(d.declaration) || (lang === "es" && /(?<![\p{L}])(?:yo|mi|mis|me|mí|conmigo)(?![\p{L}])/iu.test(d.declaration)) ? pass : note("not in the first person");
   return c;
 }
+
+// ---------------------------------------------------------------- Teen chat line (store listings, legal pages, the site)
+// The adult free count ("up to 5 messages") is false for a teen: a free 13-17 install gets one AI answer a day
+// (TEEN_AI_ANSWERS_DAILY in worker/src/index.ts, her ruling 23 Nov 2026). So every stated free count carries the
+// teen line, in its own language, right after it. The words are per daily number: a change in the worker leaves
+// no words here, and every check fails until each line is rewritten.
+export const TEEN_CHAT_WORDS = { 1: { en: "ages 13 to 17: one AI answer a day", es: "de 13 a 17 años: una respuesta de la IA al día" } };
+/** The worker's teen daily answer count, read from its source (NaN when the line is gone, so the checks fail). */
+export const teenAnswersDaily = (workerSource) => Number(workerSource.match(/^const TEEN_AI_ANSWERS_DAILY = (\d+);$/m)?.[1]);
+// How far after a stated count its teen line may sit (the rest of that sentence, or the next short one).
+const TEEN_WINDOW = 160;
+/** Each free count in `text` ("5 messages" / "5 mensajes") with no teen line of its language within TEEN_WINDOW
+ *  characters after it, as a short excerpt; [] when every count has one. HTML is read as its words. */
+export function teenChatGaps(text, { free, teenDaily }) {
+  const plain = String(text).replace(/<[^>]+>/g, " ").replace(/&nbsp;|\s+/g, " "); // a tag is a word break (table cells)
+  const teen = TEEN_CHAT_WORDS[teenDaily];
+  const out = [];
+  for (const m of plain.matchAll(new RegExp(`(?<![\\p{N}.,])${free} (messages|mensajes)(?![\\p{L}])`, "gu"))) {
+    const line = teen?.[m[1] === "mensajes" ? "es" : "en"];
+    const after = plain.slice(m.index, m.index + m[0].length + TEEN_WINDOW).toLowerCase();
+    if (!line || !after.includes(line.toLowerCase())) out.push(plain.slice(Math.max(0, m.index - 50), m.index + 60).trim());
+  }
+  return out;
+}

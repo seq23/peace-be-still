@@ -16,7 +16,7 @@ Imagination Nights are whispered night sessions for the law of assumption: a sho
 
 Write your own night (paid, 18 and over): write what you hope for, and AI turns it into one short moment, as if it has already happened, that you can change word for word. The phone's voice reads it softly over a quiet sound as you fall asleep.
 
-Free, and it stays free: one chat a day, up to 5 messages, a word for each morning, a journal, and your first night, then one a week.
+Free, and it stays free: one chat a day, up to 5 messages (ages 13 to 17: one AI answer a day), a word for each morning, a journal, and your first night, then one a week.
 
 A paid plan adds unlimited chat, chat that remembers what you share, a session every night, sessions made for you, Write your own night (18 and over), declaration topics and offline listening. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
 

@@ -16,7 +16,7 @@ Soft whispered readings of the Psalms from the King James Bible, for ASMR listen
 
 Read along any time: the whole King James Bible is free to read, and nearly every chapter is read aloud.
 
-Free, and it stays free: the whole Bible to read, and nearly every chapter read aloud. Today's story. One chat a day, up to 5 messages. Your first sleep night, then one a week. A word for each morning, a journal and saved verses.
+Free, and it stays free: the whole Bible to read, and nearly every chapter read aloud. Today's story. One chat a day, up to 5 messages (ages 13 to 17: one AI answer a day). Your first sleep night, then one a week. A word for each morning, a journal and saved verses.
 
 A paid plan adds unlimited Bible chat, chat that remembers what you are carrying, a session every night, every past story, longer plans and offline listening. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
 
