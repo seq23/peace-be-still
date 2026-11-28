@@ -147,7 +147,8 @@ test("a landing page's Google Play link opens its custom store listing, and stay
 test("every Play listing a page links is one of our custom store listings (store/google-play/custom), one per App Store page", () => {
   const { custom_pages: pages } = storeConfig();
   const dir = new URL("../../store/google-play/custom/", import.meta.url).pathname;
-  for (const c of pages) {
+  // A page not yet in either store (no ppid: the Korean and Chinese pages until 1.0.1) has no listing to link.
+  for (const c of pages.filter((x) => x.ppid)) {
     assert.equal(c.play_listing, c.page, `${c.page}: Play listing parameter`);
     assert.match(readFileSync(join(dir, `${c.play_listing}.md`), "utf8"), new RegExp(`^URL parameter: ${c.play_listing}$`, "m"), c.page);
   }
