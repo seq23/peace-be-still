@@ -19,7 +19,7 @@ const isPage = (url) => { const u = new URL(url); return u.hostname === "peacebe
 
 test("every custom store page's /open/ link reaches its own store page on a phone and its site page on a laptop", async () => {
   const live = STORE.custom_pages.filter((c) => c.ppid);
-  assert.equal(live.length, 8, "the 8 launch pages");
+  assert.equal(live.length, 8, "the 8 launch pages (the Korean and Chinese pages get their App Store ids with 1.0.1)");
   for (const c of live) {
     const ios = await tap(`/open/${c.page}`, IPHONE);
     assert.equal(ios.status, 302, `${c.page} iPhone`);
@@ -44,12 +44,16 @@ test("every custom store page's /open/ link reaches its own store page on a phon
   }
 });
 
-test("the Korean and Chinese pages, with no store page yet, send every device to their language page, never a 404", async () => {
-  for (const [page, lang] of [["saebyeok", "/ko/"], ["chinese-bible", "/zh/"]]) for (const ua of [IPHONE, ANDROID, MAC]) {
-    const res = await tap(`/open/${page}`, ua);
-    assert.equal(res.status, 302, `${page} ${ua.slice(13, 24)}`);
-    assert.equal(res.headers.get("Location"), `https://peacebestillapp.com${lang}`, page);
-    assert.ok(isPage(res.headers.get("Location")), page);
+test("the Korean and Chinese pages: Android to their Play listing, iPhone to the App Store (its default page until App Store Connect gives an id), a laptop to their language page", async () => {
+  for (const [page, lang] of [["saebyeok", "/ko/"], ["chinese-bible", "/zh/"]]) {
+    const c = STORE.custom_pages.find((x) => x.page === page);
+    const android = new URL((await tap(`/open/${page}`, ANDROID)).headers.get("Location"));
+    assert.equal(goTarget(android).location, `${STORE.play_url}&listing=${page}`, page);
+    const iphone = new URL((await tap(`/open/${page}`, IPHONE)).headers.get("Location"));
+    assert.equal(goTarget(iphone).location, c.ppid ? `${STORE.app_store_url}?ppid=${c.ppid}` : STORE.app_store_url, page);
+    const laptop = await tap(`/open/${page}`, MAC);
+    assert.equal(laptop.headers.get("Location"), `https://peacebestillapp.com${lang}`, page);
+    assert.ok(isPage(laptop.headers.get("Location")), page);
   }
 });
 

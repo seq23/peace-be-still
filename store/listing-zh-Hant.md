@@ -3,7 +3,7 @@
 Name: Peace Be Still
 Subtitle: 和合本聖經與聖經聊天
 Keywords: 聖經,禱告,靈修,基督教,基督徒,讀經,經文,詩篇,睡前
-Unassigned keywords: 聖經,禱告,靈修,基督教,基督徒,讀經,經文,詩篇,睡前
+Unassigned keywords:
 Promotional text: 整本和合本聖經免費讀。心裡有事，可以用中文聊一聊，回答會引用和合本經文。沒有試用期，也沒有廣告。
 Category: Reference (primary), Health & Fitness (secondary)
 Age rating: 13+ (questionnaire answers in store/privacy-label.md)

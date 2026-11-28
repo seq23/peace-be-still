@@ -10,7 +10,10 @@
 // listing's phone shots at Play's own 1080x1920 from the same kind of raw screen (never an App Store PNG resized), its
 // 1024x500 feature graphic and the 512x512 icon. Play shots show only what the Android build shows: no price screen
 // (the web preview prints Apple's billing words there) and no "My voice" (recording is iPhone only, canRecord()).
-// Usage: PW_DIR=<dir with playwright-core> node scripts/store-shots/shots.mjs <preview url> <out dir> [--play]
+// --only=<page>[,<page>] renders only those custom pages (App Store `page`, or Play listing with --play), so a page added
+// later never re-shoots the store's default set; --merge=<committed shots.json> writes a record that keeps every other
+// entry of that file and replaces only those pages' entries (each entry keeps the url it was shot from).
+// Usage: PW_DIR=<dir with playwright-core> node scripts/store-shots/shots.mjs <preview url> <out dir> [--play] [--only=a,b [--merge=<path>]]
 // Output: <out>/<locale>/<DISPLAY_TYPE>/NN-key.png (the layout pbs-submit reads) and <out>/custom/..., plus
 // <out>/shots.json (every screen's visible text). --play: <out>/<page>/<locale>/phone/NN-key.png,
 // <out>/<page>/<locale>/feature-graphic.png, <out>/icon-512.png and <out>/shots.json.
@@ -18,13 +21,18 @@
 // iPhone-only word on a Play shot, a caption or feature-graphic line that does not fit, or a page error.
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 
-const [BASE, OUT_ARG, MODE] = process.argv.slice(2);
-if (!/^https:\/\//.test(BASE ?? '') || !OUT_ARG || (MODE && MODE !== '--play')) { console.error('usage: node scripts/store-shots/shots.mjs <preview url> <out dir> [--play]'); process.exit(2); }
-const PLAY = MODE === '--play';
+const [BASE, OUT_ARG, ...FLAGS] = process.argv.slice(2);
+const flag = (name) => FLAGS.find((f) => f.startsWith(`--${name}=`))?.slice(name.length + 3);
+const ONLY = flag('only')?.split(',').filter(Boolean) ?? null;
+const MERGE = flag('merge');
+if (!/^https:\/\//.test(BASE ?? '') || !OUT_ARG || FLAGS.some((f) => !/^--(?:play|only=[a-z0-9,-]+|merge=.+)$/.test(f)) || (MERGE && !ONLY)) {
+  console.error('usage: node scripts/store-shots/shots.mjs <preview url> <out dir> [--play] [--only=a,b [--merge=<path>]]'); process.exit(2);
+}
+const PLAY = FLAGS.includes('--play');
 const OUT = resolve(OUT_ARG);
 const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
 
@@ -37,10 +45,40 @@ const SETTINGS = {
   'zh-Hant': { door: 'faith', ...adult, voice: 'plain', language: 'zh-Hant', journey: 'psalm-nights' },
 };
 // The phone the screen is seen on: its locale picks the date format, its region the crisis line.
-const PHONE = { 'en-US': 'en-US', 'es-MX': 'es-MX', 'es-US': 'es-US', ko: 'ko-KR', 'zh-Hans': 'zh-SG', 'zh-Hant': 'zh-TW' };
+const PHONE = { 'en-US': 'en-US', 'es-MX': 'es-MX', 'es-US': 'es-US', ko: 'ko-KR', 'zh-Hans': 'zh-SG', 'zh-Hant': 'zh-TW', 'ko-KR': 'ko-KR', 'zh-CN': 'zh-SG', 'zh-TW': 'zh-TW' };
 const PSALM_23 = { 'en-US': '/listen/c10885fa4115a5242d8168a181befd093cc41b1576fe515f9665ba2e556b00df', 'es-MX': '/listen/e2a7d1e8f455d757d48a35154b722d6cbf3a7a531446f386f420dd15f8fe5b51' };
 const BIBLE_23 = '/bible/chapter?book=PSA&chapter=23';
 const MOMENT = "I hear Marcus' voice on the phone, his words tumbling out in excitement. My son is talking about his new job at the hospital. Marcus is making plans for us to celebrate this weekend.";
+
+// The Korean and Chinese community pages, the same screens on the App Store page (ko; zh-Hans and zh-Hant) and the
+// Play listing (ko-KR; zh-CN and zh-TW). 새벽 말씀 is seen at 5 AM, the hour the dawn reminder is set for.
+const CJK = {
+  saebyeok: { ko: ['ko', 'ko-KR'], rows: { ko: [
+    ['01', 'dawn', '/today/declaration', 'dark', '새벽기도 40일, 매일 새벽 말씀과 기도', '개역한글판 (대한성서공회 번역, 1961)', { hour: '5', verse: 'PSA 5:3 KRV' }],
+    ['02', 'bible', BIBLE_23, 'light', '개역한글 성경 전체를 무료로', '여호와는 나의 목자시니', { hour: '5', verse: 'PSA 23:1 KRV' }],
+    ['03', 'plans', '/today/plans', 'light', '7일 읽기 계획도 무료예요', '쉼의 한 주', { hour: '5' }],
+    ['04', 'grief', '/grief', 'light', '사랑하는 사람을 잃은 날들에', '사랑하는 사람을 잃었을 때', { hour: '5' }],
+  ] } },
+  'chinese-bible': { 'zh-Hans': ['zh-Hans', 'zh-CN'], 'zh-Hant': ['zh-Hant', 'zh-TW'], rows: {
+    'zh-Hans': [
+      ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '耶和华是我的牧者', { verse: 'PSA 23:1 CUVS' }],
+      ['02', 'declaration', '/today/declaration', 'light', '每天一节经文和一句祷告', '和合本（1919年版，公有领域）', { hour: '7' }],
+      ['03', 'plans', '/today/plans', 'light', '七天读经计划，免费', '安息的一周'],
+      ['04', 'grief', '/grief', 'light', '失去亲人的日子里', '诗篇 34:18', { verse: 'PSA 34:18 CUVS' }],
+    ],
+    'zh-Hant': [
+      ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '耶和華是我的牧者', { verse: 'PSA 23:1 CUV' }],
+      ['02', 'declaration', '/today/declaration', 'light', '每天一節經文和一句禱告', '和合本（1919年版，公有領域）', { hour: '7' }],
+      ['03', 'plans', '/today/plans', 'light', '七天讀經計畫，免費', '安息的一週'],
+      ['04', 'grief', '/grief', 'light', '失去親人的日子裡', '詩篇 34:18', { verse: 'PSA 34:18 CUV' }],
+    ],
+  } },
+};
+function CJK_PAGES(store) {
+  return Object.entries(CJK).flatMap(([page, { rows, ...langs }]) => Object.entries(langs).flatMap(([lang, [apple, play]]) =>
+    rows[lang].map(([n, key, route, scheme, caption, must, extra = {}]) => ({ ...(store === 'apple' ? { page, locale: apple } : { play: page, locale: play }),
+      settings: SETTINGS[apple], n, key, route, scheme, caption, must, ...extra }))));
+}
 
 // Captions: short, plain, true of the screen under them. `must` is a line the screen has to show.
 const SHOTS = [
@@ -67,6 +105,9 @@ const SHOTS = [
   // Imagination Nights custom page, screenshot 2 (store/custom/imagination-nights.md): adults on the Mindset door only.
   { locale: 'en-US', page: 'imagination-nights', n: '02', key: 'own-night', route: '/own-night?paid=1', scheme: 'dark', caption: 'Write your own night (paid, 18+). Fall asleep to it.', must: 'Every word is yours to change',
     settings: { door: 'mindset', ...adult, voice: 'plain', language: 'en', journey: 'living-in-the-end' }, wish: 'my son calling to tell me about his new hospital job' },
+  // The Korean and Chinese community pages (store/custom/saebyeok.md, store/custom/chinese-bible.md), each screen
+  // in that language only. `verse` is a verse the screen shows, checked word for word against the stored text.
+  ...CJK_PAGES('apple'),
 ];
 
 // Google Play custom store listings (store/google-play/custom/<page>.md), from the screens of each page's approved
@@ -140,6 +181,7 @@ const PLAY_SHOTS = [
     ['02', 'psalms', '/nights', 'dark', 'No ads. A whispered Psalm for each night.', 'Psalm 1', { tap: ['Psalm Nights'] }],
     ['03', 'bible', BIBLE_23, 'dark', 'Read along in the King James Bible', 'my shepherd'],
   ]),
+  ...CJK_PAGES('play'),
 ];
 // Each listing's 1024x500 feature graphic: its name and one line, on the night tile of the app icon. God's Word
 // pages carry the dawn line; the Mindset page uses still water only (design-every-tongue).
@@ -154,18 +196,28 @@ const FEATURE = {
   'psalm-nights en-US': ['Psalm Nights · Psalms for Sleep', 'Whispered Psalms from the King James Bible'],
   'psalm-nights es-US': ['Salmos para dormir', 'Salmos susurrados de la Reina-Valera 1909'],
   'whispered-bible en-US': ['Whispered Bible for Sleep', 'Scripture, whispered close. No ads.'],
+  'saebyeok ko-KR': ['새벽기도 · 개역한글 성경', '매일 새벽 말씀 한 구절과 짧은 기도, 40일'],
+  'chinese-bible zh-CN': ['和合本圣经 · 中文圣经聊天', '整本 1919 年和合本圣经，免费读'],
+  'chinese-bible zh-TW': ['和合本聖經 · 中文聖經聊天', '整本 1919 年和合本聖經，免費讀'],
 };
 // Words a Play shot must never show: Apple's billing and account words, and the recording Android cannot make.
-const NOT_ON_ANDROID = /\bApple\b|App Store|iPhone|Restore Purchases|Restaurar compras|Ask to Buy|My voice|Mi voz/;
+const NOT_ON_ANDROID = /\bApple\b|App Store|iPhone|Restore Purchases|Restaurar compras|Ask to Buy|My voice|Mi voz|녹음|录音|錄音/;
+// A Korean or Chinese screen shows no English, except the app's name, "AI" and the KJV the app names as English.
+const ENGLISH = (text) => text.replace(/Peace Be Still|\bAI\b|\bKJV\b/g, '').match(/[A-Za-z]{2,}(?:[ '’-]+[A-Za-z]+)*/)?.[0] ?? null;
+const CJK_LOCALE = /^(?:ko|zh)/;
 const MARK = (line) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="56" height="56"><rect width="64" height="64" rx="15" fill="#16252F"/><path d="M14 27 q6 -8 12 0 t12 0 t12 0" fill="none" stroke="#F4F0E6" stroke-opacity="0.62" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 41 H50" fill="none" stroke="${line}" stroke-width="4.5" stroke-linecap="round"/></svg>`;
+// Korean and Chinese lines: Noto Serif in that script for the title, Noto Sans for the line (the brand faces have no Hangul or Han).
+const CJK_FEATURE = { 'ko-KR': ['Noto Serif KR', 'Noto Sans KR'], 'zh-CN': ['Noto Serif SC', 'Noto Sans SC'], 'zh-TW': ['Noto Serif TC', 'Noto Sans TC'] };
 const feature = (title, line, mindset, lang) => { const accent = mindset ? '#86CBC1' : '#E0A33E';
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400&family=Figtree:wght@400&family=Spline+Sans+Mono:wght@500&display=block" rel="stylesheet">
+  const [serif, sans] = CJK_FEATURE[lang] ?? ['Libre Caslon Text', 'Figtree'];
+  const cjkFonts = CJK_FEATURE[lang] ? `&family=${serif.replace(/ /g, '+')}:wght@500&family=${sans.replace(/ /g, '+')}:wght@400` : '';
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400&family=Figtree:wght@400&family=Spline+Sans+Mono:wght@500${cjkFonts}&display=block" rel="stylesheet">
 <style>html,body{margin:0;width:1024px;height:500px;background:#0E1A22;overflow:hidden}
 .m{position:absolute;left:72px;top:60px;display:flex;align-items:center;gap:18px;color:#86CBC1;font:500 17px/1 'Spline Sans Mono',monospace;letter-spacing:2.5px;text-transform:uppercase}
 .b{position:absolute;left:72px;width:640px;top:50%;transform:translateY(-38%)}
-.t{margin:0;color:#F4F0E6;font:400 46px/1.16 'Libre Caslon Text',Georgia,serif;letter-spacing:-0.5px;text-wrap:balance}
+.t{margin:0;color:#F4F0E6;font:${CJK_FEATURE[lang] ? 500 : 400} 46px/1.3 '${serif}',Georgia,serif;letter-spacing:${CJK_FEATURE[lang] ? 0 : -0.5}px;text-wrap:balance;word-break:keep-all}
 .r{width:88px;height:4px;border-radius:2px;background:${accent};margin:24px 0 20px}
-.l{color:#A9B6BC;font:400 24px/1.4 Figtree,sans-serif;text-wrap:balance}
+.l{color:#A9B6BC;font:400 24px/1.4 '${sans}',sans-serif;text-wrap:balance;word-break:keep-all}
 .w{position:absolute;right:64px;top:50%;transform:translateY(-50%)}
 </style></head><body><div class="m">${MARK(accent)}<span>Peace Be Still</span></div>
 <div class="b"><h1 class="t">${title.replace(" · ", "<br>")}</h1><div class="r"></div><div class="l">${line}</div></div>
@@ -176,7 +228,7 @@ const BAD = /could not be loaded|no se pudo cargar|not available here|no está d
 const T = { light: { bg: '#F4F0E6', ink: '#0E1A22', line: '#DCD5C6' }, dark: { bg: '#0E1A22', ink: '#F4F0E6', line: '#2A3B46' } };
 const SIZES = [{ type: 'APP_IPHONE_67', w: 1320, h: 2868 }, { type: 'APP_IPHONE_65', w: 1284, h: 2778 }];
 // Libre Caslon Text has no Hangul or Han: Korean and Chinese captions use Noto Serif in that script.
-const FONT = { ko: 'Noto Serif KR', 'zh-Hans': 'Noto Serif SC', 'zh-Hant': 'Noto Serif TC' };
+const FONT = { ko: 'Noto Serif KR', 'zh-Hans': 'Noto Serif SC', 'zh-Hant': 'Noto Serif TC', 'ko-KR': 'Noto Serif KR', 'zh-CN': 'Noto Serif SC', 'zh-TW': 'Noto Serif TC' };
 const fontLink = (locale) => FONT[locale]
   ? `https://fonts.googleapis.com/css2?family=${FONT[locale].replace(/ /g, '+')}:wght@500&display=block`
   : 'https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400&display=block';
@@ -207,7 +259,8 @@ const require = createRequire(join(resolve(process.env.PW_DIR ?? '.'), 'node_mod
 const { chromium } = require('playwright-core');
 const browser = await chromium.launch({ channel: 'chrome' });
 const log = [], bad = [];
-const LIST = PLAY ? PLAY_SHOTS : SHOTS;
+const LIST = (PLAY ? PLAY_SHOTS : SHOTS).filter((s) => !ONLY || ONLY.includes(PLAY ? s.play : s.page));
+if (!LIST.length) { console.error(`NAMED STOP STORE_SHOTS_NONE: no shot for --only=${ONLY}`); process.exit(1); }
 for (const shot of LIST) {
   const id = PLAY ? `${shot.play}-${shot.locale}-${shot.n}-${shot.key}` : `${shot.page ? `${shot.page}-` : ''}${shot.locale}-${shot.n}-${shot.key}`;
   const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
@@ -255,7 +308,9 @@ for (const shot of LIST) {
     for (let n; (n = w.nextNode());) { const r = n.parentElement?.getBoundingClientRect(); if (r && r.bottom > 0 && r.top < innerHeight && n.nodeValue.trim()) out.push(n.nodeValue); } return out.join('\n'); });
   // The line the shot is about must be on screen, not only somewhere below the fold.
   const missing = !(PLAY ? onScreen : text).includes(shot.must) ? shot.must : !shown ? 'the moment' : null;
-  const notReady = BAD.test(onScreen) ? onScreen.match(BAD)?.[0] : PLAY && NOT_ON_ANDROID.test(`${onScreen}\n${shot.caption}`) ? `${`${onScreen}\n${shot.caption}`.match(NOT_ON_ANDROID)?.[0]} (not on Android)` : null;
+  // The community pages only: the store's default Korean and Chinese sets show today's story, which is English and says so.
+  const english = (shot.page || shot.play) && CJK_LOCALE.test(shot.locale) ? ENGLISH(`${onScreen}\n${shot.caption}`) : null;
+  const notReady = BAD.test(onScreen) ? onScreen.match(BAD)?.[0] : PLAY && NOT_ON_ANDROID.test(`${onScreen}\n${shot.caption}`) ? `${`${onScreen}\n${shot.caption}`.match(NOT_ON_ANDROID)?.[0]} (not on Android)` : english ? `English on a ${shot.locale} screen: "${english}"` : null;
   if (missing || notReady || errors.length) bad.push({ id, missing, notReady, errors });
   await ctx.close();
   const targets = PLAY ? [{ dir: join(OUT, shot.play, shot.locale, 'phone'), size: LAYOUT.play, L: LAYOUT.play }]
@@ -272,7 +327,7 @@ for (const shot of LIST) {
     await fp.screenshot({ path: join(dir, `${shot.n}-${shot.key}.png`), fullPage: false });
     await fctx.close();
   }
-  log.push({ id, ...(PLAY ? { play: shot.play, locale: shot.locale } : {}), url: BASE + shot.route, finalUrl: page.url(), caption: shot.caption, errors, text: text.slice(0, 900), ...(PLAY ? { onScreen: onScreen.slice(0, 1500) } : {}) });
+  log.push({ id, ...(PLAY ? { play: shot.play, locale: shot.locale } : shot.page ? { page: shot.page, locale: shot.locale } : {}), url: BASE + shot.route, finalUrl: page.url(), caption: shot.caption, ...(shot.verse ? { verse: shot.verse } : {}), errors, text: text.slice(0, 900), ...(PLAY || shot.verse || CJK_LOCALE.test(shot.locale) ? { onScreen: onScreen.slice(0, 1500) } : {}) });
   console.log('shot', id, missing ? `MISSING "${missing}"` : notReady ? `NOT READY "${notReady}"` : errors.length ? `errors ${errors.length}` : 'clean');
 }
 const art = [];
@@ -280,6 +335,7 @@ if (PLAY) {
   // Feature graphics: 1024x500, no alpha. Every line has to fit inside the frame with its margins.
   for (const [key, [title, line]] of Object.entries(FEATURE)) {
     const [slug, locale] = key.split(' ');
+    if (ONLY && !ONLY.includes(slug)) continue;
     const fctx = await browser.newContext({ viewport: { width: 1024, height: 500 }, deviceScaleFactor: 1 });
     const fp = await fctx.newPage();
     await fp.setContent(feature(title, line, slug === 'imagination-nights', locale), { waitUntil: 'networkidle' });
@@ -293,10 +349,16 @@ if (PLAY) {
   }
   // The icon: the app's own icon at Play's 512x512, alpha kept (Play asks for a 32-bit PNG). Chrome drops the alpha
   // channel of an opaque picture, so macOS sips resizes it (this script runs on the Mac, with its Chrome).
-  execFileSync('sips', ['-z', '512', '512', fileURLToPath(new URL('../../app/assets/icon.png', import.meta.url)), '--out', join(OUT, 'icon-512.png')], { stdio: 'ignore' });
+  if (!ONLY) execFileSync('sips', ['-z', '512', '512', fileURLToPath(new URL('../../app/assets/icon.png', import.meta.url)), '--out', join(OUT, 'icon-512.png')], { stdio: 'ignore' });
 }
 await browser.close();
-writeFileSync(join(OUT, 'shots.json'), JSON.stringify({ base: BASE, log, art, bad }, null, 2));
+// --merge: the committed record with these pages' entries replaced (a page's entries start with "<page>-").
+const ours = (id) => ONLY.some((p) => id.startsWith(`${p}-`));
+const old = MERGE ? JSON.parse(readFileSync(MERGE, 'utf8')) : null;
+const record = old
+  ? { ...old, log: [...old.log.filter((l) => !ours(l.id)), ...log], art: [...(old.art ?? []).filter((a) => !ours(a.id)), ...art], bad: [...old.bad, ...bad], added: [...(old.added ?? []).filter((a) => !a.pages.every((p) => ONLY.includes(p))), { base: BASE, pages: ONLY, on: today }] }
+  : { base: BASE, log, art, bad };
+writeFileSync(join(OUT, 'shots.json'), JSON.stringify(record, null, 2));
 if (log.length !== LIST.length) { console.error('NAMED STOP STORE_SHOTS_SHORT'); process.exit(1); }
 if (bad.length) { console.error(`NAMED STOP STORE_SHOTS_BAD ${bad.map((b) => b.id).join(' ')}`); process.exit(1); }
 console.log(PLAY ? `OUTPUT ${log.length} Play screens, ${art.length} feature graphics, 1 icon` : `OUTPUT ${log.length} screens x ${SIZES.length} sizes`);
