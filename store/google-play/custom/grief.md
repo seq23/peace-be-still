@@ -16,7 +16,7 @@ Peace Be Still keeps a quiet page for the days and nights after a loss: verses f
 
 The page ends with someone to talk to, and the crisis line to call or text if you are in danger. You can find it any day from Today, under More for today, and in Nights.
 
-The rest of the app is here too. Free, and it stays free: the whole Bible to read, and nearly every chapter read aloud. Today's story. One chat a day, up to 5 messages. Your first sleep night, then one a week. A word for each morning, a journal and saved verses.
+The rest of the app is here too. Free, and it stays free: the whole Bible to read, and nearly every chapter read aloud. Today's story. One chat a day, up to 5 messages (ages 13 to 17: one AI answer a day). Your first sleep night, then one a week. A word for each morning, a journal and saved verses.
 
 A paid plan adds unlimited Bible chat, chat that remembers what you are carrying, a session every night, every past story, longer plans and offline listening. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
 
@@ -37,7 +37,7 @@ Peace Be Still guarda una página tranquila para los días y las noches después
 
 La página termina con alguien con quien hablar, y la línea de crisis a la que puedes llamar o escribir si estás en peligro. La encuentras cualquier día desde Hoy, en Más para hoy, y en Noches.
 
-El resto de la app también está aquí. Gratis, y sigue gratis: toda la Biblia para leer, y casi todos los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes. Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana, un diario y versículos guardados.
+El resto de la app también está aquí. Gratis, y sigue gratis: toda la Biblia para leer, y casi todos los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana, un diario y versículos guardados.
 
 Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, todas las historias anteriores, planes más largos y escuchar sin conexión. Privado en los primeros 50 mensajes de cada día; después, el chat sigue, pero ya no es privado. Los chats privados nunca se usan para entrenar IA.
 
