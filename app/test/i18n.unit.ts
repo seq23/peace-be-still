@@ -100,6 +100,20 @@ test('each language reads its own Bible, and a Korean or Chinese verse always ca
   assert.equal(citation('Psalm 23:1', 'KJV'), 'Psalm 23:1 · KJV');
 });
 
+// The chat header (ChatScreen: chat.ai.kjv unless Spanish). On a Korean or Chinese phone the worker answers from that
+// language's Bible (TRANSLATION_OF), never KJV, and every verse already carries its credit line (chat.render: the Bible
+// is named once per answer), so the header says only that the answers are AI.
+test('the chat header on a Korean or Chinese phone never names KJV: those chats quote 개역한글 or 和合本', () => {
+  for (const language of ['ko', 'zh-Hans', 'zh-Hant'] as const) {
+    setLanguage(language);
+    const label = t('chat.ai.kjv');
+    assert.match(label, /^AI\b/, `${language}: ${label}`);
+    assert.doesNotMatch(label, /KJV|King James|RV1909|Reina/, `${language} chats quote ${TRANSLATION_OF[language]}: ${label}`);
+  }
+  setLanguage('en');
+  assert.match(t('chat.ai.kjv'), /KJV/, 'English still names KJV');
+});
+
 test('the Chinese Bible is the 1919 text: 她 (first printed in 1920s editions) is never in it', () => {
   for (const file of ['cuv', 'cuvs']) {
     const text = gunzipSync(readFileSync(`../content/bible/${file}_vpl.txt.gz`)).toString('utf8');
