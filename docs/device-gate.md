@@ -50,7 +50,12 @@ Results are `pass`, `fail` or `not-run`. A tap is made only where it reaches its
 that cannot be made clear, a Simulator that does not answer, a resting live chat service are `not-run`, never a pass.
 A `not-run` that blames the phone's network (the app's own "could not reach" or "could not complete" note) stands
 only when that try's `device.log` holds a network error from the app itself; with none, the try is a `fail`
-(`gate.ts` `heldToLog`).
+(`gate.ts` `heldToLog`). Every try first proves the phone reaches the Worker and RevenueCat from inside the Simulator
+(`netprobe.swift`, run with `simctl spawn`, so the phone's own DNS, TLS and trust service answer, as the app's do: gate
+run 46259503516 met a ~3 minute trustd stall the runner's own network never saw); it waits up to 4 minutes for them,
+and a network that never answers is a `not-run` with what the probe saw, with no check step run on it. A probe that
+does not build or run on the phone stops the gate red (`NAMED STOP [GATE_NO_NETPROBE]`). An AXe action that hangs
+(killed at 60 s) is made once more; a second hang is the try's `not-run`.
 An end state a person should see and does not is a `fail`. Every bug in one go (her rule, 28 Nov 2026): where a check makes several independent expectations on one screen, each miss is kept and the check goes on, then fails once with every miss in its why (`checks.ts` `miss()`/`look()`, `gate.ts` `settle()`); it stops at once only when the next step cannot run (the wrong screen, the app gone). A failure is tried again on a clean state: failing twice is
 a SUSPECTED APP BUG (`gate.ts` `decide()`). A pass needs its minimum number of steps and a screen video. Every try keeps
 `screen.mp4`, `final.png`, `final-tree.json` and `device.log` under `evidence/<check>/try-<n>/` in the group's artifact.
