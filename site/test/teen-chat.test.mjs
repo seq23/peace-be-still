@@ -7,6 +7,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { facts } from "../content/parts.mjs";
 import { teenChatGaps, teenAnswersDaily } from "../../scripts/content/rules.mjs";
+import { llmsSections } from "../scripts/build-llms-full.mjs";
 
 const PUB = new URL("../public/", import.meta.url).pathname;
 const counts = { free: facts().free, teenDaily: teenAnswersDaily(readFileSync(new URL("../../worker/src/index.ts", import.meta.url), "utf8")) };
@@ -34,7 +35,13 @@ test("every free chat count on every page in site/public carries the teen line, 
   const stated = pages.filter((p) => new RegExp(`(?<![\\p{N}.,])${counts.free} (?:messages|mensajes)(?![\\p{L}])`, "u").test(readFileSync(p, "utf8")));
   assert.ok(stated.length >= 30, `only ${stated.length} pages state the free count`);
   const gaps = (p) => teenChatGaps(readFileSync(p, "utf8"), counts).map((h) => `${p.slice(PUB.length)}: ${h}`);
-  const hits = pages.filter((p) => !OPEN_KO_ZH.includes(p.slice(PUB.length))).flatMap(gaps);
-  assert.deepEqual(hits, []);
+  // llms-full.txt holds every page's words, so it is read page by page, with the same open Korean/Chinese pages set aside.
+  const FULL = "llms-full.txt";
+  const openUrls = OPEN_KO_ZH.map((f) => `https://peacebestillapp.com/${f.replace(/index\.html$/, "")}`);
+  const sections = llmsSections(readFileSync(join(PUB, FULL), "utf8"));
+  assert.ok(sections.length > 100, `llms-full.txt has only ${sections.length} page sections`);
+  const fullHits = sections.filter((x) => !openUrls.includes(x.url)).flatMap((x) => teenChatGaps(x.text, counts).map((h) => `${FULL} ${x.url}: ${h}`));
+  const hits = pages.filter((p) => ![...OPEN_KO_ZH, FULL].includes(p.slice(PUB.length))).flatMap(gaps);
+  assert.deepEqual([...hits, ...fullHits], []);
   for (const page of OPEN_KO_ZH) assert.ok(gaps(join(PUB, page)).length, `${page} now has its teen line: remove it from OPEN_KO_ZH`);
 });
