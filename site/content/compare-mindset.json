@@ -1,0 +1,746 @@
+{
+ "schema": "The Mindset vs pages (site/content/compare.mjs). One row per manifesting or affirmation app compared, plus self (Peace Be Still's own listing, read the same way). why: why it made the list (App Store ratings and search rank, US, read 29 Nov 2026). listing and lastTry are written by site/scripts/read-mindset-listings.mjs.",
+ "self": {
+  "slug": "peace-be-still",
+  "name": "Peace Be Still",
+  "appStoreId": 6837331126,
+  "listing": {
+   "app": "Peace Be Still",
+   "url": "https://apps.apple.com/us/app/peace-be-still/id6837331126",
+   "ratings": 0,
+   "tracks": [],
+   "purposes": [
+    "App Functionality"
+   ],
+   "notCollected": false,
+   "iap": [
+    {
+     "name": "Peace Be Still · Yearly",
+     "price": "$39.99"
+    },
+    {
+     "name": "Peace Be Still · Monthly",
+     "price": "$7.99"
+    }
+   ],
+   "mentions": {
+    "bible": true,
+    "sleep": true
+   },
+   "read": "2026-11-29"
+  },
+  "lastTry": {
+   "date": "2026-11-29",
+   "result": "read"
+  }
+ },
+ "apps": [
+  {
+   "slug": "i-am",
+   "name": "I am",
+   "appStoreId": 874656917,
+   "why": "740,938 ratings; #1 App Store result for \"affirmations\", #3 for \"manifestation\"",
+   "listing": {
+    "app": "I am - Daily Affirmations",
+    "owner": "Monkey Taps",
+    "url": "https://apps.apple.com/us/app/i-am-daily-affirmations/id874656917",
+    "ratings": 741039,
+    "tracks": [
+     "Purchases",
+     "User Content",
+     "Search History",
+     "Identifiers",
+     "Usage Data"
+    ],
+    "purposes": [
+     "Third-Party Advertising",
+     "Developer’s Advertising or Marketing",
+     "Analytics",
+     "Product Personalization",
+     "App Functionality"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "I am Premium (1 year)",
+      "price": "$59.99"
+     },
+     {
+      "name": "I am Premium (1 month)",
+      "price": "$14.99"
+     },
+     {
+      "name": "I Am Premium",
+      "price": "$47.99"
+     },
+     {
+      "name": "I am Premium",
+      "price": "$11.99"
+     },
+     {
+      "name": "I am Premium",
+      "price": "$47.99"
+     },
+     {
+      "name": "I am Premium",
+      "price": "$11.99"
+     },
+     {
+      "name": "I am Premium",
+      "price": "$59.99"
+     },
+     {
+      "name": "Premium I am",
+      "price": "$69.99"
+     },
+     {
+      "name": "I am Premium (Lifetime)",
+      "price": "$19.99"
+     },
+     {
+      "name": "I am Premium",
+      "price": "$9.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": false
+    },
+    "read": "2026-11-29"
+   },
+   "lastTry": {
+    "date": "2026-11-29",
+    "result": "read"
+   }
+  },
+  {
+   "slug": "mantra",
+   "name": "Mantra",
+   "appStoreId": 1202851636,
+   "why": "34,518 ratings; #3 for \"affirmations\"",
+   "listing": {
+    "app": "Mantra - Daily Affirmations",
+    "owner": "Broftware House Yazilim Tasarim Anonim Sirketi",
+    "url": "https://apps.apple.com/us/app/mantra-daily-affirmations/id1202851636",
+    "ratings": 34521,
+    "tracks": [
+     "Identifiers"
+    ],
+    "purposes": [
+     "Third-Party Advertising",
+     "Developer’s Advertising or Marketing",
+     "Analytics",
+     "Product Personalization",
+     "App Functionality"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "Mantra Premium Annual",
+      "price": "$29.99"
+     },
+     {
+      "name": "Mantra Premium Annual",
+      "price": "$19.99"
+     },
+     {
+      "name": "Mantra Premium Monthly",
+      "price": "$4.99"
+     },
+     {
+      "name": "Mantra Premium Annual",
+      "price": "$14.99"
+     },
+     {
+      "name": "Mantra Premium Annual",
+      "price": "$19.99"
+     },
+     {
+      "name": "Mantra Premium - 3 Months",
+      "price": "$9.99"
+     },
+     {
+      "name": "Mantra Premium Annual",
+      "price": "$29.99"
+     },
+     {
+      "name": "Mantra Premium - Annual",
+      "price": "$59.99"
+     },
+     {
+      "name": "Mantra Premium Lifetime",
+      "price": "$74.99"
+     },
+     {
+      "name": "Mantra Premium Weekly",
+      "price": "$4.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": false
+    },
+    "read": "2026-11-29"
+   },
+   "lastTry": {
+    "date": "2026-11-29",
+    "result": "read"
+   }
+  },
+  {
+   "slug": "innertune",
+   "name": "Innertune",
+   "appStoreId": 6443625379,
+   "why": "12,327 ratings; affirmations audio app in the top results for \"affirmations\"",
+   "listing": {
+    "app": "Innertune: Daily Affirmations",
+    "owner": "Innertune Media Inc.",
+    "url": "https://apps.apple.com/us/app/innertune-daily-affirmations/id6443625379",
+    "ratings": 12340,
+    "tracks": [
+     "Purchases",
+     "Contact Info",
+     "Identifiers"
+    ],
+    "purposes": [
+     "Developer’s Advertising or Marketing",
+     "Analytics",
+     "Product Personalization",
+     "App Functionality",
+     "Third-Party Advertising",
+     "Other Purposes"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "Innertune Premium",
+      "price": "$39.99"
+     },
+     {
+      "name": "Innertune Premium (Yearly)",
+      "price": "$29.99"
+     },
+     {
+      "name": "Innertune Premium Monthly",
+      "price": "$9.99"
+     },
+     {
+      "name": "Innertune Premium Monthly",
+      "price": "$19.99"
+     },
+     {
+      "name": "Innertune Premium",
+      "price": "$29.99"
+     },
+     {
+      "name": "Innertune Premium",
+      "price": "$49.99"
+     },
+     {
+      "name": "Innertune Premium",
+      "price": "$69.99"
+     },
+     {
+      "name": "Innertune Premium",
+      "price": "$39.99"
+     },
+     {
+      "name": "Innertune Premium Monthly",
+      "price": "$9.95"
+     },
+     {
+      "name": "Innertune Premium Weekly",
+      "price": "$4.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": true
+    },
+    "read": "2026-11-29"
+   },
+   "lastTry": {
+    "date": "2026-11-29",
+    "result": "read"
+   }
+  },
+  {
+   "slug": "thinkup",
+   "name": "ThinkUp",
+   "appStoreId": 906660772,
+   "why": "7,525 ratings; #14 for \"affirmations\"",
+   "listing": {
+    "app": "ThinkUp-Daily Affirmations app",
+    "owner": "Precise Wellness LLC",
+    "url": "https://apps.apple.com/us/app/thinkup-daily-affirmations-app/id906660772",
+    "ratings": 7525,
+    "tracks": [],
+    "purposes": [
+     "Third-Party Advertising",
+     "Developer’s Advertising or Marketing",
+     "Analytics",
+     "Product Personalization",
+     "App Functionality"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "ThinkUp Premium - Monthly Subscription",
+      "price": "$7.99"
+     },
+     {
+      "name": "ThinkUpTrial",
+      "price": "$39.99"
+     },
+     {
+      "name": "Unlimited access for one year",
+      "price": "$39.99"
+     },
+     {
+      "name": "ThinkUp Premium - Subscription",
+      "price": "$12.99"
+     },
+     {
+      "name": "ThinkUp Premium For Life",
+      "price": "$79.99"
+     },
+     {
+      "name": "Premium access for 3 months",
+      "price": "$14.99"
+     },
+     {
+      "name": "ThinkUp Premium for life",
+      "price": "$99.99"
+     },
+     {
+      "name": "ThinkUp Premium - Subscription",
+      "price": "$12.99"
+     },
+     {
+      "name": "Premium for Sweatcoin",
+      "price": "$39.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": true
+    },
+    "read": "2026-11-29"
+   },
+   "lastTry": {
+    "date": "2026-11-29",
+    "result": "read"
+   }
+  },
+  {
+   "slug": "manifest-affirmations",
+   "name": "Manifest Affirmations",
+   "appStoreId": 1551665207,
+   "why": "6,696 ratings; top 10 for \"manifest\", \"manifestation\" and \"manifesting app\"",
+   "listing": {
+    "app": "Manifest Affirmations",
+    "owner": "AV Wellbeing Solutions Limited",
+    "url": "https://apps.apple.com/us/app/manifest-affirmations/id1551665207",
+    "ratings": 6696,
+    "tracks": [
+     "Purchases",
+     "Location",
+     "Identifiers"
+    ],
+    "purposes": [
+     "Developer’s Advertising or Marketing",
+     "Analytics",
+     "Product Personalization",
+     "App Functionality"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "Weekly offer",
+      "price": "$4.99"
+     },
+     {
+      "name": "Weekly offer",
+      "price": "$5.99"
+     },
+     {
+      "name": "Weekly special",
+      "price": "$3.99"
+     },
+     {
+      "name": "Manifest: Yearly",
+      "price": "$29.99"
+     },
+     {
+      "name": "Lifetime offer",
+      "price": "$29.99"
+     },
+     {
+      "name": "Manifest: Monthly",
+      "price": "$14.99"
+     },
+     {
+      "name": "Manifest Affirmations Lifetime",
+      "price": "$49.99"
+     },
+     {
+      "name": "Manifest Affirmations - Weekly",
+      "price": "$6.99"
+     },
+     {
+      "name": "Manifest: Yearly",
+      "price": "$89.99"
+     },
+     {
+      "name": "Yearly Plan",
+      "price": "$19.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": false
+    },
+    "read": "2026-11-29"
+   },
+   "lastTry": {
+    "date": "2026-11-29",
+    "result": "read"
+   }
+  },
+  {
+   "slug": "stella",
+   "name": "Stella",
+   "appStoreId": 6757347283,
+   "why": "5,786 ratings; #1 for \"manifest\" and \"manifestation\", #2 for \"manifesting app\"",
+   "listing": {
+    "app": "Stella - Manifest Anything",
+    "owner": "Perl Productions LLC",
+    "url": "https://apps.apple.com/us/app/stella-manifest-anything/id6757347283",
+    "ratings": 5786,
+    "tracks": [],
+    "purposes": [
+     "Analytics",
+     "Product Personalization",
+     "App Functionality",
+     "Other Purposes"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "Stella - Unlimited",
+      "price": "$6.99"
+     },
+     {
+      "name": "Stella - Unlimited",
+      "price": "$6.99"
+     },
+     {
+      "name": "Stella - Unlimited",
+      "price": "$19.99"
+     },
+     {
+      "name": "Stella Unlimited",
+      "price": "$7.99"
+     },
+     {
+      "name": "Stella - Unlimited",
+      "price": "$29.99"
+     },
+     {
+      "name": "Stella Unlimited",
+      "price": "$8.99"
+     },
+     {
+      "name": "Stella - Unlimited",
+      "price": "$9.99"
+     },
+     {
+      "name": "Stella - Unlimited",
+      "price": "$19.99"
+     },
+     {
+      "name": "Stella - Unlimited",
+      "price": "$14.99"
+     },
+     {
+      "name": "Stella - Unlimited",
+      "price": "$12.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": false
+    },
+    "read": "2026-11-29"
+   },
+   "lastTry": {
+    "date": "2026-11-29",
+    "result": "read"
+   }
+  },
+  {
+   "slug": "soul",
+   "name": "Soul",
+   "appStoreId": 6463946050,
+   "why": "3,820 ratings; #1 for \"manifesting app\", #4 for \"manifest\" and \"manifestation\"",
+   "listing": {
+    "app": "Manifest & Affirmations - Soul",
+    "owner": "Matthew Leong",
+    "url": "https://apps.apple.com/us/app/manifest-affirmations-soul/id6463946050",
+    "ratings": 3823,
+    "tracks": [],
+    "purposes": [
+     "Analytics",
+     "App Functionality",
+     "Product Personalization"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "Soul Premium (annual)",
+      "price": "$29.99"
+     },
+     {
+      "name": "Soul Premium (monthly)",
+      "price": "$4.99"
+     },
+     {
+      "name": "Soul Premium (annual)",
+      "price": "$19.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": false
+    },
+    "read": "2026-11-29"
+   },
+   "lastTry": {
+    "date": "2026-11-29",
+    "result": "read"
+   }
+  },
+  {
+   "slug": "aya",
+   "name": "Aya",
+   "appStoreId": 6760195623,
+   "why": "3,224 ratings; #2 for \"manifestation\", #3 for \"manifest\"",
+   "listing": {
+    "app": "Aya: Manifest Your Dream Self",
+    "owner": "Lit Apps LLC (Mobile)",
+    "url": "https://apps.apple.com/us/app/aya-manifest-your-dream-self/id6760195623",
+    "ratings": 3224,
+    "tracks": [
+     "Purchases",
+     "Identifiers",
+     "Usage Data"
+    ],
+    "purposes": [
+     "Third-Party Advertising",
+     "Developer’s Advertising or Marketing",
+     "Analytics",
+     "Product Personalization",
+     "App Functionality"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "Aya Premium – Weekly",
+      "price": "$9.99"
+     },
+     {
+      "name": "Aya Premium – Monthly",
+      "price": "$29.95"
+     },
+     {
+      "name": "Aya Premium – Weekly 25% Off",
+      "price": "$7.49"
+     },
+     {
+      "name": "Unlock This Playlist",
+      "price": "$4.99"
+     },
+     {
+      "name": "3 Instant Episodes",
+      "price": "$4.99"
+     },
+     {
+      "name": "Unlock This Audio",
+      "price": "$1.99"
+     },
+     {
+      "name": "Aya Premium – Monthly",
+      "price": "$19.99"
+     },
+     {
+      "name": "15 Instant Episodes",
+      "price": "$19.99"
+     },
+     {
+      "name": "Aya Premium – Yearly",
+      "price": "$149.99"
+     },
+     {
+      "name": "Aya Weekly – 3 Day Trial",
+      "price": "$9.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": true
+    },
+    "read": "2026-11-29"
+   },
+   "lastTry": {
+    "date": "2026-11-29",
+    "result": "read"
+   }
+  },
+  {
+   "slug": "law-of-attraction-toolbox",
+   "name": "Law of Attraction Toolbox",
+   "appStoreId": 1287758917,
+   "why": "3,012 ratings; #2 for \"law of attraction\", #6 for \"manifesting app\"",
+   "listing": {
+    "app": "Law of Attraction Toolbox",
+    "owner": "Inspired Apps LLC",
+    "url": "https://apps.apple.com/us/app/law-of-attraction-toolbox/id1287758917",
+    "ratings": 3012,
+    "tracks": [],
+    "purposes": [
+     "Analytics",
+     "Product Personalization",
+     "App Functionality",
+     "Other Purposes"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "Pro Version Yearly",
+      "price": "$29.99"
+     },
+     {
+      "name": "Pro Version (Lifetime)",
+      "price": "$99.99"
+     },
+     {
+      "name": "Pro Version Weekly",
+      "price": "$4.99"
+     },
+     {
+      "name": "Pro Version Weekly",
+      "price": "$4.99"
+     },
+     {
+      "name": "Pro Version Monthly",
+      "price": "$12.99"
+     },
+     {
+      "name": "Pro Version Yearly",
+      "price": "$29.99"
+     },
+     {
+      "name": "Pro Version Yearly",
+      "price": "$29.99"
+     },
+     {
+      "name": "AI Assistant - Weekly ",
+      "price": "$2.99"
+     },
+     {
+      "name": "AI Assistant - Yearly",
+      "price": "$19.99"
+     },
+     {
+      "name": "Pro Version Monthly",
+      "price": "$12.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": false
+    },
+    "read": "2026-11-29"
+   },
+   "lastTry": {
+    "date": "2026-11-29",
+    "result": "read"
+   }
+  },
+  {
+   "slug": "manifest",
+   "name": "Manifest",
+   "appStoreId": 6463312362,
+   "why": "2,893 ratings; #2 for \"manifest\", #5 for \"manifestation\"",
+   "listing": {
+    "app": "Manifest",
+    "owner": "Transcend Labs Inc.",
+    "url": "https://apps.apple.com/us/app/manifest/id6463312362",
+    "ratings": 2893,
+    "tracks": [
+     "Usage Data"
+    ],
+    "purposes": [
+     "Developer’s Advertising or Marketing",
+     "Analytics",
+     "Product Personalization",
+     "App Functionality",
+     "Third-Party Advertising",
+     "Other Purposes"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "Manifest Premium - Annual",
+      "price": "$29.99"
+     },
+     {
+      "name": "Manifest Premium - Annual",
+      "price": "$19.99"
+     },
+     {
+      "name": "Manifest - Premium Unlimited",
+      "price": "$39.99"
+     },
+     {
+      "name": "Manifest Premium - Annual",
+      "price": "$44.99"
+     },
+     {
+      "name": "Manifest Premium - Annual",
+      "price": "$9.99"
+     },
+     {
+      "name": "Manifest Premium - Annual",
+      "price": "$59.99"
+     },
+     {
+      "name": "Manifest Premium - Weekly",
+      "price": "$7.99"
+     },
+     {
+      "name": "Manifest Premium - Weekly",
+      "price": "$4.99"
+     },
+     {
+      "name": "Manifest Premium - Annual",
+      "price": "$19.99"
+     },
+     {
+      "name": "Manifest Premium - Weekly",
+      "price": "$4.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": true
+    },
+    "read": "2026-11-29"
+   },
+   "lastTry": {
+    "date": "2026-11-29",
+    "result": "read"
+   }
+  }
+ ]
+}

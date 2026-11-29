@@ -19,7 +19,7 @@ const say = (key, lang = "en") => {
   return `<q>${t}</q>`;
 };
 const TOPICS = (lang) => ["calm", "confidence", "work", "people", "home", "begin"].map((k) => I18N[lang][`declaration.topic.${k}`]).join(", ");
-const NIGHTS = readdirSync(new URL("../../content/imagination-nights/en/", import.meta.url)).filter((f) => f.endsWith(".json")).length;
+export const NIGHTS = readdirSync(new URL("../../content/imagination-nights/en/", import.meta.url)).filter((f) => f.endsWith(".json")).length;
 if (NIGHTS < 10) throw new Error(`NAMED STOP [FEW_NIGHTS] only ${NIGHTS} Imagination Nights found`);
 
 const D = { published: "2026-11-21", updated: "2026-11-21", publishedText: "21 Nov 2026", updatedText: "21 Nov 2026" };
@@ -33,7 +33,7 @@ const CRISIS = `<p class="muted">Affirmations are not medical care. If worry is 
 const CRISIS_ES = `<p class="muted">Las afirmaciones no son atención médica. Si la preocupación no te deja vivir tus días, un médico o un consejero con licencia puede ayudarte. Si piensas en hacerte daño, llama o envía un mensaje al <a href="tel:988">988</a> (Línea de Prevención del Suicidio y Crisis, Estados Unidos; para español, marca 2 o envía AYUDA al 988).</p>`;
 
 // ---- The app, said once, at the end of each page.
-const FEAT = {
+export const FEAT = {
   en: {
     words: `<li><strong>Morning Word · Daily Declarations:</strong> one line to say out loud each morning, such as ${say("mindset.begin.1")} Free every day; a plan adds topics (${TOPICS("en")}).</li>`,
     nights: `<li><strong>Imagination Nights:</strong> ${NIGHTS} whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.</li>`,

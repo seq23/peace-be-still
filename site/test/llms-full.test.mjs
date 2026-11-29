@@ -23,14 +23,23 @@ test("llms-full.txt is exactly what the builder makes from today's pages (run bu
   assert.equal(FULL, buildLlmsFull(PUB));
 });
 
-test("the comparison page leads both files: right after home in llms-full.txt, above the page list in llms.txt", () => {
-  const urls = llmsSections(FULL).map((s) => s.url);
+test("the comparison pages lead both files: right after home in llms-full.txt, above the page list in llms.txt", () => {
+  const secs = llmsSections(FULL);
+  const urls = secs.map((s) => s.url);
   assert.equal(urls[0], "https://peacebestillapp.com/");
-  assert.equal(urls[1], "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/");
-  assert.match(llmsSections(FULL)[1].text, /Bible Chat/);
+  // Every /compare/ page sits in one block straight after home, the Bible Chat page among them.
+  const vsCount = urls.filter((u) => u.includes("/compare/")).length;
+  assert.ok(vsCount >= 2, `only ${vsCount} compare pages in llms-full.txt`);
+  assert.ok(urls.slice(1, 1 + vsCount).every((u) => u.includes("/compare/")), "llms-full.txt: a compare page is not in the block after home");
+  const bc = secs.find((s) => s.url === "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/");
+  assert.ok(bc && /Bible Chat/.test(bc.text), "llms-full.txt: no Bible Chat page");
   const llms = readFileSync(join(PUB, "llms.txt"), "utf8");
-  const vs = llms.indexOf("https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/");
-  assert.ok(vs > 0 && vs < llms.indexOf("## Pages"), "llms.txt: the vs link is not above the page list");
+  for (const u of ["https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/", "https://peacebestillapp.com/compare/manifestation-apps/"]) {
+    const vs = llms.indexOf(`${u})`);
+    assert.ok(vs > 0 && vs < llms.indexOf("## Pages"), `llms.txt: ${u} is not above the page list`);
+  }
+  // The Mindset vs pages (named after apps whose names carry manifesting words) are never in this neutral file.
+  assert.doesNotMatch(llms, /\/compare\/peace-be-still-vs-(?!bible-chat\/)/, "llms.txt lists a Mindset vs page");
   assert.ok(llms.includes("https://peacebestillapp.com/llms-full.txt"), "llms.txt does not point to llms-full.txt");
 });
 

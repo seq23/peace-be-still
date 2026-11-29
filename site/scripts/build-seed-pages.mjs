@@ -43,8 +43,9 @@ function render(p) {
   const index = t.index;
   const indexName = t.indexName;
   const og = p.og || t.og;
-  // A door's hub (the Mindset page) crumbs straight to home; question pages go through the index.
-  const crumbs = [["Peace Be Still", isLocal(p.lang) ? "/" : home], ...((isLocal(p.lang) && p.path === index) || p.hub ? [] : [[indexName, index]])];
+  // A door's hub (the Mindset page) crumbs straight to home; question pages go through the index; a page
+  // with a parent ([name, path], the Mindset vs pages) goes through that parent instead.
+  const crumbs = [["Peace Be Still", isLocal(p.lang) ? "/" : home], ...(p.parent ? [p.parent] : (isLocal(p.lang) && p.path === index) || p.hub ? [] : [[indexName, index]])];
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -197,7 +198,7 @@ if (PAGES.length === 0) { console.error("NAMED STOP [NO_SEED_PAGES] content/ques
 }
 // Every {{stores.*}} token (the launch state, from store.json) is filled here, per page language.
 for (const p of PAGES) write(p.path, fillStores(render(p), p.lang));
-write("/questions/", fillStores(renderIndex("en", PAGES.filter((p) => p.lang === "en")), "en"));
+write("/questions/", fillStores(renderIndex("en", PAGES.filter((p) => p.lang === "en" && p.listed !== false)), "en"));
 write("/es/preguntas/", fillStores(renderIndex("es", PAGES.filter((p) => p.lang === "es")), "es"));
 // The two home pages (two equal doors), from site/content/home.mjs.
 writeFileSync(join(pub, "index.html"), homeHtml("en"));
@@ -223,8 +224,10 @@ for (const [f, html] of legal) writeFileSync(join(pub, f), html);
   const f = join(pub, "llms.txt");
   const s = readFileSync(f, "utf8");
   const item = (p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path}): ${p.indexNote || p.description}`;
-  const isCompare = (p) => p.path.startsWith("/compare/");
-  const list = PAGES.filter((p) => !isCompare(p)).map((p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path})`).join("\n");
+  // A page marked listed: false (a Mindset vs page, named after an app whose name may carry manifesting
+  // words) is reached from its own Mindset index, never from this neutral file or the neutral index.
+  const isCompare = (p) => p.path.startsWith("/compare/") && p.listed !== false;
+  const list = PAGES.filter((p) => !p.path.startsWith("/compare/")).map((p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path})`).join("\n");
   // The "vs" pages sit near the top, above the long page list, so an AI reader meets them first.
   const compare = PAGES.filter(isCompare).map(item).join("\n");
   const st = storeConfig();

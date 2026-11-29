@@ -10,6 +10,7 @@
 ## Compare
 <!-- compare:start -->
 - [Peace Be Still vs Bible Chat](https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/): Side by side, from each app's own pages: privacy, price and the free version.
+- [Imagination and affirmation apps compared](https://peacebestillapp.com/compare/manifestation-apps/): Peace Be Still side by side with 10 well-known apps, from each app's own App Store listing.
 <!-- compare:end -->
 - [Every page on this site as plain text (llms-full.txt)](https://peacebestillapp.com/llms-full.txt)
 

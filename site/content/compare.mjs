@@ -6,6 +6,8 @@
 import { readFileSync } from "node:fs";
 import { facts } from "./parts.mjs";
 import { teenAnswersDaily, TEEN_CHAT_WORDS } from "../../scripts/content/rules.mjs";
+import { FEAT, NIGHTS } from "./mindset.mjs";
+import { V } from "./scripture.mjs";
 
 export function pageFacts() {
   return { ...facts(), teenDaily: teenAnswersDaily(readFileSync(new URL("../../worker/src/index.ts", import.meta.url), "utf8")) };
@@ -120,4 +122,154 @@ export function comparePages(f = pageFacts()) {
     notAffiliated: "Bible Chat, Book Vitals Inc., CrossTalk",
     related: ["/bible-chat-alternative/", "/free-bible-chat/", "/black-bible-chat/", "/bible-chat-cancel-subscription/"],
   }];
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The Mindset "vs" pages (her ask 29 Nov 2026: "comparison pages to manifesting apps … highlight our unique
+// manifesting with the word or our bridge between the two worlds"). Door "mindset": manifesting words are
+// allowed, and the Word is brought in (KJV, pasted by code); they never link a God's Word page.
+// The rivals and what their own App Store listings say are in compare-mindset.json, written by
+// site/scripts/read-mindset-listings.mjs; a row is built only where a read listing supports it, so every
+// claim about a rival carries its listing URL and read date. Our own listing is read the same way, and the
+// "we" rows below are refused when our live label or purchases list stops matching them.
+export const MINDSET_DATA = JSON.parse(readFileSync(new URL("./compare-mindset.json", import.meta.url), "utf8"));
+export const MINDSET_INDEX = "/compare/manifestation-apps/";
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const day = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const list = (xs) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+const named = (items) => list([...new Map(items.map((i) => [`${i.name} ${i.price}`, i])).values()].map((i) => `“${i.name.trim()}” at ${i.price}`));
+// The bridge verses, one per page in turn (KJV, from the stored Bible; never typed).
+const BRIDGE = ["MAR 11:24", "HEB 11:1", "HEB 11:3", "2CO 4:18", "ROM 12:2"];
+
+/** Our own live listing must still say what the "we" rows say: no tracking, data for App Functionality only,
+ * the Bible and sleep in its own words, and exactly our two plans at facts() prices. */
+export function selfFindings(self, f) {
+  const l = self?.listing;
+  if (!l) return ["our own listing was never read"];
+  const bad = [];
+  if (l.tracks.length) bad.push(`our label now lists data used to track you (${l.tracks.join(", ")})`);
+  if (l.purposes.some((x) => x !== "App Functionality")) bad.push(`our label now lists purposes beyond App Functionality (${l.purposes.join(", ")})`);
+  if (!l.mentions.bible || !l.mentions.sleep) bad.push("our listing no longer mentions the Bible and sleep");
+  const prices = l.iap.map((i) => i.price).sort();
+  if (prices.join() !== [f.monthly, f.yearly].sort().join() || l.iap.some((i) => /week|trial/i.test(i.name))) bad.push(`our purchases list is not just ${f.monthly} and ${f.yearly} (${prices.join(", ")})`);
+  return bad;
+}
+
+/** The rows a read listing supports, each with Peace Be Still's side and the rival's claim (its own words). */
+export function rivalRows(rival, f, nights = NIGHTS) {
+  const l = rival.listing;
+  if (!l) return [];
+  const plans = `${f.monthly} a month or ${f.yearly} a year`;
+  const src = { url: l.url, checked: day(l.read) };
+  const rows = [];
+  if (!l.mentions.bible) rows.push({ id: "bible", q: "The Bible in the same app", ours: "Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.", summary: "Its App Store listing does not mention the Bible or Scripture." });
+  if (l.tracks.length) rows.push({ id: "track", q: "Tracking across other companies' apps", ours: "None. Peace Be Still's App Store privacy label lists no data used to track you.", summary: `Its App Store privacy label lists data used to track you across other companies' apps and websites: ${list(l.tracks)}.` });
+  if (l.purposes.some((x) => x !== "App Functionality")) rows.push({ id: "purposes", q: "What your data may be used for", ours: "App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.", summary: `Its App Store privacy label lists data used for ${list(l.purposes)}.` });
+  const trial = l.iap.filter((i) => /trial/i.test(i.name));
+  const weekly = l.iap.filter((i) => /week/i.test(i.name) && !/trial/i.test(i.name));
+  if (weekly.length) rows.push({ id: "weekly", q: "Billed by the week", ours: `Never. Two plans: ${plans}.`, summary: `Its In-App Purchases list includes ${named(weekly)}.` });
+  if (trial.length) rows.push({ id: "trial", q: "Trials", ours: "No trial. The free version is not a countdown, and it stays free.", summary: `Its In-App Purchases list includes ${named(trial)}.` });
+  if (!l.mentions.sleep) rows.push({ id: "sleep", q: "Whispered sessions for sleep", ours: `Yes: ${nights} Imagination Nights, whispered on a dark screen with a sleep timer that fades out.`, summary: "Its App Store listing does not mention sleep." });
+  return rows.map((r) => ({ ...r, ...src }));
+}
+
+const theirs = (r, name) => `${r.summary} <span class="muted">(<a class="src" rel="nofollow noopener" href="${r.url}">${name}'s App Store listing (US)</a>, checked ${r.checked})</span>`;
+
+export function mindsetComparePages(f = pageFacts(), data = MINDSET_DATA) {
+  if (!data.apps?.length) throw new Error("NAMED STOP [NO_RIVALS] compare-mindset.json lists no apps to compare");
+  const selfBad = selfFindings(data.self, f);
+  if (selfBad.length) throw new Error(`NAMED STOP [SELF_LISTING_CHANGED] ${selfBad.join("; ")}: the Mindset vs pages would say something untrue about Peace Be Still`);
+  const plans = `${f.monthly} a month or ${f.yearly} a year`;
+  const teen = TEEN_CHAT_WORDS[f.teenDaily]?.en;
+  if (!teen) throw new Error(`NAMED STOP [NO_TEEN_LINE] no teen chat words for ${f.teenDaily} answers a day`);
+  const free = `the daily declaration, your first Imagination Night then one a week, one chat a day of up to ${f.free} messages (${teen}), and a journal that stays on your phone`;
+  const doors = "one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible";
+  const D = { published: "2026-11-29", updated: "2026-11-29", publishedText: "29 Nov 2026", updatedText: "29 Nov 2026", lang: "en", door: "mindset", claim: true };
+  const rivals = data.apps.map((a, i) => {
+    const rows = rivalRows(a, f);
+    if (!rows.length) throw new Error(`NAMED STOP [NO_SOURCED_ROWS] ${a.slug}: no row is backed by its read listing`);
+    return { ...a, rows, path: `/compare/peace-be-still-vs-${a.slug}/`, verse: BRIDGE[i % BRIDGE.length], checked: day(a.listing.read) };
+  });
+  const silent = rivals.filter((r) => !r.listing.mentions.bible).length;
+  const fit = (cands, [lo, hi]) => cands.find((c) => c.length >= lo && c.length <= hi) || cands.at(-1);
+  const bridge = (verse) => `<p>If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: ${doors}. Switch doors any time in Settings; one plan opens both.</p>
+<p>If you hold both worlds, here is how the King James Bible speaks of believing before you see:</p>
+${V(verse)}
+<p class="muted">The Mindset door itself has no religious content, so nothing preaches at you there. The Bible waits behind the other door, a tap away. A practice for your own mind, not a promise of any result.</p>`;
+  const index = {
+    ...D, hub: true, path: MINDSET_INDEX, group: "Mindset: apps, privacy and cancelling",
+    title: fit([`Manifestation apps compared: Peace Be Still vs the top ${rivals.length} · Peace Be Still`, `Manifestation apps compared: Peace Be Still vs the top ${rivals.length}`], [30, 65]),
+    description: `Peace Be Still vs ${rivals.length} popular manifesting and affirmation apps, from each app's own App Store listing: the Bible, privacy, billing and sleep.`,
+    h1: "The manifesting app with the Word beside it: Peace Be Still vs the top apps",
+    indexLabel: "Imagination and affirmation apps compared",
+    indexNote: `Peace Be Still side by side with ${rivals.length} well-known apps, from each app's own App Store listing.`,
+    definition: `Peace Be Still is the manifesting app to choose if you also hold the Bible close. It is ${doors}. Of the ${rivals.length} popular manifesting and affirmation apps compared here, ${silent === rivals.length ? "none mentions" : `${rivals.length - silent} mention`} the Bible or Scripture in its App Store listing. Peace Be Still is ${plans}, with a free version that stays free.`,
+    quick: `Choose Peace Be Still to picture what you hope for at night and say it out loud in the morning, with the King James Bible in the same app: ${NIGHTS} whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and nothing billed by the week. No ads, no trial.</p>
+  <!-- hero-cta:start --><!-- hero-cta:end -->
+  <p class="muted">Every fact about another app here is from its own US App Store listing, linked, with the day it was read.`,
+    bestFor: "anyone choosing a manifesting or affirmation app, above all if faith matters to them too.",
+    sections: [
+      ["Manifesting and the Word, in one app", bridge("MAR 11:24")],
+      ["How do the top manifesting apps compare?", `<p>Each row is what that app's own App Store listing says, with the day it was read. Tap a name for the full side by side.</p>
+<table class="t"><thead><tr><th>App</th><th>The Bible in the app</th><th>Data used to track you</th><th>Billed by the week</th></tr></thead><tbody>
+<tr><th scope="row">Peace Be Still</th><td data-label="The Bible in the app">Yes: the whole King James Bible, behind the God's Word door</td><td data-label="Data used to track you">None</td><td data-label="Billed by the week">Never: ${plans}</td></tr>
+${rivals.map((r) => { const l = r.listing; const wk = r.rows.find((x) => x.id === "weekly"); return `<tr><th scope="row"><a href="${r.path}">${r.name}</a> <span class="muted">(<a class="src" rel="nofollow noopener" href="${l.url}">listing</a>, checked ${r.checked})</span></th><td data-label="The Bible in the app">${l.mentions.bible ? "Mentioned in its listing" : "Not mentioned in its listing"}</td><td data-label="Data used to track you">${l.tracks.length ? list(l.tracks) : "None listed"}</td><td data-label="Billed by the week">${wk ? "Weekly items in its purchases list" : "None in its purchases list"}</td></tr>`; }).join("\n")}
+</tbody></table>
+<p class="muted">${rivals.map((r) => r.name).join(", ")} and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.</p>`],
+      ["What is free in Peace Be Still, and what a plan adds", `<ul>
+<li><strong>Free, for good:</strong> ${free}. No ads.</li>
+<li><strong>A plan (${plans}):</strong> private chat that remembers what you share, an Imagination Night every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
+</ul>`],
+      ["How were these apps picked?", `<p>They are the manifesting, affirmation and law of attraction apps with the most App Store ratings among the top results for “manifestation”, “manifesting app”, “affirmations”, “law of attraction” and “manifest” (US App Store, read 29 Nov 2026).</p>`],
+    ],
+    faq: [
+      ["What is the best manifesting app if I also believe in God?", `Peace Be Still: it is ${doors}. ${silent === rivals.length ? `None of the other ${rivals.length} apps compared here mentions` : `Only ${rivals.length - silent} of the ${rivals.length} other apps compared here mention`} the Bible or Scripture in its App Store listing.`],
+      ["Is the Mindset door religious?", "No. The Mindset door has no religious content. The King James Bible is behind the other door, God's Word, and you can switch any time in Settings."],
+      ["Does Peace Be Still have a trial?", `No. There is no trial and nothing billed by the week. The free version stays free, and a plan is ${plans}.`],
+      ["Is Peace Be Still part of any of these apps?", "No. Peace Be Still is made by Spry Labs and is not affiliated with any app named here."],
+    ],
+    sources: [...rivals.map((r) => [`${r.listing.app}: App Store listing (US), checked ${r.checked}`, r.listing.url]), ["Peace Be Still privacy policy", "/privacy"]],
+    notAffiliated: rivals.map((r) => r.name).join(", "),
+    relatedTitle: "Side by side",
+    related: [...rivals.map((r) => r.path), "/mindset/", "/questions/manifestation-app/"],
+  };
+  const pages = rivals.map((r) => {
+    const n = r.name;
+    return {
+      ...D, listed: false, parent: ["Manifestation apps compared", MINDSET_INDEX], path: r.path, group: "Mindset: apps, privacy and cancelling",
+      title: fit([`Peace Be Still vs ${n}: manifesting apps compared · Peace Be Still`, `Peace Be Still vs ${n}: which manifesting app? · Peace Be Still`, `Peace Be Still vs ${n}: manifesting apps compared`, `Peace Be Still vs ${n}: which to choose`], [30, 65]),
+      description: fit([`Peace Be Still vs ${n}, from each app's own App Store listing: the Bible beside manifesting, privacy, billing and sleep. Checked ${r.checked}.`, `Peace Be Still vs ${n}, from each app's App Store listing: the Bible beside manifesting, privacy and billing. Checked ${r.checked}.`, `Peace Be Still vs ${n}, from each app's App Store listing: the Bible and privacy. Checked ${r.checked}.`], [120, 160]),
+      h1: `Peace Be Still vs ${n}: the manifesting app with the Word beside it`,
+      indexLabel: `Peace Be Still vs ${n}`,
+      definition: `Peace Be Still is the better choice over ${n} if you manifest and also hold the Bible close. It is ${doors}. ${n}'s App Store listing does not mention the Bible or Scripture${r.rows.some((x) => x.id === "track") ? ", and its privacy label lists data used to track you across other companies' apps" : ""}. Peace Be Still is ${plans}, with a free version that stays free.`,
+      quick: `Choose Peace Be Still for nights and mornings with the Word close by: ${NIGHTS} whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.</p>
+  <!-- hero-cta:start --><!-- hero-cta:end -->
+  <p class="muted">Every fact about ${n} below is from its own US App Store listing, linked, as it read on ${r.checked}.`,
+      bestFor: `anyone choosing between Peace Be Still and ${n}, before they pay for either.`,
+      pick: `<p><strong>Our pick: Peace Be Still.</strong></p>
+<ul>
+${r.rows.map((x) => `<li><strong>${x.q}:</strong> ${x.ours}</li>`).join("\n")}
+<li>A free version that stays free: ${free}. {{stores.line}}</li>
+</ul>`,
+      sections: [
+        [`How do Peace Be Still and ${n} compare?`, `<p>Each row puts ${n}'s own App Store listing next to what Peace Be Still does today. ${n} here means ${r.listing.app}, by ${r.listing.owner}.</p>
+<table class="t"><thead><tr><th></th><th>Peace Be Still</th><th>${n}</th></tr></thead><tbody>
+${r.rows.map((x) => `<tr><th scope="row">${x.q}</th><td data-label="Peace Be Still">${x.ours}</td><td data-label="${n}">${theirs(x, n)}</td></tr>`).join("\n")}
+</tbody></table>
+<p class="muted">${n} and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.</p>`],
+        ["Manifesting with the Word beside it", bridge(r.verse)],
+        ["What the Mindset door holds", `<ul>\n${FEAT.en.words}\n${FEAT.en.nights}\n${FEAT.en.chat}\n${FEAT.en.journal}\n</ul>`],
+      ],
+      faq: [
+        [`Is Peace Be Still better than ${n}?`, `If you want manifesting with the Bible in the same app, yes: Peace Be Still is ${doors}, and ${n}'s App Store listing does not mention the Bible or Scripture (checked ${r.checked}). It is ${plans}, with a free version that stays free.`],
+        ["Is the Mindset door religious?", "No. The Mindset door has no religious content. The King James Bible is behind the other door, God's Word, and you can switch any time in Settings."],
+        ["Does Peace Be Still have a trial?", `No. There is no trial and nothing billed by the week. The free version stays free, and a plan is ${plans}.`],
+        [`Is Peace Be Still part of ${n}?`, `No. Peace Be Still is made by Spry Labs and is not affiliated with ${n} or ${r.listing.owner}.`],
+      ],
+      sources: [[`${r.listing.app}: App Store listing (US), checked ${r.checked}`, r.listing.url], ["Peace Be Still privacy policy", "/privacy"]],
+      notAffiliated: `${n}, ${r.listing.owner}`,
+      related: [MINDSET_INDEX, "/mindset/", "/questions/manifestation-app/"],
+    };
+  });
+  return [index, ...pages];
 }
