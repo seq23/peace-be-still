@@ -10,6 +10,7 @@ import { storeCtaHtml, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSam
 import { applyCta } from "./apply-cta.mjs";
 import { legalPages } from "../content/legal.mjs";
 import { homeHtml } from "../content/home.mjs";
+import { countryPages } from "../content/countries.mjs";
 
 const pub = new URL("../public/", import.meta.url).pathname;
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
@@ -99,7 +100,7 @@ function render(p) {
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
-${headerHtml(p.lang, isLocal(p.lang) ? "/" : null)}
+${headerHtml(p.lang, isLocal(p.lang) ? "/" : null, p.door)}
 <main id="main" class="wrap article">
   <nav class="crumbs" aria-label="${t.crumbs}">${crumbs.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" › ")}</nav>
   <h1>${p.h1}</h1>
@@ -199,10 +200,13 @@ if (PAGES.length === 0) { console.error("NAMED STOP [NO_SEED_PAGES] content/ques
 // Every {{stores.*}} token (the launch state, from store.json) is filled here, per page language.
 for (const p of PAGES) write(p.path, fillStores(render(p), p.lang));
 write("/questions/", fillStores(renderIndex("en", PAGES.filter((p) => p.lang === "en" && p.listed !== false)), "en"));
-write("/es/preguntas/", fillStores(renderIndex("es", PAGES.filter((p) => p.lang === "es")), "es"));
+write("/es/preguntas/", fillStores(renderIndex("es", PAGES.filter((p) => p.lang === "es" && p.listed !== false)), "es"));
 // The two home pages (two equal doors), from site/content/home.mjs.
 writeFileSync(join(pub, "index.html"), homeHtml("en"));
 writeFileSync(join(pub, "es/index.html"), homeHtml("es"));
+// The country download pages (/kr/, /tw/, /hk/, /sg/ and their /en/ twins), from site/content/countries.mjs.
+const COUNTRY = countryPages();
+for (const [path, html] of COUNTRY) write(path, html);
 // Shared parts inside the hand-written pages, between markers.
 const STATIC = [["about.html", "en", "/about"], ["support.html", "en", "/support"], ["es/soporte.html", "es", "/es/soporte"], ["404.html", "en", "/404"]];
 let filled = 0;
@@ -241,4 +245,4 @@ for (const [f, html] of legal) writeFileSync(join(pub, f), html);
   writeFileSync(f, out);
 }
 const cta = applyCta();
-console.log(`OUTPUT build-seed-pages: ${PAGES.length} pages + 2 indexes + ${legal.length} legal pages; store CTA on ${cta} pages`);
+console.log(`OUTPUT build-seed-pages: ${PAGES.length} pages + ${COUNTRY.length} country pages + 2 indexes + ${legal.length} legal pages; store CTA on ${cta} pages`);

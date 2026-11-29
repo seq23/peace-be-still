@@ -156,4 +156,13 @@
 - [21-day fast](https://peacebestillapp.com/questions/21-day-fast/)
 - [Culto de fin de año](https://peacebestillapp.com/es/preguntas/culto-de-fin-de-ano/)
 - [Ayuno de 21 días](https://peacebestillapp.com/es/preguntas/ayuno-de-21-dias/)
+- [Afirmaciones bíblicas](https://peacebestillapp.com/es/preguntas/afirmaciones-biblicas/)
+- [Afirmaciones cristianas](https://peacebestillapp.com/es/preguntas/afirmaciones-cristianas/)
+- [Declaraciones de fe](https://peacebestillapp.com/es/preguntas/declaraciones-de-fe/)
+- [성경 말씀 선포](https://peacebestillapp.com/ko/questions/bible-affirmations/)
+- [그리스도인의 매일 선포](https://peacebestillapp.com/ko/questions/christian-affirmations/)
+- [믿음의 선포](https://peacebestillapp.com/ko/questions/faith-declarations/)
+- [圣经宣告](https://peacebestillapp.com/zh/questions/bible-affirmations/)
+- [基督徒的每日宣告](https://peacebestillapp.com/zh/questions/christian-affirmations/)
+- [信心的宣告](https://peacebestillapp.com/zh/questions/faith-declarations/)
 <!-- pages:end -->

@@ -31,7 +31,8 @@ import { llmsSections } from "./build-llms-full.mjs";
 
 const root = new URL("../public/", import.meta.url).pathname;
 
-const teachers = /neville|abraham[- ]hicks/i;
+// Korean and Chinese names too (29 Nov 2026: the teacher pages are in four languages).
+const teachers = /neville|abraham[- ]hicks|네빌|고다드|에이브러햄|힉스|内维尔|戈达德|亚伯拉罕|希克斯|內維爾|戈達德|亞伯拉罕/i;
 const banned = [
   [/black\s+bible\s+stories/i, 'registered trademark "Black Bible Stories"'],
   [/speak\s+life/i, '"Speak Life" (live trademarks)'],
@@ -41,11 +42,11 @@ const banned = [
 
 ];
 const mindsetOnly = /law of assumption|living in the end|imagination nights/i;
-const manifesting = /\bmanifest(ing|ation|ations|s|ed)?\b|law of attraction/i;
+const manifesting = /\bmanifest(ing|ation|ations|s|ed)?\b|law of attraction|ley de (la )?atracción|\bmanifestaci[oó]n|끌어당김|현실화|가정의 법칙|显化|吸引力法则|假设法则|顯化|吸引力法則|假設法則/i;
 // (6) The launch claims, per store. Each live store's "not yet" words; then, once any store is live, the
 // words that say the whole app is not out (a bare "coming soon" that names no store left to come).
 const STORE_NAMES = { ios: "App Store", play: "Google Play" };
-const notYetFor = (n) => new RegExp(`coming soon to (?:the )?${n}|${n}: coming soon|muy pronto (?:a|al|en)(?: el)? ${n}|${n}: muy pronto|곧 ${n}|${n}에 나오기 전|即将上架 ${n}|还没有在 ${n}`, "i");
+const notYetFor = (n) => new RegExp(`coming soon to (?:the )?${n}|${n}: coming soon|muy pronto (?:a|al|en)(?: el)? ${n}|${n}: muy pronto|곧 ${n}|${n}에 나오기 전|即将上架 ${n}|还没有在 ${n}|即將在 ${n}|還沒有在 ${n}`, "i");
 const nowOnFor = (n) => new RegExp(`now on (?:the )?${n}|ya está en (?:el )?${n}|지금 (?:iPhone용 |Android용 )?${n}에(?:서)? (?:있어요|받으)|已在 (?:iPhone 的 |Android 的 )?${n}|\\bon the ${n} for`, "i");
 const NOT_OUT = /(?<!(?:App Store|Google Play): )\bcoming[- ]soon\b(?! to (?:the App Store|Google Play))|(?<!(?:App Store|Google Play): )muy pronto(?! (?:a|al|en)(?: el)? (?:App Store|Google Play))|not yet in any app store|\bnot out yet\b|no launch date|when the app is live|once the app is available|cuando la app esté disponible|todavía no está en ninguna tienda|앱 출시와 함께|앱이 나오면|앱이 올라가면|上架后|上架时|上架以后|working (?:hard )?to bring this/i;
 export function launchFindings(name, text, store) {
@@ -140,6 +141,12 @@ if (isMain && process.argv.includes("--self-test")) {
     ["b.html", '<meta name="pbs:door" content="mindset"><p>law of assumption: how to manifest, and the law of attraction</p><link rel="manifest" href="/site.webmanifest">'],
     ["g.html", '<meta name="pbs:door" content="faith"><p>Manifest your blessing.</p>'],
     ["t.html", '<meta name="pbs:door" content="faith"><p>Neville Goddard taught this.</p>'],
+    ["gk.html", '<meta name="pbs:door" content="faith"><p>끌어당김의 법칙으로 기도해요.</p>'],
+    ["gz.html", '<meta name="pbs:door" content="faith"><p>用祷告来显化。</p>'],
+    ["tk.html", '<meta name="pbs:door" content="faith"><p>네빌 고다드가 가르쳤어요.</p>'],
+    ["tz.html", '<meta name="pbs:door" content="faith"><p>内维尔·戈达德教过。</p>'],
+    ["gt.html", '<meta name="pbs:door" content="neutral"><p>用禱告來顯化。</p>'],
+    ["tt.html", '<meta name="pbs:door" content="neutral"><p>內維爾·戈達德教過。</p>'],
     ["h.txt", "- [Gratitude](https://peacebestillapp.com/questions/how-to-manifest/)\n- the law of attraction"],
     ["c.html", "<p>the law of assumption</p><script src=\"https://t.example/x.js\"></script>"],
     ["e.html", "<p>We guarantee sleep. Write to someone@peacebestillapp.com.</p>"],
@@ -159,9 +166,10 @@ if (isMain && process.argv.includes("--self-test")) {
     ["l8.html", '<script type="application/ld+json">{"downloadUrl":"https://apps.apple.com/us/app/other/id9"}</script>'],
     ["l9.html", "<table><tr><td>Rating shown</td><td>Not out yet</td></tr></table>"],
     ["l10.html", '<p>Get it: <a href="/api/go/app-store?ct=home">App Store</a></p>'],
+    ["l12.html", "<p>即將在 App Store 上架</p>"],
     ["l11.html", '<!-- cta:start --><a class="store-badge" href="https://apps.apple.com/us/app/x/id1?ct=home&mt=8"><img src="/brand/stores/app-store-en.svg"></a><!-- cta:end -->'],
   ], IOS);
-  const iosWant = ["l1.html: says App Store is not out yet", "l2.html: says the app is not out yet", "l3.html: says App Store is not out yet", "l4.html: says App Store is not out yet", "l5.html: says the app is not out yet", "l6.html: says the app is not out yet", "l7.html: says the app is on Google Play", "l8.html: a store link or badge outside the store CTA", "l9.html: says the app is not out yet", "l10.html: a store link or badge outside the store CTA (/api/go/app-store)", "l11.html: a store badge that skips the /api/go/ tap count"];
+  const iosWant = ["l12.html: says App Store is not out yet", "l1.html: says App Store is not out yet", "l2.html: says the app is not out yet", "l3.html: says App Store is not out yet", "l4.html: says App Store is not out yet", "l5.html: says the app is not out yet", "l6.html: says the app is not out yet", "l7.html: says the app is on Google Play", "l8.html: a store link or badge outside the store CTA", "l9.html: says the app is not out yet", "l10.html: a store link or badge outside the store CTA (/api/go/app-store)", "l11.html: a store badge that skips the /api/go/ tap count"];
   const playBad = check([["m1.html", "<p>Muy pronto en Google Play.</p>"], ["m2.html", "<p>已在 App Store 上架</p>"]], PLAY);
   const playWant = ["m1.html: says Google Play is not out yet", "m2.html: says the app is on App Store"];
   const missingStates = [...iosWant.filter((w) => !iosBad.some((f) => f.includes(w))), ...playWant.filter((w) => !playBad.some((f) => f.includes(w)))];
@@ -173,7 +181,7 @@ if (isMain && process.argv.includes("--self-test")) {
     ...check([["s2.html", '<p>Now on the App Store for iPhone. Coming soon to Google Play.</p><span class="store-soon">Google Play: coming soon</span><p>Ya está en el App Store para iPhone. Llega muy pronto a Google Play.</p><p>지금 App Store에 있어요. Google Play에는 곧 나와요.</p><script type="application/ld+json">{"downloadUrl":"https://apps.apple.com/us/app/x/id1"}</script><!-- cta:start --><a class="store-badge" href="/api/go/app-store?ct=home&amp;ppid=p-1"><img src="/brand/stores/app-store-en.svg"></a><!-- cta:end -->']], IOS),
   ];
   if (statesClean.length) { console.error(`check-site --self-test: flagged a true launch line: ${statesClean.join("; ")}`); process.exit(1); }
-  const want = ["registered trademark", "a faith page links a mindset page", "a form (sign-ups are closed", "a store link or badge outside the store CTA", "available now", "mindset-practice words on a neutral page", "a script other than JSON-LD", "e.html: outcome or health promise", "e.html: an email address", "g.html: manifesting words on a faith page", "t.html: law-of-attraction teacher names on a faith page", "h.txt: manifesting words on a neutral page (law of attraction)", "p.html: a store link or badge outside the store CTA", "q.html: says the app is on App Store"];
+  const want = ["gk.html: manifesting words on a faith page", "gz.html: manifesting words on a faith page", "gt.html: manifesting words on a neutral page", "tt.html: law-of-attraction teacher names on a neutral page", "tk.html: law-of-attraction teacher names on a faith page", "tz.html: law-of-attraction teacher names on a faith page", "registered trademark", "a faith page links a mindset page", "a form (sign-ups are closed", "a store link or badge outside the store CTA", "available now", "mindset-practice words on a neutral page", "a script other than JSON-LD", "e.html: outcome or health promise", "e.html: an email address", "g.html: manifesting words on a faith page", "t.html: law-of-attraction teacher names on a faith page", "h.txt: manifesting words on a neutral page (law of attraction)", "p.html: a store link or badge outside the store CTA", "q.html: says the app is on App Store"];
   const missing = want.filter((w) => !bad.some((f) => f.includes(w)));
   if (missing.length) { console.error(`check-site --self-test: did not catch: ${missing.join("; ")}`); process.exit(1); }
   if (bad.some((f) => f.startsWith("b.html"))) { console.error("check-site --self-test: flagged a clean mindset page"); process.exit(1); }
