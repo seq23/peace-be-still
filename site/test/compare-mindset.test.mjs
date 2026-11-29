@@ -87,7 +87,7 @@ test("a listing page with no privacy label or purchases line is unread, never 'n
   assert.throws(() => parsePage(page(noPurpose)), /no purposes for DATA_LINKED_TO_YOU/);
   // And refresh turns a throw like that into couldn't read.
   const d = clone();
-  const half = async (u) => (u.includes("itunes.apple.com") ? { ok: true, json: async () => ({ results: [{ description: "x", trackName: "X", sellerName: "X", trackViewUrl: "https://apps.apple.com/us/app/x/id1" }] }) } : { ok: true, text: async () => page(noPurpose) });
+  const half = async (u) => (new URL(u).hostname === "itunes.apple.com" ? { ok: true, json: async () => ({ results: [{ description: "x", trackName: "X", sellerName: "X", trackViewUrl: "https://apps.apple.com/us/app/x/id1" }] }) } : { ok: true, text: async () => page(noPurpose) });
   await refresh(d, { get: half, today: "2027-01-05", pause: 0 });
   assert.equal(d.apps[0].lastTry.result, "couldn't read");
   assert.equal(d.apps[0].listing.read, MINDSET_DATA.apps[0].listing.read);
