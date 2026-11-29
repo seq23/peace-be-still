@@ -11,6 +11,7 @@ export type ChatRequest = {
   voice: Settings['voice'];
   language: Settings['language'];
   journey?: string;
+  scripture?: boolean;
   /** She agreed, once, that free chat goes to a free AI service that may keep what she types. Free chat needs it. */
   freeConsent?: boolean;
   /** A paid user accepted free chat (not private) for the rest of today, after her private messages. */
@@ -61,6 +62,7 @@ export function buildChatRequest(settings: Settings, conversation: string, messa
     // The screen language: chat answers in it, quoting that language's Bible (KJV, RV1909, 개역한글, 1919 和合本).
     language: settings.language,
     ...(settings.journey ? { journey: settings.journey } : {}),
+    ...(settings.door === 'mindset' && settings.scripture ? { scripture: true } : {}),
     ...(freeConsent ? { freeConsent: true } : {}),
     ...(overflowConsent ? { overflowConsent: true } : {}),
     ...(region && /^[A-Za-z]{2}$/.test(region) ? { region: region.toUpperCase() } : {}),
