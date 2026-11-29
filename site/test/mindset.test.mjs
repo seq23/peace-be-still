@@ -70,7 +70,7 @@ test("no Mindset page carries a faith word (title, description, body, CTA and fo
   assert.deepEqual(hits, []);
 });
 
-test("the Mindset vs pages bring in the Word only as stored King James verses, and say the Mindset door itself has none", () => {
+test("the Mindset vs and bridge pages bring in the Word only as stored King James verses, and sell Weave scripture in", () => {
   for (const rel of BRIDGE_PAGES) {
     assert.ok(rel.startsWith("compare/") || BRIDGE_Q.has(rel), `${rel}: a faith-word exemption outside /compare/ and the bridge pages`);
     const html = read(rel);
