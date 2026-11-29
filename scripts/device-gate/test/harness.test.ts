@@ -7,8 +7,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
-import { clear, elements, find, keyboard, tabBar, type AxNode } from '../ui';
-import { CHECKS, tr } from '../checks';
+import { tmpdir } from 'node:os';
+import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
+import { CHECKS, psalmShelfStuck, tr } from '../checks';
+import { AppFail, TestError, type Sim } from '../sim';
 import { decide, settle } from '../gate';
 import { GROUPS, join, lines, passed } from '../result.mjs';
 
@@ -53,6 +55,45 @@ test('a row under the tab bar, under the keyboard or off its scroll area is neve
   assert.equal(keyboard(gone), null);
   const link = clear(gone, { text: 'Write it myself' }, TABS);
   assert.equal(!link.ok && link.why, 'below');
+});
+
+// A Ui that reads the given screens in turn (the last one again and again) and records where it taps; no Simulator.
+function scripted(screens: AxNode[]) {
+  const ui = new Ui({ udid: 'none' } as unknown as Sim, pathJoin(tmpdir(), 'pbs-gate-test'), () => {});
+  const taps: string[] = [];
+  let k = 0;
+  ui.tree = () => elements(screens[Math.min(k++, screens.length - 1)]!);
+  ui.tapPoint = (x, y) => { taps.push(`${x},${y}`); };
+  Object.assign(ui, { settle: () => {}, swipe: () => {} });
+  return { ui, taps };
+}
+
+test('a row read while its screen is still coming in (no scroll area yet) is waited for, never a not-run at once', () => {
+  // Gate run 46233813842, member-never-sees-buy try 1: Settings was still sliding in, the read had no scroll area,
+  // and the tap gave up with "missing, and no scroll area to move it".
+  const sliding: AxNode = { type: 'Application', AXLabel: 'Peace Be Still', frame: f(0, 0, 402, 874), children: [{ type: 'Heading', AXLabel: 'More', frame: f(16, 74, 200, 40) }] };
+  const settings = phone([{ type: 'Button', AXLabel: 'A paid plan', frame: f(16, 190, 370, 48) }]);
+  const { ui, taps } = scripted([sliding, settings]);
+  ui.tap({ text: /^A paid plan/ });
+  assert.deepEqual(taps, ['201,214']);
+  // A row that never comes on a screen with nothing to scroll still ends as the harness's own error, not a tap.
+  assert.throws(() => scripted([sliding]).ui.tap({ text: /^A paid plan/ }), (e: unknown) => e instanceof TestError && /no scroll area/.test(e.message));
+});
+
+test('a Psalm Nights shelf with nothing to play: every night "Not ready yet" is the network (not-run); else the app fails', () => {
+  const row = (title: string, ready: boolean, y: number): AxNode => ready
+    ? { type: 'Button', AXLabel: `${title}, ›`, frame: f(16, y, 370, 60) }
+    : { type: 'Group', frame: f(16, y, 370, 60), children: [{ type: 'StaticText', AXLabel: title, frame: f(37, y, 328, 23) }, { type: 'StaticText', AXLabel: 'Not ready yet', frame: f(37, y + 26, 328, 20) }] };
+  const shelf = (rows: AxNode[]) => elements(phone(rows));
+  // Run 46233813842 try 1: the KJV readings and every whispered night said "Not ready yet" (TLS -1200 on every host).
+  const allOut = psalmShelfStuck(shelf([row('Psalm 1', false, 300), row('Psalm 23: The Lord Is My Shepherd', false, 400), row('Psalm 4: In Peace I Will Lie Down', false, 500)]));
+  assert.ok(allOut instanceof TestError, allOut.message);
+  // The list was read (one night plays) but only one: the app's fault, never hidden as the network.
+  const one = psalmShelfStuck(shelf([row('Psalm 1', false, 300), row('Psalm 23: The Lord Is My Shepherd', true, 400), row('Psalm 4: In Peace I Will Lie Down', false, 500)]));
+  assert.ok(one instanceof AppFail, one.message);
+  assert.match(one.message, /has 1 whispered nights to play/);
+  // No whispered night listed at all: the app's fault.
+  assert.ok(psalmShelfStuck(shelf([row('Psalm 1', false, 300)])) instanceof AppFail);
 });
 
 test('tries: a pass is a pass only with no app failure before it; not-run is never a pass', () => {

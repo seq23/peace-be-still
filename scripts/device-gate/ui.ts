@@ -134,7 +134,8 @@ export class Ui {
         if (words) { const p = center(words.box); this.tapPoint(p.x, p.y, 'close-keyboard'); }
         else if (view) this.swipe(view, -(view.y2 - view.y1) * 0.3);
         else throw new TestError(`${name(t)}: under the keyboard, and nothing to close it with`);
-      } else if (!view) throw new TestError(`${name(t)}: ${c.why}, and no scroll area to move it`);
+      } else if (!view && c.why === 'missing' && k < 3) this.settle(1500); // a screen mid-change can read with no scroll area yet
+      else if (!view) throw new TestError(`${name(t)}: ${c.why}, and no scroll area to move it`);
       else if (c.why === 'missing') this.swipe(view, (k < 4 ? 1 : -1) * (view.y2 - view.y1) * 0.6); // down four times, then up
       else {
         const bar = tabBar(els, this.tabs), kb = keyboard(els);

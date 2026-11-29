@@ -150,6 +150,9 @@ function buyYearly(c: Ctx) {
 }
 function openPaidScreen(c: Ctx) {
   goTab(c, 'en', 'more'); tap(c, button(t('more.settings')), 'Settings');
+  // Settings first, then its row: a tap read while More was still sliding out scrolled More looking for the row
+  // (gate run 46233813842, member-never-sees-buy try 1: "A paid plan": missing, and no scroll area to move it).
+  see(c, { text: t('settings.title'), type: /Heading/ }, 30_000, 'the Settings title'); // More's row "Settings" is a Button
   tap(c, starts(t('paid.title')), 'A paid plan');
   see(c, { text: t('paid.intro') }, 30_000, 'the price screen');
 }
@@ -206,8 +209,26 @@ function psalmRows(c: Ctx): El[] {
   goTab(c, 'en', 'nights'); past3am(c);
   see(c, { text: t('tabs.nights') }, 30_000, 'the Nights title');
   tap(c, starts(t('journey.psalmNights.name')), 'the Psalm Nights shelf');
-  const rows = c.ui.waitFor(els => { const r = els.filter(e => /Button/.test(e.type) && PSALM.test(e.text) && !e.text.includes(t('listen.notReady'))); return r.length >= 2 && r; }, 60_000, 'two playable whispered Psalm Nights')!;
+  const rows = c.ui.waitFor(els => { const r = els.filter(e => /Button/.test(e.type) && PSALM.test(e.text) && !e.text.includes(t('listen.notReady'))); return r.length >= 2 && r; }, 60_000, 'two playable whispered Psalm Nights', false);
+  if (!rows) throw psalmShelfStuck(c.ui.tree());
   step(c, `saw ${rows.length} playable psalm nights`); return rows;
+}
+/** Why the Psalm Nights shelf has no two nights to play. Every night "Not ready yet" is the audio list (the R2
+ *  manifest) not read: the phone's network, a not-run, never a pass (gate run 46233813842, purchase-buy-unlocks try 1:
+ *  TLS -1200 on every host in device.log). A shelf with the list read and fewer than two to play is the app's fault. */
+export function psalmShelfStuck(els: El[]): TestError | AppFail {
+  // A whispered night is "not ready" when its own row says so: "Not ready yet" after its title in tree order, before
+  // the next psalm's title (AXe lists a title twice, the row and its words: the same title is the same row).
+  const title = (e: El) => e.text.split(',')[0]!.trim();
+  const ownNotReady = (i: number) => {
+    for (const e of els.slice(i + 1)) { if (e.text === t('listen.notReady')) return true; if (/^Psalm \d+/.test(e.text) && title(e) !== title(els[i]!)) return false; }
+    return false;
+  };
+  const nights = [...new Set(els.filter(e => PSALM.test(e.text)).map(title))];
+  const named = nights.length, notReady = nights.filter(n => ownNotReady(els.findIndex(e => title(e) === n))).length;
+  if (named && notReady === named) return new TestError(`every Psalm Night says "${t('listen.notReady')}" after 60 s: the audio list did not load (the phone's network; see device.log)`);
+  const playable = new Set(els.filter(e => /Button/.test(e.type) && PSALM.test(e.text)).map(title)).size;
+  return new AppFail(`the Psalm Nights shelf has ${playable} whispered nights to play after 60 s, not 2 or more (${notReady} of ${named} say "${t('listen.notReady')}")`);
 }
 function openRow(c: Ctx, text: string) {
   tap(c, { text: new RegExp(`^${esc(text)}`), type: /Button/ }, `the night "${text}"`);
@@ -229,11 +250,11 @@ function playAndHearItMove(c: Ctx): string {
   step(c, 'the button now says Pause');
   const a = c.ui.waitFor(els => { const s = elapsed(els); return s !== null && s >= 1 ? { s } : null; }, 45_000, 'the time to leave 0:00', false);
   if (!a) throw new AppFail('the night "plays" (Pause is shown) but its time never left 0:00 in 45 s');
-  pause(8000);
-  const b = elapsed(c.ui.tree());
-  if (b === null || b - a.s < 4) throw new AppFail(`the night "plays" but its time moved ${b === null ? 'nowhere' : `${b - a.s} s`} in 8 s (from ${a.s} s)`);
-  step(c, `time moved from ${a.s} s to ${b} s`);
-  return `${a.s} s → ${b} s in 8 s`;
+  const t0 = Date.now(); pause(8000);
+  const b = elapsed(c.ui.tree()), took = Math.round((Date.now() - t0) / 1000); // the wall time between the two reads, not the pause
+  if (b === null || b - a.s < 4) throw new AppFail(`the night "plays" but its time moved ${b === null ? 'nowhere' : `${b - a.s} s`} in ${took} s (from ${a.s} s)`);
+  step(c, `time moved from ${a.s} s to ${b} s in ${took} s`);
+  return `${a.s} s → ${b} s in ${took} s`;
 }
 
 // ── chat ───────────────────────────────────────────────────────────────────────────────────────────────────────────
