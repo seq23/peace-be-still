@@ -8,6 +8,7 @@ import { facts } from "./parts.mjs";
 import { teenAnswersDaily, TEEN_CHAT_WORDS } from "../../scripts/content/rules.mjs";
 import { FEAT, NIGHTS } from "./mindset.mjs";
 import { V } from "./scripture.mjs";
+import { BRIDGE_PATHS } from "./bridge.mjs";
 
 export function pageFacts() {
   return { ...facts(), teenDaily: teenAnswersDaily(readFileSync(new URL("../../worker/src/index.ts", import.meta.url), "utf8")) };
@@ -195,7 +196,8 @@ export function mindsetComparePages(f = pageFacts(), data = MINDSET_DATA) {
   const bridge = (verse) => `<p>If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: ${doors}. Switch doors any time in Settings; one plan opens both.</p>
 <p>If you hold both worlds, here is how the King James Bible speaks of believing before you see:</p>
 ${V(verse)}
-<p class="muted">The Mindset door itself has no religious content, so nothing preaches at you there. The Bible waits behind the other door, a tap away. A practice for your own mind, not a promise of any result.</p>`;
+<p>On the Mindset door the Word is yours to bring in: turn on <strong>Weave scripture in</strong> and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.</p>
+<p class="muted">A practice for your own mind, not a promise of any result.</p>`;
   const index = {
     ...D, hub: true, path: MINDSET_INDEX, group: "Mindset: apps, privacy and cancelling",
     title: fit([`Manifestation apps compared: Peace Be Still vs the top ${rivals.length} · Peace Be Still`, `Manifestation apps compared: Peace Be Still vs the top ${rivals.length}`], [30, 65]),
@@ -224,14 +226,14 @@ ${rivals.map((r) => { const l = r.listing; const wk = r.rows.find((x) => x.id ==
     ],
     faq: [
       ["What is the best manifesting app if I also believe in God?", `Peace Be Still: it is ${doors}. ${silent === rivals.length ? `None of the other ${rivals.length} apps compared here mentions` : `Only ${rivals.length - silent} of the ${rivals.length} other apps compared here mention`} the Bible or Scripture in its App Store listing.`],
-      ["Is the Mindset door religious?", "No. The Mindset door has no religious content. The King James Bible is behind the other door, God's Word, and you can switch any time in Settings."],
+      ["Is the Mindset door religious?", "Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word."],
       ["Does Peace Be Still have a trial?", `No. There is no trial and nothing billed by the week. The free version stays free, and a plan is ${plans}.`],
       ["Is Peace Be Still part of any of these apps?", "No. Peace Be Still is made by Spry Labs and is not affiliated with any app named here."],
     ],
     sources: [...rivals.map((r) => [`${r.listing.app}: App Store listing (US), checked ${r.checked}`, r.listing.url]), ["Peace Be Still privacy policy", "/privacy"]],
     notAffiliated: rivals.map((r) => r.name).join(", "),
     relatedTitle: "Side by side",
-    related: [...rivals.map((r) => r.path), "/mindset/", "/questions/manifestation-app/"],
+    related: [...rivals.map((r) => r.path), ...BRIDGE_PATHS, "/mindset/", "/questions/manifestation-app/"],
   };
   const pages = rivals.map((r) => {
     const n = r.name;
@@ -262,7 +264,7 @@ ${r.rows.map((x) => `<tr><th scope="row">${x.q}</th><td data-label="Peace Be Sti
       ],
       faq: [
         [`Is Peace Be Still better than ${n}?`, `If you want manifesting with the Bible in the same app, yes: Peace Be Still is ${doors}, and ${n}'s App Store listing does not mention the Bible or Scripture (checked ${r.checked}). It is ${plans}, with a free version that stays free.`],
-        ["Is the Mindset door religious?", "No. The Mindset door has no religious content. The King James Bible is behind the other door, God's Word, and you can switch any time in Settings."],
+        ["Is the Mindset door religious?", "Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word."],
         ["Does Peace Be Still have a trial?", `No. There is no trial and nothing billed by the week. The free version stays free, and a plan is ${plans}.`],
         [`Is Peace Be Still part of ${n}?`, `No. Peace Be Still is made by Spry Labs and is not affiliated with ${n} or ${r.listing.owner}.`],
       ],

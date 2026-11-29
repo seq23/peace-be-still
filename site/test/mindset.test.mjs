@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
 import { MINDSET } from "../content/mindset.mjs";
+import { BRIDGE } from "../content/bridge.mjs";
 import { mindsetComparePages, MINDSET_DATA } from "../content/compare.mjs";
 import { appStoreHref, claimHtml, facts, storeConfig } from "../content/parts.mjs";
 
@@ -56,22 +57,26 @@ test("at least 24 English and 8 Spanish Mindset question pages are built (hard f
 // The Mindset vs pages (site/content/compare.mjs) are the one place a Mindset page brings in the Word, on
 // purpose (her ask 29 Nov 2026: "when on the new age side u can still bring in the word"): exactly those
 // pages, built from compare-mindset.json, and no other.
-const BRIDGE_PAGES = new Set(mindsetComparePages().map((p) => `${p.path.replace(/^\//, "")}index.html`));
+// Plus the manifesting-and-the-Bible pages (site/content/bridge.mjs, her ask 29 Nov 2026), and no other.
+const VS_PAGES = new Set(mindsetComparePages().map((p) => `${p.path.replace(/^\//, "")}index.html`));
+const BRIDGE_Q = new Set(BRIDGE.map((p) => `${p.path.replace(/^\//, "")}index.html`));
+const BRIDGE_PAGES = new Set([...VS_PAGES, ...BRIDGE_Q]);
 
 test("no Mindset page carries a faith word (title, description, body, CTA and footer), the Mindset vs pages aside", () => {
   assert.ok(mindsetBuilt.length >= 34, `only ${mindsetBuilt.length} Mindset pages read`);
-  assert.equal(BRIDGE_PAGES.size, MINDSET_DATA.apps.length + 1, "the vs pages are one per compared app plus their index");
+  assert.equal(VS_PAGES.size, MINDSET_DATA.apps.length + 1, "the vs pages are one per compared app plus their index");
+  assert.equal(BRIDGE_Q.size, 4, "the four manifesting-and-the-Bible pages");
   const hits = mindsetBuilt.filter((rel) => !BRIDGE_PAGES.has(rel)).map((rel) => [rel, seen(read(rel)).match(FAITH)?.[0]]).filter(([, w]) => w);
   assert.deepEqual(hits, []);
 });
 
 test("the Mindset vs pages bring in the Word only as stored King James verses, and say the Mindset door itself has none", () => {
   for (const rel of BRIDGE_PAGES) {
-    assert.ok(rel.startsWith("compare/"), `${rel}: a faith-word exemption outside /compare/`);
+    assert.ok(rel.startsWith("compare/") || BRIDGE_Q.has(rel), `${rel}: a faith-word exemption outside /compare/ and the bridge pages`);
     const html = read(rel);
     assert.equal(doorOf(html), "mindset", `${rel}: not a Mindset page`);
     assert.match(html, /<blockquote class="verse" data-ref="[1-3A-Z]{3} \d+:\d+(?:-\d+)?" data-tr="KJV">/, `${rel}: no stored KJV verse`);
-    assert.match(words(html), /The Mindset door itself has no religious content/, `${rel}: does not say the Mindset door has no religious content`);
+    assert.match(words(html), /Weave scripture in/, `${rel}: does not offer Weave scripture in, the bridge on the Mindset door`);
   }
 });
 

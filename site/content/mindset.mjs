@@ -1239,7 +1239,7 @@ const HUB_EN = {
   description: "The Mindset door in Peace Be Still: Morning Word daily declarations, Imagination Nights for sleep, and a calm chat that is private with a paid plan.",
   h1: "Mindset: daily words, calm nights, and a chat that is yours",
   indexLabel: "Mindset: what is inside the second door", indexNote: "Morning Word, Imagination Nights and the Mindset chat.",
-  definition: "Mindset is one of the two doors in Peace Be Still, for calm words in the morning and imagination at night, with no religious content. It has three parts: Morning Word · Daily Declarations, Imagination Nights, and a Mindset chat.",
+  definition: "Mindset is one of the two doors in Peace Be Still, for calm words in the morning and imagination at night, with no religious content unless you choose to add it. It has three parts: Morning Word · Daily Declarations, Imagination Nights, and a Mindset chat.",
   quick: `Morning Word gives you one line to say out loud each morning. Imagination Nights are ${NIGHTS} whispered sleep sessions built around a scene. The chat talks things through calmly; with a paid plan it is private.`,
   bestFor: "people who want affirmations, visualization and a private place to think, in one calm app.",
   sections: [
@@ -1256,7 +1256,7 @@ const HUB_EN = {
 </ul>`],
   ],
   faq: [
-    ["Is the Mindset door religious?", "No. The Mindset door has no religious content. It is daily declarations, imagination at night and a calm chat."],
+    ["Is the Mindset door religious?", "Only if you choose. It has no religious content unless you turn it on in Settings. It is daily declarations, imagination at night and a calm chat."],
     ["Is the Mindset chat private?", `With a paid plan, yes: private for the first ${F.paid} messages each day and never used to train AI; after that, chat keeps going, just not private. Free chat uses a free AI service that may keep what you type, and the app asks before your first one.`],
     ["Is the chat a therapist?", "No. It is AI, it says so on every answer, and it is not a counselor or a person. If you mention self-harm, it shows the 988 Lifeline straight away."],
     ["Can teenagers use it?", "Chat is for ages 13 and up. Under 13, the app sends no chat to our service."],
@@ -1270,7 +1270,7 @@ const HUB_ES = {
   description: "La puerta de Mentalidad de Peace Be Still: declaraciones diarias Morning Word, Imagination Nights para dormir y un chat tranquilo, privado con un plan de pago.",
   h1: "Mentalidad: palabras para el día, noches tranquilas y un chat tuyo",
   indexLabel: "Mentalidad: qué trae la segunda puerta", indexNote: "Morning Word, Imagination Nights y el chat de Mentalidad.",
-  definition: "Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso. Tiene tres partes: Morning Word · Daily Declarations, Imagination Nights y un chat de Mentalidad, todo en español.",
+  definition: "Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo. Tiene tres partes: Morning Word · Daily Declarations, Imagination Nights y un chat de Mentalidad, todo en español.",
   quick: `Morning Word te da una frase para decir en voz alta cada mañana. Imagination Nights son ${NIGHTS} sesiones susurradas para dormir alrededor de una escena. El chat conversa contigo con calma; con un plan de pago es privado.`,
   bestFor: "quien quiere afirmaciones, visualización y un lugar privado para pensar, en una sola app tranquila.",
   sections: [
@@ -1287,7 +1287,7 @@ const HUB_ES = {
 </ul>`],
   ],
   faq: [
-    ["¿La puerta de Mentalidad es religiosa?", "No. No tiene contenido religioso: son declaraciones diarias, imaginación en la noche y un chat tranquilo."],
+    ["¿La puerta de Mentalidad es religiosa?", "Solo si tú quieres. No tiene contenido religioso salvo que lo actives en Ajustes. Son declaraciones diarias, imaginación en la noche y un chat tranquilo."],
     ["¿El chat de Mentalidad es privado?", `Con un plan de pago, sí: privado en los primeros ${F.paid} mensajes de cada día y nunca se usa para entrenar IA; después, el chat sigue, pero ya no es privado. El chat gratis usa un servicio de IA gratis que puede guardar lo que escribes, y la app pregunta antes del primero.`],
     ["¿El chat es un terapeuta?", "No. Es IA, lo dice en cada respuesta, y no es un consejero ni una persona."],
     ["¿Pueden usarlo adolescentes?", "El chat es para mayores de 13 años."],
