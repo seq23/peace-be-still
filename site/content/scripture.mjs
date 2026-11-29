@@ -11,7 +11,9 @@ import { verses, label, joinVerses } from "../../scripts/content/lib.mjs";
 // Chinese pages ("zh-Hans") quote the 1919 和合本 (神 edition) in Simplified, converted by OpenCC from the
 // 1919 text and stored in content/bible/cuvs_vpl.txt.gz (scripts/content/import-cuv.mjs). Citations read
 // "诗篇 4:8 · 和合本". Never the 1988 新标点和合本 or the 和合本修订版 (both administered by the Hong Kong Bible Society).
-const TR = { en: { code: "KJV", name: "KJV" }, es: { code: "RV1909", name: "RV 1909" }, ko: { code: "KRV", name: "개역한글" }, "zh-Hans": { code: "CUVS", name: "和合本" } };
+// Traditional pages ("zh-Hant", the Taiwan and Hong Kong landing pages) quote the same 1919 text as printed, in its
+// own Traditional characters (content/bible/cuv_vpl.txt.gz, code CUV). Citations read "詩篇 4:8 · 和合本".
+const TR = { en: { code: "KJV", name: "KJV" }, es: { code: "RV1909", name: "RV 1909" }, ko: { code: "KRV", name: "개역한글" }, "zh-Hans": { code: "CUVS", name: "和合本" }, "zh-Hant": { code: "CUV", name: "和合本" } };
 const tr = (lang) => TR[TR[lang] ? lang : "en"];
 
 // Standard Korean and Chinese (和合本, Simplified) Protestant book names, by file code (only the name, never
@@ -19,7 +21,8 @@ const tr = (lang) => TR[TR[lang] ? lang : "en"];
 const BOOKS = JSON.parse(readFileSync(new URL("../../content/bible/books.json", import.meta.url), "utf8"));
 export const BOOK_KO = Object.fromEntries(BOOKS.map((b) => [b.code, b.ko]));
 export const BOOK_ZH = Object.fromEntries(BOOKS.map((b) => [b.code, b["zh-Hans"]]));
-const NAMES = { ko: BOOK_KO, "zh-Hans": BOOK_ZH };
+export const BOOK_ZH_HANT = Object.fromEntries(BOOKS.map((b) => [b.code, b["zh-Hant"]]));
+const NAMES = { ko: BOOK_KO, "zh-Hans": BOOK_ZH, "zh-Hant": BOOK_ZH_HANT };
 
 // The stored text of a ref, verses joined by a space.
 export function text(ref, lang = "en") {

@@ -6,6 +6,25 @@
 
 export const GO = { ios: "/api/go/app-store", play: "/api/go/google-play" };
 
+// The country landing pages (site/content/countries.mjs, her ask 29 Nov 2026): each opens its own country's
+// store, in the page's language. A storefront key (sf) is "<country>-<page language>"; the App Store link swaps
+// the storefront in the listing path (apps.apple.com/kr/...), Google Play adds hl (the store's language) and gl
+// (the country). Only these keys exist: an sf typed into a request that is not one of them is dropped.
+export const STOREFRONTS = {
+  "kr-en": { cc: "kr", hl: "en", gl: "KR" }, "kr-ko": { cc: "kr", hl: "ko", gl: "KR" },
+  "tw-en": { cc: "tw", hl: "en", gl: "TW" }, "tw-zh": { cc: "tw", hl: "zh-TW", gl: "TW" },
+  "hk-en": { cc: "hk", hl: "en", gl: "HK" }, "hk-zh": { cc: "hk", hl: "zh-HK", gl: "HK" },
+  "sg-en": { cc: "sg", hl: "en", gl: "SG" }, "sg-zh": { cc: "sg", hl: "zh-CN", gl: "SG" },
+};
+const sfOf = (sf) => (Object.hasOwn(STOREFRONTS, sf) ? STOREFRONTS[sf] : null);
+/** The listing URL in a storefront: the App Store's country path segment, or Google Play's hl and gl. */
+function inStorefront(url, kind, sf) {
+  const f = sfOf(sf);
+  if (!f) return url;
+  if (kind === "ios") return url.replace(/^(https:\/\/apps\.apple\.com\/)[a-z]{2}\//, `$1${f.cc}/`);
+  return `${url}${url.includes("?") ? "&" : "?"}hl=${f.hl}&gl=${f.gl}`;
+}
+
 /** The listing URL with the page's campaign tags (Apple App Analytics reads pt + ct; Play reads the referrer's utm fields). */
 export function tagged(url, store, kind, source) {
   if (!source) return url;
@@ -44,16 +63,17 @@ export function playHref(store, page = "", door = "neutral") {
 }
 
 /** The exact listing a page's badge leads to (what /api/go/ redirects that badge to). */
-export function listingHref(kind, store, source = "", page = "", door = "neutral") {
+export function listingHref(kind, store, source = "", page = "", door = "neutral", sf = "") {
   const base = kind === "ios" ? appStoreHref(store, page, door) : playHref(store, page, door);
-  return base ? tagged(base, store, kind, source) : null;
+  return base ? tagged(inStorefront(base, kind, sf), store, kind, source) : null;
 }
 
 /** The same-origin href a page's badge carries: /api/go/<store> with the page's campaign and its custom page:
  *  the App Store's custom product page (ppid) or Google Play's custom store listing (listing), HTML-escaped. */
-export function goHref(kind, store, source = "", page = "", door = "neutral") {
+export function goHref(kind, store, source = "", page = "", door = "neutral", sf = "") {
   const q = new URLSearchParams();
   if (source) q.set("ct", source);
+  if (sfOf(sf)) q.set("sf", sf);
   const custom = customPage(store, page, door);
   if (kind === "ios" && custom?.ppid) q.set("ppid", custom.ppid);
   if (kind === "play" && custom?.play_listing) q.set("listing", custom.play_listing);
@@ -64,12 +84,13 @@ export function goHref(kind, store, source = "", page = "", door = "neutral") {
 /** Where /api/go/<store> sends a person: the store listing built only from store.json, with the campaign
  *  and custom page kept only when they are ours (a ct that is not one of our pages' campaign names in
  *  site/config/campaigns.json, or a ppid or Play listing not in store.json, is dropped: nothing typed into
- *  the request ever reaches the redirect target). null while that store has no URL. */
-export function storeTarget(kind, store, { ct = "", ppid = "", listing = "" } = {}, campaigns = []) {
+ *  the request ever reaches the redirect target; an sf that is not a STOREFRONTS key opens the default storefront).
+ *  null while that store has no URL. */
+export function storeTarget(kind, store, { ct = "", ppid = "", listing = "", sf = "" } = {}, campaigns = []) {
   const base = kind === "ios" ? store.app_store_url : kind === "play" ? store.play_url : null;
   if (!base) return null;
   const source = ct && campaigns.includes(ct) ? ct : "";
   const known = kind === "ios" && ppid && (store.custom_pages || []).some((c) => c.ppid === ppid) ? ppid : null;
   const play = kind === "play" && listing && (store.custom_pages || []).find((c) => c.play_listing && c.play_listing === listing)?.play_listing;
-  return tagged(kind === "ios" ? withPpid(base, known) : withListing(base, play || null), store, kind, source);
+  return tagged(inStorefront(kind === "ios" ? withPpid(base, known) : withListing(base, play || null), kind, sf), store, kind, source);
 }

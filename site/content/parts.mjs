@@ -41,16 +41,23 @@ const STORE_WORDS = {
     both: { tag: "que ya está en el App Store y en Google Play", short: "que ya está en el App Store y en Google Play", line: "Ya está en el App Store y en Google Play.", out: "Sí. Ya está en el App Store y en Google Play: toca un botón de tienda en esta página o busca “Peace Be Still”. No hay lista de espera.", heroB: "Ya está en el App Store y en Google Play", heroS: "Para iPhone y Android.", ld: "En el App Store y en Google Play.", eyebrow: "en el App Store y Google Play" },
   },
   ko: {
-    soon: { line: "곧 App Store에 나와요", out: "아직이에요. 곧 나와요. 앱이 올라가면 이 페이지 아래 버튼이 바로 App Store로 연결돼요.", intro: "아직 App Store에 나오기 전이에요. 앱이 나오면 바로 아래 기능을 쓰실 수 있어요." },
-    ios: { line: "지금 App Store에 있어요", out: "네. 지금 iPhone용 App Store에 있어요. 이 페이지 아래 App Store 버튼을 누르시거나 App Store에서 “Peace Be Still”을 검색해 주세요. Google Play에는 곧 나와요.", intro: "지금 iPhone용 App Store에서 받으실 수 있어요. 앱에는 아래 기능이 있어요." },
-    play: { line: "지금 Google Play에 있어요", out: "아직이에요. 지금은 Android용 Google Play에 있고, App Store에는 곧 나와요.", intro: "지금 Android용 Google Play에서 받으실 수 있어요. 앱에는 아래 기능이 있어요." },
-    both: { line: "App Store와 Google Play에 있어요", out: "네. App Store와 Google Play에 있어요. 이 페이지 아래 버튼을 누르시거나 “Peace Be Still”을 검색해 주세요.", intro: "App Store와 Google Play에서 받으실 수 있어요. 앱에는 아래 기능이 있어요." },
+    soon: { line: "곧 App Store에 나와요", out: "아직이에요. 곧 나와요. 앱이 올라가면 이 페이지 아래 버튼이 바로 App Store로 연결돼요.", intro: "아직 App Store에 나오기 전이에요. 앱이 나오면 바로 아래 기능을 쓰실 수 있어요.", heroB: "곧 App Store와 Google Play에 나와요", heroS: "아직 날짜는 없어요. 앱이 나오면 이 페이지가 바로 연결해 드려요." },
+    ios: { line: "지금 App Store에 있어요", out: "네. 지금 iPhone용 App Store에 있어요. 이 페이지 아래 App Store 버튼을 누르시거나 App Store에서 “Peace Be Still”을 검색해 주세요. Google Play에는 곧 나와요.", intro: "지금 iPhone용 App Store에서 받으실 수 있어요. 앱에는 아래 기능이 있어요.", heroB: "지금 iPhone용 App Store에 있어요", heroS: "Google Play에는 곧 나와요." },
+    play: { line: "지금 Google Play에 있어요", out: "아직이에요. 지금은 Android용 Google Play에 있고, App Store에는 곧 나와요.", intro: "지금 Android용 Google Play에서 받으실 수 있어요. 앱에는 아래 기능이 있어요.", heroB: "지금 Android용 Google Play에 있어요", heroS: "App Store에는 곧 나와요." },
+    both: { line: "App Store와 Google Play에 있어요", out: "네. App Store와 Google Play에 있어요. 이 페이지 아래 버튼을 누르시거나 “Peace Be Still”을 검색해 주세요.", intro: "App Store와 Google Play에서 받으실 수 있어요. 앱에는 아래 기능이 있어요.", heroB: "App Store와 Google Play에 있어요", heroS: "iPhone과 Android 모두 무료로 받을 수 있어요." },
   },
   "zh-Hans": {
-    soon: { line: "即将上架 App Store", out: "还不能。快了。上架以后，页面下方的按钮会直接链接到 App Store。", intro: "应用还没有在 App Store 上架。上架以后，可以用的是下面这些：" },
-    ios: { line: "已在 App Store 上架", out: "可以。应用已在 iPhone 的 App Store 上架：点页面下方的 App Store 按钮，或在 App Store 搜索“Peace Be Still”。Google Play 版即将推出。", intro: "应用已在 iPhone 的 App Store 上架，可以用的是下面这些：" },
-    play: { line: "已在 Google Play 上架", out: "还不能。现在可以在 Android 的 Google Play 下载，App Store 版即将推出。", intro: "应用已在 Android 的 Google Play 上架，可以用的是下面这些：" },
-    both: { line: "已在 App Store 和 Google Play 上架", out: "可以。应用已在 App Store 和 Google Play 上架：点页面下方的按钮，或搜索“Peace Be Still”。", intro: "应用已在 App Store 和 Google Play 上架，可以用的是下面这些：" },
+    soon: { line: "即将上架 App Store", out: "还不能。快了。上架以后，页面下方的按钮会直接链接到 App Store。", intro: "应用还没有在 App Store 上架。上架以后，可以用的是下面这些：", heroB: "即将上架 App Store 和 Google Play", heroS: "还没有日期。上架以后，这一页会直接链接过去。" },
+    ios: { line: "已在 App Store 上架", out: "可以。应用已在 iPhone 的 App Store 上架：点页面下方的 App Store 按钮，或在 App Store 搜索“Peace Be Still”。Google Play 版即将推出。", intro: "应用已在 iPhone 的 App Store 上架，可以用的是下面这些：", heroB: "已在 iPhone 的 App Store 上架", heroS: "Google Play 版即将推出。" },
+    play: { line: "已在 Google Play 上架", out: "还不能。现在可以在 Android 的 Google Play 下载，App Store 版即将推出。", intro: "应用已在 Android 的 Google Play 上架，可以用的是下面这些：", heroB: "已在 Android 的 Google Play 上架", heroS: "App Store 版即将推出。" },
+    both: { line: "已在 App Store 和 Google Play 上架", out: "可以。应用已在 App Store 和 Google Play 上架：点页面下方的按钮，或搜索“Peace Be Still”。", intro: "应用已在 App Store 和 Google Play 上架，可以用的是下面这些：", heroB: "已在 App Store 和 Google Play 上架", heroS: "iPhone 和 Android 都可以免费下载。" },
+  },
+  // Traditional Chinese (the Taiwan and Hong Kong pages, 29 Nov 2026): the same words in Traditional script.
+  "zh-Hant": {
+    soon: { line: "即將在 App Store 上架", out: "還不行，快了。上架以後，頁面下方的按鈕會直接連到 App Store。", intro: "還沒有在 App Store 上架。上架以後，可以用的是下面這些：", heroB: "即將在 App Store 和 Google Play 上架", heroS: "還沒有日期。上架以後，這一頁會直接連過去。" },
+    ios: { line: "已在 App Store 上架", out: "可以。已在 iPhone 的 App Store 上架：點這一頁的 App Store 按鈕，或在 App Store 搜尋「Peace Be Still」。Google Play 版即將推出。", intro: "已在 iPhone 的 App Store 上架，可以用的是下面這些：", heroB: "已在 iPhone 的 App Store 上架", heroS: "Google Play 版即將推出。" },
+    play: { line: "已在 Google Play 上架", out: "可以。已在 Android 的 Google Play 上架，App Store 版即將推出。", intro: "已在 Android 的 Google Play 上架，可以用的是下面這些：", heroB: "已在 Android 的 Google Play 上架", heroS: "App Store 版即將推出。" },
+    both: { line: "已在 App Store 和 Google Play 上架", out: "可以。已在 App Store 和 Google Play 上架：點這一頁的按鈕，或搜尋「Peace Be Still」。", intro: "已在 App Store 和 Google Play 上架，可以用的是下面這些：", heroB: "已在 App Store 和 Google Play 上架", heroS: "iPhone 和 Android 都可以免費下載。" },
   },
 };
 /** The launch-state words for one language and store state (see STORE_WORDS). */
@@ -110,8 +117,11 @@ export function privacyClaim(lang, kind = "bible") {
 const PLAN_PREFIX = { en: "With a paid plan", es: "Con un plan de pago" };
 /** Which claim a page carries: Mindset pages and the two-door home pages say it with no faith words. */
 const BOTH_DOORS = new Set(["index.html", "es/index.html"]);
+// The country landing pages (/kr/, /tw/, /hk/, /sg/ and their /en/ twins) carry both doors, as the home pages do.
+export const COUNTRY_PAGE = /^(?:kr|tw|hk|sg)\/(?:en\/)?(?:index\.html)?$/;
 export function claimKind(page = "", door = "neutral") {
-  return door === "mindset" || BOTH_DOORS.has(String(page).replace(/^\/+/, "")) ? "any" : "bible";
+  const p = String(page).replace(/^\/+/, "");
+  return door === "mindset" || BOTH_DOORS.has(p) || COUNTRY_PAGE.test(p) ? "any" : "bible";
 }
 /** The claim as the page lead (home hero, the Bible chat pages, the Mindset hub). */
 export function claimHtml(lang, kind = "bible") {
@@ -155,12 +165,12 @@ const CTA = {
     iosAlt: "Descárgalo en el App Store",
     playAlt: "Disponible en Google Play",
   },
-  // Korean pages (21 Nov 2026): the app itself is in English and Spanish, so the Korean CTA says so
-  // where people decide to download.
+  // Korean pages: since 1.0.1 (App Store and Google Play, 29 Nov 2026) the screens follow the phone's language,
+  // and the CTA says so where people decide to download.
   ko: {
     soonH: "App Store와 Google Play에서 Peace Be Still을 찾아 주세요",
     liveH: "Peace Be Still 받기",
-    p: "무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 광고도, 자동 결제로 넘어가는 무료 체험도 없어요. App Store의 최신 버전은 휴대폰 언어가 한국어이면 화면도 한국어로 나와요.",
+    p: "무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 광고도, 자동 결제로 넘어가는 무료 체험도 없어요. App Store와 Google Play의 최신 버전은 휴대폰 언어가 한국어이면 화면도 한국어로 나와요.",
     iosSoon: "곧 App Store에 나와요",
     playSoon: "곧 Google Play에 나와요",
     iosAlt: "App Store에서 다운로드",
@@ -170,23 +180,37 @@ const CTA = {
   "zh-Hans": {
     soonH: "请在 App Store 和 Google Play 搜索 Peace Be Still",
     liveH: "下载 Peace Be Still",
-    p: "免费下载，免费的部分一直免费。没有广告，也没有到期自动扣费的免费试用。App Store 上的最新版本，手机语言设为中文时，界面也是中文。",
+    p: "免费下载，免费的部分一直免费。没有广告，也没有到期自动扣费的免费试用。App Store 和 Google Play 上的最新版本，手机语言设为中文时，界面也是中文。",
     iosSoon: "即将上架 App Store",
     playSoon: "即将上架 Google Play",
     iosAlt: "在 App Store 下载",
     playAlt: "在 Google Play 下载",
   },
+  // Traditional Chinese (the Taiwan and Hong Kong pages, 29 Nov 2026).
+  "zh-Hant": {
+    soonH: "請在 App Store 和 Google Play 搜尋 Peace Be Still",
+    liveH: "下載 Peace Be Still",
+    p: "免費下載，免費的部分一直免費。沒有廣告，也沒有到期自動扣款的免費試用。App Store 和 Google Play 上的最新版本，手機語言設為中文時，介面也是中文。",
+    iosSoon: "即將在 App Store 上架",
+    playSoon: "即將在 Google Play 上架",
+    iosAlt: "從 App Store 下載",
+    playAlt: "在 Google Play 下載",
+  },
 };
 // The page languages the site renders: English, Spanish and (landing + question pages only) Korean and
 // Simplified Chinese.
 export const LANGS = ["en", "es", "ko", "zh-Hans"];
+// Every language a page can be written in: LANGS plus Traditional Chinese, which only the Taiwan and Hong Kong
+// landing pages use so far (site/content/countries.mjs; no Traditional question pages yet).
+export const PAGE_LANGS = [...LANGS, "zh-Hant"];
 // Apple's official "Download on the App Store" badge in the page's language (Apple Marketing Tools,
-// unaltered black badges: US-UK English, es-MX, zh-Hans (zh-cn) and ko-KR).
+// unaltered black badges: US-UK English, es-MX, zh-Hans (zh-cn), zh-Hant (zh-tw, the same artwork as zh-hk) and ko-KR).
 // [file, width at 40 px tall] (each badge's own viewBox; the localized artwork is not all the same width).
-const APP_STORE_BADGE = { en: ["/brand/stores/app-store-en.svg", 120], es: ["/brand/stores/app-store-es.svg", 120], ko: ["/brand/stores/app-store-ko.svg", 130], "zh-Hans": ["/brand/stores/app-store-zh-hans.svg", 109] };
+const APP_STORE_BADGE = { en: ["/brand/stores/app-store-en.svg", 120], es: ["/brand/stores/app-store-es.svg", 120], ko: ["/brand/stores/app-store-ko.svg", 130], "zh-Hans": ["/brand/stores/app-store-zh-hans.svg", 109], "zh-Hant": ["/brand/stores/app-store-zh-hant.svg", 109] };
+// A region-tagged page (the country pages: "ko-KR", "zh-Hant-TW", "en-SG") takes its language's words.
 export const langOf = (html) => {
-  const l = (String(html).match(/<html lang="([\w-]+)"/) || [])[1];
-  return LANGS.includes(l) ? l : "en";
+  const l = (String(html).match(/<html lang="([\w-]+)"/) || [])[1] || "";
+  return PAGE_LANGS.find((x) => l === x || l.startsWith(`${x}-`)) || "en";
 };
 // The store links themselves (listing URL, tags, custom product pages, the /api/go/ redirect) live in
 // store-links.mjs, shared with the Worker. appStoreHref is re-exported for the existing callers.
@@ -194,39 +218,40 @@ export { appStoreHref };
 
 // The badges (or "coming soon" lines), one per store, shared by the CTA box and the home hero.
 // liveOnly (the home hero): only the stores that are live; the hero note already names the other.
-function storeListHtml(t, lang, store, source, page, door, liveOnly = false) {
+function storeListHtml(t, lang, store, source, page, door, liveOnly = false, sf = "") {
   const [badge, bw] = APP_STORE_BADGE[lang] || APP_STORE_BADGE.en;
   const ios = store.app_store_url
-    ? `<a class="store-badge" href="${goHref("ios", store, source, page, door)}"><img src="${badge}" alt="${t.iosAlt}" width="${bw}" height="40"></a>`
+    ? `<a class="store-badge" href="${goHref("ios", store, source, page, door, sf)}"><img src="${badge}" alt="${t.iosAlt}" width="${bw}" height="40"></a>`
     : liveOnly ? "" : `<span class="store-soon">${t.iosSoon}</span>`;
   const play = store.play_url
-    ? `<a class="store-badge" href="${goHref("play", store, source, page, door)}"><img src="/brand/stores/google-play-${lang === "es" ? "es" : "en"}.png" alt="${t.playAlt}" width="135" height="52"></a>`
+    ? `<a class="store-badge" href="${goHref("play", store, source, page, door, sf)}"><img src="/brand/stores/google-play-${lang === "es" ? "es" : "en"}.png" alt="${t.playAlt}" width="135" height="52"></a>`
     : liveOnly ? "" : `<span class="store-soon">${t.playSoon}</span>`;
   return `<ul class="stores">
 ${[ios, play].filter(Boolean).map((x) => `      <li>${x}</li>`).join("\n")}
     </ul>`;
 }
-export function storeCtaHtml(lang, store = storeConfig(), source = "", page = "", door = "neutral") {
-  const t = CTA[LANGS.includes(lang) ? lang : "en"];
+// sf: the page's storefront (store-links.mjs STOREFRONTS; the country pages), so its badges open that country's store.
+export function storeCtaHtml(lang, store = storeConfig(), source = "", page = "", door = "neutral", sf = "") {
+  const t = CTA[PAGE_LANGS.includes(lang) ? lang : "en"];
   const h = store.app_store_url || store.play_url ? t.liveH : t.soonH;
   return `<!-- cta:start --><section class="wrap" id="get-the-app" aria-labelledby="cta-h">
   <div class="card cta-card">
     <h2 id="cta-h">${h}</h2>
     <p>${t.p}</p>${ctaClaimHtml(lang, claimKind(page, door))}
-    ${storeListHtml(t, lang, store, source, page, door)}
+    ${storeListHtml(t, lang, store, source, page, door, false, sf)}
   </div>
 </section><!-- cta:end -->`;
 }
 /** The home hero note (between <!-- hero-cta:start --> and <!-- hero-cta:end -->): before launch, the
  *  "coming soon" note; once a store is live, the same note with that store's badge, so the download sits
  *  above the fold. */
-export function storeHeroHtml(lang, store = storeConfig(), source = "", page = "", door = "neutral") {
-  const t = CTA[LANGS.includes(lang) ? lang : "en"], w = storeWords(lang, store);
+export function storeHeroHtml(lang, store = storeConfig(), source = "", page = "", door = "neutral", sf = "") {
+  const t = CTA[PAGE_LANGS.includes(lang) ? lang : "en"], w = storeWords(lang, store);
   const live = Boolean(store.app_store_url || store.play_url);
   return `<!-- hero-cta:start --><div class="soon${live ? " live" : ""}" role="note">
         <img src="/brand/pbs-mark-dark.svg" alt="" aria-hidden="true" width="44" height="44">
         <p><b>${w.heroB}</b><span>${w.heroS}</span></p>${live ? `
-        ${storeListHtml(t, lang, store, source, page, door, true)}` : ""}
+        ${storeListHtml(t, lang, store, source, page, door, true, sf)}` : ""}
       </div><!-- hero-cta:end -->`;
 }
 
@@ -238,24 +263,29 @@ const LOCAL = {
     legal: [["/about", "소개 (영문)"], ["/privacy", "개인정보 처리방침 (영문)"], ["/terms", "이용약관 (영문)"], ["/support", "도움말 (영문)"]] },
   "zh-Hans": { home: "/zh/", skip: "跳到正文", brand: "Peace Be Still 中文首页", foot: (d) => `Peace Be Still · Spry Labs 出品的应用 · ${d}更新`, nav: "页脚", homeName: "中文首页",
     legal: [["/about", "关于我们（英文）"], ["/privacy", "隐私政策（英文）"], ["/terms", "使用条款（英文）"], ["/support", "帮助（英文）"]] },
+  // No Traditional landing of its own yet: the brand goes to the two-door home and the footer has no home link.
+  "zh-Hant": { home: null, skip: "跳到正文", brand: "Peace Be Still", foot: (d) => `Peace Be Still · Spry Labs 出品的應用程式 · ${d}更新`, nav: "頁尾",
+    legal: [["/about", "關於我們（英文）"], ["/privacy", "隱私權政策（英文）"], ["/terms", "使用條款（英文）"], ["/support", "說明（英文）"]] },
 };
 export const isLocal = (lang) => Boolean(LOCAL[lang]);
 
 // door "mindset" on a Korean or Chinese page: the brand goes to the two-door home, never the faith landing.
-export function headerHtml(lang, altPath, door = "neutral") {
+// alt ([href, hreflang, label]): the language link, when the page's twin is not the default one (the country pages).
+export function headerHtml(lang, altPath, door = "neutral", alt = null) {
   const loc = LOCAL[lang];
+  const altLink = alt && `<a class="lang" href="${alt[0]}" hreflang="${alt[1]}" lang="${alt[1]}">${alt[2]}&nbsp;›</a>`;
   if (loc) return `<a class="skip" href="#main">${loc.skip}</a>
 <header class="wrap site-head">
-  <a class="brand" href="${door === "mindset" ? "/" : loc.home}" aria-label="${door === "mindset" ? "Peace Be Still" : loc.brand}">
+  <a class="brand" href="${door === "mindset" || !loc.home ? "/" : loc.home}" aria-label="${door === "mindset" || !loc.home ? "Peace Be Still" : loc.brand}">
     <picture>
       <source srcset="/brand/pbs-wordmark-dark.svg" media="(prefers-color-scheme: dark)">
       <img src="/brand/pbs-wordmark-light.svg" alt="Peace Be Still" width="225" height="36">
     </picture>
   </a>
-  <a class="lang" href="${altPath || "/"}" hreflang="en" lang="en">English ›</a>
+  ${altLink || `<a class="lang" href="${altPath || "/"}" hreflang="en" lang="en">English ›</a>`}
 </header>`;
   const es = lang === "es";
-  const alt = altPath || (es ? "/" : "/es/");
+  const altEs = altPath || (es ? "/" : "/es/");
   return `<a class="skip" href="#main">${es ? "Ir al contenido" : "Skip to the page"}</a>
 <header class="wrap site-head">
   <a class="brand" href="${es ? "/es/" : "/"}" aria-label="${es ? "Peace Be Still, inicio" : "Peace Be Still, home"}">
@@ -264,7 +294,7 @@ export function headerHtml(lang, altPath, door = "neutral") {
       <img src="/brand/pbs-wordmark-light.svg" alt="Peace Be Still" width="225" height="36">
     </picture>
   </a>
-  <a class="lang" href="${alt}" hreflang="${es ? "en" : "es"}" lang="${es ? "en" : "es"}">${es ? "English ›" : "Español ›"}</a>
+  ${altLink || `<a class="lang" href="${altEs}" hreflang="${es ? "en" : "es"}" lang="${es ? "en" : "es"}">${es ? "English ›" : "Español ›"}</a>`}
 </header>`;
 }
 
@@ -276,7 +306,7 @@ export function updatedText(updated, lang) {
   if (iso) [y, m, d] = [+iso[1], +iso[2], +iso[3]];
   else { const t = String(updated).match(/^(\d{1,2}) (\w{3}) (\d{4})$/); if (!t || !MONTHS.includes(t[2])) throw new Error(`NAMED STOP [BAD_UPDATED_DATE] ${updated}`); [y, m, d] = [+t[3], MONTHS.indexOf(t[2]) + 1, +t[1]]; }
   if (lang === "ko") return `${y}년 ${m}월 ${d}일`;
-  if (lang === "zh-Hans") return `${y}年${m}月${d}日`;
+  if (lang === "zh-Hans" || lang === "zh-Hant") return `${y}年${m}月${d}日`;
   const txt = `${d} ${MONTHS[m - 1]} ${y}`;
   return lang === "es" ? txt.replace(/ (\w{3}) /, (x, mo) => ` ${mo.toLowerCase()} `) : txt;
 }
@@ -290,7 +320,7 @@ export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral") {
   <div class="wrap">
     <span>${loc.foot(updatedText(updated, lang))}</span>
     <nav aria-label="${loc.nav}">
-${door === "mindset" ? "" : `      <a href="${loc.home}">${loc.homeName}</a>
+${door === "mindset" || !loc.home ? "" : `      <a href="${loc.home}">${loc.homeName}</a>
 `}${loc.legal.map(([h, n]) => `      <a href="${h}" hreflang="en">${n}</a>`).join("\n")}
       <a href="/" hreflang="en" lang="en">English</a>
     </nav>

@@ -9,6 +9,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { claimHtml, claimKind, storeCtaHtml, storeHeroHtml, langOf, sourceOf, storeConfig } from "../content/parts.mjs";
 
+export const storefrontOf = (html) => String(html).match(/<meta name="pbs:storefront" content="([a-z-]+)"/)?.[1] || "";
 export const doorOf = (html) => String(html).match(/<meta name="pbs:door" content="(\w+)"/)?.[1] || "neutral";
 
 const pub = new URL("../public/", import.meta.url).pathname;
@@ -25,9 +26,10 @@ export function applyCta() {
       if (!s.includes("<!-- cta:start -->")) continue;
       // The privacy lead (home hero, the Bible chat pages, the Mindset hub) comes from the same strings as
       // the app; Mindset pages and the two-door home pages carry it with no faith words.
-      const rel = p.slice(pub.length), door = doorOf(s);
-      const out = s.replace(/<!-- claim:start -->[\s\S]*?<!-- claim:end -->/g, `<!-- claim:start -->${claimHtml(langOf(s), claimKind(rel, door))}<!-- claim:end -->`).replace(/<!-- cta:start -->[\s\S]*?<!-- cta:end -->/g, storeCtaHtml(langOf(s), storeConfig(), sourceOf(rel), rel, door))
-        .replace(/<!-- hero-cta:start -->[\s\S]*?<!-- hero-cta:end -->/g, storeHeroHtml(langOf(s), storeConfig(), sourceOf(rel), rel, door));
+      // A country page (site/content/countries.mjs) names its storefront, so its badges open that country's store.
+      const rel = p.slice(pub.length), door = doorOf(s), sf = storefrontOf(s);
+      const out = s.replace(/<!-- claim:start -->[\s\S]*?<!-- claim:end -->/g, `<!-- claim:start -->${claimHtml(langOf(s), claimKind(rel, door))}<!-- claim:end -->`).replace(/<!-- cta:start -->[\s\S]*?<!-- cta:end -->/g, storeCtaHtml(langOf(s), storeConfig(), sourceOf(rel), rel, door, sf))
+        .replace(/<!-- hero-cta:start -->[\s\S]*?<!-- hero-cta:end -->/g, storeHeroHtml(langOf(s), storeConfig(), sourceOf(rel), rel, door, sf));
       if (out !== s) writeFileSync(p, out);
       campaigns.add(sourceOf(rel));
       n++;

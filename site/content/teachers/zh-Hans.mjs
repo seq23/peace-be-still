@@ -1,6 +1,6 @@
 // 简体中文。导师、方法和经文宣告页面的文字都在这里；结构（路径、经文、相关页面、应用功能）在 site/content/teachers.mjs。
 // {{V:REF}} 和 {{Q:REF}} 贴上存好的1919年和合本原文，{{HONEST}} 是下面那句说明。
-// 应用只写今天能做到的：App Store 的 1.0.1 起界面有中文，但想象之夜的语音目前只有英文和西班牙文。
+// 应用只写今天能做到的：App Store 和 Google Play 的 1.0.1 起界面有中文，但想象之夜的语音目前只有英文和西班牙文。
 import { CUV_SRC, CUV_SRC2 } from "../diaspora-zh.mjs";
 
 export const words = ({ F, NIGHTS, app, say, topics }) => {
@@ -12,7 +12,7 @@ export const words = ({ F, NIGHTS, app, say, topics }) => {
     price: PRICE,
     get: `<p><strong><a href="#get-the-app">在 App Store 或 Google Play 免费下载 Peace Be Still</a></strong>，今晚就可以试试：第一个${app("journey.imaginationNights.name")}免费。要说明的是，夜间音频目前只有英文和西班牙文。</p>`,
     feat: {
-      words: `<li><strong>Morning Word（早晨的一句话）：</strong>每天早上给你一句可以大声说出来的话，比如${say("mindset.begin.1")}App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（${topics}）。</li>`,
+      words: `<li><strong>Morning Word（早晨的一句话）：</strong>每天早上给你一句可以大声说出来的话，比如${say("mindset.begin.1")}App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（${topics}）。</li>`,
       nights: `<li><strong>${app("journey.imaginationNights.name")}（Imagination Nights）：</strong>${NIGHTS}个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。<strong>语音目前只有英文和西班牙文。</strong>第一晚免费，之后每周一个；订阅后每晚都能打开一个。</li>`,
       chat: `<li><strong>心态聊天：</strong>说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 ${F.free} 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天前 ${F.paid} 条消息是私密的，绝不会用来训练 AI。</li>`,
       journal: `<li><strong>只留在你手机上的日记：</strong>你写的内容不会传给 Peace Be Still（<a href="/privacy" hreflang="en">隐私政策，英文</a>）。</li>`,
@@ -26,8 +26,8 @@ export const words = ({ F, NIGHTS, app, say, topics }) => {
     bridge: `Peace Be Still 是一个有两扇门的应用：一扇是心态，晚上想象你盼望的，早上把它说出来；一扇是神的话，里面有全本圣经。在心态这扇门里，经文只在你愿意的时候才加进来：打开<strong>${app("journeys.scripture.title")}</strong>，早晨的一句话和聊天回答里就会加上一节圣经经文。`,
     faithApp: (lead) => ["每天早上，用 Peace Be Still 宣告", `<p>${lead}</p>
 <ul>
-<li><strong>${app("journey.morningWord.name")}（Morning Word）：</strong>每天早上一节经文和一句可以大声说出来的宣告；在 App Store 最新版本里，手机语言设为中文时用和合本，每天免费。</li>
-<li><strong>全本圣经</strong>，在手机上就能读（App Store 最新版本是和合本）。听经的朗读目前是英文（KJV）。</li>
+<li><strong>${app("journey.morningWord.name")}（Morning Word）：</strong>每天早上一节经文和一句可以大声说出来的宣告；在 App Store 和 Google Play 的最新版本里，手机语言设为中文时用和合本，每天免费。</li>
+<li><strong>全本圣经</strong>，在手机上就能读（App Store 和 Google Play 的最新版本是和合本）。听经的朗读目前是英文（KJV）。</li>
 <li><strong>圣经聊天：</strong>问一个问题，得到附经文的简短回答，每次都标明是 AI；免费是每天一次，最多 ${F.free} 条消息（13 至 17 岁每天可以得到一次回答）。</li>
 </ul>
 ${PRICE}
@@ -585,7 +585,7 @@ export const pages = {
     faq: [
       ["宣告合乎圣经吗？", "把圣经说的话大声说出来是合乎圣经的，诗篇里满是这样的话。圣经宣告不离开经文本身说的意思。"],
       ["早上说哪句圣经宣告好？", `诗篇118:24：{{Q:PSA 118:24}}`],
-      ["有圣经宣告的应用吗？", "Peace Be Still 的晨间话语（Morning Word）每天给你一句配经文的宣告，每天免费；在 App Store 最新版本里，手机语言设为中文时用和合本。在 App Store 和 Google Play 都有。"],
+      ["有圣经宣告的应用吗？", "Peace Be Still 的晨间话语（Morning Word）每天给你一句配经文的宣告，每天免费；在 App Store 和 Google Play 的最新版本里，手机语言设为中文时用和合本。在 App Store 和 Google Play 都有。"],
     ],
   },
   "christian-affirmations": {

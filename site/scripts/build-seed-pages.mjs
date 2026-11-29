@@ -10,6 +10,7 @@ import { storeCtaHtml, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSam
 import { applyCta } from "./apply-cta.mjs";
 import { legalPages } from "../content/legal.mjs";
 import { homeHtml } from "../content/home.mjs";
+import { countryPages } from "../content/countries.mjs";
 
 const pub = new URL("../public/", import.meta.url).pathname;
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
@@ -203,6 +204,9 @@ write("/es/preguntas/", fillStores(renderIndex("es", PAGES.filter((p) => p.lang 
 // The two home pages (two equal doors), from site/content/home.mjs.
 writeFileSync(join(pub, "index.html"), homeHtml("en"));
 writeFileSync(join(pub, "es/index.html"), homeHtml("es"));
+// The country download pages (/kr/, /tw/, /hk/, /sg/ and their /en/ twins), from site/content/countries.mjs.
+const COUNTRY = countryPages();
+for (const [path, html] of COUNTRY) write(path, html);
 // Shared parts inside the hand-written pages, between markers.
 const STATIC = [["about.html", "en", "/about"], ["support.html", "en", "/support"], ["es/soporte.html", "es", "/es/soporte"], ["404.html", "en", "/404"]];
 let filled = 0;
@@ -241,4 +245,4 @@ for (const [f, html] of legal) writeFileSync(join(pub, f), html);
   writeFileSync(f, out);
 }
 const cta = applyCta();
-console.log(`OUTPUT build-seed-pages: ${PAGES.length} pages + 2 indexes + ${legal.length} legal pages; store CTA on ${cta} pages`);
+console.log(`OUTPUT build-seed-pages: ${PAGES.length} pages + ${COUNTRY.length} country pages + 2 indexes + ${legal.length} legal pages; store CTA on ${cta} pages`);
