@@ -5,7 +5,7 @@ import { buildLibrary, keyScripture, MANIFEST, REPO } from '../src/player/build-
 import { createDimmer } from '../src/player/dimmer';
 import { createDownloads, type DownloadFiles } from '../src/player/downloads';
 import { asManifestRows, audioBaseUrl, createLiveLibrary, hasCallAndResponse, liveLibrary, NIGHT_JOURNEYS, onePerScript, readManifest, trackTitle, type Track } from '../src/player/library';
-import { createPlayer, FADE_MS, LOAD_WAIT_MS, type AudioOutput, type AudioStatus, type Store } from '../src/player/player';
+import { audioStatus, createPlayer, FADE_MS, LOAD_WAIT_MS, type AudioOutput, type AudioStatus, type Store } from '../src/player/player';
 
 const BASE = 'https://audio.test/';
 const PAID = { paid: true };
@@ -51,6 +51,8 @@ function fakeAudio({ autoLoad = true } = {}) {
     outsidePause() { audio.pause(); },
     outsidePlay() { audio.play(); },
     finish() { startedAt = null; emit(true); },
+    /** The native player's item failed to load (iOS AVPlayerItem .failed): it stays "waiting", it never plays. */
+    fail(error = 'A TLS error caused the secure connection to fail.') { queueMicrotask(() => { for (const l of listeners) l({ playing: startedAt !== null, isLoaded: false, didJustFinish: false, error }); }); },
     dispose() { audio.disposed = true; },
   };
   return audio satisfies AudioOutput;
@@ -292,6 +294,27 @@ test('with no audio host it shows not-ready and plays nothing', async () => {
   assert.equal(audio.uri, null);
   assert.equal(player.getState().error, 'audio-not-ready');
   assert.equal(player.getState().playing, false);
+});
+
+test('the native player\'s load failure reaches the player; a status with no error carries none', () => {
+  // expo-audio's iOS status on AVPlayerItem .failed (node_modules/expo-audio/ios/AudioPlayer.swift).
+  const failed = { playing: false, isLoaded: false, didJustFinish: false, error: 'A TLS error caused the secure connection to fail.' };
+  assert.equal(audioStatus(failed, false).error, 'A TLS error caused the secure connection to fail.');
+  const playing = { playing: true, isLoaded: true, didJustFinish: false, error: null };
+  assert.deepEqual(audioStatus(playing, true), { playing: true, isLoaded: true, didJustFinish: false });
+  assert.equal(audioStatus({ playing: false, didJustFinish: false }, false).isLoaded, false);
+});
+
+test('a night whose audio fails to load stops and says it could not play, never Pause at 0:00 forever', async () => {
+  // Device gate run 46252127351, nights-audio try 1: TLS -1200 on the audio host; the screen kept saying Pause.
+  const { audio, player } = setup();
+  await player.play(track(), FREE);
+  assert.equal(player.getState().playing, true);
+  audio.fail();
+  await flush();
+  assert.equal(player.getState().playing, false);
+  assert.equal(player.getState().error, 'play-failed');
+  assert.equal(audio.isPlaying, false);
 });
 
 test('a slow start that is overtaken by pause never begins playing', async () => {

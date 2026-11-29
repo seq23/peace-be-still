@@ -1,0 +1,16 @@
+# check: purchase-failed-cancel-stay-free
+# build: gate
+# breaks: a failed or cancelled purchase unlocks paid
+diff --git a/app/src/purchases/provider.tsx b/app/src/purchases/provider.tsx
+index da39c260..6ab18928 100644
+--- a/app/src/purchases/provider.tsx
++++ b/app/src/purchases/provider.tsx
+@@ -107,7 +107,7 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
+       }
+       if (pkg) {
+         const { outcome, info } = await store.buy(pkg);
+-        if (info) setPaid(hasPaid(info));
++        setPaid(info ? hasPaid(info) : outcome !== 'pending');
+         pending.current = outcome === 'pending';
+         setStatus(outcome === 'active' || outcome === 'cancelled' ? 'idle' : outcome);
+       } else {

@@ -1,0 +1,16 @@
+# check: own-night-record-delete
+# build: gate
+# breaks: deleting a night leaves its recording file on the phone
+diff --git a/app/src/ownNight/adapters.ts b/app/src/ownNight/adapters.ts
+index 11a47b71..61be2e31 100644
+--- a/app/src/ownNight/adapters.ts
++++ b/app/src/ownNight/adapters.ts
+@@ -126,7 +126,7 @@ export const removeRecording: RemoveFile = async uri => {
+   if (!uri.startsWith('file:')) return; // the preview's TEST recording is a web address: nothing on the phone
+   if (!uri.includes('/own-nights/')) throw new Error('NOT_OUR_FILE');
+   const file = new File(uri);
+-  if (file.exists) file.delete();
++  void file;
+ };
+ 
+ /** Recording needs the session to allow the microphone; afterwards playback goes back to the speaker. */

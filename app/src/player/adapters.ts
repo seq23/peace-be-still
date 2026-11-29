@@ -7,7 +7,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 import type { Brightness } from './dimmer';
 import type { DownloadFiles } from './downloads';
-import type { AudioOutput, AudioStatus, Store } from './player';
+import { audioStatus, type AudioOutput, type AudioStatus, type Store } from './player';
 
 /** Once at start: plays with the ringer switch off, keeps playing when the screen locks, pauses for a call. */
 export function prepareAudioSession(): Promise<void> {
@@ -21,7 +21,7 @@ export function expoAudioOutput(): AudioOutput {
   const listeners = new Set<(status: AudioStatus) => void>();
   player.addListener('playbackStatusUpdate', (status) => {
     if (status.isLoaded) ready = true;
-    const forwarded = { playing: status.playing, isLoaded: ready, didJustFinish: status.didJustFinish };
+    const forwarded = audioStatus(status, ready);
     for (const listener of listeners) listener(forwarded);
   });
   return {

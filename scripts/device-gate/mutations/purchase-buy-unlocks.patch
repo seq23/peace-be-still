@@ -1,0 +1,16 @@
+# check: purchase-buy-unlocks
+# build: gate
+# breaks: a paid plan no longer unlocks a night past the free week's one
+diff --git a/app/src/screens/listen/NowPlaying.tsx b/app/src/screens/listen/NowPlaying.tsx
+index 5466ca7d..adfd59ad 100644
+--- a/app/src/screens/listen/NowPlaying.tsx
++++ b/app/src/screens/listen/NowPlaying.tsx
+@@ -94,7 +94,7 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
+   const { known } = usePurchases();
+   const nightsKnown = nights.ready && known;
+   const usage = sleepUsage(nights.log, new Date());
+-  const nightAllowed = !sleep || (nightsKnown && canUse('sleepSession', { ...user, ...usage }));
++  const nightAllowed = !sleep || (nightsKnown && canUse('sleepSession', { ...user, ...usage, paid: false }));
+   const nightLocked = sleep && nightsKnown && !nightAllowed && !current;
+   const nextNight = freeNightLabel(nextFreeNight(nights.log, new Date()), t.locale);
+   const child = settings.age === 'child';

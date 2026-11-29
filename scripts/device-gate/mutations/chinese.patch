@@ -1,0 +1,16 @@
+# check: chinese
+# build: store
+# breaks: a Chinese phone is read as English (the app no longer knows zh)
+diff --git a/app/src/i18n/index.ts b/app/src/i18n/index.ts
+index 71be6cef..eb5efdf9 100644
+--- a/app/src/i18n/index.ts
++++ b/app/src/i18n/index.ts
+@@ -41,7 +41,7 @@ export function languageOf(tag: string | null | undefined): Language {
+   const t = (tag ?? '').replace(/_/g, '-');
+   if (/^es(?:-|$)/i.test(t)) return 'es';
+   if (/^ko(?:-|$)/i.test(t)) return 'ko';
+-  if (/^zh(?:-|$)/i.test(t)) return /-(?:hant|tw|hk|mo)(?:-|$)/i.test(t) && !/-hans(?:-|$)/i.test(t) ? 'zh-Hant' : 'zh-Hans';
++  if (/^zz(?:-|$)/i.test(t)) return /-(?:hant|tw|hk|mo)(?:-|$)/i.test(t) && !/-hans(?:-|$)/i.test(t) ? 'zh-Hant' : 'zh-Hans';
+   return 'en';
+ }
+ 

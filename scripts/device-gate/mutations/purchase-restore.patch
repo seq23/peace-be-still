@@ -1,0 +1,16 @@
+# check: purchase-restore
+# build: gate
+# breaks: Restore Purchases does nothing when tapped
+diff --git a/app/app/paid/index.tsx b/app/app/paid/index.tsx
+index 730f7836..ab698525 100644
+--- a/app/app/paid/index.tsx
++++ b/app/app/paid/index.tsx
+@@ -177,7 +177,7 @@ export default function PaidScreen() {
+         <Body size={14} muted={false}>{t('paid.keepPrice')}</Body>
+       </Card>
+       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 20 }}>
+-        <TextLink disabled={!store || busy} onPress={() => { void restore(); }}>{t('paid.restore')}</TextLink>
++        <TextLink disabled={!store || busy} onPress={() => {}}>{t('paid.restore')}</TextLink>
+         <TextLink onPress={() => open(site + (spanish ? '/es/terminos' : '/terms'))}>{t('paid.terms')}</TextLink>
+         <TextLink onPress={() => open(site + (spanish ? '/es/privacidad' : '/privacy'))}>{t('paid.privacy')}</TextLink>
+       </View>

@@ -1,0 +1,16 @@
+# check: teen-no-own-night
+# build: gate
+# breaks: a teen on the Mindset door is shown and sold Write your own night
+diff --git a/app/src/ownNight/Entry.tsx b/app/src/ownNight/Entry.tsx
+index 8d1fa4a0..a34f771a 100644
+--- a/app/src/ownNight/Entry.tsx
++++ b/app/src/ownNight/Entry.tsx
+@@ -13,7 +13,7 @@ import { ownNightSupported } from './adapters';
+ // Korean and Chinese phones never see it in 1.0.1: the moment is written and read in English or Spanish only
+ // (store/review notes say so). The route redirects on the same check.
+ export const showsOwnNight = (settings: { age: string | null; door: string | null; language?: string }) =>
+-  settings.age === 'adult' && settings.door === 'mindset' && ownNightSupported() && (settings.language === undefined || !isCjk(settings.language as Language));
++  settings.age !== 'child' && settings.door === 'mindset' && ownNightSupported() && (settings.language === undefined || !isCjk(settings.language as Language));
+ 
+ export function OwnNightEntry() {
+   const { settings } = useSettings();
