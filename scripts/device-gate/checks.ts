@@ -165,7 +165,8 @@ function openPaidScreen(c: Ctx) {
 function memberSeesNoBuy(c: Ctx, when: string) {
   expect(c, { text: t('paid.active') }, 60_000, `"${t('paid.active')}" ${when}`);
   const words = allWords(c);
-  const join = words.find(w => w.startsWith(t('paid.join.yearly', { price: '' }).split('$')[0]!.trim()) || w.startsWith(t('paid.join.monthly', { price: '' }).split('$')[0]!.trim()));
+  const lead = (k: string) => t(k, { price: '\u0000' }).split('\u0000')[0]!.trim(); // "Join for"
+  const join = words.find(w => w.startsWith(lead('paid.join.yearly')) || w.startsWith(lead('paid.join.monthly')));
   if (join) throw new AppFail(`a member still sees "${join}" ${when}`);
   step(c, `no Join button ${when}`);
 }
