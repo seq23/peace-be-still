@@ -213,13 +213,16 @@ function openFreeChat(c: Ctx) {
   goTab(c, 'en', 'chat');
   see(c, { text: t('chat.free.title') }, 60_000, 'the free-chat notice');
   tap(c, 'free-continue', 'Continue with free chat');
-  see(c, { text: t('chat.input'), type: /Text(Field|View|Area)/ }, 30_000, 'the message box');
+  see(c, messageBox(), 30_000, 'the message box');
 }
+// iOS reads a text box out as its label and then its placeholder: both are the app's chat.input copy, so the box's
+// label is that copy, once or twice, nothing else.
+const messageBox = (): Target => ({ text: new RegExp(`^${esc(t('chat.input'))}( ${esc(t('chat.input'))})?$`), type: /Text(Field|View|Area)/ });
 const replies = (els: El[]) => els.filter(e => /^reply-/.test(e.id));
 /** Sends one message and waits for its reply; returns the reply's kind and the screen then. */
 function send(c: Ctx, text: string): { kind: string; els: El[] } {
   const before = replies(c.ui.tree()).length;
-  c.ui.type({ text: t('chat.input'), type: /Text(Field|View|Area)/ }, text);
+  c.ui.type(messageBox(), text);
   tap(c, { text: t('chat.send'), type: /Button/ }, 'Send');
   const els = c.ui.waitFor(e => replies(e).length > before && e, 150_000, 'the reply')!;
   const kind = replies(els)[replies(els).length - 1]!.id.slice('reply-'.length);
