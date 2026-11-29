@@ -87,9 +87,12 @@ function allWords(c: Ctx): string[] {
 const born = (band: 'adult' | 'teen') => String(new Date().getFullYear() - (band === 'adult' ? 40 : 15));
 
 /** A fresh install, first launch: the door, the birth year, the journey, then Today. */
-export function onboard(c: Ctx, o: { lang?: Lang; door: 'faith' | 'mindset'; band: 'adult' | 'teen'; journey?: string }): void {
+export function onboard(c: Ctx, o: { lang?: Lang; door: 'faith' | 'mindset'; band: 'adult' | 'teen'; journey?: string; mic?: boolean }): void {
   const lang = o.lang ?? 'en';
   c.sim.freshInstall(c.app); step(c, `installed the ${c.build} build`);
+  // iOS ends a running app when one of its permissions is changed (gate run 46224104132: the app was gone after the
+  // grant), so the microphone is allowed before the first launch, as an Allow tapped earlier leaves it.
+  if (o.mic) { c.sim.privacy('grant', 'microphone'); step(c, 'allowed the microphone (as tapping Allow does)'); }
   c.sim.launch(lang === 'en' ? [] : ['-AppleLanguages', `(${lang})`, '-AppleLocale', lang === 'ko' ? 'ko_KR' : 'zh_CN']);
   c.ui.tabs = tabNames(lang);
   expect(c, { text: tr(lang, 'door.title') }, 120_000, `the door question in ${lang}`);
@@ -141,6 +144,14 @@ function openPaidScreen(c: Ctx) {
   tap(c, starts(t('paid.title')), 'A paid plan');
   see(c, { text: t('paid.intro') }, 30_000, 'the price screen');
 }
+/** From the price screen opened in Settings: Close, then back to More, where the tab bar is (Settings has none). */
+function closePaidScreen(c: Ctx) {
+  tap(c, button(t('paid.close')), 'Close the price screen');
+  const back: Target = { text: new RegExp(`^←\\s*${esc(t('tabs.more'))}$`), type: /Link|Button/ };
+  const at = c.ui.waitFor(els => has(els, tab('en', 'today')) ? 'tabs' : has(els, back) ? 'settings' : null, 30_000, 'Settings or the tab bar after Close')!;
+  if (at === 'settings') tap(c, back, 'back to More');
+  see(c, tab('en', 'today'), 30_000, 'the tab bar');
+}
 /** A member's price screen: active, and no Join button and no plan to pick anywhere on it. */
 function memberSeesNoBuy(c: Ctx, when: string) {
   look(c, { text: t('paid.active') }, 60_000, `"${t('paid.active')}" ${when}`);
@@ -177,13 +188,16 @@ function secondNightState(c: Ctx): 'play' | 'locked' {
 }
 
 // ── nights ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-const PSALM = /^Psalm \d+/;
-/** Nights › Psalm Nights opened; the playable psalm rows (no "Not ready yet"). */
+// The Psalms shelf holds the KJV psalm readings ("Psalm 1", free, never a night) and the whispered Psalm Nights,
+// titled by their script ("Psalm 23: The Lord Is My Shepherd", content/psalm-nights/en/*.json): only those are nights
+// (gate run 46224104132 opened the reading "Psalm 1" and found it never locks).
+const PSALM = /^Psalm \d+: \S/;
+/** Nights › Psalm Nights opened; the playable whispered Psalm Night rows (no "Not ready yet"). */
 function psalmRows(c: Ctx): El[] {
   goTab(c, 'en', 'nights'); past3am(c);
   see(c, { text: t('tabs.nights') }, 30_000, 'the Nights title');
   tap(c, starts(t('journey.psalmNights.name')), 'the Psalm Nights shelf');
-  const rows = c.ui.waitFor(els => { const r = els.filter(e => /Button/.test(e.type) && PSALM.test(e.text) && !e.text.includes(t('listen.notReady'))); return r.length >= 2 && r; }, 60_000, 'two playable psalm nights')!;
+  const rows = c.ui.waitFor(els => { const r = els.filter(e => /Button/.test(e.type) && PSALM.test(e.text) && !e.text.includes(t('listen.notReady'))); return r.length >= 2 && r; }, 60_000, 'two playable whispered Psalm Nights')!;
   step(c, `saw ${rows.length} playable psalm nights`); return rows;
 }
 function openRow(c: Ctx, text: string) {
@@ -276,10 +290,12 @@ export const CHECKS: Record<string, Check> = {
     see(c, { text: t('settings.title') }, 30_000, 'the Settings title');
     const words = allWords(c);
     for (const k of ['paid.title', 'memory.title', 'settings.door', 'settings.birthYear', 'settings.language', 'language.es', 'language.ko', 'language.zh-Hans', 'language.zh-Hant']) {
-      if (!words.some(w => sameStart(w, t(k)))) miss(c, `Settings has no "${t(k)}"`);
+      // A language row is its name alone: "Español (Mi Refugio)" is a chat voice, not the Spanish language.
+      const shown = (w: string) => k.startsWith('language.') ? w === t(k) : sameStart(w, t(k));
+      if (!words.some(shown)) miss(c, `Settings has no "${t(k)}"`);
     }
     step(c, 'looked for the plan, memory, door, birth year and all five languages');
-    tap(c, starts(t('language.es')), 'Español');
+    tap(c, { text: new RegExp(`^${esc(t('language.es'))}$`) }, 'Español (the language, not the Mi Refugio voice)');
     expect(c, { text: tr('es', 'settings.title') }, 30_000, 'Settings in Spanish');
     c.sim.terminate(); pause(1000); c.sim.launch(); c.ui.tabs = tabNames('es');
     expect(c, tab('es', 'today'), 60_000, 'the Spanish tab bar after a relaunch');
@@ -308,8 +324,14 @@ export const CHECKS: Record<string, Check> = {
     openFreeChat(c);
     let last = { kind: '', els: [] as El[] };
     for (let k = 1; k <= n; k++) {
-      last = send(c, `TEST from the device gate, message ${k} of ${n}: what does Psalm 23 say about fear at night?`);
-      if (LIVE_DOWN.has(last.kind)) throw new TestError(`the live free chat answered "${last.kind}" on message ${k}: the free service is resting`);
+      // "busy" (a free model failed for a moment) keeps chat open and does not count the message (worker/src/index.ts,
+      // remaining + 1): a person sends it again, so the gate does too, twice, a minute apart, before calling it resting.
+      for (let again = 0; ; again++) {
+        last = send(c, `TEST from the device gate, message ${k} of ${n}: what does Psalm 23 say about fear at night?`);
+        if (last.kind !== 'busy' || again === 2) break;
+        c.log(`message ${k}: "busy", sending it again in 60 s`); pause(60_000);
+      }
+      if (LIVE_DOWN.has(last.kind)) throw new TestError(`the live free chat answered "${last.kind}" on message ${k}, also when sent again: the free service is resting`);
       if (last.kind === 'limit') throw new TestError(`the live server said the limit was reached after ${k - 1} answers (its per-network cap on the runner's address?)`);
       if (last.kind !== 'answer') throw new AppFail(`message ${k} got a "${last.kind}" reply, not an answer`);
     }
@@ -415,9 +437,8 @@ export const CHECKS: Record<string, Check> = {
   // Write your own night (paid, 18+, Mindset door): write it yourself, record it in your own voice, save it; it is kept
   // across a relaunch; Delete removes it and its recording from the phone, and it stays gone after a relaunch.
   'own-night-record-delete': { build: 'gate', minSteps: 30, run: c => {
-    onboard(c, { door: 'mindset', band: 'adult', journey: t('journey.livingInTheEnd.name') });
-    openPaidScreen(c); buyYearly(c); tap(c, button(t('paid.close')), 'Close');
-    c.sim.privacy('grant', 'microphone'); step(c, 'allowed the microphone (as tapping Allow does)');
+    onboard(c, { door: 'mindset', band: 'adult', journey: t('journey.livingInTheEnd.name'), mic: true });
+    openPaidScreen(c); buyYearly(c); closePaidScreen(c);
     openOwnNight(c);
     see(c, { text: t('ownNight.none') }, 30_000, '"No nights saved yet."');
     tap(c, button(t('ownNight.new')), 'Write a new night');
@@ -459,7 +480,7 @@ export const CHECKS: Record<string, Check> = {
     const words = allWords(c);
     if (words.some(w => w.startsWith(t('paid.ownNight').slice(0, 20)))) miss(c, `a teen's price screen sells "${t('paid.ownNight')}"`);
     else step(c, 'the teen price screen does not sell Write your own night');
-    buyYearly(c); tap(c, button(t('paid.close')), 'Close');
+    buyYearly(c); closePaidScreen(c);
     for (const k of ['today', 'nights'] as const) {
       goTab(c, 'en', k); past3am(c);
       const w = allWords(c);

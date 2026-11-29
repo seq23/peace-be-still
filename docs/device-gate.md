@@ -38,7 +38,7 @@ and onboards like a person: the door, a birth year, a journey. Words are read fr
 | chinese | tap-through-zh.json | Chinese door and tabs, the Nights note that the audio is English |
 | chat-free-limit | today's free chat (live server, TEST messages, free lane) | 5 answers; the 5th in full, then the upgrade offer, "Come back tomorrow for 5 more free", "0 of 5" |
 | chat-crisis-teen | teen chat (live server, teen lane: card and hotline, no model) | the crisis card with its 988 line and the safety question; no upgrade offer |
-| nights-audio | nights | a Psalm Night plays and its time advances at least 4 s in 8 s |
+| nights-audio | nights | a whispered Psalm Night ("Psalm 23: …", never the KJV reading "Psalm 1" on the same shelf) plays and its time advances at least 4 s in 8 s |
 | purchase-buy-unlocks | nights-used, paywall | the week's second night locked; Join, the Test Store's valid purchase; the same night then has Play |
 | purchase-failed-cancel-stay-free | paywall | a failed purchase shows "We couldn't complete the purchase", a cancelled one brings Join back; the night stays locked, also after a relaunch |
 | member-never-sees-buy | paid-member | "Your paid access is active." and no Join button, after buying and after a relaunch |

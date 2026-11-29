@@ -141,13 +141,26 @@ export class Ui {
   tap(t: Target) { const p = this.clearPoint(t); this.log(`tap ${name(t)} at ${p.x},${p.y}`); this.tapPoint(p.x, p.y, `tap ${name(t)}`); }
   /** Types into a text box (found and made clear like a tap), then checks the box holds it. */
   type(t: Target, text: string) {
-    const p = this.clearPoint(t), had = find(this.tree(), t)?.value.length ?? 0; this.log(`type into ${name(t)}`);
+    const p = this.clearPoint(t); this.log(`type into ${name(t)}`);
     this.tapPoint(p.x, p.y, `focus ${name(t)}`);
-    if (had) this.act(`erase ${name(t)}`, ['key-sequence', '--keycodes', Array(had + 10).fill('42').join(',')]); // 42 = Delete
-    this.act(`type ${name(t)}`, ['type', text]); this.settle(400);
-    // The box is found again by where it was: its label can change once it holds text.
-    const got = this.waitFor(els => els.find(e => /Text(Field|View|Area)/i.test(e.type) && e.value.trim() === text.trim()), 40_000, `${name(t)} to hold what was typed`, false);
-    if (!got) throw new TestError(`${name(t)}: the box does not hold what was typed`);
+    // On a busy runner AXe's fast typing drops keys into a controlled box ("1986" read back "196", gate run
+    // 46224104132): the first try types it whole; a box that does not hold it is erased and typed again in small
+    // pieces with a pause between them. What the box holds is the only judge.
+    const box = (els: El[]) => els.find(e => /Text(Field|View|Area)/i.test(e.type) && find([e], t)) ?? els.find(e => /Text(Field|View|Area)/i.test(e.type) && e.value.trim() === text.trim());
+    const holds = (els: El[]) => els.find(e => /Text(Field|View|Area)/i.test(e.type) && e.value.trim() === text.trim());
+    let seen = '';
+    for (let k = 1; k <= 3; k++) {
+      const had = (box(this.tree())?.value.length ?? 0);
+      if (had) this.act(`erase ${name(t)}`, ['key-sequence', '--keycodes', Array(had + 10).fill('42').join(',')]); // 42 = Delete
+      const piece = k === 1 ? text.length : text.length <= 12 ? 1 : 8;
+      for (let i = 0; i < text.length; i += piece) { this.act(`type ${name(t)}`, ['type', text.slice(i, i + piece)]); if (k > 1) this.settle(250); }
+      this.settle(400);
+      // The box is found again by where it was: its label can change once it holds text.
+      if (this.waitFor(holds, k === 3 ? 40_000 : 10_000, `${name(t)} to hold what was typed`, false)) return;
+      seen = box(this.tree())?.value ?? '';
+      this.log(`${name(t)} holds "${seen.slice(0, 40)}", not what was typed (try ${k} of 3)`);
+    }
+    throw new TestError(`${name(t)}: the box does not hold what was typed (it holds "${seen.slice(0, 40)}" after 3 tries)`);
   }
   /** Scrolls until a target is inside its scroll area (or on screen); returns it. A TestError when it never comes. */
   show(t: Target): El {
