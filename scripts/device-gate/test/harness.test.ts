@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
 import { allWords, CHECKS, joinAnswer, playFailed, psalmShelfStuck, replyKind, tr, type Ctx } from '../checks';
 import { AppFail, NetworkError, TestError, type Sim } from '../sim';
-import { decide, heldToLog, settle } from '../gate';
+import { decide, heldToLog, networkReady, settle } from '../gate';
 import { GROUPS, join, lines, passed } from '../result.mjs';
 
 const root = pathJoin(import.meta.dirname, '..', '..', '..');
@@ -230,4 +230,39 @@ test('Join answered by the app\'s own "could not complete" note is the network, 
   assert.equal(joinAnswer(screen('Wrong API Key')), 'wrong');
   // The other network readings are held to device.log too.
   assert.throws(() => playFailed(elements(phone([{ type: 'StaticText', AXLabel: tr('en', 'listen.playFailedNetwork'), frame: f(16, 300, 370, 40) }]))), (e: unknown) => e instanceof NetworkError);
+});
+
+// Gate run 46259503516, member-never-sees-buy: the phone's trust service stalled ~3 minutes (-1200 on every host), and
+// a fixed minute between tries met it on all 3 tries.
+test('a try starts only once the phone reaches the app\'s servers; a network that never answers is a not-run, never run on', () => {
+  let t = 0; const logs: string[] = [];
+  const clock = { now: () => t, wait: (ms: number) => { t += ms; } };
+  // Dead for 3 minutes, then back: the try waits for it and starts.
+  const back = (ok: boolean) => ({ ok, out: ok ? 'https://api.revenuecat.com/v1/ 404' : 'https://api.revenuecat.com/v1/ error NSURLErrorDomain -1200 A TLS error' });
+  let calls = 0;
+  networkReady(() => back(t >= 180_000 || (calls++, false)), m => logs.push(m), clock);
+  assert.ok(t >= 180_000 && t < 240_000, `waited ${t} ms`);
+  assert.match(logs.at(-1)!, /reaches the app's servers again after 180 s/);
+  // Never back: a TestError (not-run) naming what the probe saw, after the bound, not before.
+  t = 0;
+  assert.throws(() => networkReady(() => back(false), () => {}, clock), (e: unknown) => e instanceof TestError && !(e instanceof NetworkError)
+    && /could not reach the app's servers for 2[4-5]\d s/.test((e as Error).message) && /-1200/.test((e as Error).message));
+  assert.ok(t >= 240_000);
+  // Reachable at once: one probe, no wait.
+  t = 0; let n = 0; networkReady(() => (n++, back(true)), () => {}, clock); assert.equal(n, 1); assert.equal(t, 0);
+});
+
+test('an AXe action that hung is made once more; a second hang or any other failure is the try\'s not-run', () => {
+  const ui = new Ui({ udid: 'x' } as Sim, pathJoin(tmpdir(), 'axe-hang'), () => {});
+  const answers: { status: number; out: string; err: string; timedOut: boolean }[] = [];
+  let calls = 0;
+  (ui as unknown as { axe: () => unknown }).axe = () => (calls++, answers.shift());
+  const act = (w: string) => (ui as unknown as { act: (w: string, a: string[]) => void }).act(w, []);
+  answers.push({ status: 143, out: '', err: 'spawnSync axe ETIMEDOUT', timedOut: true }, { status: 0, out: '', err: '', timedOut: false });
+  act('erase'); assert.equal(calls, 2);
+  calls = 0; answers.push({ status: 143, out: '', err: 'ETIMEDOUT', timedOut: true }, { status: 143, out: '', err: 'ETIMEDOUT', timedOut: true });
+  assert.throws(() => act('erase'), /erase failed \(143, AXe hung twice\)/); assert.equal(calls, 2);
+  // A failure that is not a hang is never made again (a tap that ran and failed must not be tapped twice).
+  calls = 0; answers.push({ status: 1, out: '', err: 'no such element', timedOut: false });
+  assert.throws(() => act('tap'), /tap failed \(1\)/); assert.equal(calls, 1);
 });

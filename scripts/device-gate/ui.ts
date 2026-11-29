@@ -95,9 +95,12 @@ export class Ui {
     throw new TestError(`${BLIND}: AXe could not read the screen 3 times`);
   }
   private axe(args: string[]) { return run('axe', [...args, '--udid', this.sim.udid], { timeout: 60_000 }); }
+  /** One AXe action. An AXe call that hung (killed at 60 s: gate run 46259503516, erase "Birth year" ETIMEDOUT) is made
+   *  once more after a pause; any other failure, or a second hang, is the try's not-run. */
   private act(what: string, args: string[]) {
-    const r = this.axe(args);
-    if (r.status !== 0) throw new TestError(`${what} failed (${r.status}): ${(r.err || r.out).trim().slice(-300)}`);
+    let r = this.axe(args);
+    if (r.timedOut) { this.log(`${what}: AXe hung for 60 s, once more`); pause(2000); r = this.axe(args); }
+    if (r.status !== 0) throw new TestError(`${what} failed (${r.status}${r.timedOut ? ', AXe hung twice' : ''}): ${(r.err || r.out).trim().slice(-300)}`);
   }
   last = '';
   saveTree(file: string) { try { this.tree(); } catch { /* keep the last one read */ } writeFileSync(file, this.last || '{}'); }

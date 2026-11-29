@@ -13,7 +13,7 @@
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { PROCESS, run, Sim } from './sim';
+import { PROBE_URLS, PROCESS, run, Sim, TestError } from './sim';
 import { Ui, BLIND } from './ui';
 import { CHECKS, type Ctx } from './checks';
 
@@ -50,6 +50,23 @@ export function heldToLog(a: Attempt, deviceLog: string | null): Attempt {
   return { result: 'fail', why: `the check blamed the phone's network, but device.log has no network error from the app: ${a.why.replace(/^test error: /, '')}` };
 }
 
+/** Waits until the phone reaches the app's servers (Sim.probe(), from inside the Simulator) before a try, probing every
+ *  `gapMs` up to `waitMs`. Gate run 46259503516: the phone's trust service stalled for ~3 minutes, so a fixed minute
+ *  between tries met the same dead network three times. A network that never answers is a TestError naming what the
+ *  probe saw: the try is not-run, no check step runs on it, and it is never read as an app result. */
+export function networkReady(probe: () => { ok: boolean; out: string }, log: (s: string) => void,
+  { waitMs = 240_000, gapMs = 15_000, now = Date.now, wait = (ms: number): void => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); } }:
+  { waitMs?: number; gapMs?: number; now?: () => number; wait?: (ms: number) => void } = {}) {
+  const start = now();
+  let p = probe(), n = 1;
+  while (!p.ok && now() - start < waitMs) {
+    log(`the phone cannot reach the app's servers yet (probe ${n}): ${p.out}`);
+    wait(gapMs); p = probe(); n++;
+  }
+  if (!p.ok) throw new TestError(`the phone could not reach the app's servers for ${Math.round((now() - start) / 1000)} s before the check (${n} probes; last: ${p.out})`);
+  if (n > 1) log(`the phone reaches the app's servers again after ${Math.round((now() - start) / 1000)} s (${n} probes)`);
+}
+
 /** A try's result with the misses its check kept (checks.ts miss()): any miss is a fail that names every miss, and
  *  what stopped the check after them, if anything, follows them. No miss: the try as the check ended it. */
 export function settle(a: Attempt, misses: string[]): Attempt {
@@ -71,6 +88,10 @@ function main() {
   const log = (s: string) => { const line = `${new Date().toISOString().slice(11, 19)} ${s}`; console.log(line); appendFileSync(logFile, line + '\n'); };
   if (run('xcrun', ['simctl', 'list', 'devices', udid]).out.indexOf('Booted') < 0) { console.log(`NAMED STOP [GATE_NO_SIMULATOR] ${udid} is not a booted Simulator`); process.exit(2); }
   const sim = new Sim(udid, log);
+  try { sim.buildProbe(out); } catch (e) { console.log(`NAMED STOP [GATE_NO_NETPROBE] ${(e as Error).message}`); process.exit(2); }
+  // A probe that did not run on the phone at all (no line for any URL) would make every try wait and end not-run.
+  const first = sim.probe(); log(`netprobe on the phone: ${first.out}`);
+  if (!PROBE_URLS.some(u => first.out.includes(u))) { console.log(`NAMED STOP [GATE_NO_NETPROBE] netprobe did not run in the Simulator: ${first.out}`); process.exit(2); }
   (async () => {
     const final: Record<string, { result: Result; why: string }> = {};
     for (const name of names) {
@@ -84,7 +105,7 @@ function main() {
         const video = sim.record(join(work, 'screen.mp4')), started = Date.now();
         const ctx: Ctx = { sim, ui, app: resolve(check.build === 'gate' ? gateApp : storeApp), build: check.build, work, log, steps: 0, misses: [] };
         let a: Attempt;
-        try { a = { result: 'pass', why: check.run(ctx) }; }
+        try { networkReady(() => sim.probe(), log); a = { result: 'pass', why: check.run(ctx) }; }
         catch (e) {
           const err = e as Error & { kind?: string; network?: boolean };
           a = { result: err.kind === 'app' ? 'fail' : 'not-run', why: `${err.kind === 'app' ? '' : 'test error: '}${err.message}`, network: err.network === true };
@@ -105,8 +126,8 @@ function main() {
         log(`${name}, try ${n}: ${a.result} — ${a.why}`);
         tries.push(a); d = decide(tries);
         if (d.result === 'again' && a.why.includes(BLIND)) sim.reboot();
-        // A live service or the runner's network that could not answer gets a minute before the next try (gate run
-        // 46230785796: two tries in one minute both met a TLS failure to RevenueCat).
+        // A live service that could not answer gets a minute before the next try (the phone's network itself is waited
+        // for by networkReady() at the start of every try).
         else if (d.result === 'again' && a.result === 'not-run') { log('not-run: one minute before the next try'); Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 60_000); }
       }
       final[name] = { result: d.result as Result, why: `${d.why} (tries: ${tries.map(t => t.result).join(', ')}; evidence/${name}/)` };

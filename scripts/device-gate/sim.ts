@@ -19,8 +19,12 @@ export class AppFail extends Error { readonly kind = 'app'; }
 
 export function run(cmd: string, args: string[], { timeout = 120_000, input }: { timeout?: number; input?: string } = {}) {
   const r = spawnSync(cmd, args, { encoding: 'utf8', timeout, input, maxBuffer: 64 * 1024 * 1024 });
-  return { status: r.status ?? -1, out: r.stdout ?? '', err: (r.stderr ?? '') + (r.error ? String(r.error) : '') };
+  const timedOut = (r.error as NodeJS.ErrnoException | undefined)?.code === 'ETIMEDOUT';
+  return { status: r.status ?? -1, out: r.stdout ?? '', err: (r.stderr ?? '') + (r.error ? String(r.error) : ''), timedOut };
 }
+/** The URLs the app needs before a check can mean anything: the Worker (chat, tokens) and RevenueCat (prices, buying).
+ *  Any HTTP answer is reached; a GET on these has no effect on either. */
+export const PROBE_URLS = ['https://peacebestillapp.com/api/token', 'https://api.revenuecat.com/v1/'];
 export const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 export class Sim {
@@ -29,6 +33,22 @@ export class Sim {
     const r = run('xcrun', ['simctl', ...args], { timeout });
     if (ok && r.status !== 0) throw new TestError(`simctl ${args[0]} failed (${r.status}): ${(r.err || r.out).trim().slice(0, 300)}`);
     return r;
+  }
+  private probeBin = '';
+  /** Builds netprobe.swift for this Simulator (once per gate run) into `dir`. A probe that cannot be built is a
+   *  harness failure: the gate stops red, never runs a check on an unproven network. */
+  buildProbe(dir: string) {
+    const arch = process.arch === 'arm64' ? 'arm64' : 'x86_64', bin = join(dir, 'netprobe');
+    const r = run('xcrun', ['--sdk', 'iphonesimulator', 'swiftc', '-target', `${arch}-apple-ios16.0-simulator`, '-O',
+      join(import.meta.dirname, 'netprobe.swift'), '-o', bin], { timeout: 300_000 });
+    if (r.status !== 0 || !existsSync(bin)) throw new TestError(`netprobe did not build (${r.status}): ${(r.err || r.out).trim().slice(-300)}`);
+    this.probeBin = bin;
+  }
+  /** Fetches PROBE_URLS from INSIDE the Simulator (netprobe.swift): the phone's own DNS, TLS and trust service. */
+  probe(): { ok: boolean; out: string } {
+    if (!this.probeBin) throw new TestError('netprobe was not built');
+    const r = run('xcrun', ['simctl', 'spawn', this.udid, this.probeBin, ...PROBE_URLS], { timeout: 90_000 });
+    return { ok: r.status === 0, out: (r.out.trim() || r.err.trim() || `exit ${r.status}`).replace(/\s*\n\s*/g, '; ').slice(0, 400) };
   }
   terminate() { this.simctl(['terminate', this.udid, BID], false); }
   /** Shut the Simulator down and boot it again (apps, their data and settings stay). AXe's view of the app can go
@@ -47,10 +67,10 @@ export class Sim {
     this.install(app);
   }
   /** The Simulator's unified log for the last `secs` seconds about the app (its own lines and the system's lines naming
-   *  it: launches, terminations and their reasons, StoreKit), written to `file`; never fails the try. */
+   *  it: launches, terminations and their reasons, StoreKit, and trustd, which answers the TLS trust of every fetch), written to `file`; never fails the try. */
   deviceLog(file: string, secs: number) {
     const r = spawnSync('xcrun', ['simctl', 'spawn', this.udid, 'log', 'show', '--style', 'compact', '--last', `${secs}s`, '--predicate',
-      `process == "${PROCESS}" OR eventMessage CONTAINS[c] "${BID}" OR process == "storekitd"`],
+      `process == "${PROCESS}" OR eventMessage CONTAINS[c] "${BID}" OR process == "storekitd" OR process == "trustd"`],
       { encoding: 'utf8', timeout: 120_000, maxBuffer: 64 * 1024 * 1024 });
     try { writeFileSync(file, (r.stdout || '') + (r.stderr ? `\n[stderr] ${r.stderr}` : '')); } catch { /* evidence only */ }
   }
