@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { tmpdir } from 'node:os';
 import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
-import { allWords, CHECKS, psalmShelfStuck, tr, type Ctx } from '../checks';
+import { allWords, CHECKS, psalmShelfStuck, replyKind, tr, type Ctx } from '../checks';
 import { AppFail, TestError, type Sim } from '../sim';
 import { decide, settle } from '../gate';
 import { GROUPS, join, lines, passed } from '../result.mjs';
@@ -91,6 +91,18 @@ test('a screen still being drawn is waited for before it is judged; one that sta
   const now = Date.now, start = now(); let fake = start; Date.now = () => (fake += 5_000);
   try { assert.throws(() => allWords(ctx(scripted([blank]).ui)), (e: unknown) => e instanceof TestError && /nothing to judge/.test(e.message)); }
   finally { Date.now = now; Ui.blankMs = 20_000; }
+});
+
+test('chat: a reply is its kind; the chat\'s "couldn\'t reach us" note is a reply too, never a 150 s wait', () => {
+  const msg = (y: number): AxNode => ({ type: 'StaticText', AXLabel: 'TEST from the device gate', frame: f(60, y, 300, 40) });
+  const was = elements(phone([msg(100)]));
+  assert.equal(replyKind(was, was), null);
+  assert.equal(replyKind(was, elements(phone([msg(100), { type: 'Group', AXUniqueId: 'reply-crisis', frame: f(16, 160, 370, 200) }]))), 'crisis');
+  // Gate run 46249295273, chat-crisis-teen try 1: the note under the message, no reply-<kind> id.
+  const note = elements(phone([msg(100), { type: 'StaticText', AXLabel: tr('en', 'chat.error.offline'), frame: f(16, 160, 370, 40) }]));
+  assert.equal(replyKind(was, note), 'offline');
+  // A note left from an earlier send is not this send's reply.
+  assert.equal(replyKind(note, note), null);
 });
 
 test('a Psalm Nights shelf with nothing to play: every night "Not ready yet" is the network (not-run); else the app fails', () => {
