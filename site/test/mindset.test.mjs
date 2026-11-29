@@ -24,9 +24,9 @@ const pagesOf = (door) => built.filter((rel) => doorOf(read(rel)) === door);
 const words = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, " ");
 const seen = (html) => `${words(html)} ${html.match(/<title>([^<]*)/)?.[1] || ""} ${html.match(/<meta name="description" content="([^"]*)"/)?.[1] || ""}`;
 
-const FAITH = /\b(bibles?|biblical|god|god's|gods|jesus|christ|christian|scriptures?|verses?|kjv|king james|church|pray|prays|prayed|prayers?|praying|faith|lord|psalms?|biblia|bíblic[oa]s?|dios|jesucristo|jesús|escrituras?|versículos?|iglesia|orar|oración|oraciones|señor|salmos?)\b|성경|하나님|하느님|기도|말씀|예수|그리스도|교회|주님|찬양|신앙|圣经|上帝|神|祷告|祈祷|耶稣|基督|教会|经文|诗篇/i;
-const MANIFEST = /\bmanifest(ing|ation|ations|s|ed)?\b|\buniverse\b|law of attraction|vibrations?\b|\bmanifestar|\buniverso\b|ley de (la )?atracción|vibraci[oó]n|끌어당김|현실화|우주|파동|吸引力法则|显化|宇宙|振动/i;
-const PROMISE = /\bwill (manifest|attract|bring you|change your life|come true|happen for you)|guarantee[ds]?\b|\bcures?\b|\b(treats?|cures?|heals?|fix(es)?) (your )?(anxiety|depression|insomnia|stress|panic)|\bheals?\b|\bhealing\b|relieves? (anxiety|stress|depression)|reduces? (anxiety|stress)|clinically|proven to|scientifically proven|garantiza|\bcura\b|curar|sana(r|rá)?\b|se cumplirá|보장|반드시 이루어|꼭 이루어|치유|완치|保证|一定会实现|一定会成真|一定能实现|治愈|根治/i;
+const FAITH = /\b(bibles?|biblical|god|god's|gods|jesus|christ|christian|scriptures?|verses?|kjv|king james|church|pray|prays|prayed|prayers?|praying|faith|lord|psalms?|biblia|bíblic[oa]s?|dios|jesucristo|jesús|escrituras?|versículos?|iglesia|orar|oración|oraciones|señor|salmos?)\b|성경|하나님|하느님|기도|말씀|예수|그리스도|교회|주님|찬양|신앙|圣经|上帝|神|祷告|祈祷|耶稣|基督|教会|经文|诗篇|聖經|禱告|祈禱|耶穌|教會|經文|詩篇/i;
+const MANIFEST = /\bmanifest(ing|ation|ations|s|ed)?\b|\buniverse\b|law of attraction|vibrations?\b|\bmanifestar|\buniverso\b|ley de (la )?atracción|vibraci[oó]n|끌어당김|현실화|우주|파동|吸引力法则|显化|宇宙|振动|吸引力法則|顯化|振動/i;
+const PROMISE = /\bwill (manifest|attract|bring you|change your life|come true|happen for you)|guarantee[ds]?\b|\bcures?\b|\b(treats?|cures?|heals?|fix(es)?) (your )?(anxiety|depression|insomnia|stress|panic)|\bheals?\b|\bhealing\b|relieves? (anxiety|stress|depression)|reduces? (anxiety|stress)|clinically|proven to|scientifically proven|garantiza|\bcura\b|curar|sana(r|rá)?\b|se cumplirá|보장|반드시 이루어|꼭 이루어|치유|완치|保证|一定会实现|一定会成真|一定能实现|治愈|根治|保證|一定會實現|一定會成真|一定能實現|治癒|根治/i;
 const URGENCY = /free trial|trial (ends|period)|start (a|your) trial|prueba gratis|limited time|act now|hurry|last chance|today only|don't miss|before it's gone|weekly (plan|subscription)|plan semanal|por tiempo limitado|última oportunidad/i;
 const FILLER = /in today's fast-paced world|it'?s important to note|\bdelve\b|unlock (your|the)|embark|game[- ]changer|in conclusion|look no further|harness the power|transformative|tapestry|elevate your|navigate the (ups|complex)|whether you're a|supercharge|level up your|en el mundo acelerado de hoy|es importante tener en cuenta/i;
 
@@ -41,6 +41,7 @@ test("the word lists catch what they are for and pass plain Mindset copy", () =>
   // Korean and Chinese (29 Nov 2026): the door and promise rules hold in every language the teacher pages are in.
   assert.ok(FAITH.test("오늘 밤 기도해요") && FAITH.test("하나님의 말씀") && FAITH.test("睡前祷告") && FAITH.test("读圣经"));
   assert.ok(MANIFEST.test("끌어당김의 법칙") && MANIFEST.test("우주가 보내 줘요") && MANIFEST.test("怎样显化") && MANIFEST.test("吸引力法则"));
+  assert.ok(FAITH.test("睡前禱告") && FAITH.test("讀聖經") && MANIFEST.test("怎樣顯化") && MANIFEST.test("吸引力法則") && PROMISE.test("保證有效"));
   assert.ok(PROMISE.test("결과를 보장해요") && PROMISE.test("반드시 이루어져요") && PROMISE.test("保证有效") && PROMISE.test("愿望一定会实现"));
   assert.ok(!FAITH.test("소원이 이루어진 장면을 그려요. 이미 믿는 문장을 적어요.") && !FAITH.test("想象愿望已经实现的场景，写下你已经相信的话。"));
   assert.ok(PROMISE.test("this will manifest your dream") && PROMISE.test("it can treat anxiety") && PROMISE.test("guaranteed results"));
@@ -113,6 +114,46 @@ test("no faith page, and not the home page's God's Word card, carries manifestin
     const hero = s.slice(s.indexOf("<main"), s.indexOf("<!-- door:faith -->"));
     assert.doesNotMatch(words(hero), FAITH, `${rel}: the lead above the doors`);
     assert.doesNotMatch(words(hero), MANIFEST, `${rel}: the lead above the doors`);
+  }
+});
+
+// The country download pages (site/content/countries.mjs) are two-door pages like the home pages: the lead above
+// the doors has no faith or manifesting words, the God's Word card no manifesting words, the Mindset card no faith
+// words, the cards weigh the same, and each card links only built pages of its own door (never across).
+export const COUNTRY_PAGES = ["kr/", "kr/en/", "tw/", "tw/en/", "hk/", "hk/en/", "sg/", "sg/en/"].map((p) => `${p}index.html`);
+const TEACHER_NAMES = /neville|abraham[- ]hicks|네빌|고다드|에이브러햄|힉스|内维尔|戈达德|亚伯拉罕|希克斯|內維爾|戈達德|亞伯拉罕/i;
+export function countryDoorIssues(rel, s, doorAt = (path) => (existsSync(join(pub, path, "index.html")) ? doorOf(read(join(path, "index.html"))) : null)) {
+  const bad = [];
+  const card = (id) => s.match(new RegExp(`<!-- door:${id} -->([\\s\\S]*?)<!-- /door:${id} -->`))?.[1];
+  const faithCard = card("faith"), mindCard = card("mindset");
+  if (!faithCard || !mindCard) return [`${rel}: both door cards`];
+  if (MANIFEST.test(words(faithCard))) bad.push(`${rel}: manifesting words in the God's Word card (${words(faithCard).match(MANIFEST)[0]})`);
+  if (FAITH.test(words(mindCard))) bad.push(`${rel}: faith words in the Mindset card (${words(mindCard).match(FAITH)[0]})`);
+  const hero = s.slice(s.indexOf("<main"), s.indexOf("<!-- door:faith -->"));
+  for (const [re, why] of [[FAITH, "faith"], [MANIFEST, "manifesting"]]) if (re.test(words(hero))) bad.push(`${rel}: ${why} words in the lead above the doors (${words(hero).match(re)[0]})`);
+  if (MANIFEST.test(seen(s)) || TEACHER_NAMES.test(seen(s))) bad.push(`${rel}: manifesting words or teacher names on a two-door page`);
+  const shape = (c) => [c.match(/<div class="card door-card"/g)?.length, c.match(/<li>/g)?.length, c.match(/<h3>/g)?.length, c.match(/href="/g)?.length];
+  if (shape(faithCard).join() !== shape(mindCard).join()) bad.push(`${rel}: the two cards differ in weight`);
+  for (const [c, door] of [[faithCard, "faith"], [mindCard, "mindset"]]) {
+    const links = [...c.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]);
+    if (links.length < 3) bad.push(`${rel}: the ${door} card links ${links.length} pages`);
+    for (const h of links) { const d = doorAt(h); if (d !== door) bad.push(`${rel}: the ${door} card links ${h} (${d ?? "not a page"})`); }
+  }
+  return bad;
+}
+test("the country pages show both doors without crossing them, and promise nothing", () => {
+  const good = read("kr/index.html");
+  assert.deepEqual(countryDoorIssues("kr/index.html", good), []);
+  // Planted: a Mindset link in the God's Word card, a faith word in the Mindset card, a manifesting word in the lead.
+  assert.ok(countryDoorIssues("kr/index.html", good.replace('href="/ko/questions/dawn-prayer-bible-verses/"', 'href="/ko/questions/369-method/"')).some((x) => x.includes("the faith card links /ko/questions/369-method/ (mindset)")));
+  assert.ok(countryDoorIssues("kr/index.html", good.replace("<!-- /door:mindset -->", "<p>성경</p><!-- /door:mindset -->")).some((x) => x.includes("faith words in the Mindset card")));
+  assert.ok(countryDoorIssues("kr/index.html", good.replace('<p class="lead" id="what">', '<p class="lead" id="what">끌어당김 ')).some((x) => x.includes("manifesting words in the lead")));
+  for (const rel of COUNTRY_PAGES) {
+    const s = read(rel);
+    assert.equal(doorOf(s), "neutral", `${rel}: a two-door page`);
+    assert.deepEqual(countryDoorIssues(rel, s), []);
+    const t = seen(s);
+    for (const [re, why] of [[PROMISE, "promise"], [URGENCY, "urgency"], [FILLER, "filler"]]) assert.doesNotMatch(t, re, `${rel}: ${why}`);
   }
 });
 

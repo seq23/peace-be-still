@@ -1,6 +1,6 @@
 // 한국어 (해요체). 가르침, 방법, 말씀 선포 페이지의 글만 여기 있어요. 구조(경로, 성경 구절, 관련 페이지, 앱 기능)는
 // site/content/teachers.mjs에 있어요. {{V:REF}}와 {{Q:REF}}는 저장된 개역한글 본문을 그대로 붙이고, {{HONEST}}는 아래 한 줄이에요.
-// 앱에 대해서는 오늘 되는 것만 써요: 1.0.1(App Store)부터 화면은 한국어로 나오지만, 상상의 밤 음성은 영어와 스페인어뿐이에요.
+// 앱에 대해서는 오늘 되는 것만 써요: 1.0.1(App Store와 Google Play)부터 화면은 한국어로 나오지만, 상상의 밤 음성은 영어와 스페인어뿐이에요.
 import { KRV_SRC, KBS_SRC } from "../diaspora-ko.mjs";
 
 export const words = ({ F, NIGHTS, app, say, topics }) => {
@@ -12,7 +12,7 @@ export const words = ({ F, NIGHTS, app, say, topics }) => {
     price: PRICE,
     get: `<p><strong><a href="#get-the-app">App Store나 Google Play에서 Peace Be Still을 무료로 받으세요</a></strong>. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 ${app("journey.imaginationNights.name")}은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.</p>`,
     feat: {
-      words: `<li><strong>Morning Word (아침 한 줄):</strong> 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 ${say("mindset.begin.1")} 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(${topics}).</li>`,
+      words: `<li><strong>Morning Word (아침 한 줄):</strong> 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 ${say("mindset.begin.1")} 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(${topics}).</li>`,
       nights: `<li><strong>${app("journey.imaginationNights.name")} (Imagination Nights):</strong> 속삭이듯 들려주는 밤 세션 ${NIGHTS}편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. <strong>음성은 지금 영어와 스페인어로만 나와요.</strong> 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.</li>`,
       chat: `<li><strong>마인드셋 채팅:</strong> 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 ${F.free}개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 매일 처음 ${F.paid}개 메시지가 비공개이고 AI 학습에 쓰이지 않아요.</li>`,
       journal: `<li><strong>휴대폰에만 남는 일기:</strong> 쓰신 내용은 Peace Be Still로 보내지지 않아요(<a href="/privacy" hreflang="en">개인정보 처리방침, 영문</a>).</li>`,
@@ -26,8 +26,8 @@ export const words = ({ F, NIGHTS, app, say, topics }) => {
     bridge: `Peace Be Still은 문이 두 개인 앱이에요. 하나는 밤에 바라는 장면을 그리고 아침에 소리 내어 말하는 마인드셋, 다른 하나는 성경 전체가 있는 하나님의 말씀이에요. 마인드셋 문에서는 원하실 때만 말씀을 더해요. <strong>${app("journeys.scripture.title")}</strong>를 켜면 아침 한 줄과 채팅 답변에 성경 구절이 함께 나와요.`,
     faithApp: (lead) => ["아침마다 Peace Be Still과 함께 선포해요", `<p>${lead}</p>
 <ul>
-<li><strong>${app("journey.morningWord.name")} (Morning Word):</strong> 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.</li>
-<li><strong>성경 전체</strong>를 휴대폰에서 읽을 수 있어요(App Store 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.</li>
+<li><strong>${app("journey.morningWord.name")} (Morning Word):</strong> 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store와 Google Play의 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.</li>
+<li><strong>성경 전체</strong>를 휴대폰에서 읽을 수 있어요(App Store와 Google Play의 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.</li>
 <li><strong>성경 채팅:</strong> 궁금한 걸 물으면 구절과 함께 짧은 답이 와요. 답에는 늘 AI라고 표시돼요. 무료는 하루 한 번, 메시지 ${F.free}개까지예요(13~17세는 하루 한 번 답을 받아요).</li>
 </ul>
 ${PRICE}
@@ -585,7 +585,7 @@ export const pages = {
     faq: [
       ["말씀 선포는 성경적인가요?", "성경이 말하는 것을 소리 내어 말하는 건 성경적이에요. 시편이 그런 고백으로 가득해요. 말씀 선포는 구절이 말하는 데서 벗어나지 않아요."],
       ["아침에 하기 좋은 말씀 선포는 뭐예요?", `시편 118:24: {{Q:PSA 118:24}}`],
-      ["말씀 선포 앱이 있나요?", "Peace Be Still의 아침의 말씀(Morning Word)이 매일 성경 구절 하나와 선포 한 줄을 무료로 줘요. App Store 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나와요. App Store와 Google Play에 있어요."],
+      ["말씀 선포 앱이 있나요?", "Peace Be Still의 아침의 말씀(Morning Word)이 매일 성경 구절 하나와 선포 한 줄을 무료로 줘요. App Store와 Google Play의 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나와요. App Store와 Google Play에 있어요."],
     ],
   },
   "christian-affirmations": {

@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { appStoreHref, claimHtml, claimKind, facts, fillStores, storeCtaHtml, storeConfig, storeHeroHtml, storeWords, langOf, sourceOf } from "../content/parts.mjs";
 import { homeHtml } from "../content/home.mjs";
 import { check, launchFindings } from "../scripts/check-site.mjs";
-import { doorOf } from "../scripts/apply-cta.mjs";
+import { doorOf, storefrontOf } from "../scripts/apply-cta.mjs";
 import { goTarget } from "../src/app.js";
 import { listingHref } from "../content/store-links.mjs";
 
@@ -43,17 +43,25 @@ test("each store flips on its own: a URL renders that store's badge linking to i
 });
 
 // 1.0.1 went live on the App Store on 29 Nov 2026 with Korean and Chinese screens (iTunes lookup: languages EN KO
-// ZH ES); Google Play's version is not claimed, so the CTA names the App Store version only.
-test("the Korean and Chinese CTAs say only the App Store version has Korean or Chinese screens (no other store or audio implied)", () => {
+// ZH ES), and on Google Play the same day (production versionCode 12, the same code): the CTA names both stores'
+// latest version, and never audio (the spoken audio is English and Spanish only).
+test("the Korean and Chinese CTAs say both stores' latest version has Korean or Chinese screens (no audio implied)", () => {
   for (const store of [{ app_store_url: null, play_url: null }, { app_store_url: IOS, play_url: PLAY }]) {
-    assert.match(storeCtaHtml("ko", store), /App Store의 최신 버전은 휴대폰 언어가 한국어이면 화면도 한국어로 나와요/);
-    assert.match(storeCtaHtml("zh-Hans", store), /App Store 上的最新版本，手机语言设为中文时，界面也是中文/);
-    assert.doesNotMatch(storeCtaHtml("ko", store), /Google Play[^.]*한국어|음성/);
-    assert.doesNotMatch(storeCtaHtml("zh-Hans", store), /Google Play[^。]*中文|语音/);
+    assert.match(storeCtaHtml("ko", store), /App Store와 Google Play의 최신 버전은 휴대폰 언어가 한국어이면 화면도 한국어로 나와요/);
+    assert.match(storeCtaHtml("zh-Hans", store), /App Store 和 Google Play 上的最新版本，手机语言设为中文时，界面也是中文/);
+    assert.match(storeCtaHtml("zh-Hant", store), /App Store 和 Google Play 上的最新版本，手機語言設為中文時，介面也是中文/);
+    assert.doesNotMatch(storeCtaHtml("ko", store), /음성|낭독/);
+    assert.doesNotMatch(storeCtaHtml("zh-Hans", store), /语音|朗读|音频/);
+    assert.doesNotMatch(storeCtaHtml("zh-Hant", store), /語音|朗讀|音訊/);
   }
   assert.equal(langOf('<html lang="ko">'), "ko");
   assert.equal(langOf('<html lang="zh-Hans">'), "zh-Hans");
   assert.equal(langOf('<html lang="fr">'), "en");
+  // The country pages' region tags take their language's words.
+  assert.equal(langOf('<html lang="ko-KR">'), "ko");
+  assert.equal(langOf('<html lang="zh-Hant-TW">'), "zh-Hant");
+  assert.equal(langOf('<html lang="zh-Hans-SG">'), "zh-Hans");
+  assert.equal(langOf('<html lang="en-HK">'), "en");
 });
 
 test("every built page carries the CTA only from the component, up to date with store.json", () => {
@@ -66,8 +74,8 @@ test("every built page carries the CTA only from the component, up to date with 
     const s = readFileSync(p, "utf8");
     const lang = langOf(s);
     const blocks = s.match(/<!-- cta:start -->[\s\S]*?<!-- cta:end -->/g) || [];
-    for (const b of blocks) assert.equal(b, storeCtaHtml(lang, store, sourceOf(p.slice(pub.length)), p.slice(pub.length), doorOf(s)), `${p}: stale or hand-edited CTA (run node site/scripts/apply-cta.mjs)`);
-    for (const b of s.match(/<!-- hero-cta:start -->[\s\S]*?<!-- hero-cta:end -->/g) || []) assert.equal(b, storeHeroHtml(lang, store, sourceOf(p.slice(pub.length)), p.slice(pub.length), doorOf(s)), `${p}: stale or hand-edited hero store line`);
+    for (const b of blocks) assert.equal(b, storeCtaHtml(lang, store, sourceOf(p.slice(pub.length)), p.slice(pub.length), doorOf(s), storefrontOf(s)), `${p}: stale or hand-edited CTA (run node site/scripts/apply-cta.mjs)`);
+    for (const b of s.match(/<!-- hero-cta:start -->[\s\S]*?<!-- hero-cta:end -->/g) || []) assert.equal(b, storeHeroHtml(lang, store, sourceOf(p.slice(pub.length)), p.slice(pub.length), doorOf(s), storefrontOf(s)), `${p}: stale or hand-edited hero store line`);
     const outside = s.replace(/<!-- (cta|hero-cta):start -->[\s\S]*?<!-- \1:end -->/g, "");
     assert.doesNotMatch(outside, /store-badge|store-soon|\/brand\/stores\/|id="waitlist"|#waitlist|action="\/api\/waitlist"/, `${p}: a CTA or waitlist outside the component`);
     if (blocks.length) withCta++;
@@ -256,7 +264,7 @@ test("a launch word a language lacks is a named stop, never a blank", () => {
   for (const lang of ["en", "es", "ko", "zh-Hans"]) for (const store of Object.values(STATES)) assert.ok(storeWords(lang, store).out, `${lang}: no out line`);
 });
 
-test("every live badge on every built page goes through /api/go/ to that page's exact tagged listing (EN, ES, KO, ZH)", () => {
+test("every live badge on every built page goes through /api/go/ to that page's exact tagged listing (EN, ES, KO, ZH, zh-Hant)", () => {
   const pub = new URL("../public/", import.meta.url).pathname;
   const store = storeConfig();
   const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
@@ -267,7 +275,7 @@ test("every live badge on every built page goes through /api/go/ to that page's 
     for (const href of hrefs(s)) {
       const kind = href.startsWith("/api/go/app-store") ? "ios" : href.startsWith("/api/go/google-play") ? "play" : null;
       assert.ok(kind, `${rel}: a badge that skips /api/go/ (${href})`);
-      const want = listingHref(kind, store, sourceOf(rel), rel, doorOf(s));
+      const want = listingHref(kind, store, sourceOf(rel), rel, doorOf(s), storefrontOf(s));
       assert.ok(want, `${rel}: a ${kind} badge while store.json has no ${kind} URL`);
       assert.equal(follow(href, store), want, `${rel}: /api/go/ does not land on the page's own listing`);
       if (want.includes("ppid=")) custom++;
@@ -278,7 +286,7 @@ test("every live badge on every built page goes through /api/go/ to that page's 
   if (store.app_store_url) {
     assert.ok(badges >= 130, `only ${badges} live badges checked`);
     assert.ok(custom >= 20, `only ${custom} badges open a custom product page`);
-    assert.deepEqual([...langs].sort(), ["en", "es", "ko", "zh-Hans"]);
+    assert.deepEqual([...langs].sort(), ["en", "es", "ko", "zh-Hans", "zh-Hant"]);
   }
 });
 
@@ -298,6 +306,12 @@ test("/api/go/ never carries anything from the request but our own campaign and 
     ["/api/go/google-play?listing=grief%26id%3Dcom.evil.app", PLAY], // a forged listing
     ["/api/go/app-store?listing=grief", IOS], // a Play listing is Play only
     ["/api/go/app-store/", IOS],
+    // A country page's storefront: only our own keys (store-links.mjs STOREFRONTS) change the store's country.
+    ["/api/go/app-store?sf=kr-ko&ct=home", `${IOS.replace("apps.apple.com/us/", "apps.apple.com/kr/")}?ct=home&mt=8`],
+    ["/api/go/google-play?sf=tw-zh", `${PLAY}&hl=zh-TW&gl=TW`],
+    ["/api/go/app-store?sf=xx-evil", IOS], // not one of our storefronts
+    ["/api/go/google-play?sf=kr-ko%26id%3Dcom.evil.app", PLAY], // a forged storefront
+    ["/api/go/app-store?sf=__proto__", IOS],
   ]) {
     const to = follow(href, store);
     assert.equal(to, want, href);

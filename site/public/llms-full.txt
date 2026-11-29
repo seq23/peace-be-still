@@ -2,7 +2,7 @@
 
 > Every public page of https://peacebestillapp.com, one section per page, built from the pages themselves each time the site is built (the page list is https://peacebestillapp.com/sitemap.xml). The short guide is https://peacebestillapp.com/llms.txt.
 
-239 pages.
+247 pages.
 
 <!-- page: https://peacebestillapp.com/ door=neutral -->
 Title: Peace Be Still: Bible, Sleep and Calm Chat for iPhone and Android
@@ -7444,6 +7444,188 @@ Peace Be Still is not affiliated with Bible Chat or any app named here. Names ar
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 21 Nov 2026
 
+<!-- page: https://peacebestillapp.com/hk/ door=neutral -->
+Title: Peace Be Still 應用程式免費下載 · 香港 App Store、Google Play
+URL: https://peacebestillapp.com/hk/
+Updated: 2026-11-29
+
+# 在香港免費下載 Peace Be Still
+
+一款陪你安靜開始一天、也安靜結束一天的手機應用程式，有兩條路可以走。iPhone 和 Android 都可以免費下載，手機語言設定為中文，介面就是繁體中文。
+
+## 兩條路，揀一條
+
+選一條適合你的路。不需要註冊帳號。以後可以在設定裡更改。
+
+### 藉著神的話語
+
+經文、禱告、聖經故事、教會的聲音。中文經文用1919年的和合本，一字不改。
+
+- 整本聖經免費讀
+
+- 詩篇之夜：睡前輕聲讀一篇詩篇，屏幕保持暗色
+
+- 晨間話語：每天早上一節經文和一句大聲說出來的宣告
+
+- 睡前禱告怎麼做（簡體中文）
+
+- 睡不著的時候讀的12節經文（簡體中文）
+
+- 聖經宣告12句（簡體中文）
+
+### 藉著心態與想像
+
+助眠音訊、想像你盼望的事、更新你的想法。除非你自己選擇加入，不會有宗教內容。
+
+- 晨間話語：每天早上一句平靜的話，大聲說出來
+
+- 想像之夜：在一個場景裡輕聲陪你入睡的夜間音訊
+
+- 心裡有事的時候，說出來，得到簡短平靜的回答
+
+- 369法則：怎麼做（簡體中文）
+
+- SATS 方法：一步一步來（簡體中文）
+
+- 早上的欣賞狂潮（簡體中文）
+
+## 這個名字從哪裡來
+
+Peace Be Still 取自耶穌平靜風浪時說的話。夜裡睡前，很多人最想聽的就是這句。
+
+耶穌醒了．斥責風、向海說、住了罷、靜了罷．風就止住、大大的平靜了。
+
+馬可福音 4:39 · 和合本
+
+## 免費的有哪些，訂閱多了什麼
+
+- 免費下載，免費的部分一直免費：沒有廣告，也沒有到期自動扣款的免費試用。
+
+- 整本聖經可以讀，每天早上一句話，日記只存在你的手機裡。
+
+- 第一個夜間音訊免費，之後每星期一個。
+
+- 聊天：每天免費 5 條訊息（13 至 17 歲每天可以得到一次回答）。
+
+訂閱以後，每天晚上都有夜間音訊，所有過去的故事和更長的旅程也都打開。訂閱方案裡，每天前 50 則聊天訊息受私隱保護，不會被用來訓練 AI。
+
+訂閱在美國是每月 $7.99 或每年 $39.99；在香港付款前，App Store 和 Google Play 會用港幣顯示價格。隨時可以在商店的訂閱設定裡取消。
+
+## 中文做得到的
+
+從 1.0.1 版起，App Store 和 Google Play 都一樣：手機語言設定為中文，介面、整本聖經和聊天都是中文。聽的部分還沒有中文：聖經朗讀是英文（KJV），夜間音訊只有英文和西班牙文。
+
+## 下載前大家常問什麼？
+
+### 在香港也是免費的嗎？
+
+是的。在香港的 App Store 和 Google Play 都能免費下載，免費的部分一直免費。訂閱是自己選的，沒有廣告，也沒有到期自動扣款的免費試用。
+
+### 需要開帳戶嗎？
+
+不用。選一條適合你的路。不需要註冊帳號。
+
+### 應用程式有中文嗎？
+
+有。手機語言設定為中文，介面、整本聖經（和合本）和聊天都是中文。朗讀和夜間音訊目前只有英文和西班牙文。
+
+### iPhone 和 Android 都能用嗎？
+
+都能用。點這一頁的 App Store 或 Google Play 按鈕，或在商店搜尋「Peace Be Still」。
+
+經文：和合本（1919年版，公有領域），按1919年版用字。
+
+<!-- page: https://peacebestillapp.com/hk/en/ door=neutral -->
+Title: Peace Be Still app in Hong Kong: free on iPhone and Android
+URL: https://peacebestillapp.com/hk/en/
+Updated: 2026-11-29
+
+# Get Peace Be Still in Hong Kong
+
+With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
+
+A calm phone app for the start and the end of the day, with two ways in. It is free to download on iPhone and Android in Hong Kong, and the screens follow your phone: English, or Traditional Chinese if your phone is set to it.
+
+## Two ways in. You pick one.
+
+Pick the way in that fits you. No account needed. You can change this later in Settings.
+
+### With God's Word
+
+Scripture, prayer, Bible stories, a church voice. In English it quotes the King James Bible; in Traditional Chinese, the 1919 Chinese Union Version (和合本).
+
+- The whole Bible to read, free
+
+- Psalm Nights: a Psalm whispered at bedtime, with the screen kept dark
+
+- Morning Word: one verse and one line to say out loud each morning
+
+- Psalms for sleep
+
+- Bible affirmations with their verses
+
+- A bedtime prayer
+
+### With mindset & imagination
+
+Night sessions, picturing what you hope for, renewing your thinking. No religious content unless you choose to add it.
+
+- Morning Word: one calm line to say out loud each morning
+
+- Imagination Nights: whispered night sessions inside a scene
+
+- A calm chat for what is on your mind
+
+- The Mindset page
+
+- The 369 method, step by step
+
+- The SATS method, step by step
+
+## Why the name
+
+Peace Be Still is named for the words Jesus spoke to the storm. They are the last thing many people want to hear at night.
+
+And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm.
+
+Mark 4:39 · KJV
+
+## What is free, and what a plan adds
+
+- Free to download, with a free part that stays free: no ads, no trial that turns into a charge.
+
+- The whole Bible to read, a daily line each morning, a journal that stays on your phone.
+
+- The first night session free, then one a week.
+
+- Chat: up to 5 messages a day, free (ages 13 to 17: one AI answer a day).
+
+A paid plan opens a night session every night, every past story and longer journeys. With a paid plan your first 50 chat messages each day are private and never used to train AI.
+
+The plan is $7.99 a month or $39.99 a year in the US; the App Store and Google Play show you the price in Hong Kong before you pay. Cancel any time in your store's subscriptions.
+
+## In English and Traditional Chinese
+
+Since version 1.0.1, on both the App Store and Google Play, the screens, the whole Bible and chat follow your phone's language, English or Traditional Chinese. The spoken audio is not there yet: the Bible is read aloud in English (King James), and the night sessions are in English and Spanish only.
+
+## What do people ask before they download?
+
+### Is Peace Be Still free in Hong Kong?
+
+Yes, it is free to download from the App Store and Google Play in Hong Kong, and the free part stays free. A paid plan is optional; there are no ads and no trial that turns into a charge.
+
+### Do I need an account?
+
+No. Pick the way in that fits you. No account needed.
+
+### Is the app in Traditional Chinese?
+
+The screens, the whole Bible and chat are, when your phone is set to Traditional Chinese. The spoken audio is English and Spanish only for now.
+
+### Does it work on iPhone and Android?
+
+Yes. Tap the App Store or Google Play button on this page, or search “Peace Be Still” in your store.
+
 <!-- page: https://peacebestillapp.com/kjv-bible-app/ door=neutral -->
 Title: KJV Bible app: what to look for · Peace Be Still
 URL: https://peacebestillapp.com/kjv-bible-app/
@@ -7552,11 +7734,11 @@ Updated: 2026-11-21
 
 # 새벽 5시의 기도, 미국에서도 이어갈 수 있도록
 
-Peace Be Still은 하루의 시작과 끝을 말씀으로 채우도록 돕는 휴대폰 앱이에요. 지금 앱은 영어와 스페인어로 되어 있고, 한국어로 드리는 새벽기도 여정은 2027년 1월 공개를 목표로 준비하고 있어요. 그때까지 이 페이지에서 무엇이 되고 무엇이 아직 안 되는지 있는 그대로 알려 드릴게요.
+Peace Be Still은 하루의 시작과 끝을 말씀으로 채우도록 돕는 휴대폰 앱이에요. 휴대폰 언어가 한국어이면 화면, 성경 전체(개역한글), 성경 채팅이 한국어로 나오고, 새벽기도 40일도 있어요. 이 페이지에서 무엇이 되고 무엇이 아직 안 되는지 있는 그대로 알려 드릴게요.
 
 ## 한눈에 보기
 
-지금 되는 것은 영어 흠정역(KJV) 성경 읽기와 듣기, 아침마다 드리는 말씀 선포, 잠들기 전 시편이에요. 모두 영어예요. AI 성경 채팅도 있어요. 앱의 한국어 화면과 한국어 새벽기도 여정은 아직 없고 2027년 1월을 목표로 만들고 있어요. 새해 첫 주에 쓸 신년 특새 6일 말씀과 기도는 이 웹사이트에서 지금 보실 수 있어요.
+한국어 휴대폰에서는 화면, 개역한글 성경 전체, 아침마다 드리는 말씀 선포, AI 성경 채팅, 새벽기도 40일이 한국어예요. 소리로 듣는 성경 낭독과 잠들기 전 시편은 아직 영어예요. 새해 첫 주에 쓸 신년 특새 6일 말씀과 기도는 이 웹사이트에서 지금 보실 수 있어요.
 
 이런 분께 맞는 글이에요: 교회가 멀어서, 혹은 출근 시간 때문에 새벽예배에 매일 가기 어려운 한인 성도, 그리고 영어 성경이 편한 2세 자녀와 함께 기도하고 싶은 부모님
 
@@ -7576,23 +7758,23 @@ App Store와 Google Play에서 받으실 수 있어요. 앱에는 아래 기능�
 
 기능 | 지금
 
-성경 읽기 | 영어 흠정역(KJV) 성경 전체. 무료
+성경 읽기 | 성경 전체. 무료. 휴대폰 언어가 한국어이면 개역한글
 
-성경 듣기 | KJV 낭독, 장 수가 계속 늘고 있어요
+성경 듣기 | 영어 KJV 낭독, 장 수가 계속 늘고 있어요
 
-Morning Word · 매일 선포 | 아침마다 성경 구절 하나로 드리는 선포 (영어)
+Morning Word · 매일 선포 | 아침마다 성경 구절 하나로 드리는 선포 (한국어 휴대폰에서는 개역한글)
 
-성경 채팅 | AI 채팅 (영어)
+성경 채팅 | AI 채팅 (휴대폰 언어가 한국어이면 한국어)
 
 Psalm Nights | 잠들기 전 시편을 속삭이듯 읽어 주는 밤 시간 (영어, AI 음성)
 
 오늘의 성경 이야기 | 하루에 한 편 (영어)
 
-한국어 화면 | 아직 없어요
+한국어 화면 | 있어요. 휴대폰 언어가 한국어이면 화면이 한국어로 나와요
 
 신년 특새 6일 말씀과 기도 | 이 웹사이트에서 지금 보실 수 있어요 (개역한글)
 
-앱 안의 한국어 새벽기도 여정 | 2027년 1월 공개를 목표로 준비하고 있어요
+새벽기도 40일 | 한국어 휴대폰에서 “하나님의 말씀과 함께”를 고르면 있어요. 매일 새벽 말씀 한 구절과 짧은 기도, 원하는 시간에 알림
 
 무료로 쓰는 부분은 계속 무료예요. 유료는 한 달 $7.99 또는 1년 $39.99이고, 광고와 자동 결제로 넘어가는 무료 체험은 없어요.
 
@@ -7600,9 +7782,9 @@ Psalm Nights | 잠들기 전 시편을 속삭이듯 읽어 주는 밤 시간 (�
 
 2027년 1월 4일 월요일부터 9일 토요일까지, 하루 하나의 주제와 개역한글 말씀, 기도 제목을 신년 특새 6일 말씀과 기도에 정리했어요. 교회 특새와 함께 쓰셔도, 갈 수 없는 날 집에서 따라 하셔도 좋아요.
 
-앱 안에서 새벽 시간에 맞춰 드리는 한국어 여정은 2027년 1월 공개를 목표로 만들고 있어요. 아직 만드는 중이라 담길 내용과 날짜는 바뀔 수 있어요. 한국어 성경 본문은 개역한글판을 써요.
+앱 안의 새벽기도 40일은 휴대폰 언어가 한국어일 때 “하나님의 말씀과 함께”를 고르면 나와요. 매일 새벽 말씀 한 구절과 짧은 기도를 주고, 원하는 시간에 알림을 보내요. 한국어 성경 본문은 개역한글판을 써요.
 
-준비가 끝나면 이 페이지와 인스타그램 @peacebestillapp에 가장 먼저 알려 드릴게요. 이메일 알림 신청은 따로 받지 않아요.
+새 소식은 이 페이지와 인스타그램 @peacebestillapp에 가장 먼저 알려 드릴게요. 이메일 알림 신청은 따로 받지 않아요.
 
 ## 이 페이지의 성경 본문은 무엇인가요?
 
@@ -7630,7 +7812,7 @@ Psalm Nights | 잠들기 전 시편을 속삭이듯 읽어 주는 밤 시간 (�
 
 ### Peace Be Still은 한국어로 쓸 수 있나요?
 
-앱은 아직 아니에요. 지금 앱 화면과 낭독은 영어와 스페인어이고, 채팅도 마찬가지예요. 이 웹사이트의 한국어 페이지와 신년 특새 6일 말씀은 지금 보실 수 있고, 앱 안의 한국어 새벽기도 여정은 2027년 1월 공개를 목표로 준비하고 있어요.
+네. App Store와 Google Play의 최신 버전에서 휴대폰 언어가 한국어이면 화면, 성경 전체(개역한글), 채팅이 한국어로 나오고, 새벽기도 40일도 있어요. 소리로 듣는 낭독은 아직 영어와 스페인어예요. 신년 특새 6일 말씀은 이 웹사이트에서 보실 수 있어요.
 
 ### 무료인가요?
 
@@ -7708,7 +7890,7 @@ Updated: 2026-11-29
 
 - 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
 
@@ -7784,7 +7966,7 @@ Peace Be Still에는 아침을 기분 좋게 여는 한 문장과, 마음을 가
 
 에이브러햄 힉스(Abraham-Hicks)는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 에스더 힉스, Abraham-Hicks Publications나 그 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요. Abraham-Hicks는 해당 소유자의 상표예요.
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
 
@@ -7866,7 +8048,7 @@ Peace Be Still에는 하루를 채우는 조각들이 있어요. 아침을 기�
 
 에이브러햄 힉스(Abraham-Hicks)는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 에스더 힉스, Abraham-Hicks Publications나 그 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요. Abraham-Hicks는 해당 소유자의 상표예요.
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
 
@@ -7977,9 +8159,9 @@ Updated: 2026-11-29
 
 Peace Be Still은 아침마다 성경 구절 하나에 맞춘 선포 한 줄을 줘요. 구절은 한 글자도 바꾸지 않아요.
 
-- 아침의 말씀 (Morning Word): 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.
+- 아침의 말씀 (Morning Word): 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store와 Google Play의 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.
 
-- 성경 전체를 휴대폰에서 읽을 수 있어요(App Store 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.
+- 성경 전체를 휴대폰에서 읽을 수 있어요(App Store와 Google Play의 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.
 
 - 성경 채팅: 궁금한 걸 물으면 구절과 함께 짧은 답이 와요. 답에는 늘 AI라고 표시돼요. 무료는 하루 한 번, 메시지 5개까지예요(13~17세는 하루 한 번 답을 받아요).
 
@@ -7999,7 +8181,7 @@ App Store나 Google Play에서 Peace Be Still을 무료로 받으세요.
 
 ### 말씀 선포 앱이 있나요?
 
-Peace Be Still의 아침의 말씀(Morning Word)이 매일 성경 구절 하나와 선포 한 줄을 무료로 줘요. App Store 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나와요. App Store와 Google Play에 있어요.
+Peace Be Still의 아침의 말씀(Morning Word)이 매일 성경 구절 하나와 선포 한 줄을 무료로 줘요. App Store와 Google Play의 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나와요. App Store와 Google Play에 있어요.
 
 ## 함께 읽기
 
@@ -8074,9 +8256,9 @@ Updated: 2026-11-29
 
 Peace Be Still은 아침마다 새 선포 한 줄을 성경 구절과 함께 줘요.
 
-- 아침의 말씀 (Morning Word): 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.
+- 아침의 말씀 (Morning Word): 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store와 Google Play의 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.
 
-- 성경 전체를 휴대폰에서 읽을 수 있어요(App Store 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.
+- 성경 전체를 휴대폰에서 읽을 수 있어요(App Store와 Google Play의 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.
 
 - 성경 채팅: 궁금한 걸 물으면 구절과 함께 짧은 답이 와요. 답에는 늘 AI라고 표시돼요. 무료는 하루 한 번, 메시지 5개까지예요(13~17세는 하루 한 번 답을 받아요).
 
@@ -8286,7 +8468,7 @@ Deuteronomy 6:6-7 · KJV
 
 ## Peace Be Still로 할 수 있는 것
 
-지금 앱은 영어예요. 영어가 편한 자녀라면 KJV 성경 읽기·듣기와 아침 선포(Morning Word)를 함께 쓸 수 있어요. 한국어 새벽기도 여정은 2027년 1월을 목표로 준비 중이에요. 자세히 보기
+앱은 휴대폰 언어를 따라가요. 부모님 휴대폰이 한국어이면 개역한글과 새벽기도 40일이, 영어가 편한 자녀의 휴대폰이 영어이면 KJV 성경 읽기·듣기와 아침 선포(Morning Word)가 나와요. 자세히 보기
 
 ## 더 궁금한 점이 있으신가요?
 
@@ -8358,7 +8540,7 @@ Updated: 2026-11-29
 
 - 마인드셋 채팅: 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 5개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 매일 처음 50개 메시지가 비공개이고 AI 학습에 쓰이지 않아요.
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
 
@@ -8452,9 +8634,9 @@ Updated: 2026-11-29
 
 Peace Be Still은 아침마다 성경 구절 하나에 맞춘 선포 한 줄을 줘요. 구절은 한 글자도 바꾸지 않아요.
 
-- 아침의 말씀 (Morning Word): 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.
+- 아침의 말씀 (Morning Word): 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store와 Google Play의 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.
 
-- 성경 전체를 휴대폰에서 읽을 수 있어요(App Store 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.
+- 성경 전체를 휴대폰에서 읽을 수 있어요(App Store와 Google Play의 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.
 
 - 성경 채팅: 궁금한 걸 물으면 구절과 함께 짧은 답이 와요. 답에는 늘 AI라고 표시돼요. 무료는 하루 한 번, 메시지 5개까지예요(13~17세는 하루 한 번 답을 받아요).
 
@@ -8527,7 +8709,7 @@ Peace Be Still의 일기에 휠을 적고, 아침마다 Morning Word로 한 문�
 
 - 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
 
@@ -8605,7 +8787,7 @@ Updated: 2026-11-29
 
 - 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -8677,7 +8859,7 @@ Peace Be Still의 상상의 밤은 소원이 이루어진 모습을 그리고 �
 
 - 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
 
@@ -8833,7 +9015,7 @@ Peace Be Still은 문이 두 개인 앱이에요. 하나는 밤에 바라는 장
 
 - 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
 
@@ -8992,7 +9174,7 @@ Peace Be Still에는 기법마다 상상의 밤이 있어요. Living in the End,
 
 - 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
 
@@ -9078,7 +9260,7 @@ Peace Be Still은 문이 두 개인 앱이에요. 하나는 밤에 바라는 장
 
 - 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
 
@@ -9248,7 +9430,7 @@ Updated: 2026-11-21
 
 ## Peace Be Still과 함께
 
-지금 Peace Be Still 앱은 영어와 스페인어예요. 아침마다 성경 구절 하나로 드리는 선포(Morning Word)와 KJV 성경 읽기·듣기를 쓰실 수 있어요. 앱 안에서 새벽 시간에 맞춰 드리는 한국어 여정은 2027년 1월 공개를 목표로 준비하고 있어요. 소식은 이 페이지와 인스타그램 @peacebestillapp에 먼저 올릴게요.
+휴대폰 언어가 한국어이면 Peace Be Still 앱의 화면, 성경 전체(개역한글), 성경 채팅이 한국어로 나와요. 앱 안의 새벽기도 40일은 매일 새벽 말씀 한 구절과 짧은 기도를 주고, 원하는 시간에 알림을 보내요. 소리로 듣는 낭독은 아직 영어(KJV)예요. 소식은 이 페이지와 인스타그램 @peacebestillapp에 먼저 올릴게요.
 
 이 페이지의 말씀은 개역한글판(대한성서공회 번역, 1961)을 한 글자도 바꾸지 않고 옮겼어요. 대한성서공회는 개역한글판의 저작권 보호기간이 2011년 12월 31일에 끝났다고 밝히고 있어요. 지금 많은 교회에서 읽는 개역개정은 저작권이 있어서 옮기지 않았어요. 개역개정과는 맞춤법과 몇몇 낱말이 조금 다르니, 가지고 계신 성경과 나란히 펴 보셔도 좋아요.
 
@@ -9384,7 +9566,7 @@ Peace Be Still의 Morning Word가 감사 폭주를 여는 소리 내어 말할 �
 
 에이브러햄 힉스(Abraham-Hicks)는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 에스더 힉스, Abraham-Hicks Publications나 그 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요. Abraham-Hicks는 해당 소유자의 상표예요.
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
 
@@ -9466,7 +9648,7 @@ Updated: 2026-11-21
 
 ## Peace Be Still은 지금 새벽기도 앱인가요?
 
-솔직히 말씀드리면 아직은 아니에요. 지금 Peace Be Still은 영어와 스페인어로 된 성경 앱이에요. 아침마다 성경 구절 하나로 드리는 선포(Morning Word), KJV 성경 전체, AI 성경 채팅이 있어요. 광고와 자동 결제 체험은 없어요. 한국어 새벽기도 여정은 2027년 1월을 목표로 준비 중이에요. 자세한 내용은 한국어 안내 페이지에 있어요.
+네. 휴대폰 언어가 한국어이면 앱 안에 새벽기도 40일이 있어요. 매일 새벽 말씀 한 구절과 짧은 기도, 원하는 시간에 알림이 와요. 화면, 개역한글 성경 전체, 아침마다 드리는 선포(Morning Word), AI 성경 채팅도 한국어로 나와요. 광고와 자동 결제 체험은 없어요. 자세한 내용은 한국어 안내 페이지에 있어요.
 
 ## 더 궁금한 점이 있으신가요?
 
@@ -9480,7 +9662,7 @@ Updated: 2026-11-21
 
 ### Peace Be Still은 한국어 성경을 쓰나요?
 
-이 웹사이트의 한국어 페이지는 개역한글판(대한성서공회 번역, 1961)을 그대로 옮겨 써요. 앱에는 아직 영어 KJV와 스페인어 성경만 있고, 1월 한국어 여정에 개역한글판을 넣을 준비를 하고 있어요.
+이 웹사이트의 한국어 페이지는 개역한글판(대한성서공회 번역, 1961)을 그대로 옮겨 써요. 앱도 휴대폰 언어가 한국어이면 성경 전체를 개역한글판으로 보여 줘요.
 
 ## 함께 읽기
 
@@ -9549,7 +9731,7 @@ Updated: 2026-11-21
 
 ## Peace Be Still로 할 수 있는 것
 
-지금 앱에서는 아침마다 성경 구절 하나로 드리는 선포(Morning Word)와 KJV 성경 읽기·듣기를 쓰실 수 있어요. 모두 영어예요. 새해 첫 주에는 신년 특새 6일 말씀과 기도를 따라 해 보세요. 앱 안의 한국어 새벽기도 여정은 2027년 1월을 목표로 준비 중이에요. 자세히 보기
+휴대폰 언어가 한국어이면 앱의 새벽기도 40일, 아침마다 드리는 선포(Morning Word), 개역한글 성경 전체가 한국어로 나와요. 소리로 듣는 낭독은 아직 영어(KJV)예요. 새해 첫 주에는 신년 특새 6일 말씀과 기도를 따라 해 보세요. 자세히 보기
 
 ## 더 궁금한 점이 있으신가요?
 
@@ -9618,7 +9800,7 @@ Updated: 2026-11-21
 
 ## Peace Be Still과 새벽 시간
 
-지금 앱의 Morning Word는 아침마다 성경 구절 하나로 하루를 여는 선포예요(영어). 한국어 새벽기도 여정은 2027년 1월을 목표로 준비 중이에요. 한국어 안내 보기
+앱의 새벽기도 40일은 원하는 시간에 알림을 보내고, 매일 새벽 말씀 한 구절과 짧은 기도를 줘요(휴대폰 언어가 한국어일 때). Morning Word는 아침마다 성경 구절 하나로 하루를 여는 선포예요. 한국어 안내 보기
 
 ## 더 궁금한 점이 있으신가요?
 
@@ -9765,7 +9947,7 @@ Updated: 2026-11-29
 
 - 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
 
@@ -9845,7 +10027,7 @@ Updated: 2026-11-21
 
 ## 신년 특새 6일 말씀과 기도
 
-2027년 1월 4일부터 9일까지 하루 하나씩 따라 할 수 있는 주제와 말씀, 기도 제목을 신년 특새 6일 말씀과 기도에 정리했어요. 앱 안의 한국어 새벽기도 여정은 2027년 1월을 목표로 준비 중이에요. 지금 앱은 영어예요.
+2027년 1월 4일부터 9일까지 하루 하나씩 따라 할 수 있는 주제와 말씀, 기도 제목을 신년 특새 6일 말씀과 기도에 정리했어요. 앱 안에는 한국어 새벽기도 40일도 있어요(휴대폰 언어가 한국어일 때).
 
 ## 더 궁금한 점이 있으신가요?
 
@@ -9934,7 +10116,7 @@ Peace Be Still의 마인드셋 문은 바로 이 연습을 위해 만들었어�
 
 - 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
 
-- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
 
 - 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
 
@@ -10042,6 +10224,188 @@ Peace Be Still에 관계가 잘 풀리는 모습을 그려 보는 속삭이는 �
 - Bustle: 속삭임 기법, 영문 (2026년 11월 29일 확인)
 
 Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/kr/ door=neutral -->
+Title: Peace Be Still 앱 무료 다운로드 · 한국 App Store, Google Play
+URL: https://peacebestillapp.com/kr/
+Updated: 2026-11-29
+
+# Peace Be Still, 한국에서 무료로 받기
+
+하루의 시작과 끝을 차분하게 채우도록 돕는 휴대폰 앱이에요. 들어가는 길이 두 갈래 있어요. iPhone과 Android 모두 무료로 받을 수 있고, 휴대폰 언어가 한국어이면 화면도 한국어로 나와요.
+
+## 두 갈래 길, 하나를 고르세요
+
+나에게 맞는 길을 고르세요. 계정은 필요 없어요. 나중에 설정에서 바꿀 수 있어요.
+
+### 하나님의 말씀과 함께
+
+성경, 기도, 성경 이야기, 교회의 목소리. 한국어로는 개역한글(1961)을 그대로 인용해요. 한국어 휴대폰에서는 새벽기도 40일도 있어요. 매일 새벽 말씀 한 구절과 짧은 기도, 그리고 원하는 시간에 알림이 와요.
+
+- 성경 전체를 무료로 읽을 수 있어요
+
+- 시편의 밤: 잠들기 전 시편 한 편을 속삭이듯 읽어 주고, 화면은 어둡게 유지돼요
+
+- 아침의 말씀: 아침마다 구절 하나와 소리 내어 말할 선포 한 줄
+
+- 집에서 드리는 새벽기도
+
+- 새벽기도 때 붙잡는 구절 12개
+
+- 성경 말씀 선포 12가지
+
+### 마음가짐과 상상과 함께
+
+밤 세션, 바라는 것을 그려 보기, 생각을 새롭게 하기. 원하실 때만 종교적인 내용을 더해요.
+
+- 아침 한 줄(Morning Word): 아침마다 소리 내어 말할 차분한 한 문장
+
+- 상상의 밤: 한 장면 안에서 속삭이듯 들려주는 밤 세션
+
+- 마음에 걸리는 걸 말하면 짧고 차분하게 답하는 채팅
+
+- 369 법칙, 하는 법과 예시
+
+- SATS 기법, 한 단계씩
+
+- 아침의 감사 폭주
+
+## 앱 이름이 나온 말씀
+
+Peace Be Still은 예수님께서 풍랑을 잠잠하게 하신 말씀에서 이름을 따왔어요. 밤에 마지막으로 듣고 싶은 말이기도 해요.
+
+예수께서 깨어 바람을 꾸짖으시며 바다더러 이르시되 잠잠하라 고요하라 하시니 바람이 그치고 아주 잔잔하여지더라
+
+마가복음 4:39 · 개역한글
+
+## 무료로 쓰는 것, 플랜이 더해 주는 것
+
+- 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 광고도, 자동 결제로 넘어가는 무료 체험도 없어요.
+
+- 성경 전체 읽기, 아침마다 한 줄, 휴대폰에만 남는 일기.
+
+- 밤 세션은 첫 번째가 무료이고, 그다음은 일주일에 한 편이에요.
+
+- 채팅은 하루에 무료로 메시지 5개까지예요(13~17세는 하루 한 번 답을 받아요).
+
+유료 플랜을 쓰면 밤 세션이 매일 밤 열리고, 지난 이야기 전체와 더 긴 여정도 열려요. 유료 플랜에서는 매일 처음 50개 채팅 메시지가 비공개이고 AI 학습에 쓰이지 않아요.
+
+플랜은 미국 기준 한 달 $7.99, 1년 $39.99이에요. 한국에서 내실 가격은 결제하기 전에 App Store와 Google Play가 원화로 보여 줘요. 스토어의 구독 메뉴에서 언제든 해지할 수 있어요.
+
+## 한국어로 되는 것
+
+1.0.1부터 App Store와 Google Play 모두, 휴대폰 언어가 한국어이면 화면, 성경 전체, 채팅이 한국어로 나와요. 소리로 듣는 부분은 아직이에요. 성경 낭독은 영어(KJV)이고, 밤 세션 음성은 영어와 스페인어로만 나와요.
+
+## 받기 전에 무엇이 궁금하세요?
+
+### 한국에서도 무료인가요?
+
+네. 한국 App Store와 Google Play에서 무료로 받으실 수 있고, 무료로 쓰는 부분은 계속 무료예요. 유료 플랜은 원하실 때만 쓰시면 되고, 광고도 자동 결제로 넘어가는 무료 체험도 없어요.
+
+### 계정이 필요한가요?
+
+아니요. 나에게 맞는 길을 고르세요. 계정은 필요 없어요.
+
+### 앱이 한국어로 나오나요?
+
+네. 휴대폰 언어가 한국어이면 화면, 성경 전체(개역한글), 채팅이 한국어로 나와요. 소리로 듣는 낭독과 밤 세션 음성은 아직 영어와 스페인어예요.
+
+### iPhone과 Android에서 다 되나요?
+
+네. 이 페이지의 App Store나 Google Play 버튼을 누르시거나, 스토어에서 “Peace Be Still”을 검색해 주세요.
+
+성경 본문: 개역한글판 (대한성서공회 번역, 1961). 대한성서공회는 개역한글판의 저작권 보호기간이 2011년 12월 31일에 끝났다고 밝히고 있어요.
+
+<!-- page: https://peacebestillapp.com/kr/en/ door=neutral -->
+Title: Peace Be Still app in South Korea: free on iPhone and Android
+URL: https://peacebestillapp.com/kr/en/
+Updated: 2026-11-29
+
+# Get Peace Be Still in South Korea
+
+With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
+
+A calm phone app for the start and the end of the day, with two ways in. It is free to download on iPhone and Android in South Korea, and the screens follow your phone: English, or Korean if your phone is set to it.
+
+## Two ways in. You pick one.
+
+Pick the way in that fits you. No account needed. You can change this later in Settings.
+
+### With God's Word
+
+Scripture, prayer, Bible stories, a church voice. In English it quotes the King James Bible; in Korean, the 개역한글 (1961). On a Korean phone the God's Word door also has 새벽기도, 40 mornings of dawn prayer, each with a verse, a short prayer and a reminder at the time you pick.
+
+- The whole Bible to read, free
+
+- Psalm Nights: a Psalm whispered at bedtime, with the screen kept dark
+
+- Morning Word: one verse and one line to say out loud each morning
+
+- Psalms for sleep
+
+- Bible affirmations with their verses
+
+- A bedtime prayer
+
+### With mindset & imagination
+
+Night sessions, picturing what you hope for, renewing your thinking. No religious content unless you choose to add it.
+
+- Morning Word: one calm line to say out loud each morning
+
+- Imagination Nights: whispered night sessions inside a scene
+
+- A calm chat for what is on your mind
+
+- The Mindset page
+
+- The 369 method, step by step
+
+- The SATS method, step by step
+
+## Why the name
+
+Peace Be Still is named for the words Jesus spoke to the storm. They are the last thing many people want to hear at night.
+
+And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm.
+
+Mark 4:39 · KJV
+
+## What is free, and what a plan adds
+
+- Free to download, with a free part that stays free: no ads, no trial that turns into a charge.
+
+- The whole Bible to read, a daily line each morning, a journal that stays on your phone.
+
+- The first night session free, then one a week.
+
+- Chat: up to 5 messages a day, free (ages 13 to 17: one AI answer a day).
+
+A paid plan opens a night session every night, every past story and longer journeys. With a paid plan your first 50 chat messages each day are private and never used to train AI.
+
+The plan is $7.99 a month or $39.99 a year in the US; the App Store and Google Play show you the price in South Korea before you pay. Cancel any time in your store's subscriptions.
+
+## In English and Korean
+
+Since version 1.0.1, on both the App Store and Google Play, the screens, the whole Bible and chat follow your phone's language, English or Korean. The spoken audio is not there yet: the Bible is read aloud in English (King James), and the night sessions are in English and Spanish only.
+
+## What do people ask before they download?
+
+### Is Peace Be Still free in South Korea?
+
+Yes, it is free to download from the App Store and Google Play in South Korea, and the free part stays free. A paid plan is optional; there are no ads and no trial that turns into a charge.
+
+### Do I need an account?
+
+No. Pick the way in that fits you. No account needed.
+
+### Is the app in Korean?
+
+The screens, the whole Bible and chat are, when your phone is set to Korean. The spoken audio is English and Spanish only for now.
+
+### Does it work on iPhone and Android?
+
+Yes. Tap the App Store or Google Play button on this page, or search “Peace Be Still” in your store.
 
 <!-- page: https://peacebestillapp.com/mindset/ door=mindset -->
 Title: Mindset: declarations and Imagination Nights · Peace Be Still
@@ -19442,6 +19806,188 @@ A Cushite official in King Zedekiah's court who rescued the prophet Jeremiah fro
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
 
+<!-- page: https://peacebestillapp.com/sg/ door=neutral -->
+Title: Peace Be Still 应用免费下载 · 新加坡 App Store、Google Play
+URL: https://peacebestillapp.com/sg/
+Updated: 2026-11-29
+
+# 在新加坡免费下载 Peace Be Still
+
+一款陪你安静开始一天、也安静结束一天的手机应用，有两条路可以走。iPhone 和 Android 都能免费下载，手机语言设成中文，界面就是简体中文。
+
+## 两条路，选一条
+
+选一条适合你的路。不需要注册账号。以后可以在设置里更改。
+
+### 借着神的话语
+
+经文、祷告、圣经故事、教会的声音。中文经文用1919年的和合本，一字不改。
+
+- 整本圣经免费读
+
+- 诗篇之夜：睡前轻声读一篇诗篇，屏幕保持暗色
+
+- 晨间话语：每天早上一节经文和一句大声说出来的宣告
+
+- 睡前祷告怎么做
+
+- 睡不着的时候读的12节经文
+
+- 圣经宣告12句
+
+### 借着心态与想象
+
+助眠音频、想象你盼望的事、更新你的想法。除非你自己选择加入，不会有宗教内容。
+
+- 晨间话语：每天早上一句平静的话，大声说出来
+
+- 想象之夜：在一个场景里轻声陪你入睡的夜间音频
+
+- 心里有事的时候，说出来，得到简短平静的回答
+
+- 369法则：怎么做
+
+- SATS 方法：一步一步来
+
+- 早上的欣赏狂潮
+
+## 这个名字从哪里来
+
+Peace Be Still 取自耶稣平静风浪时说的话。夜里睡前，很多人最想听的就是这一句。
+
+耶稣醒了．斥责风、向海说、住了罢、静了罢．风就止住、大大的平静了。
+
+马可福音 4:39 · 和合本
+
+## 免费的有哪些，订阅多了什么
+
+- 免费下载，免费的部分一直免费：没有广告，也没有到期自动扣费的免费试用。
+
+- 整本圣经可以读，每天早上一句话，日记只存在你的手机里。
+
+- 第一个夜间音频免费，之后每周一个。
+
+- 聊天：每天免费 5 条消息（13 至 17 岁每天可以得到一次回答）。
+
+订阅以后，每天晚上都有夜间音频，所有过去的故事和更长的旅程也都打开。订阅方案里，每天前 50 条聊天消息是私密的，不会被用来训练 AI。
+
+订阅在美国是每月 $7.99 或每年 $39.99；在新加坡付款前，App Store 和 Google Play 会用新元显示价格。随时可以在商店的订阅设置里取消。
+
+## 中文做得到的
+
+从 1.0.1 版起，App Store 和 Google Play 都一样：手机语言设成中文，界面、整本圣经和聊天都是中文。听的部分还没有中文：圣经朗读是英文（KJV），夜间音频只有英文和西班牙文。
+
+## 下载前大家常问什么？
+
+### 在新加坡也是免费的吗？
+
+是的。在新加坡的 App Store 和 Google Play 都能免费下载，免费的部分一直免费。订阅是自己选的，没有广告，也没有到期自动扣费的免费试用。
+
+### 需要注册账号吗？
+
+不用。选一条适合你的路。不需要注册账号。
+
+### 应用有中文吗？
+
+有。手机语言设成中文，界面、整本圣经（和合本）和聊天都是中文。朗读和夜间音频目前只有英文和西班牙文。
+
+### iPhone 和 Android 都能用吗？
+
+都能用。点这一页的 App Store 或 Google Play 按钮，或在商店搜索“Peace Be Still”。
+
+经文：和合本（1919年版，公有领域），按1919年版用字，由繁体原文转成简体。
+
+<!-- page: https://peacebestillapp.com/sg/en/ door=neutral -->
+Title: Peace Be Still app in Singapore: free on iPhone and Android
+URL: https://peacebestillapp.com/sg/en/
+Updated: 2026-11-29
+
+# Get Peace Be Still in Singapore
+
+With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
+
+A calm phone app for the start and the end of the day, with two ways in. It is free to download on iPhone and Android in Singapore, and the screens follow your phone: English, or Simplified Chinese if your phone is set to it.
+
+## Two ways in. You pick one.
+
+Pick the way in that fits you. No account needed. You can change this later in Settings.
+
+### With God's Word
+
+Scripture, prayer, Bible stories, a church voice. In English it quotes the King James Bible; in Simplified Chinese, the 1919 Chinese Union Version (和合本).
+
+- The whole Bible to read, free
+
+- Psalm Nights: a Psalm whispered at bedtime, with the screen kept dark
+
+- Morning Word: one verse and one line to say out loud each morning
+
+- Psalms for sleep
+
+- Bible affirmations with their verses
+
+- A bedtime prayer
+
+### With mindset & imagination
+
+Night sessions, picturing what you hope for, renewing your thinking. No religious content unless you choose to add it.
+
+- Morning Word: one calm line to say out loud each morning
+
+- Imagination Nights: whispered night sessions inside a scene
+
+- A calm chat for what is on your mind
+
+- The Mindset page
+
+- The 369 method, step by step
+
+- The SATS method, step by step
+
+## Why the name
+
+Peace Be Still is named for the words Jesus spoke to the storm. They are the last thing many people want to hear at night.
+
+And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm.
+
+Mark 4:39 · KJV
+
+## What is free, and what a plan adds
+
+- Free to download, with a free part that stays free: no ads, no trial that turns into a charge.
+
+- The whole Bible to read, a daily line each morning, a journal that stays on your phone.
+
+- The first night session free, then one a week.
+
+- Chat: up to 5 messages a day, free (ages 13 to 17: one AI answer a day).
+
+A paid plan opens a night session every night, every past story and longer journeys. With a paid plan your first 50 chat messages each day are private and never used to train AI.
+
+The plan is $7.99 a month or $39.99 a year in the US; the App Store and Google Play show you the price in Singapore before you pay. Cancel any time in your store's subscriptions.
+
+## In English and Simplified Chinese
+
+Since version 1.0.1, on both the App Store and Google Play, the screens, the whole Bible and chat follow your phone's language, English or Simplified Chinese. The spoken audio is not there yet: the Bible is read aloud in English (King James), and the night sessions are in English and Spanish only.
+
+## What do people ask before they download?
+
+### Is Peace Be Still free in Singapore?
+
+Yes, it is free to download from the App Store and Google Play in Singapore, and the free part stays free. A paid plan is optional; there are no ads and no trial that turns into a charge.
+
+### Do I need an account?
+
+No. Pick the way in that fits you. No account needed.
+
+### Is the app in Simplified Chinese?
+
+The screens, the whole Bible and chat are, when your phone is set to Simplified Chinese. The spoken audio is English and Spanish only for now.
+
+### Does it work on iPhone and Android?
+
+Yes. Tap the App Store or Google Play button on this page, or search “Peace Be Still” in your store.
+
 <!-- page: https://peacebestillapp.com/support door=neutral -->
 Title: Help and support · Peace Be Still
 URL: https://peacebestillapp.com/support
@@ -19511,6 +20057,188 @@ Your saved verses, journal and settings stay on your phone. If you subscribe, yo
 
 - Terms of use
 
+<!-- page: https://peacebestillapp.com/tw/ door=neutral -->
+Title: Peace Be Still 應用程式免費下載 · 台灣 App Store、Google Play
+URL: https://peacebestillapp.com/tw/
+Updated: 2026-11-29
+
+# 在台灣免費下載 Peace Be Still
+
+一款陪你安靜開始一天、也安靜結束一天的手機應用程式，有兩條路可以走。iPhone 和 Android 都能免費下載，手機語言設成中文，介面就是繁體中文。
+
+## 兩條路，選一條
+
+選一條適合你的路。不需要註冊帳號。以後可以在設定裡更改。
+
+### 藉著神的話語
+
+經文、禱告、聖經故事、教會的聲音。中文經文用1919年的和合本，一字不改。
+
+- 整本聖經免費讀
+
+- 詩篇之夜：睡前輕聲讀一篇詩篇，螢幕保持暗色
+
+- 晨間話語：每天早上一節經文和一句大聲說出來的宣告
+
+- 睡前禱告怎麼做（簡體中文）
+
+- 睡不著的時候讀的12節經文（簡體中文）
+
+- 聖經宣告12句（簡體中文）
+
+### 藉著心態與想像
+
+助眠音訊、想像你盼望的事、更新你的想法。除非你自己選擇加入，不會有宗教內容。
+
+- 晨間話語：每天早上一句平靜的話，大聲說出來
+
+- 想像之夜：在一個場景裡輕聲陪你入睡的夜間音訊
+
+- 心裡有事的時候，說出來，得到簡短平靜的回答
+
+- 369法則：怎麼做（簡體中文）
+
+- SATS 方法：一步一步來（簡體中文）
+
+- 早上的欣賞狂潮（簡體中文）
+
+## 這個名字從哪裡來
+
+Peace Be Still 取自耶穌平靜風浪時說的話。夜裡睡前，很多人最想聽的就是這句。
+
+耶穌醒了．斥責風、向海說、住了罷、靜了罷．風就止住、大大的平靜了。
+
+馬可福音 4:39 · 和合本
+
+## 免費的有哪些，訂閱多了什麼
+
+- 免費下載，免費的部分一直免費：沒有廣告，也沒有到期自動扣款的免費試用。
+
+- 整本聖經可以讀，每天早上一句話，日記只存在你的手機裡。
+
+- 第一個夜間音訊免費，之後每週一個。
+
+- 聊天：每天免費 5 條訊息（13 至 17 歲每天可以得到一次回答）。
+
+訂閱以後，每天晚上都有夜間音訊，所有過去的故事和更長的旅程也都打開。訂閱方案裡，每天前 50 則聊天訊息是私密的，不會被用來訓練 AI。
+
+訂閱在美國是每月 $7.99 或每年 $39.99；在台灣付款前，App Store 和 Google Play 會用新台幣顯示價格。隨時可以在商店的訂閱設定裡取消。
+
+## 中文做得到的
+
+從 1.0.1 版起，App Store 和 Google Play 都一樣：手機語言設成中文，介面、整本聖經和聊天都是中文。聽的部分還沒有中文：聖經朗讀是英文（KJV），夜間音訊只有英文和西班牙文。
+
+## 下載前大家常問什麼？
+
+### 在台灣也是免費的嗎？
+
+是的。在台灣的 App Store 和 Google Play 都能免費下載，免費的部分一直免費。訂閱是自己選的，沒有廣告，也沒有到期自動扣款的免費試用。
+
+### 需要註冊帳號嗎？
+
+不用。選一條適合你的路。不需要註冊帳號。
+
+### 應用程式有中文嗎？
+
+有。手機語言設成中文，介面、整本聖經（和合本）和聊天都是中文。朗讀和夜間音訊目前只有英文和西班牙文。
+
+### iPhone 和 Android 都能用嗎？
+
+都能用。點這一頁的 App Store 或 Google Play 按鈕，或在商店搜尋「Peace Be Still」。
+
+經文：和合本（1919年版，公有領域），按1919年版用字。
+
+<!-- page: https://peacebestillapp.com/tw/en/ door=neutral -->
+Title: Peace Be Still app in Taiwan: free on iPhone and Android
+URL: https://peacebestillapp.com/tw/en/
+Updated: 2026-11-29
+
+# Get Peace Be Still in Taiwan
+
+With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
+
+A calm phone app for the start and the end of the day, with two ways in. It is free to download on iPhone and Android in Taiwan, and the screens follow your phone: English, or Traditional Chinese if your phone is set to it.
+
+## Two ways in. You pick one.
+
+Pick the way in that fits you. No account needed. You can change this later in Settings.
+
+### With God's Word
+
+Scripture, prayer, Bible stories, a church voice. In English it quotes the King James Bible; in Traditional Chinese, the 1919 Chinese Union Version (和合本).
+
+- The whole Bible to read, free
+
+- Psalm Nights: a Psalm whispered at bedtime, with the screen kept dark
+
+- Morning Word: one verse and one line to say out loud each morning
+
+- Psalms for sleep
+
+- Bible affirmations with their verses
+
+- A bedtime prayer
+
+### With mindset & imagination
+
+Night sessions, picturing what you hope for, renewing your thinking. No religious content unless you choose to add it.
+
+- Morning Word: one calm line to say out loud each morning
+
+- Imagination Nights: whispered night sessions inside a scene
+
+- A calm chat for what is on your mind
+
+- The Mindset page
+
+- The 369 method, step by step
+
+- The SATS method, step by step
+
+## Why the name
+
+Peace Be Still is named for the words Jesus spoke to the storm. They are the last thing many people want to hear at night.
+
+And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm.
+
+Mark 4:39 · KJV
+
+## What is free, and what a plan adds
+
+- Free to download, with a free part that stays free: no ads, no trial that turns into a charge.
+
+- The whole Bible to read, a daily line each morning, a journal that stays on your phone.
+
+- The first night session free, then one a week.
+
+- Chat: up to 5 messages a day, free (ages 13 to 17: one AI answer a day).
+
+A paid plan opens a night session every night, every past story and longer journeys. With a paid plan your first 50 chat messages each day are private and never used to train AI.
+
+The plan is $7.99 a month or $39.99 a year in the US; the App Store and Google Play show you the price in Taiwan before you pay. Cancel any time in your store's subscriptions.
+
+## In English and Traditional Chinese
+
+Since version 1.0.1, on both the App Store and Google Play, the screens, the whole Bible and chat follow your phone's language, English or Traditional Chinese. The spoken audio is not there yet: the Bible is read aloud in English (King James), and the night sessions are in English and Spanish only.
+
+## What do people ask before they download?
+
+### Is Peace Be Still free in Taiwan?
+
+Yes, it is free to download from the App Store and Google Play in Taiwan, and the free part stays free. A paid plan is optional; there are no ads and no trial that turns into a charge.
+
+### Do I need an account?
+
+No. Pick the way in that fits you. No account needed.
+
+### Is the app in Traditional Chinese?
+
+The screens, the whole Bible and chat are, when your phone is set to Traditional Chinese. The spoken audio is English and Spanish only for now.
+
+### Does it work on iPhone and Android?
+
+Yes. Tap the App Store or Google Play button on this page, or search “Peace Be Still” in your store.
+
 <!-- page: https://peacebestillapp.com/zh/ door=faith -->
 Title: 睡前祷告和经文：夜里睡不着的时候 · Peace Be Still 中文介绍
 URL: https://peacebestillapp.com/zh/
@@ -19518,11 +20246,11 @@ Updated: 2026-11-21
 
 # 夜里睡不着的时候，有一节经文陪你
 
-Peace Be Still 是一款手机应用，帮你用神的话开始一天，也用神的话结束一天。应用现在是英文和西班牙文的，还没有中文界面。这几页中文是写给在美国的华人弟兄姊妹的：睡前怎样祷告，睡不着的时候读哪些经文。经文都用1919年的和合本，一字不改。
+Peace Be Still 是一款手机应用，帮你用神的话开始一天，也用神的话结束一天。手机语言设为中文时，应用的界面、整本圣经（和合本）和圣经聊天都是中文。这几页中文是写给在美国的华人弟兄姊妹的：睡前怎样祷告，睡不着的时候读哪些经文。经文都用1919年的和合本，一字不改。
 
 ## 简要回答
 
-应用里有英文钦定本（KJV）读经和听经、睡前轻声读诗篇（Psalm Nights）、每天早上的一节经文和 AI 圣经聊天，都是英文。中文界面和中文经文还没有。睡前祷告的方法和经文，这几页中文现在就可以用。
+手机语言设为中文时，应用里的整本圣经（和合本）、每天早上的一节经文和 AI 圣经聊天都是中文。听经的朗读和睡前轻声读诗篇（Psalm Nights）目前是英文。睡前祷告的方法和经文，这几页中文现在就可以用。
 
 适合谁读：晚上躺下脑子停不下来的人，下班很晚、只剩睡前一点安静时间的人，还有想和英文更好的孩子一起睡前祷告的爸爸妈妈
 
@@ -19542,19 +20270,19 @@ Peace Be Still 不是要代替你的教会和小组。它是放在床头的一�
 
 功能 | 现在的情况
 
-读经 | 英文钦定本（KJV）全本圣经，免费
+读经 | 全本圣经，免费；手机语言设为中文时用和合本
 
 听经 | KJV 朗读，章数还在陆续增加
 
 Psalm Nights | 睡前轻声读一篇诗篇，屏幕保持暗色（英文，AI 语音）
 
-Morning Word | 每天早上一节经文，配一段根据这节经文写的短话（英文）
+Morning Word | 每天早上一节经文，配一段根据这节经文写的短话（手机语言设为中文时是中文）
 
-圣经聊天 | AI 聊天（英文）
+圣经聊天 | AI 聊天（手机语言设为中文时是中文）
 
 每日圣经故事 | 每天一篇（英文）
 
-中文界面和中文经文 | 还没有
+中文界面和中文经文 | 有：App Store 和 Google Play 的最新版本，手机语言设为中文时，界面是中文，经文用和合本
 
 免费的部分会一直免费。付费版每月 7.99 美元，或每年 39.99 美元。没有广告，也没有到期自动扣费的免费试用。
 
@@ -19590,7 +20318,7 @@ Peace Be Still 这个名字出自马可福音第四章。门徒在海上遇到�
 
 ### Peace Be Still 有中文版吗？
 
-应用还没有。现在应用的界面和朗读是英文和西班牙文，聊天也是。这个网站上的中文页面现在就可以看。如果以后有中文的内容，我们会先在这里和 Instagram 上公布。
+有。App Store 和 Google Play 的最新版本，手机语言设为中文时，界面、整本圣经（和合本）和圣经聊天都是中文。听的部分（朗读和夜间音频）目前只有英文和西班牙文。
 
 ### 是免费的吗？
 
@@ -19668,7 +20396,7 @@ Updated: 2026-11-29
 
 - 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
 
@@ -19744,7 +20472,7 @@ Peace Be Still 有让早上从好感觉开始的一句话，也有让心静下�
 
 这里提到亚伯拉罕-希克斯（Abraham-Hicks），只是为了讲解一种公开的教导。Peace Be Still 和埃丝特·希克斯、Abraham-Hicks Publications 以及任何出版这些作品的出版社都没有任何关系，也没有得到他们的认可。Abraham-Hicks 是其所有者的商标。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
 
@@ -19826,7 +20554,7 @@ Peace Be Still 给你每天需要的几样东西：早上大声说出来的一�
 
 这里提到亚伯拉罕-希克斯（Abraham-Hicks），只是为了讲解一种公开的教导。Peace Be Still 和埃丝特·希克斯、Abraham-Hicks Publications 以及任何出版这些作品的出版社都没有任何关系，也没有得到他们的认可。Abraham-Hicks 是其所有者的商标。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
 
@@ -20026,9 +20754,9 @@ Updated: 2026-11-29
 
 Peace Be Still 每天早上给你一句宣告，配一节一字不改的经文。
 
-- 晨间话语（Morning Word）：每天早上一节经文和一句可以大声说出来的宣告；在 App Store 最新版本里，手机语言设为中文时用和合本，每天免费。
+- 晨间话语（Morning Word）：每天早上一节经文和一句可以大声说出来的宣告；在 App Store 和 Google Play 的最新版本里，手机语言设为中文时用和合本，每天免费。
 
-- 全本圣经，在手机上就能读（App Store 最新版本是和合本）。听经的朗读目前是英文（KJV）。
+- 全本圣经，在手机上就能读（App Store 和 Google Play 的最新版本是和合本）。听经的朗读目前是英文（KJV）。
 
 - 圣经聊天：问一个问题，得到附经文的简短回答，每次都标明是 AI；免费是每天一次，最多 5 条消息（13 至 17 岁每天可以得到一次回答）。
 
@@ -20048,7 +20776,7 @@ Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费�
 
 ### 有圣经宣告的应用吗？
 
-Peace Be Still 的晨间话语（Morning Word）每天给你一句配经文的宣告，每天免费；在 App Store 最新版本里，手机语言设为中文时用和合本。在 App Store 和 Google Play 都有。
+Peace Be Still 的晨间话语（Morning Word）每天给你一句配经文的宣告，每天免费；在 App Store 和 Google Play 的最新版本里，手机语言设为中文时用和合本。在 App Store 和 Google Play 都有。
 
 ## 继续阅读
 
@@ -20107,7 +20835,7 @@ Updated: 2026-11-21
 
 ## Peace Be Still 是什么样的应用？
 
-说实话，它现在还不是中文圣经应用。Peace Be Still 是英文和西班牙文的，有英文钦定本（KJV）全本圣经、睡前轻声读诗篇（Psalm Nights）和每天早上一节经文（Morning Word），还有 AI 圣经聊天。没有广告，也没有到期自动扣费的免费试用。中文界面和中文经文还没有。详细情况请看中文介绍。
+手机语言设为中文时，Peace Be Still 的界面、整本圣经（和合本）、每天早上一节经文（Morning Word）和 AI 圣经聊天都是中文；睡前轻声读诗篇（Psalm Nights）和听经的朗读目前是英文。没有广告，也没有到期自动扣费的免费试用。详细情况请看中文介绍。
 
 ## 大家还常问什么？
 
@@ -20121,7 +20849,7 @@ Updated: 2026-11-21
 
 ### Peace Be Still 用的是哪个中文译本？
 
-应用里现在还没有中文经文。这个网站的中文页面用的是1919年和合本，一字不改，由繁体原文转成简体。
+应用和这个网站的中文页面都用1919年和合本，一字不改。网站页面由繁体原文转成简体。
 
 ## 继续阅读
 
@@ -20308,9 +21036,9 @@ Updated: 2026-11-29
 
 Peace Be Still 每天早上给你一句新的宣告，配上经文。
 
-- 晨间话语（Morning Word）：每天早上一节经文和一句可以大声说出来的宣告；在 App Store 最新版本里，手机语言设为中文时用和合本，每天免费。
+- 晨间话语（Morning Word）：每天早上一节经文和一句可以大声说出来的宣告；在 App Store 和 Google Play 的最新版本里，手机语言设为中文时用和合本，每天免费。
 
-- 全本圣经，在手机上就能读（App Store 最新版本是和合本）。听经的朗读目前是英文（KJV）。
+- 全本圣经，在手机上就能读（App Store 和 Google Play 的最新版本是和合本）。听经的朗读目前是英文（KJV）。
 
 - 圣经聊天：问一个问题，得到附经文的简短回答，每次都标明是 AI；免费是每天一次，最多 5 条消息（13 至 17 岁每天可以得到一次回答）。
 
@@ -20385,7 +21113,7 @@ Updated: 2026-11-29
 
 - 心态聊天：说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 5 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天前 50 条消息是私密的，绝不会用来训练 AI。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
 
@@ -20473,7 +21201,7 @@ Updated: 2026-11-21
 
 ## Peace Be Still 能做什么
 
-应用是英文和西班牙文的。晚上可以用 Psalm Nights 听一篇轻声朗读的诗篇（英文，AI 语音），屏幕保持暗色。中文的内容还没有。了解更多
+手机语言设为中文时，应用的界面和整本圣经（和合本）都是中文。晚上可以用 Psalm Nights 听一篇轻声朗读的诗篇（英文，AI 语音），屏幕保持暗色。了解更多
 
 ## 大家还常问什么？
 
@@ -20560,9 +21288,9 @@ Updated: 2026-11-29
 
 Peace Be Still 每天早上给你一句宣告，配一节一字不改的经文。
 
-- 晨间话语（Morning Word）：每天早上一节经文和一句可以大声说出来的宣告；在 App Store 最新版本里，手机语言设为中文时用和合本，每天免费。
+- 晨间话语（Morning Word）：每天早上一节经文和一句可以大声说出来的宣告；在 App Store 和 Google Play 的最新版本里，手机语言设为中文时用和合本，每天免费。
 
-- 全本圣经，在手机上就能读（App Store 最新版本是和合本）。听经的朗读目前是英文（KJV）。
+- 全本圣经，在手机上就能读（App Store 和 Google Play 的最新版本是和合本）。听经的朗读目前是英文（KJV）。
 
 - 圣经聊天：问一个问题，得到附经文的简短回答，每次都标明是 AI；免费是每天一次，最多 5 条消息（13 至 17 岁每天可以得到一次回答）。
 
@@ -20635,7 +21363,7 @@ Updated: 2026-11-29
 
 - 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
 
@@ -20713,7 +21441,7 @@ Updated: 2026-11-29
 
 - 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -20785,7 +21513,7 @@ Peace Be Still 的想象之夜是平静、轻声的练习，帮你想象愿望�
 
 - 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
 
@@ -20977,7 +21705,7 @@ Updated: 2026-11-21
 
 代祷 | 2分钟 | 为今天要见的人和家人祷告。
 
-Peace Be Still 的 Morning Word 每天早上给你一节经文，配一段根据这节经文写的短话，是英文的。了解更多
+Peace Be Still 的 Morning Word 每天早上给你一节经文，配一段根据这节经文写的短话；手机语言设为中文时是中文。了解更多
 
 ## 大家还常问什么？
 
@@ -21058,7 +21786,7 @@ Peace Be Still 是一个有两扇门的应用：一扇是心态，晚上想象�
 
 - 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
 
@@ -21217,7 +21945,7 @@ Peace Be Still 为每个方法准备了一个想象之夜：Living in the End、
 
 - 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
 
@@ -21303,7 +22031,7 @@ Peace Be Still 是一个有两扇门的应用：一扇是心态，晚上想象�
 
 - 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
 
@@ -21520,7 +22248,7 @@ Peace Be Still 的 Morning Word 给你一句可以大声说出来的话，帮你
 
 这里提到亚伯拉罕-希克斯（Abraham-Hicks），只是为了讲解一种公开的教导。Peace Be Still 和埃丝特·希克斯、Abraham-Hicks Publications 以及任何出版这些作品的出版社都没有任何关系，也没有得到他们的认可。Abraham-Hicks 是其所有者的商标。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
 
@@ -21674,7 +22402,7 @@ Updated: 2026-11-29
 
 - 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
 
@@ -21766,7 +22494,7 @@ Peace Be Still 的心态这扇门，就是为这种练习做的：有 Living in 
 
 - 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
 
-- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
 
 - 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
 

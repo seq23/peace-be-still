@@ -158,8 +158,8 @@ test("the stored 和合本 has the 1919 words, checked against a second, indepen
   assert.ok(verses("MAR 15:29", "CUV")[0].text.startsWith("從那裏經過的人辱罵他"));
 });
 
-// No Traditional page is built yet, so the reverse check (no Simplified-only character on a Traditional
-// page) has nothing to read; the Traditional store is the 1919 source as printed, variant glyphs included.
+// The Traditional store is the 1919 source as printed, variant glyphs included; the Traditional pages (Taiwan and
+// Hong Kong) are held to the reverse script check below.
 test("the Simplified store is all Simplified, verse for verse with the Traditional", () => {
   assert.ok(TRAD_ONLY.size > 2000, "the script table is empty");
   const t = bible("CUV"), s = bible("CUVS");
@@ -188,6 +188,42 @@ test("every built Chinese page quotes the 1919 和合本 in Simplified and credi
   assert.deepEqual(files.flatMap((f) => { const s = readFileSync(f, "utf8"); return chineseIssues(f.slice(pub.length), s).filter((x) => !(noVerseMindset(s) && x.endsWith("no 和合本 credit line"))); }), []);
   const verseCount = files.reduce((n, f) => n + checkPage(f, readFileSync(f, "utf8")).n, 0);
   assert.ok(verseCount >= 30, `only ${verseCount} verses on the Chinese pages`);
+});
+
+// The country download pages (site/content/countries.mjs): each quotes its own language's stored Bible and credits it.
+// Korea: 개역한글 (the Korean rule above). Singapore: the Simplified 和合本 (the Chinese rule above). Taiwan and Hong
+// Kong: the 1919 和合本 as printed, in Traditional (CUV), with its credit, and no Simplified-only character: one that
+// OpenCC's tables call Simplified-only and that the 1919 Traditional text itself never prints (台 aside: 台灣 is how
+// Taiwan writes its own name). English twins: the KJV only.
+const CUV_CHARS = new Set([...bible("CUV").values()].join(""));
+const SIMP_ONLY = new Set([...SCRIPT.simpOnly].filter((ch) => !CUV_CHARS.has(ch) && ch !== "台"));
+const TRAD_CREDIT = "和合本（1919年版，公有領域）";
+export function traditionalIssues(name, s) {
+  const bad = [];
+  const outsideEn = s.replace(/<div lang="en">[\s\S]*?<\/div>/g, "");
+  for (const m of outsideEn.matchAll(/data-tr="([^"]+)"/g)) if (m[1] !== "CUV") bad.push(`${name}: a ${m[1]} verse outside a lang="en" block`);
+  if (!s.includes(TRAD_CREDIT)) bad.push(`${name}: no 和合本 credit line`);
+  const simp = [...new Set([...outsideEn].filter((ch) => SIMP_ONLY.has(ch)))];
+  if (simp.length) bad.push(`${name}: Simplified-only characters on a Traditional page: ${simp.join("")}`);
+  return bad;
+}
+test("every country page quotes its own language's stored Bible, credited, in one script", () => {
+  assert.ok(SIMP_ONLY.size > 1500, "the Simplified-only table is empty");
+  assert.equal(traditionalIssues("t", `<q data-tr="CUV">耶穌</q> ${TRAD_CREDIT}`).length, 0);
+  assert.equal(traditionalIssues("t", `<q data-tr="CUV">耶稣</q> ${TRAD_CREDIT}`).length, 1, "a planted Simplified character");
+  assert.equal(traditionalIssues("t", `<q data-tr="CUVS">x</q> ${TRAD_CREDIT}`).length, 1);
+  const page = (rel) => readFileSync(join(pub, rel), "utf8");
+  const verses = (s) => [...s.matchAll(/data-tr="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(koreanIssues("kr/", page("kr/index.html")), []);
+  assert.deepEqual(chineseIssues("sg/", page("sg/index.html")), []);
+  for (const rel of ["tw/index.html", "hk/index.html"]) assert.deepEqual(traditionalIssues(rel, page(rel)), []);
+  for (const rel of ["kr/index.html", "tw/index.html", "hk/index.html", "sg/index.html", "kr/en/index.html", "tw/en/index.html", "hk/en/index.html", "sg/en/index.html"]) {
+    const want = { kr: "KRV", tw: "CUV", hk: "CUV", sg: "CUVS" }[rel.slice(0, 2)];
+    const v = verses(page(rel));
+    assert.ok(v.length >= 1, `${rel}: no stored verse`);
+    assert.deepEqual([...new Set(v)], [rel.includes("/en/") ? "KJV" : want], rel);
+    assert.deepEqual(checkPage(rel, page(rel)).bad, []);
+  }
 });
 
 test("the 和合本 importer keeps the printed words and nothing else", async () => {

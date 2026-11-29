@@ -114,12 +114,15 @@ export function bookLines(code, rows) {
   return { lines, joined };
 }
 
-// OpenCC's character tables → the Traditional-only characters: a Traditional character whose Simplified
+// OpenCC's character tables → the Traditional-only (and Simplified-only) characters: a Traditional character whose Simplified
 // form differs and which is not itself a Simplified character (乾 stays: it is both).
 export function scriptChars(TS, ST) {
   const parse = (s) => new Map(s.split("|").map((e) => e.split(" ")).map(([k, ...v]) => [k, v]));
   const ts = parse(TS), st = parse(ST);
-  return { tradOnly: [...ts].filter(([k, v]) => !v.includes(k) && !st.has(k)).map(([k]) => k).join("") };
+  return { tradOnly: [...ts].filter(([k, v]) => !v.includes(k) && !st.has(k)).map(([k]) => k).join(""),
+    // The reverse, for the Traditional pages (the Taiwan and Hong Kong landings): a Simplified character whose
+    // Traditional form differs and which is not itself a Traditional character.
+    simpOnly: [...st].filter(([k, v]) => !v.includes(k) && !ts.has(k)).map(([k]) => k).join("") };
 }
 
 async function api(params) {
