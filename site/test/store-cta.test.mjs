@@ -42,10 +42,14 @@ test("each store flips on its own: a URL renders that store's badge linking to i
   assert.doesNotMatch(both, /muy pronto/i);
 });
 
-test("the Korean and Chinese CTAs say the app is in English and Spanish today (no Korean or Chinese app is implied)", () => {
+// 1.0.1 went live on the App Store on 29 Nov 2026 with Korean and Chinese screens (iTunes lookup: languages EN KO
+// ZH ES); Google Play's version is not claimed, so the CTA names the App Store version only.
+test("the Korean and Chinese CTAs say only the App Store version has Korean or Chinese screens (no other store or audio implied)", () => {
   for (const store of [{ app_store_url: null, play_url: null }, { app_store_url: IOS, play_url: PLAY }]) {
-    assert.match(storeCtaHtml("ko", store), /영어와 스페인어로/);
-    assert.match(storeCtaHtml("zh-Hans", store), /应用界面目前是英文和西班牙文/);
+    assert.match(storeCtaHtml("ko", store), /App Store의 최신 버전은 휴대폰 언어가 한국어이면 화면도 한국어로 나와요/);
+    assert.match(storeCtaHtml("zh-Hans", store), /App Store 上的最新版本，手机语言设为中文时，界面也是中文/);
+    assert.doesNotMatch(storeCtaHtml("ko", store), /Google Play[^.]*한국어|음성/);
+    assert.doesNotMatch(storeCtaHtml("zh-Hans", store), /Google Play[^。]*中文|语音/);
   }
   assert.equal(langOf('<html lang="ko">'), "ko");
   assert.equal(langOf('<html lang="zh-Hans">'), "zh-Hans");

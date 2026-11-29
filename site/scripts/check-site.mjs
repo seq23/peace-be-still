@@ -31,7 +31,8 @@ import { llmsSections } from "./build-llms-full.mjs";
 
 const root = new URL("../public/", import.meta.url).pathname;
 
-const teachers = /neville|abraham[- ]hicks/i;
+// Korean and Chinese names too (29 Nov 2026: the teacher pages are in four languages).
+const teachers = /neville|abraham[- ]hicks|네빌|고다드|에이브러햄|힉스|内维尔|戈达德|亚伯拉罕|希克斯/i;
 const banned = [
   [/black\s+bible\s+stories/i, 'registered trademark "Black Bible Stories"'],
   [/speak\s+life/i, '"Speak Life" (live trademarks)'],
@@ -41,7 +42,7 @@ const banned = [
 
 ];
 const mindsetOnly = /law of assumption|living in the end|imagination nights/i;
-const manifesting = /\bmanifest(ing|ation|ations|s|ed)?\b|law of attraction/i;
+const manifesting = /\bmanifest(ing|ation|ations|s|ed)?\b|law of attraction|ley de (la )?atracción|\bmanifestaci[oó]n|끌어당김|현실화|가정의 법칙|显化|吸引力法则|假设法则/i;
 // (6) The launch claims, per store. Each live store's "not yet" words; then, once any store is live, the
 // words that say the whole app is not out (a bare "coming soon" that names no store left to come).
 const STORE_NAMES = { ios: "App Store", play: "Google Play" };
@@ -140,6 +141,10 @@ if (isMain && process.argv.includes("--self-test")) {
     ["b.html", '<meta name="pbs:door" content="mindset"><p>law of assumption: how to manifest, and the law of attraction</p><link rel="manifest" href="/site.webmanifest">'],
     ["g.html", '<meta name="pbs:door" content="faith"><p>Manifest your blessing.</p>'],
     ["t.html", '<meta name="pbs:door" content="faith"><p>Neville Goddard taught this.</p>'],
+    ["gk.html", '<meta name="pbs:door" content="faith"><p>끌어당김의 법칙으로 기도해요.</p>'],
+    ["gz.html", '<meta name="pbs:door" content="faith"><p>用祷告来显化。</p>'],
+    ["tk.html", '<meta name="pbs:door" content="faith"><p>네빌 고다드가 가르쳤어요.</p>'],
+    ["tz.html", '<meta name="pbs:door" content="faith"><p>内维尔·戈达德教过。</p>'],
     ["h.txt", "- [Gratitude](https://peacebestillapp.com/questions/how-to-manifest/)\n- the law of attraction"],
     ["c.html", "<p>the law of assumption</p><script src=\"https://t.example/x.js\"></script>"],
     ["e.html", "<p>We guarantee sleep. Write to someone@peacebestillapp.com.</p>"],
@@ -173,7 +178,7 @@ if (isMain && process.argv.includes("--self-test")) {
     ...check([["s2.html", '<p>Now on the App Store for iPhone. Coming soon to Google Play.</p><span class="store-soon">Google Play: coming soon</span><p>Ya está en el App Store para iPhone. Llega muy pronto a Google Play.</p><p>지금 App Store에 있어요. Google Play에는 곧 나와요.</p><script type="application/ld+json">{"downloadUrl":"https://apps.apple.com/us/app/x/id1"}</script><!-- cta:start --><a class="store-badge" href="/api/go/app-store?ct=home&amp;ppid=p-1"><img src="/brand/stores/app-store-en.svg"></a><!-- cta:end -->']], IOS),
   ];
   if (statesClean.length) { console.error(`check-site --self-test: flagged a true launch line: ${statesClean.join("; ")}`); process.exit(1); }
-  const want = ["registered trademark", "a faith page links a mindset page", "a form (sign-ups are closed", "a store link or badge outside the store CTA", "available now", "mindset-practice words on a neutral page", "a script other than JSON-LD", "e.html: outcome or health promise", "e.html: an email address", "g.html: manifesting words on a faith page", "t.html: law-of-attraction teacher names on a faith page", "h.txt: manifesting words on a neutral page (law of attraction)", "p.html: a store link or badge outside the store CTA", "q.html: says the app is on App Store"];
+  const want = ["gk.html: manifesting words on a faith page", "gz.html: manifesting words on a faith page", "tk.html: law-of-attraction teacher names on a faith page", "tz.html: law-of-attraction teacher names on a faith page", "registered trademark", "a faith page links a mindset page", "a form (sign-ups are closed", "a store link or badge outside the store CTA", "available now", "mindset-practice words on a neutral page", "a script other than JSON-LD", "e.html: outcome or health promise", "e.html: an email address", "g.html: manifesting words on a faith page", "t.html: law-of-attraction teacher names on a faith page", "h.txt: manifesting words on a neutral page (law of attraction)", "p.html: a store link or badge outside the store CTA", "q.html: says the app is on App Store"];
   const missing = want.filter((w) => !bad.some((f) => f.includes(w)));
   if (missing.length) { console.error(`check-site --self-test: did not catch: ${missing.join("; ")}`); process.exit(1); }
   if (bad.some((f) => f.startsWith("b.html"))) { console.error("check-site --self-test: flagged a clean mindset page"); process.exit(1); }

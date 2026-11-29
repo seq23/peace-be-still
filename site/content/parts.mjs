@@ -160,7 +160,7 @@ const CTA = {
   ko: {
     soonH: "App Store와 Google Play에서 Peace Be Still을 찾아 주세요",
     liveH: "Peace Be Still 받기",
-    p: "무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 광고도, 자동 결제로 넘어가는 무료 체험도 없어요. 앱 화면은 지금 영어와 스페인어로 되어 있어요.",
+    p: "무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 광고도, 자동 결제로 넘어가는 무료 체험도 없어요. App Store의 최신 버전은 휴대폰 언어가 한국어이면 화면도 한국어로 나와요.",
     iosSoon: "곧 App Store에 나와요",
     playSoon: "곧 Google Play에 나와요",
     iosAlt: "App Store에서 다운로드",
@@ -170,7 +170,7 @@ const CTA = {
   "zh-Hans": {
     soonH: "请在 App Store 和 Google Play 搜索 Peace Be Still",
     liveH: "下载 Peace Be Still",
-    p: "免费下载，免费的部分一直免费。没有广告，也没有到期自动扣费的免费试用。应用界面目前是英文和西班牙文。",
+    p: "免费下载，免费的部分一直免费。没有广告，也没有到期自动扣费的免费试用。App Store 上的最新版本，手机语言设为中文时，界面也是中文。",
     iosSoon: "即将上架 App Store",
     playSoon: "即将上架 Google Play",
     iosAlt: "在 App Store 下载",
@@ -241,11 +241,12 @@ const LOCAL = {
 };
 export const isLocal = (lang) => Boolean(LOCAL[lang]);
 
-export function headerHtml(lang, altPath) {
+// door "mindset" on a Korean or Chinese page: the brand goes to the two-door home, never the faith landing.
+export function headerHtml(lang, altPath, door = "neutral") {
   const loc = LOCAL[lang];
   if (loc) return `<a class="skip" href="#main">${loc.skip}</a>
 <header class="wrap site-head">
-  <a class="brand" href="${loc.home}" aria-label="${loc.brand}">
+  <a class="brand" href="${door === "mindset" ? "/" : loc.home}" aria-label="${door === "mindset" ? "Peace Be Still" : loc.brand}">
     <picture>
       <source srcset="/brand/pbs-wordmark-dark.svg" media="(prefers-color-scheme: dark)">
       <img src="/brand/pbs-wordmark-light.svg" alt="Peace Be Still" width="225" height="36">
@@ -289,8 +290,8 @@ export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral") {
   <div class="wrap">
     <span>${loc.foot(updatedText(updated, lang))}</span>
     <nav aria-label="${loc.nav}">
-      <a href="${loc.home}">${loc.homeName}</a>
-${loc.legal.map(([h, n]) => `      <a href="${h}" hreflang="en">${n}</a>`).join("\n")}
+${door === "mindset" ? "" : `      <a href="${loc.home}">${loc.homeName}</a>
+`}${loc.legal.map(([h, n]) => `      <a href="${h}" hreflang="en">${n}</a>`).join("\n")}
       <a href="/" hreflang="en" lang="en">English</a>
     </nav>
   </div>
