@@ -436,22 +436,66 @@ test('a child sees no chat-led journey, and Start names the one she taps', async
   assert.doesNotMatch(es, /Young Faith|13 a 17/);
 });
 
-test('the Mindset picker offers no scripture switch (it changed nothing), and saves only the journey', async () => {
-  // Promise audit 27 Nov 2026: "Weave scripture in" was saved and sent, and no code ever read it.
-  const tree = await mount('journeys', { ...base, door: 'mindset' });
-  assert.ok(texts(tree).some(s => s.startsWith('Imagination Nights')), 'the Mindset picker did not render its cards');
-  assert.doesNotMatch(strings(tree), /scripture|KJV/i);
-  assert.equal(host(tree, 'Pressable').filter(n => n.props.role === 'switch').length, 0);
-  await press(tree, 'Imagination Nights');
-  await press(tree, 'Start Imagination Nights');
+// Her ask 29 Nov 2026 ("when on the new age side u can still bring in the word"): the Mindset door asks once,
+// off unless she turns it on, and the switch really changes what she sees (the 27 Nov audit found it did nothing).
+const switches = (tree: ReactTestRenderer) => host(tree, 'Pressable').filter(n => n.props.role === 'switch');
+test('the Mindset picker asks "Weave scripture in", off by default; on, Start saves it; the God\'s Word picker never asks', async () => {
+  const off = await mount('journeys', { ...base, door: 'mindset' });
+  assert.ok(texts(off).some(s => s.startsWith('Imagination Nights')), 'the Mindset picker did not render its cards');
+  assert.match(strings(off), /Weave scripture in/);
+  assert.equal(switches(off).filter(n => n.props['aria-label'] === 'Weave scripture in').length, 1);
+  assert.equal(switches(off)[0].props['aria-checked'], false);
+  await press(off, 'Imagination Nights');
+  await press(off, 'Start Imagination Nights');
   assert.equal(store().journey, 'imagination-nights');
-  assert.ok(!('scripture' in store()), 'the picker still saves a scripture setting');
+  assert.ok(!store().scripture, 'scripture was saved on without her turning it on');
+  await act(async () => off.unmount());
+  const on = await mount('journeys', { ...base, door: 'mindset' });
+  await act(async () => { switches(on).find(n => n.props['aria-label'] === 'Weave scripture in')!.props.onPress(); });
+  await press(on, 'Imagination Nights');
+  await press(on, 'Start Imagination Nights');
+  assert.equal(store().scripture, true);
+  await act(async () => on.unmount());
+  const faith = await mount('journeys', { ...base, door: 'faith' }, { door: 'faith' });
+  assert.doesNotMatch(strings(faith), /Weave scripture in/);
+  assert.equal(switches(faith).length, 0);
 });
 
-test('Mindset Settings has no scripture switch', async () => {
+test('Mindset Settings has the scripture switch and it saves; God\'s Word Settings has none', async () => {
   const tree = await mount('settings', { ...base, door: 'mindset', journey: 'imagination-nights' });
   assert.match(strings(tree), /Your door/, 'Settings did not render');
-  assert.doesNotMatch(strings(tree), /Weave scripture|KJV verses/);
+  assert.match(strings(tree), /Weave scripture in/);
+  const row = switches(tree).find(n => n.props['aria-label'] === 'Weave scripture in');
+  assert.ok(row, 'no Weave scripture in switch');
+  await act(async () => { row!.props.onPress(); });
+  assert.equal(store().scripture, true);
+  await act(async () => tree.unmount());
+  const faith = await mount('settings', { ...base, journey: 'psalm-nights' });
+  assert.doesNotMatch(strings(faith), /Weave scripture in/);
+});
+
+test('Mindset Today with the switch on shows the day\'s line plus its stored KJV verse word for word, and no prayer; off, no verse', async () => {
+  const { declarationFor } = require('../src/screens/daily/Daily') as typeof import('../src/screens/daily/Daily');
+  const person = { ...base, door: 'mindset', journey: 'imagination-nights' } as const;
+  const word = declarationFor({ ...person, scripture: true }, 'en', new Date());
+  assert.ok(word.passage, 'no verse picked for the Mindset line');
+  const ref = parseReference(word.passage!)!;
+  const stored = storedVerse(ref.book, ref.chapter, ref.verse!).replace(/[[\]]/g, '').replace(/\s+/g, ' ').trim();
+  const on = await mount('today', { ...person, scripture: true });
+  // The verse comes from the Bible database, which loads asynchronously (slower on CI's runners than here: main
+  // d97b1d1e saw 0 verses after two fixed ticks). Wait for it, up to 5 s, instead of a fixed number of ticks.
+  for (const t0 = Date.now(); Date.now() - t0 < 5000 && !host(on, 'Text').some(n => n.props.testID === 'scripture-text'); ) await act(async () => { await new Promise(r => setTimeout(r, 25)); });
+  const shown = host(on, 'Text').filter(n => n.props.testID === 'scripture-text').map(n => textOf(n).replace(/\s+/g, ' ').trim());
+  assert.equal(shown.length, 1, `expected one verse on Mindset Today, saw ${shown.length}`);
+  assert.ok(shown[0].includes(stored), `shown "${shown[0]}" is not the stored ${word.passage}`);
+  await act(async () => on.unmount());
+  const off = await mount('today', person);
+  await settle();
+  assert.equal(host(off, 'Text').filter(n => n.props.testID === 'scripture-text').length, 0);
+  assert.doesNotMatch(strings(off), /Psalm|Bible/);
+  const page = await mount('dailyPage', { ...person, scripture: true }, { page: 'declaration' });
+  await settle(); await settle();
+  assert.doesNotMatch(strings(page), new RegExp(en['daily.prayer'].slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });
 
 test('changing the door from Settings keeps the old journey until a new one is started', async () => {

@@ -28,6 +28,8 @@
   "journeys.intro": "Empieza con uno. Puedes cambiarlo cuando quieras en Ajustes.",
   "journeys.start": "Comenzar %{name}",
   "journeys.choose": "Elige un camino para comenzar",
+  "journeys.scripture.title": "Incluir las Escrituras",
+  "journeys.scripture.detail": "Añade un versículo de la Biblia a tu frase de la mañana y a las respuestas del chat",
   "journey.bibleChat.name": "Chat e historias bíblicas",
   "journey.bibleChat.purpose": "Habla de lo que llevas dentro y lee una historia de la Biblia, con palabras sencillas",
   "journey.hushHarbor.name": "Hush Harbor",

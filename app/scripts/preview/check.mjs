@@ -92,12 +92,12 @@ export async function check(target) {
       await shot(refugio.page, '04-settings-mirefugio');
       await refugio.context.close();
     }
-    // 3. Mindset Settings and picker: no "Weave scripture in" switch (it changed nothing and was removed,
-    // promise audit 27 Nov 2026), and every switch left there is labelled once.
+    // 3. Mindset Settings and picker: the "Weave scripture in" switch is there exactly once (put back and made to work
+    // in #179: on, Mindset Today shows a stored verse), and every switch there is labelled once.
     for (const [path, name, ready] of [['/settings', '05-settings-mindset-dark', 'Daily reminder'], ['/journeys?door=mindset&change=1', '06-picker-mindset-dark', 'Imagination Nights']]) {
       const { page, context } = await open(path, mindset, 'dark');
       await page.getByText(ready).first().waitFor({ timeout: 30000 });
-      expect(!(await page.getByText('Weave scripture in').count()), `${path}: the removed "Weave scripture in" switch is back`);
+      expect((await page.getByText('Weave scripture in').count()) === 1, `${path}: the "Weave scripture in" switch is not shown exactly once`);
       const labels = await page.locator('[role=switch]').evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-label')));
       expect(labels.every(Boolean), `${path}: a switch has no label (${JSON.stringify(labels)})`);
       expect(labels.length === new Set(labels).size, `${path}: one row drawn as two switches (${JSON.stringify(labels)})`);

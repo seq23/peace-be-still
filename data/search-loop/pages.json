@@ -779,6 +779,85 @@
       "reason": [
         "off-audience: Peace Be Still is a quiet app for scripture reading and prayer, not a medical treatment for anxiety."
       ]
+    },
+    {
+      "query": "bedtime bible stories for adults",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 23 words (aim 40-60): \"Are these stories suitable for children?\"",
+        "b5 FAQ answer is 23 words (aim 40-60): \"Can I listen to the stories while I sleep?\"",
+        "b5 FAQ answer is 23 words (aim 40-60): \"What Bible translations are used in the app?\"",
+        "b5 FAQ answer is 27 words (aim 40-60): \"Is the app available on Android devices?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.nih.gov/news-events/nih-research-matters/good-sleep-vital-health (HTTP 403: this site refuses automated checks, so cite a different publisher)"
+      ]
+    },
+    {
+      "query": "bedtime prayer for protection and healing",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "off-audience: The search for 'bedtime prayer for protection and healing' asks for prayers and health outcomes, whereas Peace Be Still "
+      ]
+    },
+    {
+      "query": "scripture reading bible verses for sleep anxiety and stress",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "off-audience: This specific search for medical and psychological scripture readings does not match the app's nightly practice focus."
+      ]
+    },
+    {
+      "query": "bible verses about sleep and worry",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1)",
+        "invented: unsourced price \"There is a paid plan that costs $7.99 a month or $39.99 a year, with no free trial, no weekly plan a\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "bible verses to calm anxiety",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"The paid plan costs seven dollars and ninety-nine cents a month or thirty-nine dollars and ninety-ye\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"heal\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
+    },
+    {
+      "query": "bible verses for anxiety and overthinking",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"If you want more features, the paid plan costs $7.99 a month or $39.99 a year; there is no free tria\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"heal\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
+    },
+    {
+      "query": "bible verses for anxiety and fear",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://adaa.org/understanding-anxiety/facts-statistics (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "invented: unsourced price \"If you want unmetered access to every whispered Psalm and extended chat, the paid plan costs seven d\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"heal\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
+    },
+    {
+      "query": "bible verses for anxiety and depression",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "off-audience: This site offers a King James Bible app for iOS, but does not provide medical treatment or clinical advice for anxiety a"
+      ]
     }
   ],
   "redirected": [
@@ -1300,6 +1379,206 @@
       "kind": "page",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "A prayer for sleep you can pray tonight",
+      "stage": "search"
+    },
+    {
+      "query": "bedtime prayer for protection",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
+      "route": "/zh/questions/bedtime-prayer/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "bedtime prayer",
+      "stage": "search"
+    },
+    {
+      "query": "short bible verses for sleep and anxiety",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-and-anxiety/",
+      "route": "/questions/bible-verses-for-sleep-and-anxiety/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "Bible verses for sleep and anxiety (KJV) · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for women",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/bible-app-for-women/",
+      "route": "/bible-app-for-women/",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "bible app for women",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for women free",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/bible-app-for-women/",
+      "route": "/bible-app-for-women/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "bible app for women",
+      "stage": "search"
+    },
+    {
+      "query": "bible study app for women",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/bible-app-for-women/",
+      "route": "/bible-app-for-women/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "bible app for women",
+      "stage": "search"
+    },
+    {
+      "query": "daily bible app for women",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/bible-app-for-women/",
+      "route": "/bible-app-for-women/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "bible app for women",
+      "stage": "search"
+    },
+    {
+      "query": "ai bible verse finder",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/ai-bible-verse/",
+      "route": "/ai-bible-verse/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "ai bible verse",
+      "stage": "search"
+    },
+    {
+      "query": "ai bible verse generator",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/ai-bible-verse/",
+      "route": "/ai-bible-verse/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "ai bible verse",
+      "stage": "search"
+    },
+    {
+      "query": "ai bible verse of the day",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/ai-bible-verse/",
+      "route": "/ai-bible-verse/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "ai bible verse",
+      "stage": "search"
+    },
+    {
+      "query": "ai bible verse app",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/ai-bible-verse/",
+      "route": "/ai-bible-verse/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "ai bible verse",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for teens",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/bible-app-for-teens/",
+      "route": "/bible-app-for-teens/",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "bible app for teens",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for teens free",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/bible-app-for-teens/",
+      "route": "/bible-app-for-teens/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "bible app for teens",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for teen girls",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/bible-app-for-teens/",
+      "route": "/bible-app-for-teens/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "bible app for teens",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for teen boys",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/bible-app-for-teens/",
+      "route": "/bible-app-for-teens/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "bible app for teens",
+      "stage": "search"
+    },
+    {
+      "query": "bible study app for teens",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/bible-app-for-teens/",
+      "route": "/bible-app-for-teens/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "bible app for teens",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for pre teens",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/bible-app-for-teens/",
+      "route": "/bible-app-for-teens/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "bible app for teens",
+      "stage": "search"
+    },
+    {
+      "query": "black girl bible app",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/black-bible-app/",
+      "route": "/black-bible-app/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "black bible app",
+      "stage": "search"
+    },
+    {
+      "query": "black owned bible app",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/black-bible-app/",
+      "route": "/black-bible-app/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "black bible app",
+      "stage": "search"
+    },
+    {
+      "query": "black people bible app",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/black-bible-app/",
+      "route": "/black-bible-app/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "black bible app",
+      "stage": "search"
+    },
+    {
+      "query": "black bible study apps",
+      "at": "2026-11-28",
+      "url": "https://peacebestillapp.com/black-bible-app/",
+      "route": "/black-bible-app/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "black bible app",
       "stage": "search"
     }
   ]

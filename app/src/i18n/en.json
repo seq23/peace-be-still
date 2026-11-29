@@ -28,6 +28,8 @@
   "journeys.intro": "Start with one. You can switch any time in Settings.",
   "journeys.start": "Start %{name}",
   "journeys.choose": "Choose a journey to start",
+  "journeys.scripture.title": "Weave scripture in",
+  "journeys.scripture.detail": "Add a Bible verse to your morning line and chat answers",
   "journey.bibleChat.name": "Bible Chat & Stories",
   "journey.bibleChat.purpose": "Talk it through and read a Bible story, in plain words",
   "journey.hushHarbor.name": "Hush Harbor",

@@ -170,7 +170,7 @@ ${V("ISA 40:8")}`],
 <tr><td>Nearly every chapter read aloud, the Psalms included</td><td>A whispered sleep session every night</td></tr>
 <tr><td>A morning verse and declaration, basic 7-day reading plans, saved verses, a journal and share cards</td><td>Longer plans, such as Mark and John a chapter a day</td></tr>
 <tr><td>Your first whispered sleep night, then one a week</td><td>${claimText("en")}</td></tr>
-<tr><td>One Bible chat a day, up to 5 messages</td><td>Every past story</td></tr>
+<tr><td>One Bible chat a day, up to 5 messages (ages 13 to 17: one AI answer a day)</td><td>Every past story</td></tr>
 </tbody></table>
 <p>There are no ads, free or paid, and no trial. ${CHAT_VERSES}. In Spanish, the app uses the Reina-Valera 1909.</p>`],
       ["Is Peace Be Still out yet?", `<p>{{stores.out}} Every verse on this site is the King James text, checked against a stored copy.</p>`],

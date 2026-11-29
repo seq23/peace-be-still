@@ -6,8 +6,8 @@
 // - scripture is the 1919 和合本 (神 edition), Simplified, word for word, through scripture.mjs with lang
 //   "zh-Hans". Never the 1988 新标点和合本 or the 和合本修订版, never a paraphrase; every page carries the
 //   credit line in its sources. Our prayers are ours and are never set as verses;
-// - only what the app does today: the app is in English and Spanish; no Chinese app screens are promised
-//   and no date is given;
+// - only what the app does today: since 1.0.1 (App Store and Google Play, 29 Nov 2026) a Chinese phone shows
+//   Chinese screens, the whole Bible in 和合本 and Chinese chat; the spoken audio is English (and Spanish); no date;
 // - no health promise: prayer is not a treatment for insomnia; long sleeplessness goes to a doctor, and
 //   thoughts of self-harm to 988 (Mandarin interpreter by phone);
 // - no waitlist (closed 18 Nov 2026): the store CTA, and Instagram for news;
@@ -30,20 +30,20 @@ const ZQ = {
 };
 const ALL_Q = Object.values(ZQ);
 export const CUV_CREDIT = "和合本（1919年版，公有领域）";
-const CUV_SRC = [`经文：${CUV_CREDIT}，维基文库《圣经（和合本）》，按1919年版用字`, "https://zh.wikisource.org/wiki/%E8%81%96%E7%B6%93_(%E5%92%8C%E5%90%88%E6%9C%AC)"];
-const CUV_SRC2 = ["对照本：信望爱圣经网《官话和合本》（1919年）", "https://bible.fhl.net/"];
+export const CUV_SRC = [`经文：${CUV_CREDIT}，维基文库《圣经（和合本）》，按1919年版用字`, "https://zh.wikisource.org/wiki/%E8%81%96%E7%B6%93_(%E5%92%8C%E5%90%88%E6%9C%AC)"];
+export const CUV_SRC2 = ["对照本：信望爱圣经网《官话和合本》（1919年）", "https://bible.fhl.net/"];
 const LIFELINE_SRC = ["988 生命专线：讲中文者的口译服务", "https://988lifeline.org/interpretation-services/chinese-simplified/"];
 const BASE_ZH = { ...D, lang: "zh-Hans", door: "faith", group: G, sources: [CUV_SRC, CUV_SRC2] };
 
 // What the app does today, said the same way on every Chinese page.
 const TODAY_TABLE = `<table class="t"><thead><tr><th>功能</th><th>现在的情况</th></tr></thead><tbody>
-<tr><td>中文界面</td><td>手机设成中文时就是中文，简体或繁体都可以，也可以在设置里换</td></tr>
-<tr><td>读经</td><td>1919年和合本全本圣经，免费</td></tr>
-<tr><td>今日宣告</td><td>每天一节和合本经文，配一句简短的祷告（中文）</td></tr>
-<tr><td>圣经聊天</td><td>AI 聊天，用中文回答，引用和合本经文</td></tr>
-<tr><td>听经</td><td>英文钦定本（KJV）朗读，章数还在陆续增加（英文）</td></tr>
+<tr><td>读经</td><td>全本圣经，免费；手机语言设为中文时用和合本</td></tr>
+<tr><td>听经</td><td>KJV 朗读，章数还在陆续增加</td></tr>
 <tr><td>Psalm Nights</td><td>睡前轻声读一篇诗篇，屏幕保持暗色（英文，AI 语音）</td></tr>
+<tr><td>Morning Word</td><td>每天早上一节经文，配一段根据这节经文写的短话（手机语言设为中文时是中文）</td></tr>
+<tr><td>圣经聊天</td><td>AI 聊天（手机语言设为中文时是中文）</td></tr>
 <tr><td>每日圣经故事</td><td>每天一篇（英文）</td></tr>
+<tr><td>中文界面和中文经文</td><td>有：App Store 和 Google Play 的最新版本，手机语言设为中文时，界面是中文，经文用和合本</td></tr>
 </tbody></table>`;
 
 const ABOUT_CUV = `<p>本页的经文用的是1919年出版的和合本（神版），一字不改，由繁体原文转成简体。这个版本出版已经一百多年，在美国早已是公有领域。现在很多教会读的《新标点和合本》（1988年）和《和合本修订版》由香港圣经公会管理版权，所以我们没有用。1919年版的标点比较简单，句中多用顿号，看起来会有点旧，字句和你手上的和合本几乎一样，可以对照着读。</p>`;
@@ -65,11 +65,11 @@ export const ZH = [
     audience: "Mandarin-speaking Christians in the United States",
     title: "睡前祷告和经文：夜里睡不着的时候 · Peace Be Still 中文介绍",
     ogTitle: "夜里睡不着的时候，有一节经文陪你 · Peace Be Still",
-    description: "写给在美国的华人基督徒：睡前怎样祷告，睡不着的时候读哪些经文，以及 Peace Be Still 这个应用现在能做什么、还不能做什么。经文用1919年和合本。应用的界面、全本和合本圣经和圣经聊天都是中文，简体繁体都有；听经和睡前轻声读诗篇是英文。",
+    description: "写给在美国的华人基督徒：睡前怎样祷告，睡不着的时候读哪些经文，以及 Peace Be Still 这个应用现在能做什么、还不能做什么。经文用1919年和合本。手机语言设为中文时，应用的界面、整本圣经（和合本）和圣经聊天都是中文；朗读目前是英文。",
     h1: "夜里睡不着的时候，有一节经文陪你",
     indexLabel: "睡前祷告和 Peace Be Still",
-    definition: "Peace Be Still 是一款手机应用，帮你用神的话开始一天，也用神的话结束一天。手机设成中文时，应用的界面、全本圣经（1919年和合本）和圣经聊天都是中文。这几页中文是写给在美国的华人弟兄姊妹的：睡前怎样祷告，睡不着的时候读哪些经文。经文都用1919年的和合本，一字不改。",
-    quick: "应用里有中文界面、1919年和合本全本圣经、每天一节经文和一句祷告，还有用中文回答的 AI 圣经聊天。听经（KJV）、睡前轻声读诗篇（Psalm Nights）和每日圣经故事是英文的。",
+    definition: "Peace Be Still 是一款手机应用，帮你用神的话开始一天，也用神的话结束一天。手机语言设为中文时，应用的界面、整本圣经（和合本）和圣经聊天都是中文。这几页中文是写给在美国的华人弟兄姊妹的：睡前怎样祷告，睡不着的时候读哪些经文。经文都用1919年的和合本，一字不改。",
+    quick: "手机语言设为中文时，应用里的整本圣经（和合本）、每天早上的一节经文和 AI 圣经聊天都是中文。听经的朗读和睡前轻声读诗篇（Psalm Nights）目前是英文。睡前祷告的方法和经文，这几页中文现在就可以用。",
     bestFor: "晚上躺下脑子停不下来的人，下班很晚、只剩睡前一点安静时间的人，还有想和英文更好的孩子一起睡前祷告的爸爸妈妈",
     sections: [
       ["在美国，一天最安静的时候常常是睡前", `<p>白天要上班、接送孩子、处理各种账单和邮件，周三的查经和周五的团契也不一定赶得上。很多弟兄姊妹真正能安静下来的，是关灯以后那十几分钟。可那时候心里最容易翻腾：工作、身份、老人的身体、孩子的学校，一件件冒出来。</p>
@@ -90,8 +90,8 @@ ${TODAY_TABLE}
 <p>详细的做法和几段祷告词，在<a href="${ZQ.bedtime}">睡前祷告怎么做</a>这一页。</p>`],
     ],
     faq: [
-      ["Peace Be Still 有中文版吗？", "有。手机设成中文时，应用的界面、全本圣经（1919年和合本）和圣经聊天都是中文，简体和繁体都有。听经、睡前轻声读诗篇和每日圣经故事还是英文的。"],
-      ["是免费的吗？", `是的，免费的部分会一直免费：和合本全本圣经的阅读、KJV 英文朗读、每日圣经故事（英文）、每天一次聊天（最多 ${F.free} 条消息）、第一晚可听一篇诗篇，之后每周一次，还有每天一节经文和一句祷告。付费版每月 ${F.monthly.slice(1)} 美元，或每年 ${F.yearly.slice(1)} 美元。`],
+      ["Peace Be Still 有中文版吗？", "有。App Store 和 Google Play 的最新版本，手机语言设为中文时，界面、整本圣经（和合本）和圣经聊天都是中文。听的部分（朗读和夜间音频）目前只有英文和西班牙文。"],
+      ["是免费的吗？", `是的，免费的部分会一直免费：KJV 全本圣经的阅读和朗读、每日圣经故事、每天一次聊天（最多 ${F.free} 条消息）、第一晚可听一篇诗篇，之后每周一次，还有每天早上的经文。付费版每月 ${F.monthly.slice(1)} 美元，或每年 ${F.yearly.slice(1)} 美元。`],
       ["这是哪个宗派的应用？", "不属于任何宗派。不管你在浸信会、长老会、宣道会、播道会，还是独立的华人教会，都可以用。我们以圣经为中心。信仰上个人的问题，建议和你教会的牧师、长老或小组长谈。"],
       ["AI 聊天会代替牧师吗？", "不会。圣经聊天是 AI 聊天，不是真人牧者，每个回答都会说明这一点。信仰上的个人问题，请和你教会的牧者谈。"],
       ["现在能在 App Store 下载吗？", "{{stores.out}}"],
@@ -189,7 +189,7 @@ ${V("PSA 42:8", "zh-Hans")}`],
 <p>全家一起的时候，可以先让每个人说一件今天感谢的事，孩子也可以用英文说。最后由爸爸或妈妈做这段结束祷告。</p>`],
       ["晚上读的经文", `${V("PSA 121:3-4", "zh-Hans")}
 ${V("PSA 91:1", "zh-Hans")}`],
-      ["Peace Be Still 能做什么", `<p>睡前可以在应用里读和合本的诗篇，心里有事也可以用中文和圣经聊天说一说。Psalm Nights 轻声朗读的诗篇是英文的（AI 语音），屏幕保持暗色。<a href="${LANDING}">了解更多</a></p>`],
+      ["Peace Be Still 能做什么", `<p>手机语言设为中文时，应用的界面和整本圣经（和合本）都是中文。晚上可以用 Psalm Nights 听一篇轻声朗读的诗篇（英文，AI 语音），屏幕保持暗色。<a href="${LANDING}">了解更多</a></p>`],
     ],
     faq: [
       ["晚祷和睡前祷告有什么不同？", "其实很接近。晚祷常常在晚饭后、全家一起做，内容更完整；睡前祷告常常是一个人躺下前做，更简短。两样都做也很好。"],
@@ -227,7 +227,7 @@ ${V("MAT 6:34", "zh-Hans")}`],
 <tr><td>交托</td><td>3分钟</td><td>把今天的工作、会议和路程交给神。</td></tr>
 <tr><td>代祷</td><td>2分钟</td><td>为今天要见的人和家人祷告。</td></tr>
 </tbody></table>
-<p>Peace Be Still 每天给你一节和合本经文，配一句简短的祷告，是中文的。<a href="${LANDING}">了解更多</a></p>`],
+<p>Peace Be Still 的 Morning Word 每天早上给你一节经文，配一段根据这节经文写的短话；手机语言设为中文时是中文。<a href="${LANDING}">了解更多</a></p>`],
     ],
     faq: [
       ["晨祷一定要很早起来吗？", "不一定。晨祷的意思是把一天的第一段时间给神。如果你上夜班，醒来后的第一段时间就是你的早晨。"],
@@ -257,12 +257,12 @@ ${V("MAT 6:34", "zh-Hans")}`],
 <li>关掉以后会不会还一直发通知</li>
 </ul>
 ${V("PSA 127:2", "zh-Hans")}`],
-      ["Peace Be Still 是什么样的应用？", `<p>手机设成中文时，Peace Be Still 的界面是中文的，有1919年和合本全本圣经、每天一节经文和一句祷告，还有用中文回答、引用和合本的 AI 圣经聊天。听经（KJV）、睡前轻声读诗篇（Psalm Nights）和每日圣经故事是英文的。没有广告，也没有到期自动扣费的免费试用。详细情况请看<a href="${LANDING}">中文介绍</a>。</p>`],
+      ["Peace Be Still 是什么样的应用？", `<p>手机语言设为中文时，Peace Be Still 的界面、整本圣经（和合本）、每天早上一节经文（Morning Word）和 AI 圣经聊天都是中文；睡前轻声读诗篇（Psalm Nights）和听经的朗读目前是英文。没有广告，也没有到期自动扣费的免费试用。详细情况请看<a href="${LANDING}">中文介绍</a>。</p>`],
     ],
     faq: [
       ["免费的圣经应用可以用吗？", "可以。只是要看一看有没有广告，以及隐私政策里怎么使用你的个人信息。"],
       ["中文和英文对照的圣经应用好吗？", "如果家里孩子英文更好，中英对照很方便，父母和孩子可以读同一节经文。选的时候也一样，看两个译本的出处。"],
-      ["Peace Be Still 用的是哪个中文译本？", "应用和这个网站都用1919年和合本，一字不改。网站的中文页面由繁体原文转成简体；应用里简体和繁体都有。"],
+      ["Peace Be Still 用的是哪个中文译本？", "应用和这个网站的中文页面都用1919年和合本，一字不改。网站页面由繁体原文转成简体。"],
     ],
     related: [LANDING, ZQ.bedtime, ZQ.verses, ZQ.morning],
   },

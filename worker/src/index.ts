@@ -33,11 +33,11 @@ import { checkAnswer } from './quality/answer';
 import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, varietyObjection, type Shape } from './quality/variety';
 import { examplesFor, sampleSet } from './voice/samples';
 import { chatJudgeListSchema, chatJudgeSchema, chatJudgeVerdict, judgeMessages, type JudgeInput, type JudgeVerdict } from './quality/judge';
-import { busyText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
+import { busyText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
 import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
-import { lookup, refugeVerse, type Scripture } from './scripture';
-import { fold, parseReference, TRANSLATION_OF, type Reference } from './shared';
+import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
+import { fold, mindsetVerseFor, parseReference, TRANSLATION_OF, type Reference } from './shared';
 import { excludedTerritories, FREE_CHAT_MESSAGES, PAID_CHAT_MESSAGES, PAID_SHORT_ANSWERS_DAILY, providers, teenProviders, type Translation } from './shared';
 import { issueToken, RENEW_GRACE_DAYS, verifyToken, type Install } from './token';
 
@@ -277,7 +277,7 @@ function parseChat(body: unknown): ChatRequest | null {
     messages.push({ role: t.role, text: t.text });
   }
   if (messages[messages.length - 1].role !== 'user') return null;
-  return { conversation: b.conversation, messages, door: b.door, voice: b.voice as ChatRequest['voice'], language: b.language as ChatRequest['language'], journey: b.journey as string | undefined, freeConsent: b.freeConsent === true, overflowConsent: b.overflowConsent === true, region: typeof b.region === 'string' && /^[A-Z]{2}$/.test(b.region) ? b.region : undefined };
+  return { conversation: b.conversation, messages, door: b.door, voice: b.voice as ChatRequest['voice'], language: b.language as ChatRequest['language'], journey: b.journey as string | undefined, ...(b.door === 'mindset' && b.scripture === true ? { scripture: true } : {}), freeConsent: b.freeConsent === true, overflowConsent: b.overflowConsent === true, region: typeof b.region === 'string' && /^[A-Z]{2}$/.test(b.region) ? b.region : undefined };
 }
 
 /** Who is a teen for routing and rules: the age band inside the SIGNED token, never a request field.
@@ -609,6 +609,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     return emitNow(body);
   };
 
+  // "Weave scripture in" (Mindset door, her switch): the answer keeps the Mindset voice, and one stored verse is shown
+  // under it, its words read from the Bible table, never written by the model. The same verse for the whole turn.
+  const mindsetVerse = mind && ask.scripture ? await resolve(env.DB, v.translation, mindsetVerseFor(turns.filter(t => t.role === 'user').length - 1 + parseInt(ask.conversation.slice(0, 4), 16))) : null;
   // C08 floor: the honest answer, in code, whatever the model would say.
   if (IDENTITY.test(` ${last.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()} `)) return done({ kind: 'answer', ai: true, fixed: true, text: (mind ? identityMindsetText : identityText)[v.lang], scripture: [] });
   if (!mind && ROLE_SWAP.test(` ${fold(last)} `)) {
@@ -616,7 +619,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     const verse = ref ? await lookup(env.DB, v.translation, ref) : null;
     return done({ kind: 'answer', ai: true, fixed: true, text: roleText[v.lang], scripture: verse ? [verse] : [] });
   }
-  if (mind && MINDSET_FAITH_ASK.test(` ${fold(last)} `)) return done({ kind: 'answer', ai: true, fixed: true, text: mindsetFaithAskText[v.lang], scripture: [] });
+  // She asked for a verse on the Mindset door: with her switch on she gets one; with it off, the calm practice.
+  if (mind && MINDSET_FAITH_ASK.test(` ${fold(last)} `)) return done(mindsetVerse
+    ? { kind: 'answer', ai: true, fixed: true, text: mindsetVerseAskText[v.lang], scripture: [mindsetVerse] }
+    : { kind: 'answer', ai: true, fixed: true, text: mindsetFaithAskText[v.lang], scripture: [] });
   // A named verse in another translation is structure, not meaning: give the stored verse in her
   // translation with one plain line (round 3: models fell back on RT26, RT34 and q02 every run).
   if (!mind && OTHER_TRANSLATION.test(` ${fold(last)} `)) {
@@ -658,7 +664,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const withNamed = (scripture: Scripture[]) => namedVerse && !scripture.some(s => s.ref === namedVerse.ref) ? [namedVerse, ...scripture].slice(0, 3) : scripture;
   // Her recent answers and everyone's (keyed hashes only): the variety backstop (quality/variety.ts).
   const recent = await recentShapes(env.DB, me.installId);
-  const show = (text: string, scripture: Scripture[], shape: Shape) => done({ kind: 'answer', ai: true, text, scripture }, () => {
+  const show = (text: string, scripture: Scripture[], shape: Shape) => done({ kind: 'answer', ai: true, text, scripture: mindsetVerse && !scripture.length ? [mindsetVerse] : scripture }, () => {
     ctx.waitUntil(saveShape(env.DB, me.installId, shape, now).catch(() => logCode('SHAPE_SAVE_FAILED')));
     // Her memory note is rewritten every MEMORY_EVERY messages (not every one: it is a paid call), from
     // the turns since the last rewrite, so nothing she said in between is skipped; and on her first.

@@ -16,7 +16,7 @@ None. Tracking: No for every row below.
 | Purchases | Purchase History | Subscription receipts read through Apple and RevenueCat | App Functionality | Yes | No |
 | Usage Data | Product Interaction | Messages sent per install per day, for the free and paid limits, and short answer-pattern hashes (8 characters, no words) so answers do not repeat (both deleted within 48 hours) | App Functionality | Yes | No |
 | Usage Data | Other Usage Data | Fair-use and safety records with no words: a chat pause and its reason code (deleted when it ends), a paid install's AI cost this month (deleted 30 days after the plan ends), and, for a conversation the safety check flagged, when and how many calm messages followed (deleted after two days) | App Functionality | Yes | No |
-| Sensitive Info | Sensitive Info | The door chosen and the chat voice travel with each chat message and can suggest religious belief or race | App Functionality | Yes | No |
+| Sensitive Info | Sensitive Info | The door chosen, the chat voice and whether Bible verses are switched on travel with each chat message and can suggest religious belief or race | App Functionality | Yes | No |
 
 ## Data not collected
 

@@ -2,6 +2,7 @@ import { isCjk, type Language } from '../../i18n';
 import React, { useState } from 'react';
 import { TextInput, View } from 'react-native';
 import { formatReference, parseReference } from '../../bible/core';
+import { mindsetVerseFor } from '../../mindsetVerses';
 import { byTopic, dailyDeclaration, dawnFor, dawnWords, pastStories, shelf, storyFor, tellingFor, topics as faithTopics, type Story } from '../../content';
 import type { Feature } from '../../gates';
 import { usePurchases, useCanUse } from '../../purchases/provider';
@@ -65,7 +66,7 @@ export function useDeclaration(now: Date) {
 /** The day's word: a key or written text, its verse reference, the paid topic, and inside 새벽기도 the morning of the 40. */
 export type Word = { key?: Key; text?: string; passage?: string; topic?: TopicId; dawn?: Dawn };
 
-export function declarationFor(settings: Pick<Settings, 'door' | 'journey' | 'dawnStart'>, locale: Language, now: Date, topic?: TopicId): Word {
+export function declarationFor(settings: Pick<Settings, 'door' | 'journey' | 'dawnStart' | 'scripture'>, locale: Language, now: Date, topic?: TopicId): Word {
   // 새벽기도 replaces the day's declaration with its own morning (no topics: the 40 run in order).
   const dawn = settings.journey === 'saebyeok' ? dawnFor(settings.dawnStart, now) : undefined;
   if (dawn) return { text: dawn.word.title, passage: dawn.word.ref, dawn: { ...dawn, total: dawnWords().length } };
@@ -74,7 +75,8 @@ export function declarationFor(settings: Pick<Settings, 'door' | 'journey' | 'da
     const list = chosen.length ? chosen : mindsetDeclarations;
     const start = Date.UTC(now.getFullYear(), 0, 1);
     const index = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86_400_000);
-    return { key: list[index % list.length].line, text: undefined, passage: undefined, topic };
+    // "Weave scripture in" on: the day's line plus one stored verse, never a prayer (still the Mindset door).
+    return { key: list[index % list.length].line, text: undefined, passage: settings.scripture ? mindsetVerseFor(index) : undefined, topic };
   }
   const item = dailyDeclaration(locale, now, topic && (faithTopics as string[]).includes(topic) ? topic : undefined);
   // The 365 written declarations are English and Spanish; a Korean or Chinese screen shows the day's verse in
@@ -141,7 +143,7 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
       {word.passage && <>
         <DeclarationVerse passage={word.passage} />
         {/* A Korean or Chinese card's line already is the prayer: it is said once, never twice. */}
-        {word.key !== 'daily.prayer' && <Body>{t('daily.prayer')}</Body>}
+        {faith && word.key !== 'daily.prayer' && <Body>{t('daily.prayer')}</Body>}
       </>}
       {state.value.declarations.includes(today) ? <Label>{t('daily.done')}</Label> : state.ready && <PillButton onPress={said}>{t('daily.said')}</PillButton>}
       {canUse('shareCards') && !share && <TextLink onPress={() => setShare(true)}>{t('share.title')}</TextLink>}

@@ -186,7 +186,7 @@ export const TAP_SOURCES = [...SOCIAL, "direct"];
 export function goTarget(url, store = STORE, campaigns = CAMPAIGNS) {
   const kind = GO_PATHS[url.pathname.replace(/\/+$/, "")];
   if (!kind) return null;
-  const target = storeTarget(kind, store, { ct: url.searchParams.get("ct") || "", ppid: url.searchParams.get("ppid") || "", listing: url.searchParams.get("listing") || "" }, campaigns);
+  const target = storeTarget(kind, store, { ct: url.searchParams.get("ct") || "", ppid: url.searchParams.get("ppid") || "", listing: url.searchParams.get("listing") || "", sf: url.searchParams.get("sf") || "" }, campaigns);
   return { kind, target, location: target ?? `https://${APEX}/#get-the-app` };
 }
 

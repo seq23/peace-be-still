@@ -10,6 +10,7 @@ import { storeCtaHtml, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSam
 import { applyCta } from "./apply-cta.mjs";
 import { legalPages } from "../content/legal.mjs";
 import { homeHtml } from "../content/home.mjs";
+import { countryPages } from "../content/countries.mjs";
 
 const pub = new URL("../public/", import.meta.url).pathname;
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
@@ -43,8 +44,9 @@ function render(p) {
   const index = t.index;
   const indexName = t.indexName;
   const og = p.og || t.og;
-  // A door's hub (the Mindset page) crumbs straight to home; question pages go through the index.
-  const crumbs = [["Peace Be Still", isLocal(p.lang) ? "/" : home], ...((isLocal(p.lang) && p.path === index) || p.hub ? [] : [[indexName, index]])];
+  // A door's hub (the Mindset page) crumbs straight to home; question pages go through the index; a page
+  // with a parent ([name, path], the Mindset vs pages) goes through that parent instead.
+  const crumbs = [["Peace Be Still", isLocal(p.lang) ? "/" : home], ...(p.parent ? [p.parent] : (isLocal(p.lang) && p.path === index) || p.hub ? [] : [[indexName, index]])];
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -62,8 +64,9 @@ function render(p) {
   const sections = p.sections.map(([h, body]) => `  <section class="qa"><h2>${h}</h2>\n${body}\n  </section>`).join("\n");
   const faq = p.faq.map(([q, a]) => `      <div><h3>${q}</h3><p>${a}</p></div>`).join("\n");
   // Another app's own store listing is linked as a sourced fact (check-site allows exactly this shape).
-  const srcLink = (n, u) => /^https:\/\/apps\.apple\.com\//.test(u) ? `<a class="src" rel="nofollow noopener" href="${u}">${n}</a>` : `<a href="${u}">${n}</a>`;
-  const sources = p.sources?.length ? `  <section class="qa"><h2>${t.sources}</h2><ul>${p.sources.map(([n, u]) => `<li>${srcLink(n, u)}</li>`).join("")}</ul></section>` : "";
+  // A third item "nofollow" (a competitor's own page, cited on a comparison) passes it no ranking.
+  const srcLink = (n, u, rel) => /^https:\/\/apps\.apple\.com\//.test(u) ? `<a class="src" rel="nofollow noopener" href="${u}">${n}</a>` : rel === "nofollow" ? `<a rel="nofollow noopener" href="${u}">${n}</a>` : `<a href="${u}">${n}</a>`;
+  const sources = p.sources?.length ? `  <section class="qa"><h2>${t.sources}</h2><ul>${p.sources.map(([n, u, rel]) => `<li>${srcLink(n, u, rel)}</li>`).join("")}</ul></section>` : "";
   const related = (p.related || []).map((r) => BY_PATH.get(r));
   const relatedHtml = related.length ? `  <section class="qa related"><h2>${p.relatedTitle || t.more}</h2><ul>${related.map((r) => `<li><a href="${r.path}"${r.lang !== p.lang ? ` hreflang="${r.lang}"` : ""}>${r.indexLabel || r.h1}</a></li>`).join("")}</ul></section>` : "";
   const pick = p.pick ? `  <aside class="pick" aria-label="${t.pick}"><span class="lab">${t.pick}</span>${p.pick}</aside>\n  <p class="muted disclosure">${es ? "Nosotros hacemos Peace Be Still, así que toma nuestra recomendación con eso en mente; cada dato sobre otras apps enlaza a su propia ficha." : "We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing."}</p>\n` : "";
@@ -97,7 +100,7 @@ function render(p) {
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
-${headerHtml(p.lang, isLocal(p.lang) ? "/" : null)}
+${headerHtml(p.lang, isLocal(p.lang) ? "/" : null, p.door)}
 <main id="main" class="wrap article">
   <nav class="crumbs" aria-label="${t.crumbs}">${crumbs.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" › ")}</nav>
   <h1>${p.h1}</h1>
@@ -196,11 +199,14 @@ if (PAGES.length === 0) { console.error("NAMED STOP [NO_SEED_PAGES] content/ques
 }
 // Every {{stores.*}} token (the launch state, from store.json) is filled here, per page language.
 for (const p of PAGES) write(p.path, fillStores(render(p), p.lang));
-write("/questions/", fillStores(renderIndex("en", PAGES.filter((p) => p.lang === "en")), "en"));
-write("/es/preguntas/", fillStores(renderIndex("es", PAGES.filter((p) => p.lang === "es")), "es"));
+write("/questions/", fillStores(renderIndex("en", PAGES.filter((p) => p.lang === "en" && p.listed !== false)), "en"));
+write("/es/preguntas/", fillStores(renderIndex("es", PAGES.filter((p) => p.lang === "es" && p.listed !== false)), "es"));
 // The two home pages (two equal doors), from site/content/home.mjs.
 writeFileSync(join(pub, "index.html"), homeHtml("en"));
 writeFileSync(join(pub, "es/index.html"), homeHtml("es"));
+// The country download pages (/kr/, /tw/, /hk/, /sg/ and their /en/ twins), from site/content/countries.mjs.
+const COUNTRY = countryPages();
+for (const [path, html] of COUNTRY) write(path, html);
 // Shared parts inside the hand-written pages, between markers.
 const STATIC = [["about.html", "en", "/about"], ["support.html", "en", "/support"], ["es/soporte.html", "es", "/es/soporte"], ["404.html", "en", "/404"]];
 let filled = 0;
@@ -221,14 +227,22 @@ for (const [f, html] of legal) writeFileSync(join(pub, f), html);
 {
   const f = join(pub, "llms.txt");
   const s = readFileSync(f, "utf8");
-  const list = PAGES.map((p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path})`).join("\n");
+  const item = (p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path}): ${p.indexNote || p.description}`;
+  // A page marked listed: false (a Mindset vs page or a manifesting-and-the-Bible page, whose names carry manifesting
+  // words) is reached from its own Mindset index, never from this neutral file or the neutral index.
+  const isCompare = (p) => p.path.startsWith("/compare/") && p.listed !== false;
+  const list = PAGES.filter((p) => !p.path.startsWith("/compare/") && p.listed !== false).map((p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path})`).join("\n");
+  // The "vs" pages sit near the top, above the long page list, so an AI reader meets them first.
+  const compare = PAGES.filter(isCompare).map(item).join("\n");
   const st = storeConfig();
   const links = [st.app_store_url && `App Store: ${st.app_store_url}`, st.play_url && `Google Play: ${st.play_url}`].filter(Boolean).map((x) => ` ${x}.`).join("");
   const out = s.replace(/<!-- pages:start -->[\s\S]*?<!-- pages:end -->/, `<!-- pages:start -->\n${list}\n<!-- pages:end -->`)
+    .replace(/<!-- compare:start -->[\s\S]*?<!-- compare:end -->/, `<!-- compare:start -->\n${compare}\n<!-- compare:end -->`)
     .replace(/<!-- stores:start -->[\s\S]*?<!-- stores:end -->/, `<!-- stores:start -->${storeWords("en", st).line}${links} No waitlist.<!-- stores:end -->`);
   if (!out.includes("<!-- pages:start -->")) { console.error("NAMED STOP [NO_LLMS_MARKER] llms.txt has no pages markers"); process.exit(1); }
+  if (!out.includes("<!-- compare:start -->") || !compare) { console.error("NAMED STOP [NO_LLMS_MARKER] llms.txt has no compare markers, or no compare page was built"); process.exit(1); }
   if (!out.includes("<!-- stores:start -->")) { console.error("NAMED STOP [NO_LLMS_MARKER] llms.txt has no stores markers"); process.exit(1); }
   writeFileSync(f, out);
 }
 const cta = applyCta();
-console.log(`OUTPUT build-seed-pages: ${PAGES.length} pages + 2 indexes + ${legal.length} legal pages; store CTA on ${cta} pages`);
+console.log(`OUTPUT build-seed-pages: ${PAGES.length} pages + ${COUNTRY.length} country pages + 2 indexes + ${legal.length} legal pages; store CTA on ${cta} pages`);

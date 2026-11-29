@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Writes public/sitemap.xml from every indexable page's own canonical URL (and its hreflang
 // alternates), so seed pages and search-loop pages join it without a hand edit.
-// Run after any page change; the search-loop caller runs it as post_build_command.
+// Run after any page change; the search-loop caller runs it as post_build_command. It then rebuilds
+// llms-full.txt from the same page list (build-llms-full.mjs), so the two never disagree.
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeLlmsFull } from "./build-llms-full.mjs";
 
 const pub = new URL("../public/", import.meta.url).pathname;
 const BASE = "https://peacebestillapp.com";
@@ -30,4 +32,6 @@ if (urls.length < 5) { console.error(`NAMED STOP [SITEMAP_TOO_SMALL] only ${urls
 urls.sort((a, b) => a.loc.localeCompare(b.loc));
 const body = urls.map((u) => `  <url><loc>${u.loc}</loc>${u.mod ? `<lastmod>${u.mod}</lastmod>` : ""}${u.alts.map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join("")}</url>`).join("\n");
 writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`);
-console.log(`OUTPUT build-sitemap: ${urls.length} URLs`);
+let full;
+try { full = writeLlmsFull(pub); } catch (e) { console.error(e.message); process.exit(1); }
+console.log(`OUTPUT build-sitemap: ${urls.length} URLs; llms-full.txt: ${full} pages`);

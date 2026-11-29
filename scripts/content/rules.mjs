@@ -298,3 +298,44 @@ export function checkDeclaration(d, lang) {
   c.first_person = /\b(I|my|me|I'm|I will)\b/.test(d.declaration) || (lang === "es" && /(?<![\p{L}])(?:yo|mi|mis|me|mí|conmigo)(?![\p{L}])/iu.test(d.declaration)) ? pass : note("not in the first person");
   return c;
 }
+
+// ---------------------------------------------------------------- Teen chat line (store listings, legal pages, the site)
+// The adult free count ("up to 5 messages") is false for a teen: a free 13-17 install gets one AI answer a day
+// (TEEN_AI_ANSWERS_DAILY in worker/src/index.ts, her ruling 23 Nov 2026). So every stated free count carries the
+// teen line, in its own language, right after it. The words are per daily number: a change in the worker leaves
+// no words here, and every check fails until each line is rewritten.
+// Korean and Chinese words as on the ko / zh custom pages (#169): 13~17세는 하루 한 번 답을 받아요 / 13 至 17 岁（歲）每天可以得到一次回答.
+export const TEEN_CHAT_WORDS = { 1: {
+  en: "ages 13 to 17: one AI answer a day", es: "de 13 a 17 años: una respuesta de la IA al día",
+  ko: "13~17세는 하루 한 번 답을 받아요", "zh-Hans": "13 至 17 岁每天可以得到一次回答", "zh-Hant": "13 至 17 歲每天可以得到一次回答",
+} };
+/** The worker's teen daily answer count, read from its source (NaN when the line is gone, so the checks fail). */
+export const teenAnswersDaily = (workerSource) => Number(workerSource.match(/^const TEEN_AI_ANSWERS_DAILY = (\d+);$/m)?.[1]);
+// How far after a stated count its teen line may sit (the rest of that sentence, or the next short one).
+const TEEN_WINDOW = 160;
+/** Each language's way of stating the free count, and the language its words are in (条 is Simplified, 條 Traditional). */
+const FREE_COUNT = (free) => [
+  [new RegExp(`(?<![\\p{N}.,])${free} (messages|mensajes)(?![\\p{L}])`, "gu"), (m) => (m[1] === "mensajes" ? "es" : "en")],
+  [new RegExp(`메시지 ${free}개`, "gu"), () => "ko"],
+  [new RegExp(`(?<![\\p{N}.,])${free} ?([条條])(?:消息|訊息)`, "gu"), (m) => (m[1] === "条" ? "zh-Hans" : "zh-Hant")],
+];
+/** Each free count in `text` ("5 messages", "5 mensajes", "메시지 5개", "5 条消息", "5 條訊息") with no teen line of
+ *  its language within TEEN_WINDOW characters after it, as a short excerpt; [] when every count has one. HTML is read
+ *  as its words. `langs` limits which languages are read (default: all five).
+ * @param {string} text
+ * @param {{ free: number, teenDaily: number, langs?: string[] | null }} opts */
+export function teenChatGaps(text, { free, teenDaily, langs = null }) {
+  const plain = String(text).replace(/<[^>]+>/g, " ").replace(/&nbsp;|\s+/g, " "); // a tag is a word break (table cells)
+  const teen = TEEN_CHAT_WORDS[teenDaily];
+  const out = [];
+  for (const [rx, langOf] of FREE_COUNT(free)) {
+    for (const m of plain.matchAll(rx)) {
+      const lang = langOf(m);
+      if (langs && !langs.includes(lang)) continue;
+      const line = teen?.[lang];
+      const after = plain.slice(m.index, m.index + m[0].length + TEEN_WINDOW).toLowerCase();
+      if (!line || !after.includes(line.toLowerCase())) out.push(plain.slice(Math.max(0, m.index - 50), m.index + 60).trim());
+    }
+  }
+  return out;
+}
