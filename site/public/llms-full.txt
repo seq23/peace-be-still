@@ -5,15 +5,15 @@
 247 pages.
 
 <!-- page: https://peacebestillapp.com/ door=neutral -->
-Title: Peace Be Still: Bible, Sleep and Calm Chat for iPhone and Android
+Title: Peace Be Still: Bible and Manifesting App for iPhone and Android
 URL: https://peacebestillapp.com/
 Updated: 2026-11-21
 
-# Peace Be Still · on the App Store and Google PlayA great calm, every night.
+# Peace Be Still · on the App Store and Google PlayThe Bible or manifesting: a great calm, every night.
 
 With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
 
-Calm nights and daily words, in the way that fits you. Peace Be Still is a phone app for the end of the day: it asks one question, “What do you need tonight?”, and opens one of two doors. It is free to start, with no ads and no trial.
+Calm nights and daily words, in the way that fits you: the Bible, or manifesting. Peace Be Still is a phone app for the end of the day: it asks one question, “What do you need tonight?”, and opens one of two doors. It is free to start, with no ads and no trial.
 
 ## Two doors. Pick yours.
 
@@ -31,7 +31,7 @@ Scripture, prayer and Bible stories, read and spoken. Every verse is the King Ja
 
 See God's Word ›
 
-### With mindset & imagination
+### With mindset & manifesting
 
 Calm words in the morning and imagination at night, with no religious content unless you choose to add it.
 
@@ -113,7 +113,7 @@ Psalm 23:2 · KJV
 
 - How to cancel a Bible chat subscription
 
-With mindset & imagination
+With mindset & manifesting
 
 ## Mindset
 
@@ -2560,15 +2560,15 @@ Peace Be Still sends at most one gentle reminder a day, only if you say yes, and
 By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 2026
 
 <!-- page: https://peacebestillapp.com/es/ door=neutral -->
-Title: Peace Be Still: noches tranquilas, palabra diaria y chat
+Title: Peace Be Still: Biblia, manifestación, noches tranquilas y chat
 URL: https://peacebestillapp.com/es/
 Updated: 2026-11-21
 
-# Peace Be Still · en el App Store y Google PlayUna gran calma, cada noche.
+# Peace Be Still · en el App Store y Google PlayLa Biblia o la manifestación: una gran calma, cada noche.
 
 Con un plan de pago: chat ilimitado. Privado en los primeros 50 mensajes de cada día; después, el chat sigue, pero ya no es privado. Los chats privados nunca se usan para entrenar IA.
 
-Noches tranquilas y palabras para el día, a tu manera. Peace Be Still es una app para el final del día que hace una sola pregunta, “¿Qué necesitas esta noche?”, y abre una de dos puertas. Empezar es gratis, sin anuncios y sin prueba.
+Noches tranquilas y palabras para el día, a tu manera: la Biblia, o la manifestación. Peace Be Still es una app para el final del día que hace una sola pregunta, “¿Qué necesitas esta noche?”, y abre una de dos puertas. Empezar es gratis, sin anuncios y sin prueba.
 
 ## Dos puertas. Elige la tuya.
 
@@ -2586,7 +2586,7 @@ Escrituras, oración e historias bíblicas para leer y escuchar. Cada versículo
 
 Ver la Palabra de Dios ›
 
-### Con mente e imaginación
+### Con mente y manifestación
 
 Palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo.
 
@@ -2662,7 +2662,7 @@ Salmos 23:2 · RV 1909
 
 - Chat bíblico gratis: lo que siempre es gratis
 
-Con mente e imaginación
+Con mente y manifestación
 
 ## Mentalidad
 

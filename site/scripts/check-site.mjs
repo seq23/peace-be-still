@@ -43,7 +43,7 @@ const banned = [
 
 ];
 const mindsetOnly = /law of assumption|living in the end|imagination nights/i;
-const HOMES = new Set(["index.html", "en/index.html", "es/index.html"]);
+const HOMES = new Set(["index.html", "en/index.html", "es/index.html"].flatMap((f) => [f, `llms-full.txt https://peacebestillapp.com/${f.replace("index.html", "")}`]));
 const manifesting = /\bmanifest(ing|ation|ations|s|ed)?\b|law of attraction|ley de (la )?atracción|\bmanifestaci[oó]n|끌어당김|현실화|가정의 법칙|显化|吸引力法则|假设法则|顯化|吸引力法則|假設法則/i;
 // (6) The launch claims, per store. Each live store's "not yet" words; then, once any store is live, the
 // words that say the whole app is not out (a bare "coming soon" that names no store left to come).

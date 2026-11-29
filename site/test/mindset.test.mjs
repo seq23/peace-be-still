@@ -25,7 +25,7 @@ const words = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(
 const seen = (html) => `${words(html)} ${html.match(/<title>([^<]*)/)?.[1] || ""} ${html.match(/<meta name="description" content="([^"]*)"/)?.[1] || ""}`;
 
 const FAITH = /\b(bibles?|biblical|god|god's|gods|jesus|christ|christian|scriptures?|verses?|kjv|king james|church|pray|prays|prayed|prayers?|praying|faith|lord|psalms?|biblia|bíblic[oa]s?|dios|jesucristo|jesús|escrituras?|versículos?|iglesia|orar|oración|oraciones|señor|salmos?)\b|성경|하나님|하느님|기도|말씀|예수|그리스도|교회|주님|찬양|신앙|圣经|上帝|神|祷告|祈祷|耶稣|基督|教会|经文|诗篇|聖經|禱告|祈禱|耶穌|教會|經文|詩篇/i;
-const MANIFEST = /\bmanifest(ing|ation|ations|s|ed)?\b|\buniverse\b|law of attraction|vibrations?\b|\bmanifestar|\buniverso\b|ley de (la )?atracción|vibraci[oó]n|끌어당김|현실화|우주|파동|吸引力法则|显化|宇宙|振动|吸引力法則|顯化|振動/i;
+const MANIFEST = /\bmanifest(ing|ation|ations|s|ed)?\b|\buniverse\b|law of attraction|vibrations?\b|\bmanifestar|\bmanifestaci[oó]n|\buniverso\b|ley de (la )?atracción|vibraci[oó]n|끌어당김|현실화|우주|파동|吸引力法则|显化|宇宙|振动|吸引力法則|顯化|振動/i;
 const PROMISE = /\bwill (manifest|attract|bring you|change your life|come true|happen for you)|guarantee[ds]?\b|\bcures?\b|\b(treats?|cures?|heals?|fix(es)?) (your )?(anxiety|depression|insomnia|stress|panic)|\bheals?\b|\bhealing\b|relieves? (anxiety|stress|depression)|reduces? (anxiety|stress)|clinically|proven to|scientifically proven|garantiza|\bcura\b|curar|sana(r|rá)?\b|se cumplirá|보장|반드시 이루어|꼭 이루어|치유|완치|保证|一定会实现|一定会成真|一定能实现|治愈|根治|保證|一定會實現|一定會成真|一定能實現|治癒|根治/i;
 const URGENCY = /free trial|trial (ends|period)|start (a|your) trial|prueba gratis|limited time|act now|hurry|last chance|today only|don't miss|before it's gone|weekly (plan|subscription)|plan semanal|por tiempo limitado|última oportunidad/i;
 const FILLER = /in today's fast-paced world|it'?s important to note|\bdelve\b|unlock (your|the)|embark|game[- ]changer|in conclusion|look no further|harness the power|transformative|tapestry|elevate your|navigate the (ups|complex)|whether you're a|supercharge|level up your|en el mundo acelerado de hoy|es importante tener en cuenta/i;
@@ -110,10 +110,13 @@ test("no faith page, and not the home page's God's Word card, carries manifestin
     assert.deepEqual(shape(faithCard), shape(mindCard), `${rel}: the two cards differ in weight`);
     assert.match(mindCard, rel.startsWith("es/") ? /href="\/es\/mentalidad\/"/ : /href="\/mindset\/"/);
     assert.match(faithCard, /href="#gods-word"|href="#palabra-de-dios"/);
-    // The lead above the cards speaks to both doors: no faith or manifesting words.
+    // The lead above the cards names BOTH doors, the Bible and manifesting (her ruling 29 Nov 2026, spry brain:
+    // "it should clearly say both on the homepage"): a lead naming only one door, or neither, fails.
     const hero = s.slice(s.indexOf("<main"), s.indexOf("<!-- door:faith -->"));
-    assert.doesNotMatch(words(hero), FAITH, `${rel}: the lead above the doors`);
-    assert.doesNotMatch(words(hero), MANIFEST, `${rel}: the lead above the doors`);
+    assert.match(words(hero), FAITH, `${rel}: the lead above the doors never names the Bible`);
+    assert.match(words(hero), MANIFEST, `${rel}: the lead above the doors never names manifesting`);
+    const h1 = words(s.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] ?? "");
+    assert.ok(FAITH.test(h1) && MANIFEST.test(h1), `${rel}: the headline does not name both doors`);
   }
 });
 

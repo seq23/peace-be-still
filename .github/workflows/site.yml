@@ -19,7 +19,7 @@ jobs:
         with: { node-version: 22 }
       - run: node site/scripts/check-site.mjs && node site/scripts/check-site.mjs --self-test && node --test site/test/*.test.mjs
       # The built pages must match their source: a content edit without a rebuild never reaches the live site (PBS #187, 29 Nov 2026).
-      - run: node site/scripts/build-seed-pages.mjs >/dev/null && git diff --exit-code --stat -- site/public
+      - run: node site/scripts/build-seed-pages.mjs >/dev/null && node site/scripts/build-sitemap.mjs >/dev/null && git diff --exit-code --stat -- site/public
   # Capture the same public files at phone and desktop widths on a local HTTP server.
   preview:
     needs: check
