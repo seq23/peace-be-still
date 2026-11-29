@@ -2,7 +2,7 @@
 // THE DEVICE GATE's result (scripts/device-gate/gate.ts, .github/workflows/device-gate.yml): joins the checks.tsv of
 // each group that ran into result.json. A check whose group did not run, or whose group's file is missing or holds no
 // row for it, is "not-run", and not-run is never a pass. (KeepMyProof's release-gate and TestFlight purchase lines
-// are dropped: Peace Be Still's purchases run here, on Apple's local test store.)
+// are dropped: Peace Be Still's purchases run here, on RevenueCat's Test Store.)
 // Usage: node result.mjs <out result.json> <group>=<checks.tsv> ...  Only the named groups are judged (one group's job
 // names its own; the merge job names all five, so a group that uploaded nothing fails the run). Exit 1 when a named
 // group's check is not "pass", or a named group's file is missing or empty.

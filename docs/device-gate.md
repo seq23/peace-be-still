@@ -18,9 +18,11 @@ gate app without the key or with the guard still in. The apps are cached and pas
 (the test key is the passphrase), and evidence files are scrubbed of the key before upload, so the public repo's
 artifacts never hand out a key that can make test purchases.
 
-What the gate build does not prove: RevenueCat's own server (a purchase in Apple's local test store is unknown to
-RevenueCat, so features the chat server unlocks from RevenueCat, such as paid private chat and Made for you, are not
-unlocked by it) and Apple's sandbox. The first real sandbox purchase is still Apple's reviewer's.
+What the gate build does not prove: the features the chat server unlocks from RevenueCat, such as paid private chat
+and Made for you, and Apple's sandbox. A Test Store purchase is recorded by RevenueCat's server (under the Test Store
+app, store `test_store`), and the chat server's paid check is being changed to refuse it as paid on production (PR
+#175, not landed when this was written), so the gate never unlocks those features and never proves them. The first
+real sandbox purchase is still Apple's reviewer's.
 
 ## The checks (`scripts/device-gate/checks.ts`)
 
