@@ -19,7 +19,7 @@ import { MINDSET } from "./mindset.mjs";
 import { SEASON } from "./season.mjs";
 import { comparePages, mindsetComparePages } from "./compare.mjs";
 import { BRIDGE } from "./bridge.mjs";
-import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS } from "./teachers.mjs";
+import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS, TEACHER_I18N, TEACHER_PATHS_ES } from "./teachers.mjs";
 import { claimText } from "./parts.mjs";
 
 export const PAGES = [
@@ -386,7 +386,9 @@ ${V("PSA 91:2", "es")}`],
   ...TEACHER_PAGES,
   ...FAITH_WORDS,
   ...SEASON,
+  ...TEACHER_I18N,
 ];
 
 // The teacher and method pages are listed: false (off the shared index), so the Mindset hub links them.
 MINDSET.find((p) => p.path === "/mindset/").related.push(...TEACHER_PATHS);
+MINDSET.find((p) => p.path === "/es/mentalidad/").related.push(...TEACHER_PATHS_ES);

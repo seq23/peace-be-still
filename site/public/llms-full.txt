@@ -2,7 +2,7 @@
 
 > Every public page of https://peacebestillapp.com, one section per page, built from the pages themselves each time the site is built (the page list is https://peacebestillapp.com/sitemap.xml). The short guide is https://peacebestillapp.com/llms.txt.
 
-176 pages.
+239 pages.
 
 <!-- page: https://peacebestillapp.com/ door=neutral -->
 Title: Peace Be Still: Bible, Sleep and Calm Chat for iPhone and Android
@@ -2925,6 +2925,24 @@ El chat es para mayores de 13 años.
 - Meditación guiada para dormir: una escena tranquila, despacio
 - Cuentos para dormir para adultos: lentos, tranquilos y en voz baja
 - Imaginar lo que esperas: un método tranquilo
+- ¿Qué es la ley de la asunción?
+- El método SATS
+- La revisión de Neville Goddard
+- El método de la escalera
+- Las técnicas de Neville Goddard
+- Las enseñanzas de Abraham-Hicks, explicadas
+- La meditación de Abraham-Hicks
+- La escala de guía emocional
+- La racha de apreciación
+- La rueda del enfoque
+- El método 369
+- El método del susurro
+- Cómo manifestar a una persona específica
+- El método del calcetín
+- El método del loto
+- El método O (para adultos)
+- ¿Quién fue Neville Goddard?
+- Los libros de Neville Goddard
 
 Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualizado 21 nov 2026
 
@@ -3015,7 +3033,301 @@ Respuestas claras, con versículos citados palabra por palabra.
 
 - Palabra de DiosAyuno de 21 díasTipos de ayuno, una oración y un plan para cada día.
 
+## Por la mañana
+
+- Palabra de DiosAfirmaciones bíblicasAfirmaciones sacadas directo de versículos de la Reina-Valera 1909.
+
+- Palabra de DiosAfirmaciones cristianasAfirmaciones diarias para cristianos, cada una con su versículo.
+
+- Palabra de DiosDeclaraciones de feDeclaraciones para decir con fe, cada una con su versículo.
+
 Por Peace Be Still · una app de Spry Labs · Actualizado el 18 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/abraham-hicks-ensenanzas/ door=mindset -->
+Title: Las enseñanzas de Abraham-Hicks en palabras sencillas
+URL: https://peacebestillapp.com/es/preguntas/abraham-hicks-ensenanzas/
+Updated: 2026-11-29
+
+# Abraham-Hicks: las enseñanzas, explicadas en palabras sencillas
+
+Abraham-Hicks es el nombre de las enseñanzas que presenta Esther Hicks, que según ella vienen de un grupo de maestros no físicos a los que llama Abraham. Con su difunto esposo, Jerry Hicks, escribió libros como Pide y se te dará. La idea central es la ley de la atracción: sentirte bien te alinea con lo que quieres.
+
+## Respuesta rápida
+
+La práctica de cada día es sencilla: fíjate en cómo te sientes, busca un sentimiento un poco mejor, aprecia lo que ya está bien y suelta la lucha, muchas veces con una meditación corta y tranquila cada día.
+
+Para quién es esta página: quien escucha a Abraham-Hicks y quiere una rutina diaria tranquila alrededor de eso.
+
+## Las ideas principales
+
+- La ley de la atracción: lo semejante atrae a lo semejante, así que importa cómo te sientes.
+
+- Tus emociones son una guía: sentirte mejor significa que vas hacia lo que quieres.
+
+- El vórtice: su imagen de todo lo que has pedido, esperando a que te sientas lo bastante bien para dejarlo entrar.
+
+- Permitir: menos empujar, más alivio.
+
+## Las prácticas que usa la gente
+
+- Meditación diaria de unos 15 minutos para aquietar el pensamiento.
+
+- La escala de guía emocional: buscar el siguiente sentimiento mejor.
+
+- La racha de apreciación: nombrar lo que aprecias hasta que crece el buen sentimiento.
+
+- La rueda del enfoque: rodear un deseo con frases que ya crees.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Una rutina diaria y tranquila al estilo Abraham-Hicks con Peace Be Still
+
+Peace Be Still te da las piezas de cada día: una frase para decir en voz alta y empezar la mañana sintiéndote bien, sesiones nocturnas susurradas para meditar en calma e imaginar lo que quieres, un chat tranquilo para cuando te sientes mal y un diario para tus listas de apreciación. Puedes escuchar mientras descansas o sigues con tu día.
+
+Aquí nombramos a Abraham-Hicks solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con Esther Hicks, Abraham-Hicks Publications ni ninguna editorial de la obra, y no cuenta con su respaldo. Abraham-Hicks es una marca registrada de su dueño.
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Chat de Mentalidad: escribe lo que tienes en mente y recibe una respuesta corta y tranquila, marcada como IA; no es un consejero ni una persona. El chat gratis (uno al día, hasta 5 mensajes; de 13 a 17 años: una respuesta de la IA al día) usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero. Con un plan de pago, los primeros 50 mensajes de cada día son privados y nunca se usan para entrenar IA.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Quién es Abraham en Abraham-Hicks?
+
+Esther Hicks dice que Abraham es un grupo de maestros no físicos cuyas ideas ella transmite; los libros y charlas se publican como Abraham-Hicks.
+
+### ¿Qué es el vórtice en Abraham-Hicks?
+
+Su nombre para todo lo que alguna vez has pedido, guardado y listo hasta que te sientas lo bastante bien para dejarlo entrar.
+
+### ¿Hay una app para las prácticas de Abraham-Hicks?
+
+Peace Be Still no tiene vínculo con Abraham-Hicks, pero te da una frase diaria para la mañana, meditaciones nocturnas susurradas, un chat tranquilo y un diario para esos mismos hábitos, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- La meditación de Abraham-Hicks
+- La escala de guía emocional
+- La racha de apreciación
+- La rueda del enfoque
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Abraham-Hicks Publications, el sitio de la propia enseñanza, en inglés (leído el 29 nov 2026)
+- Esther Hicks, Wikipedia en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/afirmaciones-biblicas/ door=faith -->
+Title: Afirmaciones bíblicas: 12 para decir en voz alta, con versículo
+URL: https://peacebestillapp.com/es/preguntas/afirmaciones-biblicas/
+Updated: 2026-11-29
+
+# Afirmaciones bíblicas: 12 para decir en voz alta, cada una con su versículo
+
+Una afirmación bíblica es una frase corta, en primera persona, que dice lo que un versículo ya dice, con el versículo al lado. No es un deseo que tú inventas; está de acuerdo con la Palabra de Dios. Por ejemplo, de Filipenses 4:13 sale: «Todo lo puedo en Cristo».
+
+## Respuesta rápida
+
+Toma un versículo, conserva su sentido, ponlo en primera persona, dilo en voz alta en la mañana y quédate con la cita a la mano.
+
+Para quién es esta página: cualquiera que quiera afirmaciones con raíz en las Escrituras, no solo en hablarse bonito.
+
+## 12 afirmaciones bíblicas
+
+- Todo lo puedo en Cristo. Todo lo puedo en Cristo que me fortalece.
+
+Filipenses 4:13 · RV 1909
+
+- No temeré, porque Dios está conmigo. No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo: siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.
+
+Isaías 41:10 · RV 1909
+
+- Fui hecho de una manera admirable. Te alabaré; porque formidables, maravillosas son tus obras: estoy maravillado, y mi alma lo conoce mucho.
+
+Salmos 139:14 · RV 1909
+
+- Dios me dio espíritu de poder, de amor y de templanza. Porque no nos ha dado Dios el espíritu de temor, sino el de fortaleza, y de amor, y de templanza.
+
+2 Timoteo 1:7 · RV 1909
+
+- Soy más que vencedor. Antes, en todas estas cosas hacemos más que vencer por medio de aquel que nos amó.
+
+Romanos 8:37 · RV 1909
+
+- Soy una nueva criatura. De modo que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron; he aquí todas son hechas nuevas.
+
+2 Corintios 5:17 · RV 1909
+
+## Seis más para los días difíciles
+
+- Sus misericordias son nuevas esta mañana. Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.
+
+Lamentaciones 3:22-23 · RV 1909
+
+- Echo sobre él toda mi ansiedad. Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros.
+
+1 Pedro 5:7 · RV 1909
+
+- Mientras espero, mis fuerzas se renuevan. Mas los que esperan á Jehová tendrán nuevas fuerzas; levantarán las alas como águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.
+
+Isaías 40:31 · RV 1909
+
+- Todas las cosas obran juntas para bien. Y sabemos que á los que á Dios aman, todas las cosas les ayudan á bien, es á saber, á los que conforme al propósito son llamados.
+
+Romanos 8:28 · RV 1909
+
+- Dios suplirá lo que me falta. Mi Dios, pues, suplirá todo lo que os falta conforme á sus riquezas en gloria en Cristo Jesús.
+
+Filipenses 4:19 · RV 1909
+
+- Este es el día que hizo el Señor. Este es el día que hizo Jehová: nos gozaremos y alegraremos en él.
+
+Salmos 118:24 · RV 1909
+
+## Dilo cada mañana con Peace Be Still
+
+Peace Be Still te da una declaración cada mañana, unida palabra por palabra a un versículo de la Reina-Valera 1909.
+
+- Morning Word: una declaración cada día unida a un versículo de la Reina-Valera 1909, gratis todos los días.
+
+- La Biblia Reina-Valera 1909 completa para leer en tu teléfono, en español.
+
+- Chat bíblico: haz una pregunta y recibe una respuesta corta con el versículo, marcada como IA cada vez; lo gratis es un chat al día de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play.
+
+## ¿Qué más se pregunta?
+
+### ¿Las afirmaciones son bíblicas?
+
+Decir en voz alta lo que dicen las Escrituras es bíblico: los Salmos están llenos de eso. Una afirmación bíblica se queda con lo que dice el versículo.
+
+### ¿Qué afirmación bíblica es buena para la mañana?
+
+Salmos 118:24: “Este es el día que hizo Jehová: nos gozaremos y alegraremos en él.”
+
+### ¿Hay una app con afirmaciones bíblicas?
+
+El Morning Word de Peace Be Still te da una declaración diaria unida a un versículo de la Reina-Valera 1909, gratis todos los días, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- Afirmaciones cristianas
+- Declaraciones de fe
+
+## Fuentes
+
+- Reina-Valera 1909 (dominio público), citada palabra por palabra del texto guardado, eBible.org
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/afirmaciones-cristianas/ door=faith -->
+Title: Afirmaciones cristianas para cada día, con su versículo
+URL: https://peacebestillapp.com/es/preguntas/afirmaciones-cristianas/
+Updated: 2026-11-29
+
+# Afirmaciones cristianas para cada día
+
+Las afirmaciones cristianas son frases cortas que dices sobre ti y sobre tu día y que están de acuerdo con lo que dice la Biblia, no con lo que esperas que sea verdad. La diferencia con el pensamiento positivo de siempre es la fuente: cada una descansa en un versículo.
+
+## Respuesta rápida
+
+Escoge una para el día (identidad, miedo, trabajo o descanso), dila en voz alta con su versículo y vuelve a ella cuando el día se ponga difícil.
+
+Para quién es esta página: cristianos que quieren el hábito diario de declarar la verdad sobre su vida.
+
+## Quién soy
+
+«Soy hechura de Dios».
+
+Porque somos hechura suya, criados en Cristo Jesús para buenas obras, las cuales Dios preparó para que anduviésemos en ellas.
+
+Efesios 2:10 · RV 1909
+
+«Mayor es el que está en mí».
+
+Hijitos, vosotros sois de Dios, y los habéis vencido; porque el que en vosotros está, es mayor que el que está en el mundo.
+
+1 Juan 4:4 · RV 1909
+
+## Cuando tengo miedo
+
+«Me esfuerzo y soy valiente».
+
+Mira que te mando que te esfuerces y seas valiente: no temas ni desmayes, porque Jehová tu Dios será contigo en donde quiera que fueres.
+
+Josué 1:9 · RV 1909
+
+«Él no me dejará».
+
+Esforzaos y cobrad ánimo; no temáis, ni tengáis miedo de ellos: que Jehová tu Dios es el que va contigo: no te dejará ni te desamparará.
+
+Deuteronomio 31:6 · RV 1909
+
+## Para el trabajo y el descanso
+
+«Busco primero su reino».
+
+Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.
+
+Mateo 6:33 · RV 1909
+
+«Puedo estar quieto».
+
+Estad quietos, y conoced que yo soy Dios: ensalzado he de ser entre las gentes, ensalzado seré en la tierra.
+
+Salmos 46:10 · RV 1909
+
+## Dilo cada mañana con Peace Be Still
+
+Peace Be Still te da una declaración nueva cada mañana, con su versículo de la Reina-Valera 1909.
+
+- Morning Word: una declaración cada día unida a un versículo de la Reina-Valera 1909, gratis todos los días.
+
+- La Biblia Reina-Valera 1909 completa para leer en tu teléfono, en español.
+
+- Chat bíblico: haz una pregunta y recibe una respuesta corta con el versículo, marcada como IA cada vez; lo gratis es un chat al día de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play.
+
+## ¿Qué más se pregunta?
+
+### ¿En qué se distinguen las afirmaciones cristianas de las afirmaciones positivas?
+
+Las afirmaciones cristianas descansan en un versículo de la Biblia; las afirmaciones positivas, en lo que esperas o decides creer.
+
+### ¿Los cristianos pueden usar afirmaciones?
+
+Muchos lo hacen, siempre que cada una esté de acuerdo con las Escrituras y no invente promesas.
+
+### ¿Hay una app de afirmaciones cristianas?
+
+El Morning Word de Peace Be Still te da una declaración diaria unida a un versículo de la Reina-Valera 1909, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- Afirmaciones bíblicas
+- Declaraciones de fe
+
+## Fuentes
+
+- Reina-Valera 1909 (dominio público), citada palabra por palabra del texto guardado, eBible.org
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
 
 <!-- page: https://peacebestillapp.com/es/preguntas/afirmaciones-diarias/ door=mindset -->
 Title: Afirmaciones diarias: una frase al día · Peace Be Still
@@ -3783,6 +4095,98 @@ Es el nombre del culto de fin de año en las iglesias negras de Estados Unidos. 
 
 Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualizado 21 nov 2026
 
+<!-- page: https://peacebestillapp.com/es/preguntas/declaraciones-de-fe/ door=faith -->
+Title: Declaraciones de fe para declarar sobre tu día, con su versículo
+URL: https://peacebestillapp.com/es/preguntas/declaraciones-de-fe/
+Updated: 2026-11-29
+
+# Declaraciones de fe para declarar sobre tu día
+
+Una declaración de fe es una frase que dices en voz alta y que está de acuerdo con una promesa o una verdad de las Escrituras, dicha con fe en que Dios cumple su Palabra. El límite es que declaras lo que dice la Biblia, no lo que tú quieres que diga.
+
+## Respuesta rápida
+
+Escoge un versículo, conviértelo en una declaración en primera persona, dila en voz alta en la mañana y sobre tu familia, y ten la cita al lado.
+
+Para quién es esta página: quien quiere empezar el día diciendo las Escrituras en voz alta.
+
+## Sobre tu día
+
+«El Señor es mi pastor; nada me faltará».
+
+Salmo de David. JEHOVÁ es mi pastor; nada me faltará.
+
+Salmos 23:1 · RV 1909
+
+«Él es poderoso para hacer mucho más de lo que pido».
+
+Y á Aquel que es poderoso para hacer todas las cosas mucho más abundantemente de lo que pedimos ó entendemos, por la potencia que obra en nosotros,
+
+Efesios 3:20 · RV 1909
+
+## Sobre tu casa y tu familia
+
+«Sus ángeles me guardan en todos mis caminos».
+
+Pues que á sus ángeles mandará acerca de ti, que te guarden en todos tus caminos.
+
+Salmos 91:11 · RV 1909
+
+«Ninguna arma forjada contra mí prosperará».
+
+Toda herramienta que fuere fabricada contra ti, no prosperará; y tú condenarás toda lengua que se levantare contra ti en juicio. Esta es la heredad de los siervos de Jehová, y su justicia de por mí, dijo Jehová.
+
+Isaías 54:17 · RV 1909
+
+## Hablar con cuidado
+
+Las Escrituras toman en serio las palabras:
+
+La muerte y la vida están en poder de la lengua; y el que la ama comerá de sus frutos.
+
+Proverbios 18:21 · RV 1909
+
+Declara lo que dice el versículo, y deja el cómo y el cuándo en manos de Dios.
+
+## Dilo cada mañana con Peace Be Still
+
+Peace Be Still te da una declaración cada mañana, unida palabra por palabra a un versículo de la Reina-Valera 1909.
+
+- Morning Word: una declaración cada día unida a un versículo de la Reina-Valera 1909, gratis todos los días.
+
+- La Biblia Reina-Valera 1909 completa para leer en tu teléfono, en español.
+
+- Chat bíblico: haz una pregunta y recibe una respuesta corta con el versículo, marcada como IA cada vez; lo gratis es un chat al día de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play.
+
+## ¿Qué más se pregunta?
+
+### ¿Qué es una declaración de fe?
+
+Una frase dicha en voz alta que está de acuerdo con una promesa o una verdad de las Escrituras.
+
+### ¿Qué declaración poderosa puedo decir en la mañana?
+
+Salmos 23:1: “Salmo de David. JEHOVÁ es mi pastor; nada me faltará.”
+
+### ¿Hay una app con declaraciones diarias?
+
+El Morning Word de Peace Be Still te da una declaración diaria con su versículo de la Reina-Valera 1909, gratis, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- Afirmaciones bíblicas
+- Afirmaciones cristianas
+
+## Fuentes
+
+- Reina-Valera 1909 (dominio público), citada palabra por palabra del texto guardado, eBible.org
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
 <!-- page: https://peacebestillapp.com/es/preguntas/devocional-diario/ door=faith -->
 Title: Devocional diario: versículo y oración de hoy · Peace Be Still
 URL: https://peacebestillapp.com/es/preguntas/devocional-diario/
@@ -3961,6 +4365,85 @@ No. Cualquier cuaderno o una app de notas privada sirve.
 
 Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualizado 21 nov 2026
 
+<!-- page: https://peacebestillapp.com/es/preguntas/escala-de-guia-emocional/ door=mindset -->
+Title: Escala de guía emocional: cómo subir un escalón a la vez
+URL: https://peacebestillapp.com/es/preguntas/escala-de-guia-emocional/
+Updated: 2026-11-29
+
+# La escala de guía emocional: cómo usarla, un escalón a la vez
+
+La escala de guía emocional es una lista de 22 sentimientos del libro de Abraham-Hicks Pide y se te dará: arriba, la alegría, la apreciación y la libertad; en el medio, la esperanza, el aburrimiento y la frustración; abajo, el miedo, el duelo y la impotencia. La idea no es saltar a la alegría, sino buscar un sentimiento un escalón mejor que el que tienes.
+
+## Respuesta rápida
+
+Nombra cómo te sientes ahora mismo, busca un pensamiento que se sienta un poquito mejor (de la desesperación al enojo, de la preocupación a la esperanza), quédate ahí un momento y vuelve a subir.
+
+Para quién es esta página: quien se siente estancado y siente que pensar en positivo es un salto demasiado grande.
+
+## Cómo usar la escala
+
+- Nómbralo. ¿Dónde estás, de verdad? ¿Preocupación, frustración, agobio?
+
+- Sube un escalón. Un pensamiento que se sienta un poco mejor, aunque no sea alegre.
+
+- Quédate. Deja que ese sentimiento mejor se asiente.
+
+- Vuelve a subir, más tarde o mañana.
+
+## Por qué funcionan los pasos pequeños
+
+Saltar de la preocupación a «todo es perfecto» casi siempre suena falso. Un paso pequeño se siente creíble, y muchos pasos pequeños suman.
+
+La escala no es atención médica. Si el bajón no te deja vivir tus días, un médico o un consejero con licencia puede ayudarte. Si piensas en hacerte daño, llama o envía un mensaje al 988 (Estados Unidos; para español, marca 2), a cualquier hora.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Sube por la escala con Peace Be Still
+
+Cuando te sientes mal, el chat de Mentalidad de Peace Be Still te da una respuesta corta y tranquila que te ayuda a encontrar el siguiente pensamiento mejor, y la frase de la mañana te da una frase creíble para decir en voz alta.
+
+Aquí nombramos a Abraham-Hicks solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con Esther Hicks, Abraham-Hicks Publications ni ninguna editorial de la obra, y no cuenta con su respaldo. Abraham-Hicks es una marca registrada de su dueño.
+
+- Chat de Mentalidad: escribe lo que tienes en mente y recibe una respuesta corta y tranquila, marcada como IA; no es un consejero ni una persona. El chat gratis (uno al día, hasta 5 mensajes; de 13 a 17 años: una respuesta de la IA al día) usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero. Con un plan de pago, los primeros 50 mensajes de cada día son privados y nunca se usan para entrenar IA.
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Cuántos niveles tiene la escala de guía emocional?
+
+22, de la alegría, la apreciación y la libertad arriba, al miedo, el duelo y la impotencia abajo.
+
+### ¿De dónde viene la escala de guía emocional?
+
+Del libro de Abraham-Hicks Pide y se te dará, de Esther y Jerry Hicks.
+
+### ¿Hay una app que me ayude a sentirme mejor paso a paso?
+
+Peace Be Still tiene un chat de Mentalidad tranquilo, marcado como IA, además de una frase diaria y sesiones nocturnas susurradas, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- Las enseñanzas de Abraham-Hicks, explicadas
+- La meditación de Abraham-Hicks
+- La racha de apreciación
+- La rueda del enfoque
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Abraham-Hicks Publications, el sitio de la propia enseñanza, en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
 <!-- page: https://peacebestillapp.com/es/preguntas/frases-de-gratitud/ door=mindset -->
 Title: Frases de gratitud para decir cada día · Peace Be Still
 URL: https://peacebestillapp.com/es/preguntas/frases-de-gratitud/
@@ -4031,6 +4514,248 @@ Piensa en algo pequeño: una bebida caliente, un mensaje, el camión a tiempo.
 - Mentalidad: qué trae la segunda puerta
 
 Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualizado 21 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/libros-de-neville-goddard/ door=mindset -->
+Title: Libros de Neville Goddard: cuál leer primero
+URL: https://peacebestillapp.com/es/preguntas/libros-de-neville-goddard/
+Updated: 2026-11-29
+
+# Los libros de Neville Goddard: cuál leer primero
+
+Neville Goddard escribió unos diez libros cortos entre 1939 y 1966. Los más conocidos son At Your Command (1939), Your Faith Is Your Fortune (1941), Feeling Is the Secret (1944), The Power of Awareness (1952) y The Law and the Promise (1961). Casi todos se leen en una tarde, y varios circulan también en español.
+
+## Respuesta rápida
+
+Empieza con Feeling Is the Secret (corto y práctico), luego The Power of Awareness y después The Law and the Promise, con historias reales de sus alumnos.
+
+Para quién es esta página: quien quiere leer a Neville en un orden que tenga sentido.
+
+## Los libros principales, en orden
+
+- At Your Command (1939): el primero, corto y directo.
+
+- Your Faith Is Your Fortune (1941): su lectura de la Biblia como imaginación.
+
+- Feeling Is the Secret (1944): el estado de sueño y el sentimiento; el más leído.
+
+- Prayer: The Art of Believing (1945).
+
+- The Power of Awareness (1952): la asunción y la persistencia.
+
+- The Law and the Promise (1961): historias de personas que usaron sus métodos.
+
+## Dónde entra la Biblia
+
+Neville construyó sus libros sobre las Escrituras. Un versículo al que volvía:
+
+Es pues la fe la sustancia de las cosas que se esperan, la demostración de las cosas que no se ven.
+
+Hebreos 11:1 · RV 1909
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Lleva sus libros a la práctica con Peace Be Still
+
+Leer es el comienzo; la práctica es de cada noche. Peace Be Still convierte sus métodos en Imagination Nights susurradas, con una frase para la mañana y un diario privado.
+
+Peace Be Still es una sola app con dos puertas: Mentalidad, para imaginar de noche lo que esperas y decirlo en voz alta por la mañana, y Palabra de Dios, con la Biblia Reina-Valera 1909 completa. En la puerta de Mentalidad, la Palabra entra solo si tú quieres: activa Incluir las Escrituras y un versículo de la Reina-Valera 1909 se suma a tu frase de la mañana y a las respuestas del chat.
+
+Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con sus herederos ni con ninguna editorial de su obra, y no cuenta con su respaldo.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Qué libro de Neville Goddard leo primero?
+
+Feeling Is the Secret: es corto y práctico.
+
+### ¿Cuántos libros escribió Neville Goddard?
+
+Unos diez libros cortos, de At Your Command (1939) a Resurrection (1966), además de muchas conferencias publicadas.
+
+### ¿Hay una app para practicar los libros de Neville?
+
+Peace Be Still tiene noches susurradas para sus métodos y un versículo opcional de la Reina-Valera 1909, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- ¿Quién fue Neville Goddard?
+- ¿Qué es la ley de la asunción?
+- Las técnicas de Neville Goddard
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Neville Goddard, Wikipedia en inglés (leído el 29 nov 2026)
+- Reina-Valera 1909 (dominio público), citada palabra por palabra del texto guardado, eBible.org
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/manifestar-a-una-persona-especifica/ door=mindset -->
+Title: Cómo manifestar a una persona específica: una guía honesta
+URL: https://peacebestillapp.com/es/preguntas/manifestar-a-una-persona-especifica/
+Updated: 2026-11-29
+
+# Cómo manifestar a una persona específica, con honestidad
+
+Manifestar a una persona específica (en inglés, «specific person» o SP) es usar prácticas para manifestar, como SATS, escribir un guion o el método del susurro, para imaginar que una relación con una persona va bien. Estas prácticas trabajan sobre tus propios sentimientos y decisiones. Ningún método puede hacer que otra persona sienta o haga algo; sus decisiones son suyas.
+
+## Respuesta rápida
+
+Imagina una escena tranquila con esa persona (un saludo cálido, una buena plática), siéntela como real antes de dormir, escríbela en tu diario y luego vive bien tu propia vida: sé alguien con quien tú querrías estar, y respeta lo que la otra persona decida.
+
+Para quién es esta página: quien piensa mucho en una persona y quiere una forma más tranquila de sostener esa esperanza.
+
+## Los métodos que usa la gente
+
+- SATS: una escena corta con esa persona, repetida mientras te duermes.
+
+- El guion: escribir la relación como si ya estuviera pasando.
+
+- El método del susurro: imaginar que le dices un mensaje amable.
+
+- Vivir en el final: pensar desde la esperanza cumplida, y luego soltarla.
+
+## La forma saludable de hacerlo
+
+- Respeta un no, un bloqueo o una petición de espacio. Nunca busques a alguien que te pidió que no lo hicieras.
+
+- Sigue viviendo tu propia vida: amistades, trabajo, descanso.
+
+- Si pensar en una persona se está adueñando de tus días, habla con alguien de confianza o con un consejero.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Imagínalo con calma con Peace Be Still
+
+Peace Be Still tiene noches susurradas como Someone Glad to See You, The Talk That Went Well y A Friend Who Gets You, para que escuches e imagines mientras te duermes, además de Escribe tu propia noche para tu propia escena y un chat tranquilo para cuando le das demasiadas vueltas.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Chat de Mentalidad: escribe lo que tienes en mente y recibe una respuesta corta y tranquila, marcada como IA; no es un consejero ni una persona. El chat gratis (uno al día, hasta 5 mensajes; de 13 a 17 años: una respuesta de la IA al día) usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero. Con un plan de pago, los primeros 50 mensajes de cada día son privados y nunca se usan para entrenar IA.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Se puede manifestar a una persona específica?
+
+Puedes imaginar que una relación va bien y cambiar cómo te sientes y cómo actúas. Ningún método puede hacer que otra persona te elija.
+
+### ¿Cuál es el mejor método para manifestar a una persona específica?
+
+La mayoría empieza con SATS: una escena corta y cálida con esa persona, repetida mientras se duermen.
+
+### ¿Hay una app que ayude?
+
+Peace Be Still tiene escenas susurradas sobre relaciones para la hora de dormir, un diario privado y un chat tranquilo, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- El método 369
+- El método del susurro
+- El método del calcetín
+- El método del loto
+- Imaginar lo que esperas: un método tranquilo
+- Mentalidad: qué trae la segunda puerta
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/meditacion-abraham-hicks/ door=mindset -->
+Title: Meditación de Abraham-Hicks: la práctica diaria de 15 minutos
+URL: https://peacebestillapp.com/es/preguntas/meditacion-abraham-hicks/
+Updated: 2026-11-29
+
+# La meditación de Abraham-Hicks: cómo funciona la práctica diaria
+
+La meditación que enseña Abraham-Hicks es sencilla: siéntate en silencio unos 15 minutos al día y deja que tus pensamientos se calmen, muchas veces siguiendo la respiración o un sonido suave. La meta no es pensar en lo que quieres, sino dejar de resistir, sentirte mejor y dejar que ese buen sentimiento crezca. Mucha gente también busca sus meditaciones guiadas para el bienestar general.
+
+## Respuesta rápida
+
+Pon un temporizador de 15 minutos, siéntate o acuéstate cómodo, sigue tu respiración o un sonido suave, deja pasar los pensamientos sin perseguirlos y termina con una frase de algo que aprecias.
+
+Para quién es esta página: quien quiere una meditación diaria corta que vaya con la ley de la atracción.
+
+## ¿De mañana o de noche?
+
+- De mañana: antes de que el día agarre velocidad, para empezar sintiéndote bien.
+
+- De noche: para soltar el día y dormirte en calma, imaginando lo que quieres.
+
+Las dos funcionan. Importa más la constancia que la hora.
+
+## Cómo no dejarla
+
+- A la misma hora y en el mismo lugar cada día.
+
+- A mucha gente le ayuda más un sonido suave que el silencio.
+
+- Si te saltas un día, vuelve a empezar, sin reponer nada.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Tu meditación diaria, de mañana y de noche, en Peace Be Still
+
+Peace Be Still te da una frase para empezar la mañana sintiéndote bien y sesiones nocturnas susurradas para calmar la mente e imaginar lo que quieres, con la pantalla oscura y un temporizador. Dale play y escucha mientras descansas.
+
+Aquí nombramos a Abraham-Hicks solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con Esther Hicks, Abraham-Hicks Publications ni ninguna editorial de la obra, y no cuenta con su respaldo. Abraham-Hicks es una marca registrada de su dueño.
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Cuánto dura la meditación de Abraham-Hicks?
+
+Unos 15 minutos al día es lo que suelen sugerir.
+
+### ¿En qué se piensa durante la meditación?
+
+Idealmente en nada en particular: dejas que los pensamientos se calmen, en vez de pensar en lo que quieres.
+
+### ¿Hay una app para meditar con la ley de la atracción?
+
+Peace Be Still tiene sesiones nocturnas susurradas y una frase diaria para la mañana, en el App Store y en Google Play. No tiene vínculo con Abraham-Hicks.
+
+## Sigue leyendo
+
+- Las enseñanzas de Abraham-Hicks, explicadas
+- La escala de guía emocional
+- La racha de apreciación
+- La rueda del enfoque
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Abraham-Hicks Publications, el sitio de la propia enseñanza, en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
 
 <!-- page: https://peacebestillapp.com/es/preguntas/meditacion-guiada-para-dormir/ door=mindset -->
 Title: Meditación guiada para dormir esta noche · Peace Be Still
@@ -4108,6 +4833,618 @@ Es común. Enfócate en los sonidos y el tacto: los pasos, el peso de la cobija,
 - Mentalidad: qué trae la segunda puerta
 
 Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualizado 21 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/metodo-369/ door=mindset -->
+Title: Método 369: cómo hacerlo y de dónde viene
+URL: https://peacebestillapp.com/es/preguntas/metodo-369/
+Updated: 2026-11-29
+
+# El método 369: cómo hacerlo, con ejemplos
+
+El método 369 es una práctica para manifestar que se hizo popular en TikTok alrededor de 2020: escribes una frase sobre lo que quieres 3 veces en la mañana, 6 en la tarde y 9 en la noche, durante cierto número de días. Muchas veces se asocia con el inventor Nikola Tesla, pero no hay ningún registro confiable de que Tesla lo enseñara.
+
+## Respuesta rápida
+
+Escribe una frase corta en presente («Estoy tan feliz ahora que...»), 3 veces al despertar, 6 en la tarde y 9 antes de dormir, durante 33 o 45 días, y siéntela como cierta mientras escribes.
+
+Para quién es esta página: quien prefiere una rutina escrita y con estructura.
+
+## Cómo hacer el método 369
+
+- Elige un deseo y escríbelo como una sola frase en presente.
+
+- En la mañana: escríbelo 3 veces.
+
+- En la tarde: escríbelo 6 veces.
+
+- En la noche: escríbelo 9 veces y quédate un rato con el sentimiento.
+
+- Repite durante 33 o 45 días, como dicen la mayoría de las versiones.
+
+## Ejemplos
+
+- «Estoy muy agradecida de empezar mi nuevo trabajo en marzo».
+
+- «Hablo con calma y con seguridad».
+
+- «Me encanta llegar a mi propio apartamento».
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Haz el método 369 con Peace Be Still
+
+Escribe tus frases de 3, 6 y 9 en el diario privado de Peace Be Still, di tu frase en voz alta con Morning Word y termina la noche dentro de la escena con una Imagination Night, escuchando mientras te duermes.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Nikola Tesla creó el método 369?
+
+No hay ningún registro confiable. En internet se cita a Tesla hablando del 3, el 6 y el 9, pero el método en sí se hizo popular en redes sociales alrededor de 2020.
+
+### ¿Cuántos días se hace el método 369?
+
+La mayoría de las versiones dicen 33 o 45 días.
+
+### ¿Hay una app para el método 369?
+
+Peace Be Still tiene un diario privado para tus frases, una frase diaria para decir en voz alta y sesiones nocturnas, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- El método del susurro
+- Cómo manifestar a una persona específica
+- El método del calcetín
+- El método del loto
+- Imaginar lo que esperas: un método tranquilo
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- HowStuffWorks: el método 369, en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/metodo-de-la-escalera/ door=mindset -->
+Title: El método de la escalera: el experimento de Neville Goddard
+URL: https://peacebestillapp.com/es/preguntas/metodo-de-la-escalera/
+Updated: 2026-11-29
+
+# El método de la escalera: lo que muestra el experimento de Neville Goddard
+
+El método de la escalera viene de un experimento que describió Neville Goddard: te sientas en silencio e imaginas con detalle que subes una escalera, mientras te dices «no estoy subiendo una escalera». La gente lo usa para comprobar que una imagen vívida se queda más que las palabras, y luego apunta esa misma imaginación a una escena que espera.
+
+## Respuesta rápida
+
+Siéntate o acuéstate, imagina cada peldaño en primera persona, siente las manos y los pies sobre él, sigue diciendo que no estás subiendo y fíjate cuál de las dos cosas se siente real. Luego usa esa misma viveza en una escena de tu deseo cumplido.
+
+Para quién es esta página: quien duda de su imaginación y quiere una prueba sencilla antes de SATS o de escribir su guion.
+
+## Cómo hacer el método de la escalera
+
+- Ponte cómodo y cierra los ojos.
+
+- Imagina una escalera frente a ti. Siente el metal frío de los peldaños en las manos.
+
+- Sube despacio, un peldaño a la vez, en primera persona.
+
+- Mientras subes, dite a ti mismo: «No estoy subiendo una escalera».
+
+- Fíjate a qué se aferra tu mente: a la imagen o a las palabras.
+
+## Lo que la gente saca de esto
+
+Casi todos descubren que gana la imagen. La lección que sacan es gastar menos esfuerzo repitiendo palabras que no sienten, y más en una sola escena vívida que se sienta verdadera.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Crea esa escena vívida con Peace Be Still
+
+Después de la escalera, el siguiente paso es una escena vívida. Las Imagination Nights de Peace Be Still leen en voz baja una escena en primera persona, paso a paso, para que escuches, la imagines y descanses en ella.
+
+Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con sus herederos ni con ninguna editorial de su obra, y no cuenta con su respaldo.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Quién creó el método de la escalera?
+
+Viene de un experimento que Neville Goddard describió en sus conferencias y libros.
+
+### ¿Para qué sirve el método de la escalera?
+
+Para comprobar que una imagen vívida y sentida pesa más que palabras que no crees, antes de imaginar tu deseo.
+
+### ¿Una app puede ayudar con el método de la escalera?
+
+Las Imagination Nights susurradas de Peace Be Still te guían por escenas en primera persona a la hora de dormir, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- ¿Qué es la ley de la asunción?
+- El método SATS
+- La revisión de Neville Goddard
+- Las técnicas de Neville Goddard
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Neville Goddard, Wikipedia en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/metodo-del-calcetin/ door=mindset -->
+Title: Método del calcetín para manifestar: qué es y cómo hacerlo
+URL: https://peacebestillapp.com/es/preguntas/metodo-del-calcetin/
+Updated: 2026-11-29
+
+# El método del calcetín: qué es y cómo hacerlo
+
+El método del calcetín (en inglés, «sock method») es una tendencia para manifestar que circula en redes sociales. Las versiones cambian, pero casi todas se resumen en escribir un deseo en un papelito, tenerlo cerca de ti (en un calcetín) para no olvidarlo y sentirlo como ya hecho hasta que lo sueltas.
+
+## Respuesta rápida
+
+Escribe un deseo como si ya fuera cierto, guárdalo en algún lugar cerca de ti, léelo una vez en la mañana y otra en la noche, imagínalo como hecho y sigue con tu día.
+
+Para quién es esta página: quien prefiere un ritual pequeño y físico para acordarse de su deseo.
+
+## Cómo hacerlo
+
+- Escribe un deseo en presente.
+
+- Dóblalo y tenlo cerca: un calcetín, un bolsillo, el cajón junto a la cama.
+
+- Léelo una vez en la mañana y otra en la noche.
+
+- Imagínalo como hecho durante un minuto y luego suéltalo.
+
+## Lo que comparten todos los métodos
+
+El calcetín, el loto y el 369 comparten el mismo centro: un deseo claro, dicho o escrito como cierto, sentido un momento cada día. El ritual está ahí para ayudarte a recordar.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Haz el método del calcetín con Peace Be Still
+
+Guarda tu deseo en el diario de Peace Be Still, dilo en voz alta cada mañana con Morning Word y, de noche, escucha una Imagination Night mientras descansas con él.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Qué es el método del calcetín para manifestar?
+
+Un ritual de redes sociales para manifestar: escribes un deseo, lo tienes cerca (en un calcetín) y lo sientes como hecho cada día. Hay varias versiones.
+
+### ¿Cuánto tiempo se hace el método del calcetín?
+
+La mayoría de las versiones dicen que hasta que el deseo se sienta en paz, y luego lo sueltas.
+
+### ¿Una app puede ayudar con el método del calcetín?
+
+Peace Be Still guarda tu deseo en un diario privado, con una frase diaria y sesiones nocturnas, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- El método 369
+- El método del susurro
+- Cómo manifestar a una persona específica
+- El método del loto
+- Imaginar lo que esperas: un método tranquilo
+- Mentalidad: qué trae la segunda puerta
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/metodo-del-loto/ door=mindset -->
+Title: Método del loto para manifestar: qué es y cómo hacerlo
+URL: https://peacebestillapp.com/es/preguntas/metodo-del-loto/
+Updated: 2026-11-29
+
+# El método del loto: qué es y cómo hacerlo
+
+El método del loto (en inglés, «lotus method») es una tendencia para manifestar que circula en redes sociales. Las versiones cambian, pero casi todas se basan en la imagen de una flor de loto que se abre: te sientas con calma, imaginas tu deseo abriéndose como una flor, lo sientes como ya hecho y luego lo sueltas en vez de apretarlo.
+
+## Respuesta rápida
+
+Siéntate cómodo, respira despacio, imagina tu deseo abriéndose como un loto, siéntelo como hecho, quédate ahí unos minutos y luego suéltalo.
+
+Para quién es esta página: quien prefiere manifestar con calma y soltando, en vez de con listas escritas.
+
+## Cómo hacerlo
+
+- Siéntate o acuéstate y respira despacio.
+
+- Imagina una flor cerrada, y luego imagina que se abre mientras tu deseo se cumple.
+
+- Siente el momento en que ya está hecho.
+
+- Quédate ahí y luego suéltalo.
+
+## Por qué importa la calma
+
+La mayoría de quienes enseñan a manifestar dicen que apretar y preocuparse estorban. La imagen del loto recuerda sostener el deseo con las manos abiertas.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Haz el método del loto con Peace Be Still
+
+Las Imagination Nights de Peace Be Still son sesiones tranquilas y susurradas para imaginar tu deseo como hecho y soltarlo, con la pantalla oscura y un temporizador. Dale play y escucha.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Qué es el método del loto para manifestar?
+
+Un ritual de redes sociales basado en la calma: imaginas tu deseo abriéndose como un loto, lo sientes como hecho y lo sueltas. Hay varias versiones.
+
+### ¿Cuánto tarda el método del loto?
+
+Unos minutos bastan en casi todas las versiones.
+
+### ¿Hay una app para el método del loto?
+
+Peace Be Still tiene sesiones tranquilas y susurradas para imaginar y soltar, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- El método 369
+- El método del susurro
+- Cómo manifestar a una persona específica
+- El método del calcetín
+- Imaginar lo que esperas: un método tranquilo
+- Mentalidad: qué trae la segunda puerta
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/metodo-del-susurro/ door=mindset -->
+Title: Método del susurro: cómo funciona y cómo hacerlo con cariño
+URL: https://peacebestillapp.com/es/preguntas/metodo-del-susurro/
+Updated: 2026-11-29
+
+# El método del susurro: cómo funciona
+
+El método del susurro (en inglés, «whisper method») es una tendencia para manifestar que viene de TikTok: te relajas, imaginas a una persona (o una meta) y te imaginas susurrándole un mensaje corto al oído, casi siempre tres veces, y luego lo sueltas. La mayoría lo usa para una persona específica. Es una práctica para tus propios sentimientos: no puede hacer que nadie piense ni haga nada.
+
+## Respuesta rápida
+
+Relájate, imagina a la persona en un momento tranquilo y feliz, imagina que le susurras una frase amable («te sientes bien conmigo»), repítela tres veces y luego suéltala y sigue con tu día.
+
+Para quién es esta página: quien quiere imaginar que una relación va bien, con suavidad.
+
+## Cómo hacerlo
+
+- Siéntate o acuéstate en un lugar tranquilo y relájate.
+
+- Imagina a la persona, o imagínate a ti en la vida que quieres.
+
+- Imagina que te acercas y le susurras una frase corta y amable.
+
+- Dila tres veces y luego suéltala.
+
+## La verdad honesta
+
+Las decisiones de otras personas son suyas. El uso sano del método del susurro es sentirte tú más en calma y más abierto, no controlar a nadie. Si alguien te dijo que no o te pidió espacio, respétalo.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Imagínalo con calma con Peace Be Still
+
+Las Imagination Nights de Peace Be Still incluyen escenas como Someone Glad to See You y The Talk That Went Well, leídas en voz baja para que escuches, imagines y sueltes, además de un chat tranquilo para cuando le das demasiadas vueltas.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Chat de Mentalidad: escribe lo que tienes en mente y recibe una respuesta corta y tranquila, marcada como IA; no es un consejero ni una persona. El chat gratis (uno al día, hasta 5 mensajes; de 13 a 17 años: una respuesta de la IA al día) usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero. Con un plan de pago, los primeros 50 mensajes de cada día son privados y nunca se usan para entrenar IA.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Qué es el método del susurro?
+
+Una tendencia para manifestar: imaginas a alguien y te imaginas susurrándole un mensaje corto al oído tres veces, y luego lo sueltas.
+
+### ¿El método del susurro hace que alguien piense en ti?
+
+Nadie puede prometer eso. Es una práctica para tus propios sentimientos; las decisiones de otras personas siguen siendo suyas.
+
+### ¿Hay una app para el método del susurro?
+
+Peace Be Still tiene escenas nocturnas susurradas para imaginar que tus relaciones van bien, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- El método 369
+- Cómo manifestar a una persona específica
+- El método del calcetín
+- El método del loto
+- Imaginar lo que esperas: un método tranquilo
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Bustle: el método del susurro, en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/metodo-o-manifestacion/ door=mindset -->
+Title: Método O para manifestar: qué es (para adultos)
+URL: https://peacebestillapp.com/es/preguntas/metodo-o-manifestacion/
+Updated: 2026-11-29
+
+# El método O: qué es, en palabras sencillas
+
+El método O es una tendencia para manifestar, para adultos, que circula en redes sociales. Une el sostener un deseo en la mente con el momento de mayor liberación física, con la idea de que ahí la mente está más abierta. La misma idea, un deseo sostenido en un estado profundamente relajado y abierto, está en el corazón de métodos más tranquilos como SATS.
+
+## Respuesta rápida
+
+Si quieres ese mismo estado abierto sin el ritual, prueba SATS: relájate profundamente mientras te duermes y sostén una escena corta de tu deseo cumplido.
+
+Para quién es esta página: adultos que oyeron hablar del método O y quieren entenderlo, o buscan una alternativa más tranquila.
+
+## Qué es el método O
+
+Esta página es para adultos. La idea es sostener un deseo claro, como ya hecho, en un momento de liberación y relajación profunda, y luego soltarlo. Quienes lo enseñan dicen que lo importante es el estado abierto y relajado, no el acto en sí.
+
+## El camino más tranquilo al mismo estado
+
+El estado parecido al sueño (SATS) te da la misma relajación profunda cada noche: acuéstate, deja que el cuerpo se ponga pesado y repite una escena corta de tu deseo cumplido mientras te vas quedando dormido.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Llega a ese estado abierto con Peace Be Still
+
+Las Imagination Nights de Peace Be Still te llevan a una relajación profunda y leen en voz baja una escena de tu deseo cumplido, para que escuches y la dejes entrar, con la pantalla oscura y un temporizador.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Qué es el método O para manifestar?
+
+Una tendencia de redes para adultos: sostener un deseo en la mente en un momento de liberación profunda, con la idea de que ahí la mente está más abierta.
+
+### ¿Hay una alternativa más tranquila al método O?
+
+SATS, el estado parecido al sueño: sostén una escena corta de tu deseo mientras te duermes.
+
+### ¿Hay una app para manifestar con relajación profunda?
+
+Peace Be Still tiene Imagination Nights susurradas para relajarte profundamente e imaginar, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- El método 369
+- El método del susurro
+- Cómo manifestar a una persona específica
+- El método del calcetín
+- El método del loto
+- Imaginar lo que esperas: un método tranquilo
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/metodo-sats/ door=mindset -->
+Title: Método SATS: el estado parecido al sueño, paso a paso
+URL: https://peacebestillapp.com/es/preguntas/metodo-sats/
+Updated: 2026-11-29
+
+# El método SATS: el estado parecido al sueño, paso a paso
+
+SATS son las siglas en inglés de «state akin to sleep», el estado parecido al sueño: ese momento relajado y adormilado justo antes de quedarte dormido. Neville Goddard enseñaba que ahí es cuando una asunción entra con más facilidad, así que el método SATS consiste en relajarte hasta ese estado y repetir una escena corta que da a entender que tu deseo ya se cumplió.
+
+## Respuesta rápida
+
+Acuéstate, relaja el cuerpo hasta sentirlo pesado y con sueño, repite una escena de tres segundos que pasaría después de cumplirse tu deseo (un abrazo, un apretón de manos, una frase como «no puedo creer que pasó») y quédate dormido dentro de ella.
+
+Para quién es esta página: quien manifiesta y prefiere practicar de noche, en la cama, con poco esfuerzo.
+
+## Cómo hacer el método SATS
+
+- Elige la escena. Algo que pasa después del deseo: alguien que te dice «felicidades», las llaves en tu mano. Lo bastante corta para repetirla.
+
+- Relájate. Acuéstate, respira más despacio, deja que el cuerpo se ponga pesado.
+
+- Repítela. Vuelve a vivir los mismos segundos en primera persona, como si estuvieras ahí.
+
+- Siéntela. Deja que el alivio o la alegría sean reales. No tiene que ser nítida.
+
+- Duérmete en ella. Si te quedas dormido a mitad de la escena, mejor.
+
+## Preguntas comunes sobre SATS
+
+- ¿Y si me duermo enseguida? No pasa nada: empieza la escena antes, o siéntate un poco.
+
+- ¿Cuánto tiempo? Muchos lo hacen unos minutos cada noche hasta que se siente natural, y luego paran.
+
+- ¿Y si la mente se me va? Vuelve a la escena con calma. Una guía susurrada ayuda.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Haz SATS cada noche con Peace Be Still
+
+Las Imagination Nights de Peace Be Still están hechas para SATS: The Drowsy Moment te lleva al estado parecido al sueño, se lee una escena en voz baja y luego queda en silencio, con la pantalla oscura y un temporizador que baja el volumen. Solo dale play y escucha mientras te duermes.
+
+Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con sus herederos ni con ninguna editorial de su obra, y no cuenta con su respaldo.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Qué significa SATS?
+
+Son las siglas en inglés de «state akin to sleep», el estado parecido al sueño: el momento relajado y adormilado justo antes de dormir, como lo llamó Neville Goddard.
+
+### ¿Puedo hacer SATS durante el día?
+
+Sí. Cualquier momento en que puedas acostarte y sentir sueño, como una siesta, funciona igual.
+
+### ¿Hay una app de meditación SATS?
+
+Peace Be Still tiene sesiones nocturnas susurradas al estilo SATS, entre ellas The Drowsy Moment, con temporizador, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- ¿Qué es la ley de la asunción?
+- La revisión de Neville Goddard
+- El método de la escalera
+- Las técnicas de Neville Goddard
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Neville Goddard, Wikipedia en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/neville-goddard/ door=mindset -->
+Title: Neville Goddard: quién fue y qué enseñó
+URL: https://peacebestillapp.com/es/preguntas/neville-goddard/
+Updated: 2026-11-29
+
+# Neville Goddard: quién fue y qué enseñó
+
+Neville Goddard (1905-1972) fue un conferencista y autor nacido en Barbados que enseñó en Nueva York y Los Ángeles. Enseñaba que la imaginación crea la experiencia: asume el sentimiento del deseo cumplido y persiste en él. Leía la Biblia como un libro sobre la imaginación humana, y hoy sus ideas se conocen como la ley de la asunción.
+
+## Respuesta rápida
+
+Su enseñanza en una frase: imagina desde el deseo cumplido, siéntelo como real, sobre todo en el estado de sueño antes de dormir, y persiste hasta que aparezca en tu vida.
+
+Para quién es esta página: quien sigue oyendo «Neville» y quiere al hombre y sus ideas en un solo lugar.
+
+## Su vida, en breve
+
+Neville nació en Barbados en 1905, uno de diez hermanos, y se mudó a Nueva York a los 17 años. Estudió con un maestro al que llamaba Abdullah, y dio conferencias durante décadas, sobre todo en Nueva York y Los Ángeles, hasta su muerte en 1972. Casi todos le dicen simplemente Neville.
+
+## Cómo leía Neville la Biblia
+
+Neville daba sus conferencias desde la Biblia y leía sus historias como lecciones sobre la imaginación y la asunción. Muchas veces señalaba versículos como estos:
+
+Por tanto, os digo que todo lo que orando pidiereis, creed que lo recibiréis, y os vendrá.
+
+Marcos 11:24 · RV 1909
+
+(Como está escrito: Que por padre de muchas gentes te he puesto) delante de Dios, al cual creyó; el cual da vida á los muertos, y llama las cosas que no son, como las que son.
+
+Romanos 4:17 · RV 1909
+
+Los cristianos leen estos versículos de otra manera, como confianza en Dios. Las dos lecturas se explican en nuestras páginas en inglés sobre manifestar y la Biblia.
+
+## Sus métodos
+
+- Vivir en el final, SATS (el estado parecido al sueño), la revisión, la escalera, el amigo que te felicita y «ya está hecho».
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Practica los métodos de Neville con Peace Be Still
+
+Peace Be Still tiene una Imagination Night para cada uno de sus métodos, de Living in the End a It Is Done.
+
+Peace Be Still es una sola app con dos puertas: Mentalidad, para imaginar de noche lo que esperas y decirlo en voz alta por la mañana, y Palabra de Dios, con la Biblia Reina-Valera 1909 completa. En la puerta de Mentalidad, la Palabra entra solo si tú quieres: activa Incluir las Escrituras y un versículo de la Reina-Valera 1909 se suma a tu frase de la mañana y a las respuestas del chat.
+
+Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con sus herederos ni con ninguna editorial de su obra, y no cuenta con su respaldo.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Quién fue Neville Goddard?
+
+Un conferencista y autor nacido en Barbados (1905-1972) que enseñó que la imaginación crea la experiencia; su enseñanza se conoce como la ley de la asunción.
+
+### ¿Cuál es el libro más famoso de Neville Goddard?
+
+Feeling Is the Secret (El sentir es el secreto, 1944) es el más leído, junto con The Power of Awareness y At Your Command.
+
+### ¿Hay una app con los métodos de Neville Goddard?
+
+Peace Be Still tiene noches susurradas para SATS, vivir en el final y la revisión, y puede sumar un versículo de la Reina-Valera 1909 si lo quieres. No tiene vínculo con los herederos de Neville Goddard.
+
+## Sigue leyendo
+
+- Los libros de Neville Goddard
+- ¿Qué es la ley de la asunción?
+- Las técnicas de Neville Goddard
+- El método SATS
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Neville Goddard, Wikipedia en inglés (leído el 29 nov 2026)
+- Reina-Valera 1909 (dominio público), citada palabra por palabra del texto guardado, eBible.org
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
 
 <!-- page: https://peacebestillapp.com/es/preguntas/oracion-de-la-manana-de-hoy/ door=faith -->
 Title: Oración de la mañana de hoy, y una para cada día · Peace Be Still
@@ -4666,6 +6003,332 @@ Sí. Orar por otros en silencio es una costumbre muy antigua entre cristianos. D
 
 Por Peace Be Still · una app de Spry Labs · Publicado 18 nov 2026 · Actualizado 18 nov 2026
 
+<!-- page: https://peacebestillapp.com/es/preguntas/que-es-la-ley-de-la-asuncion/ door=mindset -->
+Title: ¿Qué es la ley de la asunción? Significado y cómo practicarla
+URL: https://peacebestillapp.com/es/preguntas/que-es-la-ley-de-la-asuncion/
+Updated: 2026-11-29
+
+# ¿Qué es la ley de la asunción? El significado, en palabras sencillas
+
+La ley de la asunción es la idea, enseñada por el conferencista Neville Goddard (1905-1972), de que lo que das por cierto sobre ti y tu vida, y sigues dando por cierto, moldea lo que vives. La práctica es imaginar una escena que pasaría después de cumplirse tu deseo, sentirla como real ahora y seguir viviendo desde ese sentimiento.
+
+## Respuesta rápida
+
+Elige un deseo, imagina una escena corta que pasaría después de que se cumpla, siéntela en primera persona como si estuviera pasando ahora, repítela mientras te duermes y vive tu día como la persona a quien ya le pasó.
+
+Para quién es esta página: quien ya oyó hablar de la ley de la asunción y quiere una forma tranquila y sencilla de empezar.
+
+## ¿Qué significa la ley de la asunción?
+
+Neville lo dijo en una frase que todavía se cita: “asume el sentimiento del deseo cumplido”. El peso está en el sentimiento, no en el esfuerzo. No estás pidiendo algo: estás imaginando desde el lugar de alguien que ya lo tiene.
+
+- Vivir en el final: pensar desde el deseo cumplido, no sobre él.
+
+- Persistir: mantener la asunción aunque todavía no haya cambiado nada.
+
+- El estado de somnolencia: Neville enseñaba que los minutos antes de dormir son el mejor momento para grabar una asunción (el método SATS).
+
+## Ley de la asunción y ley de la atracción
+
+Son primas cercanas y mucha gente las confunde. La ley de la atracción, como la enseñan Abraham-Hicks y El Secreto, habla de sintonizar con la vibración de lo que quieres. La ley de la asunción habla de un solo acto interior: dar por hecho que ya lo tienes, y persistir. Mucha gente practica las dos.
+
+| Ley de la asunción | Ley de la atracción
+
+Maestro principal | Neville Goddard | Abraham-Hicks, El Secreto
+
+El acto central | Dar el deseo por cumplido | Sentirte bien y sintonizar con lo que quieres
+
+El momento favorito | Justo antes de dormir | Cuando puedas sentirte mejor
+
+## Cómo practicarla esta noche
+
+- Escribe el deseo en una frase, como si ya fuera cierto.
+
+- Escribe la escena: una amiga que te felicita, una llave en una puerta nueva. Que sea corta.
+
+- Acuéstate, relájate hasta sentir sueño y repite la escena en primera persona.
+
+- Duérmete dentro de ella. Por la mañana, di una frase que esté de acuerdo con ella.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Practica la ley de la asunción con Peace Be Still
+
+La puerta de Mentalidad de Peace Be Still está hecha justo para esta práctica: escenas nocturnas susurradas como Living in the End, The Drowsy Moment e It Is Done, una frase para decir en voz alta por la mañana y un diario para tu escena. Puedes escuchar mientras te acuestas, descansas o te vas quedando dormido.
+
+Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con sus herederos ni con ninguna editorial de su obra, y no cuenta con su respaldo.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Quién creó la ley de la asunción?
+
+Es el nombre que la gente le da a la enseñanza de Neville Goddard, un conferencista y autor que enseñó en Estados Unidos desde los años treinta hasta los setenta.
+
+### ¿La ley de la asunción es lo mismo que la ley de la atracción?
+
+No. La ley de la atracción trata de sintonizar lo que quieres con cómo te sientes; la ley de la asunción trata de dar por hecho que ya lo tienes y persistir en esa asunción. Mucha gente usa las dos.
+
+### ¿Hay una app para la ley de la asunción?
+
+Peace Be Still tiene Imagination Nights susurradas para vivir en el final, el estado de somnolencia y la revisión, una frase diaria para decir en voz alta y un diario privado, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- El método SATS
+- La revisión de Neville Goddard
+- El método de la escalera
+- Las técnicas de Neville Goddard
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Neville Goddard, Wikipedia en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/racha-de-apreciacion/ door=mindset -->
+Title: Racha de apreciación: cómo hacer tu racha de la mañana
+URL: https://peacebestillapp.com/es/preguntas/racha-de-apreciacion/
+Updated: 2026-11-29
+
+# La racha de apreciación: cómo hacer una racha por la mañana
+
+La racha de apreciación (en inglés, «rampage of appreciation») es una práctica de Abraham-Hicks: nombras algo que aprecias, luego otra cosa y otra más, rápido y en voz alta o en papel, hasta que el buen sentimiento crece solo. Mucha gente la hace apenas se levanta, por eso también se le dice la racha de la mañana («morning rampage»).
+
+## Respuesta rápida
+
+Empieza por lo pequeño (el café, la luz, la cama calientita), di cada cosa en voz alta o escríbela, sigue un minuto o dos y deja que una te lleve a la siguiente.
+
+Para quién es esta página: quien quiere empezar el día rápido y con buen ánimo.
+
+## Cómo hacer una racha
+
+- Empieza con algo fácil y cercano: tu almohada, la luz de la mañana.
+
+- Di por qué lo aprecias, en una frase.
+
+- Pasa enseguida a lo siguiente.
+
+- Sigue hasta que se sienta como impulso, más o menos un minuto o dos.
+
+Ejemplo: «Me encanta este café. Me encanta que dormí bien. Me encanta que salió el sol. Me encanta que mi amiga me escribió ayer...»
+
+## Consejos
+
+- En voz alta le funciona mejor a mucha gente que en la cabeza.
+
+- Si se siente forzado, ve a algo más pequeño y más concreto.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Empieza tu racha de la mañana con Peace Be Still
+
+El Morning Word de Peace Be Still te da una frase para decir en voz alta y arrancar la racha, y el diario guarda tus listas de apreciación en tu teléfono.
+
+Aquí nombramos a Abraham-Hicks solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con Esther Hicks, Abraham-Hicks Publications ni ninguna editorial de la obra, y no cuenta con su respaldo. Abraham-Hicks es una marca registrada de su dueño.
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Qué es el «morning rampage»?
+
+Una racha de apreciación hecha justo al despertar: nombrar una cosa buena tras otra hasta que el sentimiento crece.
+
+### ¿Cuánto debe durar una racha de apreciación?
+
+Un minuto o dos le basta a la mayoría; algunos siguen más.
+
+### ¿Hay una app para la racha de la mañana?
+
+Peace Be Still tiene una frase diaria para decir en voz alta por la mañana y un diario privado para tus listas, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- Las enseñanzas de Abraham-Hicks, explicadas
+- La meditación de Abraham-Hicks
+- La escala de guía emocional
+- La rueda del enfoque
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Abraham-Hicks Publications, el sitio de la propia enseñanza, en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/revision-neville-goddard/ door=mindset -->
+Title: La revisión de Neville Goddard: cómo revisar tu día
+URL: https://peacebestillapp.com/es/preguntas/revision-neville-goddard/
+Updated: 2026-11-29
+
+# La técnica de revisión de Neville Goddard: cómo revisar tu día
+
+La revisión es una técnica que enseñaba Neville Goddard: al final del día, vuelves a vivir un momento que no salió como esperabas, pero esta vez lo imaginas saliendo como querías y lo sientes como real. La idea es no cargar con la versión vieja hasta mañana.
+
+## Respuesta rápida
+
+Antes de dormir, elige un momento de hoy, vívelo otra vez como te habría gustado (la respuesta amable, la buena noticia), siente el alivio y deja que esa sea la versión con la que te duermes.
+
+Para quién es esta página: quien repasa discusiones o malas noticias de noche y quiere un hábito más suave.
+
+## Cómo revisar un momento
+
+- Elige un momento de hoy que todavía te duela.
+
+- Vive el comienzo tal como fue.
+
+- Cambia lo que pasó después: la respuesta que esperabas, el resultado que querías.
+
+- Quédate en la nueva versión hasta que se sienta tranquila.
+
+Ejemplo: tu jefa criticó un informe. En la revisión, la oyes decir «Está muy bien, gracias» y sientes que te relajas.
+
+## Revisar recuerdos más viejos
+
+Algunas personas también usan la revisión con recuerdos de hace tiempo. Hazlo con suavidad. Si un recuerdo es doloroso o traumático, un consejero con licencia es la persona indicada para trabajarlo contigo.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Revisa tu día de noche con Peace Be Still
+
+Peace Be Still tiene dos noches de revisión, Rewriting Today y Revising an Old Memory: una enseñanza corta, la escena leída en voz baja y luego silencio, para que escuches mientras descansas y reescribes el día.
+
+Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con sus herederos ni con ninguna editorial de su obra, y no cuenta con su respaldo.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Qué es la revisión en la ley de la asunción?
+
+Volver a vivir un momento como te habría gustado que pasara y sentir la nueva versión como real, casi siempre antes de dormir.
+
+### ¿Cada cuánto debo revisar?
+
+Neville sugería hacerlo un hábito de cada noche, repasando el día antes de dormir.
+
+### ¿Hay una meditación guiada de revisión?
+
+Peace Be Still tiene noches de revisión susurradas, Rewriting Today y Revising an Old Memory, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- ¿Qué es la ley de la asunción?
+- El método SATS
+- El método de la escalera
+- Las técnicas de Neville Goddard
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Neville Goddard, Wikipedia en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/rueda-del-enfoque/ door=mindset -->
+Title: Rueda del enfoque: cómo funciona el proceso de Abraham-Hicks
+URL: https://peacebestillapp.com/es/preguntas/rueda-del-enfoque/
+Updated: 2026-11-29
+
+# La rueda del enfoque: cómo hacer una
+
+La rueda del enfoque (en inglés, «focus wheel») es un proceso del libro de Abraham-Hicks Pide y se te dará. Dibujas un círculo, escribes un deseo en el centro y luego, alrededor, 12 frases que ya crees y que se inclinan hacia ese deseo. Al dar la vuelta a la rueda pasas de la duda a un sentimiento más cerca de creerlo.
+
+## Respuesta rápida
+
+Escribe el deseo en el centro y luego 12 frases verdaderas y creíbles alrededor («ya he hecho cosas difíciles»), de las más fáciles a las más cercanas al deseo, y al final vuelve a leer el centro.
+
+Para quién es esta página: quien quiere manifestar algo pero todavía no se lo cree del todo.
+
+## Cómo hacer una rueda del enfoque
+
+- Dibuja un círculo grande con uno pequeño en el medio.
+
+- En el medio, escribe el deseo como ya cierto: «Tengo un trabajo que me encanta».
+
+- Alrededor, escribe 12 frases que ya crees: «Sé en qué soy bueno», «Ya me han contratado antes».
+
+- Léelas en orden y luego vuelve a leer el centro. Fíjate si se siente más cerca.
+
+## Si una frase se siente falsa
+
+Táchala y escribe una más suave. La rueda solo funciona con frases que puedas decir con sinceridad.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Guarda las frases de tu rueda con Peace Be Still
+
+Escribe tu rueda en el diario de Peace Be Still, di una frase en voz alta cada mañana con Morning Word e imagina el centro de la rueda de noche con una Imagination Night.
+
+Aquí nombramos a Abraham-Hicks solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con Esther Hicks, Abraham-Hicks Publications ni ninguna editorial de la obra, y no cuenta con su respaldo. Abraham-Hicks es una marca registrada de su dueño.
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Cuántas frases lleva una rueda del enfoque?
+
+Doce, alrededor del deseo del centro.
+
+### ¿De dónde viene la rueda del enfoque?
+
+Del libro de Abraham-Hicks Pide y se te dará.
+
+### ¿Puedo hacer una rueda del enfoque en el teléfono?
+
+Sí: el diario de Peace Be Still guarda tus frases en tu teléfono, con una frase diaria y sesiones nocturnas, en el App Store y en Google Play.
+
+## Sigue leyendo
+
+- Las enseñanzas de Abraham-Hicks, explicadas
+- La meditación de Abraham-Hicks
+- La escala de guía emocional
+- La racha de apreciación
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Abraham-Hicks Publications, el sitio de la propia enseñanza, en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
+
 <!-- page: https://peacebestillapp.com/es/preguntas/salmo-4-8/ door=faith -->
 Title: Salmo 4:8: “En paz me acostaré” (RV 1909) · Peace Be Still
 URL: https://peacebestillapp.com/es/preguntas/salmo-4-8/
@@ -5041,6 +6704,89 @@ La Reina-Valera 1909, de dominio público en Estados Unidos, citada palabra por 
 - Reina-Valera 1909, eBible.org
 
 Por Peace Be Still · una app de Spry Labs · Publicado 18 nov 2026 · Actualizado 18 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/tecnicas-de-neville-goddard/ door=mindset -->
+Title: Técnicas de Neville Goddard: cada método, explicado
+URL: https://peacebestillapp.com/es/preguntas/tecnicas-de-neville-goddard/
+Updated: 2026-11-29
+
+# Las técnicas de Neville Goddard: todos los métodos en un solo lugar
+
+Neville Goddard enseñó unas pocas técnicas sencillas de imaginación, todas basadas en una idea: da tu deseo por cumplido y siéntelo. Las más conocidas son vivir en el final, SATS (el estado parecido al sueño), la revisión, el experimento de la escalera, imaginar a un amigo que te felicita y dar las gracias como si ya estuviera hecho.
+
+## Respuesta rápida
+
+Empieza con una: vivir en el final (una escena corta de después de tu deseo), practicada en los minutos de sueño antes de dormir. Suma la revisión por la noche cuando un día sale mal.
+
+Para quién es esta página: quien quiere probar el método de Neville y escoger la técnica que mejor le queda.
+
+## Las técnicas, una por una
+
+- Vivir en el final: pensar desde el deseo cumplido, no sobre él.
+
+- SATS: repetir una escena corta en el estado de sueño antes de dormir.
+
+- La revisión: volver a vivir un momento difícil como te habría gustado.
+
+- La escalera: una prueba que muestra que una imagen sentida gana a las palabras.
+
+- El amigo que te felicita: imaginar a un amigo que oye tu noticia y se alegra.
+
+- Gracias de antemano: sentir gratitud como si ya hubiera pasado.
+
+- «Ya está hecho»: una frase corta, repetida con sueño hasta que se siente cierta.
+
+## ¿Con qué técnica empiezo?
+
+Si te duermes fácil, SATS. Si te quedas despierto repasando el día, la revisión. Si dudas de que puedas imaginar, primero la escalera.
+
+Es una práctica para tu propia mente, no la promesa de ningún resultado. No reemplaza el trabajo, los consejos de dinero, la atención médica ni las decisiones de otras personas.
+
+## Cada técnica de Neville, como una noche en Peace Be Still
+
+Peace Be Still tiene una Imagination Night para cada una: Living in the End, The Drowsy Moment, Rewriting Today, The Friend Who Congratulates You, Thank You, Already e It Is Done. Dale play, escucha y descansa.
+
+Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con sus herederos ni con ninguna editorial de su obra, y no cuenta con su respaldo.
+
+- Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
+
+- Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
+
+- Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar).
+
+- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+
+Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
+
+Descarga Peace Be Still gratis en el App Store o en Google Play y pruébalo esta noche: tu primera Imagination Night es gratis, y las noches se escuchan en español.
+
+## ¿Qué más se pregunta?
+
+### ¿Qué es el método de Neville Goddard?
+
+Dar tu deseo por cumplido y sentirlo, muchas veces en el estado de sueño antes de dormir, y persistir en esa asunción.
+
+### ¿Cuál es la técnica de Neville más popular?
+
+SATS y vivir en el final, casi siempre practicadas juntas a la hora de dormir.
+
+### ¿Hay una app con las técnicas de Neville Goddard?
+
+Peace Be Still tiene noches susurradas para vivir en el final, SATS, la revisión, el amigo que te felicita, gracias de antemano y ya está hecho, en el App Store y en Google Play. No tiene vínculo con los herederos de Neville Goddard.
+
+## Sigue leyendo
+
+- ¿Qué es la ley de la asunción?
+- El método SATS
+- La revisión de Neville Goddard
+- El método de la escalera
+- Mentalidad: qué trae la segunda puerta
+
+## Fuentes
+
+- Neville Goddard, Wikipedia en inglés (leído el 29 nov 2026)
+
+Por Peace Be Still · una app de Spry Labs · Publicado 29 nov 2026 · Actualizado 29 nov 2026
 
 <!-- page: https://peacebestillapp.com/es/preguntas/versiculos-de-agradecimiento/ door=faith -->
 Title: Versículos de agradecimiento (Reina-Valera 1909) · Peace Be Still
@@ -5919,6 +7665,451 @@ Psalm Nights | 잠들기 전 시편을 속삭이듯 읽어 주는 밤 시간 (�
 
 Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 21일 · 수정한 날 2026년 11월 21일
 
+<!-- page: https://peacebestillapp.com/ko/questions/369-method/ door=mindset -->
+Title: 369 법칙: 하는 법, 예시, 니콜라 테슬라와의 관계
+URL: https://peacebestillapp.com/ko/questions/369-method/
+Updated: 2026-11-29
+
+# 369 법칙: 하는 법과 예시
+
+369 법칙은 2020년쯤 틱톡에서 퍼진 끌어당김 연습이에요. 원하는 것을 한 문장으로 아침에 3번, 오후에 6번, 밤에 9번, 정한 날 수만큼 써요. 발명가 니콜라 테슬라와 자주 엮이지만, 테슬라가 이걸 가르쳤다는 믿을 만한 기록은 없어요.
+
+## 한눈에 보기
+
+현재형으로 짧은 문장 하나("나는 지금 ...해서 정말 행복해")를 일어나서 3번, 오후에 6번, 자기 전에 9번, 33일이나 45일 동안 쓰고, 쓰는 동안 진짜처럼 느껴요.
+
+이런 분께 맞는 글이에요: 틀이 있는 손글씨 루틴을 좋아하는 분.
+
+## 369 법칙 하는 법
+
+- 소원 하나를 골라 현재형 한 문장으로 써요.
+
+- 아침: 3번 써요.
+
+- 오후: 6번 써요.
+
+- 밤: 9번 쓰고, 그 느낌 안에서 쉬어요.
+
+- 대부분의 방법대로 33일이나 45일 동안 반복해요.
+
+## 예시 문장
+
+- "3월에 새 직장에서 일을 시작하게 돼서 정말 감사해."
+
+- "나는 말할 때 차분하고 자신 있어."
+
+- "내 집으로 돌아오는 게 너무 좋아."
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 369 법칙을 해요
+
+3번, 6번, 9번 문장은 Peace Be Still의 나만 보는 일기에 쓰고, Morning Word로 그 문장을 소리 내어 말하고, 밤에는 상상의 밤을 들으며 그 장면 안에서 잠들어요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 니콜라 테슬라가 369 법칙을 만들었나요?
+
+믿을 만한 기록은 없어요. 인터넷에서 테슬라가 3, 6, 9에 대해 말했다는 인용이 돌지만, 이 방법 자체는 2020년쯤 SNS에서 퍼졌어요.
+
+### 369 법칙은 며칠 해요?
+
+대부분 33일이나 45일이라고 해요.
+
+### 369 법칙 앱이 있나요?
+
+Peace Be Still에 문장을 적는 나만의 일기, 매일 소리 내어 말할 한 문장, 밤 세션이 있어요. App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 속삭임 기법
+- 특정한 사람 끌어당기기
+- 양말 기법
+- 로터스 기법
+
+## 출처
+
+- HowStuffWorks: 369 법칙, 영문 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/abraham-hicks-meditation/ door=mindset -->
+Title: 에이브러햄 힉스 명상: 하루 15분, 아침과 밤에 하는 법
+URL: https://peacebestillapp.com/ko/questions/abraham-hicks-meditation/
+Updated: 2026-11-29
+
+# 에이브러햄 힉스 명상: 매일 하는 연습
+
+에이브러햄 힉스가 가르치는 명상은 단순해요. 하루 15분쯤 조용히 앉아서, 숨이나 부드러운 소리를 따라가며 생각이 느려지게 둬요. 원하는 것을 생각하는 게 목적이 아니라, 저항을 멈추고 기분이 나아지고 그 좋은 기분이 쌓이게 하는 거예요. 마음 건강을 위해 그들의 안내 명상을 찾는 분도 많아요.
+
+## 한눈에 보기
+
+타이머를 15분에 맞추고 편하게 앉거나 누워요. 숨이나 부드러운 소리를 따라가고, 떠오르는 생각은 쫓지 말고 흘려보내요. 마칠 때 고마운 것 한 가지를 말해요.
+
+이런 분께 맞는 글이에요: 끌어당김의 법칙과 잘 맞는 짧은 하루 명상을 원하는 분.
+
+## 아침이 좋을까요, 밤이 좋을까요?
+
+- 아침: 하루가 속도를 내기 전에, 기분 좋게 시작하려고요.
+
+- 밤: 하루를 내려놓고 원하는 것을 그리며 차분하게 잠들려고요.
+
+둘 다 괜찮아요. 시간보다 꾸준함이 더 중요해요.
+
+## 꾸준히 하는 요령
+
+- 매일 같은 시간, 같은 자리에서요.
+
+- 많은 분에게는 완전한 침묵보다 따라갈 부드러운 소리가 더 도움이 돼요.
+
+- 하루 빠졌다면 다시 시작하면 돼요. 몰아서 할 필요 없어요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## 아침과 밤의 명상을 Peace Be Still에서
+
+Peace Be Still에는 아침을 기분 좋게 여는 한 문장과, 마음을 가라앉히고 원하는 것을 그리는 속삭이는 밤 세션이 있어요. 화면은 어둡고 수면 타이머도 있어요. 재생을 누르고 쉬면서 들으세요.
+
+에이브러햄 힉스(Abraham-Hicks)는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 에스더 힉스, Abraham-Hicks Publications나 그 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요. Abraham-Hicks는 해당 소유자의 상표예요.
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 에이브러햄 힉스 명상은 얼마나 해요?
+
+보통 하루 15분쯤을 권해요.
+
+### 명상하는 동안 무엇을 생각해요?
+
+특별히 아무것도 생각하지 않는 게 좋아요. 원하는 것을 생각하기보다 생각이 느려지게 둬요.
+
+### 끌어당김의 법칙 명상 앱이 있나요?
+
+Peace Be Still에 속삭이는 밤 세션(음성은 지금 영어와 스페인어)과 매일 아침 한 문장이 있어요. App Store와 Google Play에 있고, Abraham-Hicks와는 관련이 없어요.
+
+## 함께 읽기
+
+- 에이브러햄 힉스 가르침 쉽게 정리
+- 감정 안내 척도
+- 감사 폭주(Rampage of Appreciation)
+- 포커스 휠
+
+## 출처
+
+- Abraham-Hicks Publications, 가르침의 공식 사이트, 영문 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/abraham-hicks/ door=mindset -->
+Title: 에이브러햄 힉스 가르침 쉽게 정리: 끌어당김의 법칙과 볼텍스
+URL: https://peacebestillapp.com/ko/questions/abraham-hicks/
+Updated: 2026-11-29
+
+# 에이브러햄 힉스: 가르침을 쉬운 말로
+
+에이브러햄 힉스(Abraham-Hicks)는 에스더 힉스가 전하는 가르침의 이름이에요. 에스더는 이 가르침이 자신이 '에이브러햄'이라고 부르는 비물질적인 스승들에게서 온다고 말해요. 세상을 떠난 남편 제리 힉스와 함께 『Ask and It Is Given』 같은 책을 썼어요. 핵심은 끌어당김의 법칙이에요. 기분이 좋을수록 원하는 것과 결이 맞아진다는 거예요.
+
+## 한눈에 보기
+
+매일 하는 연습은 단순해요. 지금 기분을 알아차리고, 조금 더 나은 기분으로 손을 뻗고, 이미 좋은 것에 감사하고, 애쓰는 마음을 내려놓아요. 많은 분이 매일 짧고 조용한 명상과 함께 해요.
+
+이런 분께 맞는 글이에요: 에이브러햄 힉스를 즐겨 듣고, 그에 맞는 차분한 하루 루틴을 원하는 분.
+
+## 핵심 생각
+
+- 끌어당김의 법칙: 비슷한 것이 비슷한 것을 끌어당기니, 내 기분이 중요해요.
+
+- 감정은 안내판이에요: 기분이 나아진다는 건 원하는 쪽으로 가고 있다는 뜻이에요.
+
+- 볼텍스(vortex): 내가 바랐던 모든 것이 담겨, 내가 그걸 받아들일 만큼 기분 좋아지기를 기다린다는 그들의 그림이에요.
+
+- 허용하기: 덜 밀어붙이고, 더 편해지기.
+
+## 사람들이 하는 연습
+
+- 매일 15분쯤 명상으로 생각을 가라앉혀요.
+
+- 감정 안내 척도: 바로 위의 조금 나은 기분으로 손을 뻗어요.
+
+- 감사 폭주(rampage of appreciation): 고마운 것을 기분이 차오를 때까지 이어서 말해요.
+
+- 포커스 휠: 소원 둘레에 이미 믿는 문장들을 둘러 써요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 차분한 에이브러햄 힉스식 하루 루틴을
+
+Peace Be Still에는 하루를 채우는 조각들이 있어요. 아침을 기분 좋게 여는 소리 내어 말할 한 문장, 조용한 명상과 원하는 것을 그리는 속삭이는 밤 세션, 기분이 가라앉을 때 쓰는 차분한 채팅, 감사 목록을 적는 일기예요. 쉬면서도, 하루를 보내면서도 들을 수 있어요.
+
+에이브러햄 힉스(Abraham-Hicks)는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 에스더 힉스, Abraham-Hicks Publications나 그 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요. Abraham-Hicks는 해당 소유자의 상표예요.
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 마인드셋 채팅: 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 5개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 매일 처음 50개 메시지가 비공개이고 AI 학습에 쓰이지 않아요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 에이브러햄 힉스의 에이브러햄은 누구예요?
+
+에스더 힉스는 에이브러햄이 자신이 생각을 대신 전하는 비물질적인 스승들의 무리라고 말해요. 책과 강연은 Abraham-Hicks라는 이름으로 나와요.
+
+### 에이브러햄 힉스에서 볼텍스는 뭐예요?
+
+내가 바랐던 모든 것을 부르는 그들의 이름이에요. 내가 받아들일 만큼 기분이 좋아질 때까지 준비된 채 기다린다고 해요.
+
+### 에이브러햄 힉스 연습을 할 앱이 있나요?
+
+Peace Be Still은 Abraham-Hicks와 관련이 없지만, 같은 습관을 위한 아침 한 문장, 속삭이는 밤 명상, 차분한 채팅, 일기가 있어요. App Store와 Google Play에 있고, 밤 세션 음성은 지금 영어와 스페인어예요.
+
+## 함께 읽기
+
+- 에이브러햄 힉스 명상
+- 감정 안내 척도
+- 감사 폭주(Rampage of Appreciation)
+- 포커스 휠
+
+## 출처
+
+- Abraham-Hicks Publications, 가르침의 공식 사이트, 영문 (2026년 11월 29일 확인)
+- Esther Hicks, 영문 위키백과 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/bible-affirmations/ door=faith -->
+Title: 성경 말씀 선포 12가지: 소리 내어 말하는 아침 선포와 구절
+URL: https://peacebestillapp.com/ko/questions/bible-affirmations/
+Updated: 2026-11-29
+
+# 성경 말씀 선포 12가지, 구절과 함께
+
+성경 말씀 선포는 구절이 이미 말하는 것을 1인칭으로 짧게 말하는 한 문장이에요. 곁에는 그 구절을 둬요. 내가 지어낸 바람이 아니라 하나님의 말씀에 '아멘' 하는 거예요. 예를 들어 빌립보서 4:13에서 "나는 그리스도 안에서 모든 것을 할 수 있어요"라고 말해요.
+
+## 한눈에 보기
+
+구절 하나를 골라 뜻은 그대로 두고 1인칭으로 바꿔요. 아침에 소리 내어 말하고, 장과 절을 함께 적어 둬요.
+
+이런 분께 맞는 글이에요: 혼잣말 다짐이 아니라 말씀에 뿌리내린 선포를 원하는 분.
+
+## 성경 말씀 선포 12가지
+
+- 나는 그리스도 안에서 모든 것을 할 수 있어요. 내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라
+
+빌립보서 4:13 · 개역한글
+
+- 하나님이 함께하시니 두려워하지 않아요. 두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라
+
+이사야 41:10 · 개역한글
+
+- 나는 신묘막측하게 지음 받았어요. 내가 주께 감사하옴은 나를 지으심이 신묘막측하심이라 주의 행사가 기이함을 내 영혼이 잘 아나이다
+
+시편 139:14 · 개역한글
+
+- 하나님은 내게 능력과 사랑과 근신하는 마음을 주셨어요. 하나님이 우리에게 주신 것은 두려워하는 마음이 아니요 오직 능력과 사랑과 근신하는 마음이니
+
+디모데후서 1:7 · 개역한글
+
+- 나는 넉넉히 이기는 사람이에요. 그러나 이 모든 일에 우리를 사랑하시는 이로 말미암아 우리가 넉넉히 이기느니라
+
+로마서 8:37 · 개역한글
+
+- 나는 새로운 피조물이에요. 그런즉 누구든지 그리스도 안에 있으면 새로운 피조물이라 이전 것은 지나갔으니 보라 새것이 되었도다
+
+고린도후서 5:17 · 개역한글
+
+## 힘든 날을 위한 여섯 가지 더
+
+- 주의 긍휼은 오늘 아침에도 새로워요. 여호와의 자비와 긍휼이 무궁하시므로 우리가 진멸되지 아니함이니이다 이것이 아침마다 새로우니 주의 성실이 크도소이다
+
+예레미야애가 3:22-23 · 개역한글
+
+- 내 염려를 다 주께 맡겨요. 너희 염려를 다 주께 맡겨 버리라 이는 저가 너희를 권고하심이니라
+
+베드로전서 5:7 · 개역한글
+
+- 기다리는 동안 새 힘을 얻어요. 오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리의 날개치며 올라감 같을 것이요 달음박질하여도 곤비치 아니하겠고 걸어가도 피곤치 아니하리로다
+
+이사야 40:31 · 개역한글
+
+- 모든 것이 합력하여 선을 이뤄요. 우리가 알거니와 하나님을 사랑하는 자 곧 그 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라
+
+로마서 8:28 · 개역한글
+
+- 하나님이 내 쓸 것을 채우세요. 나의 하나님이 그리스도 예수 안에서 영광 가운데 그 풍성한대로 너희 모든 쓸 것을 채우시리라
+
+빌립보서 4:19 · 개역한글
+
+- 오늘은 여호와께서 정하신 날이에요. 이 날은 여호와의 정하신 것이라 이 날에 우리가 즐거워하고 기뻐하리로다
+
+시편 118:24 · 개역한글
+
+## 아침마다 Peace Be Still과 함께 선포해요
+
+Peace Be Still은 아침마다 성경 구절 하나에 맞춘 선포 한 줄을 줘요. 구절은 한 글자도 바꾸지 않아요.
+
+- 아침의 말씀 (Morning Word): 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.
+
+- 성경 전체를 휴대폰에서 읽을 수 있어요(App Store 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.
+
+- 성경 채팅: 궁금한 걸 물으면 구절과 함께 짧은 답이 와요. 답에는 늘 AI라고 표시돼요. 무료는 하루 한 번, 메시지 5개까지예요(13~17세는 하루 한 번 답을 받아요).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 말씀 선포는 성경적인가요?
+
+성경이 말하는 것을 소리 내어 말하는 건 성경적이에요. 시편이 그런 고백으로 가득해요. 말씀 선포는 구절이 말하는 데서 벗어나지 않아요.
+
+### 아침에 하기 좋은 말씀 선포는 뭐예요?
+
+시편 118:24: “이 날은 여호와의 정하신 것이라 이 날에 우리가 즐거워하고 기뻐하리로다”
+
+### 말씀 선포 앱이 있나요?
+
+Peace Be Still의 아침의 말씀(Morning Word)이 매일 성경 구절 하나와 선포 한 줄을 무료로 줘요. App Store 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나와요. App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 그리스도인의 매일 선포
+- 믿음의 선포
+
+## 출처
+
+- 성경 본문: 개역한글판 (대한성서공회 번역, 1961), 대한성서공회 온라인 성경
+- 대한성서공회: 성경 저작권 안내 (개역한글판 보호기간 2011년 12월 31일 만료)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/christian-affirmations/ door=faith -->
+Title: 그리스도인의 매일 선포: 정체성, 두려움, 일과 쉼을 위한 말씀
+URL: https://peacebestillapp.com/ko/questions/christian-affirmations/
+Updated: 2026-11-29
+
+# 그리스도인을 위한 매일 선포
+
+그리스도인의 선포는 내가 바라는 것이 아니라 성경이 말하는 것에 맞춰 나와 내 하루에 대해 말하는 짧은 문장이에요. 그냥 긍정적인 생각과 다른 점은 뿌리예요. 하나하나가 성경 구절 위에 서 있어요.
+
+## 한눈에 보기
+
+오늘을 위한 선포 하나(정체성, 두려움, 일, 쉼)를 골라 구절과 함께 소리 내어 말하고, 하루가 힘들어질 때 다시 돌아와요.
+
+이런 분께 맞는 글이에요: 매일 내 삶에 말씀의 진리를 선포하는 습관을 원하는 그리스도인.
+
+## 나는 누구인가
+
+"나는 하나님이 만드신 작품이에요."
+
+우리는 그의 만드신바라 그리스도 예수 안에서 선한 일을 위하여 지으심을 받은 자니 이 일은 하나님이 전에 예비하사 우리로 그 가운데서 행하게 하려 하심이니라
+
+에베소서 2:10 · 개역한글
+
+"내 안에 계신 이가 더 크세요."
+
+자녀들아 너희는 하나님께 속하였고 또 저희를 이기었나니 이는 너희 안에 계신 이가 세상에 있는 이보다 크심이라
+
+요한일서 4:4 · 개역한글
+
+## 두려울 때
+
+"나는 마음을 강하게 하고 담대해요."
+
+내가 네게 명한 것이 아니냐 마음을 강하게 하고 담대히 하라 두려워 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라 하시니라
+
+여호수아 1:9 · 개역한글
+
+"그분은 나를 떠나지 않으세요."
+
+너는 마음을 강하게 하고 담대히 하라 그들을 두려워 말라 그들 앞에서 떨지 말라 이는 네 하나님 여호와 그가 너와 함께 행하실 것임이라 반드시 너를 떠나지 아니하시며 버리지 아니하시리라 하고
+
+신명기 31:6 · 개역한글
+
+## 일과 쉼을 위해
+
+"나는 먼저 그의 나라를 구해요."
+
+너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라
+
+마태복음 6:33 · 개역한글
+
+"나는 가만히 있을 수 있어요."
+
+이르시기를 너희는 가만히 있어 내가 하나님 됨을 알찌어다 내가 열방과 세계 중에서 높임을 받으리라 하시도다
+
+시편 46:10 · 개역한글
+
+## 아침마다 Peace Be Still과 함께 선포해요
+
+Peace Be Still은 아침마다 새 선포 한 줄을 성경 구절과 함께 줘요.
+
+- 아침의 말씀 (Morning Word): 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.
+
+- 성경 전체를 휴대폰에서 읽을 수 있어요(App Store 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.
+
+- 성경 채팅: 궁금한 걸 물으면 구절과 함께 짧은 답이 와요. 답에는 늘 AI라고 표시돼요. 무료는 하루 한 번, 메시지 5개까지예요(13~17세는 하루 한 번 답을 받아요).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 그리스도인의 선포와 긍정 확언은 무엇이 달라요?
+
+그리스도인의 선포는 성경 구절 위에 서 있고, 긍정 확언은 내가 바라거나 믿기로 한 것 위에 서 있어요.
+
+### 그리스도인도 선포를 해도 되나요?
+
+많은 분이 해요. 하나하나가 말씀과 맞고, 성경에 없는 약속을 지어내지 않는다면요.
+
+### 그리스도인 선포 앱이 있나요?
+
+Peace Be Still의 아침의 말씀(Morning Word)이 매일 성경 구절과 선포 한 줄을 줘요. App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 성경 말씀 선포
+- 믿음의 선포
+
+## 출처
+
+- 성경 본문: 개역한글판 (대한성서공회 번역, 1961), 대한성서공회 온라인 성경
+- 대한성서공회: 성경 저작권 안내 (개역한글판 보호기간 2011년 12월 31일 만료)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
 <!-- page: https://peacebestillapp.com/ko/questions/dawn-prayer-bible-verses/ door=faith -->
 Title: 새벽기도 성경 구절 12개: 장·절과 개역한글 본문 · Peace Be Still
 URL: https://peacebestillapp.com/ko/questions/dawn-prayer-bible-verses/
@@ -6126,6 +8317,804 @@ Deuteronomy 6:6-7 · KJV
 
 Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 21일 · 수정한 날 2026년 11월 21일
 
+<!-- page: https://peacebestillapp.com/ko/questions/emotional-guidance-scale/ door=mindset -->
+Title: 감정 안내 척도: 기분을 한 칸씩 올리는 에이브러햄 힉스 방법
+URL: https://peacebestillapp.com/ko/questions/emotional-guidance-scale/
+Updated: 2026-11-29
+
+# 감정 안내 척도: 한 칸씩 쓰는 법
+
+감정 안내 척도는 에이브러햄 힉스의 책 『Ask and It Is Given』에 나오는 22가지 감정의 목록이에요. 맨 위에는 기쁨, 감사, 자유가, 가운데에는 희망, 지루함, 답답함이, 맨 아래에는 두려움, 슬픔, 무력감이 있어요. 기쁨으로 한 번에 뛰어오르는 게 아니라, 지금 기분보다 딱 한 칸 나은 기분으로 손을 뻗는 거예요.
+
+## 한눈에 보기
+
+지금 기분에 이름을 붙이고, 조금 더 나은 생각을 찾아요(절망에서 화로, 걱정에서 희망으로). 잠깐 거기 머물렀다가 다시 한 칸 올라가요.
+
+이런 분께 맞는 글이에요: 꽉 막힌 느낌인데 긍정적으로 생각하기는 너무 먼 분.
+
+## 척도 쓰는 법
+
+- 이름 붙이기. 솔직히 지금 어디쯤이에요? 걱정, 답답함, 버거움?
+
+- 한 칸 올라가기. 행복하진 않아도 조금 나은 생각 하나요.
+
+- 머물기. 그 나은 기분이 자리 잡게 둬요.
+
+- 다시 올라가기. 나중에, 아니면 내일요.
+
+## 작은 걸음이 통하는 이유
+
+걱정에서 "다 완벽해"로 건너뛰면 대개 거짓말처럼 들려요. 작은 걸음은 믿을 만하게 느껴지고, 작은 걸음이 모이면 커져요.
+
+이 척도는 의료가 아니에요. 가라앉은 기분이 일상을 막는다면 의사나 자격을 갖춘 상담사가 도와줄 수 있어요. 스스로를 해치고 싶은 생각이 든다면 언제든 988(미국)에 전화하거나 문자하세요. 한국어 통역도 요청할 수 있어요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 척도를 한 칸씩 올라가요
+
+기분이 가라앉을 때 Peace Be Still의 마인드셋 채팅이 짧고 차분한 답으로 다음의 나은 생각을 찾도록 도와요. 아침 한 문장은 소리 내어 말할 믿을 만한 한마디를 줘요.
+
+에이브러햄 힉스(Abraham-Hicks)는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 에스더 힉스, Abraham-Hicks Publications나 그 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요. Abraham-Hicks는 해당 소유자의 상표예요.
+
+- 마인드셋 채팅: 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 5개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 매일 처음 50개 메시지가 비공개이고 AI 학습에 쓰이지 않아요.
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 감정 안내 척도는 몇 단계예요?
+
+22단계예요. 맨 위의 기쁨, 감사, 자유부터 맨 아래의 두려움, 슬픔, 무력감까지요.
+
+### 감정 안내 척도는 어디서 나왔어요?
+
+에스더 힉스와 제리 힉스가 쓴 에이브러햄 힉스의 책 『Ask and It Is Given』이에요.
+
+### 기분을 한 단계씩 나아지게 도와주는 앱이 있나요?
+
+Peace Be Still에 AI로 표시되는 차분한 마인드셋 채팅, 매일 한 문장, 속삭이는 밤 세션이 있어요. App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 에이브러햄 힉스 가르침 쉽게 정리
+- 에이브러햄 힉스 명상
+- 감사 폭주(Rampage of Appreciation)
+- 포커스 휠
+
+## 출처
+
+- Abraham-Hicks Publications, 가르침의 공식 사이트, 영문 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/faith-declarations/ door=faith -->
+Title: 믿음의 선포: 하루와 가정 위에 소리 내어 선포하는 말씀
+URL: https://peacebestillapp.com/ko/questions/faith-declarations/
+Updated: 2026-11-29
+
+# 하루 위에 선포하는 믿음의 말
+
+믿음의 선포는 성경의 약속이나 진리에 맞는 문장을, 하나님이 말씀을 지키신다는 믿음으로 소리 내어 말하는 거예요. 지켜야 할 선은 하나예요. 내가 듣고 싶은 말이 아니라, 성경이 말하는 것을 선포해요.
+
+## 한눈에 보기
+
+구절 하나를 골라 1인칭 선포 한 문장으로 바꾸고, 아침에 그리고 가족 위에 소리 내어 말해요. 장과 절은 곁에 적어 둬요.
+
+이런 분께 맞는 글이에요: 말씀을 소리 내어 말하며 하루를 시작하고 싶은 분.
+
+## 하루 위에
+
+"여호와는 나의 목자시니 내게 부족함이 없어요."
+
+여호와는 나의 목자시니 내가 부족함이 없으리로다
+
+시편 23:1 · 개역한글
+
+"그분은 내가 구하는 것보다 더 넘치도록 하실 수 있어요."
+
+우리 가운데서 역사하시는 능력대로 우리의 온갖 구하는 것이나 생각하는 것에 더 넘치도록 능히 하실 이에게
+
+에베소서 3:20 · 개역한글
+
+## 가정과 가족 위에
+
+"주의 사자들이 내 모든 길에서 나를 지켜요."
+
+저가 너를 위하여 그 사자들을 명하사 네 모든 길에 너를 지키게 하심이라
+
+시편 91:11 · 개역한글
+
+"나를 치려고 만든 어떤 무기도 형통하지 못해요."
+
+무릇 너를 치려고 제조된 기계가 날카롭지 못할 것이라 무릇 일어나 너를 대적하여 송사하는 혀는 네게 정죄를 당하리니 이는 여호와의 종들의 기업이요 이는 그들이 내게서 얻은 의니라 여호와의 말이니라
+
+이사야 54:17 · 개역한글
+
+## 말을 조심스럽게
+
+성경은 말을 가볍게 여기지 않아요.
+
+죽고 사는 것이 혀의 권세에 달렸나니 혀를 쓰기 좋아하는 자는 그 열매를 먹으리라
+
+잠언 18:21 · 개역한글
+
+구절이 말하는 것을 선포하고, 어떻게와 언제는 하나님께 맡겨요.
+
+## 아침마다 Peace Be Still과 함께 선포해요
+
+Peace Be Still은 아침마다 성경 구절 하나에 맞춘 선포 한 줄을 줘요. 구절은 한 글자도 바꾸지 않아요.
+
+- 아침의 말씀 (Morning Word): 아침마다 성경 구절 하나와 소리 내어 말할 선포 한 줄을 줘요. App Store 최신 버전에서 휴대폰 언어가 한국어이면 개역한글로 나오고, 매일 무료예요.
+
+- 성경 전체를 휴대폰에서 읽을 수 있어요(App Store 최신 버전은 개역한글). 소리로 듣는 낭독은 지금 영어(KJV)예요.
+
+- 성경 채팅: 궁금한 걸 물으면 구절과 함께 짧은 답이 와요. 답에는 늘 AI라고 표시돼요. 무료는 하루 한 번, 메시지 5개까지예요(13~17세는 하루 한 번 답을 받아요).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 믿음의 선포가 뭐예요?
+
+성경의 약속이나 진리에 맞는 문장을 소리 내어 말하는 거예요.
+
+### 아침에 하기 좋은 선포는 뭐예요?
+
+시편 23:1: “여호와는 나의 목자시니 내가 부족함이 없으리로다”
+
+### 매일 선포 앱이 있나요?
+
+Peace Be Still의 아침의 말씀(Morning Word)이 매일 성경 구절과 선포 한 줄을 무료로 줘요. App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 성경 말씀 선포
+- 그리스도인의 매일 선포
+
+## 출처
+
+- 성경 본문: 개역한글판 (대한성서공회 번역, 1961), 대한성서공회 온라인 성경
+- 대한성서공회: 성경 저작권 안내 (개역한글판 보호기간 2011년 12월 31일 만료)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/focus-wheel/ door=mindset -->
+Title: 포커스 휠: 에이브러햄 힉스 방법, 만드는 법 한 단계씩
+URL: https://peacebestillapp.com/ko/questions/focus-wheel/
+Updated: 2026-11-29
+
+# 포커스 휠: 만드는 법
+
+포커스 휠(focus wheel)은 에이브러햄 힉스의 책 『Ask and It Is Given』에 나오는 방법이에요. 원을 그리고 한가운데 소원을 쓴 다음, 둘레에 내가 이미 믿으면서 그 소원 쪽으로 기우는 문장 12개를 적어요. 원을 한 바퀴 돌면 의심에서 믿음에 더 가까운 기분으로 옮겨 가요.
+
+## 한눈에 보기
+
+가운데에 소원을 쓰고, 둘레에 사실이면서 믿을 만한 문장 12개("나는 전에도 어려운 일을 해냈어")를 쉬운 것부터 소원에 가까운 것 순서로 적어요. 마지막에 가운데를 다시 읽어요.
+
+이런 분께 맞는 글이에요: 끌어당기고 싶은 게 있지만 아직 완전히 믿기지 않는 분.
+
+## 포커스 휠 만드는 법
+
+- 큰 원을 그리고 가운데 작은 원을 그려요.
+
+- 가운데에 소원을 이미 이루어진 것처럼 써요. "나는 좋아하는 일을 하고 있어."
+
+- 둘레에 이미 믿는 문장 12개를 써요. "나는 내가 뭘 잘하는지 알아", "전에도 나를 뽑아 준 곳이 있었어."
+
+- 차례로 읽고 가운데를 다시 읽어요. 더 가까워졌는지 느껴 봐요.
+
+## 문장이 거짓처럼 느껴지면
+
+지우고 더 부드러운 문장으로 바꿔요. 휠은 솔직하게 말할 수 있는 문장으로만 돌아가요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still에 포커스 휠 문장을 간직해요
+
+Peace Be Still의 일기에 휠을 적고, 아침마다 Morning Word로 한 문장을 소리 내어 말하고, 밤에는 상상의 밤에서 휠 한가운데를 그려 보세요.
+
+에이브러햄 힉스(Abraham-Hicks)는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 에스더 힉스, Abraham-Hicks Publications나 그 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요. Abraham-Hicks는 해당 소유자의 상표예요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 포커스 휠에는 문장이 몇 개 들어가요?
+
+가운데 소원 둘레로 12개예요.
+
+### 포커스 휠은 어디서 나왔어요?
+
+에이브러햄 힉스의 책 『Ask and It Is Given』이에요.
+
+### 휴대폰으로 포커스 휠을 할 수 있나요?
+
+네. Peace Be Still의 일기가 문장을 휴대폰에 남겨 두고, 매일 한 문장과 밤 세션도 있어요. App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 에이브러햄 힉스 가르침 쉽게 정리
+- 에이브러햄 힉스 명상
+- 감정 안내 척도
+- 감사 폭주(Rampage of Appreciation)
+
+## 출처
+
+- Abraham-Hicks Publications, 가르침의 공식 사이트, 영문 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/ladder-method/ door=mindset -->
+Title: 사다리 기법: 네빌 고다드의 사다리 실험과 상상의 힘, 하는 법
+URL: https://peacebestillapp.com/ko/questions/ladder-method/
+Updated: 2026-11-29
+
+# 사다리 기법: 네빌 고다드의 사다리 실험이 보여 주는 것
+
+사다리 기법은 네빌 고다드가 설명한 실험에서 나왔어요. 조용히 앉아 사다리를 오르는 모습을 생생하게 상상하면서, 속으로는 "나는 사다리를 오르고 있지 않다"고 말해요. 사람들은 이걸로 생생한 그림이 말보다 더 오래 남는다는 걸 스스로 확인하고, 같은 상상력을 바라는 장면에 써요.
+
+## 한눈에 보기
+
+앉거나 누워서 사다리 칸 하나하나를 1인칭으로 떠올리고, 손과 발이 닿는 감촉을 느껴요. 계속 오르지 않는다고 말하면서 어느 쪽이 진짜처럼 느껴지는지 살펴봐요. 그다음 그 생생함을 소원이 이루어진 한 장면에 써요.
+
+이런 분께 맞는 글이에요: 내 상상력을 못 믿겠고, SATS나 스크립팅 전에 간단히 시험해 보고 싶은 분.
+
+## 사다리 기법 하는 법
+
+- 편하게 자리 잡고 눈을 감아요.
+
+- 앞에 사다리가 있다고 그려요. 손에 닿는 차가운 칸을 느껴요.
+
+- 한 칸씩 천천히, 1인칭으로 올라가요.
+
+- 오르면서 속으로 "나는 사다리를 오르고 있지 않다"고 말해요.
+
+- 마음이 무엇을 붙잡는지 봐요. 그림인지, 말인지요.
+
+## 사람들이 여기서 얻는 것
+
+대부분 그림이 이긴다는 걸 알게 돼요. 그래서 느껴지지 않는 말을 반복하는 데 힘을 덜 쓰고, 진짜처럼 느껴지는 생생한 장면 하나에 더 마음을 써요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 그 생생한 장면을 만들어요
+
+사다리 다음 단계는 생생한 장면 하나예요. Peace Be Still의 상상의 밤은 1인칭 장면을 한 단계씩 부드럽게 읽어 줘요. 들으면서 그리고, 그 안에서 쉬시면 돼요.
+
+네빌 고다드는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 그의 유족이나 그의 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 사다리 기법은 누가 만들었나요?
+
+네빌 고다드가 강연과 책에서 설명한 실험에서 나왔어요.
+
+### 사다리 기법은 왜 해요?
+
+소원을 그리기 전에, 믿지 않는 말보다 생생하게 느끼는 그림이 더 오래 남는다는 걸 스스로 확인하려고요.
+
+### 사다리 기법에 도움이 되는 앱이 있나요?
+
+Peace Be Still의 속삭이는 상상의 밤이 잠자리에서 1인칭 장면으로 안내해 줘요. App Store와 Google Play에 있고, 음성은 지금 영어와 스페인어예요.
+
+## 함께 읽기
+
+- 가정의 법칙이란?
+- SATS 기법
+- 네빌 고다드의 리비전
+- 네빌 고다드 기법 총정리
+
+## 출처
+
+- Neville Goddard, 영문 위키백과 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/lotus-method/ door=mindset -->
+Title: 로터스 기법(lotus method): 끌어당김 유행, 무엇이고 어떻게 해요?
+URL: https://peacebestillapp.com/ko/questions/lotus-method/
+Updated: 2026-11-29
+
+# 로터스 기법: 무엇이고 어떻게 하는지
+
+로터스 기법(lotus method)은 SNS에서 공유되는 끌어당김 유행이에요. 버전마다 다르지만 대부분 연꽃이 피어나는 그림을 바탕으로 해요. 차분히 앉아 소원이 꽃처럼 피어나는 모습을 그리고, 이미 이루어진 것처럼 느낀 다음, 꽉 쥐지 않고 내려놓아요.
+
+## 한눈에 보기
+
+편하게 앉아 천천히 숨을 쉬고, 소원이 연꽃처럼 피어나는 모습을 그려요. 이루어진 것처럼 느끼고 몇 분 머문 뒤 내려놓아요.
+
+이런 분께 맞는 글이에요: 목록을 쓰기보다 차분히 내려놓는 방식이 맞는 분.
+
+## 하는 법
+
+- 앉거나 누워서 천천히 숨을 쉬어요.
+
+- 오므린 꽃을 그리고, 소원이 이루어지며 그 꽃이 피어나는 모습을 그려요.
+
+- 이루어진 그 순간을 느껴요.
+
+- 거기 머물렀다가 내려놓아요.
+
+## 차분함이 중요한 이유
+
+끌어당김을 가르치는 사람들은 대부분 꽉 쥐고 걱정하는 마음이 방해가 된다고 말해요. 연꽃 그림은 소원을 펼친 두 손으로 품으라는 신호예요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 로터스 기법을 해요
+
+Peace Be Still의 상상의 밤은 소원이 이루어진 모습을 그리고 내려놓도록 돕는 차분한 속삭임 세션이에요. 화면은 어둡고 수면 타이머도 있어요. 재생을 누르고 들어 보세요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 로터스 기법 끌어당김이 뭐예요?
+
+차분함에 바탕을 둔 SNS 끌어당김 의식이에요. 소원이 연꽃처럼 피어나는 모습을 그리고, 이루어진 것처럼 느끼고, 내려놓아요. 버전마다 조금씩 달라요.
+
+### 로터스 기법은 얼마나 걸려요?
+
+대부분 몇 분이면 충분해요.
+
+### 로터스 기법 앱이 있나요?
+
+Peace Be Still에 그리고 내려놓는 차분한 속삭임 세션이 있어요(음성은 지금 영어와 스페인어). App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 369 법칙
+- 속삭임 기법
+- 특정한 사람 끌어당기기
+- 양말 기법
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/manifest-a-specific-person/ door=mindset -->
+Title: 특정한 사람 끌어당기기: 솔직하게 정리한 끌어당김 방법
+URL: https://peacebestillapp.com/ko/questions/manifest-a-specific-person/
+Updated: 2026-11-29
+
+# 특정한 사람을 끌어당기는 법, 솔직하게
+
+특정한 사람 끌어당기기(영어로 specific person, 줄여서 SP)는 SATS, 스크립팅, 속삭임 기법 같은 끌어당김 연습으로 한 사람과의 관계가 잘 풀리는 모습을 그리는 거예요. 이 연습은 내 감정과 내 선택에 작용해요. 어떤 방법도 다른 사람이 무엇을 느끼거나 하게 만들 수는 없어요. 그 사람의 선택은 그 사람 몫이에요.
+
+## 한눈에 보기
+
+그 사람과의 차분한 장면 하나(반가운 인사, 좋은 대화)를 그려 잠들기 전에 진짜처럼 느끼고, 일기에 적어요. 그리고 내 삶을 잘 살아요. 나라도 함께하고 싶을 사람이 되고, 상대가 고르는 것을 존중해요.
+
+이런 분께 맞는 글이에요: 한 사람 생각을 많이 하는데, 그 바람을 좀 더 차분하게 품고 싶은 분.
+
+## 사람들이 쓰는 방법
+
+- SATS: 그 사람과의 짧은 장면을 잠들면서 되풀이해요.
+
+- 스크립팅: 관계가 이미 이루어지고 있는 것처럼 글로 써요.
+
+- 속삭임 기법: 그 사람에게 다정한 말을 건네는 상상을 해요.
+
+- 끝에서 살기: 바람이 이루어진 자리에서 생각하고, 그다음 내려놓아요.
+
+## 건강하게 하는 법
+
+- 거절, 차단, 거리를 두고 싶다는 말은 존중해요. 연락하지 말라고 한 사람에게는 절대 연락하지 않아요.
+
+- 친구, 일, 쉼까지 내 삶을 계속 살아요.
+
+- 한 사람 생각이 하루를 다 차지한다면 믿을 만한 사람이나 상담사와 이야기해 보세요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 차분하게 그려 봐요
+
+Peace Be Still에는 Someone Glad to See You, The Talk That Went Well, A Friend Who Gets You 같은 속삭이는 밤 장면이 있어서 잠들며 듣고 그려 볼 수 있어요. 내 장면을 직접 쓰는 나만의 밤 쓰기와, 생각이 꼬리를 물 때 쓰는 차분한 채팅도 있어요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- 마인드셋 채팅: 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 5개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 매일 처음 50개 메시지가 비공개이고 AI 학습에 쓰이지 않아요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 특정한 사람을 끌어당길 수 있나요?
+
+관계가 잘 풀리는 모습을 그리고, 내 감정과 행동을 바꿀 수는 있어요. 다른 사람이 나를 고르게 만드는 방법은 없어요.
+
+### 특정한 사람을 끌어당기는 가장 좋은 방법은 뭐예요?
+
+대부분 SATS부터 시작해요. 그 사람과의 짧고 따뜻한 장면을 잠들면서 되풀이해요.
+
+### 도움이 되는 앱이 있나요?
+
+Peace Be Still에 잠자리에서 듣는 관계 장면, 나만 보는 일기, 차분한 채팅이 있어요. App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 369 법칙
+- 속삭임 기법
+- 양말 기법
+- 로터스 기법
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/neville-goddard-books/ door=mindset -->
+Title: 네빌 고다드 책 추천: 무엇부터 읽으면 좋을까요? 순서대로 정리
+URL: https://peacebestillapp.com/ko/questions/neville-goddard-books/
+Updated: 2026-11-29
+
+# 네빌 고다드의 책: 무엇부터 읽을까
+
+네빌 고다드는 1939년부터 1966년까지 짧은 책을 열 권쯤 썼어요. 가장 잘 알려진 건 『At Your Command』(1939), 『Your Faith Is Your Fortune』(1941), 『Feeling Is the Secret』(1944), 『The Power of Awareness』(1952), 『The Law and the Promise』(1961)예요. 대부분 하룻저녁에 읽을 만큼 짧아요.
+
+## 한눈에 보기
+
+『Feeling Is the Secret』(짧고 실용적)부터 시작하고, 다음에 『The Power of Awareness』, 그다음 그의 제자들의 실제 이야기가 담긴 『The Law and the Promise』를 읽어요.
+
+이런 분께 맞는 글이에요: 네빌을 순서 있게 읽고 싶은 분.
+
+## 주요 책, 순서대로
+
+- At Your Command(1939): 첫 책, 짧고 직설적이에요.
+
+- Your Faith Is Your Fortune(1941): 성경을 상상으로 읽는 그의 해석이에요.
+
+- Feeling Is the Secret(1944): 졸린 상태와 느낌, 가장 많이 읽혀요.
+
+- Prayer: The Art of Believing(1945).
+
+- The Power of Awareness(1952): 가정과 지속에 대해서요.
+
+- The Law and the Promise(1961): 그의 방법을 써 본 사람들의 이야기예요.
+
+## 성경이 들어오는 자리
+
+네빌은 성경 위에 책을 쌓았어요. 그가 자주 돌아간 구절이에요.
+
+믿음은 바라는 것들의 실상이요 보지 못하는 것들의 증거니
+
+히브리서 11:1 · 개역한글
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 그의 책을 실천해요
+
+읽는 건 시작이고, 연습은 매일 밤이에요. Peace Be Still은 그의 방법을 속삭이는 상상의 밤으로 바꾸고, 아침 한 문장과 나만의 일기도 함께 줘요.
+
+Peace Be Still은 문이 두 개인 앱이에요. 하나는 밤에 바라는 장면을 그리고 아침에 소리 내어 말하는 마인드셋, 다른 하나는 성경 전체가 있는 하나님의 말씀이에요. 마인드셋 문에서는 원하실 때만 말씀을 더해요. 성경 말씀 함께 보기를 켜면 아침 한 줄과 채팅 답변에 성경 구절이 함께 나와요.
+
+네빌 고다드는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 그의 유족이나 그의 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 네빌 고다드 책은 무엇부터 읽어요?
+
+『Feeling Is the Secret』이요. 짧고 실용적이에요.
+
+### 네빌 고다드는 책을 몇 권 썼어요?
+
+『At Your Command』(1939)부터 『Resurrection』(1966)까지 짧은 책 열 권쯤이고, 출간된 강연록도 많아요.
+
+### 네빌의 책을 연습할 앱이 있나요?
+
+Peace Be Still에 그의 방법을 위한 속삭이는 밤 세션(음성은 지금 영어와 스페인어)과 선택해서 더하는 성경 구절이 있어요. App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 네빌 고다드는 누구인가요?
+- 가정의 법칙이란?
+- 네빌 고다드 기법 총정리
+
+## 출처
+
+- Neville Goddard, 영문 위키백과 (2026년 11월 29일 확인)
+- 성경 본문: 개역한글판 (대한성서공회 번역, 1961), 대한성서공회 온라인 성경
+- 대한성서공회: 성경 저작권 안내 (개역한글판 보호기간 2011년 12월 31일 만료)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/neville-goddard-revision/ door=mindset -->
+Title: 네빌 고다드 리비전 기법: 잠들기 전 하루를 다시 쓰는 법
+URL: https://peacebestillapp.com/ko/questions/neville-goddard-revision/
+Updated: 2026-11-29
+
+# 네빌 고다드의 리비전 기법: 하루를 다시 쓰는 법
+
+리비전(revision)은 네빌 고다드가 가르친 기법이에요. 하루를 마치면서 바란 대로 되지 않은 장면 하나를 다시 떠올리는데, 이번에는 내가 원했던 대로 흘러가는 모습을 상상하고 진짜처럼 느껴요. 지난 장면을 내일까지 끌고 가지 않으려는 거예요.
+
+## 한눈에 보기
+
+잠들기 전에 오늘의 한 장면을 골라, 그랬으면 좋았을 모습(따뜻한 대답, 좋은 소식)으로 다시 겪어요. 안도감을 느끼고, 그 새 장면을 안고 잠들어요.
+
+이런 분께 맞는 글이에요: 밤마다 다툼이나 나쁜 소식을 곱씹는데, 좀 더 부드러운 습관을 원하는 분.
+
+## 한 장면을 다시 쓰는 법
+
+- 오늘 일 중에 아직 마음이 쓰린 장면 하나를 골라요.
+
+- 시작은 있었던 그대로 떠올려요.
+
+- 그다음 일을 바꿔요. 바랐던 대답, 원했던 결과로요.
+
+- 마음이 차분해질 때까지 새 장면에 머물러요.
+
+예: 팀장님이 보고서를 지적했어요. 리비전에서는 "잘 썼네요, 고마워요"라는 말을 듣고 어깨가 풀리는 걸 느껴요.
+
+## 오래된 기억을 다시 쓸 때
+
+오래된 기억에 리비전을 쓰는 분도 있어요. 부드럽게 하세요. 아프거나 트라우마가 남은 기억이라면 자격을 갖춘 상담사와 함께 다루는 게 맞아요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## 밤마다 Peace Be Still로 리비전해요
+
+Peace Be Still에는 리비전을 위한 밤 세션이 두 편 있어요. Rewriting Today와 Revising an Old Memory예요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음 고요함이 이어져서 쉬면서 듣고 하루를 다시 쓸 수 있어요.
+
+네빌 고다드는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 그의 유족이나 그의 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 가정의 법칙에서 리비전은 뭐예요?
+
+한 장면을 바랐던 대로 다시 떠올리고, 그 새 장면을 진짜처럼 느끼는 거예요. 보통 잠들기 전에 해요.
+
+### 리비전은 얼마나 자주 해요?
+
+네빌은 잠들기 전에 하루를 돌아보며 매일 밤 습관으로 하라고 권했어요.
+
+### 리비전 안내 명상이 있나요?
+
+Peace Be Still에 Rewriting Today와 Revising an Old Memory라는 속삭이는 리비전 밤 세션이 있어요. App Store와 Google Play에 있고, 음성은 지금 영어와 스페인어예요.
+
+## 함께 읽기
+
+- 가정의 법칙이란?
+- SATS 기법
+- 사다리 기법
+- 네빌 고다드 기법 총정리
+
+## 출처
+
+- Neville Goddard, 영문 위키백과 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/neville-goddard-techniques/ door=mindset -->
+Title: 네빌 고다드 기법 총정리: SATS, 리비전, 사다리까지
+URL: https://peacebestillapp.com/ko/questions/neville-goddard-techniques/
+Updated: 2026-11-29
+
+# 네빌 고다드의 기법: 모든 방법을 한곳에
+
+네빌 고다드는 몇 가지 단순한 상상 기법을 가르쳤는데, 모두 한 가지 생각 위에 있어요. 소원이 이미 이루어졌다고 가정하고 그걸 느끼는 거예요. 가장 잘 알려진 건 끝에서 살기, SATS(잠에 가까운 상태), 리비전, 사다리 실험, 축하해 주는 친구 상상하기, 이미 된 것처럼 감사하기예요.
+
+## 한눈에 보기
+
+하나부터 시작하세요. 끝에서 살기(소원 다음의 짧은 장면)를 잠들기 전 졸린 몇 분 동안 해 보고, 하루가 꼬인 날에는 밤에 리비전을 더해요.
+
+이런 분께 맞는 글이에요: 네빌의 방법을 해 보고 싶고, 나에게 맞는 기법을 고르고 싶은 분.
+
+## 기법 하나씩
+
+- 끝에서 살기: 소원에 대해 생각하지 않고, 이루어진 자리에서 생각해요.
+
+- SATS: 잠들기 전 졸린 상태에서 짧은 장면을 되풀이해요.
+
+- 리비전: 힘들었던 장면을 바랐던 대로 다시 떠올려요.
+
+- 사다리: 느끼는 그림이 말을 이긴다는 걸 보여 주는 실험이에요.
+
+- 축하해 주는 친구: 친구가 내 소식을 듣고 기뻐하는 모습을 그려요.
+
+- 미리 감사하기: 이미 일어난 것처럼 고마워해요.
+
+- "다 됐다": 짧은 한마디를 졸린 채로 진짜처럼 느껴질 때까지 되뇌어요.
+
+## 무엇부터 시작할까요?
+
+잠이 쉽게 드는 분은 SATS, 누워서 하루를 곱씹는 분은 리비전, 상상할 수 있을지 의심되는 분은 사다리부터 해 보세요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## 네빌의 모든 기법을 Peace Be Still의 밤 세션으로
+
+Peace Be Still에는 기법마다 상상의 밤이 있어요. Living in the End, The Drowsy Moment, Rewriting Today, The Friend Who Congratulates You, Thank You, Already, It Is Done이에요. 재생을 누르고 듣다가 쉬시면 돼요.
+
+네빌 고다드는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 그의 유족이나 그의 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 네빌 고다드 방법이 뭐예요?
+
+소원이 이미 이루어졌다고 가정하고 그걸 느끼는 거예요. 주로 잠들기 전 졸린 상태에서 하고, 그 가정을 지속해요.
+
+### 네빌 기법 중에 가장 많이 하는 건 뭐예요?
+
+SATS와 끝에서 살기예요. 보통 잠자리에서 같이 해요.
+
+### 네빌 고다드 기법이 담긴 앱이 있나요?
+
+Peace Be Still에 끝에서 살기, SATS, 리비전, 축하해 주는 친구, 미리 감사하기, 다 됐다를 위한 속삭이는 밤 세션이 있어요(음성은 지금 영어와 스페인어). App Store와 Google Play에 있고, 네빌 고다드의 유족과는 관련이 없어요.
+
+## 함께 읽기
+
+- 가정의 법칙이란?
+- SATS 기법
+- 네빌 고다드의 리비전
+- 사다리 기법
+
+## 출처
+
+- Neville Goddard, 영문 위키백과 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/neville-goddard/ door=mindset -->
+Title: 네빌 고다드: 어떤 사람이었고 무엇을 가르쳤나요? 삶과 책, 기법
+URL: https://peacebestillapp.com/ko/questions/neville-goddard/
+Updated: 2026-11-29
+
+# 네빌 고다드: 어떤 사람이었고 무엇을 가르쳤나
+
+네빌 고다드(1905-1972)는 바베이도스에서 태어나 뉴욕과 로스앤젤레스에서 가르친 강연가이자 작가예요. 상상이 경험을 만든다고 가르쳤어요. 소원이 이루어진 느낌을 가정하고 그 안에 머물라는 거예요. 그는 성경을 인간의 상상에 관한 책으로 읽었고, 지금 그의 생각은 가정의 법칙으로 알려져 있어요.
+
+## 한눈에 보기
+
+그의 가르침을 한 줄로 하면 이래요. 소원이 이루어진 자리에서 상상하고, 진짜처럼 느끼고, 특히 잠들기 전 졸린 상태에서 그렇게 하고, 삶에 나타날 때까지 지속하라.
+
+이런 분께 맞는 글이에요: '네빌'이라는 이름을 자주 듣는데, 그 사람과 생각을 한곳에서 알고 싶은 분.
+
+## 그의 삶, 짧게
+
+네빌은 1905년 바베이도스에서 열 남매 중 하나로 태어나 열일곱 살에 뉴욕으로 건너갔어요. 압둘라라고 부른 스승에게 배웠고, 1972년 세상을 떠날 때까지 수십 년 동안 주로 뉴욕과 로스앤젤레스에서 강연했어요. 사람들은 대개 그냥 네빌이라고 불러요.
+
+## 네빌은 성경을 어떻게 읽었나요
+
+네빌은 성경을 들고 강연했고, 그 이야기들을 상상과 가정에 대한 가르침으로 읽었어요. 이런 구절을 자주 들었어요.
+
+그러므로 내가 너희에게 말하노니 무엇이든지 기도하고 구하는 것은 받은 줄로 믿으라 그리하면 너희에게 그대로 되리라
+
+마가복음 11:24 · 개역한글
+
+기록된바 내가 너를 많은 민족의 조상으로 세웠다 하심과 같으니 그의 믿은바 하나님은 죽은 자를 살리시며 없는 것을 있는 것 같이 부르시는 이시니라
+
+로마서 4:17 · 개역한글
+
+그리스도인들은 이 구절을 하나님을 신뢰하라는 말씀으로 다르게 읽어요. 두 가지 읽기는 영문 페이지 '끌어당김과 성경'에서 자세히 다뤄요.
+
+## 그의 기법들
+
+- 끝에서 살기, SATS(잠에 가까운 상태), 리비전, 사다리, 축하해 주는 친구, 그리고 "다 됐다".
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 네빌의 기법을 연습해요
+
+Peace Be Still에는 Living in the End부터 It Is Done까지 그의 기법마다 상상의 밤이 있어요.
+
+Peace Be Still은 문이 두 개인 앱이에요. 하나는 밤에 바라는 장면을 그리고 아침에 소리 내어 말하는 마인드셋, 다른 하나는 성경 전체가 있는 하나님의 말씀이에요. 마인드셋 문에서는 원하실 때만 말씀을 더해요. 성경 말씀 함께 보기를 켜면 아침 한 줄과 채팅 답변에 성경 구절이 함께 나와요.
+
+네빌 고다드는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 그의 유족이나 그의 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 네빌 고다드는 누구예요?
+
+바베이도스에서 태어난 강연가이자 작가(1905-1972)로, 상상이 경험을 만든다고 가르쳤어요. 그의 가르침은 가정의 법칙으로 알려져 있어요.
+
+### 네빌 고다드의 가장 유명한 책은 뭐예요?
+
+『Feeling Is the Secret』(1944)이 가장 많이 읽히고, 『The Power of Awareness』와 『At Your Command』도 많이 읽어요.
+
+### 네빌 고다드의 기법이 담긴 앱이 있나요?
+
+Peace Be Still에 SATS, 끝에서 살기, 리비전을 위한 속삭이는 밤 세션이 있고(음성은 지금 영어와 스페인어), 원하시면 성경 구절도 더할 수 있어요. 네빌 고다드의 유족과는 관련이 없어요.
+
+## 함께 읽기
+
+- 네빌 고다드 책
+- 가정의 법칙이란?
+- 네빌 고다드 기법 총정리
+- SATS 기법
+
+## 출처
+
+- Neville Goddard, 영문 위키백과 (2026년 11월 29일 확인)
+- 성경 본문: 개역한글판 (대한성서공회 번역, 1961), 대한성서공회 온라인 성경
+- 대한성서공회: 성경 저작권 안내 (개역한글판 보호기간 2011년 12월 31일 만료)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
 <!-- page: https://peacebestillapp.com/ko/questions/new-year-dawn-prayer-6-days/ door=faith -->
 Title: 신년 특새 6일 말씀과 기도: 2027년 1월 4일~9일 (개역한글) · Peace Be Still
 URL: https://peacebestillapp.com/ko/questions/new-year-dawn-prayer-6-days/
@@ -6290,6 +9279,147 @@ Updated: 2026-11-21
 - 대한성서공회: 성경 저작권 안내 (개역한글판 보호기간 2011년 12월 31일 만료)
 
 Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 21일 · 수정한 날 2026년 11월 21일
+
+<!-- page: https://peacebestillapp.com/ko/questions/o-method-manifestation/ door=mindset -->
+Title: O 기법 끌어당김: 무엇인지 쉽게 정리하고 더 차분한 대안까지 (성인용)
+URL: https://peacebestillapp.com/ko/questions/o-method-manifestation/
+Updated: 2026-11-29
+
+# O 기법: 쉬운 말로 무엇인지
+
+O 기법은 SNS에서 퍼진 성인용 끌어당김 유행이에요. 소원 하나를 마음에 품는 것과 몸이 가장 깊이 풀리는 순간을 짝지어요. 그때 마음이 가장 열려 있다는 생각에서 나왔어요. 깊이 이완되고 열린 상태에서 소원을 품는다는 같은 생각이 SATS 같은 더 차분한 방법의 한가운데에도 있어요.
+
+## 한눈에 보기
+
+의식 없이 같은 열린 상태를 원하신다면 SATS를 해 보세요. 잠들면서 깊이 긴장을 풀고, 소원이 이루어진 짧은 장면 하나를 품어요.
+
+이런 분께 맞는 글이에요: O 기법을 들어 보고 무엇인지 알고 싶거나, 더 차분한 대안을 찾는 성인.
+
+## O 기법은 무엇인가요
+
+이 글은 성인을 위한 글이에요. 깊이 풀리고 이완되는 순간에 분명한 소원 하나를 이미 이루어진 것처럼 품고, 그다음 내려놓는 거예요. 이 방법을 가르치는 사람들은 행위 자체가 아니라 열리고 이완된 상태가 핵심이라고 말해요.
+
+## 같은 상태로 가는 더 차분한 길
+
+잠에 가까운 상태(SATS)는 매일 밤 같은 깊은 이완을 줘요. 누워서 몸이 무거워지게 두고, 잠들면서 소원이 이루어진 짧은 장면 하나를 되풀이해요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 그 열린 상태에 닿아요
+
+Peace Be Still의 상상의 밤은 깊은 이완으로 이끌고, 소원이 이루어진 장면을 부드럽게 읽어 줘서 들으며 스며들게 해요. 화면은 어둡고 수면 타이머도 있어요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 끌어당김에서 O 기법은 뭐예요?
+
+성인용 SNS 유행이에요. 깊이 풀리는 순간에 소원을 마음에 품는 방법으로, 그때 마음이 가장 열려 있다는 생각에서 나왔어요.
+
+### O 기법보다 차분한 대안이 있나요?
+
+SATS, 곧 잠에 가까운 상태예요. 잠들면서 소원이 이루어진 짧은 장면 하나를 품어요.
+
+### 깊은 이완으로 하는 끌어당김 앱이 있나요?
+
+Peace Be Still에 깊은 이완과 그리기를 위한 속삭이는 상상의 밤이 있어요(음성은 지금 영어와 스페인어). App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 369 법칙
+- 속삭임 기법
+- 특정한 사람 끌어당기기
+- 양말 기법
+- 로터스 기법
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/rampage-of-appreciation/ door=mindset -->
+Title: 감사 폭주(Rampage of Appreciation): 아침에 하는 법
+URL: https://peacebestillapp.com/ko/questions/rampage-of-appreciation/
+Updated: 2026-11-29
+
+# 감사 폭주: 아침에 하는 법
+
+감사 폭주(rampage of appreciation)는 에이브러햄 힉스의 연습이에요. 고마운 것 하나를 말하고, 또 하나, 또 하나를 소리 내어 또는 종이에 빠르게 이어 가면서 좋은 기분이 스스로 불어나게 해요. 많은 분이 일어나자마자 해서 모닝 램페이지(morning rampage)라고도 불러요.
+
+## 한눈에 보기
+
+작은 것부터 시작해요(커피, 햇살, 따뜻한 이불). 하나하나 소리 내어 말하거나 적고, 1~2분 동안 이어 가며 하나가 다음 것을 데려오게 둬요.
+
+이런 분께 맞는 글이에요: 빠르고 밝게 하루를 시작하고 싶은 분.
+
+## 감사 폭주 하는 법
+
+- 쉽고 가까운 것부터요. 베개, 아침 햇살.
+
+- 왜 고마운지 한 줄로 말해요.
+
+- 바로 다음 것으로 넘어가요.
+
+- 탄력이 붙는 느낌이 들 때까지, 1~2분쯤 이어 가요.
+
+예: "이 커피 너무 좋아. 푹 자서 좋아. 해가 나서 좋아. 어제 친구가 문자해 줘서 좋아..."
+
+## 요령
+
+- 많은 분에게는 속으로보다 소리 내어 하는 게 더 잘 돼요.
+
+- 억지스럽게 느껴지면 더 작고 구체적인 것으로 가요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 아침 감사 폭주를 시작해요
+
+Peace Be Still의 Morning Word가 감사 폭주를 여는 소리 내어 말할 한 문장을 주고, 일기는 감사 목록을 휴대폰에 남겨 둬요.
+
+에이브러햄 힉스(Abraham-Hicks)는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 에스더 힉스, Abraham-Hicks Publications나 그 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요. Abraham-Hicks는 해당 소유자의 상표예요.
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 모닝 램페이지가 뭐예요?
+
+일어나자마자 하는 감사 폭주예요. 좋은 것을 하나씩 이어서 말하며 기분이 차오르게 해요.
+
+### 감사 폭주는 얼마나 해요?
+
+대부분 1~2분이면 충분해요. 더 길게 하는 분도 있어요.
+
+### 모닝 램페이지 앱이 있나요?
+
+Peace Be Still에 매일 아침 소리 내어 말할 한 문장과 목록을 적는 나만의 일기가 있어요. App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 에이브러햄 힉스 가르침 쉽게 정리
+- 에이브러햄 힉스 명상
+- 감정 안내 척도
+- 포커스 휠
+
+## 출처
+
+- Abraham-Hicks Publications, 가르침의 공식 사이트, 영문 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
 
 <!-- page: https://peacebestillapp.com/ko/questions/saebyeok-gido-app/ door=faith -->
 Title: 새벽기도 앱 고르는 법: 번역, 광고, 결제를 먼저 보세요 · Peace Be Still
@@ -6518,6 +9648,156 @@ Updated: 2026-11-21
 
 Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 21일 · 수정한 날 2026년 11월 21일
 
+<!-- page: https://peacebestillapp.com/ko/questions/sats-method/ door=mindset -->
+Title: SATS 기법: 잠에 가까운 상태에서 하는 네빌 고다드 방법
+URL: https://peacebestillapp.com/ko/questions/sats-method/
+Updated: 2026-11-29
+
+# SATS 기법: 잠에 가까운 상태, 한 단계씩
+
+SATS는 영어 state akin to sleep의 머리글자로, 잠들기 바로 전의 졸리고 편안한 상태를 말해요. 네빌 고다드는 이때 가정이 가장 쉽게 스며든다고 가르쳤어요. 그래서 SATS 기법은 그 상태까지 몸을 풀고, 소원이 이미 이루어졌다는 걸 보여 주는 짧은 장면 하나를 되풀이하는 거예요.
+
+## 한눈에 보기
+
+누워서 몸이 무겁고 졸릴 때까지 긴장을 풀어요. 소원이 이루어진 뒤에 있을 3초짜리 장면(포옹, 악수, "정말 됐네" 같은 한마디)을 되풀이하다가 그 장면 안에서 잠들어요.
+
+이런 분께 맞는 글이에요: 밤에, 침대에서, 힘들이지 않고 연습하고 싶은 분.
+
+## SATS 하는 법
+
+- 장면을 골라요. 소원 다음에 일어날 일이에요. 누가 "축하해"라고 말하는 순간, 열쇠를 손에 쥔 순간처럼 되풀이할 수 있을 만큼 짧게요.
+
+- 긴장을 풀어요. 누워서 숨을 천천히 쉬고 몸이 무거워지게 둬요.
+
+- 되풀이해요. 같은 몇 초를 내가 그 자리에 있는 것처럼 1인칭으로 다시 겪어요.
+
+- 느껴요. 안도감이나 기쁨이 진짜가 되게 둬요. 선명하지 않아도 괜찮아요.
+
+- 그 안에서 잠들어요. 장면 중간에 잠들면 오히려 좋아요.
+
+## SATS에 대해 자주 묻는 것
+
+- 바로 잠들어 버리면요? 괜찮아요. 장면을 조금 일찍 시작하거나 살짝 일어나 앉아서 해 보세요.
+
+- 얼마나 해요? 많은 분이 자연스러워질 때까지 매일 밤 몇 분씩 하고, 그다음엔 멈춰요.
+
+- 생각이 딴 데로 가면요? 부드럽게 장면으로 돌아와요. 속삭이는 안내가 도움이 돼요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 매일 밤 SATS를 해요
+
+Peace Be Still의 상상의 밤은 SATS에 맞게 만들었어요. The Drowsy Moment가 잠에 가까운 상태로 데려가고, 장면을 부드럽게 읽어 준 다음, 어두운 화면에서 조용해지고 수면 타이머와 함께 소리가 줄어요. 재생만 누르고 잠들면서 들으시면 돼요.
+
+네빌 고다드는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 그의 유족이나 그의 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### SATS는 무슨 뜻이에요?
+
+state akin to sleep, 곧 잠에 가까운 상태예요. 잠들기 직전의 졸리고 편안한 상태를 네빌 고다드가 이렇게 불렀어요.
+
+### 낮에도 SATS를 할 수 있나요?
+
+네. 낮잠처럼 누워서 졸릴 수 있는 때라면 언제든 똑같이 돼요.
+
+### SATS 명상 앱이 있나요?
+
+Peace Be Still에는 The Drowsy Moment를 비롯해 SATS 방식의 속삭이는 밤 세션과 수면 타이머가 있어요. App Store와 Google Play에 있고, 음성은 지금 영어와 스페인어예요.
+
+## 함께 읽기
+
+- 가정의 법칙이란?
+- 네빌 고다드의 리비전
+- 사다리 기법
+- 네빌 고다드 기법 총정리
+
+## 출처
+
+- Neville Goddard, 영문 위키백과 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/sock-method/ door=mindset -->
+Title: 양말 기법(sock method): 끌어당김 유행, 무엇이고 어떻게 해요?
+URL: https://peacebestillapp.com/ko/questions/sock-method/
+Updated: 2026-11-29
+
+# 양말 기법: 무엇이고 어떻게 하는지
+
+양말 기법(sock method)은 SNS에서 공유되는 끌어당김 유행이에요. 버전마다 다르지만 대부분 이렇게 정리돼요. 소원 하나를 작은 종이에 적어 늘 가까이(양말 속에) 두고 마음에 품으면서, 내려놓을 때까지 이미 이루어진 것처럼 느끼는 거예요.
+
+## 한눈에 보기
+
+소원 하나를 이미 이루어진 것처럼 적어 가까운 곳에 두고, 아침에 한 번, 밤에 한 번 읽어요. 이루어진 모습을 그린 다음 하루를 보내요.
+
+이런 분께 맞는 글이에요: 소원을 잊지 않게 해 주는 작은 손 의식을 좋아하는 분.
+
+## 하는 법
+
+- 소원 하나를 현재형으로 적어요.
+
+- 접어서 가까이 둬요. 양말, 주머니, 침대 옆 서랍.
+
+- 아침에 한 번, 밤에 한 번 읽어요.
+
+- 1분쯤 이루어진 모습을 그리고 내려놓아요.
+
+## 모든 기법이 나누는 것
+
+양말 기법, 로터스 기법, 369 법칙은 같은 핵심을 가지고 있어요. 분명한 소원 하나를 사실처럼 말하거나 적고, 매일 잠깐 느끼는 거예요. 의식은 기억하도록 돕는 장치예요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 양말 기법을 해요
+
+소원은 Peace Be Still의 일기에 간직하고, 아침마다 Morning Word로 소리 내어 말하고, 밤에는 상상의 밤을 들으며 그 소원과 함께 쉬어요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 양말 기법 끌어당김이 뭐예요?
+
+SNS에서 퍼진 끌어당김 의식이에요. 소원 하나를 적어 가까이(양말 속에) 두고 매일 이루어진 것처럼 느껴요. 버전마다 조금씩 달라요.
+
+### 양말 기법은 얼마나 해요?
+
+대부분 소원이 마음에 편히 자리 잡을 때까지 하고, 그다음 내려놓으라고 해요.
+
+### 양말 기법에 도움이 되는 앱이 있나요?
+
+Peace Be Still이 소원을 나만의 일기에 간직해 주고, 매일 한 문장과 밤 세션도 있어요. App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 369 법칙
+- 속삭임 기법
+- 특정한 사람 끌어당기기
+- 로터스 기법
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
 <!-- page: https://peacebestillapp.com/ko/questions/special-dawn-prayer/ door=faith -->
 Title: 특별새벽기도회(특새)란? 신년 특새를 집에서 함께하는 법 · Peace Be Still
 URL: https://peacebestillapp.com/ko/questions/special-dawn-prayer/
@@ -6594,6 +9874,174 @@ Updated: 2026-11-21
 - 대한성서공회: 성경 저작권 안내 (개역한글판 보호기간 2011년 12월 31일 만료)
 
 Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 21일 · 수정한 날 2026년 11월 21일
+
+<!-- page: https://peacebestillapp.com/ko/questions/what-is-the-law-of-assumption/ door=mindset -->
+Title: 가정의 법칙이란? 뜻과 해 보는 법, 끌어당김의 법칙과의 차이
+URL: https://peacebestillapp.com/ko/questions/what-is-the-law-of-assumption/
+Updated: 2026-11-29
+
+# 가정의 법칙이란? 쉬운 말로 풀어 본 뜻
+
+가정의 법칙은 강연가 네빌 고다드(1905-1972)가 가르친 생각이에요. 나와 내 삶에 대해 사실이라고 가정하고, 그 가정을 계속 붙들고 있으면 그것이 내가 겪는 일을 만들어 간다는 거예요. 연습은 간단해요. 소원이 이루어진 다음에 벌어질 장면 하나를 떠올리고, 지금 일어나는 일처럼 느끼고, 그 느낌으로 계속 살아가는 거예요.
+
+## 한눈에 보기
+
+소원 하나를 고르고, 그게 이루어진 뒤에 일어날 짧은 장면을 떠올려요. 지금 일어나는 일처럼 1인칭으로 느끼고, 잠들면서 그 장면을 되풀이하고, 낮에는 이미 그 일이 일어난 사람처럼 지내요.
+
+이런 분께 맞는 글이에요: 가정의 법칙을 들어 봤고, 차분하고 쉬운 방법으로 시작해 보고 싶은 분.
+
+## 가정의 법칙은 무슨 뜻인가요?
+
+네빌은 지금도 많이 인용되는 한 문장으로 말했어요. “소원이 이루어진 느낌을 가정하라”. 무게는 애쓰는 데가 아니라 느낌에 있어요. 무언가를 달라고 하는 게 아니라, 이미 가진 사람의 자리에서 상상하는 거예요.
+
+- 끝에서 살기(living in the end): 소원에 대해 생각하는 게 아니라, 이루어진 자리에서 생각해요.
+
+- 지속: 아직 아무것도 달라지지 않았어도 그 가정을 놓지 않아요.
+
+- 졸린 상태: 네빌은 잠들기 직전 몇 분이 가정을 새기기에 가장 좋은 때라고 가르쳤어요(SATS 기법).
+
+## 가정의 법칙과 끌어당김의 법칙
+
+둘은 가까운 사촌 같아서 많이들 헷갈려요. 에이브러햄 힉스와 『시크릿』이 말하는 끌어당김의 법칙은 원하는 것과 같은 파동에 맞추는 이야기예요. 가정의 법칙은 마음속 한 가지 행동, 곧 이미 가졌다고 가정하고 그걸 지속하는 이야기예요. 둘 다 하는 분도 많아요.
+
+| 가정의 법칙 | 끌어당김의 법칙
+
+대표 스승 | 네빌 고다드 | 에이브러햄 힉스, 『시크릿』
+
+핵심 행동 | 소원이 이미 이루어졌다고 가정하기 | 기분 좋게 지내며 원하는 것에 주파수 맞추기
+
+좋아하는 때 | 잠들기 직전 | 기분이 나아질 수 있는 언제든
+
+## 오늘 밤 해 보는 법
+
+- 소원을 이미 이루어진 일처럼 한 문장으로 써요.
+
+- 장면을 써요. 친구가 축하해 주는 순간, 새집 문에 열쇠를 꽂는 순간처럼 짧게요.
+
+- 누워서 졸릴 때까지 긴장을 풀고, 그 장면을 1인칭으로 되풀이해요.
+
+- 그 장면 안에서 잠들어요. 아침에는 그 장면과 맞는 한 문장을 소리 내어 말해요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 가정의 법칙을 연습해요
+
+Peace Be Still의 마인드셋 문은 바로 이 연습을 위해 만들었어요. Living in the End, The Drowsy Moment, It Is Done 같은 속삭이는 밤 장면, 아침에 소리 내어 말할 한 문장, 내 장면을 적어 두는 일기가 있어요. 누워서, 쉬면서, 잠들면서 들으시면 돼요.
+
+네빌 고다드는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 그의 유족이나 그의 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store 최신 버전은 한국어로, 다른 버전은 영어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일과 돈, 내 삶의 사람들, 집, 다시 시작하기).
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 가정의 법칙은 누가 만들었나요?
+
+1930년대부터 1970년대까지 미국에서 가르친 강연가이자 작가 네빌 고다드의 가르침을 사람들이 그렇게 불러요.
+
+### 가정의 법칙과 끌어당김의 법칙은 같은 건가요?
+
+아니에요. 끌어당김의 법칙은 원하는 것과 내 기분을 맞추는 이야기이고, 가정의 법칙은 이미 가졌다고 가정하고 그 가정을 지속하는 이야기예요. 둘 다 쓰는 분도 많아요.
+
+### 가정의 법칙을 연습할 앱이 있나요?
+
+Peace Be Still에는 끝에서 살기, 졸린 상태, 리비전을 위한 속삭이는 밤 세션, 매일 소리 내어 말할 한 문장, 나만 보는 일기가 있어요. App Store와 Google Play에 있고, 밤 세션 음성은 지금 영어와 스페인어예요.
+
+## 함께 읽기
+
+- SATS 기법
+- 네빌 고다드의 리비전
+- 사다리 기법
+- 네빌 고다드 기법 총정리
+
+## 출처
+
+- Neville Goddard, 영문 위키백과 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
+
+<!-- page: https://peacebestillapp.com/ko/questions/whisper-method/ door=mindset -->
+Title: 속삭임 기법(whisper method): 하는 법과 지켜야 할 선
+URL: https://peacebestillapp.com/ko/questions/whisper-method/
+Updated: 2026-11-29
+
+# 속삭임 기법: 어떻게 하는지
+
+속삭임 기법(whisper method)은 틱톡에서 퍼진 끌어당김 유행이에요. 마음을 편히 하고 한 사람(또는 목표)을 떠올린 다음, 그 사람 귀에 짧은 말을 속삭이는 상상을 보통 세 번 하고 내려놓아요. 대부분 특정한 한 사람에게 써요. 이건 내 마음을 위한 연습이라, 누군가가 무엇을 생각하거나 하게 만들 수는 없어요.
+
+## 한눈에 보기
+
+마음을 편히 하고, 그 사람이 차분하고 행복한 순간을 떠올려요. 다정한 한마디("내 곁에 있으면 편하지")를 속삭이는 상상을 세 번 하고, 내려놓은 뒤 하루를 보내요.
+
+이런 분께 맞는 글이에요: 관계가 잘 풀리는 모습을 부드럽게 그려 보고 싶은 분.
+
+## 하는 법
+
+- 조용한 곳에 앉거나 누워 긴장을 풀어요.
+
+- 그 사람을 떠올리거나, 원하는 삶 속의 나를 떠올려요.
+
+- 가까이 다가가 짧고 다정한 한마디를 속삭이는 상상을 해요.
+
+- 세 번 말하고 내려놓아요.
+
+## 솔직한 선
+
+다른 사람의 선택은 그 사람 몫이에요. 속삭임 기법을 건강하게 쓰는 방법은 누군가를 움직이려는 게 아니라 내가 더 차분하고 열린 마음이 되는 거예요. 상대가 싫다고 했거나 거리를 두고 싶다고 했다면 존중해 주세요.
+
+내 마음을 위한 연습이지, 어떤 결과를 약속하는 게 아니에요. 일, 돈 문제에 대한 조언, 건강 관리, 그리고 다른 사람의 선택을 대신하지 않아요.
+
+## Peace Be Still로 차분하게 그려 봐요
+
+Peace Be Still의 상상의 밤에는 Someone Glad to See You, The Talk That Went Well 같은 장면이 있어요. 부드럽게 읽어 주니 들으며 그리고 내려놓을 수 있고, 생각이 꼬리를 물 때 쓰는 차분한 채팅도 있어요.
+
+- 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
+
+- 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
+
+- 마인드셋 채팅: 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 5개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 매일 처음 50개 메시지가 비공개이고 AI 학습에 쓰이지 않아요.
+
+- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+
+Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
+
+App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 밤 바로 해 보셔도 돼요. 첫 번째 상상의 밤은 무료예요. 다만 밤 세션 음성은 지금 영어와 스페인어로만 나와요.
+
+## 더 궁금한 점이 있으신가요?
+
+### 속삭임 기법이 뭐예요?
+
+끌어당김 유행 중 하나예요. 누군가를 떠올리고 그 사람 귀에 짧은 말을 세 번 속삭이는 상상을 한 뒤 내려놓아요.
+
+### 속삭임 기법을 하면 그 사람이 나를 생각하나요?
+
+누구도 그렇게 약속할 수 없어요. 이건 내 마음을 위한 연습이고, 다른 사람의 선택은 그 사람 몫이에요.
+
+### 속삭임 기법 앱이 있나요?
+
+Peace Be Still에 관계가 잘 풀리는 모습을 그려 보는 속삭이는 밤 장면이 있어요(음성은 지금 영어와 스페인어). App Store와 Google Play에 있어요.
+
+## 함께 읽기
+
+- 369 법칙
+- 특정한 사람 끌어당기기
+- 양말 기법
+- 로터스 기법
+
+## 출처
+
+- Bustle: 속삭임 기법, 영문 (2026년 11월 29일 확인)
+
+Peace Be Still · Spry Labs가 만든 앱 · 처음 올린 날 2026년 11월 29일 · 수정한 날 2026년 11월 29일
 
 <!-- page: https://peacebestillapp.com/mindset/ door=mindset -->
 Title: Mindset: declarations and Imagination Nights · Peace Be Still
@@ -16177,6 +19625,247 @@ Peace Be Still 这个名字出自马可福音第四章。门徒在海上遇到�
 
 Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月21日 · 更新于 2026年11月21日
 
+<!-- page: https://peacebestillapp.com/zh/questions/369-method/ door=mindset -->
+Title: 369法则：怎么做、例句，以及和特斯拉到底有没有关系｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/369-method/
+Updated: 2026-11-29
+
+# 369法则：怎么做，附例句
+
+369法则是2020年前后在 TikTok 上流行起来的显化练习：把关于你想要的东西的一句话，早上写3遍，下午写6遍，晚上写9遍，连续写一定的天数。它常被说成和发明家尼古拉·特斯拉有关，但没有任何可靠记录表明特斯拉教过这个方法。
+
+## 简要回答
+
+写一句简短的现在时的话（“我真开心，现在我已经……”），醒来写3遍，下午写6遍，睡前写9遍，连续33天或45天，写的时候把它当真去感受。
+
+适合谁读：喜欢有固定结构、动笔写的日常练习的人。
+
+## 369法则怎么做
+
+- 选一个愿望，写成一句现在时的话。
+
+- 早上：写3遍。
+
+- 下午：写6遍。
+
+- 晚上：写9遍，然后带着那份感觉休息一下。
+
+- 按大多数版本的说法，连续做33天或45天。
+
+## 例句
+
+- “我好感恩，三月就要开始新工作了。”
+
+- “我说话的时候平静又自信。”
+
+- “我好喜欢回到自己的公寓。”
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 做369法则
+
+把3、6、9遍的句子写进 Peace Be Still 的私密日记，用 Morning Word 把你的句子大声说出来，晚上听一个想象之夜，在场景里睡着。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 369法则是特斯拉发明的吗？
+
+没有可靠记录。网上流传着特斯拉谈3、6、9的话，但这个方法本身是2020年前后在社交媒体上流行起来的。
+
+### 369法则要做多少天？
+
+大多数版本说33天或45天。
+
+### 有369法则的应用吗？
+
+Peace Be Still 有写句子的私密日记、每天可以大声说的一句话和夜间练习，在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 耳语法
+- 怎样显化一个特定的人
+- 袜子法
+- 莲花法
+
+## 出处
+
+- HowStuffWorks：369法则，英文（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/abraham-hicks-meditation/ door=mindset -->
+Title: 亚伯拉罕-希克斯冥想：每天15分钟，早上或晚上怎么做｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/abraham-hicks-meditation/
+Updated: 2026-11-29
+
+# 亚伯拉罕-希克斯冥想：每天的练习怎么做
+
+亚伯拉罕-希克斯教的冥想很简单：每天安静坐大约15分钟，让念头慢下来，常常是跟着呼吸或一个轻柔的声音。目的不是去想你想要的东西，而是停止抗拒、感觉好起来，让好感觉慢慢累积。很多人也会找他们的引导冥想来照顾整体的身心状态。
+
+## 简要回答
+
+定一个15分钟的计时，舒服地坐着或躺着，跟着呼吸或一个轻柔的声音，念头来了就让它过去，不去追；最后说一件你欣赏的事。
+
+适合谁读：想要一个和吸引力法则相配的简短日常冥想的人。
+
+## 早上还是晚上？
+
+- 早上：在一天忙起来之前，让自己从好感觉开始。
+
+- 晚上：放下这一天，带着对想要之物的想象平静入睡。
+
+都可以。比起时间，更重要的是持续。
+
+## 怎样坚持
+
+- 每天同一时间、同一个地方。
+
+- 对很多人来说，有个轻柔的声音跟着，比完全安静更容易。
+
+- 漏了一天就重新开始，不用补。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 早晚的冥想，都在 Peace Be Still
+
+Peace Be Still 有让早上从好感觉开始的一句话，也有让心静下来、想象你想要的轻声夜间练习，屏幕暗色，还有睡眠定时器。按下播放，边休息边听。
+
+这里提到亚伯拉罕-希克斯（Abraham-Hicks），只是为了讲解一种公开的教导。Peace Be Still 和埃丝特·希克斯、Abraham-Hicks Publications 以及任何出版这些作品的出版社都没有任何关系，也没有得到他们的认可。Abraham-Hicks 是其所有者的商标。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 亚伯拉罕-希克斯冥想要多久？
+
+他们通常建议每天大约15分钟。
+
+### 冥想时想什么？
+
+最好什么都不特别去想：让念头慢下来，而不是去想你想要什么。
+
+### 有吸引力法则冥想的应用吗？
+
+Peace Be Still 有轻声的夜间练习（语音目前是英文和西班牙文）和每天早上的一句话，在 App Store 和 Google Play 都有。它和 Abraham-Hicks 没有关系。
+
+## 继续阅读
+
+- 亚伯拉罕-希克斯的教导
+- 情绪指导量表
+- 欣赏狂潮（Rampage of Appreciation）
+- 聚焦轮
+
+## 出处
+
+- Abraham-Hicks Publications，教导本身的网站，英文（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/abraham-hicks/ door=mindset -->
+Title: 亚伯拉罕-希克斯的教导：用大白话讲吸引力法则和漩涡｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/abraham-hicks/
+Updated: 2026-11-29
+
+# 亚伯拉罕-希克斯：用大白话讲他们的教导
+
+亚伯拉罕-希克斯（Abraham-Hicks）是埃丝特·希克斯所讲教导的名称。她说这些教导来自一群她称为“亚伯拉罕”的非物质导师。她和已故的丈夫杰里·希克斯一起写了《有求必应》（Ask and It Is Given）等书。核心是吸引力法则：感觉好，就会和你想要的东西对上。
+
+## 简要回答
+
+每天的练习很简单：留意自己的感受，伸手去够一个稍微好一点的感受，欣赏已经好的东西，放下挣扎；很多人每天还会做一段短短的安静冥想。
+
+适合谁读：常听亚伯拉罕-希克斯，想围绕它建立一个平静日常的人。
+
+## 主要观点
+
+- 吸引力法则：同类相吸，所以你的感受很重要。
+
+- 情绪是指引：感觉变好，说明你正在朝想要的方向走。
+
+- 漩涡（vortex）：他们的比喻，指你求过的一切，都在那里等你感觉够好时让它进来。
+
+- 允许：少一点硬推，多一点松口气。
+
+## 大家常做的练习
+
+- 每天冥想大约15分钟，让念头安静下来。
+
+- 情绪指导量表：伸手去够下一个更好的感受。
+
+- 欣赏狂潮（rampage of appreciation）：一样接一样说出你欣赏的东西，直到好感觉涌上来。
+
+- 聚焦轮：用你已经相信的句子围住一个愿望。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 建立平静的亚伯拉罕-希克斯式日常
+
+Peace Be Still 给你每天需要的几样东西：早上大声说出来的一句话，让一天从好感觉开始；轻声的夜间练习，安静冥想、想象你想要的；心情不好时可以用的平静聊天；还有记欣赏清单的日记。休息时听，做别的事时也能听。
+
+这里提到亚伯拉罕-希克斯（Abraham-Hicks），只是为了讲解一种公开的教导。Peace Be Still 和埃丝特·希克斯、Abraham-Hicks Publications 以及任何出版这些作品的出版社都没有任何关系，也没有得到他们的认可。Abraham-Hicks 是其所有者的商标。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 心态聊天：说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 5 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天前 50 条消息是私密的，绝不会用来训练 AI。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 亚伯拉罕-希克斯里的“亚伯拉罕”是谁？
+
+埃丝特·希克斯说，亚伯拉罕是一群非物质的导师，她把他们的想法说出来；书和讲座以 Abraham-Hicks 的名义出版。
+
+### 亚伯拉罕-希克斯说的“漩涡”是什么？
+
+他们对你求过的一切的称呼：这些都准备好了，等你感觉够好时让它进来。
+
+### 有做亚伯拉罕-希克斯练习的应用吗？
+
+Peace Be Still 和 Abraham-Hicks 没有关系，但它有早上的一句话、轻声的夜间冥想、平静的聊天和日记，能帮你养成同样的习惯，在 App Store 和 Google Play 都有。夜间语音目前是英文和西班牙文。
+
+## 继续阅读
+
+- 亚伯拉罕-希克斯冥想
+- 情绪指导量表
+- 欣赏狂潮（Rampage of Appreciation）
+- 聚焦轮
+
+## 出处
+
+- Abraham-Hicks Publications，教导本身的网站，英文（2026年11月29日查阅）
+- Esther Hicks，英文维基百科（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
 <!-- page: https://peacebestillapp.com/zh/questions/bedtime-prayer/ door=faith -->
 Title: 睡前祷告怎么做：五个步骤和三段祷告词 · Peace Be Still
 URL: https://peacebestillapp.com/zh/questions/bedtime-prayer/
@@ -16265,6 +19954,113 @@ Psalm 3:5 · KJV
 - 对照本：信望爱圣经网《官话和合本》（1919年）
 
 Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月21日 · 更新于 2026年11月21日
+
+<!-- page: https://peacebestillapp.com/zh/questions/bible-affirmations/ door=faith -->
+Title: 圣经宣告12句：每天早上大声说出来，每句都有经文｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/bible-affirmations/
+Updated: 2026-11-29
+
+# 圣经宣告：12句大声说出来，每句都有经文
+
+圣经宣告是一句简短的、第一人称的话，说的是一节经文本来就在说的事，经文就放在旁边。它不是你自己编的愿望，而是同意神的话。比如从腓立比书4:13出发，宣告就是：“我靠着基督，凡事都能做。”
+
+## 简要回答
+
+选一节经文，意思不变，改成第一人称，早上大声说出来，并把章节一起记着。
+
+适合谁读：想要扎根在经文里、而不只是自我打气的宣告的人。
+
+## 12句圣经宣告
+
+- 我靠着基督，凡事都能做。我靠着那加给我力量的、凡事都能作。
+
+腓立比书 4:13 · 和合本
+
+- 神与我同在，我不害怕。你不要害怕、因为我与你同在．不要惊惶、因为我是你的　神．我必坚固你、我必帮助你、我必用我公义的右手扶持你。
+
+以赛亚书 41:10 · 和合本
+
+- 我受造奇妙可畏。我要称谢你、因我受造奇妙可畏．你的作为奇妙．这是我心深知道的。
+
+诗篇 139:14 · 和合本
+
+- 神赐给我刚强、仁爱、谨守的心。因为　神赐给我们、不是胆怯的心、乃是刚强、仁爱、谨守的心。
+
+提摩太后书 1:7 · 和合本
+
+- 我得胜有余。然而靠着爱我们的主、在这一切的事上、已经得胜有余了。
+
+罗马书 8:37 · 和合本
+
+- 我是新造的人。若有人在基督里、他就是新造的人．旧事已过、都变成新的了。
+
+哥林多后书 5:17 · 和合本
+
+## 难熬的日子，再加六句
+
+- 他的怜悯今天早上又是新的。我们不至消灭、是出于耶和华诸般的慈爱、是因他的怜悯、不至断绝。每早晨这都是新的．你的诚实、极其广大。
+
+耶利米哀歌 3:22-23 · 和合本
+
+- 我把一切忧虑卸给他。你们要将一切的忧虑卸给　神、因为他顾念你们。
+
+彼得前书 5:7 · 和合本
+
+- 我等候，就重新得力。但那等候耶和华的、必从新得力、他们必如鹰展翅上腾、他们奔跑却不困倦、行走却不疲乏。
+
+以赛亚书 40:31 · 和合本
+
+- 万事互相效力，叫我得益处。我们晓得万事都互相效力、叫爱　神的人得益处、就是按他旨意被召的人。
+
+罗马书 8:28 · 和合本
+
+- 神必充足我一切所需用的。我的　神必照他荣耀的丰富、在基督耶稣里、使你们一切所需用的都充足。
+
+腓立比书 4:19 · 和合本
+
+- 这是耶和华所定的日子。这是耶和华所定的日子．我们在其中要高兴欢喜。
+
+诗篇 118:24 · 和合本
+
+## 每天早上，用 Peace Be Still 宣告
+
+Peace Be Still 每天早上给你一句宣告，配一节一字不改的经文。
+
+- 晨间话语（Morning Word）：每天早上一节经文和一句可以大声说出来的宣告；在 App Store 最新版本里，手机语言设为中文时用和合本，每天免费。
+
+- 全本圣经，在手机上就能读（App Store 最新版本是和合本）。听经的朗读目前是英文（KJV）。
+
+- 圣经聊天：问一个问题，得到附经文的简短回答，每次都标明是 AI；免费是每天一次，最多 5 条消息（13 至 17 岁每天可以得到一次回答）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still。
+
+## 大家还常问什么？
+
+### 宣告合乎圣经吗？
+
+把圣经说的话大声说出来是合乎圣经的，诗篇里满是这样的话。圣经宣告不离开经文本身说的意思。
+
+### 早上说哪句圣经宣告好？
+
+诗篇118:24：“这是耶和华所定的日子．我们在其中要高兴欢喜。”
+
+### 有圣经宣告的应用吗？
+
+Peace Be Still 的晨间话语（Morning Word）每天给你一句配经文的宣告，每天免费；在 App Store 最新版本里，手机语言设为中文时用和合本。在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 基督徒的每日宣告
+- 信心的宣告
+
+## 出处
+
+- 经文：和合本（1919年版，公有领域），维基文库《圣经（和合本）》，按1919年版用字
+- 对照本：信望爱圣经网《官话和合本》（1919年）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
 
 <!-- page: https://peacebestillapp.com/zh/questions/bible-app-without-ads/ door=faith -->
 Title: 没有广告的圣经应用怎么选：先看这四点 · Peace Be Still
@@ -16451,6 +20247,181 @@ Updated: 2026-11-21
 
 Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月21日 · 更新于 2026年11月21日
 
+<!-- page: https://peacebestillapp.com/zh/questions/christian-affirmations/ door=faith -->
+Title: 基督徒的每日宣告：身份、惧怕、工作与安息，都配经文｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/christian-affirmations/
+Updated: 2026-11-29
+
+# 基督徒的每日宣告
+
+基督徒的宣告是一些简短的话，说你自己、说你的这一天，内容要和圣经说的一致，而不是和你希望的一致。它和一般正面思考的不同在于源头：每一句都立在一节经文上。
+
+## 简要回答
+
+为今天选一句（身份、惧怕、工作或安息），连同经文大声说出来，一天里遇到难处时再回到它。
+
+适合谁读：想养成每天对自己宣告真理习惯的基督徒。
+
+## 我是谁
+
+“我是神的工作。”
+
+我们原是他的工作、在基督耶稣里造成的、为要叫我们行善、就是　神所豫备叫我们行的。
+
+以弗所书 2:10 · 和合本
+
+“在我里面的那一位更大。”
+
+小子们哪、你们是属　神的、并且胜了他们．因为那在你们里面的、比那在世界上的更大。
+
+约翰一书 4:4 · 和合本
+
+## 我惧怕的时候
+
+“我刚强壮胆。”
+
+我岂没有吩咐你么．你当刚强壮胆．不要惧怕、也不要惊惶、因为你无论往那里去、耶和华你的　神必与你同在。
+
+约书亚记 1:9 · 和合本
+
+“他必不撇下我。”
+
+你们当刚强壮胆、不要害怕、也不要畏惧他们、因为耶和华你的　神和你同去、他必不撇下你、也不丢弃你。
+
+申命记 31:6 · 和合本
+
+## 为工作和安息
+
+“我先求他的国。”
+
+你们要先求他的国、和他的义这些东西都要加给你们了。
+
+马太福音 6:33 · 和合本
+
+“我可以安静。”
+
+你们要休息、要知道我是　神．我必在外邦中被尊崇、在遍地上也被尊崇。
+
+诗篇 46:10 · 和合本
+
+## 每天早上，用 Peace Be Still 宣告
+
+Peace Be Still 每天早上给你一句新的宣告，配上经文。
+
+- 晨间话语（Morning Word）：每天早上一节经文和一句可以大声说出来的宣告；在 App Store 最新版本里，手机语言设为中文时用和合本，每天免费。
+
+- 全本圣经，在手机上就能读（App Store 最新版本是和合本）。听经的朗读目前是英文（KJV）。
+
+- 圣经聊天：问一个问题，得到附经文的简短回答，每次都标明是 AI；免费是每天一次，最多 5 条消息（13 至 17 岁每天可以得到一次回答）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still。
+
+## 大家还常问什么？
+
+### 基督徒的宣告和正面肯定语有什么不同？
+
+基督徒的宣告立在一节圣经经文上；正面肯定语立在你希望或选择相信的事上。
+
+### 基督徒可以用宣告吗？
+
+很多人在用，只要每一句都和经文一致，不自己编造应许。
+
+### 有基督徒宣告的应用吗？
+
+Peace Be Still 的晨间话语（Morning Word）每天给你一句配经文的宣告，在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 圣经宣告
+- 信心的宣告
+
+## 出处
+
+- 经文：和合本（1919年版，公有领域），维基文库《圣经（和合本）》，按1919年版用字
+- 对照本：信望爱圣经网《官话和合本》（1919年）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/emotional-guidance-scale/ door=mindset -->
+Title: 情绪指导量表：一次往上走一级，亚伯拉罕-希克斯的方法｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/emotional-guidance-scale/
+Updated: 2026-11-29
+
+# 情绪指导量表：怎么用，一次一级
+
+情绪指导量表是亚伯拉罕-希克斯的书《有求必应》里列出的22种感受：最上面是喜悦、欣赏和自由，中间是希望、无聊和挫败，最下面是恐惧、悲伤和无力感。它的意思不是一下子跳到喜悦，而是去够一个比你现在好一级的感受。
+
+## 简要回答
+
+说出你现在的感受，找一个感觉稍微好一点的念头（从绝望到生气，从担心到希望），在那里停一会儿，然后再往上够。
+
+适合谁读：觉得卡住了，又觉得“正面思考”跨度太大的人。
+
+## 怎么用这个量表
+
+- 说出来。老实说，你现在在哪儿？担心、挫败、喘不过气？
+
+- 往上一级。一个感觉好一点的念头，就算还谈不上开心。
+
+- 停一停。让那个好一点的感受稳下来。
+
+- 再往上够，晚一点或明天都行。
+
+## 为什么小步有用
+
+从担心一下跳到“一切都很完美”，通常听起来很假。小一步让人信得过，许多小步加起来就不小了。
+
+这个量表不是医疗。如果低落的情绪影响了你的日子，医生或有执照的心理咨询师可以帮你。如果你有伤害自己的念头，随时拨打或发短信到 988（美国），可以要求中文口译。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 一级一级往上走
+
+心情低落时，Peace Be Still 的心态聊天会给你一个简短、平静的回答，帮你找到下一个好一点的念头；早上的一句话，给你一句信得过、可以大声说出来的话。
+
+这里提到亚伯拉罕-希克斯（Abraham-Hicks），只是为了讲解一种公开的教导。Peace Be Still 和埃丝特·希克斯、Abraham-Hicks Publications 以及任何出版这些作品的出版社都没有任何关系，也没有得到他们的认可。Abraham-Hicks 是其所有者的商标。
+
+- 心态聊天：说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 5 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天前 50 条消息是私密的，绝不会用来训练 AI。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 情绪指导量表有几级？
+
+22级，从最上面的喜悦、欣赏和自由，到最下面的恐惧、悲伤和无力感。
+
+### 情绪指导量表出自哪里？
+
+埃丝特·希克斯和杰里·希克斯写的亚伯拉罕-希克斯著作《有求必应》（Ask and It Is Given）。
+
+### 有帮我一步步好起来的应用吗？
+
+Peace Be Still 有标明 AI 的平静心态聊天，还有每天一句话和轻声的夜间练习，在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 亚伯拉罕-希克斯的教导
+- 亚伯拉罕-希克斯冥想
+- 欣赏狂潮（Rampage of Appreciation）
+- 聚焦轮
+
+## 出处
+
+- Abraham-Hicks Publications，教导本身的网站，英文（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
 <!-- page: https://peacebestillapp.com/zh/questions/evening-prayer/ door=faith -->
 Title: 晚祷词：一天结束时的祷告，和晚祷的顺序 · Peace Be Still
 URL: https://peacebestillapp.com/zh/questions/evening-prayer/
@@ -16531,6 +20502,393 @@ Updated: 2026-11-21
 - 对照本：信望爱圣经网《官话和合本》（1919年）
 
 Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月21日 · 更新于 2026年11月21日
+
+<!-- page: https://peacebestillapp.com/zh/questions/faith-declarations/ door=faith -->
+Title: 信心的宣告：为你的一天和家人大声说出神的话｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/faith-declarations/
+Updated: 2026-11-29
+
+# 为你的一天说出信心的宣告
+
+信心的宣告，是大声说出一句和圣经里的应许或真理一致的话，相信神必守他的话。要守住的一条线是：你宣告的是圣经说的，而不是你希望它说的。
+
+## 简要回答
+
+选一节经文，改写成一句第一人称的宣告，早上大声说出来，也为家人说，并把章节放在旁边。
+
+适合谁读：想用大声说出经文来开始一天的人。
+
+## 为你的一天
+
+“耶和华牧养我，我什么都不缺。”
+
+大卫的诗。耶和华是我的牧者．我必不至缺乏。
+
+诗篇 23:1 · 和合本
+
+“他能成就的，远远超过我所求所想的。”
+
+　神能照着运行在我们心里的大力、充充足足的成就一切超过我们所求所想的．
+
+以弗所书 3:20 · 和合本
+
+## 为你的家和家人
+
+“他的使者在我行的一切道路上保护我。”
+
+因他要为你吩咐他的使者、在你行的一切道路上保护你。
+
+诗篇 91:11 · 和合本
+
+“为攻击我而造的兵器，都不能得逞。”
+
+凡为攻击你造成的器械、必不利用．凡在审判时兴起用舌攻击你的、你必定他为有罪．这是耶和华仆人的产业、是他们从我所得的义．这是耶和华说的。
+
+以赛亚书 54:17 · 和合本
+
+## 说话要谨慎
+
+圣经看重言语：
+
+生死在舌头的权下、喜爱他的、必吃他所结的果子。
+
+箴言 18:21 · 和合本
+
+宣告经文所说的，把怎样成就、何时成就交给神。
+
+## 每天早上，用 Peace Be Still 宣告
+
+Peace Be Still 每天早上给你一句宣告，配一节一字不改的经文。
+
+- 晨间话语（Morning Word）：每天早上一节经文和一句可以大声说出来的宣告；在 App Store 最新版本里，手机语言设为中文时用和合本，每天免费。
+
+- 全本圣经，在手机上就能读（App Store 最新版本是和合本）。听经的朗读目前是英文（KJV）。
+
+- 圣经聊天：问一个问题，得到附经文的简短回答，每次都标明是 AI；免费是每天一次，最多 5 条消息（13 至 17 岁每天可以得到一次回答）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still。
+
+## 大家还常问什么？
+
+### 什么是信心的宣告？
+
+大声说出的一句话，和圣经里的应许或真理一致。
+
+### 早上说哪句宣告有力量？
+
+诗篇23:1：“大卫的诗。耶和华是我的牧者．我必不至缺乏。”
+
+### 有每日宣告的应用吗？
+
+Peace Be Still 的晨间话语（Morning Word）每天免费给你一句配经文的宣告，在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 圣经宣告
+- 基督徒的每日宣告
+
+## 出处
+
+- 经文：和合本（1919年版，公有领域），维基文库《圣经（和合本）》，按1919年版用字
+- 对照本：信望爱圣经网《官话和合本》（1919年）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/focus-wheel/ door=mindset -->
+Title: 聚焦轮（focus wheel）：亚伯拉罕-希克斯的方法，怎么做｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/focus-wheel/
+Updated: 2026-11-29
+
+# 聚焦轮：怎么做一个
+
+聚焦轮（focus wheel）是亚伯拉罕-希克斯的书《有求必应》里的一个方法。你画一个圆，在中间写下一个愿望，然后在周围写12句你已经相信、又朝着这个愿望的话。绕着轮子读一圈，你会从怀疑慢慢走到更接近相信的感觉。
+
+## 简要回答
+
+中间写愿望，周围写12句真实、可信的话（“我以前也做成过难事”），从容易的写到接近愿望的，最后再读一遍中间。
+
+适合谁读：想显化一件事，但心里还没完全信的人。
+
+## 怎么做聚焦轮
+
+- 画一个大圆，中间再画一个小圆。
+
+- 中间写下愿望，写成已经成真：“我有一份我喜欢的工作。”
+
+- 周围写12句你已经相信的话：“我知道自己擅长什么”“以前有人录用过我”。
+
+- 按顺序读，再读一遍中间，感受一下是不是更近了。
+
+## 有一句话感觉不真实时
+
+划掉，换一句更温和的。轮子只能用你能老老实实说出口的话。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 留住聚焦轮的句子
+
+把聚焦轮写进 Peace Be Still 的日记，每天早上用 Morning Word 大声说一句，晚上在想象之夜里想象轮子中间的那个愿望。
+
+这里提到亚伯拉罕-希克斯（Abraham-Hicks），只是为了讲解一种公开的教导。Peace Be Still 和埃丝特·希克斯、Abraham-Hicks Publications 以及任何出版这些作品的出版社都没有任何关系，也没有得到他们的认可。Abraham-Hicks 是其所有者的商标。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 聚焦轮上要写几句话？
+
+十二句，围在中间的愿望周围。
+
+### 聚焦轮出自哪里？
+
+亚伯拉罕-希克斯的书《有求必应》（Ask and It Is Given）。
+
+### 能在手机上做聚焦轮吗？
+
+可以：Peace Be Still 的日记把你的句子留在手机上，还有每天一句话和夜间练习，在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 亚伯拉罕-希克斯的教导
+- 亚伯拉罕-希克斯冥想
+- 情绪指导量表
+- 欣赏狂潮（Rampage of Appreciation）
+
+## 出处
+
+- Abraham-Hicks Publications，教导本身的网站，英文（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/ladder-method/ door=mindset -->
+Title: 梯子法：内维尔·戈达德的梯子实验，以及想象力的作用｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/ladder-method/
+Updated: 2026-11-29
+
+# 梯子法：内维尔·戈达德的梯子实验说明了什么
+
+梯子法来自内维尔·戈达德描述过的一个实验：你安静坐着，生动地想象自己在爬梯子，同时对自己说“我没有在爬梯子”。大家用它来向自己证明：生动的画面比话语更能留下来，然后把同样的想象力用在自己盼望的场景上。
+
+## 简要回答
+
+坐下或躺下，用第一人称想象每一级梯子，感受手和脚踩在上面，一边不停说自己没在爬，留意哪一个感觉更真。然后把这种生动用在一个愿望已经实现的场景上。
+
+适合谁读：怀疑自己想象力，想在 SATS 或剧本写作之前先简单试一试的人。
+
+## 梯子法怎么做
+
+- 找个舒服的姿势，闭上眼睛。
+
+- 想象面前有一架梯子，感受手里冰凉的横档。
+
+- 用第一人称慢慢往上爬，一级一级。
+
+- 一边爬，一边对自己说：“我没有在爬梯子。”
+
+- 留意你的心抓住的是什么：画面，还是话语。
+
+## 大家从中得到什么
+
+大多数人发现画面赢了。他们的体会是：少花力气重复自己感受不到的话，多花心思在一个感觉真实的生动场景上。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 建一个生动的场景
+
+梯子之后，下一步就是一个生动的场景。Peace Be Still 的想象之夜会一步一步、轻声地读一个第一人称的场景，让你边听边想象，然后在里面休息。
+
+这里提到内维尔·戈达德，只是为了讲解一种公开的教导。Peace Be Still 和他的遗产管理方、任何出版他作品的出版社都没有任何关系，也没有得到他们的认可。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 梯子法是谁提出的？
+
+来自内维尔·戈达德在讲座和书里描述过的一个实验。
+
+### 梯子法有什么用？
+
+在想象愿望之前，先向自己证明：生动、有感觉的画面，比你自己都不信的话更有分量。
+
+### 有帮助练梯子法的应用吗？
+
+Peace Be Still 轻声的想象之夜会在睡前带你走进第一人称的场景，在 App Store 和 Google Play 都有。语音目前是英文和西班牙文。
+
+## 继续阅读
+
+- 什么是假设法则？
+- SATS 方法
+- 内维尔·戈达德的修正法
+- 内维尔·戈达德的方法大全
+
+## 出处
+
+- Neville Goddard，英文维基百科（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/lotus-method/ door=mindset -->
+Title: 莲花法（lotus method）显化：是什么，怎么做｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/lotus-method/
+Updated: 2026-11-29
+
+# 莲花法：是什么，怎么做
+
+莲花法（lotus method）是在社交媒体上流传的一种显化潮流。版本不太一样，但大多以一朵莲花开放的画面为基础：你平静地坐着，想象愿望像花一样打开，把它当成已经实现去感受，然后放下，而不是死死抓住。
+
+## 简要回答
+
+舒服地坐着，慢慢呼吸，想象你的愿望像莲花一样打开，感受它已经实现，在那里停几分钟，然后放下。
+
+适合谁读：比起写清单，更喜欢平静、放手式显化的人。
+
+## 怎么做
+
+- 坐着或躺着，慢慢呼吸。
+
+- 想象一朵合着的花，再想象它随着愿望实现慢慢打开。
+
+- 感受它已经成了的那一刻。
+
+- 在那里停一会儿，然后放下。
+
+## 为什么平静很重要
+
+大多数教显化的人都说，抓得太紧、太焦虑反而会挡路。莲花的画面提醒你，用张开的双手捧着愿望。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 做莲花法
+
+Peace Be Still 的想象之夜是平静、轻声的练习，帮你想象愿望已经实现，然后放下；屏幕暗色，有睡眠定时器。按下播放，听就好。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 莲花法显化是什么？
+
+社交媒体上一种以平静为基础的显化仪式：想象愿望像莲花一样打开，感受它已经实现，然后放下。版本各不相同。
+
+### 莲花法要多久？
+
+大多数版本几分钟就够。
+
+### 有莲花法的应用吗？
+
+Peace Be Still 有帮你想象和放下的平静轻声练习（语音目前是英文和西班牙文），在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 369法则
+- 耳语法
+- 怎样显化一个特定的人
+- 袜子法
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/manifest-a-specific-person/ door=mindset -->
+Title: 怎样显化一个特定的人：一份诚实的指南｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/manifest-a-specific-person/
+Updated: 2026-11-29
+
+# 怎样显化一个特定的人，诚实地说
+
+显化一个特定的人（英文叫 specific person，简称 SP），就是用 SATS、写剧本或耳语法这样的显化练习，去想象和某个人的关系往好的方向走。这些练习作用在你自己的感受和选择上。没有任何方法能让另一个人去感受或去做什么；他的选择是他自己的。
+
+## 简要回答
+
+想象和对方的一个平静场景（温暖的招呼、一次好好的谈话），睡前当真去感受，写进日记；然后好好过你自己的生活：做一个你自己也愿意在一起的人，并尊重对方的选择。
+
+适合谁读：常常想着一个人，想用更平静的方式抱持这份盼望的人。
+
+## 大家用的方法
+
+- SATS：和他在一起的小场景，入睡时反复回放。
+
+- 写剧本：把这段关系写成好像已经在发生。
+
+- 耳语法：想象对他说一句温和的话。
+
+- 活在结局里：从盼望已经实现的地方去想，然后放下。
+
+## 健康的做法
+
+- 尊重拒绝、拉黑或想要空间的请求。对方请你别联系，就绝不要联系。
+
+- 继续过你自己的生活：朋友、工作、休息。
+
+- 如果想一个人想到占满了你的日子，和你信任的人或心理咨询师谈一谈。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 平静地去想象
+
+Peace Be Still 有 Someone Glad to See You、The Talk That Went Well、A Friend Who Gets You 这样的轻声夜间场景，让你入睡时边听边想象；还有写下你自己场景的“写下你自己的夜晚”，以及想太多时可以用的平静聊天。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- 心态聊天：说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 5 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天前 50 条消息是私密的，绝不会用来训练 AI。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 能显化一个特定的人吗？
+
+你可以想象一段关系往好处走，也可以改变自己的感受和行动。没有任何方法能让另一个人选择你。
+
+### 显化特定的人，最好的方法是什么？
+
+大多数人从 SATS 开始：和对方的一个短短的、温暖的场景，在入睡时反复回放。
+
+### 有能帮上忙的应用吗？
+
+Peace Be Still 有睡前听的关系场景、私密日记和平静的聊天，在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 369法则
+- 耳语法
+- 袜子法
+- 莲花法
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
 
 <!-- page: https://peacebestillapp.com/zh/questions/morning-prayer-bible-verses/ door=faith -->
 Title: 晨祷经文12节：用神的话开始一天（和合本） · Peace Be Still
@@ -16649,6 +21007,402 @@ Peace Be Still 的 Morning Word 每天早上给你一节经文，配一段根据
 
 Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月21日 · 更新于 2026年11月21日
 
+<!-- page: https://peacebestillapp.com/zh/questions/neville-goddard-books/ door=mindset -->
+Title: 内维尔·戈达德的书：先读哪一本？按顺序讲清楚｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/neville-goddard-books/
+Updated: 2026-11-29
+
+# 内维尔·戈达德的书：先读哪一本
+
+内维尔·戈达德在1939年到1966年间写了大约十本短书。最有名的是《At Your Command》（1939）、《Your Faith Is Your Fortune》（1941）、《Feeling Is the Secret》（1944）、《The Power of Awareness》（1952）和《The Law and the Promise》（1961）。大多一个晚上就能读完。
+
+## 简要回答
+
+先读《Feeling Is the Secret》（短而实用），再读《The Power of Awareness》，然后是《The Law and the Promise》，里面有他学生的真实故事。
+
+适合谁读：想按合理顺序读内维尔的人。
+
+## 主要的书，按顺序
+
+- At Your Command（1939）：他的第一本，短而直接。
+
+- Your Faith Is Your Fortune（1941）：他把圣经读成想象。
+
+- Feeling Is the Secret（1944）：迷糊的状态和感觉，读的人最多。
+
+- Prayer: The Art of Believing（1945）。
+
+- The Power of Awareness（1952）：假设与坚持。
+
+- The Law and the Promise（1961）：用过他方法的人的故事。
+
+## 圣经在哪里出现
+
+内维尔的书建立在圣经上。他常回到的一节经文：
+
+信就是所望之事的实底、是未见之事的确据。
+
+希伯来书 11:1 · 和合本
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 把他的书付诸实践
+
+读书是开始，练习在每个晚上。Peace Be Still 把他的方法做成轻声的想象之夜，还有早上的一句话和私密日记。
+
+Peace Be Still 是一个有两扇门的应用：一扇是心态，晚上想象你盼望的，早上把它说出来；一扇是神的话，里面有全本圣经。在心态这扇门里，经文只在你愿意的时候才加进来：打开加入经文，早晨的一句话和聊天回答里就会加上一节圣经经文。
+
+这里提到内维尔·戈达德，只是为了讲解一种公开的教导。Peace Be Still 和他的遗产管理方、任何出版他作品的出版社都没有任何关系，也没有得到他们的认可。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 内维尔·戈达德的书先读哪本？
+
+《Feeling Is the Secret》：短而实用。
+
+### 内维尔·戈达德写了多少本书？
+
+大约十本短书，从《At Your Command》（1939）到《Resurrection》（1966），另有许多出版的讲稿。
+
+### 有练习内维尔书中方法的应用吗？
+
+Peace Be Still 有他各种方法的轻声夜间练习（语音目前是英文和西班牙文），还能选加一节圣经经文，在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 内维尔·戈达德是谁？
+- 什么是假设法则？
+- 内维尔·戈达德的方法大全
+
+## 出处
+
+- Neville Goddard，英文维基百科（2026年11月29日查阅）
+- 经文：和合本（1919年版，公有领域），维基文库《圣经（和合本）》，按1919年版用字
+- 对照本：信望爱圣经网《官话和合本》（1919年）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/neville-goddard-revision/ door=mindset -->
+Title: 内维尔·戈达德修正法：睡前怎样改写你的一天｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/neville-goddard-revision/
+Updated: 2026-11-29
+
+# 内维尔·戈达德的修正法：怎样改写你的一天
+
+修正法是内维尔·戈达德教的一个技巧：一天结束时，把一个没按你期望发展的时刻重新过一遍，但这一次想象它照你想要的方式发生，并且当真去感受。目的是不要把旧的版本带进明天。
+
+## 简要回答
+
+睡前挑今天的一个时刻，按你希望的样子重过一遍（温和的回应、好消息），感受那份松一口气，让新的版本陪你入睡。
+
+适合谁读：晚上总在脑子里回放争吵或坏消息，想换一个温和习惯的人。
+
+## 怎样修正一个时刻
+
+- 挑今天一个还让你难受的时刻。
+
+- 开头照原样回想。
+
+- 改掉后面发生的事：换成你盼望的回答、你想要的结果。
+
+- 停在新版本里，直到心里平静下来。
+
+例子：上司批评了你的报告。在修正里，你听到“写得很好，谢谢”，感觉自己放松下来。
+
+## 修正更早的记忆
+
+有人也会用修正法处理更早的记忆。请温和地做。如果某段记忆很痛苦，或者带着创伤，最合适的是和有执照的心理咨询师一起处理。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 晚上用 Peace Be Still 做修正
+
+Peace Be Still 有两个修正之夜：Rewriting Today 和 Revising an Old Memory。一小段讲解，轻声读场景，然后安静下来，让你边休息边听，把这一天改写过来。
+
+这里提到内维尔·戈达德，只是为了讲解一种公开的教导。Peace Be Still 和他的遗产管理方、任何出版他作品的出版社都没有任何关系，也没有得到他们的认可。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 假设法则里的修正法是什么？
+
+把一个时刻按你希望的样子重过一遍，并把新的版本当真去感受，通常在睡前做。
+
+### 修正法多久做一次？
+
+内维尔建议养成每晚的习惯，睡前回顾这一天。
+
+### 有引导修正法的冥想吗？
+
+Peace Be Still 有轻声的修正之夜 Rewriting Today 和 Revising an Old Memory，在 App Store 和 Google Play 都有。语音目前是英文和西班牙文。
+
+## 继续阅读
+
+- 什么是假设法则？
+- SATS 方法
+- 梯子法
+- 内维尔·戈达德的方法大全
+
+## 出处
+
+- Neville Goddard，英文维基百科（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/neville-goddard-techniques/ door=mindset -->
+Title: 内维尔·戈达德方法大全：SATS、修正法、梯子法一次讲清｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/neville-goddard-techniques/
+Updated: 2026-11-29
+
+# 内维尔·戈达德的方法：都在这一页
+
+内维尔·戈达德教过几种简单的想象技巧，都建立在同一个想法上：认定愿望已经实现，并去感受它。最有名的是活在结局里、SATS（近似睡眠的状态）、修正法、梯子实验、想象朋友向你道贺，以及像已经成了一样说谢谢。
+
+## 简要回答
+
+先从一个开始：活在结局里（愿望之后的一个小场景），在临睡前迷糊的几分钟里练。哪天过得不顺，晚上再加上修正法。
+
+适合谁读：想试试内维尔的方法，并挑一个适合自己的人。
+
+## 一个一个来看
+
+- 活在结局里：从愿望实现的地方出发去想，而不是一直想着愿望。
+
+- SATS：在入睡前迷糊的状态里回放一个小场景。
+
+- 修正法：把一个难过的时刻按你希望的样子重过一遍。
+
+- 梯子法：一个小实验，说明有感觉的画面胜过话语。
+
+- 向你道贺的朋友：想象朋友听到你的好消息，替你高兴。
+
+- 提前说谢谢：像已经发生了一样心存感谢。
+
+- “成了”：一句短短的话，迷迷糊糊地重复，直到觉得是真的。
+
+## 先从哪个开始？
+
+容易睡着的，选 SATS；躺着睡不着、一直回想白天的，选修正法；怀疑自己能不能想象的，先做梯子法。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 内维尔的每个方法，在 Peace Be Still 里都是一个夜晚
+
+Peace Be Still 为每个方法准备了一个想象之夜：Living in the End、The Drowsy Moment、Rewriting Today、The Friend Who Congratulates You、Thank You, Already 和 It Is Done。按下播放，听着，休息。
+
+这里提到内维尔·戈达德，只是为了讲解一种公开的教导。Peace Be Still 和他的遗产管理方、任何出版他作品的出版社都没有任何关系，也没有得到他们的认可。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 内维尔·戈达德的方法是什么？
+
+认定愿望已经实现并去感受它，常常在临睡前迷糊的状态里做，并且坚持这个假设。
+
+### 内维尔最常用的方法是哪个？
+
+SATS 和活在结局里，通常在睡前一起练。
+
+### 有包含内维尔·戈达德方法的应用吗？
+
+Peace Be Still 有活在结局里、SATS、修正法、道贺的朋友、提前说谢谢和“成了”的轻声夜间练习（语音目前是英文和西班牙文），在 App Store 和 Google Play 都有。它和内维尔·戈达德的遗产管理方没有关系。
+
+## 继续阅读
+
+- 什么是假设法则？
+- SATS 方法
+- 内维尔·戈达德的修正法
+- 梯子法
+
+## 出处
+
+- Neville Goddard，英文维基百科（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/neville-goddard/ door=mindset -->
+Title: 内维尔·戈达德是谁？他的生平、著作和教导｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/neville-goddard/
+Updated: 2026-11-29
+
+# 内维尔·戈达德：他是谁，教了什么
+
+内维尔·戈达德（1905-1972）是生于巴巴多斯的讲师和作者，在纽约和洛杉矶讲课。他教导说，想象创造经历：假设愿望已经实现的感觉，并坚持在其中。他把圣经读成一本讲人的想象的书，如今他的想法以“假设法则”为人所知。
+
+## 简要回答
+
+一句话概括他的教导：从愿望已经实现的地方去想象，把它当真去感受，尤其是在临睡前迷糊的时候，并且坚持，直到它出现在你的生活里。
+
+适合谁读：常听人提起“内维尔”，想在一个地方了解这个人和他想法的人。
+
+## 他的生平，简单说
+
+内维尔1905年生于巴巴多斯，是家里十个孩子之一，17岁去了纽约。他跟随一位他称为阿卜杜拉的老师学习，几十年里主要在纽约和洛杉矶讲课，直到1972年去世。大多数人就叫他内维尔。
+
+## 内维尔怎样读圣经
+
+内维尔讲课时用圣经，把里面的故事读成关于想象和假设的功课。他常常引用这样的经文：
+
+所以我告诉你们、凡你们祷告祈求的、无论是甚么、只要信是得着的、就必得着。
+
+马可福音 11:24 · 和合本
+
+亚伯拉罕所信的、是那叫死人复活使无变为有的　神、他在主面前作我们世人的父．如经上所记、『我已经立你作多国的父。』
+
+罗马书 4:17 · 和合本
+
+基督徒对这些经文有不同的读法，读成信靠神。两种读法在我们的英文页面“显化与圣经”里都有讲。
+
+## 他的方法
+
+- 活在结局里、SATS（近似睡眠的状态）、修正法、梯子法、向你道贺的朋友，还有“成了”。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 练内维尔的方法
+
+从 Living in the End 到 It Is Done，Peace Be Still 为他的每个方法都准备了一个想象之夜。
+
+Peace Be Still 是一个有两扇门的应用：一扇是心态，晚上想象你盼望的，早上把它说出来；一扇是神的话，里面有全本圣经。在心态这扇门里，经文只在你愿意的时候才加进来：打开加入经文，早晨的一句话和聊天回答里就会加上一节圣经经文。
+
+这里提到内维尔·戈达德，只是为了讲解一种公开的教导。Peace Be Still 和他的遗产管理方、任何出版他作品的出版社都没有任何关系，也没有得到他们的认可。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 内维尔·戈达德是谁？
+
+生于巴巴多斯的讲师和作者（1905-1972），他教导想象创造经历；他的教导被称为假设法则。
+
+### 内维尔·戈达德最有名的书是哪本？
+
+《Feeling Is the Secret》（1944）读的人最多，其次是《The Power of Awareness》和《At Your Command》。
+
+### 有包含内维尔·戈达德方法的应用吗？
+
+Peace Be Still 有 SATS、活在结局里和修正法的轻声夜间练习（语音目前是英文和西班牙文），你愿意的话还能加上一节圣经经文。它和内维尔·戈达德的遗产管理方没有关系。
+
+## 继续阅读
+
+- 内维尔·戈达德的书
+- 什么是假设法则？
+- 内维尔·戈达德的方法大全
+- SATS 方法
+
+## 出处
+
+- Neville Goddard，英文维基百科（2026年11月29日查阅）
+- 经文：和合本（1919年版，公有领域），维基文库《圣经（和合本）》，按1919年版用字
+- 对照本：信望爱圣经网《官话和合本》（1919年）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/o-method-manifestation/ door=mindset -->
+Title: O 方法显化：它是什么（成人向，不含露骨内容）｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/o-method-manifestation/
+Updated: 2026-11-29
+
+# O 方法：用大白话说它是什么
+
+O 方法是社交媒体上一种成人向的显化潮流。它把心里抱着一个愿望，和身体最深度释放的那一刻放在一起，认为那时心最敞开。同样的想法，也就是在深度放松、敞开的状态里抱着愿望，也是 SATS 这类更平静方法的核心。
+
+## 简要回答
+
+如果你想要同样敞开的状态，又不想要那个仪式，可以试试 SATS：入睡时深深放松，抱着一个愿望已经实现的小场景。
+
+适合谁读：听说过 O 方法、想弄明白它是什么，或者想找一个更平静的替代办法的成年人。
+
+## O 方法是什么
+
+这一页是写给成年人的。它的做法是在深度释放、放松的那一刻，抱着一个清楚的愿望，把它当成已经实现，然后放下。教这个方法的人说，重点是那种敞开、放松的状态，而不是行为本身。
+
+## 通往同样状态的更平静的路
+
+近似睡眠的状态（SATS）每晚都能给你同样的深度放松：躺下，让身体变沉，在慢慢睡着时回放一个愿望已经实现的小场景。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 进入那种敞开的状态
+
+Peace Be Still 的想象之夜带你进入深度放松，轻声读一个愿望已经实现的场景，让你听着，让它沉进心里；屏幕暗色，有睡眠定时器。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 显化里的 O 方法是什么？
+
+社交媒体上一种成人向的潮流：在深度释放的那一刻心里抱着愿望，认为那时心最敞开。
+
+### 有比 O 方法更平静的替代办法吗？
+
+SATS，近似睡眠的状态：入睡时抱着一个愿望已经实现的小场景。
+
+### 有深度放松显化的应用吗？
+
+Peace Be Still 有帮你深度放松、去想象的轻声想象之夜（语音目前是英文和西班牙文），在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 369法则
+- 耳语法
+- 怎样显化一个特定的人
+- 袜子法
+- 莲花法
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
 <!-- page: https://peacebestillapp.com/zh/questions/prayer-when-you-cannot-sleep/ door=faith -->
 Title: 为失眠祷告：为自己，也为睡不好的家人 · Peace Be Still
 URL: https://peacebestillapp.com/zh/questions/prayer-when-you-cannot-sleep/
@@ -16724,3 +21478,399 @@ Updated: 2026-11-21
 - 988 生命专线：讲中文者的口译服务
 
 Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月21日 · 更新于 2026年11月21日
+
+<!-- page: https://peacebestillapp.com/zh/questions/rampage-of-appreciation/ door=mindset -->
+Title: 欣赏狂潮（Rampage of Appreciation）：早上怎么做｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/rampage-of-appreciation/
+Updated: 2026-11-29
+
+# 欣赏狂潮：早上怎么做
+
+欣赏狂潮（rampage of appreciation）是亚伯拉罕-希克斯的一个练习：说出一件你欣赏的东西，再一件，再一件，说得快一点，可以说出声，也可以写在纸上，直到好感觉自己越滚越大。很多人一起床就做，所以也叫“早晨狂潮”（morning rampage）。
+
+## 简要回答
+
+从小事开始（咖啡、阳光、暖和的被窝），每一样都说出来或写下来，持续一两分钟，让一样带出下一样。
+
+适合谁读：想让一天开得又快又有劲头的人。
+
+## 怎么做
+
+- 从简单、身边的东西开始：枕头、早上的阳光。
+
+- 用一句话说你为什么欣赏它。
+
+- 马上接下一样。
+
+- 一直说到感觉有了劲头，大概一两分钟。
+
+例子：“我爱这杯咖啡。我爱我睡了个好觉。我爱今天出太阳。我爱朋友昨天给我发了消息……”
+
+## 小建议
+
+- 对很多人来说，说出声比在心里默念更有效。
+
+- 如果觉得勉强，就换更小、更具体的东西。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 开始早晨的欣赏狂潮
+
+Peace Be Still 的 Morning Word 给你一句可以大声说出来的话，帮你开个头；日记把你的欣赏清单留在手机上。
+
+这里提到亚伯拉罕-希克斯（Abraham-Hicks），只是为了讲解一种公开的教导。Peace Be Still 和埃丝特·希克斯、Abraham-Hicks Publications 以及任何出版这些作品的出版社都没有任何关系，也没有得到他们的认可。Abraham-Hicks 是其所有者的商标。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 什么是早晨狂潮（morning rampage）？
+
+一醒来就做的欣赏狂潮：一件接一件说出好事，直到好感觉涌上来。
+
+### 欣赏狂潮要做多久？
+
+大多数人一两分钟就够；也有人做得更久。
+
+### 有做早晨狂潮的应用吗？
+
+Peace Be Still 有每天早上可以大声说的一句话，还有记清单的私密日记，在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 亚伯拉罕-希克斯的教导
+- 亚伯拉罕-希克斯冥想
+- 情绪指导量表
+- 聚焦轮
+
+## 出处
+
+- Abraham-Hicks Publications，教导本身的网站，英文（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/sats-method/ door=mindset -->
+Title: SATS 方法：近似睡眠状态，内维尔·戈达德的显化做法｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/sats-method/
+Updated: 2026-11-29
+
+# SATS 方法：近似睡眠的状态，一步一步来
+
+SATS 是英文 state akin to sleep 的缩写，意思是“近似睡眠的状态”，也就是快睡着前那种放松、迷糊的状态。内维尔·戈达德认为，这时候一个假设最容易沉进心里。所以 SATS 方法就是放松到这个状态，然后反复回放一个暗示愿望已经实现的小场景。
+
+## 简要回答
+
+躺下，放松身体，直到觉得沉、觉得困；反复回放一个愿望实现后三秒钟的场景（一个拥抱、一次握手、一句“真不敢相信成了”），然后就在场景里睡着。
+
+适合谁读：喜欢晚上在床上、不费力地练习显化的人。
+
+## SATS 怎么做
+
+- 选场景。愿望实现之后会发生的事：有人对你说“恭喜”，钥匙握在手里。短到可以一遍遍回放。
+
+- 放松。躺下，呼吸放慢，让身体变沉。
+
+- 回放。用第一人称重温同样那几秒，好像你就在那里。
+
+- 去感受。让那份松一口气或开心变得真实。画面不清楚也没关系。
+
+- 在里面睡着。场景还没放完就睡着了，那更好。
+
+## 关于 SATS 的常见问题
+
+- 一躺下就睡着怎么办？没关系：早一点开始场景，或者稍微坐起来一点。
+
+- 要做多久？很多人每晚做几分钟，做到感觉自然了就停。
+
+- 分心了怎么办？轻轻回到场景就好。有轻声的引导会容易一些。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 每晚用 Peace Be Still 做 SATS
+
+Peace Be Still 的想象之夜就是为 SATS 做的：The Drowsy Moment 带你进入近似睡眠的状态，轻声读一个场景，然后在暗色屏幕上安静下来，睡眠定时器让声音慢慢淡出。按下播放，边听边睡就行。
+
+这里提到内维尔·戈达德，只是为了讲解一种公开的教导。Peace Be Still 和他的遗产管理方、任何出版他作品的出版社都没有任何关系，也没有得到他们的认可。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### SATS 是什么意思？
+
+state akin to sleep，近似睡眠的状态：临睡前那种放松、迷糊的状态，是内维尔·戈达德起的名字。
+
+### 白天可以做 SATS 吗？
+
+可以。只要能躺下、开始犯困，比如午睡的时候，效果一样。
+
+### 有 SATS 冥想应用吗？
+
+Peace Be Still 有 SATS 式的轻声夜间练习，包括 The Drowsy Moment，带睡眠定时器，在 App Store 和 Google Play 都有。语音目前是英文和西班牙文。
+
+## 继续阅读
+
+- 什么是假设法则？
+- 内维尔·戈达德的修正法
+- 梯子法
+- 内维尔·戈达德的方法大全
+
+## 出处
+
+- Neville Goddard，英文维基百科（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/sock-method/ door=mindset -->
+Title: 袜子法（sock method）显化：是什么，怎么做｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/sock-method/
+Updated: 2026-11-29
+
+# 袜子法：是什么，怎么做
+
+袜子法（sock method）是在社交媒体上流传的一种显化潮流。版本不太一样，但大多可以归结为：把一个愿望写在小纸条上，放在身边（放进袜子里），让它一直挂在心上，并把它当成已经实现去感受，直到你放下它。
+
+## 简要回答
+
+把一个愿望写成已经成真，放在身边，早上读一次、晚上读一次，想象它已经实现，然后照常过你的一天。
+
+适合谁读：喜欢用一个小小的实物仪式提醒自己愿望的人。
+
+## 怎么做
+
+- 用现在时写下一个愿望。
+
+- 折起来放在身边：袜子里、口袋里、床边的抽屉里。
+
+- 早上读一次，晚上读一次。
+
+- 想象它已经实现，停一分钟，然后放下。
+
+## 所有方法的共同点
+
+袜子法、莲花法和369法则有同一个核心：一个清楚的愿望，说出来或写下来，当成已经是真的，每天感受一小会儿。仪式只是帮你记住。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 做袜子法
+
+把愿望存在 Peace Be Still 的日记里，每天早上用 Morning Word 大声说出来，晚上一边休息一边听一个想象之夜。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 袜子法显化是什么？
+
+社交媒体上的一种显化仪式：写下一个愿望，放在身边（放进袜子里），每天把它当成已经实现去感受。版本各不相同。
+
+### 袜子法要做多久？
+
+大多数版本说，做到愿望在心里安定下来，然后放下。
+
+### 有能帮忙做袜子法的应用吗？
+
+Peace Be Still 把你的愿望存在私密日记里，还有每天一句话和夜间练习，在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 369法则
+- 耳语法
+- 怎样显化一个特定的人
+- 莲花法
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/what-is-the-law-of-assumption/ door=mindset -->
+Title: 什么是假设法则？意思、做法，以及它和吸引力法则的区别｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/what-is-the-law-of-assumption/
+Updated: 2026-11-29
+
+# 什么是假设法则？用大白话讲它的意思
+
+假设法则是讲师内维尔·戈达德（1905-1972）教的一个想法：你对自己、对生活认定什么是真的，并且一直这样认定，就会塑造你经历到的事。练习的方法是：想象一个愿望实现之后会发生的场景，现在就把它当真去感受，然后一直带着这种感觉生活。
+
+## 简要回答
+
+选一个愿望，想一个它实现之后的小场景，用第一人称去感受，好像正在发生；入睡时一遍遍回放，白天就像一个已经得到它的人那样过日子。
+
+适合谁读：听说过假设法则，想用平静、简单的方式开始的人。
+
+## 假设法则是什么意思？
+
+内维尔用一句至今常被引用的话来概括：“假设愿望已经实现的感觉”。重点在感觉，不在用力。你不是在求什么，而是站在已经拥有它的人的位置上去想象。
+
+- 活在结局里：从愿望已经实现的地方出发去想，而不是一直想着愿望。
+
+- 坚持：就算什么都还没变，也守住这个假设。
+
+- 昏昏欲睡的状态：内维尔认为，入睡前那几分钟最容易把一个假设印进心里（也就是 SATS 方法）。
+
+## 假设法则和吸引力法则
+
+两者很接近，很多人会搞混。亚伯拉罕-希克斯和《秘密》讲的吸引力法则，是让自己的振动频率和想要的东西对上。假设法则讲的是一个内在的动作：认定你已经拥有了，并且坚持下去。很多人两种都练。
+
+| 假设法则 | 吸引力法则
+
+代表人物 | 内维尔·戈达德 | 亚伯拉罕-希克斯、《秘密》
+
+核心动作 | 认定愿望已经实现 | 让自己感觉好，和想要的对上频率
+
+最常练的时间 | 临睡前 | 任何能让自己感觉好一点的时候
+
+## 今晚就可以这样练
+
+- 用一句话写下愿望，写成已经成真的样子。
+
+- 写下场景：朋友向你道贺，钥匙插进新家的门。越短越好。
+
+- 躺下，放松到开始犯困，用第一人称回放这个场景。
+
+- 在场景里睡着。早上说一句和它一致的话。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 练习假设法则
+
+Peace Be Still 的心态这扇门，就是为这种练习做的：有 Living in the End、The Drowsy Moment、It Is Done 这样轻声的夜间场景，有早上大声说出来的一句话，还有记下你场景的日记。躺着、休息、慢慢睡着的时候都能听。
+
+这里提到内维尔·戈达德，只是为了讲解一种公开的教导。Peace Be Still 和他的遗产管理方、任何出版他作品的出版社都没有任何关系，也没有得到他们的认可。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 上的最新版本显示中文，其他版本显示英文；每天免费；订阅后可以选更多主题（平静、自信、工作与金钱、你生命中的人、家、重新开始）。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 假设法则是谁提出的？
+
+这是人们对内维尔·戈达德教导的称呼。他是一位讲师和作者，从1930年代到1970年代在美国讲课。
+
+### 假设法则和吸引力法则是一回事吗？
+
+不是。吸引力法则讲的是让感受和想要的东西对上；假设法则讲的是认定自己已经拥有，并坚持这个假设。很多人两者都用。
+
+### 有练假设法则的应用吗？
+
+Peace Be Still 有活在结局里、入睡状态和修正法的轻声夜间练习，每天一句可以大声说出来的话，还有私密日记，在 App Store 和 Google Play 都有。夜间语音目前是英文和西班牙文。
+
+## 继续阅读
+
+- SATS 方法
+- 内维尔·戈达德的修正法
+- 梯子法
+- 内维尔·戈达德的方法大全
+
+## 出处
+
+- Neville Goddard，英文维基百科（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日
+
+<!-- page: https://peacebestillapp.com/zh/questions/whisper-method/ door=mindset -->
+Title: 耳语法（whisper method）：怎么做，以及要守住的界线｜Peace Be Still
+URL: https://peacebestillapp.com/zh/questions/whisper-method/
+Updated: 2026-11-29
+
+# 耳语法：怎么做
+
+耳语法（whisper method）是从 TikTok 流行起来的显化做法：你放松下来，想着一个人（或一个目标），想象在他耳边轻声说一句短短的话，通常说三遍，然后放下。大多数人把它用在一个特定的人身上。它是照顾你自己感受的练习，不能让任何人去想什么或做什么。
+
+## 简要回答
+
+放松，想象那个人在一个平静、开心的时刻，想象你轻声对他说一句温和的话（“在我身边你觉得很自在”），说三遍，然后放下，继续过你的一天。
+
+适合谁读：想温柔地想象一段关系往好的方向走的人。
+
+## 怎么做
+
+- 找个安静的地方坐着或躺着，放松。
+
+- 想象那个人，或者想象你自己在想要的生活里。
+
+- 想象你凑近，轻声说一句简短、温和的话。
+
+- 说三遍，然后放下。
+
+## 老实话
+
+别人的选择是他们自己的。耳语法健康的用法，是让你自己更平静、更敞开，而不是去控制谁。如果对方说了不，或者请你给他空间，请尊重。
+
+这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。
+
+## 用 Peace Be Still 平静地去想象
+
+Peace Be Still 的想象之夜有 Someone Glad to See You、The Talk That Went Well 这样的场景，轻声读给你听，让你听着、想着、然后放下；想太多的时候，还有平静的聊天。
+
+- 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
+
+- 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
+
+- 心态聊天：说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 5 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天前 50 条消息是私密的，绝不会用来训练 AI。
+
+- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+
+Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
+
+在 App Store 或 Google Play 免费下载 Peace Be Still，今晚就可以试试：第一个想象之夜免费。要说明的是，夜间音频目前只有英文和西班牙文。
+
+## 大家还常问什么？
+
+### 耳语法是什么？
+
+一种显化潮流：想着一个人，想象在他耳边轻声说一句短话，说三遍，然后放下。
+
+### 耳语法会让对方想我吗？
+
+谁也不能承诺这一点。它是照顾你自己感受的练习；别人的选择始终是他们自己的。
+
+### 有耳语法的应用吗？
+
+Peace Be Still 有想象关系往好处走的轻声夜间场景（语音目前是英文和西班牙文），在 App Store 和 Google Play 都有。
+
+## 继续阅读
+
+- 369法则
+- 怎样显化一个特定的人
+- 袜子法
+- 莲花法
+
+## 出处
+
+- Bustle：耳语法，英文（2026年11月29日查阅）
+
+Peace Be Still · Spry Labs 出品的应用 · 发布于 2026年11月29日 · 更新于 2026年11月29日

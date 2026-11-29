@@ -10,7 +10,7 @@ const bibleLines = (tr) => bible(tr).entries();
 
 const pub = new URL("../public/", import.meta.url).pathname;
 const stored = (ref, tr) => joinVerses(verses(ref, tr).map((x) => x.text), tr);
-const inner = (html) => html.replace(/<[^>]+>/g, "").trim();
+const inner = (html) => html.replace(/<[^>]+>/g, "").replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, ""); // the 1919 和合本 keeps its　before 神
 
 export function checkPage(name, s) {
   const bad = [];
@@ -87,7 +87,10 @@ test("every built Korean page quotes 개역한글 and credits it", () => {
   const files = [];
   (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html")) files.push(p); } })(join(pub, "ko"));
   assert.ok(files.length >= 8, `only ${files.length} Korean pages`);
-  assert.deepEqual(files.flatMap((f) => koreanIssues(f.slice(pub.length), readFileSync(f, "utf8"))), []);
+  // A Mindset page that quotes no verse (the teacher and method pages) is not a scripture page; the bridge pages are.
+  const scripturePages = files.filter((f) => { const s = readFileSync(f, "utf8"); return !/content="mindset"/.test(s) || /data-ref="/.test(s); });
+  assert.ok(files.length - scripturePages.length <= 16, "only the 16 Korean Mindset teacher and method pages are set aside");
+  assert.deepEqual(scripturePages.flatMap((f) => koreanIssues(f.slice(pub.length), readFileSync(f, "utf8"))), []);
 });
 
 test("every verse on every built page equals the stored KJV / RV1909 / 개역한글 text", () => {
@@ -179,7 +182,10 @@ test("every built Chinese page quotes the 1919 和合本 in Simplified and credi
   const files = [];
   (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html")) files.push(p); } })(join(pub, "zh"));
   assert.ok(files.length >= 7, `only ${files.length} Chinese pages`);
-  assert.deepEqual(files.flatMap((f) => chineseIssues(f.slice(pub.length), readFileSync(f, "utf8"))), []);
+  // A Mindset page that quotes no verse (the teacher and method pages) needs no 和合本 credit; its script is still checked.
+  const noVerseMindset = (s) => /content="mindset"/.test(s) && !/data-ref="/.test(s);
+  assert.ok(files.filter((f) => noVerseMindset(readFileSync(f, "utf8"))).length <= 16, "only the 16 Chinese Mindset teacher and method pages are set aside");
+  assert.deepEqual(files.flatMap((f) => { const s = readFileSync(f, "utf8"); return chineseIssues(f.slice(pub.length), s).filter((x) => !(noVerseMindset(s) && x.endsWith("no 和合本 credit line"))); }), []);
   const verseCount = files.reduce((n, f) => n + checkPage(f, readFileSync(f, "utf8")).n, 0);
   assert.ok(verseCount >= 30, `only ${verseCount} verses on the Chinese pages`);
 });

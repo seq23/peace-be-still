@@ -30,8 +30,8 @@ const ZQ = {
 };
 const ALL_Q = Object.values(ZQ);
 export const CUV_CREDIT = "和合本（1919年版，公有领域）";
-const CUV_SRC = [`经文：${CUV_CREDIT}，维基文库《圣经（和合本）》，按1919年版用字`, "https://zh.wikisource.org/wiki/%E8%81%96%E7%B6%93_(%E5%92%8C%E5%90%88%E6%9C%AC)"];
-const CUV_SRC2 = ["对照本：信望爱圣经网《官话和合本》（1919年）", "https://bible.fhl.net/"];
+export const CUV_SRC = [`经文：${CUV_CREDIT}，维基文库《圣经（和合本）》，按1919年版用字`, "https://zh.wikisource.org/wiki/%E8%81%96%E7%B6%93_(%E5%92%8C%E5%90%88%E6%9C%AC)"];
+export const CUV_SRC2 = ["对照本：信望爱圣经网《官话和合本》（1919年）", "https://bible.fhl.net/"];
 const LIFELINE_SRC = ["988 生命专线：讲中文者的口译服务", "https://988lifeline.org/interpretation-services/chinese-simplified/"];
 const BASE_ZH = { ...D, lang: "zh-Hans", door: "faith", group: G, sources: [CUV_SRC, CUV_SRC2] };
 
