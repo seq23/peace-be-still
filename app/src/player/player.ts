@@ -22,6 +22,13 @@ export interface AudioOutput {
 /** `error`: the native player could not load the source (a dropped or refused connection, a missing file). */
 export type AudioStatus = { playing: boolean; isLoaded: boolean; didJustFinish: boolean; error?: string };
 
+/** expo-audio's status as the player reads it. `ready` is the adapter's own "this source loaded"; expo-audio sends
+ *  `error` when the item fails to load (ios/AudioPlayer.swift, status .failed) though its type omits it. */
+export function audioStatus(status: { playing: boolean; didJustFinish: boolean; error?: unknown }, ready: boolean): AudioStatus {
+  const { error } = status;
+  return { playing: status.playing, isLoaded: ready, didJustFinish: status.didJustFinish, ...(typeof error === 'string' && error ? { error } : {}) };
+}
+
 /** AsyncStorage's shape. */
 export interface Store {
   getItem(key: string): Promise<string | null>;
