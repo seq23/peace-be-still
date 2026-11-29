@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "strict": true, "target": "es2022", "module": "esnext", "moduleResolution": "bundler", "noEmit": true,
+    "skipLibCheck": true, "resolveJsonModule": true, "allowJs": true, "types": ["node"], "typeRoots": ["../../app/node_modules/@types"],
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["*.ts", "test/*.ts", "*.d.mts"],
+  "exclude": ["seam/**"]
+}

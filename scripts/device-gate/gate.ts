@@ -1,0 +1,120 @@
+// Copied from: keepmyproof scripts/device-gate/gate.ts @ 50a866b
+// THE DEVICE GATE on an iOS Simulator (.github/workflows/device-gate.yml, docs/device-gate.md): runs checks of
+// scripts/device-gate/checks.ts and writes <out>/checks.tsv (check, result, evidence) for result.mjs.
+//   tsx scripts/device-gate/gate.ts --udid <udid> --gate-app <gate .app> --store-app <store .app> --out <dir>
+//        (--group <A-E> | --checks <a,b>) [--expect-fail]
+// Each check runs on a clean app state of its own (the app deleted, its build installed), with a screen video, the
+// last screen tree, a screenshot and the phone's log saved per try under <out>/evidence/<check>/try-<n>/. Every check
+// runs to its end whatever another check did.
+// Results: pass | fail | not-run. not-run = the harness, the Simulator or a live service could not do its part (never
+// a pass). A failure is tried again on a clean state: failing twice is a SUSPECTED APP BUG (see decide()).
+// --expect-fail (mutation proof, scripts/device-gate/mutations/): the app was broken on purpose for these checks, and
+// the run exits 0 only if every one of them FAILS (not-run is not a red the mutation caused).
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { run, Sim } from './sim';
+import { Ui, BLIND } from './ui';
+import { CHECKS, type Ctx } from './checks';
+
+const here = import.meta.dirname;
+export type Result = 'pass' | 'fail' | 'not-run';
+export interface Attempt { result: Result; why: string }
+/** What a check's tries add up to, or 'again' for one more try on a clean state.
+ *  - a pass with no app failure before it: pass (a not-run before it was the harness, not the app);
+ *  - an app failure: tried again; the same failure twice = fail, a SUSPECTED APP BUG; a pass after an app failure is
+ *    still a fail (the app did the wrong thing once: unstable);
+ *  - not-run: tried again, up to 3 tries; never a pass. */
+export function decide(tries: Attempt[], max = 3): { result: Result | 'again'; why: string } {
+  const fails = tries.filter(t => t.result === 'fail'), last = tries[tries.length - 1];
+  if (!last) return { result: 'again', why: '' };
+  if (last.result === 'pass') return fails.length
+    ? { result: 'fail', why: `SUSPECTED APP BUG (unstable): failed on a clean state, then passed: ${fails.map(f => f.why).join(' | ')}` }
+    : { result: 'pass', why: last.why };
+  if (fails.length >= 2) return { result: 'fail', why: fails[0]!.why === fails[1]!.why
+    ? `SUSPECTED APP BUG: failed twice the same way on a clean state: ${fails[0]!.why}`
+    : `SUSPECTED APP BUG: failed twice on a clean state: ${fails.map(f => f.why).join(' | ')}` };
+  if (tries.length >= max) return fails.length ? { result: 'fail', why: `failed once (${fails[0]!.why}); other tries not-run: ${tries.filter(t => t.result === 'not-run').map(t => t.why).join(' | ')}` }
+    : { result: 'not-run', why: `test error on all ${tries.length} tries: ${tries.map(t => t.why).join(' | ')}` };
+  return { result: 'again', why: '' };
+}
+
+function main() {
+  const arg = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
+  const out = resolve(arg('--out') ?? 'gate-out'), udid = arg('--udid'), gateApp = arg('--gate-app'), storeApp = arg('--store-app');
+  if (!udid || !gateApp || !storeApp) { console.log('NAMED STOP [GATE_USAGE] --udid, --gate-app and --store-app are needed'); process.exit(2); }
+  const groups = JSON.parse(readFileSync(join(here, 'groups.json'), 'utf8')) as Record<string, string[]>;
+  const names = arg('--checks')?.split(',') ?? groups[arg('--group') ?? ''] ?? [];
+  const unknown = names.filter(n => !CHECKS[n]);
+  if (!names.length || unknown.length) { console.log(`NAMED STOP [GATE_UNKNOWN_CHECK] ${unknown.join(', ') || 'no check named'}`); process.exit(2); }
+  mkdirSync(out, { recursive: true });
+  const logFile = join(out, 'gate.log'), tsv = join(out, 'checks.tsv'); writeFileSync(tsv, '');
+  const log = (s: string) => { const line = `${new Date().toISOString().slice(11, 19)} ${s}`; console.log(line); appendFileSync(logFile, line + '\n'); };
+  if (run('xcrun', ['simctl', 'list', 'devices', udid]).out.indexOf('Booted') < 0) { console.log(`NAMED STOP [GATE_NO_SIMULATOR] ${udid} is not a booted Simulator`); process.exit(2); }
+  // Vision OCR (the App Store sheet and system alerts are other processes' views), compiled once. A check that needs
+  // it and finds it missing is not-run (checks.ts ocrLines).
+  const ocr = join(out, 'ocr');
+  const built = run('swiftc', ['-O', join(here, 'ocr.swift'), '-o', ocr], { timeout: 300_000 });
+  if (built.status !== 0) log(`OCR did not build: ${built.err.slice(0, 300)}`);
+  const sim = new Sim(udid, log);
+  (async () => {
+    const final: Record<string, { result: Result; why: string }> = {};
+    for (const name of names) {
+      const check = CHECKS[name]!;
+      const tries: Attempt[] = [];
+      let d = decide(tries);
+      while (d.result === 'again') {
+        const n = tries.length + 1, work = join(out, 'evidence', name, `try-${n}`); mkdirSync(work, { recursive: true });
+        log(`── ${name} (${check.build} build), try ${n}`);
+        const ui = new Ui(sim, join(work, 'steps'), log);
+        const video = sim.record(join(work, 'screen.mp4')), started = Date.now();
+        const ctx: Ctx = { sim, ui, app: resolve(check.build === 'gate' ? gateApp : storeApp), build: check.build, work, log, ocr, steps: 0 };
+        let a: Attempt;
+        try { a = { result: 'pass', why: check.run(ctx) }; }
+        catch (e) {
+          const err = e as Error & { kind?: string };
+          a = { result: err.kind === 'app' ? 'fail' : 'not-run', why: `${err.kind === 'app' ? '' : 'test error: '}${err.message}` };
+          if (!err.kind) log(String(err.stack));
+        }
+        // Rule 0: a pass must have done its work (checks.ts counts each step; a check sets its own floor).
+        if (a.result === 'pass' && ctx.steps < check.minSteps) a = { result: 'not-run', why: `test error: only ${ctx.steps} steps done, the check needs at least ${check.minSteps} (${a.why})` };
+        ui.saveTree(join(work, 'final-tree.json')); sim.screenshot(join(work, 'final.png'));
+        sim.deviceLog(join(work, 'device.log'), Math.ceil((Date.now() - started) / 1000) + 5);
+        const crashes = crashReports(started);
+        crashes.forEach((f, k) => copyFileSync(f, join(work, `crash-${k + 1}.ips`)));
+        if (crashes.length) { const head = crashSummary(crashes[0]!); log(`the app crashed: ${head}`); if (a.result !== 'fail') a = { result: 'fail', why: `the app crashed (crash-1.ips): ${head}; the check had said: ${a.why}` }; }
+        await video.stop();
+        // Evidence or it did not happen: a pass with no screen video is not a pass.
+        if (a.result === 'pass' && !(existsSync(join(work, 'screen.mp4')) && statSync(join(work, 'screen.mp4')).size > 10_000)) a = { result: 'not-run', why: `test error: no screen video for this try (${a.why})` };
+        log(`${name}, try ${n}: ${a.result} — ${a.why}`);
+        tries.push(a); d = decide(tries);
+        if (d.result === 'again' && a.why.includes(BLIND)) sim.reboot();
+      }
+      final[name] = { result: d.result as Result, why: `${d.why} (tries: ${tries.map(t => t.result).join(', ')}; evidence/${name}/)` };
+      appendFileSync(tsv, `${name}\t${final[name]!.result}\t${final[name]!.why.replace(/[\t\n]/g, ' ')}\n`);
+    }
+    for (const [name, r] of Object.entries(final)) console.log(`${r.result.padEnd(7)} ${name}: ${r.why}`);
+    if (process.argv.includes('--expect-fail')) {
+      const notRed = Object.entries(final).filter(([, r]) => r.result !== 'fail');
+      console.log(notRed.length ? `MUTATION NOT CAUGHT: ${notRed.map(([n, r]) => `${n} ${r.result}`).join(', ')}` : `MUTATION CAUGHT: ${names.join(', ')} failed`);
+      process.exit(notRed.length ? 1 : 0);
+    }
+    process.exit(Object.values(final).every(r => r.result === 'pass') ? 0 : 1);
+  })().catch(e => { console.log(`NAMED STOP [GATE_CRASHED] ${(e as Error).stack}`); process.exit(2); });
+}
+/** Peace Be Still crash reports macOS wrote for the Simulator since `since` (~/Library/Logs/DiagnosticReports). */
+export function crashReports(since: number, dir = join(homedir(), 'Library', 'Logs', 'DiagnosticReports')): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter(f => /^PeaceBeStill.*\.(ips|crash)$/i.test(f)).map(f => join(dir, f)).filter(f => statSync(f).mtimeMs >= since - 1000);
+}
+/** One line from a crash report: the exception and the first frames of the crashed thread. */
+export function crashSummary(file: string): string {
+  const raw = readFileSync(file, 'utf8'), nl = raw.indexOf('\n');
+  try {
+    const b = JSON.parse(raw.slice(nl + 1)) as { exception?: { type?: string; signal?: string }; asi?: Record<string, string[]>; termination?: { indicator?: string };
+      faultingThread?: number; threads?: { frames?: { symbol?: string; imageIndex?: number }[] }[]; usedImages?: { name?: string }[] };
+    const fr = (b.threads?.[b.faultingThread ?? 0]?.frames ?? []).slice(0, 6).map(f => f.symbol ?? b.usedImages?.[f.imageIndex ?? -1]?.name ?? '?');
+    return [b.exception?.type, b.exception?.signal, b.termination?.indicator, Object.values(b.asi ?? {}).flat().join(' ').slice(0, 300), fr.join(' < ')].filter(Boolean).join(' | ');
+  } catch { return raw.slice(0, 300).replace(/\s+/g, ' '); }
+}
+if (process.argv[1]?.endsWith('gate.ts')) main();

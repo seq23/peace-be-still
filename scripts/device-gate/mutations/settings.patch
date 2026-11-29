@@ -1,0 +1,16 @@
+# check: settings
+# build: store
+# breaks: picking a language in Settings is not saved
+diff --git a/app/app/settings.tsx b/app/app/settings.tsx
+index 361c08aa..56248ee3 100644
+--- a/app/app/settings.tsx
++++ b/app/app/settings.tsx
+@@ -43,7 +43,7 @@ export default function SettingsScreen() {
+       <ReminderSettings />
+       <View role="radiogroup" style={{ gap: 10, marginTop: 10 }}>
+         <Label>{t('settings.language')}</Label>
+-        {LANGUAGES.map(language => radio(language, t(`language.${language}`), settings.language === language, () => save({ ...settings, language })))}
++        {LANGUAGES.map(language => radio(language, t(`language.${language}`), settings.language === language, () => save({ ...settings })))}
+       </View>
+       <MadeForYouSettings />
+     </Screen>

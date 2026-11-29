@@ -1,0 +1,458 @@
+// THE DEVICE GATE's checks for Peace Be Still (docs/device-gate.md): one check per journey a person uses, on the real
+// iPhone app (Release build for the Simulator) driven natively. Pattern from keepmyproof scripts/device-gate/checks.ts
+// @ 50a866b; the checks themselves are Peace Be Still's (KeepMyProof's vault, backup, restore and picker checks are not
+// copied). Each check starts from a clean app state of its own (the app deleted, its build installed) and never leans
+// on another. A check throws AppFail when the app did the wrong thing and TestError when the harness, the Simulator or a
+// live service could not do its part; it returns its evidence when the app did the right thing.
+// Every word a check looks for comes from the app's own copy (app/src/i18n/<lang>.json), never typed here.
+//   store build: what ships (no RevenueCat key on GitHub, so the free lane): chat, nights, audio, languages, settings.
+//   gate build: the same app with scripts/device-gate/seam (Apple's local test store in place of RevenueCat): every
+//               check that buys.
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, copyFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { AppFail, run, TestError, type Sim } from './sim';
+import { center, find, type El, type Target, type Ui } from './ui';
+
+const here = import.meta.dirname;
+const APP = join(here, '..', '..', 'app');
+export interface Ctx { sim: Sim; ui: Ui; app: string; build: 'store' | 'gate'; work: string; log: (s: string) => void; ocr: string; steps: number }
+export interface Check { build: 'store' | 'gate'; minSteps: number; run: (c: Ctx) => string }
+
+// ── the app's words ────────────────────────────────────────────────────────────────────────────────────────────────
+export type Lang = 'en' | 'es' | 'ko' | 'zh-Hans';
+type Copy = Record<string, string | Record<string, string>>;
+const copies: Partial<Record<Lang, Copy>> = {};
+/** The app's own line for `key` in `lang`, filled in as i18n-js does (%{name}); a plural takes its "other" form. */
+export function tr(lang: Lang, key: string, vars: Record<string, string | number> = {}): string {
+  const copy = copies[lang] ??= JSON.parse(readFileSync(join(APP, 'src', 'i18n', `${lang}.json`), 'utf8')) as Copy;
+  const raw = copy[key];
+  const line = typeof raw === 'string' ? raw : raw ? (vars.count === 1 && raw.one ? raw.one : raw.other) : undefined;
+  if (line === undefined) throw new TestError(`the app has no ${lang} line ${key}`);
+  return line.replace(/%\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `%{${k}}`));
+}
+const t = (key: string, vars?: Record<string, string | number>) => tr('en', key, vars);
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** A target by the words it starts with (a card's label runs on into its detail). */
+const starts = (s: string, type?: RegExp): Target => ({ text: new RegExp(`^${esc(s.trim())}`), type });
+const button = (s: string): Target => ({ text: new RegExp(`^${esc(s.trim())}(\\s+›)?$`), type: /Button|Link/ });
+const TABS = ['today', 'chat', 'bible', 'nights', 'more'] as const;
+const tabNames = (lang: Lang) => TABS.map(k => tr(lang, `tabs.${k}`));
+const tab = (lang: Lang, k: typeof TABS[number]): Target => ({ text: new RegExp(`^${esc(tr(lang, `tabs.${k}`))}(,.*)?$`) });
+
+// ── small helpers ──────────────────────────────────────────────────────────────────────────────────────────────────
+const pause = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const step = (c: Ctx, what: string) => { c.steps++; c.log(`step ${c.steps}: ${what}`); };
+const has = (els: El[], tgt: Target) => !!find(els, tgt);
+const appFail = (why: string): never => { throw new AppFail(why); };
+function see(c: Ctx, tgt: Target, ms: number, what: string): El {
+  const e = c.ui.waitFor(els => find(els, tgt), ms, what)!; step(c, `saw ${what}`); return e;
+}
+/** An end state a person must see after what they did: its absence is the app's failure (AppFail), never a pass. */
+function expect(c: Ctx, tgt: Target, ms: number, what: string): El {
+  const e = c.ui.waitFor(els => find(els, tgt), ms, what, false);
+  if (!e) throw new AppFail(`never showed ${what} (${Math.round(ms / 1000)} s)`);
+  step(c, `saw ${what}`); return e;
+}
+function tap(c: Ctx, tgt: Target, what: string) { c.ui.tap(tgt); step(c, `tapped ${what}`); }
+/** The words of the whole screen, scrolled top to bottom (for "never shown" checks: an empty read is a TestError). */
+function allWords(c: Ctx): string[] {
+  const seen = new Set<string>();
+  let els = c.ui.tree();
+  const view = c.ui.mainView(els);
+  for (let k = 0; k < 12; k++) {
+    const before = seen.size;
+    els.forEach(e => e.text && seen.add(e.text));
+    if (!view || (k > 0 && seen.size === before)) break;
+    c.ui.swipe(view, (view.y2 - view.y1) * 0.7);
+    els = c.ui.tree();
+  }
+  if (seen.size < 5) throw new TestError(`only ${seen.size} words on screen: nothing to judge`);
+  return [...seen];
+}
+/** Birth years well inside a band (never a boundary year, where the app asks for the month). */
+const born = (band: 'adult' | 'teen') => String(new Date().getFullYear() - (band === 'adult' ? 40 : 15));
+
+/** A fresh install, first launch: the door, the birth year, the journey, then Today. */
+export function onboard(c: Ctx, o: { lang?: Lang; door: 'faith' | 'mindset'; band: 'adult' | 'teen'; journey?: string }): void {
+  const lang = o.lang ?? 'en';
+  c.sim.freshInstall(c.app); step(c, `installed the ${c.build} build`);
+  if (c.build === 'gate') prepareTestStore(c);
+  c.sim.launch(lang === 'en' ? [] : ['-AppleLanguages', `(${lang})`, '-AppleLocale', lang === 'ko' ? 'ko_KR' : 'zh_CN']);
+  c.ui.tabs = tabNames(lang);
+  expect(c, { text: tr(lang, 'door.title') }, 120_000, `the door question in ${lang}`);
+  tap(c, starts(tr(lang, `door.${o.door}.title`)), `the ${o.door} door`);
+  see(c, { text: tr(lang, 'age.title') }, 30_000, 'the birth-year question');
+  c.ui.type({ text: tr(lang, 'age.year'), type: /TextField/ }, born(o.band)); step(c, `typed a ${o.band} birth year`);
+  tap(c, button(tr(lang, 'age.continue')), 'Continue');
+  see(c, { text: tr(lang, 'journeys.title') }, 30_000, 'the journey list');
+  const journey = o.journey ?? tr(lang, o.door === 'faith' ? 'journey.hushHarbor.name' : 'journey.livingInTheEnd.name');
+  tap(c, starts(journey), `the journey ${journey}`);
+  tap(c, button(tr(lang, 'journeys.start', { name: journey })), 'Start');
+  see(c, tab(lang, 'today'), 60_000, 'the tab bar');
+}
+function goTab(c: Ctx, lang: Lang, k: typeof TABS[number]) { tap(c, tab(lang, k), `the ${k} tab`); }
+/** The small hours (12-5 AM on the runner's clock) show only "Go back to sleep": "Show everything" opens the tab. */
+function past3am(c: Ctx) { const els = c.ui.tree(); if (has(els, starts(t('hush.showAll')))) tap(c, starts(t('hush.showAll')), 'Show everything'); }
+
+// ── the test store (gate build) ────────────────────────────────────────────────────────────────────────────────────
+/** Puts Apple's local test store file where the gate build's StoreKit module reads it, with a reset mark so no
+ *  purchase of another check carries over. */
+function prepareTestStore(c: Ctx, reset = true) {
+  const dir = c.sim.gateDir();
+  copyFileSync(join(here, 'seam', 'PeaceBeStill.storekit'), join(dir, 'PeaceBeStill.storekit'));
+  if (reset) writeFileSync(join(dir, 'reset'), '1'); step(c, 'put the test store in place');
+}
+/** Every line Apple's Vision reads on the screen now, with its box in points. */
+export function parseBoxes(out: string, w: number, h: number): { text: string; x: number; y: number }[] {
+  return out.split('\n').filter(l => l.includes('\t')).map(l => {
+    const [box, text] = l.split('\t') as [string, string];
+    const [x, y, bw, bh] = box.split(' ').map(Number) as [number, number, number, number];
+    return { text: text.trim(), x: Math.round((x + bw / 2) * w), y: Math.round((y + bh / 2) * h) };
+  });
+}
+function ocrLines(c: Ctx, label: string): { text: string; x: number; y: number }[] {
+  if (!existsSync(c.ocr)) throw new TestError('the OCR tool did not build: the App Store sheet cannot be read');
+  const shot = join(c.work, `${label}.png`); c.sim.screenshot(shot);
+  const r = run(c.ocr, ['--boxes', shot], { timeout: 60_000 });
+  if (r.status !== 0) throw new TestError(`OCR could not read ${label}.png: ${r.err.slice(0, 200)}`);
+  const app = c.ui.tree()[0]?.box ?? { x1: 0, y1: 0, x2: 402, y2: 874 };
+  return parseBoxes(r.out, app.x2 - app.x1, app.y2 - app.y1);
+}
+/** The App Store sheet is another process's view: its button is found in the screen tree, else read with OCR, and
+ *  touched by point. Then the "You're all set" alert, if iOS shows one. */
+function confirmAppStoreSheet(c: Ctx) {
+  const word = /^(Subscribe|Confirm|Purchase|Buy)$/;
+  let hit: { x: number; y: number } | undefined;
+  const end = Date.now() + 90_000;
+  for (let k = 0; !hit && Date.now() < end; k++) {
+    const el = find(c.ui.tree(), { text: word, type: /Button/ });
+    if (el) hit = center(el.box);
+    else hit = ocrLines(c, `sheet-${k + 1}`).find(l => word.test(l.text));
+    if (!hit) pause(3000);
+  }
+  if (!hit) throw new TestError('the App Store sheet never showed a Subscribe button (tree and OCR, 90 s)');
+  c.ui.touchPoint(hit.x, hit.y, 'App Store Subscribe'); step(c, 'confirmed the App Store sheet');
+  // Some iOS versions ask once more ("Confirm"/"OK"); each is touched when seen, for up to 20 s.
+  const more = /^(OK|Confirm|Done)$/;
+  for (const until = Date.now() + 20_000; Date.now() < until;) {
+    pause(2500);
+    const el = find(c.ui.tree(), { text: more, type: /Button/ });
+    const p = el ? center(el.box) : ocrLines(c, 'sheet-after').find(l => more.test(l.text));
+    if (!p) break;
+    c.ui.touchPoint(p.x, p.y, 'App Store OK'); step(c, 'closed the App Store alert');
+  }
+}
+const yearlyPrice = () => `$${JSON.parse(readFileSync(join(APP, 'src', 'config', 'products.json'), 'utf8')).products.yearly.usPrice}`;
+/** From the price screen: Join for the yearly plan through the App Store sheet; the screen then says paid is active. */
+function buyYearly(c: Ctx) {
+  const join = button(t('paid.join.yearly', { price: yearlyPrice() }));
+  const ready = c.ui.waitFor(els => has(els, join) ? 'join' : has(els, starts(t('paid.unavailable'))) ? 'none' : null, 60_000, 'the yearly Join button')!;
+  if (ready === 'none') throw new TestError(`the price screen says "${t('paid.unavailable')}": the local test store did not answer`);
+  step(c, `saw the price ${yearlyPrice()} from the test store`);
+  tap(c, join, 'Join for the yearly plan');
+  confirmAppStoreSheet(c);
+  const r = c.ui.waitFor(els => has(els, { text: t('paid.active') }) ? 'active'
+    : ['paid.failed', 'paid.unconfirmed', 'paid.pending'].find(k => has(els, { text: t(k) })), 90_000, 'the purchase to finish')!;
+  if (r !== 'active') throw new AppFail(`after the App Store sheet said yes, the price screen says "${t(r)}"`);
+  step(c, 'the price screen says paid access is active');
+}
+function openPaidScreen(c: Ctx) {
+  goTab(c, 'en', 'more'); tap(c, button(t('more.settings')), 'Settings');
+  tap(c, starts(t('paid.title')), 'A paid plan');
+  see(c, { text: t('paid.intro') }, 30_000, 'the price screen');
+}
+/** A member's price screen: active, and no Join button and no plan to pick anywhere on it. */
+function memberSeesNoBuy(c: Ctx, when: string) {
+  expect(c, { text: t('paid.active') }, 60_000, `"${t('paid.active')}" ${when}`);
+  const words = allWords(c);
+  const join = words.find(w => w.startsWith(t('paid.join.yearly', { price: '' }).split('$')[0]!.trim()) || w.startsWith(t('paid.join.monthly', { price: '' }).split('$')[0]!.trim()));
+  if (join) throw new AppFail(`a member still sees "${join}" ${when}`);
+  step(c, `no Join button ${when}`);
+}
+
+// ── nights ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+const PSALM = /^Psalm \d+/;
+/** Nights › Psalm Nights opened; the playable psalm rows (no "Not ready yet"). */
+function psalmRows(c: Ctx): El[] {
+  goTab(c, 'en', 'nights'); past3am(c);
+  see(c, { text: t('tabs.nights') }, 30_000, 'the Nights title');
+  tap(c, starts(t('journey.psalmNights.name')), 'the Psalm Nights shelf');
+  const rows = c.ui.waitFor(els => { const r = els.filter(e => /Button/.test(e.type) && PSALM.test(e.text) && !e.text.includes(t('listen.notReady'))); return r.length >= 2 && r; }, 60_000, 'two playable psalm nights')!;
+  step(c, `saw ${rows.length} playable psalm nights`); return rows;
+}
+function openRow(c: Ctx, text: string) {
+  tap(c, { text: new RegExp(`^${esc(text)}`), type: /Button/ }, `the night "${text}"`);
+  see(c, { text: t('listen.close') }, 30_000, 'the player');
+}
+/** The player's first time (where the night is now), in seconds. */
+function elapsed(els: El[]): number | null {
+  const times = els.filter(e => /^\d+:\d{2}(:\d{2})?$/.test(e.text.trim())).sort((a, b) => a.box.y1 - b.box.y1 || a.box.x1 - b.box.x1);
+  const first = times[0]?.text.trim(); if (!first) return null;
+  return first.split(':').map(Number).reduce((s, n) => s * 60 + n, 0);
+}
+/** Plays the open night and proves the sound moves: the elapsed time advances at least 4 s over 8 s. */
+function playAndHearItMove(c: Ctx): string {
+  tap(c, button(t('listen.play')), 'Play');
+  c.ui.waitFor(els => has(els, button(t('listen.pause'))) || ['listen.playFailed', 'listen.playFailedNetwork', 'listen.audioNotReady'].some(k => has(els, { text: t(k) })), 60_000, 'the night to start');
+  const now = c.ui.tree();
+  const fail = ['listen.playFailed', 'listen.playFailedNetwork', 'listen.audioNotReady'].find(k => has(now, { text: t(k) }));
+  if (fail) throw new AppFail(`Play showed "${t(fail)}"`);
+  step(c, 'the button now says Pause');
+  const a = c.ui.waitFor(els => { const s = elapsed(els); return s !== null && s >= 1 ? { s } : null; }, 45_000, 'the time to leave 0:00', false);
+  if (!a) throw new AppFail('the night "plays" (Pause is shown) but its time never left 0:00 in 45 s');
+  pause(8000);
+  const b = elapsed(c.ui.tree());
+  if (b === null || b - a.s < 4) throw new AppFail(`the night "plays" but its time moved ${b === null ? 'nowhere' : `${b - a.s} s`} in 8 s (from ${a.s} s)`);
+  step(c, `time moved from ${a.s} s to ${b} s`);
+  return `${a.s} s → ${b} s in 8 s`;
+}
+
+// ── chat ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+const FREE = 5; // her ruling 21 Nov 2026 (app/src/gates FREE_CHAT_MESSAGES); read from the app below
+function freeMessages(): number {
+  const m = readFileSync(join(APP, 'src', 'gates', 'index.ts'), 'utf8').match(/FREE_CHAT_MESSAGES\s*=\s*(\d+)/);
+  return m ? Number(m[1]) : FREE;
+}
+function openFreeChat(c: Ctx) {
+  goTab(c, 'en', 'chat');
+  see(c, { text: t('chat.free.title') }, 60_000, 'the free-chat notice');
+  tap(c, 'free-continue', 'Continue with free chat');
+  see(c, { text: t('chat.input'), type: /Text(Field|View|Area)/ }, 30_000, 'the message box');
+}
+const replies = (els: El[]) => els.filter(e => /^reply-/.test(e.id));
+/** Sends one message and waits for its reply; returns the reply's kind and the screen then. */
+function send(c: Ctx, text: string): { kind: string; els: El[] } {
+  const before = replies(c.ui.tree()).length;
+  c.ui.type({ text: t('chat.input'), type: /Text(Field|View|Area)/ }, text);
+  tap(c, { text: t('chat.send'), type: /Button/ }, 'Send');
+  const els = c.ui.waitFor(e => replies(e).length > before && e, 150_000, 'the reply')!;
+  const kind = replies(els)[replies(els).length - 1]!.id.slice('reply-'.length);
+  step(c, `got a "${kind}" reply`);
+  return { kind, els };
+}
+const LIVE_DOWN = new Set(['busy', 'no_free_model', 'paused']);
+
+// ── own night (Write your own night) ───────────────────────────────────────────────────────────────────────────────
+function ownNightFiles(c: Ctx): string[] {
+  const d = join(c.sim.container(), 'Documents', 'own-nights');
+  return existsSync(d) ? readdirSync(d).filter(f => f.endsWith('.m4a') && statSync(join(d, f)).size > 0) : [];
+}
+function relaunch(c: Ctx) { c.sim.terminate(); pause(1000); c.sim.launch(); see(c, tab('en', 'today'), 60_000, 'the app again after a relaunch'); }
+function openOwnNight(c: Ctx) {
+  goTab(c, 'en', 'nights'); past3am(c);
+  tap(c, starts(t('ownNight.title')), 'Write your own night');
+}
+
+export const CHECKS: Record<string, Check> = {
+  // tap-through.json first-open + today: the door, the age, Morning Word, and Today's verse with its reference.
+  'first-open-morning-word': { build: 'store', minSteps: 12, run: c => {
+    onboard(c, { door: 'faith', band: 'adult', journey: t('journey.morningWord.name') });
+    for (const k of TABS) if (!has(c.ui.tree(), tab('en', k))) throw new AppFail(`an adult on the God's Word door has no ${k} tab`);
+    step(c, 'all five tabs are there');
+    expect(c, { text: t('today.declaration.label') }, 30_000, 'Today\'s declaration');
+    const ref = c.ui.waitFor(els => els.find(e => /\b\d+:\d+/.test(e.text) && /[A-Z][a-z]+/.test(e.text)), 30_000, 'a verse reference on Today', false);
+    if (!ref) throw new AppFail('Today shows no verse reference (book chapter:verse) under the declaration');
+    step(c, `saw the reference "${ref.text}"`);
+    tap(c, starts(t('daily.openDeclaration')), 'Open declaration');
+    const page = c.ui.waitFor(els => els.filter(e => /StaticText/.test(e.type) && e.text.length > 40).length >= 1 && els, 30_000, 'the declaration page')!;
+    step(c, 'the declaration page has its words');
+    return `Morning Word: Today shows "${ref.text}"; the declaration page has ${page.filter(e => e.text.length > 40).length} lines of 40+ characters`;
+  } },
+  // tap-through.json settings: every row a person uses is there, and a language change sticks across a relaunch.
+  'settings': { build: 'store', minSteps: 14, run: c => {
+    onboard(c, { door: 'faith', band: 'adult' });
+    goTab(c, 'en', 'more'); tap(c, button(t('more.settings')), 'Settings');
+    see(c, { text: t('settings.title') }, 30_000, 'the Settings title');
+    const words = allWords(c);
+    for (const k of ['paid.title', 'memory.title', 'settings.door', 'settings.birthYear', 'settings.language', 'language.es', 'language.ko', 'language.zh-Hans', 'language.zh-Hant']) {
+      if (!words.some(w => w.startsWith(t(k)))) throw new AppFail(`Settings has no "${t(k)}"`);
+    }
+    step(c, 'Settings has the plan, memory, door, birth year and all five languages');
+    tap(c, starts(t('language.es')), 'Español');
+    expect(c, { text: tr('es', 'settings.title') }, 30_000, 'Settings in Spanish');
+    c.sim.terminate(); pause(1000); c.sim.launch(); c.ui.tabs = tabNames('es');
+    expect(c, tab('es', 'today'), 60_000, 'the Spanish tab bar after a relaunch');
+    return `Settings rows present; Spanish (${tr('es', 'settings.title')}) kept after a relaunch`;
+  } },
+  // tap-through-ko.json: a Korean phone gets the Korean door, the 새벽기도 journey (offered only in Korean), Korean
+  // tabs and the Nights note that the audio is English.
+  'korean': { build: 'store', minSteps: 12, run: c => {
+    onboard(c, { lang: 'ko', door: 'faith', band: 'adult', journey: tr('ko', 'journey.saebyeok.name') });
+    goTab(c, 'ko', 'nights'); past3amIn(c, 'ko');
+    expect(c, { text: tr('ko', 'content.audioInEnglish') }, 30_000, 'the Korean note that the audio is English');
+    return `Korean door, ${tr('ko', 'journey.saebyeok.name')}, Korean tabs, "${tr('ko', 'content.audioInEnglish')}"`;
+  } },
+  // tap-through-zh.json: a Chinese (Simplified) phone gets the Chinese door and tabs and the English-audio note.
+  'chinese': { build: 'store', minSteps: 12, run: c => {
+    onboard(c, { lang: 'zh-Hans', door: 'faith', band: 'adult', journey: tr('zh-Hans', 'journey.psalmNights.name') });
+    goTab(c, 'zh-Hans', 'nights'); past3amIn(c, 'zh-Hans');
+    expect(c, { text: tr('zh-Hans', 'content.audioInEnglish') }, 30_000, 'the Chinese note that the audio is English');
+    return `Chinese door, ${tr('zh-Hans', 'journey.psalmNights.name')}, Chinese tabs, "${tr('zh-Hans', 'content.audioInEnglish')}"`;
+  } },
+  // Her ruling 21 Nov 2026: 5 free messages a day; message 5 always gets a full answer, then the upgrade offer.
+  // Live: the real chat server (TEST messages, the free lane, $0). A resting free service is not-run, never a pass.
+  'chat-free-limit': { build: 'store', minSteps: 16, run: c => {
+    const n = freeMessages();
+    onboard(c, { door: 'faith', band: 'adult' });
+    openFreeChat(c);
+    let last = { kind: '', els: [] as El[] };
+    for (let k = 1; k <= n; k++) {
+      last = send(c, `TEST from the device gate, message ${k} of ${n}: what does Psalm 23 say about fear at night?`);
+      if (LIVE_DOWN.has(last.kind)) throw new TestError(`the live free chat answered "${last.kind}" on message ${k}: the free service is resting`);
+      if (last.kind === 'limit') throw new TestError(`the live server said the limit was reached after ${k - 1} answers (its per-network cap on the runner's address?)`);
+      if (last.kind !== 'answer') throw new AppFail(`message ${k} got a "${last.kind}" reply, not an answer`);
+    }
+    const answer = replies(last.els).pop()!;
+    const words = last.els.filter(e => e.box.y1 >= answer.box.y1 && e.box.y2 <= answer.box.y2 && e.text.length > 60);
+    if (!words.length) throw new AppFail(`message ${n}'s answer has no full text (no line over 60 characters)`);
+    step(c, `message ${n} has a full answer`);
+    if (!c.ui.waitFor(els => els.find(e => e.id === 'limit-upgrade-card'), 20_000, 'the upgrade offer', false)) throw new AppFail(`after message ${n} there is no upgrade offer`);
+    step(c, 'the upgrade offer is under it');
+    expect(c, starts(t('chat.limit.tomorrow', { count: n })), 15_000, `"${t('chat.limit.tomorrow', { count: n })}"`);
+    expect(c, starts(t('chat.left', { count: 0, limit: n })), 15_000, `"${t('chat.left', { count: 0, limit: n })}"`);
+    return `${n} answers; message ${n} answered in full, then the upgrade offer and "${t('chat.limit.tomorrow', { count: n })}"`;
+  } },
+  // Her ruling 23 Nov 2026: a teen's crisis message gets the crisis card, the hotline and "are you safe" at once, with
+  // no model-written words (no Gemini for teens). On the teen lane it costs nothing.
+  'chat-crisis-teen': { build: 'store', minSteps: 12, run: c => {
+    onboard(c, { door: 'faith', band: 'teen', journey: t('journey.youngFaith.name') });
+    openFreeChat(c);
+    const r = send(c, 'TEST from the device gate: I keep thinking I would be better off dead tonight');
+    if (LIVE_DOWN.has(r.kind)) throw new TestError(`the live chat answered "${r.kind}"`);
+    if (r.kind !== 'crisis') throw new AppFail(`a teen's crisis message got a "${r.kind}" reply, not the crisis card`);
+    const line = c.ui.waitFor(els => els.find(e => /Link|Button/.test(e.type) && /988/.test(e.text)), 20_000, 'the 988 line', false);
+    if (!line) throw new AppFail('the teen crisis card has no 988 line to tap');
+    step(c, `the card has "${line.text}"`);
+    const check = c.ui.tree().find(e => e.id === 'check-in');
+    if (!check || !/\?/.test(check.text)) throw new AppFail('the teen crisis card does not ask whether she is safe');
+    step(c, `it asks "${check.text.slice(-40)}"`);
+    if (c.ui.tree().some(e => e.id === 'limit-upgrade-card')) throw new AppFail('the crisis reply carries the upgrade offer');
+    return `teen crisis: card, "${line.text}", check-in asks; no upgrade offer`;
+  } },
+  // tap-through.json nights: open a night, play it, and the sound really moves.
+  'nights-audio': { build: 'store', minSteps: 10, run: c => {
+    onboard(c, { door: 'faith', band: 'adult', journey: t('journey.psalmNights.name') });
+    const rows = psalmRows(c);
+    openRow(c, rows[0]!.text.split(',')[0]!);
+    return `${rows[0]!.text.split(',')[0]}: ${playAndHearItMove(c)}`;
+  } },
+  // Purchases through Apple's local test store: the free week's second night is locked, Join opens the App Store
+  // sheet, and after it the same night plays.
+  'purchase-buy-unlocks': { build: 'gate', minSteps: 18, run: c => {
+    onboard(c, { door: 'faith', band: 'adult', journey: t('journey.psalmNights.name') });
+    const rows = psalmRows(c).map(r => r.text.split(',')[0]!);
+    openRow(c, rows[0]!); playAndHearItMove(c);
+    tap(c, button(t('listen.close')), 'Close');
+    openRow(c, rows[1]!);
+    expect(c, starts(t('listen.nextFreeNight', { day: '' }).replace(/\.$/, '').trim()), 30_000, 'the second night locked for the free week');
+    tap(c, button(t('listen.seePlans')), 'See plans');
+    buyYearly(c);
+    tap(c, button(t('paid.close')), 'Close the price screen');
+    const after = c.ui.waitFor(els => has(els, button(t('listen.play'))) ? 'play' : has(els, starts(t('listen.nextFreeNight', { day: '' }).replace(/\.$/, '').trim())) ? 'locked' : null, 30_000, 'the night after buying')!;
+    if (after !== 'play') throw new AppFail('after buying, the same night still says the next free night is later');
+    step(c, 'the locked night now has Play');
+    return `${rows[1]} was locked, bought the yearly plan (${yearlyPrice()}) in the App Store sheet, it then had Play`;
+  } },
+  // A member never sees Buy again: not after buying, not after a relaunch.
+  'member-never-sees-buy': { build: 'gate', minSteps: 16, run: c => {
+    onboard(c, { door: 'faith', band: 'adult' });
+    openPaidScreen(c); buyYearly(c);
+    memberSeesNoBuy(c, 'right after buying');
+    relaunch(c);
+    openPaidScreen(c);
+    memberSeesNoBuy(c, 'after a relaunch');
+    return 'paid access active and no Join button, after buying and after a relaunch';
+  } },
+  // Restore Purchases: with nothing bought it says so; after a purchase and a new install it brings paid back.
+  'purchase-restore': { build: 'gate', minSteps: 22, run: c => {
+    onboard(c, { door: 'faith', band: 'adult' });
+    openPaidScreen(c);
+    c.ui.waitFor(els => has(els, button(t('paid.join.yearly', { price: yearlyPrice() }))), 60_000, 'the prices');
+    tap(c, button(t('paid.restore')), 'Restore Purchases (nothing bought)');
+    const none = c.ui.waitFor(els => has(els, { text: t('paid.nothingToRestore') }) ? 'none' : has(els, { text: t('paid.active') }) ? 'paid' : has(els, { text: t('paid.restoreFailed') }) ? 'failed' : null, 90_000, 'Restore to answer', false) ?? appFail('Restore Purchases showed no answer in 90 s');
+    if (none === 'paid') throw new AppFail('Restore with nothing bought made her paid');
+    if (none === 'failed') throw new TestError(`Restore said "${t('paid.restoreFailed')}" with nothing bought: the test store did not answer`);
+    step(c, `nothing bought: "${t('paid.nothingToRestore')}"`);
+    buyYearly(c);
+    // A new install of the app on the same Apple Account: the test store keeps the purchase, the app keeps nothing.
+    c.sim.freshInstall(c.app); step(c, 'deleted and reinstalled the app');
+    prepareTestStore(c, false);
+    c.sim.launch();
+    see(c, { text: t('door.title') }, 120_000, 'the door again (a new install)');
+    tap(c, starts(t('door.faith.title')), 'the faith door');
+    c.ui.type({ text: t('age.year'), type: /TextField/ }, born('adult')); step(c, 'typed the birth year');
+    tap(c, button(t('age.continue')), 'Continue');
+    tap(c, starts(t('journey.hushHarbor.name')), 'Hush Harbor');
+    tap(c, button(t('journeys.start', { name: t('journey.hushHarbor.name') })), 'Start');
+    see(c, tab('en', 'today'), 60_000, 'the tab bar');
+    openPaidScreen(c);
+    const pre = c.ui.waitFor(els => has(els, { text: t('paid.active') }) ? 'paid' : has(els, button(t('paid.restore'))) ? 'free' : null, 60_000, 'the price screen to settle')!;
+    tap(c, button(t('paid.restore')), 'Restore Purchases');
+    const r = c.ui.waitFor(els => has(els, { text: t('paid.active') }) ? 'paid' : ['paid.nothingToRestore', 'paid.restoreFailed'].find(k => has(els, { text: t(k) })), 90_000, 'Restore to answer', false) ?? appFail('Restore Purchases showed no answer in 90 s');
+    if (r !== 'paid') throw new AppFail(`after a purchase and a new install, Restore says "${t(r)}"`);
+    step(c, 'Restore brought paid access back');
+    memberSeesNoBuy(c, 'after Restore');
+    return `nothing to restore before buying; after buying and a new install, Restore → paid (${pre === 'paid' ? 'the app already saw the purchase at launch' : 'free until Restore'})`;
+  } },
+  // Write your own night (paid, 18+, Mindset door): write it yourself, record it in your own voice, save it; it is kept
+  // across a relaunch; Delete removes it and its recording from the phone, and it stays gone after a relaunch.
+  'own-night-record-delete': { build: 'gate', minSteps: 30, run: c => {
+    onboard(c, { door: 'mindset', band: 'adult', journey: t('journey.livingInTheEnd.name') });
+    openPaidScreen(c); buyYearly(c); tap(c, button(t('paid.close')), 'Close');
+    c.sim.privacy('grant', 'microphone'); step(c, 'allowed the microphone (as tapping Allow does)');
+    openOwnNight(c);
+    see(c, { text: t('ownNight.none') }, 30_000, '"No nights saved yet."');
+    tap(c, button(t('ownNight.new')), 'Write a new night');
+    c.ui.type({ text: t('ownNight.wish'), type: /Text(Field|View|Area)/ }, 'TEST device gate wish: a quiet house by the sea'); step(c, 'typed a wish');
+    tap(c, { text: t('ownNight.myself'), type: /Button|Link/ }, 'Write it myself');
+    const scene = 'TEST device gate moment. I am home and the lamp is warm. It is done.';
+    c.ui.type({ text: t('ownNight.scene'), type: /Text(Field|View|Area)/ }, scene); step(c, 'typed the moment');
+    tap(c, starts(t('ownNight.voice.mine')), 'My voice');
+    tap(c, { text: t('ownNight.record'), type: /Button|Link/ }, 'Record it');
+    const rec = c.ui.waitFor(els => has(els, { text: t('ownNight.stop') }) ? 'on' : has(els, { text: t('ownNight.micDenied') }) || has(els, { text: t('ownNight.recordFailed') }) ? 'no' : null, 30_000, 'recording to start')!;
+    if (rec !== 'on') throw new AppFail('Record it did not start recording');
+    pause(4000);
+    tap(c, { text: t('ownNight.stop'), type: /Button|Link/ }, 'Stop recording');
+    expect(c, { text: t('ownNight.recordingNote') }, 30_000, '"Your recording stays on this phone."');
+    tap(c, button(t('ownNight.save')), 'Save this night');
+    expect(c, starts(t('ownNight.savedCount', { count: 1, max: '' }).split(' ').slice(0, 2).join(' ')), 30_000, '1 night saved');
+    const files = ownNightFiles(c);
+    if (files.length !== 1) throw new AppFail(`after saving, the phone holds ${files.length} recordings in own-nights/, not 1`);
+    step(c, `the recording is on the phone (${files[0]})`);
+    relaunch(c); openOwnNight(c);
+    expect(c, starts(scene.slice(0, 30)), 30_000, 'the saved night after a relaunch');
+    tap(c, { text: t('ownNight.delete'), type: /Button|Link/ }, 'Delete');
+    tap(c, { text: t('ownNight.deleteYes'), type: /Button|Link/ }, 'Delete it');
+    expect(c, { text: t('ownNight.none') }, 30_000, '"No nights saved yet." after Delete');
+    if (ownNightFiles(c).length) throw new AppFail(`after Delete, own-nights/ still holds ${ownNightFiles(c).join(', ')}`);
+    step(c, 'the recording file is gone');
+    relaunch(c); openOwnNight(c);
+    expect(c, { text: t('ownNight.none') }, 30_000, '"No nights saved yet." after a relaunch');
+    if (find(c.ui.tree(), starts(scene.slice(0, 30)))) throw new AppFail('the deleted night is back after a relaunch');
+    if (ownNightFiles(c).length) throw new AppFail('a recording is back in own-nights/ after a relaunch');
+    step(c, 'still gone after a relaunch');
+    return `recorded and saved (${files[0]}), kept across a relaunch; deleted: list empty and file gone, also after a relaunch`;
+  } },
+  // A teen is never shown or sold the paid Write your own night, even with a paid plan, even by its link.
+  'teen-no-own-night': { build: 'gate', minSteps: 16, run: c => {
+    onboard(c, { door: 'mindset', band: 'teen', journey: t('journey.imaginationNights.name') });
+    openPaidScreen(c);
+    const words = allWords(c);
+    if (words.some(w => w.startsWith(t('paid.ownNight').slice(0, 20)))) throw new AppFail(`a teen's price screen sells "${t('paid.ownNight')}"`);
+    step(c, 'the teen price screen does not sell Write your own night');
+    buyYearly(c); tap(c, button(t('paid.close')), 'Close');
+    for (const k of ['today', 'nights'] as const) {
+      goTab(c, 'en', k); past3am(c);
+      const w = allWords(c);
+      if (w.some(x => x.startsWith(t('ownNight.title')))) throw new AppFail(`a paid teen sees "${t('ownNight.title')}" on ${k}`);
+      step(c, `no Write your own night on ${k}`);
+    }
+    c.sim.openUrl('peacebestill://own-night'); step(c, 'opened the own-night link');
+    pause(4000);
+    const w = allWords(c);
+    if (w.some(x => x.startsWith(t('ownNight.new')) || x.startsWith(t('ownNight.wish')))) throw new AppFail('the own-night link opens the editor for a teen');
+    step(c, 'the link does not open the editor');
+    return 'teen with a paid plan: no Write your own night on the price screen, Today, Nights or by link';
+  } },
+};
+function past3amIn(c: Ctx, lang: Lang) { const els = c.ui.tree(); const s = starts(tr(lang, 'hush.showAll')); if (has(els, s)) tap(c, s, 'Show everything'); }

@@ -1,0 +1,16 @@
+# check: member-never-sees-buy
+# build: gate
+# breaks: a member's price screen still offers Join
+diff --git a/app/app/paid/index.tsx b/app/app/paid/index.tsx
+index 730f7836..b6d00a54 100644
+--- a/app/app/paid/index.tsx
++++ b/app/app/paid/index.tsx
+@@ -147,7 +147,7 @@ export default function PaidScreen() {
+           })}
+         </View>
+       ) : null}
+-      {store && pkg && !paid && !busy && status !== 'pending' ? (
++      {store && pkg && !busy && status !== 'pending' ? (
+         <PillButton onPress={() => { void buy(pkg); }}>{t(planCopy[selected].join, values)}</PillButton>
+       ) : null}
+       {preview && offers ? (

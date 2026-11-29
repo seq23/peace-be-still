@@ -1,0 +1,55 @@
+# The device gate (Simulator)
+
+Peace Be Still's real iPhone app, built from the PR's commit, runs on an iOS Simulator on a free GitHub macOS runner
+(public repo), and a robot (AXe) taps through every journey a person uses. Workflow: `.github/workflows/device-gate.yml`
+(every PR to main that touches `app/` or the gate; a manual run; a push to `device-gate/mutate*` for the mutation
+proof). Harness: `scripts/device-gate/` (copied from keepmyproof `@ 50a866b`, each copied file says so at its top).
+
+## Two builds of one commit
+
+| Build | What it is | Used by |
+|---|---|---|
+| store | Release for the Simulator, no `EXPO_PUBLIC_PBS_GATE`, no RevenueCat key (none on GitHub): the free lane of what ships | first-open-morning-word, settings, korean, chinese, chat-free-limit, chat-crisis-teen, nights-audio |
+| gate | the same app plus `scripts/device-gate/seam/` (applied in CI only, never on main's app sources): Apple's local test store (`PeaceBeStill.storekit`, loaded by `SKTestSession`) answers `connectStore()` in place of RevenueCat | purchase-buy-unlocks, member-never-sees-buy, purchase-restore, own-night-record-delete, teen-no-own-night |
+
+Both builds turn over-the-air updates off (`EXUpdatesEnabled false`), so the bundle tested is this commit's. The
+workflow refuses a store app that carries any part of the seam and a gate app without it.
+
+What the gate build does not prove: RevenueCat's own server (a purchase in Apple's local test store is unknown to
+RevenueCat, so features the chat server unlocks from RevenueCat, such as paid private chat and Made for you, are not
+unlocked by it) and Apple's sandbox. The first real sandbox purchase is still Apple's reviewer's.
+
+## The checks (`scripts/device-gate/checks.ts`)
+
+Every check starts from a clean app state (the app deleted, its build installed; the gate build's test store reset)
+and onboards like a person: the door, a birth year, a journey. Words are read from the app's own copy
+(`app/src/i18n/<lang>.json`), never typed into a check.
+
+| Check | Journey (tap-through file) | What a person must see at the end |
+|---|---|---|
+| first-open-morning-word | first-open, today | five tabs; Today's declaration with a book chapter:verse reference; the declaration page |
+| settings | settings | plan, chat memory, door, birth year and all five languages; Español sticks across a relaunch |
+| korean | tap-through-ko.json | Korean door and tabs, 새벽기도 offered, the Nights note that the audio is English |
+| chinese | tap-through-zh.json | Chinese door and tabs, the Nights note that the audio is English |
+| chat-free-limit | today's free chat (live server, TEST messages, free lane) | 5 answers; the 5th in full, then the upgrade offer, "Come back tomorrow for 5 more free", "0 of 5" |
+| chat-crisis-teen | teen chat (live server, teen lane: card and hotline, no model) | the crisis card with its 988 line and the safety question; no upgrade offer |
+| nights-audio | nights | a Psalm Night plays and its time advances at least 4 s in 8 s |
+| purchase-buy-unlocks | nights-used, paywall | the week's second night locked; Join, the App Store sheet (tree or OCR, touched by point); the same night then has Play |
+| member-never-sees-buy | paid-member | "Your paid access is active." and no Join button, after buying and after a relaunch |
+| purchase-restore | paywall | Restore with nothing bought says so; after buying and a new install, Restore brings paid back |
+| own-night-record-delete | tap-through-own-night.json | written, recorded in her own voice, saved (the .m4a is on the phone), kept across a relaunch; Delete empties the list and removes the file, also after a relaunch |
+| teen-no-own-night | own-night-teen | a paid teen never sees or is sold Write your own night (price screen, Today, Nights, its link) |
+
+Results are `pass`, `fail` or `not-run`. A tap is made only where it reaches its target (`ui.ts` `clear()`). A target
+that cannot be made clear, a Simulator that does not answer, a resting live chat service are `not-run`, never a pass.
+An end state a person should see and does not is a `fail`. A failure is tried again on a clean state: failing twice is
+a SUSPECTED APP BUG (`gate.ts` `decide()`). A pass needs its minimum number of steps and a screen video. Every try keeps
+`screen.mp4`, `final.png`, `final-tree.json` and `device.log` under `evidence/<check>/try-<n>/` in the group's artifact.
+
+## Mutation proof
+
+`scripts/device-gate/mutations/<check>.patch` breaks the app for one check (header: `# check:`, `# build:`,
+`# breaks:`). A manual run with `mutate=<name|all>`, or a push to a `device-gate/mutate*` branch, builds one broken
+app per patch and passes only when each broken app makes its check fail. A patch that no longer applies stops the run
+(`GATE_MUTATION_STALE`). `scripts/device-gate/test/harness.test.ts` (ci.yml `device-gate-harness`) fails when a check
+has no mutation.

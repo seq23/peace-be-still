@@ -1,0 +1,67 @@
+{
+  "identifier": "6C1E4C1A-0B5E-4A7E-9D0B-5E1D0C0DE001",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "6837331126",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21000001",
+      "localizations": [],
+      "name": "Peace Be Still",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "39.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6900000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Peace Be Still \u00b7 Yearly",
+              "displayName": "Peace Be Still \u00b7 Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.peacebestillapp.mobile.paid.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Peace Be Still \u00b7 Yearly",
+          "subscriptionGroupID": "21000001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "7.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6900000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Peace Be Still \u00b7 Monthly",
+              "displayName": "Peace Be Still \u00b7 Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.peacebestillapp.mobile.paid.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Peace Be Still \u00b7 Monthly",
+          "subscriptionGroupID": "21000001",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

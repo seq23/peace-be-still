@@ -1,0 +1,16 @@
+# check: nights-audio
+# build: store
+# breaks: the player's time stays at 0:00 while the night plays
+diff --git a/app/src/screens/listen/NowPlaying.tsx b/app/src/screens/listen/NowPlaying.tsx
+index 5466ca7d..f0624894 100644
+--- a/app/src/screens/listen/NowPlaying.tsx
++++ b/app/src/screens/listen/NowPlaying.tsx
+@@ -120,7 +120,7 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
+     : shelf === 'miRefugio' ? [t('journey.miRefugio.name'), t('journey.miRefugio.subtitle')].join(' · ')
+     : shelf === 'grief' ? t('grief.name') : shelf === 'backToSleep' ? t('hush.label') : t('listen.bibleByBook'));
+   const minutes = state.sleepEndsAt === null ? null : Math.max(1, Math.ceil((state.sleepEndsAt - now) / 60_000));
+-  const position = current ? Math.min(track.seconds, state.position) : 0;
++  const position = current ? 0 : 0;
+   const progress = Math.floor(position / track.seconds * 100);
+ 
+   async function toggle() {

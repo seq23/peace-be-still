@@ -1,0 +1,113 @@
+// The device gate's own logic (scripts/device-gate/ui.ts, checks.ts, gate.ts, result.mjs), with no Simulator: a tap is
+// made only where it reaches its target, a check's tries add up to pass only when the app never did the wrong thing,
+// every check is in exactly one group, and a group that ran nothing or uploaded nothing fails the merged result.
+// Pattern from keepmyproof tests/device-gate-harness.test.ts and tests/device-gate-groups.test.ts @ 50a866b.
+// Run: app/node_modules/.bin/tsx --test scripts/device-gate/test/*.test.ts (ci.yml device-gate-harness).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join as pathJoin } from 'node:path';
+import { clear, elements, find, keyboard, tabBar, type AxNode } from '../ui';
+import { CHECKS, parseBoxes, tr } from '../checks';
+import { decide } from '../gate';
+import { GROUPS, join, lines, passed } from '../result.mjs';
+
+const root = pathJoin(import.meta.dirname, '..', '..', '..');
+const f = (x: number, y: number, w: number, h: number) => ({ x, y, width: w, height: h });
+const TABS = ['Today', 'Chat', 'Bible', 'Nights', 'More'];
+// A phone 402 x 874 pt: the scroll area from y 62 to 790, the tab bar buttons at 800-840 beside it (AXe lists them
+// outside the scroll area).
+const phone = (kids: AxNode[], extra: AxNode[] = []): AxNode => ({ type: 'Application', AXLabel: 'Peace Be Still', frame: f(0, 0, 402, 874), children: [
+  { type: 'ScrollArea', frame: f(0, 62, 402, 728), children: kids },
+  ...TABS.map((t, i) => ({ type: 'Button', AXLabel: `${t}, tab, ${i + 1} of 5`, frame: f(i * 80, 800, 80, 40) })), ...extra] });
+
+test('AXe\'s tree: words, ids, values, the scroll area each element lives in and the keyboard are read', () => {
+  const els = elements(phone([{ type: 'Button', AXLabel: 'Continue', AXUniqueId: 'free-continue', frame: f(16, 300, 370, 48) },
+    { type: 'TextField', AXLabel: 'Birth year', AXValue: '1986', frame: f(16, 400, 370, 48) }, { type: 'Button', AXLabel: 'gone', frame: f(0, 0, 0, 0) }],
+  [{ type: 'Keyboard', frame: f(0, 539, 402, 335) }]));
+  assert.equal(find(els, 'free-continue')?.text, 'Continue');
+  assert.equal(find(els, { text: 'Birth year', type: /TextField/ })?.value, '1986');
+  assert.equal(find(els, { text: 'Continue' })?.view?.y1, 62);
+  assert.equal(keyboard(els)?.y1, 539);
+  assert.equal(find(els, { text: 'gone' }), undefined);
+  assert.equal(tabBar(els, TABS)?.y1, 796);
+});
+
+test('a target in plain view is tapped at its centre; a tab is tapped where it is', () => {
+  const els = elements(phone([{ type: 'Button', AXLabel: 'Open declaration', frame: f(16, 300, 370, 48) }]));
+  assert.deepEqual(clear(els, { text: 'Open declaration' }, TABS), { ok: true, x: 201, y: 324 });
+  assert.deepEqual(clear(els, { text: /^Nights(,.*)?$/ }, TABS), { ok: true, x: 280, y: 820 });
+});
+
+test('a row under the tab bar, under the keyboard or off its scroll area is never tapped there', () => {
+  const under = clear(elements(phone([{ type: 'Button', AXLabel: 'Restore Purchases', frame: f(16, 780, 370, 40) }])), { text: 'Restore Purchases' }, TABS);
+  assert.equal(under.ok, false);
+  const kb = clear(elements(phone([{ type: 'Button', AXLabel: 'Send', frame: f(300, 600, 80, 44) }], [{ type: 'Keyboard', frame: f(0, 539, 402, 335) }])), { text: 'Send' }, TABS);
+  assert.equal(!kb.ok && kb.why, 'keyboard');
+  const below = clear(elements(phone([{ type: 'Button', AXLabel: 'Delete it', frame: f(16, 950, 370, 44) }])), { text: 'Delete it' }, TABS);
+  assert.equal(!below.ok && below.why, 'below');
+  assert.equal(clear(elements(phone([])), { text: 'Delete it' }, TABS).ok, false);
+});
+
+test('tries: a pass is a pass only with no app failure before it; not-run is never a pass', () => {
+  assert.equal(decide([{ result: 'pass', why: 'ok' }]).result, 'pass');
+  assert.equal(decide([{ result: 'not-run', why: 'sim' }, { result: 'pass', why: 'ok' }]).result, 'pass');
+  assert.equal(decide([{ result: 'fail', why: 'x' }, { result: 'pass', why: 'ok' }]).result, 'fail');
+  assert.equal(decide([{ result: 'fail', why: 'x' }]).result, 'again');
+  assert.equal(decide([{ result: 'fail', why: 'x' }, { result: 'fail', why: 'x' }]).result, 'fail');
+  assert.equal(decide([{ result: 'not-run', why: 'a' }, { result: 'not-run', why: 'b' }, { result: 'not-run', why: 'c' }]).result, 'not-run');
+});
+
+test('every check is in exactly one group, has code, a build and a step floor; the workflow runs every group', () => {
+  const groups = Object.entries(GROUPS).filter(([g]) => !g.startsWith('_')) as [string, string[]][];
+  const seen = groups.flatMap(([, l]) => l);
+  assert.deepEqual([...seen].sort(), Object.keys(CHECKS).sort());
+  assert.equal(new Set(seen).size, seen.length);
+  assert.ok(groups.length <= 5, 'the free plan runs 5 macOS jobs at once');
+  for (const [n, c] of Object.entries(CHECKS)) { assert.ok(['store', 'gate'].includes(c.build), n); assert.ok(c.minSteps >= 8, n); }
+  const wf = readFileSync(pathJoin(root, '.github/workflows/device-gate.yml'), 'utf8');
+  for (const [g] of groups) assert.match(wf, new RegExp(`group: \\[[^\\]]*\\b${g}\\b`), `the matrix does not run group ${g}`);
+});
+
+test('every mutation names a real check and a build, and every check has a mutation', () => {
+  const dir = pathJoin(root, 'scripts/device-gate/mutations');
+  const names = readdirSync(dir).filter(n => n.endsWith('.patch'));
+  const covered = new Set<string>();
+  for (const n of names) {
+    const p = readFileSync(pathJoin(dir, n), 'utf8');
+    const check = p.match(/^# check: (.+)$/m)?.[1], build = p.match(/^# build: (store|gate)$/m)?.[1];
+    assert.ok(check && CHECKS[check], `${n}: # check: names no check`);
+    assert.equal(build, CHECKS[check!]!.build, `${n}: # build: must be the check's own build`);
+    assert.match(p, /^# breaks: .{10,}$/m, `${n}: # breaks: says what it breaks`);
+    covered.add(check!);
+  }
+  assert.deepEqual([...covered].sort(), Object.keys(CHECKS).sort());
+});
+
+const tsv = (rows: [string, string][]) => rows.map(([c, v]) => `${c}\t${v}\tevidence`).join('\n') + '\n';
+const groups = Object.entries(GROUPS).filter(([g]) => !g.startsWith('_')) as [string, string[]][];
+const allPass = Object.fromEntries(groups.map(([g, l]) => [g, tsv(l.map(c => [c, 'pass']))]));
+const files = (skip?: string) => Object.fromEntries(groups.map(([g]) => [g, g === skip ? null : g]));
+
+test('five passing groups pass; a group that uploaded nothing, an empty file or a not-run check fails', () => {
+  assert.equal(passed(join(files(), g => allPass[g]!), files()), true);
+  assert.equal(passed(join(files('C'), g => allPass[g]!), files('C')), false);
+  assert.equal(passed(join(files(), g => g === 'B' ? '' : allPass[g]!), files()), false);
+  const one = groups[0]!;
+  const notRun = (g: string) => g === one[0] ? tsv(one[1].map((c, i) => [c, i ? 'pass' : 'not-run'])) : allPass[g]!;
+  assert.equal(passed(join(files(), notRun), files()), false);
+  assert.equal(passed(join({}, () => ''), {}), false, 'nothing judged is never a pass');
+  // One group's job shows only its own checks.
+  const solo = { A: 'A' }; assert.ok(lines(join(solo, g => allPass[g]!), solo).every(l => (GROUPS.A as string[]).some(c => l.includes(c))));
+});
+
+test('OCR boxes are turned into points on the screen', () => {
+  assert.deepEqual(parseBoxes('0.4000 0.8000 0.2000 0.0400\tSubscribe\nnoise', 402, 874), [{ text: 'Subscribe', x: 201, y: 717 }]);
+});
+
+test('the words a check looks for come from the app\'s copy, filled in as the app fills them', () => {
+  assert.equal(tr('en', 'journeys.start', { name: 'Morning Word' }), 'Start Morning Word');
+  assert.equal(tr('en', 'chat.left', { count: 0, limit: 5 }), '0 of 5 messages left today');
+  assert.equal(tr('ko', 'tabs.nights'), '밤');
+  assert.throws(() => tr('en', 'no.such.key'));
+});
