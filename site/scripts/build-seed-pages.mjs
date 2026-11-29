@@ -236,11 +236,15 @@ for (const [f, html] of legal) writeFileSync(join(pub, f), html);
   const compare = PAGES.filter(isCompare).map(item).join("\n");
   const st = storeConfig();
   const links = [st.app_store_url && `App Store: ${st.app_store_url}`, st.play_url && `Google Play: ${st.play_url}`].filter(Boolean).map((x) => ` ${x}.`).join("");
-  const out = s.replace(/<!-- pages:start -->[\s\S]*?<!-- pages:end -->/, `<!-- pages:start -->\n${list}\n<!-- pages:end -->`)
+  // The country download pages (/kr/ … /sg/en/), one line each, in SPEC order, titled as each page is.
+  const countries = COUNTRY.map(([path, html]) => `- [${/<title>([^<]+)<\/title>/.exec(html)?.[1] ?? path}](${BASE}${path})`).join("\n");
+  const out = s.replace(/<!-- countries:start -->[\s\S]*?<!-- countries:end -->/, `<!-- countries:start -->\n${countries}\n<!-- countries:end -->`)
+    .replace(/<!-- pages:start -->[\s\S]*?<!-- pages:end -->/, `<!-- pages:start -->\n${list}\n<!-- pages:end -->`)
     .replace(/<!-- compare:start -->[\s\S]*?<!-- compare:end -->/, `<!-- compare:start -->\n${compare}\n<!-- compare:end -->`)
     .replace(/<!-- stores:start -->[\s\S]*?<!-- stores:end -->/, `<!-- stores:start -->${storeWords("en", st).line}${links} No waitlist.<!-- stores:end -->`);
   if (!out.includes("<!-- pages:start -->")) { console.error("NAMED STOP [NO_LLMS_MARKER] llms.txt has no pages markers"); process.exit(1); }
   if (!out.includes("<!-- compare:start -->") || !compare) { console.error("NAMED STOP [NO_LLMS_MARKER] llms.txt has no compare markers, or no compare page was built"); process.exit(1); }
+  if (!out.includes("<!-- countries:start -->") || COUNTRY.length < 8) { console.error("NAMED STOP [NO_LLMS_MARKER] llms.txt has no countries markers, or fewer than 8 country pages were built"); process.exit(1); }
   if (!out.includes("<!-- stores:start -->")) { console.error("NAMED STOP [NO_LLMS_MARKER] llms.txt has no stores markers"); process.exit(1); }
   writeFileSync(f, out);
 }
