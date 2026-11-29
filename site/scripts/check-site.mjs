@@ -19,11 +19,14 @@
 // (6) the launch state is true per store (site/config/store.json, passed in so --self-test can hold both
 //     states with fixtures): a live store is never "coming soon"/"muy pronto"/"곧"/"即将上架", and once any
 //     store is live no page says the app is not out yet; a store with no URL is never "now on" it.
+// (7) llms-full.txt (every page as plain text) is checked page by page: each section by its own page's door,
+//     so a Mindset page's words are fine in its own section and caught in any other.
 // Exits 1 on any finding, and 1 if it read zero pages (rule 0). --self-test proves it can fail.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { storeConfig } from "../content/parts.mjs";
+import { llmsSections } from "./build-llms-full.mjs";
 
 const root = new URL("../public/", import.meta.url).pathname;
 
@@ -66,6 +69,11 @@ export function launchFindings(name, text, store) {
 const withoutUrls = (t) => t.replace(/<link rel="manifest"[^>]*>/g, "").replace(/(?:href|src)="[^"]*"/g, "").replace(/https?:\/\/[^\s"<]+/g, "");
 
 export function check(files, storeState = storeConfig()) {
+  // (7) llms-full.txt is split into its pages, each carrying its own page's door.
+  files = files.flatMap(([name, text]) => {
+    const secs = name === "llms-full.txt" ? llmsSections(text) : [];
+    return secs.length ? secs.map((sec) => [`llms-full.txt ${sec.url}`, `<meta name="pbs:door" content="${sec.door}">\n${sec.text}`]) : [[name, text]];
+  });
   const findings = [];
   const doorOf = new Map();
   for (const [name, text] of files) doorOf.set(name, text.match(/<meta name="pbs:door" content="(\w+)"/)?.[1] || "neutral");
@@ -169,6 +177,8 @@ if (isMain && process.argv.includes("--self-test")) {
   const cleanFiles = [["f.html", "<p>Listening does not guarantee sleep. Write to info@peacebestillapp.com.</p>"], ["i.xml", "<loc>https://peacebestillapp.com/questions/how-to-manifest/</loc>"], ["j.html", '<link rel="manifest" href="/site.webmanifest">'], ["k.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/account/subscriptions">cancel</a>']];
   const clean = [SOON, IOS, PLAY].flatMap((st) => check(cleanFiles, st));
   if (clean.length) { console.error(`check-site --self-test: flagged the legal contact or a negated guarantee: ${clean.join("; ")}`); process.exit(1); }
+  const full = check([["llms-full.txt", "# All\n\n<!-- page: https://peacebestillapp.com/a/ door=faith -->\nManifest your blessing.\n<!-- page: https://peacebestillapp.com/b/ door=mindset -->\nHow to manifest, gently.\n"]], SOON);
+  if (!full.some((f) => f.startsWith("llms-full.txt https://peacebestillapp.com/a/: manifesting words on a faith page")) || full.some((f) => f.includes("/b/"))) { console.error(`check-site --self-test: llms-full.txt not checked page by page: ${full.join("; ") || "nothing caught"}`); process.exit(1); }
   console.log(`OUTPUT check-site --self-test: caught all ${want.length + iosWant.length + playWant.length} planted faults across 3 store states`);
   process.exit(0);
 }
