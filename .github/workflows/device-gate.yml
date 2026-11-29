@@ -155,8 +155,9 @@ jobs:
             key=$(grep -r -a -l -F "$K" "$a" | wc -l | tr -d ' '); anytest=$(grep -r -a -l -E 'test_[A-Za-z0-9]{20,}' "$a" | wc -l | tr -d ' ')
             g=$(grep -r -a -l -F "$guard" "$a" | wc -l | tr -d ' ')
             case "$a" in
-              apps/store/*|apps/mut-*) kind=$(sed -n 's/^# build: //p' "../scripts/device-gate/mutations/$(basename "$(dirname "$a")" | sed 's/^mut-//').patch" 2>/dev/null); kind=${kind:-store} ;;
-              *) kind=gate ;;
+              apps/store/*) kind=store ;;
+              apps/gate/*) kind=gate ;;
+              *) kind=$(sed -n 's/^# build: //p' "../scripts/device-gate/mutations/$(basename "$(dirname "$a")" | sed 's/^mut-//').patch") ;;
             esac
             if [ "$kind" = store ]; then
               [ "$key" = 0 ] && [ "$anytest" = 0 ] && [ "$g" -gt 0 ] || { echo "NAMED STOP [GATE_TEST_STORE_IN_STORE_APP] $a (key files $key, test_ files $anytest, guard files $g)"; exit 1; }
