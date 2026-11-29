@@ -51,6 +51,8 @@ function fakeAudio({ autoLoad = true } = {}) {
     outsidePause() { audio.pause(); },
     outsidePlay() { audio.play(); },
     finish() { startedAt = null; emit(true); },
+    /** The native player's item failed to load (iOS AVPlayerItem .failed): it stays "waiting", it never plays. */
+    fail(error = 'A TLS error caused the secure connection to fail.') { queueMicrotask(() => { for (const l of listeners) l({ playing: startedAt !== null, isLoaded: false, didJustFinish: false, error }); }); },
     dispose() { audio.disposed = true; },
   };
   return audio satisfies AudioOutput;
@@ -292,6 +294,18 @@ test('with no audio host it shows not-ready and plays nothing', async () => {
   assert.equal(audio.uri, null);
   assert.equal(player.getState().error, 'audio-not-ready');
   assert.equal(player.getState().playing, false);
+});
+
+test('a night whose audio fails to load stops and says it could not play, never Pause at 0:00 forever', async () => {
+  // Device gate run 46252127351, nights-audio try 1: TLS -1200 on the audio host; the screen kept saying Pause.
+  const { audio, player } = setup();
+  await player.play(track(), FREE);
+  assert.equal(player.getState().playing, true);
+  audio.fail();
+  await flush();
+  assert.equal(player.getState().playing, false);
+  assert.equal(player.getState().error, 'play-failed');
+  assert.equal(audio.isPlaying, false);
 });
 
 test('a slow start that is overtaken by pause never begins playing', async () => {

@@ -19,7 +19,8 @@ export interface AudioOutput {
   dispose(): void;
 }
 
-export type AudioStatus = { playing: boolean; isLoaded: boolean; didJustFinish: boolean };
+/** `error`: the native player could not load the source (a dropped or refused connection, a missing file). */
+export type AudioStatus = { playing: boolean; isLoaded: boolean; didJustFinish: boolean; error?: string };
 
 /** AsyncStorage's shape. */
 export interface Store {
@@ -130,6 +131,14 @@ export function createPlayer(options: {
   const unsubscribeStatus = audio.onStatus((status) => {
     if (status.isLoaded && loadWaiters.length) { const waiters = loadWaiters; loadWaiters = []; for (const w of waiters) w(); }
     if (!loaded) return;
+    // A source that failed to load never plays: without this the screen said Pause at 0:00 forever (device gate run
+    // 46252127351, nights-audio try 1: TLS -1200 on the audio host, AVPlayer's item failed, no word to her).
+    if (status.error && state.track === loaded) {
+      stopSaving();
+      audio.pause();
+      set({ playing: false, position: 0, response: null, error: 'play-failed' });
+      return;
+    }
     if (status.didJustFinish) {
       const track = loaded;
       stopSaving();

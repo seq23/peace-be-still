@@ -245,14 +245,23 @@ function elapsed(els: El[]): number | null {
   return first.split(':').map(Number).reduce((s, n) => s * 60 + n, 0);
 }
 /** Plays the open night and proves the sound moves: the elapsed time advances at least 4 s over 8 s. */
+const PLAY_FAILS = ['listen.playFailed', 'listen.playFailedNetwork', 'listen.audioNotReady'] as const;
+/** The player's own "could not play" note on screen. "playFailedNetwork" is the night streamed and its audio did not
+ *  load (gate run 46252127351, nights-audio try 1: TLS -1200 on the runner): the phone's network, a not-run. The
+ *  others (a downloaded file that failed, a night not ready) are the app's fail. */
+export function playFailed(els: El[]): null {
+  const k = PLAY_FAILS.find(x => has(els, { text: t(x) }));
+  if (!k) return null;
+  if (k === 'listen.playFailedNetwork') throw new TestError(`Play showed "${t(k)}": the night's audio did not load (the phone's network; see device.log)`);
+  throw new AppFail(`Play showed "${t(k)}"`);
+}
 function playAndHearItMove(c: Ctx): string {
   tap(c, button(t('listen.play')), 'Play');
-  c.ui.waitFor(els => has(els, button(t('listen.pause'))) || ['listen.playFailed', 'listen.playFailedNetwork', 'listen.audioNotReady'].some(k => has(els, { text: t(k) })), 60_000, 'the night to start');
-  const now = c.ui.tree();
-  const fail = ['listen.playFailed', 'listen.playFailedNetwork', 'listen.audioNotReady'].find(k => has(now, { text: t(k) }));
-  if (fail) throw new AppFail(`Play showed "${t(fail)}"`);
+  c.ui.waitFor(els => has(els, button(t('listen.pause'))) || PLAY_FAILS.some(k => has(els, { text: t(k) })), 60_000, 'the night to start');
+  playFailed(c.ui.tree());
   step(c, 'the button now says Pause');
-  const a = c.ui.waitFor(els => { const s = elapsed(els); return s !== null && s >= 1 ? { s } : null; }, 45_000, 'the time to leave 0:00', false);
+  // Pause shows at once; a source that then fails to load turns into the player's note, which ends the wait.
+  const a = c.ui.waitFor(els => { playFailed(els); const s = elapsed(els); return s !== null && s >= 1 ? { s } : null; }, 45_000, 'the time to leave 0:00', false);
   if (!a) throw new AppFail('the night "plays" (Pause is shown) but its time never left 0:00 in 45 s');
   const t0 = Date.now(); pause(8000);
   const b = elapsed(c.ui.tree()), took = Math.round((Date.now() - t0) / 1000); // the wall time between the two reads, not the pause

@@ -21,7 +21,9 @@ export function expoAudioOutput(): AudioOutput {
   const listeners = new Set<(status: AudioStatus) => void>();
   player.addListener('playbackStatusUpdate', (status) => {
     if (status.isLoaded) ready = true;
-    const forwarded = { playing: status.playing, isLoaded: ready, didJustFinish: status.didJustFinish };
+    // expo-audio sends `error` when the item fails to load (ios/AudioPlayer.swift, status .failed); its type omits it.
+    const error = (status as { error?: unknown }).error;
+    const forwarded = { playing: status.playing, isLoaded: ready, didJustFinish: status.didJustFinish, ...(typeof error === 'string' && error ? { error } : {}) };
     for (const listener of listeners) listener(forwarded);
   });
   return {

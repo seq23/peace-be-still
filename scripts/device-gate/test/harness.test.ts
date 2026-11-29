@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { tmpdir } from 'node:os';
 import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
-import { allWords, CHECKS, psalmShelfStuck, replyKind, tr, type Ctx } from '../checks';
+import { allWords, CHECKS, playFailed, psalmShelfStuck, replyKind, tr, type Ctx } from '../checks';
 import { AppFail, TestError, type Sim } from '../sim';
 import { decide, settle } from '../gate';
 import { GROUPS, join, lines, passed } from '../result.mjs';
@@ -103,6 +103,15 @@ test('chat: a reply is its kind; the chat\'s "couldn\'t reach us" note is a repl
   assert.equal(replyKind(was, note), 'offline');
   // A note left from an earlier send is not this send's reply.
   assert.equal(replyKind(note, note), null);
+});
+
+test('the player\'s own "could not play" note: a streamed night that did not load is the network; the rest fail the app', () => {
+  const player = (note?: string) => elements(phone([{ type: 'Button', AXLabel: 'Pause', frame: f(150, 400, 100, 60) }, ...(note ? [{ type: 'StaticText', AXLabel: tr('en', note), frame: f(16, 300, 370, 40) }] : [])]));
+  assert.equal(playFailed(player()), null);
+  // Gate run 46252127351, nights-audio try 1: TLS -1200 on the runner, the night streamed and never loaded.
+  assert.throws(() => playFailed(player('listen.playFailedNetwork')), (e: unknown) => e instanceof TestError && /did not load/.test(e.message));
+  assert.throws(() => playFailed(player('listen.playFailed')), (e: unknown) => e instanceof AppFail);
+  assert.throws(() => playFailed(player('listen.audioNotReady')), (e: unknown) => e instanceof AppFail);
 });
 
 test('a Psalm Nights shelf with nothing to play: every night "Not ready yet" is the network (not-run); else the app fails', () => {
