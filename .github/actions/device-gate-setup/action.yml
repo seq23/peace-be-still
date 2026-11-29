@@ -33,7 +33,11 @@ runs:
     - name: Unpack the apps
       shell: bash
       run: |
-        for z in packed/*.zip; do n=$(basename "$z" .zip); mkdir -p "apps/$n"; ditto -x -k "$z" "apps/$n"; test -d "apps/$n/PeaceBeStill.app"; done; ls apps
+        # The apps are packed encrypted with the Test Store key (the job's GATE_PACK_KEY, repo secret REVENUECAT_TEST_STORE_KEY).
+        [ -n "$GATE_PACK_KEY" ] || { echo "NAMED STOP [GATE_TEST_STORE_KEY_MISSING] the job has no GATE_PACK_KEY"; exit 2; }
+        for z in packed/*.zip.enc; do n=$(basename "$z" .zip.enc); mkdir -p "apps/$n"
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:GATE_PACK_KEY -in "$z" -out "$n.zip" && ditto -x -k "$n.zip" "apps/$n" && rm "$n.zip"; test -d "apps/$n/PeaceBeStill.app"
+        done; ls apps
     - name: Install AXe
       shell: bash
       run: |

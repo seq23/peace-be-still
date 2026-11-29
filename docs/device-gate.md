@@ -9,11 +9,14 @@ proof). Harness: `scripts/device-gate/` (copied from keepmyproof `@ 50a866b`, ea
 
 | Build | What it is | Used by |
 |---|---|---|
-| store | Release for the Simulator, no `EXPO_PUBLIC_PBS_GATE`, no RevenueCat key (none on GitHub): the free lane of what ships | first-open-morning-word, settings, korean, chinese, chat-free-limit, chat-crisis-teen, nights-audio |
-| gate | the same app plus `scripts/device-gate/seam/` (applied in CI only, never on main's app sources): Apple's local test store (`PeaceBeStill.storekit`, loaded by `SKTestSession`) answers `connectStore()` in place of RevenueCat | purchase-buy-unlocks, member-never-sees-buy, purchase-restore, own-night-record-delete, teen-no-own-night |
+| store | Release for the Simulator, no RevenueCat key at all: the free lane of what ships, with RevenueCat's crash-on-a-test-key guard compiled in | first-open-morning-word, settings, korean, chinese, chat-free-limit, chat-crisis-teen, nights-audio |
+| gate | the same app sources with RevenueCat's Test Store key (repo secret `REVENUECAT_TEST_STORE_KEY`, through app.config.ts's `REVENUECAT_PBS_TEST_STORE` path) and RevenueCat's pod compiled with its `BYPASS_SIMULATED_STORE_RELEASE_CHECK` flag; purchases go through RevenueCat's Test Store dialog (Test valid purchase / Test failed purchase / Cancel) | purchase-buy-unlocks, purchase-failed-cancel-stay-free, member-never-sees-buy, purchase-restore, own-night-record-delete, teen-no-own-night |
 
 Both builds turn over-the-air updates off (`EXUpdatesEnabled false`), so the bundle tested is this commit's. The
-workflow refuses a store app that carries any part of the seam and a gate app without it.
+workflow refuses a store app that carries the test key, any `test_` key or lacks RevenueCat's release guard, and a
+gate app without the key or with the guard still in. The apps are cached and passed between jobs only encrypted
+(the test key is the passphrase), and evidence files are scrubbed of the key before upload, so the public repo's
+artifacts never hand out a key that can make test purchases.
 
 What the gate build does not prove: RevenueCat's own server (a purchase in Apple's local test store is unknown to
 RevenueCat, so features the chat server unlocks from RevenueCat, such as paid private chat and Made for you, are not
@@ -34,9 +37,10 @@ and onboards like a person: the door, a birth year, a journey. Words are read fr
 | chat-free-limit | today's free chat (live server, TEST messages, free lane) | 5 answers; the 5th in full, then the upgrade offer, "Come back tomorrow for 5 more free", "0 of 5" |
 | chat-crisis-teen | teen chat (live server, teen lane: card and hotline, no model) | the crisis card with its 988 line and the safety question; no upgrade offer |
 | nights-audio | nights | a Psalm Night plays and its time advances at least 4 s in 8 s |
-| purchase-buy-unlocks | nights-used, paywall | the week's second night locked; Join, the App Store sheet (tree or OCR, touched by point); the same night then has Play |
+| purchase-buy-unlocks | nights-used, paywall | the week's second night locked; Join, the Test Store's valid purchase; the same night then has Play |
+| purchase-failed-cancel-stay-free | paywall | a failed purchase shows "We couldn't complete the purchase", a cancelled one brings Join back; the night stays locked, also after a relaunch |
 | member-never-sees-buy | paid-member | "Your paid access is active." and no Join button, after buying and after a relaunch |
-| purchase-restore | paywall | Restore with nothing bought says so; after buying and a new install, Restore brings paid back |
+| purchase-restore | paywall | Restore with nothing bought says so; after buying, Restore checks and answers paid (the Test Store restores the same install's customer only; a restore after a reinstall is Apple's receipt and is not tested here) |
 | own-night-record-delete | tap-through-own-night.json | written, recorded in her own voice, saved (the .m4a is on the phone), kept across a relaunch; Delete empties the list and removes the file, also after a relaunch |
 | teen-no-own-night | own-night-teen | a paid teen never sees or is sold Write your own night (price screen, Today, Nights, its link) |
 

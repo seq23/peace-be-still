@@ -6,16 +6,16 @@
 // live service could not do its part; it returns its evidence when the app did the right thing.
 // Every word a check looks for comes from the app's own copy (app/src/i18n/<lang>.json), never typed here.
 //   store build: what ships (no RevenueCat key on GitHub, so the free lane): chat, nights, audio, languages, settings.
-//   gate build: the same app with scripts/device-gate/seam (Apple's local test store in place of RevenueCat): every
-//               check that buys.
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, copyFileSync } from 'node:fs';
+//   gate build: the same app sources with RevenueCat's Test Store key (.github/workflows/device-gate.yml): every check
+//               that buys, fails or cancels a purchase, restores, or uses what paid unlocks in the app.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { AppFail, run, TestError, type Sim } from './sim';
 import { center, find, type El, type Target, type Ui } from './ui';
 
 const here = import.meta.dirname;
 const APP = join(here, '..', '..', 'app');
-export interface Ctx { sim: Sim; ui: Ui; app: string; build: 'store' | 'gate'; work: string; log: (s: string) => void; ocr: string; steps: number }
+export interface Ctx { sim: Sim; ui: Ui; app: string; build: 'store' | 'gate'; work: string; log: (s: string) => void; steps: number }
 export interface Check { build: 'store' | 'gate'; minSteps: number; run: (c: Ctx) => string }
 
 // ── the app's words ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -76,7 +76,6 @@ const born = (band: 'adult' | 'teen') => String(new Date().getFullYear() - (band
 export function onboard(c: Ctx, o: { lang?: Lang; door: 'faith' | 'mindset'; band: 'adult' | 'teen'; journey?: string }): void {
   const lang = o.lang ?? 'en';
   c.sim.freshInstall(c.app); step(c, `installed the ${c.build} build`);
-  if (c.build === 'gate') prepareTestStore(c);
   c.sim.launch(lang === 'en' ? [] : ['-AppleLanguages', `(${lang})`, '-AppleLocale', lang === 'ko' ? 'ko_KR' : 'zh_CN']);
   c.ui.tabs = tabNames(lang);
   expect(c, { text: tr(lang, 'door.title') }, 120_000, `the door question in ${lang}`);
@@ -95,65 +94,32 @@ function goTab(c: Ctx, lang: Lang, k: typeof TABS[number]) { tap(c, tab(lang, k)
 function past3am(c: Ctx) { const els = c.ui.tree(); if (has(els, starts(t('hush.showAll')))) tap(c, starts(t('hush.showAll')), 'Show everything'); }
 
 // ── the test store (gate build) ────────────────────────────────────────────────────────────────────────────────────
-/** Puts Apple's local test store file where the gate build's StoreKit module reads it, with a reset mark so no
- *  purchase of another check carries over. */
-function prepareTestStore(c: Ctx, reset = true) {
-  const dir = c.sim.gateDir();
-  copyFileSync(join(here, 'seam', 'PeaceBeStill.storekit'), join(dir, 'PeaceBeStill.storekit'));
-  if (reset) writeFileSync(join(dir, 'reset'), '1'); step(c, 'put the test store in place');
-}
-/** Every line Apple's Vision reads on the screen now, with its box in points. */
-export function parseBoxes(out: string, w: number, h: number): { text: string; x: number; y: number }[] {
-  return out.split('\n').filter(l => l.includes('\t')).map(l => {
-    const [box, text] = l.split('\t') as [string, string];
-    const [x, y, bw, bh] = box.split(' ').map(Number) as [number, number, number, number];
-    return { text: text.trim(), x: Math.round((x + bw / 2) * w), y: Math.round((y + bh / 2) * h) };
-  });
-}
-function ocrLines(c: Ctx, label: string): { text: string; x: number; y: number }[] {
-  if (!existsSync(c.ocr)) throw new TestError('the OCR tool did not build: the App Store sheet cannot be read');
-  const shot = join(c.work, `${label}.png`); c.sim.screenshot(shot);
-  const r = run(c.ocr, ['--boxes', shot], { timeout: 60_000 });
-  if (r.status !== 0) throw new TestError(`OCR could not read ${label}.png: ${r.err.slice(0, 200)}`);
-  const app = c.ui.tree()[0]?.box ?? { x1: 0, y1: 0, x2: 402, y2: 874 };
-  return parseBoxes(r.out, app.x2 - app.x1, app.y2 - app.y1);
-}
-/** The App Store sheet is another process's view: its button is found in the screen tree, else read with OCR, and
- *  touched by point. Then the "You're all set" alert, if iOS shows one. */
-function confirmAppStoreSheet(c: Ctx) {
-  const word = /^(Subscribe|Confirm|Purchase|Buy)$/;
-  let hit: { x: number; y: number } | undefined;
-  const end = Date.now() + 90_000;
-  for (let k = 0; !hit && Date.now() < end; k++) {
-    const el = find(c.ui.tree(), { text: word, type: /Button/ });
-    if (el) hit = center(el.box);
-    else hit = ocrLines(c, `sheet-${k + 1}`).find(l => word.test(l.text));
-    if (!hit) pause(3000);
-  }
-  if (!hit) throw new TestError('the App Store sheet never showed a Subscribe button (tree and OCR, 90 s)');
-  c.ui.touchPoint(hit.x, hit.y, 'App Store Subscribe'); step(c, 'confirmed the App Store sheet');
-  // Some iOS versions ask once more ("Confirm"/"OK"); each is touched when seen, for up to 20 s.
-  const more = /^(OK|Confirm|Done)$/;
-  for (const until = Date.now() + 20_000; Date.now() < until;) {
-    pause(2500);
-    const el = find(c.ui.tree(), { text: more, type: /Button/ });
-    const p = el ? center(el.box) : ocrLines(c, 'sheet-after').find(l => more.test(l.text));
-    if (!p) break;
-    c.ui.touchPoint(p.x, p.y, 'App Store OK'); step(c, 'closed the App Store alert');
-  }
+/** RevenueCat's Test Store dialog (an alert in the app's own process). Its words are RevenueCat's, not the app's:
+ *  purchases-ios 5.101.0 Sources/Purchasing/SimulatedStore/SimulatedStorePurchaseUI.swift. */
+const TEST_STORE = { title: 'Test Store Purchase', valid: 'Test valid purchase', failed: 'Test failed purchase', cancel: 'Cancel', wrongKey: 'Wrong API Key' };
+type Answer = 'valid' | 'failed' | 'cancel';
+/** Waits for the Test Store dialog and taps one answer. No dialog in 60 s is the app's fault (Join opened nothing);
+ *  RevenueCat's "Wrong API Key" alert is the harness's (the gate build's key or guard bypass is wrong). */
+function answerTestStore(c: Ctx, answer: Answer) {
+  const seen = c.ui.waitFor(els => has(els, { text: TEST_STORE.wrongKey }) ? 'wrong' : has(els, { text: TEST_STORE.title }) ? 'dialog' : null, 60_000, 'the Test Store dialog', false);
+  if (seen === 'wrong') throw new TestError(`RevenueCat said "${TEST_STORE.wrongKey}": the gate build's Test Store key or its release-guard bypass is wrong`);
+  if (!seen) throw new AppFail('Join opened no purchase dialog in 60 s');
+  tap(c, button(TEST_STORE[answer]), `the Test Store's "${TEST_STORE[answer]}"`);
 }
 const yearlyPrice = () => `$${JSON.parse(readFileSync(join(APP, 'src', 'config', 'products.json'), 'utf8')).products.yearly.usPrice}`;
-/** From the price screen: Join for the yearly plan through the App Store sheet; the screen then says paid is active. */
-function buyYearly(c: Ctx) {
+/** From the price screen: Join for the yearly plan, the Test Store's valid purchase; the screen then says paid is active. */
+function joinYearly(c: Ctx) {
   const join = button(t('paid.join.yearly', { price: yearlyPrice() }));
   const ready = c.ui.waitFor(els => has(els, join) ? 'join' : has(els, starts(t('paid.unavailable'))) ? 'none' : null, 60_000, 'the yearly Join button')!;
-  if (ready === 'none') throw new TestError(`the price screen says "${t('paid.unavailable')}": the local test store did not answer`);
+  if (ready === 'none') throw new TestError(`the price screen says "${t('paid.unavailable')}": RevenueCat's Test Store did not answer`);
   step(c, `saw the price ${yearlyPrice()} from the test store`);
   tap(c, join, 'Join for the yearly plan');
-  confirmAppStoreSheet(c);
+}
+function buyYearly(c: Ctx) {
+  joinYearly(c); answerTestStore(c, 'valid');
   const r = c.ui.waitFor(els => has(els, { text: t('paid.active') }) ? 'active'
     : ['paid.failed', 'paid.unconfirmed', 'paid.pending'].find(k => has(els, { text: t(k) })), 90_000, 'the purchase to finish')!;
-  if (r !== 'active') throw new AppFail(`after the App Store sheet said yes, the price screen says "${t(r)}"`);
+  if (r !== 'active') throw new AppFail(`after the Test Store's valid purchase, the price screen says "${t(r)}"`);
   step(c, 'the price screen says paid access is active');
 }
 function openPaidScreen(c: Ctx) {
@@ -169,6 +135,22 @@ function memberSeesNoBuy(c: Ctx, when: string) {
   const join = words.find(w => w.startsWith(lead('paid.join.yearly')) || w.startsWith(lead('paid.join.monthly')));
   if (join) throw new AppFail(`a member still sees "${join}" ${when}`);
   step(c, `no Join button ${when}`);
+}
+
+/** A faith adult on Psalm Nights: the first night plays, the second is locked for the free week. Returns the rows. */
+function lockedSecondNight(c: Ctx): string[] {
+  onboard(c, { door: 'faith', band: 'adult', journey: t('journey.psalmNights.name') });
+  const rows = psalmRows(c).map(r => r.text.split(',')[0]!);
+  openRow(c, rows[0]!); playAndHearItMove(c);
+  tap(c, button(t('listen.close')), 'Close');
+  openRow(c, rows[1]!);
+  expect(c, starts(nextFreeLead()), 30_000, 'the second night locked for the free week');
+  return rows;
+}
+const nextFreeLead = () => t('listen.nextFreeNight', { day: '' }).replace(/\.$/, '').trim();
+/** The open night: Play, or the next-free-night lock. */
+function secondNightState(c: Ctx): 'play' | 'locked' {
+  return c.ui.waitFor(els => has(els, button(t('listen.play'))) ? 'play' : has(els, starts(nextFreeLead())) ? 'locked' : null, 30_000, 'the night to settle')!;
 }
 
 // ── nights ─────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -337,22 +319,37 @@ export const CHECKS: Record<string, Check> = {
     openRow(c, rows[0]!.text.split(',')[0]!);
     return `${rows[0]!.text.split(',')[0]}: ${playAndHearItMove(c)}`;
   } },
-  // Purchases through Apple's local test store: the free week's second night is locked, Join opens the App Store
-  // sheet, and after it the same night plays.
+  // Purchases through RevenueCat's Test Store: the free week's second night is locked, Join opens the purchase
+  // dialog, a valid purchase unlocks it, and the same night plays.
   'purchase-buy-unlocks': { build: 'gate', minSteps: 18, run: c => {
-    onboard(c, { door: 'faith', band: 'adult', journey: t('journey.psalmNights.name') });
-    const rows = psalmRows(c).map(r => r.text.split(',')[0]!);
-    openRow(c, rows[0]!); playAndHearItMove(c);
-    tap(c, button(t('listen.close')), 'Close');
-    openRow(c, rows[1]!);
-    expect(c, starts(t('listen.nextFreeNight', { day: '' }).replace(/\.$/, '').trim()), 30_000, 'the second night locked for the free week');
+    const rows = lockedSecondNight(c);
     tap(c, button(t('listen.seePlans')), 'See plans');
     buyYearly(c);
     tap(c, button(t('paid.close')), 'Close the price screen');
-    const after = c.ui.waitFor(els => has(els, button(t('listen.play'))) ? 'play' : has(els, starts(t('listen.nextFreeNight', { day: '' }).replace(/\.$/, '').trim())) ? 'locked' : null, 30_000, 'the night after buying')!;
-    if (after !== 'play') throw new AppFail('after buying, the same night still says the next free night is later');
+    if (secondNightState(c) !== 'play') throw new AppFail('after buying, the same night still says the next free night is later');
     step(c, 'the locked night now has Play');
-    return `${rows[1]} was locked, bought the yearly plan (${yearlyPrice()}) in the App Store sheet, it then had Play`;
+    return `${rows[1]} was locked, bought the yearly plan (${yearlyPrice()}) through the Test Store, it then had Play`;
+  } },
+  // A failed purchase and a cancelled one leave her on the free plan: the night stays locked, also after a relaunch.
+  'purchase-failed-cancel-stay-free': { build: 'gate', minSteps: 20, run: c => {
+    const rows = lockedSecondNight(c);
+    tap(c, button(t('listen.seePlans')), 'See plans');
+    joinYearly(c); answerTestStore(c, 'failed');
+    const f = c.ui.waitFor(els => has(els, { text: t('paid.active') }) ? 'active' : has(els, { text: t('paid.failed') }) ? 'failed' : null, 60_000, 'the failed purchase to show', false);
+    if (f === 'active') throw new AppFail('a failed purchase made her paid');
+    if (!f) throw new AppFail(`a failed purchase showed neither "${t('paid.failed')}" nor anything else in 60 s`);
+    step(c, `failed purchase: "${t('paid.failed')}"`);
+    joinYearly(c); answerTestStore(c, 'cancel');
+    const k = c.ui.waitFor(els => has(els, { text: t('paid.active') }) ? 'active' : has(els, button(t('paid.join.yearly', { price: yearlyPrice() }))) ? 'join' : null, 60_000, 'the price screen after Cancel', false);
+    if (k !== 'join') throw new AppFail(k === 'active' ? 'a cancelled purchase made her paid' : 'after Cancel the Join button never came back');
+    step(c, 'cancelled purchase: Join is offered again');
+    tap(c, button(t('paid.close')), 'Close the price screen');
+    if (secondNightState(c) !== 'locked') throw new AppFail('after a failed and a cancelled purchase, the locked night has Play');
+    relaunch(c);
+    goTab(c, 'en', 'nights'); past3am(c); openRow(c, rows[1]!);
+    if (secondNightState(c) !== 'locked') throw new AppFail('after a failed and a cancelled purchase and a relaunch, the locked night has Play');
+    step(c, 'still locked after a relaunch');
+    return `${rows[1]} stayed locked after a failed purchase ("${t('paid.failed')}"), a cancelled one, and a relaunch`;
   } },
   // A member never sees Buy again: not after buying, not after a relaunch.
   'member-never-sees-buy': { build: 'gate', minSteps: 16, run: c => {
@@ -364,36 +361,26 @@ export const CHECKS: Record<string, Check> = {
     memberSeesNoBuy(c, 'after a relaunch');
     return 'paid access active and no Join button, after buying and after a relaunch';
   } },
-  // Restore Purchases: with nothing bought it says so; after a purchase and a new install it brings paid back.
-  'purchase-restore': { build: 'gate', minSteps: 22, run: c => {
+  // Restore Purchases: with nothing bought it says so; after a purchase it answers paid. (RevenueCat's Test Store
+  // restores the same install's customer only; a restore after a reinstall is Apple's receipt, see ## Not built.)
+  'purchase-restore': { build: 'gate', minSteps: 14, run: c => {
     onboard(c, { door: 'faith', band: 'adult' });
     openPaidScreen(c);
     c.ui.waitFor(els => has(els, button(t('paid.join.yearly', { price: yearlyPrice() }))), 60_000, 'the prices');
     tap(c, button(t('paid.restore')), 'Restore Purchases (nothing bought)');
-    const none = c.ui.waitFor(els => has(els, { text: t('paid.nothingToRestore') }) ? 'none' : has(els, { text: t('paid.active') }) ? 'paid' : has(els, { text: t('paid.restoreFailed') }) ? 'failed' : null, 90_000, 'Restore to answer', false) ?? appFail('Restore Purchases showed no answer in 90 s');
-    if (none === 'paid') throw new AppFail('Restore with nothing bought made her paid');
-    if (none === 'failed') throw new TestError(`Restore said "${t('paid.restoreFailed')}" with nothing bought: the test store did not answer`);
+    const restored = () => c.ui.waitFor(els => ['paid.nothingToRestore', 'paid.restoreFailed'].find(k => has(els, { text: t(k) })) ?? (has(els, { text: t('paid.active') }) ? 'paid.active' : null), 90_000, 'Restore to answer', false) ?? appFail('Restore Purchases showed no answer in 90 s');
+    const none = restored();
+    if (none === 'paid.active') throw new AppFail('Restore with nothing bought made her paid');
+    if (none === 'paid.restoreFailed') throw new TestError(`Restore said "${t('paid.restoreFailed')}" with nothing bought: the test store did not answer`);
     step(c, `nothing bought: "${t('paid.nothingToRestore')}"`);
     buyYearly(c);
-    // A new install of the app on the same Apple Account: the test store keeps the purchase, the app keeps nothing.
-    c.sim.freshInstall(c.app); step(c, 'deleted and reinstalled the app');
-    prepareTestStore(c, false);
-    c.sim.launch();
-    see(c, { text: t('door.title') }, 120_000, 'the door again (a new install)');
-    tap(c, starts(t('door.faith.title')), 'the faith door');
-    c.ui.type({ text: t('age.year'), type: /TextField/ }, born('adult')); step(c, 'typed the birth year');
-    tap(c, button(t('age.continue')), 'Continue');
-    tap(c, starts(t('journey.hushHarbor.name')), 'Hush Harbor');
-    tap(c, button(t('journeys.start', { name: t('journey.hushHarbor.name') })), 'Start');
-    see(c, tab('en', 'today'), 60_000, 'the tab bar');
-    openPaidScreen(c);
-    const pre = c.ui.waitFor(els => has(els, { text: t('paid.active') }) ? 'paid' : has(els, button(t('paid.restore'))) ? 'free' : null, 60_000, 'the price screen to settle')!;
-    tap(c, button(t('paid.restore')), 'Restore Purchases');
-    const r = c.ui.waitFor(els => has(els, { text: t('paid.active') }) ? 'paid' : ['paid.nothingToRestore', 'paid.restoreFailed'].find(k => has(els, { text: t(k) })), 90_000, 'Restore to answer', false) ?? appFail('Restore Purchases showed no answer in 90 s');
-    if (r !== 'paid') throw new AppFail(`after a purchase and a new install, Restore says "${t(r)}"`);
-    step(c, 'Restore brought paid access back');
+    tap(c, button(t('paid.restore')), 'Restore Purchases (after buying)');
+    pause(3000); // the answer replaces the active line only if Restore says otherwise
+    const r = restored();
+    if (r !== 'paid.active') throw new AppFail(`after a purchase, Restore says "${t(r)}"`);
+    step(c, 'Restore answered paid');
     memberSeesNoBuy(c, 'after Restore');
-    return `nothing to restore before buying; after buying and a new install, Restore → paid (${pre === 'paid' ? 'the app already saw the purchase at launch' : 'free until Restore'})`;
+    return `nothing to restore before buying; after buying, Restore answered paid`;
   } },
   // Write your own night (paid, 18+, Mindset door): write it yourself, record it in your own voice, save it; it is kept
   // across a relaunch; Delete removes it and its recording from the phone, and it stays gone after a relaunch.

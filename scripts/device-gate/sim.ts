@@ -3,7 +3,7 @@
 // Peace Be Still: bundle com.peacebestillapp.mobile, process PeaceBeStill. KeepMyProof's Face ID and Keychain-fixture
 // helpers are dropped (Peace Be Still keeps nothing in the Keychain and has no Face ID lock).
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -58,8 +58,6 @@ export class Sim {
     const c = r.out.trim(); if (!c || !existsSync(c)) throw new TestError('the app has no data container');
     return c;
   }
-  /** Documents/pbs-gate: the gate build's folder (scripts/device-gate/seam: the StoreKit test file lives here). */
-  gateDir(...sub: string[]) { const d = join(this.container(), 'Documents', 'pbs-gate', ...sub); mkdirSync(d, { recursive: true }); return d; }
   /** Allows (or takes back) one of the phone's privacy permissions for the app, as Settings › Privacy does. */
   privacy(action: 'grant' | 'revoke' | 'reset', service: 'microphone' | 'all') { this.simctl(['privacy', this.udid, action, service, BID], false); }
   screenshot(file: string) { this.simctl(['io', this.udid, 'screenshot', file], false); }

@@ -51,11 +51,6 @@ function main() {
   const logFile = join(out, 'gate.log'), tsv = join(out, 'checks.tsv'); writeFileSync(tsv, '');
   const log = (s: string) => { const line = `${new Date().toISOString().slice(11, 19)} ${s}`; console.log(line); appendFileSync(logFile, line + '\n'); };
   if (run('xcrun', ['simctl', 'list', 'devices', udid]).out.indexOf('Booted') < 0) { console.log(`NAMED STOP [GATE_NO_SIMULATOR] ${udid} is not a booted Simulator`); process.exit(2); }
-  // Vision OCR (the App Store sheet and system alerts are other processes' views), compiled once. A check that needs
-  // it and finds it missing is not-run (checks.ts ocrLines).
-  const ocr = join(out, 'ocr');
-  const built = run('swiftc', ['-O', join(here, 'ocr.swift'), '-o', ocr], { timeout: 300_000 });
-  if (built.status !== 0) log(`OCR did not build: ${built.err.slice(0, 300)}`);
   const sim = new Sim(udid, log);
   (async () => {
     const final: Record<string, { result: Result; why: string }> = {};
@@ -68,7 +63,7 @@ function main() {
         log(`── ${name} (${check.build} build), try ${n}`);
         const ui = new Ui(sim, join(work, 'steps'), log);
         const video = sim.record(join(work, 'screen.mp4')), started = Date.now();
-        const ctx: Ctx = { sim, ui, app: resolve(check.build === 'gate' ? gateApp : storeApp), build: check.build, work, log, ocr, steps: 0 };
+        const ctx: Ctx = { sim, ui, app: resolve(check.build === 'gate' ? gateApp : storeApp), build: check.build, work, log, steps: 0 };
         let a: Attempt;
         try { a = { result: 'pass', why: check.run(ctx) }; }
         catch (e) {

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { clear, elements, find, keyboard, tabBar, type AxNode } from '../ui';
-import { CHECKS, parseBoxes, tr } from '../checks';
+import { CHECKS, tr } from '../checks';
 import { decide } from '../gate';
 import { GROUPS, join, lines, passed } from '../result.mjs';
 
@@ -101,9 +101,6 @@ test('five passing groups pass; a group that uploaded nothing, an empty file or 
   const solo = { A: 'A' }; assert.ok(lines(join(solo, g => allPass[g]!), solo).every(l => (GROUPS.A as string[]).some(c => l.includes(c))));
 });
 
-test('OCR boxes are turned into points on the screen', () => {
-  assert.deepEqual(parseBoxes('0.4000 0.8000 0.2000 0.0400\tSubscribe\nnoise', 402, 874), [{ text: 'Subscribe', x: 201, y: 717 }]);
-});
 
 test('the words a check looks for come from the app\'s copy, filled in as the app fills them', () => {
   assert.equal(tr('en', 'journeys.start', { name: 'Morning Word' }), 'Start Morning Word');

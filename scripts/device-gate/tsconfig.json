@@ -4,6 +4,5 @@
     "skipLibCheck": true, "resolveJsonModule": true, "allowJs": true, "types": ["node"], "typeRoots": ["../../app/node_modules/@types"],
     "noUncheckedIndexedAccess": true
   },
-  "include": ["*.ts", "test/*.ts", "*.d.mts"],
-  "exclude": ["seam/**"]
+  "include": ["*.ts", "test/*.ts", "*.d.mts"]
 }
