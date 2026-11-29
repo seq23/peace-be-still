@@ -1,0 +1,17 @@
+# check: settings
+# build: store
+# breaks: two independent Settings rows (chat memory, birth year) are gone: the check must name both in its why
+diff --git a/app/app/settings.tsx b/app/app/settings.tsx
+index 361c08aa..178a159c 100644
+--- a/app/app/settings.tsx
++++ b/app/app/settings.tsx
+@@ -31,9 +31,7 @@ export default function SettingsScreen() {
+       <BackLink onPress={() => (router.canGoBack() ? router.back() : router.replace('/more'))}>{tabs('tabs.more')}</BackLink>
+       <Title>{t('settings.title')}</Title>
+       {settings.age !== 'child' && <LinkRow label={t('paid.title')} onPress={() => router.push('/paid')} />}
+-      {settings.age !== 'child' && <LinkRow label={t('memory.title')} onPress={() => router.push('/chat-memory')} />}
+       <LinkRow label={t('settings.door')} value={settings.door ? t(`doorName.${settings.door}`) : null} onPress={() => router.push({ pathname: '/door', params: { change: '1' } })} />
+-      <LinkRow label={t('settings.birthYear')} onPress={() => router.push({ pathname: '/age', params: { correct: '1' } })} />
+       {voices.length ? (
+         <View role="radiogroup" style={{ gap: 10, marginTop: 10 }}>
+           <Label>{t('settings.voice')}</Label>

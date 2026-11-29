@@ -48,7 +48,7 @@ and onboards like a person: the door, a birth year, a journey. Words are read fr
 
 Results are `pass`, `fail` or `not-run`. A tap is made only where it reaches its target (`ui.ts` `clear()`). A target
 that cannot be made clear, a Simulator that does not answer, a resting live chat service are `not-run`, never a pass.
-An end state a person should see and does not is a `fail`. A failure is tried again on a clean state: failing twice is
+An end state a person should see and does not is a `fail`. Every bug in one go (her rule, 28 Nov 2026): where a check makes several independent expectations on one screen, each miss is kept and the check goes on, then fails once with every miss in its why (`checks.ts` `miss()`/`look()`, `gate.ts` `settle()`); it stops at once only when the next step cannot run (the wrong screen, the app gone). A failure is tried again on a clean state: failing twice is
 a SUSPECTED APP BUG (`gate.ts` `decide()`). A pass needs its minimum number of steps and a screen video. Every try keeps
 `screen.mp4`, `final.png`, `final-tree.json` and `device.log` under `evidence/<check>/try-<n>/` in the group's artifact.
 

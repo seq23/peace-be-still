@@ -39,6 +39,14 @@ export function decide(tries: Attempt[], max = 3): { result: Result | 'again'; w
   return { result: 'again', why: '' };
 }
 
+/** A try's result with the misses its check kept (checks.ts miss()): any miss is a fail that names every miss, and
+ *  what stopped the check after them, if anything, follows them. No miss: the try as the check ended it. */
+export function settle(a: Attempt, misses: string[]): Attempt {
+  if (!misses.length) return a;
+  const all = misses.length === 1 ? misses[0]! : `${misses.length} misses: ${misses.map((m, k) => `(${k + 1}) ${m}`).join('; ')}`;
+  return { result: 'fail', why: a.result === 'pass' ? all : `${all}; then ${a.why}` };
+}
+
 function main() {
   const arg = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
   const out = resolve(arg('--out') ?? 'gate-out'), udid = arg('--udid'), gateApp = arg('--gate-app'), storeApp = arg('--store-app');
@@ -63,7 +71,7 @@ function main() {
         log(`── ${name} (${check.build} build), try ${n}`);
         const ui = new Ui(sim, join(work, 'steps'), log);
         const video = sim.record(join(work, 'screen.mp4')), started = Date.now();
-        const ctx: Ctx = { sim, ui, app: resolve(check.build === 'gate' ? gateApp : storeApp), build: check.build, work, log, steps: 0 };
+        const ctx: Ctx = { sim, ui, app: resolve(check.build === 'gate' ? gateApp : storeApp), build: check.build, work, log, steps: 0, misses: [] };
         let a: Attempt;
         try { a = { result: 'pass', why: check.run(ctx) }; }
         catch (e) {
@@ -71,6 +79,7 @@ function main() {
           a = { result: err.kind === 'app' ? 'fail' : 'not-run', why: `${err.kind === 'app' ? '' : 'test error: '}${err.message}` };
           if (!err.kind) log(String(err.stack));
         }
+        a = settle(a, ctx.misses);
         // Rule 0: a pass must have done its work (checks.ts counts each step; a check sets its own floor).
         if (a.result === 'pass' && ctx.steps < check.minSteps) a = { result: 'not-run', why: `test error: only ${ctx.steps} steps done, the check needs at least ${check.minSteps} (${a.why})` };
         ui.saveTree(join(work, 'final-tree.json')); sim.screenshot(join(work, 'final.png'));

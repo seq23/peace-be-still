@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { clear, elements, find, keyboard, tabBar, type AxNode } from '../ui';
 import { CHECKS, tr } from '../checks';
-import { decide } from '../gate';
+import { decide, settle } from '../gate';
 import { GROUPS, join, lines, passed } from '../result.mjs';
 
 const root = pathJoin(import.meta.dirname, '..', '..', '..');
@@ -56,6 +56,18 @@ test('tries: a pass is a pass only with no app failure before it; not-run is nev
   assert.equal(decide([{ result: 'fail', why: 'x' }]).result, 'again');
   assert.equal(decide([{ result: 'fail', why: 'x' }, { result: 'fail', why: 'x' }]).result, 'fail');
   assert.equal(decide([{ result: 'not-run', why: 'a' }, { result: 'not-run', why: 'b' }, { result: 'not-run', why: 'c' }]).result, 'not-run');
+});
+
+test('kept misses: any one miss fails the try, every miss is named, and what stopped the check follows them', () => {
+  const pass = { result: 'pass' as const, why: 'all seen' };
+  assert.deepEqual(settle(pass, []), pass);
+  assert.deepEqual(settle({ result: 'not-run', why: 'test error: sim' }, []), { result: 'not-run', why: 'test error: sim' });
+  assert.deepEqual(settle(pass, ['no tab']), { result: 'fail', why: 'no tab' });
+  const two = settle(pass, ['Settings has no "Chat memory"', 'Settings has no "Birth year"']);
+  assert.equal(two.result, 'fail');
+  assert.match(two.why, /^2 misses: \(1\) Settings has no "Chat memory"; \(2\) Settings has no "Birth year"$/);
+  assert.deepEqual(settle({ result: 'not-run', why: 'test error: tap missed' }, ['no 988 line']), { result: 'fail', why: 'no 988 line; then test error: tap missed' });
+  assert.equal(settle({ result: 'fail', why: 'wrong screen' }, ['a', 'b']).why, '2 misses: (1) a; (2) b; then wrong screen');
 });
 
 test('every check is in exactly one group, has code, a build and a step floor; the workflow runs every group', () => {

@@ -15,7 +15,7 @@ import { center, find, type El, type Target, type Ui } from './ui';
 
 const here = import.meta.dirname;
 const APP = join(here, '..', '..', 'app');
-export interface Ctx { sim: Sim; ui: Ui; app: string; build: 'store' | 'gate'; work: string; log: (s: string) => void; steps: number }
+export interface Ctx { sim: Sim; ui: Ui; app: string; build: 'store' | 'gate'; work: string; log: (s: string) => void; steps: number; misses: string[] }
 export interface Check { build: 'store' | 'gate'; minSteps: number; run: (c: Ctx) => string }
 
 // ── the app's words ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -55,6 +55,16 @@ function see(c: Ctx, tgt: Target, ms: number, what: string): El {
 function expect(c: Ctx, tgt: Target, ms: number, what: string): El {
   const e = c.ui.waitFor(els => find(els, tgt), ms, what, false);
   if (!e) throw new AppFail(`never showed ${what} (${Math.round(ms / 1000)} s)`);
+  step(c, `saw ${what}`); return e;
+}
+// Her rule (28 Nov 2026, "get all bugs and errors in one go"): where a check makes several independent expectations
+// on one screen, each miss is kept (miss(), look()) and the check goes on; gate.ts settle() then fails the try once with
+// every miss in its why. A check throws at once (expect(), AppFail) only when the next step cannot run without it.
+function miss(c: Ctx, why: string) { c.misses.push(why); c.log(`miss ${c.misses.length}: ${why}`); }
+/** expect() for an end state the next steps do not need: its absence is kept as a miss, and the check goes on. */
+function look(c: Ctx, tgt: Target, ms: number, what: string): El | null {
+  const e = c.ui.waitFor(els => find(els, tgt), ms, what, false);
+  if (!e) { miss(c, `never showed ${what} (${Math.round(ms / 1000)} s)`); return null; }
   step(c, `saw ${what}`); return e;
 }
 function tap(c: Ctx, tgt: Target, what: string) { c.ui.tap(tgt); step(c, `tapped ${what}`); }
@@ -133,12 +143,12 @@ function openPaidScreen(c: Ctx) {
 }
 /** A member's price screen: active, and no Join button and no plan to pick anywhere on it. */
 function memberSeesNoBuy(c: Ctx, when: string) {
-  expect(c, { text: t('paid.active') }, 60_000, `"${t('paid.active')}" ${when}`);
+  look(c, { text: t('paid.active') }, 60_000, `"${t('paid.active')}" ${when}`);
   const words = allWords(c);
   const lead = (k: string) => t(k, { price: '\u0000' }).split('\u0000')[0]!.trim(); // "Join for"
   const join = words.find(w => w.startsWith(lead('paid.join.yearly')) || w.startsWith(lead('paid.join.monthly')));
-  if (join) throw new AppFail(`a member still sees "${join}" ${when}`);
-  step(c, `no Join button ${when}`);
+  if (join) miss(c, `a member still sees "${join}" ${when}`);
+  else step(c, `no Join button ${when}`);
 }
 
 /** A faith adult on Psalm Nights: the first night plays, the second is locked for the free week. Returns the rows. */
@@ -246,16 +256,18 @@ export const CHECKS: Record<string, Check> = {
   // tap-through.json first-open + today: the door, the age, Morning Word, and Today's verse with its reference.
   'first-open-morning-word': { build: 'store', minSteps: 12, run: c => {
     onboard(c, { door: 'faith', band: 'adult', journey: t('journey.morningWord.name') });
-    for (const k of TABS) if (!has(c.ui.tree(), tab('en', k))) throw new AppFail(`an adult on the God's Word door has no ${k} tab`);
-    step(c, 'all five tabs are there');
-    expect(c, label(t('today.declaration.label')), 30_000, 'Today\'s declaration');
+    const bar = c.ui.tree();
+    for (const k of TABS) if (!has(bar, tab('en', k))) miss(c, `an adult on the God's Word door has no ${k} tab`);
+    step(c, 'looked for all five tabs');
+    look(c, label(t('today.declaration.label')), 30_000, 'Today\'s declaration');
     const ref = c.ui.waitFor(els => els.find(e => /\b\d+:\d+/.test(e.text) && /[A-Z][a-z]+/.test(e.text)), 30_000, 'a verse reference on Today', false);
-    if (!ref) throw new AppFail('Today shows no verse reference (book chapter:verse) under the declaration');
-    step(c, `saw the reference "${ref.text}"`);
+    if (!ref) miss(c, 'Today shows no verse reference (book chapter:verse) under the declaration');
+    else step(c, `saw the reference "${ref.text}"`);
     tap(c, starts(t('daily.openDeclaration')), 'Open declaration');
-    const page = c.ui.waitFor(els => els.filter(e => /StaticText/.test(e.type) && e.text.length > 40).length >= 1 && els, 30_000, 'the declaration page')!;
-    step(c, 'the declaration page has its words');
-    return `Morning Word: Today shows "${ref.text}"; the declaration page has ${page.filter(e => e.text.length > 40).length} lines of 40+ characters`;
+    const page = c.ui.waitFor(els => els.filter(e => /StaticText/.test(e.type) && e.text.length > 40).length >= 1 && els, 30_000, 'the declaration page', false);
+    if (!page) miss(c, 'the declaration page has no line of 40+ characters (30 s)');
+    else step(c, 'the declaration page has its words');
+    return `Morning Word: Today shows "${ref?.text}"; the declaration page has ${page ? page.filter(e => e.text.length > 40).length : 0} lines of 40+ characters`;
   } },
   // tap-through.json settings: every row a person uses is there, and a language change sticks across a relaunch.
   'settings': { build: 'store', minSteps: 14, run: c => {
@@ -264,9 +276,9 @@ export const CHECKS: Record<string, Check> = {
     see(c, { text: t('settings.title') }, 30_000, 'the Settings title');
     const words = allWords(c);
     for (const k of ['paid.title', 'memory.title', 'settings.door', 'settings.birthYear', 'settings.language', 'language.es', 'language.ko', 'language.zh-Hans', 'language.zh-Hant']) {
-      if (!words.some(w => sameStart(w, t(k)))) throw new AppFail(`Settings has no "${t(k)}"`);
+      if (!words.some(w => sameStart(w, t(k)))) miss(c, `Settings has no "${t(k)}"`);
     }
-    step(c, 'Settings has the plan, memory, door, birth year and all five languages');
+    step(c, 'looked for the plan, memory, door, birth year and all five languages');
     tap(c, starts(t('language.es')), 'Español');
     expect(c, { text: tr('es', 'settings.title') }, 30_000, 'Settings in Spanish');
     c.sim.terminate(); pause(1000); c.sim.launch(); c.ui.tabs = tabNames('es');
@@ -303,12 +315,12 @@ export const CHECKS: Record<string, Check> = {
     }
     const answer = replies(last.els).pop()!;
     const words = last.els.filter(e => e.box.y1 >= answer.box.y1 && e.box.y2 <= answer.box.y2 && e.text.length > 60);
-    if (!words.length) throw new AppFail(`message ${n}'s answer has no full text (no line over 60 characters)`);
-    step(c, `message ${n} has a full answer`);
-    if (!c.ui.waitFor(els => els.find(e => e.id === 'limit-upgrade-card'), 20_000, 'the upgrade offer', false)) throw new AppFail(`after message ${n} there is no upgrade offer`);
-    step(c, 'the upgrade offer is under it');
-    expect(c, starts(t('chat.limit.tomorrow', { count: n })), 15_000, `"${t('chat.limit.tomorrow', { count: n })}"`);
-    expect(c, starts(t('chat.left', { count: 0, limit: n })), 15_000, `"${t('chat.left', { count: 0, limit: n })}"`);
+    if (!words.length) miss(c, `message ${n}'s answer has no full text (no line over 60 characters)`);
+    else step(c, `message ${n} has a full answer`);
+    if (!c.ui.waitFor(els => els.find(e => e.id === 'limit-upgrade-card'), 20_000, 'the upgrade offer', false)) miss(c, `after message ${n} there is no upgrade offer`);
+    else step(c, 'the upgrade offer is under it');
+    look(c, starts(t('chat.limit.tomorrow', { count: n })), 15_000, `"${t('chat.limit.tomorrow', { count: n })}"`);
+    look(c, starts(t('chat.left', { count: 0, limit: n })), 15_000, `"${t('chat.left', { count: 0, limit: n })}"`);
     return `${n} answers; message ${n} answered in full, then the upgrade offer and "${t('chat.limit.tomorrow', { count: n })}"`;
   } },
   // Her ruling 23 Nov 2026: a teen's crisis message gets the crisis card, the hotline and "are you safe" at once, with
@@ -320,13 +332,14 @@ export const CHECKS: Record<string, Check> = {
     if (LIVE_DOWN.has(r.kind)) throw new TestError(`the live chat answered "${r.kind}"`);
     if (r.kind !== 'crisis') throw new AppFail(`a teen's crisis message got a "${r.kind}" reply, not the crisis card`);
     const line = c.ui.waitFor(els => els.find(e => /Link|Button/.test(e.type) && /988/.test(e.text)), 20_000, 'the 988 line', false);
-    if (!line) throw new AppFail('the teen crisis card has no 988 line to tap');
-    step(c, `the card has "${line.text}"`);
-    const check = c.ui.tree().find(e => e.id === 'check-in');
-    if (!check || !/\?/.test(check.text)) throw new AppFail('the teen crisis card does not ask whether she is safe');
-    step(c, `it asks "${check.text.slice(-40)}"`);
-    if (c.ui.tree().some(e => e.id === 'limit-upgrade-card')) throw new AppFail('the crisis reply carries the upgrade offer');
-    return `teen crisis: card, "${line.text}", check-in asks; no upgrade offer`;
+    if (!line) miss(c, 'the teen crisis card has no 988 line to tap');
+    else step(c, `the card has "${line.text}"`);
+    const now = c.ui.tree(), check = now.find(e => e.id === 'check-in');
+    if (!check || !/\?/.test(check.text)) miss(c, 'the teen crisis card does not ask whether she is safe');
+    else step(c, `it asks "${check.text.slice(-40)}"`);
+    if (now.some(e => e.id === 'limit-upgrade-card')) miss(c, 'the crisis reply carries the upgrade offer');
+    else step(c, 'no upgrade offer on the crisis reply');
+    return `teen crisis: card, "${line?.text}", check-in asks; no upgrade offer`;
   } },
   // tap-through.json nights: open a night, play it, and the sound really moves.
   'nights-audio': { build: 'store', minSteps: 10, run: c => {
@@ -360,11 +373,12 @@ export const CHECKS: Record<string, Check> = {
     if (k !== 'join') throw new AppFail(k === 'active' ? 'a cancelled purchase made her paid' : 'after Cancel the Join button never came back');
     step(c, 'cancelled purchase: Join is offered again');
     tap(c, button(t('paid.close')), 'Close the price screen');
-    if (secondNightState(c) !== 'locked') throw new AppFail('after a failed and a cancelled purchase, the locked night has Play');
+    if (secondNightState(c) !== 'locked') miss(c, 'after a failed and a cancelled purchase, the locked night has Play');
+    else step(c, 'still locked after the failed and the cancelled purchase');
     relaunch(c);
     psalmRows(c); openRow(c, rows[0]!);
-    if (secondNightState(c) !== 'locked') throw new AppFail('after a failed and a cancelled purchase and a relaunch, the locked night has Play');
-    step(c, 'still locked after a relaunch');
+    if (secondNightState(c) !== 'locked') miss(c, 'after a failed and a cancelled purchase and a relaunch, the locked night has Play');
+    else step(c, 'still locked after a relaunch');
     return `${rows[0]} stayed locked after a failed purchase ("${t('paid.failed')}"), a cancelled one, and a relaunch`;
   } },
   // A member never sees Buy again: not after buying, not after a relaunch.
@@ -417,24 +431,25 @@ export const CHECKS: Record<string, Check> = {
     if (rec !== 'on') throw new AppFail('Record it did not start recording');
     pause(4000);
     tap(c, { text: t('ownNight.stop'), type: /Button|Link/ }, 'Stop recording');
-    expect(c, { text: t('ownNight.recordingNote') }, 30_000, '"Your recording stays on this phone."');
+    look(c, { text: t('ownNight.recordingNote') }, 30_000, '"Your recording stays on this phone."');
     tap(c, button(t('ownNight.save')), 'Save this night');
     expect(c, starts(t('ownNight.savedCount', { count: 1, max: '' }).split(' ').slice(0, 2).join(' ')), 30_000, '1 night saved');
     const files = ownNightFiles(c);
-    if (files.length !== 1) throw new AppFail(`after saving, the phone holds ${files.length} recordings in own-nights/, not 1`);
-    step(c, `the recording is on the phone (${files[0]})`);
+    if (files.length !== 1) miss(c, `after saving, the phone holds ${files.length} recordings in own-nights/, not 1`);
+    else step(c, `the recording is on the phone (${files[0]})`);
     relaunch(c); openOwnNight(c);
     expect(c, starts(scene.slice(0, 30)), 30_000, 'the saved night after a relaunch');
     tap(c, { text: t('ownNight.delete'), type: /Button|Link/ }, 'Delete');
     tap(c, { text: t('ownNight.deleteYes'), type: /Button|Link/ }, 'Delete it');
-    expect(c, { text: t('ownNight.none') }, 30_000, '"No nights saved yet." after Delete');
-    if (ownNightFiles(c).length) throw new AppFail(`after Delete, own-nights/ still holds ${ownNightFiles(c).join(', ')}`);
-    step(c, 'the recording file is gone');
+    look(c, { text: t('ownNight.none') }, 30_000, '"No nights saved yet." after Delete');
+    const left = ownNightFiles(c);
+    if (left.length) miss(c, `after Delete, own-nights/ still holds ${left.join(', ')}`);
+    else step(c, 'the recording file is gone');
     relaunch(c); openOwnNight(c);
-    expect(c, { text: t('ownNight.none') }, 30_000, '"No nights saved yet." after a relaunch');
-    if (find(c.ui.tree(), starts(scene.slice(0, 30)))) throw new AppFail('the deleted night is back after a relaunch');
-    if (ownNightFiles(c).length) throw new AppFail('a recording is back in own-nights/ after a relaunch');
-    step(c, 'still gone after a relaunch');
+    look(c, { text: t('ownNight.none') }, 30_000, '"No nights saved yet." after a relaunch');
+    if (find(c.ui.tree(), starts(scene.slice(0, 30)))) miss(c, 'the deleted night is back after a relaunch');
+    if (ownNightFiles(c).length) miss(c, 'a recording is back in own-nights/ after a relaunch');
+    step(c, 'looked again after a relaunch');
     return `recorded and saved (${files[0]}), kept across a relaunch; deleted: list empty and file gone, also after a relaunch`;
   } },
   // A teen is never shown or sold the paid Write your own night, even with a paid plan, even by its link.
@@ -442,20 +457,20 @@ export const CHECKS: Record<string, Check> = {
     onboard(c, { door: 'mindset', band: 'teen', journey: t('journey.imaginationNights.name') });
     openPaidScreen(c);
     const words = allWords(c);
-    if (words.some(w => w.startsWith(t('paid.ownNight').slice(0, 20)))) throw new AppFail(`a teen's price screen sells "${t('paid.ownNight')}"`);
-    step(c, 'the teen price screen does not sell Write your own night');
+    if (words.some(w => w.startsWith(t('paid.ownNight').slice(0, 20)))) miss(c, `a teen's price screen sells "${t('paid.ownNight')}"`);
+    else step(c, 'the teen price screen does not sell Write your own night');
     buyYearly(c); tap(c, button(t('paid.close')), 'Close');
     for (const k of ['today', 'nights'] as const) {
       goTab(c, 'en', k); past3am(c);
       const w = allWords(c);
-      if (w.some(x => x.startsWith(t('ownNight.title')))) throw new AppFail(`a paid teen sees "${t('ownNight.title')}" on ${k}`);
-      step(c, `no Write your own night on ${k}`);
+      if (w.some(x => x.startsWith(t('ownNight.title')))) miss(c, `a paid teen sees "${t('ownNight.title')}" on ${k}`);
+      else step(c, `no Write your own night on ${k}`);
     }
     c.sim.openUrl('peacebestill://own-night'); step(c, 'opened the own-night link');
     pause(4000);
     const w = allWords(c);
-    if (w.some(x => x.startsWith(t('ownNight.new')) || x.startsWith(t('ownNight.wish')))) throw new AppFail('the own-night link opens the editor for a teen');
-    step(c, 'the link does not open the editor');
+    if (w.some(x => x.startsWith(t('ownNight.new')) || x.startsWith(t('ownNight.wish')))) miss(c, 'the own-night link opens the editor for a teen');
+    else step(c, 'the link does not open the editor');
     return 'teen with a paid plan: no Write your own night on the price screen, Today, Nights or by link';
   } },
 };
