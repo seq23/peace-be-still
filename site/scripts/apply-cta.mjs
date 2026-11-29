@@ -12,7 +12,7 @@ import { claimHtml, claimKind, storeCtaHtml, storeHeroHtml, langOf, sourceOf, st
 export const storefrontOf = (html) => String(html).match(/<meta name="pbs:storefront" content="([a-z-]+)"/)?.[1] || "";
 export const doorOf = (html) => String(html).match(/<meta name="pbs:door" content="(\w+)"/)?.[1] || "neutral";
 
-const pub = new URL("../public/", import.meta.url).pathname;
+const pub = process.env.PBS_SITE_OUT || new URL("../public/", import.meta.url).pathname; // PBS_SITE_OUT: site/test/built-pages.test.mjs builds into a copy
 const CAMPAIGNS = new URL("../config/campaigns.json", import.meta.url).pathname;
 export function applyCta() {
   let n = 0;
