@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildLlmsFull, llmsSections, sitemapPages } from "../scripts/build-llms-full.mjs";
+import { buildLlmsFull, llmsSections, pageText, sitemapPages } from "../scripts/build-llms-full.mjs";
 
 const PUB = new URL("../public/", import.meta.url).pathname;
 const FULL = readFileSync(join(PUB, "llms-full.txt"), "utf8");
@@ -49,7 +49,17 @@ test("a sitemap page with no file, or with no words, stops the build by name", (
     sitemap(urls);
     writeFileSync(join(dir, "c", "index.html"), page(""));
     assert.throws(() => buildLlmsFull(dir), /NAMED STOP \[LLMS_FULL_EMPTY_PAGE\]/);
+    sitemap([...urls, ".evil.example/a/"]);
+    assert.throws(() => buildLlmsFull(dir), /NAMED STOP \[LLMS_FULL_FOREIGN_URL\]/, "a host that only starts with ours is foreign");
     sitemap(urls.slice(0, 3));
     assert.throws(() => buildLlmsFull(dir), /NAMED STOP \[LLMS_FULL_TOO_SMALL\]/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("a page's text keeps no tag, even one split around another", () => {
+  const t = pageText("<main><h1>T</h1><p>Words.</p><scr<script>x</script>ipt>alert(1)</script><p>More &amp; more.</p></main>");
+  assert.doesNotMatch(t, /<\/?\w/);
+  assert.doesNotMatch(t, /alert/, "a script rebuilt by the first removal is removed too");
+  assert.match(t, /# T/);
+  assert.match(t, /More & more\./);
 });

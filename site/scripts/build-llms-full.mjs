@@ -21,8 +21,10 @@ export function sitemapPages(dir = pub) {
   const xml = readFileSync(join(dir, "sitemap.xml"), "utf8");
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => {
     const url = m[1];
-    if (!url.startsWith(BASE)) stop("LLMS_FULL_FOREIGN_URL", `${url} is not on ${BASE}`);
-    const path = url.slice(BASE.length) || "/";
+    let parsed;
+    try { parsed = new URL(url); } catch { stop("LLMS_FULL_FOREIGN_URL", `${url} is not a URL`); }
+    if (parsed.origin !== BASE) stop("LLMS_FULL_FOREIGN_URL", `${url} is not on ${BASE}`);
+    const path = decodeURIComponent(parsed.pathname);
     const tries = path.endsWith("/") ? [`${path}index.html`] : [`${path}.html`, `${path}/index.html`];
     const file = tries.map((t) => t.replace(/^\//, "")).find((t) => existsSync(join(dir, t)));
     if (!file) stop("LLMS_FULL_NO_FILE", `${url} is in sitemap.xml but no page file was found (${tries.join(", ")})`);
@@ -30,18 +32,20 @@ export function sitemapPages(dir = pub) {
   });
 }
 
+// A removal applied until nothing more matches, so a tag split around another (<scr<script></script>ipt>) cannot survive.
+const removeAll = (s, re, to = "") => { let prev; do { prev = s; s = s.replace(re, to); } while (s !== prev); return s; };
+
 /** A page's own words, as plain text with markdown-style headings, lists and table rows. */
 export function pageText(html) {
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? "";
-  return decode(main
-    .replace(/<!-- (hero-cta|cta):start -->[\s\S]*?<!-- \1:end -->/g, "")
-    .replace(/<(script|style|svg|nav)\b[\s\S]*?<\/\1>/gi, "")
+  const blocks = removeAll(removeAll(main, /<!-- (hero-cta|cta):start -->[\s\S]*?<!-- \1:end -->/g), /<(script|style|svg|nav)\b[\s\S]*?<\/\1\s*>/gi);
+  return decode(removeAll(blocks
     .replace(/<h1\b[^>]*>/gi, "\n\n# ").replace(/<h2\b[^>]*>/gi, "\n\n## ").replace(/<h3\b[^>]*>/gi, "\n\n### ")
     .replace(/<li\b[^>]*>/gi, "\n- ").replace(/<tr\b[^>]*>/gi, "\n").replace(/<\/t[hd]>\s*(?=<t[hd]\b)/gi, " | ")
     .replace(/<span class="lab">([^<]*)<\/span>/g, "\n\n$1\n\n")
     .replace(/<q\b[^>]*>/gi, "“").replace(/<\/q>/gi, "”")
     .replace(/<\/(p|div|section|aside|h[1-6]|ul|ol|table|blockquote|figure)>|<br\s*\/?>/gi, "\n\n")
-    .replace(/<[^>]+>/g, ""))
+    , /<[^>]*>/g))
     .replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
