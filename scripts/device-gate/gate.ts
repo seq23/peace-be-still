@@ -51,11 +51,11 @@ export function heldToLog(a: Attempt, deviceLog: string | null): Attempt {
 }
 
 /** Waits until the phone reaches the app's servers (Sim.probe(), from inside the Simulator) before a try, probing every
- *  `gapMs` up to `waitMs`. Gate run 46259503516: the phone's trust service stalled for ~3 minutes, so a fixed minute
+ *  `gapMs` up to `waitMs`. Gate run 46259503516: the phone's trust service stalled for ~3.3 minutes (12:30:45 to 12:34:21), so a fixed minute
  *  between tries met the same dead network three times. A network that never answers is a TestError naming what the
  *  probe saw: the try is not-run, no check step runs on it, and it is never read as an app result. */
 export function networkReady(probe: () => { ok: boolean; out: string }, log: (s: string) => void,
-  { waitMs = 240_000, gapMs = 15_000, now = Date.now, wait = (ms: number): void => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); } }:
+  { waitMs = 300_000, gapMs = 15_000, now = Date.now, wait = (ms: number): void => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); } }:
   { waitMs?: number; gapMs?: number; now?: () => number; wait?: (ms: number) => void } = {}) {
   const start = now();
   let p = probe(), n = 1;

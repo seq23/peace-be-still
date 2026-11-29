@@ -52,7 +52,7 @@ A `not-run` that blames the phone's network (the app's own "could not reach" or 
 only when that try's `device.log` holds a network error from the app itself; with none, the try is a `fail`
 (`gate.ts` `heldToLog`). Every try first proves the phone reaches the Worker and RevenueCat from inside the Simulator
 (`netprobe.swift`, run with `simctl spawn`, so the phone's own DNS, TLS and trust service answer, as the app's do: gate
-run 46259503516 met a ~3 minute trustd stall the runner's own network never saw); it waits up to 4 minutes for them,
+run 46259503516 met a ~3 minute trustd stall the runner's own network never saw); it waits up to 5 minutes for them (the stall lasted ~3.3),
 and a network that never answers is a `not-run` with what the probe saw, with no check step run on it. A probe that
 does not build or run on the phone stops the gate red (`NAMED STOP [GATE_NO_NETPROBE]`). An AXe action that hangs
 (killed at 60 s) is made once more; a second hang is the try's `not-run`.

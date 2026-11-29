@@ -241,13 +241,13 @@ test('a try starts only once the phone reaches the app\'s servers; a network tha
   const back = (ok: boolean) => ({ ok, out: ok ? 'https://api.revenuecat.com/v1/ 404' : 'https://api.revenuecat.com/v1/ error NSURLErrorDomain -1200 A TLS error' });
   let calls = 0;
   networkReady(() => back(t >= 180_000 || (calls++, false)), m => logs.push(m), clock);
-  assert.ok(t >= 180_000 && t < 240_000, `waited ${t} ms`);
+  assert.ok(t >= 180_000 && t < 300_000, `waited ${t} ms`);
   assert.match(logs.at(-1)!, /reaches the app's servers again after 180 s/);
   // Never back: a TestError (not-run) naming what the probe saw, after the bound, not before.
   t = 0;
   assert.throws(() => networkReady(() => back(false), () => {}, clock), (e: unknown) => e instanceof TestError && !(e instanceof NetworkError)
-    && /could not reach the app's servers for 2[4-5]\d s/.test((e as Error).message) && /-1200/.test((e as Error).message));
-  assert.ok(t >= 240_000);
+    && /could not reach the app's servers for 30\d s/.test((e as Error).message) && /-1200/.test((e as Error).message));
+  assert.ok(t >= 300_000);
   // Reachable at once: one probe, no wait.
   t = 0; let n = 0; networkReady(() => (n++, back(true)), () => {}, clock); assert.equal(n, 1); assert.equal(t, 0);
 });
