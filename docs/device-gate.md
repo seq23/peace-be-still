@@ -50,7 +50,7 @@ Results are `pass`, `fail` or `not-run`. A tap is made only where it reaches its
 that cannot be made clear, a Simulator that does not answer, a resting live chat service are `not-run`, never a pass.
 A `not-run` that blames the phone's network (the app's own "could not reach" or "could not complete" note) stands
 only when that try's `device.log` holds a network error from the app itself; with none, the try is a `fail`
-(`gate.ts` `heldToLog`). Every try first proves the phone reaches the Worker and RevenueCat from inside the Simulator
+(`gate.ts` `heldToLog`). Every try first proves the phone reaches the Worker, RevenueCat and the audio host from inside the Simulator
 (`netprobe.swift`, run with `simctl spawn`, so the phone's own DNS, TLS and trust service answer, as the app's do: gate
 run 46259503516 met a ~3 minute trustd stall the runner's own network never saw); it waits up to 5 minutes for them (the stall lasted ~3.3),
 and a network that never answers is a `not-run` with what the probe saw, with no check step run on it. A probe that

@@ -22,9 +22,10 @@ export function run(cmd: string, args: string[], { timeout = 120_000, input }: {
   const timedOut = (r.error as NodeJS.ErrnoException | undefined)?.code === 'ETIMEDOUT';
   return { status: r.status ?? -1, out: r.stdout ?? '', err: (r.stderr ?? '') + (r.error ? String(r.error) : ''), timedOut };
 }
-/** The URLs the app needs before a check can mean anything: the Worker (chat, tokens) and RevenueCat (prices, buying).
- *  Any HTTP answer is reached; a GET on these has no effect on either. */
-export const PROBE_URLS = ['https://peacebestillapp.com/api/token', 'https://api.revenuecat.com/v1/'];
+/** The servers the app needs before a check can mean anything: the Worker (chat, tokens), RevenueCat (prices, buying)
+ *  and the audio host (app.config.ts audioBaseUrl: the nights' list and sound; gate run 46259503516 nights-audio tries 1
+ *  and 2 met the same trust stall there). Any HTTP answer is reached; a GET on these changes nothing. */
+export const PROBE_URLS = ['https://peacebestillapp.com/api/token', 'https://api.revenuecat.com/v1/', 'https://pbs-audio.professionalresourcelibrary.com/'];
 export const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 export class Sim {
