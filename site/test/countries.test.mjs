@@ -9,6 +9,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { facts, storeConfig } from "../content/parts.mjs";
 import { goTarget } from "../src/app.js";
+import * as COUNTRIES from "../content/countries.mjs";
 
 const pub = new URL("../public/", import.meta.url).pathname;
 const root = new URL("../../", import.meta.url).pathname;
@@ -103,4 +104,18 @@ test("no page, llms file or store listing still says the app is English and Span
   assert.ok(files.length > 250, `only ${files.length} files read`);
   const hits = files.map((p) => [p.slice(root.length), untag(readFileSync(p, "utf8")).match(STALE)?.[0]]).filter(([, m]) => m);
   assert.deepEqual(hits, []);
+});
+
+test("llms.txt lists every country page once, under its own title, so an AI reader can send a reader in Seoul or Taipei to the right page", () => {
+  const { SPEC: spec } = COUNTRIES;
+  const llms = read("llms.txt");
+  const block = /<!-- countries:start -->([\s\S]*?)<!-- countries:end -->/.exec(llms)?.[1] ?? "";
+  for (const s of spec) {
+    const url = `https://peacebestillapp.com${s.path}`;
+    const lines = block.split("\n").filter((l) => l.endsWith(`](${url})`));
+    assert.equal(lines.length, 1, `${s.path} is listed ${lines.length} times`);
+    const title = /<title>([^<]+)<\/title>/.exec(read(`${s.path.slice(1)}index.html`))?.[1];
+    assert.ok(title && lines[0].startsWith(`- [${title}]`), `${s.path} is listed under its page's own title`);
+  }
+  assert.equal(block.trim().split("\n").length, spec.length, "nothing else in the block");
 });
