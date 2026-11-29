@@ -1,13 +1,38 @@
 // Paid status is verified on the server with RevenueCat, never taken from the app. The app's
 // RevenueCat app user id is the install id inside the signed token (phase 5 logs in with it).
 // Cached in D1 for an hour. No key or RevenueCat down = free (fail closed), counted and logged.
+// Only a purchase from a store that takes real money (or a promotional grant, e.g. App Review's)
+// counts: RevenueCat's own `store` field on the purchase behind the entitlement decides. A RevenueCat
+// Test Store purchase (free, made with a test key) or a store we do not know is free here (and an
+// entitlement with no purchase behind it is unknown: free, nothing written), so a
+// leaked test key never unlocks paid chat (PAID_STORE_REFUSED).
 import { logCode } from './counts';
 
 export type Paid = { paid: boolean; paidUntil: number | null };
 const HOUR = 3600_000;
 const DAY = 24 * HOUR;
+// RevenueCat REST v1 `store` values that are real money or a grant from the dashboard. Anything else
+// (test_store, a store added later, a missing field) is not paid until it is named here on purpose.
+const PAID_STORES = new Set(['app_store', 'mac_app_store', 'play_store', 'promotional']);
+type Purchase = { store?: string; purchase_date?: string };
+type Subscriber = {
+  entitlements?: Record<string, { expires_date?: string | null; grace_period_expires_date?: string | null; product_identifier?: string; purchase_date?: string }>;
+  subscriptions?: Record<string, Purchase>;
+  non_subscriptions?: Record<string, Purchase[]>;
+};
 
-export async function paidStatus(env: Env, installId: string, now: number, fetcher: typeof fetch = fetch): Promise<Paid & { source: 'cache' | 'revenuecat' | 'stop' }> {
+/** The store of the purchase that backs this entitlement (its product), or null when RevenueCat names none. */
+function backingStore(sub: Subscriber, productId: string | undefined, entPurchased: string | undefined): string | null {
+  if (!productId) return null;
+  const s = sub.subscriptions?.[productId];
+  if (s) return s.store ?? null;
+  const one = sub.non_subscriptions?.[productId];
+  if (!one?.length) return null;
+  const match = one.find(p => p.purchase_date === entPurchased) ?? one[one.length - 1];
+  return match.store ?? null;
+}
+
+export async function paidStatus(env: Env, installId: string, now: number, fetcher: typeof fetch = fetch): Promise<Paid & { source: 'cache' | 'revenuecat' | 'stop' | 'unknown' }> {
   const cached = await env.DB.prepare('SELECT paid, paid_until, checked_at FROM chat_entitlement WHERE install_id = ?').bind(installId).first<{ paid: number; paid_until: number | null; checked_at: number }>();
   if (cached && now - cached.checked_at < HOUR) return { paid: cached.paid === 1 && (cached.paid_until === null || cached.paid_until > now), paidUntil: cached.paid_until, source: 'cache' };
   if (!env.REVENUECAT_SECRET_KEY) {
@@ -20,8 +45,16 @@ export async function paidStatus(env: Env, installId: string, now: number, fetch
       headers: { authorization: `Bearer ${env.REVENUECAT_SECRET_KEY}`, accept: 'application/json' }, signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) throw new Error(`HTTP_${res.status}`);
-    const body = (await res.json()) as { subscriber?: { entitlements?: Record<string, { expires_date?: string | null; grace_period_expires_date?: string | null }> } };
-    const ent = body.subscriber?.entitlements?.[env.REVENUECAT_ENTITLEMENT];
+    const body = (await res.json()) as { subscriber?: Subscriber };
+    const sub = body.subscriber ?? {};
+    let ent = sub.entitlements?.[env.REVENUECAT_ENTITLEMENT];
+    if (ent) {
+      const store = backingStore(sub, ent.product_identifier, ent.purchase_date);
+      // No purchase named behind it: unknown, not a verdict. Free now, but nothing written, so a real
+      // payer's memory clock is never cut on a reply shape we did not expect.
+      if (!store) { logCode('PAID_STORE_UNKNOWN'); return { paid: false, paidUntil: null, source: 'unknown' }; }
+      if (!PAID_STORES.has(store)) { logCode('PAID_STORE_REFUSED', { store }); ent = undefined; }
+    }
     if (ent) {
       const ends = [ent.expires_date, ent.grace_period_expires_date].filter((d): d is string => !!d).map(d => Date.parse(d)).filter(Number.isFinite);
       paidUntil = ent.expires_date === null ? null : ends.length ? Math.max(...ends) : null;
