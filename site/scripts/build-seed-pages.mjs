@@ -12,7 +12,7 @@ import { legalPages } from "../content/legal.mjs";
 import { homeHtml } from "../content/home.mjs";
 import { countryPages } from "../content/countries.mjs";
 
-const pub = new URL("../public/", import.meta.url).pathname;
+const pub = process.env.PBS_SITE_OUT || new URL("../public/", import.meta.url).pathname; // PBS_SITE_OUT: site/test/built-pages.test.mjs builds into a copy
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
 const SAME_AS = orgSameAs();
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

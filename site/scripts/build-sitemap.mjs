@@ -7,7 +7,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { writeLlmsFull } from "./build-llms-full.mjs";
 
-const pub = new URL("../public/", import.meta.url).pathname;
+const pub = process.env.PBS_SITE_OUT || new URL("../public/", import.meta.url).pathname; // PBS_SITE_OUT: site/test/built-pages.test.mjs builds into a copy
 const BASE = "https://peacebestillapp.com";
 const pages = [];
 (function walk(d) {
