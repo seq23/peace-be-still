@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
 import { MINDSET } from "../content/mindset.mjs";
 import { BRIDGE } from "../content/bridge.mjs";
+import { TEACHERS, TEACHER_BRIDGE, FAITH_WORDS } from "../content/teachers.mjs";
 import { mindsetComparePages, MINDSET_DATA } from "../content/compare.mjs";
 import { appStoreHref, claimHtml, facts, storeConfig } from "../content/parts.mjs";
 
@@ -59,13 +60,13 @@ test("at least 24 English and 8 Spanish Mindset question pages are built (hard f
 // pages, built from compare-mindset.json, and no other.
 // Plus the manifesting-and-the-Bible pages (site/content/bridge.mjs, her ask 29 Nov 2026), and no other.
 const VS_PAGES = new Set(mindsetComparePages().map((p) => `${p.path.replace(/^\//, "")}index.html`));
-const BRIDGE_Q = new Set(BRIDGE.map((p) => `${p.path.replace(/^\//, "")}index.html`));
+const BRIDGE_Q = new Set([...BRIDGE, ...TEACHER_BRIDGE].map((p) => `${p.path.replace(/^\//, "")}index.html`));
 const BRIDGE_PAGES = new Set([...VS_PAGES, ...BRIDGE_Q]);
 
 test("no Mindset page carries a faith word (title, description, body, CTA and footer), the Mindset vs pages aside", () => {
   assert.ok(mindsetBuilt.length >= 34, `only ${mindsetBuilt.length} Mindset pages read`);
   assert.equal(VS_PAGES.size, MINDSET_DATA.apps.length + 1, "the vs pages are one per compared app plus their index");
-  assert.equal(BRIDGE_Q.size, 4, "the four manifesting-and-the-Bible pages");
+  assert.equal(BRIDGE_Q.size, 6, "the four manifesting-and-the-Bible pages and the two Neville Goddard pages");
   const hits = mindsetBuilt.filter((rel) => !BRIDGE_PAGES.has(rel)).map((rel) => [rel, seen(read(rel)).match(FAITH)?.[0]]).filter(([, w]) => w);
   assert.deepEqual(hits, []);
 });
@@ -144,7 +145,7 @@ test("no outcome or health promise, no trial or urgency wording, no filler on Mi
 
 test("each Mindset page answers first: the app comes only in its last section", () => {
   const app = /Peace Be Still|the app\b(?!\s+store)|our app|la app\b(?!\s+store)|nuestra app/i;
-  const qs = MINDSET.filter((p) => !p.hub);
+  const qs = [...MINDSET.filter((p) => !p.hub), ...TEACHERS, ...TEACHER_BRIDGE];
   assert.ok(qs.length >= 32);
   for (const p of qs) {
     for (const [k, v] of [["definition", p.definition], ["quick", p.quick], ...p.sections.slice(0, -1).map(([h, b]) => [h, `${h} ${b}`])]) assert.doesNotMatch(v, app, `${p.path}: the app is pitched in "${k}" before the answer is done`);
@@ -186,5 +187,27 @@ test("competitor facts on Mindset pages are sourced and dated", () => {
   for (const p of MINDSET.filter((x) => x.notAffiliated)) {
     assert.ok(p.sources?.length >= 1, `${p.path}: names another app with no source`);
     assert.match(p.sections.map((s) => s[1]).join(" "), /\b(read|checked|updated|edited|leído|revisado) \d{1,2} \w{3,4} 20\d\d/i, `${p.path}: no date on the facts`);
+  }
+});
+
+// The teacher and method pages (site/content/teachers.mjs, her ask 29 Nov 2026: "make sure we dont get in trouble and
+// also make sure we convert"): every one ends by saying the app does this method, with the two-store download, and every
+// page that names a teacher says it has no link with them.
+test("teacher and method pages sell the method in the app, link both stores, and say they have no link with the teacher", () => {
+  const all = [...TEACHERS, ...TEACHER_BRIDGE];
+  assert.ok(all.length >= 18, `only ${all.length} teacher and method pages`);
+  for (const p of all) {
+    const last = p.sections.at(-1).join(" ");
+    assert.match(last, /Download Peace Be Still free on the App Store or Google Play/, `${p.path}: no two-store download in the last section`);
+    const html = read(`${p.path.replace(/^\//, "")}index.html`);
+    assert.match(html, /id="get-the-app"/, `${p.path}: no store CTA block`);
+    const named = /Neville|Abraham-Hicks|Esther Hicks/.test(`${p.title} ${p.definition}`);
+    if (named) assert.match(last, /has no link with/, `${p.path}: names a teacher with no no-link line`);
+    if (/Abraham-Hicks/.test(p.title)) assert.match(last, /Abraham-Hicks is a trademark of its owner/, `${p.path}: trademark line`);
+  }
+  for (const p of FAITH_WORDS) {
+    const html = read(`${p.path.replace(/^\//, "")}index.html`);
+    assert.equal(doorOf(html), "faith", p.path);
+    assert.doesNotMatch(seen(html), MANIFEST, `${p.path}: manifesting words on a God's Word page`);
   }
 });

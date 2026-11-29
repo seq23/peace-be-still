@@ -2,7 +2,8 @@
 // Safety check for the public website (risk brain: trademarks, claims, privacy promise, two doors).
 // Protects:
 // (1) never the registered phrase "Black Bible Stories" (USPTO 98839129) or "Speak Life";
-// (2) no outcome/health promises on any page; no teacher names (Neville, Abraham-Hicks) anywhere; manifesting
+// (2) no outcome/health promises on any page; teacher names (Neville, Abraham-Hicks) only on
+//     Mindset pages (her ruling 29 Nov 2026: the site may name them to explain; the app and store never do); manifesting
 //     and law-of-attraction words only on Mindset pages (the brand: never where the faith door sees), URLs
 //     aside (the sitemap and llms.txt list Mindset page addresses);
 // (3) mindset-practice words only on pages marked <meta name="pbs:door" content="mindset">,
@@ -30,10 +31,10 @@ import { llmsSections } from "./build-llms-full.mjs";
 
 const root = new URL("../public/", import.meta.url).pathname;
 
+const teachers = /neville|abraham[- ]hicks/i;
 const banned = [
   [/black\s+bible\s+stories/i, 'registered trademark "Black Bible Stories"'],
   [/speak\s+life/i, '"Speak Life" (live trademarks)'],
-  [/neville|abraham[- ]hicks/i, "law-of-attraction teacher names"],
   [/\bcures?\b|insomnia|\bheals?\b|(?<!\bnot )guarantee/i, "outcome or health promise"],
   [/(?<![A-Z0-9._%+-])(?!info@peacebestillapp\.com\b)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, "an email address"],
   [/<script(?![^>]*application\/ld\+json)[^>]*>/i, "a script other than JSON-LD"],
@@ -99,6 +100,7 @@ export function check(files, storeState = storeConfig()) {
     if (/<form\b/i.test(text)) findings.push(`${name}: a form (sign-ups are closed; the site collects nothing)`);
     if (/<input\b/i.test(text)) findings.push(`${name}: an input (the site collects nothing)`);
     const door = doorOf.get(name);
+    if (door !== "mindset" && teachers.test(withoutUrls(text))) findings.push(`${name}: law-of-attraction teacher names on a ${door} page (${withoutUrls(text).match(teachers)[0]})`);
     if (door !== "mindset" && manifesting.test(withoutUrls(text))) findings.push(`${name}: manifesting words on a ${door} page (${withoutUrls(text).match(manifesting)[0]})`);
     if (name.endsWith(".html") && door !== "mindset" && mindsetOnly.test(text)) {
       // Home pages describe both doors by name; only the practice words are kept to mindset pages.
@@ -137,6 +139,7 @@ if (isMain && process.argv.includes("--self-test")) {
     ["d.html", '<p>Available now!</p><a href="https://apps.apple.com/us/app/x/id1">get</a>'],
     ["b.html", '<meta name="pbs:door" content="mindset"><p>law of assumption: how to manifest, and the law of attraction</p><link rel="manifest" href="/site.webmanifest">'],
     ["g.html", '<meta name="pbs:door" content="faith"><p>Manifest your blessing.</p>'],
+    ["t.html", '<meta name="pbs:door" content="faith"><p>Neville Goddard taught this.</p>'],
     ["h.txt", "- [Gratitude](https://peacebestillapp.com/questions/how-to-manifest/)\n- the law of attraction"],
     ["c.html", "<p>the law of assumption</p><script src=\"https://t.example/x.js\"></script>"],
     ["e.html", "<p>We guarantee sleep. Write to someone@peacebestillapp.com.</p>"],
@@ -170,7 +173,7 @@ if (isMain && process.argv.includes("--self-test")) {
     ...check([["s2.html", '<p>Now on the App Store for iPhone. Coming soon to Google Play.</p><span class="store-soon">Google Play: coming soon</span><p>Ya está en el App Store para iPhone. Llega muy pronto a Google Play.</p><p>지금 App Store에 있어요. Google Play에는 곧 나와요.</p><script type="application/ld+json">{"downloadUrl":"https://apps.apple.com/us/app/x/id1"}</script><!-- cta:start --><a class="store-badge" href="/api/go/app-store?ct=home&amp;ppid=p-1"><img src="/brand/stores/app-store-en.svg"></a><!-- cta:end -->']], IOS),
   ];
   if (statesClean.length) { console.error(`check-site --self-test: flagged a true launch line: ${statesClean.join("; ")}`); process.exit(1); }
-  const want = ["registered trademark", "a faith page links a mindset page", "a form (sign-ups are closed", "a store link or badge outside the store CTA", "available now", "mindset-practice words on a neutral page", "a script other than JSON-LD", "e.html: outcome or health promise", "e.html: an email address", "g.html: manifesting words on a faith page", "h.txt: manifesting words on a neutral page (law of attraction)", "p.html: a store link or badge outside the store CTA", "q.html: says the app is on App Store"];
+  const want = ["registered trademark", "a faith page links a mindset page", "a form (sign-ups are closed", "a store link or badge outside the store CTA", "available now", "mindset-practice words on a neutral page", "a script other than JSON-LD", "e.html: outcome or health promise", "e.html: an email address", "g.html: manifesting words on a faith page", "t.html: law-of-attraction teacher names on a faith page", "h.txt: manifesting words on a neutral page (law of attraction)", "p.html: a store link or badge outside the store CTA", "q.html: says the app is on App Store"];
   const missing = want.filter((w) => !bad.some((f) => f.includes(w)));
   if (missing.length) { console.error(`check-site --self-test: did not catch: ${missing.join("; ")}`); process.exit(1); }
   if (bad.some((f) => f.startsWith("b.html"))) { console.error("check-site --self-test: flagged a clean mindset page"); process.exit(1); }
