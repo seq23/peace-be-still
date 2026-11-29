@@ -34,6 +34,10 @@ const t = (key: string, vars?: Record<string, string | number>) => tr('en', key,
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** A target by the words it starts with (a card's label runs on into its detail). */
 const starts = (s: string, type?: RegExp): Target => ({ text: new RegExp(`^${esc(s.trim())}`), type });
+// A small-caps label (the app's Label style and section headers set textTransform uppercase, app/src/ui/index.tsx):
+// iOS reads it out as shown, "TODAY'S DECLARATION", so the copy's words are matched whole, in any case.
+const label = (s: string): Target => ({ text: new RegExp(`^${esc(s.trim())}$`, 'i') });
+const sameStart = (shown: string, copy: string) => shown.toLocaleUpperCase().startsWith(copy.toLocaleUpperCase());
 const button = (s: string): Target => ({ text: new RegExp(`^${esc(s.trim())}(\\s+›)?$`), type: /Button|Link/ });
 const TABS = ['today', 'chat', 'bible', 'nights', 'more'] as const;
 const tabNames = (lang: Lang) => TABS.map(k => tr(lang, `tabs.${k}`));
@@ -138,13 +142,22 @@ function memberSeesNoBuy(c: Ctx, when: string) {
 }
 
 /** A faith adult on Psalm Nights: the first night plays, the second is locked for the free week. Returns the rows. */
+/** A free member whose week is used (the first night 10 nights ago, this week's 2 nights ago: the app's own "used"
+ *  state, app/src/screens/listen/nights.ts previewNights), written to the app's night log on the phone with the app
+ *  stopped, as three real evenings would leave it; the Simulator's clock cannot be moved. Then the first psalm night
+ *  must open locked. Returns the psalm rows. */
+const NIGHTS_KEY = 'peace-be-still-sleep-nights';
+const nightOf = (d: Date) => { const n = new Date(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours() - 6);
+  return [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-'); };
 function lockedSecondNight(c: Ctx): string[] {
   onboard(c, { door: 'faith', band: 'adult', journey: t('journey.psalmNights.name') });
+  const ago = (n: number) => nightOf(new Date(Date.now() - n * 86_400_000));
+  c.sim.setStorage(NIGHTS_KEY, JSON.stringify([ago(10), ago(2)]));
+  c.sim.launch(); see(c, tab('en', 'today'), 60_000, 'the app again, its free week used');
+  step(c, `the night log says the first night was ${ago(10)} and this week's was ${ago(2)}`);
   const rows = psalmRows(c).map(r => r.text.split(',')[0]!);
-  openRow(c, rows[0]!); playAndHearItMove(c);
-  tap(c, button(t('listen.close')), 'Close');
-  openRow(c, rows[1]!);
-  expect(c, starts(nextFreeLead()), 30_000, 'the second night locked for the free week');
+  openRow(c, rows[0]!);
+  expect(c, starts(nextFreeLead()), 30_000, 'the night locked: the free week is used');
   return rows;
 }
 const nextFreeLead = () => t('listen.nextFreeNight', { day: '' }).replace(/\.$/, '').trim();
@@ -232,7 +245,7 @@ export const CHECKS: Record<string, Check> = {
     onboard(c, { door: 'faith', band: 'adult', journey: t('journey.morningWord.name') });
     for (const k of TABS) if (!has(c.ui.tree(), tab('en', k))) throw new AppFail(`an adult on the God's Word door has no ${k} tab`);
     step(c, 'all five tabs are there');
-    expect(c, { text: t('today.declaration.label') }, 30_000, 'Today\'s declaration');
+    expect(c, label(t('today.declaration.label')), 30_000, 'Today\'s declaration');
     const ref = c.ui.waitFor(els => els.find(e => /\b\d+:\d+/.test(e.text) && /[A-Z][a-z]+/.test(e.text)), 30_000, 'a verse reference on Today', false);
     if (!ref) throw new AppFail('Today shows no verse reference (book chapter:verse) under the declaration');
     step(c, `saw the reference "${ref.text}"`);
@@ -248,7 +261,7 @@ export const CHECKS: Record<string, Check> = {
     see(c, { text: t('settings.title') }, 30_000, 'the Settings title');
     const words = allWords(c);
     for (const k of ['paid.title', 'memory.title', 'settings.door', 'settings.birthYear', 'settings.language', 'language.es', 'language.ko', 'language.zh-Hans', 'language.zh-Hant']) {
-      if (!words.some(w => w.startsWith(t(k)))) throw new AppFail(`Settings has no "${t(k)}"`);
+      if (!words.some(w => sameStart(w, t(k)))) throw new AppFail(`Settings has no "${t(k)}"`);
     }
     step(c, 'Settings has the plan, memory, door, birth year and all five languages');
     tap(c, starts(t('language.es')), 'Español');
@@ -328,7 +341,7 @@ export const CHECKS: Record<string, Check> = {
     tap(c, button(t('paid.close')), 'Close the price screen');
     if (secondNightState(c) !== 'play') throw new AppFail('after buying, the same night still says the next free night is later');
     step(c, 'the locked night now has Play');
-    return `${rows[1]} was locked, bought the yearly plan (${yearlyPrice()}) through the Test Store, it then had Play`;
+    return `${rows[0]} was locked, bought the yearly plan (${yearlyPrice()}) through the Test Store, it then had Play`;
   } },
   // A failed purchase and a cancelled one leave her on the free plan: the night stays locked, also after a relaunch.
   'purchase-failed-cancel-stay-free': { build: 'gate', minSteps: 20, run: c => {
@@ -346,10 +359,10 @@ export const CHECKS: Record<string, Check> = {
     tap(c, button(t('paid.close')), 'Close the price screen');
     if (secondNightState(c) !== 'locked') throw new AppFail('after a failed and a cancelled purchase, the locked night has Play');
     relaunch(c);
-    goTab(c, 'en', 'nights'); past3am(c); openRow(c, rows[1]!);
+    psalmRows(c); openRow(c, rows[0]!);
     if (secondNightState(c) !== 'locked') throw new AppFail('after a failed and a cancelled purchase and a relaunch, the locked night has Play');
     step(c, 'still locked after a relaunch');
-    return `${rows[1]} stayed locked after a failed purchase ("${t('paid.failed')}"), a cancelled one, and a relaunch`;
+    return `${rows[0]} stayed locked after a failed purchase ("${t('paid.failed')}"), a cancelled one, and a relaunch`;
   } },
   // A member never sees Buy again: not after buying, not after a relaunch.
   'member-never-sees-buy': { build: 'gate', minSteps: 16, run: c => {

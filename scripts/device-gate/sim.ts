@@ -3,8 +3,7 @@
 // Peace Be Still: bundle com.peacebestillapp.mobile, process PeaceBeStill. KeepMyProof's Face ID and Keychain-fixture
 // helpers are dropped (Peace Be Still keeps nothing in the Keychain and has no Face ID lock).
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const BID = 'com.peacebestillapp.mobile';
@@ -51,6 +50,17 @@ export class Sim {
       `process == "${PROCESS}" OR eventMessage CONTAINS[c] "${BID}" OR process == "storekitd"`],
       { encoding: 'utf8', timeout: 120_000, maxBuffer: 64 * 1024 * 1024 });
     try { writeFileSync(file, (r.stdout || '') + (r.stderr ? `\n[stderr] ${r.stderr}` : '')); } catch { /* evidence only */ }
+  }
+  /** Sets one key of the app's AsyncStorage (the legacy store: Library/Application Support/<bundle id>/
+   *  RCTAsyncLocalStorage_V1/manifest.json) with the app stopped, as the app itself would have written it. */
+  setStorage(key: string, value: string) {
+    this.terminate();
+    const dir = join(this.container(), 'Library', 'Application Support', BID, 'RCTAsyncLocalStorage_V1');
+    mkdirSync(dir, { recursive: true });
+    const file = join(dir, 'manifest.json');
+    let m: Record<string, string | null> = {};
+    try { m = JSON.parse(readFileSync(file, 'utf8')); } catch { /* no manifest yet: the app had written nothing */ }
+    m[key] = value; writeFileSync(file, JSON.stringify(m));
   }
   install(app: string) { if (!existsSync(app)) throw new TestError(`no app at ${app}`); this.simctl(['install', this.udid, app]); }
   container(): string {
