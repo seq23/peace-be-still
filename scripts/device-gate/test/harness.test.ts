@@ -9,9 +9,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { tmpdir } from 'node:os';
 import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
-import { allWords, CHECKS, playFailed, psalmShelfStuck, replyKind, tr, type Ctx } from '../checks';
-import { AppFail, TestError, type Sim } from '../sim';
-import { decide, settle } from '../gate';
+import { allWords, CHECKS, joinAnswer, playFailed, psalmShelfStuck, replyKind, tr, type Ctx } from '../checks';
+import { AppFail, NetworkError, TestError, type Sim } from '../sim';
+import { decide, heldToLog, settle } from '../gate';
 import { GROUPS, join, lines, passed } from '../result.mjs';
 
 const root = pathJoin(import.meta.dirname, '..', '..', '..');
@@ -200,4 +200,34 @@ test('the words a check looks for come from the app\'s copy, filled in as the ap
   assert.equal(tr('en', 'chat.left', { count: 0, limit: 5 }), '0 of 5 messages left today');
   assert.equal(tr('ko', 'tabs.nights'), '밤');
   assert.throws(() => tr('en', 'no.such.key'));
+});
+
+// Gate run 46254785239, member-never-sees-buy try 1 (device.log line 5541, cut): the runner's TLS failed on /api/token.
+const TLS_LINE = '2026-11-29 11:31:48.078 E  PeaceBeStill[8147:b33c] [com.apple.CFNetwork:Default] Task <993F74E4>.<1> finished with error [-1200] Error Domain=NSURLErrorDomain Code=-1200 "A TLS error caused the secure connection to fail."';
+test('a not-run that blames the network stands only when device.log holds a network error from the app', () => {
+  const net = { result: 'not-run' as const, why: 'test error: Join said "We couldn’t complete the purchase." (the phone\'s network)', network: true };
+  assert.equal(heldToLog(net, `noise\n${TLS_LINE}\nmore`).result, 'not-run');
+  // The network was fine: the app failed, and a passing retry may not clear it.
+  const fine = heldToLog(net, 'PeaceBeStill[8147:b33c] [com.apple.CFNetwork:Default] Task <1> finished successfully');
+  assert.equal(fine.result, 'fail'); assert.match(fine.why, /no network error from the app/);
+  assert.equal(decide([fine, { result: 'pass', why: 'ok' }]).result, 'fail');
+  // Another process's error is not the app's.
+  assert.equal(heldToLog(net, TLS_LINE.replace('PeaceBeStill[8147:b33c]', 'mediaserverd[51:a1]')).result, 'fail');
+  // No log is unknown: still a not-run, and it says so.
+  const none = heldToLog(net, null); assert.equal(none.result, 'not-run'); assert.match(none.why, /device\.log missing/);
+  // Only network not-runs are held: an AXe timeout or a pass is left as it was.
+  const axe = { result: 'not-run' as const, why: 'test error: spawnSync axe ETIMEDOUT' };
+  assert.deepEqual(heldToLog(axe, ''), axe);
+  assert.deepEqual(heldToLog({ result: 'pass', why: 'ok', network: true }, ''), { result: 'pass', why: 'ok', network: true });
+});
+
+test('Join answered by the app\'s own "could not complete" note is the network, not a missing dialog', () => {
+  const screen = (...texts: string[]) => elements(phone([{ type: 'Button', AXLabel: 'Join for $39.99 a year', frame: f(16, 700, 370, 50) },
+    ...texts.map((x, k) => ({ type: 'StaticText', AXLabel: x, frame: f(16, 300 + k * 40, 370, 40) }))]));
+  assert.equal(joinAnswer(screen()), null);
+  assert.equal(joinAnswer(screen(tr('en', 'paid.failed'))), 'failed');
+  assert.equal(joinAnswer(screen('Test Store Purchase')), 'dialog');
+  assert.equal(joinAnswer(screen('Wrong API Key')), 'wrong');
+  // The other network readings are held to device.log too.
+  assert.throws(() => playFailed(elements(phone([{ type: 'StaticText', AXLabel: tr('en', 'listen.playFailedNetwork'), frame: f(16, 300, 370, 40) }]))), (e: unknown) => e instanceof NetworkError);
 });

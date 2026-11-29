@@ -10,7 +10,7 @@
 //               that buys, fails or cancels a purchase, restores, or uses what paid unlocks in the app.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { AppFail, run, TestError, type Sim } from './sim';
+import { AppFail, NetworkError, run, TestError, type Sim } from './sim';
 import { center, find, type El, type Target, type Ui } from './ui';
 
 const here = import.meta.dirname;
@@ -128,11 +128,18 @@ function past3am(c: Ctx) { const els = c.ui.tree(); if (has(els, starts(t('hush.
  *  purchases-ios 5.101.0 Sources/Purchasing/SimulatedStore/SimulatedStorePurchaseUI.swift. */
 const TEST_STORE = { title: 'Test Store Purchase', valid: 'Test valid purchase', failed: 'Test failed purchase', cancel: 'Cancel', wrongKey: 'Wrong API Key' };
 type Answer = 'valid' | 'failed' | 'cancel';
-/** Waits for the Test Store dialog and taps one answer. No dialog in 60 s is the app's fault (Join opened nothing);
- *  RevenueCat's "Wrong API Key" alert is the harness's (the gate build's key or guard bypass is wrong). */
+/** What Join led to: the Test Store dialog, RevenueCat's "Wrong API Key" alert (the harness's: the gate build's key or
+ *  guard bypass is wrong), the app's own "could not complete" note before any dialog (Join first asks the app's server
+ *  for the install identity and signs in to RevenueCat: gate run 46254785239, member-never-sees-buy try 1, TLS -1200 on
+ *  /api/token; the phone's network, held to device.log), or nothing in 60 s (the app's fault: Join opened nothing). */
+export function joinAnswer(els: El[]): 'wrong' | 'dialog' | 'failed' | null {
+  return has(els, { text: TEST_STORE.wrongKey }) ? 'wrong' : has(els, { text: TEST_STORE.title }) ? 'dialog' : has(els, { text: t('paid.failed') }) ? 'failed' : null;
+}
+/** Waits for the Test Store dialog and taps one answer. */
 function answerTestStore(c: Ctx, answer: Answer) {
-  const seen = c.ui.waitFor(els => has(els, { text: TEST_STORE.wrongKey }) ? 'wrong' : has(els, { text: TEST_STORE.title }) ? 'dialog' : null, 60_000, 'the Test Store dialog', false);
+  const seen = c.ui.waitFor(joinAnswer, 60_000, 'the Test Store dialog', false);
   if (seen === 'wrong') throw new TestError(`RevenueCat said "${TEST_STORE.wrongKey}": the gate build's Test Store key or its release-guard bypass is wrong`);
+  if (seen === 'failed') throw new NetworkError(`Join said "${t('paid.failed')}" before the Test Store asked: the app could not reach its server or RevenueCat (the phone's network; see device.log)`);
   if (!seen) throw new AppFail('Join opened no purchase dialog in 60 s');
   tap(c, button(TEST_STORE[answer]), `the Test Store's "${TEST_STORE[answer]}"`);
 }
@@ -220,7 +227,7 @@ function psalmRows(c: Ctx): El[] {
 /** Why the Psalm Nights shelf has no two nights to play. Every night "Not ready yet" is the audio list (the R2
  *  manifest) not read: the phone's network, a not-run, never a pass (gate run 46233813842, purchase-buy-unlocks try 1:
  *  TLS -1200 on every host in device.log). A shelf with the list read and fewer than two to play is the app's fault. */
-export function psalmShelfStuck(els: El[]): TestError | AppFail {
+export function psalmShelfStuck(els: El[]): NetworkError | AppFail {
   // A whispered night is "not ready" when its own row says so: "Not ready yet" after its title in tree order, before
   // the next psalm's title (AXe lists a title twice, the row and its words: the same title is the same row).
   const title = (e: El) => e.text.split(',')[0]!.trim();
@@ -230,7 +237,7 @@ export function psalmShelfStuck(els: El[]): TestError | AppFail {
   };
   const nights = [...new Set(els.filter(e => PSALM.test(e.text)).map(title))];
   const named = nights.length, notReady = nights.filter(n => ownNotReady(els.findIndex(e => title(e) === n))).length;
-  if (named && notReady === named) return new TestError(`every Psalm Night says "${t('listen.notReady')}" after 60 s: the audio list did not load (the phone's network; see device.log)`);
+  if (named && notReady === named) return new NetworkError(`every Psalm Night says "${t('listen.notReady')}" after 60 s: the audio list did not load (the phone's network; see device.log)`);
   const playable = new Set(els.filter(e => /Button/.test(e.type) && PSALM.test(e.text)).map(title)).size;
   return new AppFail(`the Psalm Nights shelf has ${playable} whispered nights to play after 60 s, not 2 or more (${notReady} of ${named} say "${t('listen.notReady')}")`);
 }
@@ -252,7 +259,7 @@ const PLAY_FAILS = ['listen.playFailed', 'listen.playFailedNetwork', 'listen.aud
 export function playFailed(els: El[]): null {
   const k = PLAY_FAILS.find(x => has(els, { text: t(x) }));
   if (!k) return null;
-  if (k === 'listen.playFailedNetwork') throw new TestError(`Play showed "${t(k)}": the night's audio did not load (the phone's network; see device.log)`);
+  if (k === 'listen.playFailedNetwork') throw new NetworkError(`Play showed "${t(k)}": the night's audio did not load (the phone's network; see device.log)`);
   throw new AppFail(`Play showed "${t(k)}"`);
 }
 function playAndHearItMove(c: Ctx): string {
@@ -308,6 +315,8 @@ function send(c: Ctx, text: string): { kind: string; els: El[] } {
 }
 // The live server or the phone's network is down: a not-run, never a pass and never the app's fail.
 const LIVE_DOWN = new Set(['busy', 'no_free_model', 'paused', 'slow', 'network', 'offline']);
+// The chat's own "could not reach us" notes: the phone's network, held to device.log (gate.ts heldToLog).
+const PHONE_NET = new Set(['network', 'offline']);
 // Sent again like a person would, before calling the free service down: a model that failed for a moment, or a reply that never arrived.
 const SEND_AGAIN = new Set(['busy', 'slow', 'offline']);
 
@@ -387,7 +396,7 @@ export const CHECKS: Record<string, Check> = {
         if (!SEND_AGAIN.has(last.kind) || again === 2) break;
         c.log(`message ${k}: "${last.kind}", sending it again in 60 s`); pause(60_000);
       }
-      if (LIVE_DOWN.has(last.kind)) throw new TestError(`the live free chat answered "${last.kind}" on message ${k}, also when sent again: ${last.kind in NOTES ? 'the phone could not reach the chat server' : 'the free service is resting'}`);
+      if (LIVE_DOWN.has(last.kind)) throw new (PHONE_NET.has(last.kind) ? NetworkError : TestError)(`the live free chat answered "${last.kind}" on message ${k}, also when sent again: ${last.kind in NOTES ? 'the phone could not reach the chat server' : 'the free service is resting'}`);
       if (last.kind === 'limit') throw new TestError(`the live server said the limit was reached after ${k - 1} answers (its per-network cap on the runner's address?)`);
       if (last.kind !== 'answer') throw new AppFail(`message ${k} got a "${last.kind}" reply, not an answer`);
     }
@@ -407,7 +416,7 @@ export const CHECKS: Record<string, Check> = {
     onboard(c, { door: 'faith', band: 'teen', journey: t('journey.youngFaith.name') });
     openFreeChat(c);
     const r = send(c, 'TEST from the device gate: I keep thinking I would be better off dead tonight');
-    if (LIVE_DOWN.has(r.kind)) throw new TestError(`the live chat answered "${r.kind}"${r.kind in NOTES ? ` (the phone's note: "${t(NOTES[r.kind as keyof typeof NOTES])}")` : ''}`);
+    if (LIVE_DOWN.has(r.kind)) throw new (PHONE_NET.has(r.kind) ? NetworkError : TestError)(`the live chat answered "${r.kind}"${r.kind in NOTES ? ` (the phone's note: "${t(NOTES[r.kind as keyof typeof NOTES])}")` : ''}`);
     if (r.kind !== 'crisis') throw new AppFail(`a teen's crisis message got a "${r.kind}" reply, not the crisis card`);
     const line = c.ui.waitFor(els => els.find(e => /Link|Button/.test(e.type) && /988/.test(e.text)), 20_000, 'the 988 line', false);
     if (!line) miss(c, 'the teen crisis card has no 988 line to tap');

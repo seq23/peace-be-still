@@ -13,13 +13,13 @@
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { run, Sim } from './sim';
+import { PROCESS, run, Sim } from './sim';
 import { Ui, BLIND } from './ui';
 import { CHECKS, type Ctx } from './checks';
 
 const here = import.meta.dirname;
 export type Result = 'pass' | 'fail' | 'not-run';
-export interface Attempt { result: Result; why: string }
+export interface Attempt { result: Result; why: string; network?: boolean }
 /** What a check's tries add up to, or 'again' for one more try on a clean state.
  *  - a pass with no app failure before it: pass (a not-run before it was the harness, not the app);
  *  - an app failure: tried again; the same failure twice = fail, a SUSPECTED APP BUG; a pass after an app failure is
@@ -37,6 +37,17 @@ export function decide(tries: Attempt[], max = 3): { result: Result | 'again'; w
   if (tries.length >= max) return fails.length ? { result: 'fail', why: `failed once (${fails[0]!.why}); other tries not-run: ${tries.filter(t => t.result === 'not-run').map(t => t.why).join(' | ')}` }
     : { result: 'not-run', why: `test error on all ${tries.length} tries: ${tries.map(t => t.why).join(' | ')}` };
   return { result: 'again', why: '' };
+}
+
+/** A not-run that blamed the phone's network stands only when the try's device.log holds a network error from the app
+ *  itself (CFNetwork's "NSURLErrorDomain Code=-…" on a PeaceBeStill line: gate runs 46252127351, 46254785239). With none,
+ *  the network was fine and the app is what failed: the try is a fail, never a not-run that a passing retry clears. */
+export const APP_NET_ERROR = new RegExp(`\\b${PROCESS}\\[\\d+:[0-9a-f]+\\][^\\n]*NSURLErrorDomain Code=-\\d+`);
+export function heldToLog(a: Attempt, deviceLog: string | null): Attempt {
+  if (!a.network || a.result !== 'not-run' || (deviceLog !== null && APP_NET_ERROR.test(deviceLog))) return a;
+  // No log to read is unknown, never the app's fail: it stays a not-run, and says so.
+  if (deviceLog === null) return { ...a, why: `${a.why} (device.log missing: the network could not be checked)` };
+  return { result: 'fail', why: `the check blamed the phone's network, but device.log has no network error from the app: ${a.why.replace(/^test error: /, '')}` };
 }
 
 /** A try's result with the misses its check kept (checks.ts miss()): any miss is a fail that names every miss, and
@@ -75,8 +86,8 @@ function main() {
         let a: Attempt;
         try { a = { result: 'pass', why: check.run(ctx) }; }
         catch (e) {
-          const err = e as Error & { kind?: string };
-          a = { result: err.kind === 'app' ? 'fail' : 'not-run', why: `${err.kind === 'app' ? '' : 'test error: '}${err.message}` };
+          const err = e as Error & { kind?: string; network?: boolean };
+          a = { result: err.kind === 'app' ? 'fail' : 'not-run', why: `${err.kind === 'app' ? '' : 'test error: '}${err.message}`, network: err.network === true };
           if (!err.kind) log(String(err.stack));
         }
         a = settle(a, ctx.misses);
@@ -84,6 +95,7 @@ function main() {
         if (a.result === 'pass' && ctx.steps < check.minSteps) a = { result: 'not-run', why: `test error: only ${ctx.steps} steps done, the check needs at least ${check.minSteps} (${a.why})` };
         ui.saveTree(join(work, 'final-tree.json')); sim.screenshot(join(work, 'final.png'));
         sim.deviceLog(join(work, 'device.log'), Math.ceil((Date.now() - started) / 1000) + 5);
+        a = heldToLog(a, existsSync(join(work, 'device.log')) ? readFileSync(join(work, 'device.log'), 'utf8') : null);
         const crashes = crashReports(started);
         crashes.forEach((f, k) => copyFileSync(f, join(work, `crash-${k + 1}.ips`)));
         if (crashes.length) { const head = crashSummary(crashes[0]!); log(`the app crashed: ${head}`); if (a.result !== 'fail') a = { result: 'fail', why: `the app crashed (crash-1.ips): ${head}; the check had said: ${a.why}` }; }

@@ -11,6 +11,9 @@ export const PROCESS = 'PeaceBeStill';
 /** A harness or system problem (a tap that cannot be made clear, a Simulator that does not answer): the check is
  *  not-run with this reason, never passed and never called an app failure. */
 export class TestError extends Error { readonly kind = 'test'; }
+/** A not-run that blames the phone's network. gate.ts holds it to the try's device.log: with no network error from the
+ *  app there, the try is the app's fail, so an app bug never hides behind "the network" and a passing retry. */
+export class NetworkError extends TestError { readonly network = true; }
 /** The app did the wrong thing: the check fails. */
 export class AppFail extends Error { readonly kind = 'app'; }
 
