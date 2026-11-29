@@ -1,7 +1,11 @@
 // Daily totals, never text and never ids (QUALITY: regenerated, fallback, red_line, crisis; plus
 // per-rung ok/fail/429 and model calls). Logs carry codes only.
 export async function bump(db: D1Database, day: string, metric: string, by = 1): Promise<void> {
-  await db.prepare('INSERT INTO chat_counts (day, metric, n) VALUES (?, ?, ?) ON CONFLICT(day, metric) DO UPDATE SET n = n + excluded.n').bind(day, metric, by).run();
+  await bumpStatement(db, day, metric, by).run();
+}
+/** The same count as bump, as a statement for a batch that must write it together with other rows. */
+export function bumpStatement(db: D1Database, day: string, metric: string, by = 1): D1PreparedStatement {
+  return db.prepare('INSERT INTO chat_counts (day, metric, n) VALUES (?, ?, ?) ON CONFLICT(day, metric) DO UPDATE SET n = n + excluded.n').bind(day, metric, by);
 }
 /** Takes one unit of a daily allowance; false when it is used up. Atomic under concurrency. */
 export async function reserve(db: D1Database, day: string, metric: string, cap: number): Promise<boolean> {

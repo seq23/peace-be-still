@@ -3,10 +3,13 @@
 // Cached in D1 for an hour. No key or RevenueCat down = free (fail closed), counted and logged.
 // Only a purchase from a store that takes real money (or a promotional grant, e.g. App Review's)
 // counts: RevenueCat's own `store` field on the purchase behind the entitlement decides. A RevenueCat
-// Test Store purchase (free, made with a test key) or a store we do not know is free here (and an
-// entitlement with no purchase behind it is unknown: free, nothing written), so a
-// leaked test key never unlocks paid chat (PAID_STORE_REFUSED).
-import { logCode } from './counts';
+// Test Store purchase (free, made with a test key) or a store we do not know is free here, so a
+// leaked test key never unlocks paid chat (PAID_STORE_REFUSED, counted as paid_store_refused).
+// A reply we cannot read (no `subscriber`, or an entitlement with no purchase behind it) is unknown,
+// never a verdict: the cached answer stands as in an outage (free with no cache), only its checked_at
+// moves so the hourly memory recheck goes on to the next member (PAID_STORE_UNKNOWN, paid_store_unknown).
+import { bumpStatement, logCode } from './counts';
+import { centralDay } from './day';
 
 export type Paid = { paid: boolean; paidUntil: number | null };
 const HOUR = 3600_000;
@@ -32,28 +35,32 @@ function backingStore(sub: Subscriber, productId: string | undefined, entPurchas
   return match.store ?? null;
 }
 
+type Cached = { paid: number; paid_until: number | null; checked_at: number };
+const fromCache = (c: Cached, now: number): Paid => ({ paid: c.paid === 1 && (c.paid_until === null || c.paid_until > now), paidUntil: c.paid_until });
+
 export async function paidStatus(env: Env, installId: string, now: number, fetcher: typeof fetch = fetch): Promise<Paid & { source: 'cache' | 'revenuecat' | 'stop' | 'unknown' }> {
-  const cached = await env.DB.prepare('SELECT paid, paid_until, checked_at FROM chat_entitlement WHERE install_id = ?').bind(installId).first<{ paid: number; paid_until: number | null; checked_at: number }>();
-  if (cached && now - cached.checked_at < HOUR) return { paid: cached.paid === 1 && (cached.paid_until === null || cached.paid_until > now), paidUntil: cached.paid_until, source: 'cache' };
+  const cached = await env.DB.prepare('SELECT paid, paid_until, checked_at FROM chat_entitlement WHERE install_id = ?').bind(installId).first<Cached>();
+  if (cached && now - cached.checked_at < HOUR) return { ...fromCache(cached, now), source: 'cache' };
   if (!env.REVENUECAT_SECRET_KEY) {
     logCode('REVENUECAT_SECRET_KEY_MISSING');
     return { paid: false, paidUntil: null, source: 'stop' };
   }
-  let paid = false; let paidUntil: number | null = null;
+  let paid = false; let paidUntil: number | null = null; let unknown = false; let refused = false;
   try {
     const res = await fetcher(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(installId)}`, {
       headers: { authorization: `Bearer ${env.REVENUECAT_SECRET_KEY}`, accept: 'application/json' }, signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) throw new Error(`HTTP_${res.status}`);
-    const body = (await res.json()) as { subscriber?: Subscriber };
-    const sub = body.subscriber ?? {};
-    let ent = sub.entitlements?.[env.REVENUECAT_ENTITLEMENT];
-    if (ent) {
+    const body = (await res.json()) as { subscriber?: Subscriber } | null;
+    const sub = body && typeof body === 'object' ? body.subscriber : undefined;
+    // No subscriber at all (`{}`) is not "she has no plan": RevenueCat always names the subscriber.
+    let ent: NonNullable<Subscriber['entitlements']>[string] | undefined;
+    if (!sub || typeof sub !== 'object') unknown = true;
+    else ent = sub.entitlements?.[env.REVENUECAT_ENTITLEMENT];
+    if (ent && sub) {
       const store = backingStore(sub, ent.product_identifier, ent.purchase_date);
-      // No purchase named behind it: unknown, not a verdict. Free now, but nothing written, so a real
-      // payer's memory clock is never cut on a reply shape we did not expect.
-      if (!store) { logCode('PAID_STORE_UNKNOWN'); return { paid: false, paidUntil: null, source: 'unknown' }; }
-      if (!PAID_STORES.has(store)) { logCode('PAID_STORE_REFUSED', { store }); ent = undefined; }
+      if (!store) { unknown = true; ent = undefined; }
+      else if (!PAID_STORES.has(store)) { logCode('PAID_STORE_REFUSED', { store }); refused = true; ent = undefined; }
     }
     if (ent) {
       const ends = [ent.expires_date, ent.grace_period_expires_date].filter((d): d is string => !!d).map(d => Date.parse(d)).filter(Number.isFinite);
@@ -62,8 +69,19 @@ export async function paidStatus(env: Env, installId: string, now: number, fetch
     }
   } catch {
     logCode('REVENUECAT_UNAVAILABLE');
-    if (cached) return { paid: cached.paid === 1 && (cached.paid_until === null || cached.paid_until > now), paidUntil: cached.paid_until, source: 'cache' };
+    if (cached) return { ...fromCache(cached, now), source: 'cache' };
     return { paid: false, paidUntil: null, source: 'stop' };
+  }
+  if (unknown) {
+    // The cached verdict stands (free with no cache); paid and paid_until are never written and the
+    // memory clock is never touched. Only checked_at moves (a free row when there was none), so the
+    // same rows do not fill the hourly recheck's batch and stop it reaching anyone else.
+    logCode('PAID_STORE_UNKNOWN');
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO chat_entitlement (install_id, paid, paid_until, checked_at) VALUES (?, 0, NULL, ?) ON CONFLICT(install_id) DO UPDATE SET checked_at = excluded.checked_at').bind(installId, now),
+      bumpStatement(env.DB, centralDay(now), 'paid_store_unknown'),
+    ]);
+    return { ...(cached ? fromCache(cached, now) : { paid: false, paidUntil: null }), source: 'unknown' };
   }
   await env.DB.batch([
     env.DB.prepare('INSERT INTO chat_entitlement (install_id, paid, paid_until, checked_at) VALUES (?, ?, ?, ?) ON CONFLICT(install_id) DO UPDATE SET paid = excluded.paid, paid_until = excluded.paid_until, checked_at = excluded.checked_at')
@@ -74,6 +92,7 @@ export async function paidStatus(env: Env, installId: string, now: number, fetch
     paid
       ? env.DB.prepare('UPDATE chat_memory SET paid_until = ? WHERE install_id = ?').bind(paidUntil ?? now + 365 * DAY, installId)
       : env.DB.prepare('UPDATE chat_memory SET paid_until = min(paid_until, ?) WHERE install_id = ?').bind(paidUntil ?? now, installId),
+    ...(refused ? [bumpStatement(env.DB, centralDay(now), 'paid_store_refused')] : []),
   ]);
   return { paid, paidUntil, source: 'revenuecat' };
 }
