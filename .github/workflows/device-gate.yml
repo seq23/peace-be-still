@@ -152,7 +152,11 @@ jobs:
         run: |
           guard='Test Store API key used in Release build'
           for a in apps/*/PeaceBeStill.app; do
-            key=$(grep -r -a -l -F "$K" "$a" | wc -l | tr -d ' '); anytest=$(grep -r -a -l -E 'test_[A-Za-z0-9]{20,}' "$a" | wc -l | tr -d ' ')
+            key=$(grep -r -a -l -F "$K" "$a" | wc -l | tr -d ' ')
+            # any other Test Store key: test_ and the same number of letters and digits as ours, standing alone
+            shape="(^|[^A-Za-z0-9_])test_[A-Za-z0-9]{$(( ${#K} - 5 ))}([^A-Za-z0-9_]|\$)"
+            anytest=$(grep -r -a -l -E "$shape" "$a" | wc -l | tr -d ' ')
+            [ "$anytest" = 0 ] || grep -r -a -l -E "$shape" "$a" | head -5   # file names only, never the string
             g=$(grep -r -a -l -F "$guard" "$a" | wc -l | tr -d ' ')
             case "$a" in
               apps/store/*) kind=store ;;
