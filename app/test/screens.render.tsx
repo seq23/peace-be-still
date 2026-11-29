@@ -1141,9 +1141,10 @@ function testPlayer(track: Track, baseUrl: string | null = audioBase, position =
   let at = 0;
   let source: string | undefined;
   let playing = false;
-  let listener: ((status: { playing: boolean; isLoaded: boolean; didJustFinish: boolean }) => void) | undefined;
+  let listener: ((status: { playing: boolean; isLoaded: boolean; didJustFinish: boolean; load: number }) => void) | undefined;
+  let loads = 0;
   const audio = {
-    load: (uri: string) => { source = uri; at = 0; },
+    load: (uri: string) => { source = uri; at = 0; return ++loads; },
     play() { if (offline) throw new Error('network'); playing = true; },
     pause() { playing = false; },
     isLoaded: true,
@@ -1174,7 +1175,7 @@ function testPlayer(track: Track, baseUrl: string | null = audioBase, position =
   Object.assign(globalThis, { __pbsPlayer: player });
   return {
     ...player, position: () => at, source: () => source,
-    move(seconds: number) { at = seconds; listener?.({ playing, isLoaded: true, didJustFinish: false }); },
+    move(seconds: number) { at = seconds; listener?.({ playing, isLoaded: true, didJustFinish: false, load: loads }); },
   };
 }
 

@@ -1,4 +1,4 @@
-// The expo side of the player: one expo-audio player, expo-brightness, expo-file-system, AsyncStorage.
+// The expo side of the player: expo-audio (one native player per night, audio-output.ts), expo-brightness, expo-file-system, AsyncStorage.
 // Kept apart from player.ts / dimmer.ts / downloads.ts so the tests run those with fakes.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
@@ -7,7 +7,8 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 import type { Brightness } from './dimmer';
 import type { DownloadFiles } from './downloads';
-import { audioStatus, type AudioOutput, type AudioStatus, type Store } from './player';
+import { audioOutput } from './audio-output';
+import type { AudioOutput, Store } from './player';
 
 /** Once at start: plays with the ringer switch off, keeps playing when the screen locks, pauses for a call. */
 export function prepareAudioSession(): Promise<void> {
@@ -15,40 +16,7 @@ export function prepareAudioSession(): Promise<void> {
 }
 
 export function expoAudioOutput(): AudioOutput {
-  const player = createAudioPlayer(null, { updateInterval: 250 });
-  // Our own view of "the current source is ready": replace() resets it, so an old item's status never counts.
-  let ready = false;
-  const listeners = new Set<(status: AudioStatus) => void>();
-  player.addListener('playbackStatusUpdate', (status) => {
-    if (status.isLoaded) ready = true;
-    const forwarded = audioStatus(status, ready);
-    for (const listener of listeners) listener(forwarded);
-  });
-  return {
-    load(uri, title, allowSeek) {
-      ready = false;
-      player.replace({ uri });
-      if (!allowSeek && Platform.OS === 'web') {
-        // Expo Web always installs seek-to when it registers a media session.
-        player.clearLockScreenControls();
-        return;
-      }
-      player.setActiveForLockScreen(true, { title, artist: 'Peace Be Still' }, {
-        showSeekBackward: allowSeek, showSeekForward: allowSeek,
-        // Expo's live presentation disables native scrubbing as well as hiding skip buttons.
-        isLiveStream: !allowSeek,
-      });
-    },
-    play: () => player.play(),
-    pause: () => player.pause(),
-    seekTo: (seconds) => player.seekTo(seconds, 0, 0),
-    get isLoaded() { return ready; },
-    get currentTime() { return player.currentTime; },
-    get volume() { return player.volume; },
-    set volume(value: number) { player.volume = Math.max(0, Math.min(1, value)); },
-    onStatus(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
-    dispose() { listeners.clear(); player.clearLockScreenControls(); player.remove(); },
-  };
+  return audioOutput((uri) => createAudioPlayer({ uri }, { updateInterval: 250 }), { web: Platform.OS === 'web' });
 }
 
 export const expoBrightness: Brightness = {
