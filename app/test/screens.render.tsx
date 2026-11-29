@@ -482,7 +482,9 @@ test('Mindset Today with the switch on shows the day\'s line plus its stored KJV
   const ref = parseReference(word.passage!)!;
   const stored = storedVerse(ref.book, ref.chapter, ref.verse!).replace(/[[\]]/g, '').replace(/\s+/g, ' ').trim();
   const on = await mount('today', { ...person, scripture: true });
-  await settle(); await settle();
+  // The verse comes from the Bible database, which loads asynchronously (slower on CI's runners than here: main
+  // d97b1d1e saw 0 verses after two fixed ticks). Wait for it, up to 5 s, instead of a fixed number of ticks.
+  for (const t0 = Date.now(); Date.now() - t0 < 5000 && !host(on, 'Text').some(n => n.props.testID === 'scripture-text'); ) await act(async () => { await new Promise(r => setTimeout(r, 25)); });
   const shown = host(on, 'Text').filter(n => n.props.testID === 'scripture-text').map(n => textOf(n).replace(/\s+/g, ' ').trim());
   assert.equal(shown.length, 1, `expected one verse on Mindset Today, saw ${shown.length}`);
   assert.ok(shown[0].includes(stored), `shown "${shown[0]}" is not the stored ${word.passage}`);
