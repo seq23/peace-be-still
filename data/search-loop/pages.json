@@ -858,6 +858,83 @@
       "reason": [
         "off-audience: This site offers a King James Bible app for iOS, but does not provide medical treatment or clinical advice for anxiety a"
       ]
+    },
+    {
+      "query": "bible verses for anxiety and panic attacks",
+      "at": "2026-11-29",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.cdc.gov/mentalhealth/learn/index.htm (HTTP 404)",
+        "invented: unsourced price \"The paid plan costs $7.99 a month or $39.99 a year, and you can cancel any time from a link on the p\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
+    },
+    {
+      "query": "bible verses for anxiety and stress",
+      "at": "2026-11-29",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 26 words (aim 40-60): \"What Bible verse helps most with worry?\"",
+        "b5 FAQ answer is 26 words (aim 40-60): \"Does the app use modern Bible translations?\"",
+        "b5 FAQ answer is 27 words (aim 40-60): \"Can the app treat or heal my anxiety or sleep issu\"",
+        "a claim this site never makes: \"manifest\"",
+        "a claim this site never makes: \"cure\""
+      ]
+    },
+    {
+      "query": "bible verses for anxiety attacks",
+      "at": "2026-11-29",
+      "gate": 2,
+      "reason": [
+        "off-audience: The search term 'bible verses for anxiety attacks' implies clinical anxiety or panic attacks requiring medical or therap"
+      ]
+    },
+    {
+      "query": "bible stories for adults audio",
+      "at": "2026-11-29",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 28 words (aim 40-60): \"Can I listen to Bible stories in Spanish?\"",
+        "b5 FAQ answer is 29 words (aim 40-60): \"Is Peace Be Still available on Android devices?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://aasm.org/resources/pdf/healthy-sleep-habits.pdf (HTTP 403: this site refuses automated checks, so cite a different publisher)"
+      ]
+    },
+    {
+      "query": "bible stories for adults free",
+      "at": "2026-11-29",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 27 words (aim 40-60): \"Are the Bible stories in Peace Be Still completely\"",
+        "b5 FAQ answer is 27 words (aim 40-60): \"Does the app include stories told in a Black churc\"",
+        "b5 FAQ answer is 19 words (aim 40-60): \"Can I listen to Bible stories in Spanish?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.pewresearch.org/internet/2020/04/07/libraries-and-the-internet/ (HTTP 404); https://www.ala.org/aboutala/governance/policies/manual (HTTP 404)",
+        "invented: unsourced price \"If you choose to upgrade for unlimited access across all journeys, the paid plan costs $7.99 a month\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "who are black americans in the bible",
+      "at": "2026-11-29",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 29 words (aim 40-60): \"What does the King James Bible call people from Af\"",
+        "b5 FAQ answer is 28 words (aim 40-60): \"Is Peace Be Still available on Android phones?\"",
+        "b5 FAQ answer is 25 words (aim 40-60): \"Does Peace Be Still offer a free trial before char\"",
+        "b5 FAQ answer is 23 words (aim 40-60): \"Can I read the Bible in Spanish on this app?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.metmuseum.org/toah/hd/cush/hd_cush.htm (HTTP 429)"
+      ]
+    },
+    {
+      "query": "how much is creed app",
+      "at": "2026-11-29",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 27 words (aim 40-60): \"Is Peace Be Still available on Android?\"",
+        "b5 FAQ answer is 29 words (aim 40-60): \"Does Peace Be Still have a free trial?\"",
+        "b5 FAQ answer is 21 words (aim 40-60): \"What Spanish Bible translation does the app use?\"",
+        "b5 FAQ answer is 18 words (aim 40-60): \"Where can I read scripture word for word?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov/news-events/news/press-releases/2022/11/ftc-cracks-down-on-companies-that-impose-illegal-negative-option-subscriptions-on-consumers (HTTP 403: this site refuses automated checks, so cite a different publisher)"
+      ]
     }
   ],
   "redirected": [
@@ -1580,6 +1657,26 @@
       "matched_by": "high token overlap (0.75 >= 0.6)",
       "matched_text": "black bible app",
       "stage": "search"
+    },
+    {
+      "query": "bible verses for anxiety and overthinking kjv",
+      "at": "2026-11-29",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-anxiety/",
+      "route": "/questions/bible-verses-for-anxiety/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "Bible verses for anxiety (KJV), by feeling · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "hallow free version",
+      "at": "2026-11-29",
+      "url": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+      "route": "/questions/is-hallow-app-free/",
+      "kind": "page",
+      "matched_by": "same wording",
+      "matched_text": "Is Hallow free? What you can use without paying",
+      "stage": "draft"
     }
   ]
 }

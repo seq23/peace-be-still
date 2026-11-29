@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W48",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-11-28T18:23:56.491Z",
+  "generated_at": "2026-11-29T18:50:24.164Z",
   "state": "slow",
   "published": 0,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 325,
+  "ai_bot_hits": 202,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -158,6 +158,18 @@
       "strengthen": "https://peacebestillapp.com/black-bible-app/",
       "matched_by": "high token overlap (0.75 >= 0.6)",
       "at": "2026-11-28"
+    },
+    {
+      "query": "bible verses for anxiety and overthinking kjv",
+      "strengthen": "https://peacebestillapp.com/questions/bible-verses-for-anxiety/",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-29"
+    },
+    {
+      "query": "hallow free version",
+      "strengthen": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+      "matched_by": "same wording",
+      "at": "2026-11-29"
     }
   ],
   "cap": {
@@ -168,8 +180,8 @@
   },
   "notes": [
     "site config lowers the mode to slow",
-    "BUILD distinct gate: 20 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 3: 8 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
+    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 3: 7 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
     "CHECK runs weekly in mode=slow; last ran 2026-11-24"
   ],
   "lanes": {
@@ -283,5 +295,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/46175588318"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/46297448796"
 }

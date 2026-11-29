@@ -1983,6 +1983,24 @@
   ],
   "strengthen": [
     {
+      "query": "hallow free version",
+      "page": "/questions/is-hallow-app-free/",
+      "url": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+      "score": 45.6,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-11-29"
+    },
+    {
+      "query": "bible verses for anxiety and overthinking kjv",
+      "page": "/questions/bible-verses-for-anxiety/",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-anxiety/",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-29"
+    },
+    {
       "query": "black bible study apps",
       "page": "/black-bible-app/",
       "url": "https://peacebestillapp.com/black-bible-app/",
