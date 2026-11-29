@@ -28,6 +28,8 @@
   "journeys.intro": "先從一個開始。隨時可以在設定裡切換。",
   "journeys.start": "開始%{name}",
   "journeys.choose": "選擇一個旅程開始",
+  "journeys.scripture.title": "加入經文",
+  "journeys.scripture.detail": "在早晨的一句話和聊天回答中加入一節聖經經文",
   "journey.bibleChat.name": "聖經聊天與故事",
   "journey.bibleChat.purpose": "用平常的話聊一聊，讀一個聖經故事",
   "journey.hushHarbor.name": "Hush Harbor",
