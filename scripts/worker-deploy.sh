@@ -18,6 +18,12 @@ done
 for name in PBS_GEMINI_API_KEY OPENROUTER_API_KEY REVENUECAT_SECRET_KEY; do
   echo "$secrets" | grep -q "\"$name\"" || echo "NOTE ${name}_MISSING: that rung or check is skipped and counted (cd ~/GitHub/boss-os && npm run -s vault:run -- sh -c 'printf %s \"\$$name\" | $W secret put $name $CFG')"
 done
+# The free lane's Gemini (worker/src/index.ts geminiRung): the unbilled "PBS free chat" project's key, put from the
+# vault on every deploy. Without it free chat has only Workers AI's few answers a day, then tells everyone it is
+# resting (28-29 Nov 2026: #150 moved the free lane to this name and no deploy ever put it). So no key, no deploy.
+[ -n "${PBS_FREE_GEMINI_API_KEY:-}" ] || { echo "NAMED STOP PBS_FREE_GEMINI_API_KEY_MISSING: the vault has no PBS_FREE_GEMINI_API_KEY; free chat would rest for everyone. Nothing deployed."; exit 3; }
+printf %s "$PBS_FREE_GEMINI_API_KEY" | $W secret put PBS_FREE_GEMINI_API_KEY $CFG >/dev/null
+echo "OUTPUT free-lane: PBS_FREE_GEMINI_API_KEY put from the vault"
 # The private first chat's Apple DeviceCheck key (worker/src/firstprivate.ts): checked with Apple first
 # (401 = NAMED STOP DEVICECHECK_KEY_REJECTED, nothing deployed), then put from the vault through a pipe.
 node scripts/devicecheck-probe.mjs

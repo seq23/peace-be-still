@@ -1,0 +1,152 @@
+// The Mindset "vs" pages (site/content/compare.mjs mindsetComparePages, data in compare-mindset.json from
+// site/scripts/read-mindset-listings.mjs). Each test is a reviewer's fail written down: a rival claim with
+// no listing link or date, a row the read listing does not back, a typed price, an unread page shown as a
+// fact, zero rivals passing, our own label drifting from the "we" rows, and a vs page on a neutral list.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { mindsetComparePages, rivalRows, selfFindings, pageFacts, MINDSET_DATA, MINDSET_INDEX } from "../content/compare.mjs";
+import { refresh, parsePage } from "../scripts/read-mindset-listings.mjs";
+
+const PUB = new URL("../public/", import.meta.url).pathname;
+const SRC = readFileSync(new URL("../content/compare.mjs", import.meta.url), "utf8");
+const real = pageFacts();
+const pages = mindsetComparePages();
+const built = (p) => readFileSync(`${PUB}${p.path.replace(/^\//, "")}index.html`, "utf8");
+const money = (s) => [...String(s).matchAll(/\$\d[\d,]*(?:\.\d\d)?/g)].map((m) => m[0]);
+const clone = () => structuredClone(MINDSET_DATA);
+const rival = (listing) => ({ slug: "x", name: "X", appStoreId: 1, listing: { app: "X", owner: "X Inc.", url: "https://apps.apple.com/us/app/x/id1", read: "2026-11-29", tracks: [], purposes: ["App Functionality"], iap: [], mentions: { bible: true, sleep: true }, ...listing } });
+
+test("one page per compared app plus the index, all on the Mindset door and built", () => {
+  assert.ok(MINDSET_DATA.apps.length >= 8, `only ${MINDSET_DATA.apps.length} apps compared`);
+  assert.equal(pages.length, MINDSET_DATA.apps.length + 1);
+  assert.equal(pages[0].path, MINDSET_INDEX);
+  for (const p of pages) {
+    assert.equal(p.door, "mindset", p.path);
+    const html = built(p);
+    assert.match(html, /<meta name="pbs:door" content="mindset">/, p.path);
+    assert.match(html, /<h1>(Peace Be Still vs |The manifesting app with the Word beside it)/, p.path);
+  }
+});
+
+test("zero apps, or an app whose read listing backs no row, stops the build by name (Rule 0)", () => {
+  const none = clone(); none.apps = [];
+  assert.throws(() => mindsetComparePages(real, none), /NAMED STOP \[NO_RIVALS\]/);
+  const unread = clone(); delete unread.apps[0].listing;
+  assert.throws(() => mindsetComparePages(real, unread), /NAMED STOP \[NO_SOURCED_ROWS\] i-am/);
+  // A listing that gives us nothing to win on honestly builds no page, rather than an empty table.
+  const tie = clone(); tie.apps[0] = rival({});
+  assert.throws(() => mindsetComparePages(real, tie), /NAMED STOP \[NO_SOURCED_ROWS\] x/);
+});
+
+test("a row exists only where the read listing backs it", () => {
+  assert.deepEqual(rivalRows(rival({}), real), []);
+  const ids = (l) => rivalRows(rival(l), real).map((r) => r.id);
+  assert.deepEqual(ids({ mentions: { bible: false, sleep: true } }), ["bible"]);
+  assert.deepEqual(ids({ tracks: ["Identifiers"] }), ["track"]);
+  assert.deepEqual(ids({ purposes: ["App Functionality", "Analytics"] }), ["purposes"]);
+  assert.deepEqual(ids({ iap: [{ name: "Pro Weekly", price: "$4.99" }, { name: "Weekly – 3 Day Trial", price: "$9.99" }] }), ["weekly", "trial"]);
+  assert.deepEqual(ids({ mentions: { bible: true, sleep: false } }), ["sleep"]);
+});
+
+test("our own live listing must still match the 'we' rows, or the pages are refused", () => {
+  assert.deepEqual(selfFindings(MINDSET_DATA.self, real), [], "our listing as read today does not match the pages");
+  const drift = (change) => { const d = clone(); change(d.self.listing); return () => mindsetComparePages(real, d); };
+  assert.throws(drift((l) => { l.tracks = ["Identifiers"]; }), /SELF_LISTING_CHANGED.*track you/);
+  assert.throws(drift((l) => { l.purposes = ["App Functionality", "Analytics"]; }), /SELF_LISTING_CHANGED.*beyond App Functionality/);
+  assert.throws(drift((l) => { l.iap = [...l.iap, { name: "Peace Be Still · Weekly", price: "$2.99" }]; }), /SELF_LISTING_CHANGED.*purchases list/);
+  assert.throws(drift((l) => { l.mentions.bible = false; }), /SELF_LISTING_CHANGED.*Bible/);
+  const never = clone(); delete never.self.listing;
+  assert.throws(() => mindsetComparePages(real, never), /SELF_LISTING_CHANGED.*never read/);
+});
+
+test("a listing that cannot be read keeps its last sourced row and old date, marked couldn't read", async () => {
+  const d = clone();
+  const before = structuredClone(d.apps[0].listing);
+  const down = async () => ({ ok: false, status: 503, json: async () => ({}), text: async () => "" });
+  const failed = await refresh(d, { get: down, today: "2027-01-05", pause: 0 });
+  assert.equal(failed.length, d.apps.length + 1);
+  assert.deepEqual(d.apps[0].listing, before, "the last sourced row was changed");
+  assert.equal(d.apps[0].listing.read, before.read);
+  assert.deepEqual(d.apps[0].lastTry, { date: "2027-01-05", result: "couldn't read", error: "no listing in the lookup API" });
+  // The pages still build from the kept rows, with their old date.
+  assert.ok(mindsetComparePages(real, d)[1].description.includes("29 Nov 2026"));
+});
+
+test("a listing page with no privacy label or purchases line is unread, never 'no tracking'", async () => {
+  assert.throws(() => parsePage("<html></html>"), /no page data/);
+  const page = (shelf) => `<script type="application/json" id="serialized-server-data">${JSON.stringify({ data: [{ data: { shelfMapping: shelf } }] })}</script>`;
+  assert.throws(() => parsePage(page({ information: { items: [] } })), /no privacy label/);
+  const label = { privacyTypes: { items: [{ $kind: "PrivacyType", identifier: "DATA_USED_TO_TRACK_YOU", categories: [{ title: "Identifiers" }] }] } };
+  assert.throws(() => parsePage(page({ ...label, information: { items: [] } })), /no In-App Purchases line/);
+  const ok = parsePage(page({ ...label, information: { items: [{ $kind: "Annotation", title: "In-App Purchases", summary: "Yes", items: [{ $kind: "textPair", leadingText: "Pro Weekly", trailingText: "$4.99" }] }] } }));
+  assert.deepEqual(ok.tracks, ["Identifiers"]);
+  assert.deepEqual(ok.iap, [{ name: "Pro Weekly", price: "$4.99" }]);
+  // A label with data linked to you but no purposes read is a parse miss, not "App Functionality only".
+  const noPurpose = { privacyTypes: { items: [{ $kind: "PrivacyType", identifier: "DATA_LINKED_TO_YOU", categories: [{ title: "Usage Data" }] }] }, information: { items: [{ $kind: "Annotation", title: "In-App Purchases", summary: "No" }] } };
+  assert.throws(() => parsePage(page(noPurpose)), /no purposes for DATA_LINKED_TO_YOU/);
+  // And refresh turns a throw like that into couldn't read.
+  const d = clone();
+  const half = async (u) => (new URL(u).hostname === "itunes.apple.com" ? { ok: true, json: async () => ({ results: [{ description: "x", trackName: "X", sellerName: "X", trackViewUrl: "https://apps.apple.com/us/app/x/id1" }] }) } : { ok: true, text: async () => page(noPurpose) });
+  await refresh(d, { get: half, today: "2027-01-05", pause: 0 });
+  assert.equal(d.apps[0].lastTry.result, "couldn't read");
+  assert.equal(d.apps[0].listing.read, MINDSET_DATA.apps[0].listing.read);
+});
+
+test("every rival claim is on its page with the listing link and checked date right after it", () => {
+  for (const p of pages.slice(1)) {
+    const a = MINDSET_DATA.apps.find((x) => p.path.endsWith(`-vs-${x.slug}/`));
+    const html = built(p).replace(/&amp;/g, "&");
+    const rows = rivalRows(a, real);
+    assert.ok(rows.length >= 1, `${p.path}: no rows`);
+    for (const r of rows) {
+      assert.match(r.url, /^https:\/\/apps\.apple\.com\/us\/app\//);
+      assert.match(r.checked, /^\d{1,2} [A-Z][a-z]{2} 20\d\d$/);
+      const at = html.indexOf(r.summary);
+      assert.ok(at >= 0, `${p.path}: row ${r.id} is not on the page`);
+      const tail = html.slice(at + r.summary.length, at + r.summary.length + 300);
+      assert.ok(tail.includes(`href="${r.url}"`) && tail.includes(`checked ${r.checked}`), `${p.path}: row ${r.id} has no listing link and date right after it`);
+    }
+  }
+});
+
+test("our prices and counts come from facts(); every other dollar amount is the rival's own", () => {
+  const fake = { ...real, free: 97, paid: 431, monthly: "$1.23", yearly: "$45.67" };
+  const fakeSelf = clone(); fakeSelf.self.listing.iap = [{ name: "M", price: "$1.23" }, { name: "Y", price: "$45.67" }];
+  for (const p of mindsetComparePages(fake, fakeSelf)) {
+    const w = JSON.stringify(p);
+    for (const v of [fake.monthly, fake.yearly]) assert.ok(w.includes(v), `${p.path}: ${v} from facts() is missing`);
+    for (const v of [real.monthly, real.yearly]) assert.ok(!money(w.replace(/at \$\d+\.\d\d/g, "")).includes(v), `${p.path}: ${v} is typed in, not read from facts()`);
+  }
+  for (const v of [real.monthly, real.yearly]) assert.ok(!SRC.includes(v), `compare.mjs types ${v}`);
+  const theirs = new Set(MINDSET_DATA.apps.flatMap((a) => a.listing.iap.map((i) => i.price)));
+  for (const p of pages) {
+    const html = built(p).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+    const stray = money(html).filter((m) => m !== real.monthly && m !== real.yearly && !theirs.has(m));
+    assert.deepEqual([...new Set(stray)], [], `${p.path}: amounts from neither facts() nor a listing`);
+    assert.ok(html.includes(real.monthly) && html.includes(real.yearly), `${p.path}: our prices are missing`);
+  }
+});
+
+test("the vs pages are reached from their Mindset index, never from a neutral list or a God's Word page", () => {
+  const questions = readFileSync(`${PUB}questions/index.html`, "utf8");
+  const llms = readFileSync(`${PUB}llms.txt`, "utf8");
+  assert.ok(questions.includes(`href="${MINDSET_INDEX}"`), "the neutral index does not list the Mindset compare index");
+  assert.ok(llms.includes(`${MINDSET_INDEX})`), "llms.txt does not list the Mindset compare index");
+  const index = built(pages[0]);
+  for (const p of pages.slice(1)) {
+    assert.ok(!questions.includes(`href="${p.path}"`), `${p.path} is on the neutral questions index`);
+    assert.ok(!llms.includes(p.path), `${p.path} is in llms.txt`);
+    assert.ok(index.includes(`href="${p.path}"`), `${p.path} is not linked from the Mindset compare index`);
+  }
+});
+
+test("no logo or implied link: names belong to their owners, nothing but our own images", () => {
+  for (const p of pages) {
+    const html = built(p);
+    assert.match(html, /belong to their owners/);
+    assert.match(html, /is not affiliated with/);
+    for (const m of html.matchAll(/<img\b[^>]*src="([^"]+)"/g)) assert.match(m[1], /^\/(brand|icon)/, `${p.path}: an image from outside the site (${m[1]})`);
+    for (const m of html.matchAll(/<a\b[^>]*href="(https?:\/\/(?!peacebestillapp\.com)[^"]+)"[^>]*>/g)) assert.match(m[0], /rel="nofollow noopener"/, `${p.path}: a followed outside link (${m[1]})`);
+  }
+});

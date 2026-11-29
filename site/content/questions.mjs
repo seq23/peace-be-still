@@ -17,6 +17,9 @@ import { KJV_SRC } from "./blitz-common.mjs";
 import { SEARCH, CHAT_VERSES } from "./blitz-search.mjs";
 import { MINDSET } from "./mindset.mjs";
 import { SEASON } from "./season.mjs";
+import { comparePages, mindsetComparePages } from "./compare.mjs";
+import { BRIDGE } from "./bridge.mjs";
+import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS } from "./teachers.mjs";
 import { claimText } from "./parts.mjs";
 
 export const PAGES = [
@@ -377,5 +380,13 @@ ${V("PSA 91:2", "es")}`],
   ...AFRICA,
   ...SEARCH,
   ...MINDSET,
+  ...comparePages(),
+  ...mindsetComparePages(),
+  ...BRIDGE,
+  ...TEACHER_PAGES,
+  ...FAITH_WORDS,
   ...SEASON,
 ];
+
+// The teacher and method pages are listed: false (off the shared index), so the Mindset hub links them.
+MINDSET.find((p) => p.path === "/mindset/").related.push(...TEACHER_PATHS);

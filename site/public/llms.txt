@@ -7,6 +7,13 @@
 - Price: free version forever (whole KJV to read, nearly every chapter read aloud, today's story, 1 chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), first sleep night then one a week, daily declaration). Paid plan $7.99 a month or $39.99 a year. No trial, no weekly plan, no ads, cancel any time from the paid screen.
 - <!-- stores:start -->On the App Store and Google Play. App Store: https://apps.apple.com/us/app/peace-be-still/id6837331126. Google Play: https://play.google.com/store/apps/details?id=com.peacebestillapp.mobile. No waitlist.<!-- stores:end -->
 
+## Compare
+<!-- compare:start -->
+- [Peace Be Still vs Bible Chat](https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/): Side by side, from each app's own pages: privacy, price and the free version.
+- [Imagination and affirmation apps compared](https://peacebestillapp.com/compare/manifestation-apps/): Peace Be Still side by side with 10 well-known apps, from each app's own App Store listing.
+<!-- compare:end -->
+- [Every page on this site as plain text (llms-full.txt)](https://peacebestillapp.com/llms-full.txt)
+
 ## Pages
 - [Home (English)](https://peacebestillapp.com/)
 - [Inicio (español)](https://peacebestillapp.com/es/)
@@ -141,6 +148,9 @@
 - [Meditación guiada para dormir: una escena tranquila, despacio](https://peacebestillapp.com/es/preguntas/meditacion-guiada-para-dormir/)
 - [Cuentos para dormir para adultos: lentos, tranquilos y en voz baja](https://peacebestillapp.com/es/preguntas/cuentos-para-dormir-adultos/)
 - [Imaginar lo que esperas: un método tranquilo](https://peacebestillapp.com/es/preguntas/como-manifestar/)
+- [Bible affirmations](https://peacebestillapp.com/questions/bible-affirmations/)
+- [Christian affirmations](https://peacebestillapp.com/questions/christian-affirmations/)
+- [Faith declarations](https://peacebestillapp.com/questions/faith-declarations/)
 - [Night prayer](https://peacebestillapp.com/questions/night-prayer/)
 - [Watch Night service](https://peacebestillapp.com/questions/watch-night-service/)
 - [21-day fast](https://peacebestillapp.com/questions/21-day-fast/)

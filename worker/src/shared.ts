@@ -6,4 +6,5 @@ export { parseReference, formatReference, fold, bookCode, TRANSLATION_OF, type R
 export { FREE_CHAT_MESSAGES, PAID_CHAT_MESSAGES, PAID_SHORT_ANSWERS_DAILY } from '../../app/src/gates/index';
 export type { Door, Voice } from '../../app/src/model';
 export { default as banned } from '../../app/src/quality/banned.json';
+export { MINDSET_VERSES, mindsetVerseFor } from '../../app/src/mindsetVerses';
 export { providers, teenProviders, excludedTerritories } from './providers.mjs';

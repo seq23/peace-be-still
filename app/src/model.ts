@@ -74,6 +74,8 @@ export type Settings = {
   opened?: string[];
   /** The day (local YYYY-MM-DD) 새벽기도 was picked: its day 1. */
   dawnStart?: string;
+  /** Mindset door only: she turned on "Weave scripture in" (a stored verse with her morning line and chat answers). */
+  scripture?: boolean;
 };
 
 export const initial: Settings = { door: null, age: null, voice: 'plain', language: 'en' };
@@ -100,6 +102,7 @@ export function migrateSettings(raw: unknown, now = Date.now()): Settings {
     journey: journey && journey.door === door && allowedFor(journey, age) ? journey.id : undefined,
     opened: Array.isArray(saved.opened) ? saved.opened.filter(day => typeof day === 'string' && DAY.test(day)) : undefined,
     dawnStart: typeof saved.dawnStart === 'string' && DAY.test(saved.dawnStart) ? saved.dawnStart : undefined,
+    scripture: saved.scripture === true || undefined,
   };
 }
 
