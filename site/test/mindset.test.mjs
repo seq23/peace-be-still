@@ -76,7 +76,7 @@ test("the Mindset vs pages bring in the Word only as stored King James verses, a
     const html = read(rel);
     assert.equal(doorOf(html), "mindset", `${rel}: not a Mindset page`);
     assert.match(html, /<blockquote class="verse" data-ref="[1-3A-Z]{3} \d+:\d+(?:-\d+)?" data-tr="KJV">/, `${rel}: no stored KJV verse`);
-    assert.match(words(html), /Weave scripture in/, `${rel}: does not offer Weave scripture in, the bridge on the Mindset door`);
+    assert.match(words(html), /turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions/, `${rel}: does not sell the bridge (BRIDGE_ON in bridge.mjs)`);
   }
 });
 

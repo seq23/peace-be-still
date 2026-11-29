@@ -15,7 +15,9 @@ const D = { published: "2026-11-29", updated: "2026-11-29", publishedText: "29 N
 const GROUP = "Mindset: manifesting and the Bible";
 // Off the general questions index (it is read from both doors); reached from the compare index, each other and the sitemap.
 const page = (slug, p) => ({ ...D, listed: false, group: GROUP, ...p, path: `/questions/${slug}/` });
-export const BRIDGE_LINE = `Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. Turn on <strong>Weave scripture in</strong> and the Mindset side brings in the Word too: a King James verse with your morning line, under your chat answers and in your night sessions.`;
+// The one sentence that sells the bridge (the vs pages use it too); mindset.test.mjs requires it on every bridge page.
+export const BRIDGE_ON = "On the Mindset door the Word is yours to bring in: turn on <strong>Weave scripture in</strong> and a King James verse joins your morning line, your chat answers and your night sessions";
+export const BRIDGE_LINE = `Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. ${BRIDGE_ON}.`;
 const PRICE = `<p>Peace Be Still is {{stores.tag}}. It is free to download, with a free version that stays free. A plan is ${F.monthly} a month or ${F.yearly} a year: no trial, no ads, and you can cancel any time from the paid screen.</p>`;
 const app = (heading, lead) => [heading, `<p>${lead}</p>\n<p>${BRIDGE_LINE}</p>\n<ul>\n${FEAT.en.words}\n${FEAT.en.nights}\n${FEAT.en.chat}\n${FEAT.en.journal}\n</ul>\n${PRICE}`];
 const HONEST = `<p class="muted">A practice for your own mind and prayer life, not a promise of any result. It does not replace work, money advice, health care or other people's choices.</p>`;

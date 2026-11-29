@@ -8,7 +8,7 @@ import { facts } from "./parts.mjs";
 import { teenAnswersDaily, TEEN_CHAT_WORDS } from "../../scripts/content/rules.mjs";
 import { FEAT, NIGHTS } from "./mindset.mjs";
 import { V } from "./scripture.mjs";
-import { BRIDGE_PATHS } from "./bridge.mjs";
+import { BRIDGE_PATHS, BRIDGE_ON } from "./bridge.mjs";
 
 export function pageFacts() {
   return { ...facts(), teenDaily: teenAnswersDaily(readFileSync(new URL("../../worker/src/index.ts", import.meta.url), "utf8")) };
@@ -196,7 +196,7 @@ export function mindsetComparePages(f = pageFacts(), data = MINDSET_DATA) {
   const bridge = (verse) => `<p>If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: ${doors}. Switch doors any time in Settings; one plan opens both.</p>
 <p>If you hold both worlds, here is how the King James Bible speaks of believing before you see:</p>
 ${V(verse)}
-<p>On the Mindset door the Word is yours to bring in: turn on <strong>Weave scripture in</strong> and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.</p>
+<p>${BRIDGE_ON}. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.</p>
 <p class="muted">A practice for your own mind, not a promise of any result.</p>`;
   const index = {
     ...D, hub: true, path: MINDSET_INDEX, group: "Mindset: apps, privacy and cancelling",
