@@ -48,6 +48,8 @@ export function downloadIssues(rel, html, [, cc, hl, gl], store = storeConfig())
   return bad;
 }
 
+const untag = (h) => { let s = String(h), t; do { t = s; s = s.replace(/<[^>]*>/g, ""); } while (s !== t); return s.replace(/[<>]/g, ""); };
+
 test("a planted wrong storefront, a missing store and a missing download block are caught", () => {
   const good = read("kr/index.html");
   assert.deepEqual(downloadIssues("kr/index.html", good, PAGES["kr/index.html"]), []);
@@ -99,6 +101,6 @@ test("no page, llms file or store listing still says the app is English and Span
   walk(join(root, "store"), (f) => /\.md$/.test(f));
   walk(join(root, "site/content"), (f) => /\.mjs$/.test(f));
   assert.ok(files.length > 250, `only ${files.length} files read`);
-  const hits = files.map((p) => [p.slice(root.length), readFileSync(p, "utf8").replace(/<[^>]+>/g, "").match(STALE)?.[0]]).filter(([, m]) => m);
+  const hits = files.map((p) => [p.slice(root.length), untag(readFileSync(p, "utf8")).match(STALE)?.[0]]).filter(([, m]) => m);
   assert.deepEqual(hits, []);
 });

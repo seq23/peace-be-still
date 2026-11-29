@@ -78,7 +78,9 @@ export function textIssues(spec = SPEC) {
 }
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const plain = (h) => String(h).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+// Strip tags until none are left (one pass can leave a tag rebuilt from pieces: CodeQL js/incomplete-multi-character-sanitization).
+const untag = (h) => { let s = String(h), t; do { t = s; s = s.replace(/<[^>]*>/g, ""); } while (s !== t); return s.replace(/[<>]/g, ""); };
+const plain = (h) => untag(h).replace(/\s+/g, " ").trim();
 const twinOf = (s) => SPEC.find((x) => x.cc === s.cc && x !== s);
 
 function card(id, d, paths, linksLang, pageLang) {
