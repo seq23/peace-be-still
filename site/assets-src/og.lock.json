@@ -3,11 +3,11 @@
   "pictures": {
     "og.png": {
       "line": "On the App Store and Google Play",
-      "sha256": "d5403f06bb070ba0406772976b965eb231882a26e24fbe778038ce9603303adb"
+      "sha256": "36a3a622acdc4538d322973f944c1cc4229b949a458c102fcd6aace7cda7f15a"
     },
     "og-es.png": {
       "line": "Ya está en el App Store y en Google Play",
-      "sha256": "c781d6347531afa24670a87e89b10a4093f8c7a0daabb48ee4b2d933f1981c8d"
+      "sha256": "7cccbf39ccf03c0e3431458ef13a5442c19311f2a31a361498ff5b82b6dd90af"
     },
     "og-ko.png": {
       "line": "App Store와 Google Play에 있어요",

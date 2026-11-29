@@ -4,7 +4,8 @@
 // (1) never the registered phrase "Black Bible Stories" (USPTO 98839129) or "Speak Life";
 // (2) no outcome/health promises on any page; teacher names (Neville, Abraham-Hicks) only on
 //     Mindset pages (her ruling 29 Nov 2026: the site may name them to explain; the app and store never do); manifesting
-//     and law-of-attraction words only on Mindset pages (the brand: never where the faith door sees), URLs
+//     and law-of-attraction words only on Mindset pages and the home pages (the brand: never where the faith door sees;
+//     the home pages name both doors, her ruling 29 Nov 2026), URLs
 //     aside (the sitemap and llms.txt list Mindset page addresses);
 // (3) mindset-practice words only on pages marked <meta name="pbs:door" content="mindset">,
 //     and a faith page never links a mindset page (or the reverse);
@@ -42,6 +43,7 @@ const banned = [
 
 ];
 const mindsetOnly = /law of assumption|living in the end|imagination nights/i;
+const HOMES = new Set(["index.html", "en/index.html", "es/index.html"]);
 const manifesting = /\bmanifest(ing|ation|ations|s|ed)?\b|law of attraction|ley de (la )?atracción|\bmanifestaci[oó]n|끌어당김|현실화|가정의 법칙|显化|吸引力法则|假设法则|顯化|吸引力法則|假設法則/i;
 // (6) The launch claims, per store. Each live store's "not yet" words; then, once any store is live, the
 // words that say the whole app is not out (a bare "coming soon" that names no store left to come).
@@ -102,7 +104,9 @@ export function check(files, storeState = storeConfig()) {
     if (/<input\b/i.test(text)) findings.push(`${name}: an input (the site collects nothing)`);
     const door = doorOf.get(name);
     if (door !== "mindset" && teachers.test(withoutUrls(text))) findings.push(`${name}: law-of-attraction teacher names on a ${door} page (${withoutUrls(text).match(teachers)[0]})`);
-    if (door !== "mindset" && manifesting.test(withoutUrls(text))) findings.push(`${name}: manifesting words on a ${door} page (${withoutUrls(text).match(manifesting)[0]})`);
+    // The home pages say both doors plainly, "the Bible or manifesting" (her ruling 29 Nov 2026: "it should clearly say both on
+    // the homepage"); every other non-mindset page, and every faith page, still never names manifesting.
+    if (door !== "mindset" && !HOMES.has(name) && manifesting.test(withoutUrls(text))) findings.push(`${name}: manifesting words on a ${door} page (${withoutUrls(text).match(manifesting)[0]})`);
     if (name.endsWith(".html") && door !== "mindset" && mindsetOnly.test(text)) {
       // Home pages describe both doors by name; only the practice words are kept to mindset pages.
       const hit = text.match(/law of assumption|living in the end/i);
@@ -185,7 +189,7 @@ if (isMain && process.argv.includes("--self-test")) {
   const missing = want.filter((w) => !bad.some((f) => f.includes(w)));
   if (missing.length) { console.error(`check-site --self-test: did not catch: ${missing.join("; ")}`); process.exit(1); }
   if (bad.some((f) => f.startsWith("b.html"))) { console.error("check-site --self-test: flagged a clean mindset page"); process.exit(1); }
-  const cleanFiles = [["f.html", "<p>Listening does not guarantee sleep. Write to info@peacebestillapp.com.</p>"], ["i.xml", "<loc>https://peacebestillapp.com/questions/how-to-manifest/</loc>"], ["j.html", '<link rel="manifest" href="/site.webmanifest">'], ["k.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/account/subscriptions">cancel</a>']];
+  const cleanFiles = [["es/index.html", "<p>La Biblia o la manifestación: una gran calma, cada noche.</p>"], ["f.html", "<p>Listening does not guarantee sleep. Write to info@peacebestillapp.com.</p>"], ["i.xml", "<loc>https://peacebestillapp.com/questions/how-to-manifest/</loc>"], ["j.html", '<link rel="manifest" href="/site.webmanifest">'], ["k.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/account/subscriptions">cancel</a>']];
   const clean = [SOON, IOS, PLAY].flatMap((st) => check(cleanFiles, st));
   if (clean.length) { console.error(`check-site --self-test: flagged the legal contact or a negated guarantee: ${clean.join("; ")}`); process.exit(1); }
   const full = check([["llms-full.txt", "# All\n\n<!-- page: https://peacebestillapp.com/a/ door=faith -->\nManifest your blessing.\n<!-- page: https://peacebestillapp.com/b/ door=mindset -->\nHow to manifest, gently.\n"]], SOON);
