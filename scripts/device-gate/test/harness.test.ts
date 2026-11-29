@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { tmpdir } from 'node:os';
 import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
-import { CHECKS, psalmShelfStuck, tr } from '../checks';
+import { allWords, CHECKS, psalmShelfStuck, tr, type Ctx } from '../checks';
 import { AppFail, TestError, type Sim } from '../sim';
 import { decide, settle } from '../gate';
 import { GROUPS, join, lines, passed } from '../result.mjs';
@@ -78,6 +78,19 @@ test('a row read while its screen is still coming in (no scroll area yet) is wai
   assert.deepEqual(taps, ['201,214']);
   // A row that never comes on a screen with nothing to scroll still ends as the harness's own error, not a tap.
   assert.throws(() => scripted([sliding]).ui.tap({ text: /^A paid plan/ }), (e: unknown) => e instanceof TestError && /no scroll area/.test(e.message));
+});
+
+test('a screen still being drawn is waited for before it is judged; one that stays blank is never a pass', () => {
+  // Gate run 46238955846, teen-no-own-night try 1: back from the "Open in" sheet the first read held only the app's name.
+  const blank: AxNode = { type: 'Application', AXLabel: 'Peace Be Still', frame: f(0, 0, 402, 874), children: [] };
+  const drawn = phone(['Nights', 'Made for you', 'Imagination Nights', 'Psalm Nights', 'Bible stories'].map((w, i) => ({ type: 'Button', AXLabel: w, frame: f(16, 100 + i * 70, 370, 48) })));
+  const ctx = (ui: Ui) => ({ ui, log: () => {}, steps: 0, misses: [] }) as unknown as Ctx;
+  const words = allWords(ctx(scripted([blank, blank, drawn]).ui));
+  assert.ok(words.includes('Imagination Nights'), words.join(', '));
+  Ui.blankMs = 1e9; // AXe's own blind-screen stop is tested by keepmyproof; here only the 20 s wait ends it
+  const now = Date.now, start = now(); let fake = start; Date.now = () => (fake += 5_000);
+  try { assert.throws(() => allWords(ctx(scripted([blank]).ui)), (e: unknown) => e instanceof TestError && /nothing to judge/.test(e.message)); }
+  finally { Date.now = now; Ui.blankMs = 20_000; }
 });
 
 test('a Psalm Nights shelf with nothing to play: every night "Not ready yet" is the network (not-run); else the app fails', () => {

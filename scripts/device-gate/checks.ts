@@ -69,9 +69,13 @@ function look(c: Ctx, tgt: Target, ms: number, what: string): El | null {
 }
 function tap(c: Ctx, tgt: Target, what: string) { c.ui.tap(tgt); step(c, `tapped ${what}`); }
 /** The words of the whole screen, scrolled top to bottom (for "never shown" checks: an empty read is a TestError). */
-function allWords(c: Ctx): string[] {
+export function allWords(c: Ctx): string[] {
   const seen = new Set<string>();
-  let els = c.ui.tree();
+  // The screen is judged once the app has drawn it: back from the phone's "Open in" sheet, the first read held only
+  // the app's name (gate run 46238955846, teen-no-own-night try 1: "only 1 words on screen"). Still blank after 20 s
+  // stays the harness's not-run below, never a pass.
+  const drawn = (e: El[]) => new Set(e.map(x => x.text).filter(Boolean)).size >= 5;
+  let els = c.ui.waitFor(e => drawn(e) && e, 20_000, 'a screen with words to judge', false) || c.ui.tree();
   const view = c.ui.mainView(els);
   for (let k = 0; k < 12; k++) {
     const before = seen.size;
