@@ -32,14 +32,14 @@ const jr = (art, lab, h, p, hLang) => `      <div class="jr"><span class="art">$
 function words(lang) {
   const c = privacyClaim(lang, "any");
   if (lang === "es") return {
-    title: "Peace Be Still: noches tranquilas, palabra diaria y chat",
-    description: "Dos puertas: Palabra de Dios (Reina-Valera 1909, Salmos) y Mentalidad (Imagination Nights). {{stores.line}}",
-    ogTitle: "Peace Be Still: una gran calma, cada noche", locale: "es_US", og: "og-es.png", skipFaith: "#palabra-de-dios",
-    name: "Peace Be Still · {{stores.eyebrow}}", h1: "Una gran calma, cada noche.",
-    lead: "Noches tranquilas y palabras para el día, a tu manera. Peace Be Still es una app para el final del día que hace una sola pregunta, “¿Qué necesitas esta noche?”, y abre una de dos puertas. Empezar es gratis, sin anuncios y sin prueba.",
+    title: "Peace Be Still: Biblia, manifestación, noches tranquilas y chat",
+    description: "Dos puertas: Palabra de Dios (Reina-Valera, Salmos) y Mentalidad para manifestar. {{stores.line}}",
+    ogTitle: "Peace Be Still: la Biblia o la manifestación, una gran calma cada noche", locale: "es_US", og: "og-es.png", skipFaith: "#palabra-de-dios",
+    name: "Peace Be Still · {{stores.eyebrow}}", h1: "La Biblia o la manifestación: una gran calma, cada noche.",
+    lead: "Noches tranquilas y palabras para el día, a tu manera: la Biblia, o la manifestación. Peace Be Still es una app para el final del día que hace una sola pregunta, “¿Qué necesitas esta noche?”, y abre una de dos puertas. Empezar es gratis, sin anuncios y sin prueba.",
     doorsH: "Dos puertas. Elige la tuya.", doorsP: "Cada puerta va por su lado, y puedes cambiar tu elección luego en Ajustes.",
     faith: { h: "Con la Palabra de Dios", p: "Escrituras, oración e historias bíblicas para leer y escuchar. Cada versículo es de la Reina-Valera 1909, palabra por palabra.", li: ["La Biblia completa para leer", "Un chat bíblico que responde con versículos reales", "Salmos susurrados para dormir y una historia bíblica cada día"], go: "Ver la Palabra de Dios ›", href: "#palabra-de-dios" },
-    mind: { h: "Con mente e imaginación", p: "Palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo.", li: ["Morning Word: una frase para decir en voz alta cada mañana", "Imagination Nights: sesiones susurradas para dormir dentro de una escena", "Un chat de Mentalidad tranquilo"], go: "Ver Mentalidad ›", href: "/es/mentalidad/" },
+    mind: { h: "Con mente y manifestación", p: "Palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo.", li: ["Morning Word: una frase para decir en voz alta cada mañana", "Imagination Nights: sesiones susurradas para dormir dentro de una escena", "Un chat de Mentalidad tranquilo"], go: "Ver Mentalidad ›", href: "/es/mentalidad/" },
     gw: { id: "palabra-de-dios", h: "La Palabra de Dios", p: "Para quien quiere la Biblia al final del día: leerla, escucharla en susurro y conversar con ella.", verseRef: "MAR 4:39" },
     gwJourneys: [
       jr(ART.refugio, "Palabra de Dios · en español", "Mi Refugio · Biblia y Chat en Español", "Todo el camino en español: chat, historias y Salmos susurrados, con la Reina-Valera 1909."),
@@ -81,14 +81,14 @@ function words(lang) {
     skip: "Ir al contenido",
   };
   return {
-    title: "Peace Be Still: Bible, Sleep and Calm Chat{{stores.title}}",
-    description: "Two doors: God's Word (the KJV, whispered Psalms, Bible chat) and Mindset (Imagination Nights). {{stores.line}}",
-    ogTitle: "Peace Be Still: a great calm, every night", locale: "en_US", og: "og.png",
-    name: "Peace Be Still · {{stores.eyebrow}}", h1: "A great calm, every night.",
-    lead: "Calm nights and daily words, in the way that fits you. Peace Be Still is a phone app for the end of the day: it asks one question, “What do you need tonight?”, and opens one of two doors. It is free to start, with no ads and no trial.",
+    title: "Peace Be Still: Bible and Manifesting App{{stores.title}}",
+    description: "Two doors: God's Word (KJV, Psalms, Bible chat) and Mindset for manifesting (Imagination Nights). {{stores.line}}",
+    ogTitle: "Peace Be Still: the Bible or manifesting, a great calm every night", locale: "en_US", og: "og.png",
+    name: "Peace Be Still · {{stores.eyebrow}}", h1: "The Bible or manifesting: a great calm, every night.",
+    lead: "Calm nights and daily words, in the way that fits you: the Bible, or manifesting. Peace Be Still is a phone app for the end of the day: it asks one question, “What do you need tonight?”, and opens one of two doors. It is free to start, with no ads and no trial.",
     doorsH: "Two doors. Pick yours.", doorsP: "Each door keeps to itself, and you can change your pick later in Settings.",
     faith: { h: "With God's Word", p: "Scripture, prayer and Bible stories, read and spoken. Every verse is the King James Version, word for word.", li: ["The whole King James Bible to read, and chapters read aloud", "A Bible chat that answers with real verses", "Whispered Psalms at bedtime, and a Bible story each day"], go: "See God's Word ›", href: "#gods-word" },
-    mind: { h: "With mindset &amp; imagination", p: "Calm words in the morning and imagination at night, with no religious content unless you choose to add it.", li: ["Morning Word: one line to say out loud each morning", "Imagination Nights: whispered sleep sessions inside a scene", "A calm Mindset chat"], go: "See Mindset ›", href: "/mindset/" },
+    mind: { h: "With mindset &amp; manifesting", p: "Calm words in the morning and imagination at night, with no religious content unless you choose to add it.", li: ["Morning Word: one line to say out loud each morning", "Imagination Nights: whispered sleep sessions inside a scene", "A calm Mindset chat"], go: "See Mindset ›", href: "/mindset/" },
     gw: { id: "gods-word", h: "God's Word", p: "For people who want scripture at the end of the day: to read it, hear it whispered and talk it through.", verseRef: "MAR 4:39" },
     gwJourneys: [
       jr(ART.harbor, "God's Word", "Hush Harbor · Black Bible Chat &amp; Stories", "Talk it through the way you would with family, in a Black church voice, and read a Bible story each day told in that voice."),
