@@ -39,7 +39,7 @@ function words(lang) {
     lead: "Noches tranquilas y palabras para el día, a tu manera. Peace Be Still es una app para el final del día que hace una sola pregunta, “¿Qué necesitas esta noche?”, y abre una de dos puertas. Empezar es gratis, sin anuncios y sin prueba.",
     doorsH: "Dos puertas. Elige la tuya.", doorsP: "Cada puerta va por su lado, y puedes cambiar tu elección luego en Ajustes.",
     faith: { h: "Con la Palabra de Dios", p: "Escrituras, oración e historias bíblicas para leer y escuchar. Cada versículo es de la Reina-Valera 1909, palabra por palabra.", li: ["La Biblia completa para leer", "Un chat bíblico que responde con versículos reales", "Salmos susurrados para dormir y una historia bíblica cada día"], go: "Ver la Palabra de Dios ›", href: "#palabra-de-dios" },
-    mind: { h: "Con mente e imaginación", p: "Palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso.", li: ["Morning Word: una frase para decir en voz alta cada mañana", "Imagination Nights: sesiones susurradas para dormir dentro de una escena", "Un chat de Mentalidad tranquilo"], go: "Ver Mentalidad ›", href: "/es/mentalidad/" },
+    mind: { h: "Con mente e imaginación", p: "Palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo.", li: ["Morning Word: una frase para decir en voz alta cada mañana", "Imagination Nights: sesiones susurradas para dormir dentro de una escena", "Un chat de Mentalidad tranquilo"], go: "Ver Mentalidad ›", href: "/es/mentalidad/" },
     gw: { id: "palabra-de-dios", h: "La Palabra de Dios", p: "Para quien quiere la Biblia al final del día: leerla, escucharla en susurro y conversar con ella.", verseRef: "MAR 4:39" },
     gwJourneys: [
       jr(ART.refugio, "Palabra de Dios · en español", "Mi Refugio · Biblia y Chat en Español", "Todo el camino en español: chat, historias y Salmos susurrados, con la Reina-Valera 1909."),
@@ -51,7 +51,7 @@ function words(lang) {
     sleepH: "¿Qué son los Salmos para dormir de la app?", sleepP: "Es un Salmo leído en susurro a la hora de dormir. La pantalla siempre está oscura, se atenúa a los quince segundos y un temporizador apaga la voz poco a poco. No sigue nada después.",
     phoneFaith: { lab: "MI REFUGIO · SALMOS", t: "Salmo 23, susurrado", sub: "13 min · suena con el teléfono bloqueado", ref: "PSA 23:2", timer: "⏲ Temporizador", timerE: "15 min · se apaga suave" },
     gwLinksH: "¿Buscas un chat bíblico gratis?", gwLinks: [["/es/chat-biblico-gratis/", "Chat bíblico gratis: lo que siempre es gratis"]],
-    md: { id: "mentalidad", h: "Mentalidad", p: "Para quien quiere palabras tranquilas y un poco de imaginación, sin contenido religioso." },
+    md: { id: "mentalidad", h: "Mentalidad", p: "Para quien quiere palabras tranquilas y un poco de imaginación, sin contenido religioso salvo que decidas añadirlo." },
     mdJourneys: [
       jr(ART.bars("#86CBC1"), "Mentalidad", "Morning Word · Daily Declarations", `Una frase para decir en voz alta cada mañana, como “${I18N("es", "mindset.calm.1")}”`, "en"),
       jr(ART.waves("#86CBC1"), "Mentalidad", "Imagination Nights", "Sesiones nocturnas susurradas: soltar el cuerpo, una escena leída en voz baja, y luego silencio.", "en"),
@@ -72,7 +72,7 @@ function words(lang) {
       ["¿El chat es privado?", `Con un plan de pago, sí: privado en los primeros ${F.paid} mensajes de cada día y nunca se usa para entrenar IA; después, el chat sigue, pero ya no es privado. El chat gratis usa un servicio de IA gratis que puede guardar lo que escribes, y la app siempre pregunta antes.`],
       ["¿Ya salió Peace Be Still?", "{{stores.out}}"],
       ["¿Qué Biblia usa la puerta de la Palabra de Dios?", "En español, la Reina-Valera 1909, citada palabra por palabra de una copia guardada, con libro, capítulo y versículo. En inglés, la King James Version. La IA nunca escribe un versículo de memoria."],
-      ["¿La puerta de Mentalidad es religiosa?", "No. Mentalidad no tiene contenido religioso: declaraciones diarias, imaginación en la noche y un chat tranquilo. Cada puerta va por su lado."],
+      ["¿La puerta de Mentalidad es religiosa?", "Solo si tú quieres. Mentalidad no tiene contenido religioso salvo que lo actives: declaraciones diarias, imaginación en la noche y un chat tranquilo. Cada puerta va por su lado."],
       ["¿Hay una prueba?", "No. No hay prueba que se convierta en un cobro. La versión gratis es gratis para siempre. La de pago empieza solo cuando tú la eliges, con el precio a la vista antes de tocar, y se cancela cuando quieras desde la pantalla de pago."],
       ["¿El chat es una persona?", "No. El chat es IA y cada respuesta lo dice. No es un pastor, un consejero ni una persona."],
     ],
@@ -88,7 +88,7 @@ function words(lang) {
     lead: "Calm nights and daily words, in the way that fits you. Peace Be Still is a phone app for the end of the day: it asks one question, “What do you need tonight?”, and opens one of two doors. It is free to start, with no ads and no trial.",
     doorsH: "Two doors. Pick yours.", doorsP: "Each door keeps to itself, and you can change your pick later in Settings.",
     faith: { h: "With God's Word", p: "Scripture, prayer and Bible stories, read and spoken. Every verse is the King James Version, word for word.", li: ["The whole King James Bible to read, and chapters read aloud", "A Bible chat that answers with real verses", "Whispered Psalms at bedtime, and a Bible story each day"], go: "See God's Word ›", href: "#gods-word" },
-    mind: { h: "With mindset &amp; imagination", p: "Calm words in the morning and imagination at night, with no religious content.", li: ["Morning Word: one line to say out loud each morning", "Imagination Nights: whispered sleep sessions inside a scene", "A calm Mindset chat"], go: "See Mindset ›", href: "/mindset/" },
+    mind: { h: "With mindset &amp; imagination", p: "Calm words in the morning and imagination at night, with no religious content unless you choose to add it.", li: ["Morning Word: one line to say out loud each morning", "Imagination Nights: whispered sleep sessions inside a scene", "A calm Mindset chat"], go: "See Mindset ›", href: "/mindset/" },
     gw: { id: "gods-word", h: "God's Word", p: "For people who want scripture at the end of the day: to read it, hear it whispered and talk it through.", verseRef: "MAR 4:39" },
     gwJourneys: [
       jr(ART.harbor, "God's Word", "Hush Harbor · Black Bible Chat &amp; Stories", "Talk it through the way you would with family, in a Black church voice, and read a Bible story each day told in that voice."),
@@ -100,7 +100,7 @@ function words(lang) {
     sleepH: "What is a Psalm Night?", sleepP: "A Psalm Night is a whispered reading of a Psalm for bedtime. The screen is always dark, it dims after fifteen seconds, and a sleep timer fades the voice out. Nothing plays next.",
     phoneFaith: { lab: "PSALM NIGHTS", t: "Psalm 23, whispered", sub: "12 min · plays with the phone locked", ref: "PSA 23:2", timer: "⏲ Sleep timer", timerE: "15 min · fades out" },
     gwLinksH: "Looking for a Bible chat?", gwLinks: [["/black-bible-chat/", "Black Bible chat: Hush Harbor, in a Black church voice"], ["/free-bible-chat/", "Free Bible chat: what stays free, forever"], ["/bible-chat-alternative/", "Bible chat alternative: what to compare before you pay"], ["/bible-chat-cancel-subscription/", "How to cancel a Bible chat subscription"]],
-    md: { id: "mindset-door", h: "Mindset", p: "For people who want calm words and a little imagination, with no religious content." },
+    md: { id: "mindset-door", h: "Mindset", p: "For people who want calm words and a little imagination, with no religious content unless you choose to add it." },
     mdJourneys: [
       jr(ART.bars("#86CBC1"), "Mindset", "Morning Word · Daily Declarations", `One line to say out loud each morning, such as “${I18N("en", "mindset.calm.1")}”`),
       jr(ART.waves("#86CBC1"), "Mindset", "Imagination Nights", "Whispered night sessions: a slow body settle, one scene read softly, then quiet until sleep comes."),
@@ -121,7 +121,7 @@ function words(lang) {
       ["Is the chat private?", `With a paid plan, yes: private for the first ${F.paid} messages each day and never used to train AI; after that, chat keeps going, just not private. Free chat uses a free AI service that may keep what you type, and the app always asks first.`],
       ["Is Peace Be Still out yet?", "{{stores.out}}"],
       ["Which Bible does the God's Word door use?", "The King James Version, quoted word for word from a stored copy, with book, chapter and verse. The AI never writes a verse from memory. The Spanish journey, Mi Refugio, uses the Reina-Valera 1909."],
-      ["Is the Mindset door religious?", "No. Mindset has no religious content: daily declarations, imagination at night and a calm chat. Each door keeps to itself."],
+      ["Is the Mindset door religious?", "Only if you choose. Mindset has no religious content unless you turn it on: daily declarations, imagination at night and a calm chat. Each door keeps to itself."],
       ["Is there a trial?", "No. There is no trial that turns into a charge. The free version is free for good. A paid plan starts only when you choose it, with the price shown before you tap, and you can cancel any time from the paid screen."],
       ["Is the chat a real person?", "No. The chat is AI, and every answer is labelled as AI. It is not a pastor, a counselor or a person."],
     ],

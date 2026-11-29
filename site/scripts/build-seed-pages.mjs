@@ -224,10 +224,10 @@ for (const [f, html] of legal) writeFileSync(join(pub, f), html);
   const f = join(pub, "llms.txt");
   const s = readFileSync(f, "utf8");
   const item = (p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path}): ${p.indexNote || p.description}`;
-  // A page marked listed: false (a Mindset vs page, named after an app whose name may carry manifesting
+  // A page marked listed: false (a Mindset vs page or a manifesting-and-the-Bible page, whose names carry manifesting
   // words) is reached from its own Mindset index, never from this neutral file or the neutral index.
   const isCompare = (p) => p.path.startsWith("/compare/") && p.listed !== false;
-  const list = PAGES.filter((p) => !p.path.startsWith("/compare/")).map((p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path})`).join("\n");
+  const list = PAGES.filter((p) => !p.path.startsWith("/compare/") && p.listed !== false).map((p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path})`).join("\n");
   // The "vs" pages sit near the top, above the long page list, so an AI reader meets them first.
   const compare = PAGES.filter(isCompare).map(item).join("\n");
   const st = storeConfig();
