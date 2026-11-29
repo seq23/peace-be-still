@@ -43,8 +43,15 @@ runs:
       run: |
         # AXe (github.com/cameroncooke/AXe) reads the screen and taps in about a second a call (keepmyproof: Maestro
         # restarted its iPhone driver on every call, 3-6 minutes each, gate run 46172617809).
-        brew install cameroncooke/axe/axe > axe-install.log 2>&1 || { tail -20 axe-install.log; exit 1; }
-        axe --version
+        # Pinned: one exact release (v2.0.4, 12 Nov 2026, the last MIT one) checked against its published sha256, never
+        # the tap's latest (this job's env holds the Test Store key). Signed ad hoc as the tap's formula does.
+        v=2.0.4; sum=3178ec66d9ff46455fec737debad719c41cab16edb1435b2c721e07760a208c3; d="$RUNNER_TEMP/axe"
+        curl -fsSL --retry 3 -o axe.tar.gz "https://github.com/cameroncooke/AXe/releases/download/v$v/AXe-macOS-v$v-universal.tar.gz"
+        echo "$sum  axe.tar.gz" | shasum -a 256 -c - || { echo "NAMED STOP [GATE_AXE_CHECKSUM] AXe v$v does not match its pinned sha256"; exit 2; }
+        mkdir -p "$d" && tar xzf axe.tar.gz -C "$d" && rm axe.tar.gz
+        codesign --force --sign - --timestamp=none "$d/Frameworks/FBControlCore.framework" "$d/Frameworks/FBSimulatorControl.framework" "$d/axe"
+        echo "$d" >> "$GITHUB_PATH"
+        [ "$("$d/axe" --version)" = "v$v" ] || { echo "NAMED STOP [GATE_AXE_VERSION] $("$d/axe" --version) is not v$v"; exit 2; }
     - name: Boot an iPhone Simulator
       id: sim
       shell: bash

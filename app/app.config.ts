@@ -15,6 +15,17 @@ export function androidStoreKeyStop(env: Record<string, string | undefined>): st
   }
   return null;
 }
+/** App Store builds (eas.json profiles `production` and `internal`) must carry RevenueCat's App Store key (appl_…),
+ *  never the Test Store: a test key in a store build would sell nothing real (RevenueCat's own release guard crashes
+ *  it at launch), so it stops here at config time, before the build. Returns the named stop, or null. */
+export function iosStoreKeyStop(env: Record<string, string | undefined>): string | null {
+  if (env.EAS_BUILD_PLATFORM !== 'ios' || !['production', 'internal'].includes(env.EAS_BUILD_PROFILE ?? '')) return null;
+  if (env.REVENUECAT_PBS_TEST_STORE === '1') return 'REVENUECAT_TEST_STORE_IN_APP_STORE_BUILD: unset REVENUECAT_PBS_TEST_STORE for an App Store build';
+  if (!/^appl_[A-Za-z0-9]{8,}$/.test(env.REVENUECAT_PBS_IOS_PUBLIC_KEY ?? '')) {
+    return 'REVENUECAT_PBS_IOS_KEY_MISSING: REVENUECAT_PBS_IOS_PUBLIC_KEY must be the RevenueCat App Store key (appl_…)';
+  }
+  return null;
+}
 /** An over-the-air update (PBS_OTA_UPDATE=1, set only by scripts/ota-update.sh) replaces the JS bundle on every
  *  phone of that version, purchase keys included: a bundle without BOTH store keys would leave live users unable to
  *  buy or restore. Returns the named stop, or null. */
@@ -26,7 +37,7 @@ export function otaKeyStop(env: Record<string, string | undefined>): string | nu
   return null;
 }
 
-const stop = androidStoreKeyStop(process.env) ?? otaKeyStop(process.env);
+const stop = androidStoreKeyStop(process.env) ?? iosStoreKeyStop(process.env) ?? otaKeyStop(process.env);
 if (stop) throw new Error(stop);
 
 const PROJECT_ID = 'e23117dc-4272-4aaa-b88e-662733141a5c';

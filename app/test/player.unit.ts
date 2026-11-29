@@ -28,9 +28,10 @@ function fakeAudio({ autoLoad = true } = {}) {
   let startedAt: number | null = null;
   let base = 0;
   let ready = false;
+  let loads = 0;
   const listeners = new Set<(status: AudioStatus) => void>();
   const emit = (didJustFinish = false) => queueMicrotask(() => {
-    for (const l of listeners) l({ playing: startedAt !== null, isLoaded: ready, didJustFinish });
+    for (const l of listeners) l({ playing: startedAt !== null, isLoaded: ready, didJustFinish, load: loads });
   });
   const audio = {
     uri: null as string | null, volume: 1, seeks: [] as number[], seekPermissions: [] as boolean[], titles: [] as string[], disposed: false,
@@ -38,7 +39,9 @@ function fakeAudio({ autoLoad = true } = {}) {
       audio.seekPermissions.push(allowSeek);
       audio.uri = uri; audio.titles.push(title); base = 0; startedAt = null; ready = false;
       if (autoLoad) queueMicrotask(() => audio.loaded());
+      return ++loads;
     },
+    get loads() { return loads; },
     loaded() { ready = true; emit(); },
     loadedSilently() { ready = true; },
     play() { if (startedAt === null) { startedAt = Date.now(); emit(); } },
@@ -52,7 +55,7 @@ function fakeAudio({ autoLoad = true } = {}) {
     outsidePlay() { audio.play(); },
     finish() { startedAt = null; emit(true); },
     /** The native player's item failed to load (iOS AVPlayerItem .failed): it stays "waiting", it never plays. */
-    fail(error = 'A TLS error caused the secure connection to fail.') { queueMicrotask(() => { for (const l of listeners) l({ playing: startedAt !== null, isLoaded: false, didJustFinish: false, error }); }); },
+    fail(error = 'A TLS error caused the secure connection to fail.', load = loads) { queueMicrotask(() => { for (const l of listeners) l({ playing: startedAt !== null, isLoaded: false, didJustFinish: false, load, error }); }); },
     dispose() { audio.disposed = true; },
   };
   return audio satisfies AudioOutput;
@@ -299,10 +302,10 @@ test('with no audio host it shows not-ready and plays nothing', async () => {
 test('the native player\'s load failure reaches the player; a status with no error carries none', () => {
   // expo-audio's iOS status on AVPlayerItem .failed (node_modules/expo-audio/ios/AudioPlayer.swift).
   const failed = { playing: false, isLoaded: false, didJustFinish: false, error: 'A TLS error caused the secure connection to fail.' };
-  assert.equal(audioStatus(failed, false).error, 'A TLS error caused the secure connection to fail.');
+  assert.equal(audioStatus(failed, false, 1).error, 'A TLS error caused the secure connection to fail.');
   const playing = { playing: true, isLoaded: true, didJustFinish: false, error: null };
-  assert.deepEqual(audioStatus(playing, true), { playing: true, isLoaded: true, didJustFinish: false });
-  assert.equal(audioStatus({ playing: false, didJustFinish: false }, false).isLoaded, false);
+  assert.deepEqual(audioStatus(playing, true, 2), { playing: true, isLoaded: true, didJustFinish: false, load: 2 });
+  assert.equal(audioStatus({ playing: false, didJustFinish: false }, false, 1).isLoaded, false);
 });
 
 test('a night whose audio fails to load stops and says it could not play, never Pause at 0:00 forever', async () => {
@@ -315,6 +318,93 @@ test('a night whose audio fails to load stops and says it could not play, never 
   assert.equal(player.getState().playing, false);
   assert.equal(player.getState().error, 'play-failed');
   assert.equal(audio.isPlaying, false);
+});
+
+test('a night resumed at its saved spot whose audio fails during the wait stops and says it could not play', async () => {
+  // Review of #174, finding 1: play() waited in whenLoaded() while state.track was still the last night, the error
+  // was dropped, and after LOAD_WAIT_MS it set playing with no error: Pause at 0:00 forever.
+  const store = memoryStore();
+  store.data.set('pbs.player.position:en/psalms/kjv-psa-023.m4a', JSON.stringify({ positionSeconds: 120 }));
+  const { audio, player } = setup({ store, autoLoad: false });
+  const playing = player.play(track(), FREE);
+  await flush();
+  audio.fail();
+  await flush();
+  await playing; // resolves at once on the failure, not after LOAD_WAIT_MS
+  assert.equal(player.getState().playing, false);
+  assert.equal(player.getState().error, 'play-failed');
+  assert.equal(player.getState().track?.file, track().file, 'the failed night is the one on screen, so the note shows');
+  assert.equal(audio.isPlaying, false);
+  assert.deepEqual(audio.seeks, []);
+  mock.timers.tick(LOAD_WAIT_MS);
+  await flush();
+  assert.equal(player.getState().playing, false, 'the wait running out later never starts it');
+});
+
+test('a load failure at every point ends in play-failed, never playing; tapping play again retries', async () => {
+  const saved = () => { const store = memoryStore(); store.data.set('pbs.player.position:en/psalms/kjv-psa-023.m4a', JSON.stringify({ positionSeconds: 120 })); return store; };
+  // At 0 (no saved spot, nothing to wait for), before the source has reported loaded.
+  {
+    const { audio, player } = setup({ autoLoad: false });
+    await player.play(track(), FREE);
+    audio.fail();
+    await flush();
+    assert.equal(player.getState().playing, false);
+    assert.equal(player.getState().error, 'play-failed');
+  }
+  // After load, while playing.
+  {
+    const { audio, player } = setup();
+    await player.play(track(), FREE);
+    audio.fail();
+    await flush();
+    assert.equal(player.getState().error, 'play-failed');
+    // Paused before the failure, then Play: resume() must not play a source that failed.
+    const s2 = setup();
+    await s2.player.play(track(), FREE);
+    await s2.player.pause();
+    s2.audio.fail();
+    await flush();
+    s2.player.resume();
+    assert.equal(s2.player.getState().playing, false);
+    assert.equal(s2.player.getState().error, 'play-failed');
+    assert.equal(s2.audio.isPlaying, false);
+    // A fresh play() of the same night loads it again and plays.
+    await s2.player.play(track(), FREE);
+    assert.equal(s2.player.getState().playing, true);
+    assert.equal(s2.player.getState().error, null);
+  }
+  // During the wait for a saved spot, after the source reported loaded but before the seek finished.
+  {
+    const { audio, player } = setup({ store: saved(), autoLoad: false });
+    const playing = player.play(track(), FREE);
+    await flush();
+    audio.loaded();
+    audio.fail();
+    await playing;
+    await flush();
+    assert.equal(player.getState().playing, false);
+    assert.equal(player.getState().error, 'play-failed');
+  }
+});
+
+test('the last night\'s load error arriving after the next night loads never stops the next night', async () => {
+  // Review of #174, finding 2: a load error carries no source; each status now carries its load's number.
+  const { audio, player } = setup();
+  await player.play(track(), FREE);
+  const first = audio.loads;
+  const next = track({ file: 'en/psalms/kjv-psa-091.m4a', ref: 'PSA 91' });
+  await player.play(next, FREE);
+  audio.fail('A TLS error caused the secure connection to fail.', first);
+  await flush();
+  assert.equal(player.getState().track?.file, next.file);
+  assert.equal(player.getState().playing, true);
+  assert.equal(player.getState().error, null);
+  assert.equal(audio.isPlaying, true);
+  // The same error stamped with this night's load does stop it.
+  audio.fail();
+  await flush();
+  assert.equal(player.getState().error, 'play-failed');
 });
 
 test('a slow start that is overtaken by pause never begins playing', async () => {

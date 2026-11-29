@@ -4,8 +4,9 @@ import { hasCallAndResponse, RESPONSE_PAUSE_SECONDS, trackTitle, trackUrl, type 
 
 /** The playing side; adapters.ts backs it with one expo-audio player (background audio + lock screen). */
 export interface AudioOutput {
-  /** Replace the source and show the title on the lock screen. */
-  load(uri: string, title: string, allowSeek: boolean): void;
+  /** Replace the source and show the title on the lock screen. Returns this load's number: every status of this
+   *  source carries it, so a status from an older source can be told apart. */
+  load(uri: string, title: string, allowSeek: boolean): number;
   play(): void;
   pause(): void;
   /** Only honoured once the new source reports loaded (iOS drops a seek on an item that is not ready). */
@@ -19,14 +20,15 @@ export interface AudioOutput {
   dispose(): void;
 }
 
-/** `error`: the native player could not load the source (a dropped or refused connection, a missing file). */
-export type AudioStatus = { playing: boolean; isLoaded: boolean; didJustFinish: boolean; error?: string };
+/** `error`: the native player could not load the source (a dropped or refused connection, a missing file).
+ *  `load`: the number load() returned for the source this status is about. */
+export type AudioStatus = { playing: boolean; isLoaded: boolean; didJustFinish: boolean; load: number; error?: string };
 
 /** expo-audio's status as the player reads it. `ready` is the adapter's own "this source loaded"; expo-audio sends
  *  `error` when the item fails to load (ios/AudioPlayer.swift, status .failed) though its type omits it. */
-export function audioStatus(status: { playing: boolean; didJustFinish: boolean; error?: unknown }, ready: boolean): AudioStatus {
+export function audioStatus(status: { playing: boolean; didJustFinish: boolean; error?: unknown }, ready: boolean, load: number): AudioStatus {
   const { error } = status;
-  return { playing: status.playing, isLoaded: ready, didJustFinish: status.didJustFinish, ...(typeof error === 'string' && error ? { error } : {}) };
+  return { playing: status.playing, isLoaded: ready, didJustFinish: status.didJustFinish, load, ...(typeof error === 'string' && error ? { error } : {}) };
 }
 
 /** AsyncStorage's shape. */
@@ -71,6 +73,10 @@ export function createPlayer(options: {
   let generation = 0;
   /** The track whose audio is in the output; only its position is ever saved. */
   let loaded: Track | null = null;
+  /** audio.load()'s number for `loaded`; statuses of any other load are an older source's and are dropped. */
+  let loadedLoad = 0;
+  /** The load whose source failed: it never plays, however play() or resume() reach it. */
+  let failedLoad: number | null = null;
   let saver: ReturnType<typeof setInterval> | null = null;
   let sleepTicker: ReturnType<typeof setInterval> | null = null;
   const listeners = new Set<(state: PlayerState) => void>();
@@ -122,30 +128,38 @@ export function createPlayer(options: {
     }
   };
 
-  let loadWaiters: Array<() => void> = [];
-  /** Resolves true once the loaded source is ready; after LOAD_WAIT_MS, whether it is ready even if no event said so. */
+  let loadWaiters: Array<(ready: boolean) => void> = [];
+  const wake = (ready: boolean) => { const waiters = loadWaiters; loadWaiters = []; for (const w of waiters) w(ready); };
+  /** Resolves true once the loaded source is ready, false at once if it failed; after LOAD_WAIT_MS, whether it is
+   *  ready even if no event said so. */
   const whenLoaded = (): Promise<boolean> => {
+    if (failedLoad === loadedLoad) return Promise.resolve(false);
     if (audio.isLoaded) return Promise.resolve(true);
     return new Promise((resolve) => {
-      const waiter = () => { clearTimeout(timeout); resolve(true); };
-      const timeout = setTimeout(() => { loadWaiters = loadWaiters.filter((w) => w !== waiter); resolve(audio.isLoaded); }, LOAD_WAIT_MS);
+      const waiter = (ready: boolean) => { clearTimeout(timeout); resolve(ready); };
+      const timeout = setTimeout(() => { loadWaiters = loadWaiters.filter((w) => w !== waiter); resolve(failedLoad !== loadedLoad && audio.isLoaded); }, LOAD_WAIT_MS);
       loadWaiters.push(waiter);
     });
   };
+  const showFailed = (track: Track) => { stopSaving(); audio.pause(); set({ track, playing: false, position: 0, response: null, error: 'play-failed' }); };
 
   // The lock screen, a call, AirPods coming out, Siri and Control Center play or pause the native player
   // directly; its status is the truth, so the saver, the dimmer (via state.playing) and the screen follow it.
   const unsubscribeStatus = audio.onStatus((status) => {
-    if (status.isLoaded && loadWaiters.length) { const waiters = loadWaiters; loadWaiters = []; for (const w of waiters) w(); }
-    if (!loaded) return;
+    // An older source's status (its load error can arrive after the next night is loaded) never touches this one.
+    if (!loaded || status.load !== loadedLoad) return;
     // A source that failed to load never plays: without this the screen said Pause at 0:00 forever (device gate run
-    // 46252127351, nights-audio try 1: TLS -1200 on the audio host, AVPlayer's item failed, no word to her).
-    if (status.error && state.track === loaded) {
+    // 46252127351, nights-audio try 1: TLS -1200 on the audio host, AVPlayer's item failed, no word to her). The
+    // failure is kept for this load, so a play() still waiting for it (a saved spot) stops too instead of playing.
+    if (status.error) {
+      failedLoad = loadedLoad;
+      wake(false);
       stopSaving();
       audio.pause();
-      set({ playing: false, position: 0, response: null, error: 'play-failed' });
+      if (state.track === loaded) set({ playing: false, position: 0, response: null, error: 'play-failed' });
       return;
     }
+    if (status.isLoaded && loadWaiters.length) wake(true);
     if (status.didJustFinish) {
       const track = loaded;
       stopSaving();
@@ -179,7 +193,9 @@ export function createPlayer(options: {
       try {
         const at = await startAt(track);
         if (current !== generation) return;
-        audio.load(uri, trackTitle(track, lang), !hasCallAndResponse(track));
+        failedLoad = null;
+        loadedLoad = audio.load(uri, trackTitle(track, lang), !hasCallAndResponse(track));
+        const thisLoad = loadedLoad;
         loaded = track;
         if (!state.fading) audio.volume = 1;
         if (at > 0 && (await whenLoaded())) {
@@ -187,6 +203,7 @@ export function createPlayer(options: {
           await audio.seekTo(at);
         }
         if (current !== generation) return;
+        if (failedLoad === thisLoad) { showFailed(track); return; }
         audio.play();
         startSaving();
         set({ track, playing: true, position: Math.floor(audio.currentTime), response: responseAt(track, audio.currentTime), error: null });
@@ -197,6 +214,7 @@ export function createPlayer(options: {
 
     resume() {
       if (!loaded) return;
+      if (failedLoad === loadedLoad) { showFailed(loaded); return; }
       if (state.sleepEndsAt !== null && Date.now() >= state.sleepEndsAt) { expire(); return; }
       if (!state.fading) audio.volume = 1;
       audio.play();
