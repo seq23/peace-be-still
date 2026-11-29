@@ -47,6 +47,12 @@ test('a row under the tab bar, under the keyboard or off its scroll area is neve
   const below = clear(elements(phone([{ type: 'Button', AXLabel: 'Delete it', frame: f(16, 950, 370, 44) }])), { text: 'Delete it' }, TABS);
   assert.equal(!below.ok && below.why, 'below');
   assert.equal(clear(elements(phone([])), { text: 'Delete it' }, TABS).ok, false);
+  // A closed keyboard left just below the screen (its assistant bar at y 874 on an 874 pt phone) is no keyboard: the
+  // link under the scroll area is scrolled to, never "under the keyboard" forever (gate run 46230785796).
+  const gone = elements(phone([{ type: 'Link', AXLabel: 'Write it myself', frame: f(20, 907, 100, 44) }], [{ type: 'Group', AXUniqueId: 'SystemInputAssistantView', frame: f(0, 874, 402, 78) }]));
+  assert.equal(keyboard(gone), null);
+  const link = clear(gone, { text: 'Write it myself' }, TABS);
+  assert.equal(!link.ok && link.why, 'below');
 });
 
 test('tries: a pass is a pass only with no app failure before it; not-run is never a pass', () => {

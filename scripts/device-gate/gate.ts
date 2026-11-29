@@ -93,6 +93,9 @@ function main() {
         log(`${name}, try ${n}: ${a.result} — ${a.why}`);
         tries.push(a); d = decide(tries);
         if (d.result === 'again' && a.why.includes(BLIND)) sim.reboot();
+        // A live service or the runner's network that could not answer gets a minute before the next try (gate run
+        // 46230785796: two tries in one minute both met a TLS failure to RevenueCat).
+        else if (d.result === 'again' && a.result === 'not-run') { log('not-run: one minute before the next try'); Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 60_000); }
       }
       final[name] = { result: d.result as Result, why: `${d.why} (tries: ${tries.map(t => t.result).join(', ')}; evidence/${name}/)` };
       appendFileSync(tsv, `${name}\t${final[name]!.result}\t${final[name]!.why.replace(/[\t\n]/g, ' ')}\n`);

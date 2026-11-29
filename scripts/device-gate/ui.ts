@@ -46,7 +46,10 @@ export const within = (a: Box, b: Box) => a.x1 >= b.x1 - 1 && a.x2 <= b.x2 + 1 &
 const overlaps = (a: Box, b: Box) => Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1) > 2 && Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1) > 2;
 const KEYBOARD = new Set(['inputView', 'SystemInputAssistantView', 'UIKeyboardLayoutStar Preview']);
 export function keyboard(els: El[]): Box | null {
-  const ks = els.filter(e => KEYBOARD.has(e.id)).map(e => e.box);
+  // A closed keyboard can stay in the tree just below the screen (gate run 46230785796: its assistant bar at y 874 on
+  // an 874 pt screen): only a part that starts on the screen is the keyboard.
+  const screen = els.find(e => e.type === 'Application')?.box.y2 ?? Infinity;
+  const ks = els.filter(e => KEYBOARD.has(e.id) && e.box.y1 < screen - 1).map(e => e.box);
   return ks.length ? { x1: Math.min(...ks.map(b => b.x1)), y1: Math.min(...ks.map(b => b.y1)), x2: Math.max(...ks.map(b => b.x2)), y2: Math.max(...ks.map(b => b.y2)) } : null;
 }
 /** The tab bar: the buttons named as the app's tabs (Today, Chat, Bible, Nights, More in the phone's language) that sit
@@ -105,7 +108,10 @@ export class Ui {
   private settle(ms = 700) { pause(ms); }
   swipe(view: Box, dy: number) {
     // A slow drag in the scroll area's left margin (no button there), so the content moves by about dy, no fling.
-    const x = view.x1 + 8, mid = Math.round((view.y1 + view.y2) / 2), half = Math.max(-((view.y2 - view.y1) / 2 - 20), Math.min((view.y2 - view.y1) / 2 - 20, dy / 2));
+    // Only the part of the area on the screen is dragged in: a negative point is no place to touch, and AXe reads
+    // "-12" as an option (gate run 46230785796: "Missing value for '--end-y'").
+    const top = Math.max(view.y1, 0), x = Math.max(view.x1, 0) + 8, mid = Math.round((top + view.y2) / 2), room = (view.y2 - top) / 2 - 20;
+    const half = Math.max(-room, Math.min(room, dy / 2));
     this.act('scroll', ['swipe', '--start-x', String(x), '--start-y', String(Math.round(mid + half)), '--end-x', String(x), '--end-y', String(Math.round(mid - half)), '--duration', '1.2']);
     this.settle(1200);
   }

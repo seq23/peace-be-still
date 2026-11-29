@@ -87,8 +87,17 @@ function allWords(c: Ctx): string[] {
 const born = (band: 'adult' | 'teen') => String(new Date().getFullYear() - (band === 'adult' ? 40 : 15));
 
 /** A fresh install, first launch: the door, the birth year, the journey, then Today. */
+// iOS asks "Open in “Peace Be Still”?" when a link opens the app; the sheet is the phone's, so it outlives the app.
+const OPEN_IN: Target = { text: /^Open in “Peace Be Still”\?$/ };
+/** Opens one of the app's links as a person does: the link, then Open on the phone's sheet if it asks. */
+function openLink(c: Ctx, url: string) {
+  c.sim.openUrl(url); step(c, `opened the link ${url}`);
+  if (c.ui.waitFor(els => has(els, OPEN_IN), 10_000, 'the phone\'s "Open in" sheet', false)) tap(c, { text: 'Open', type: /Button/ }, 'Open on the phone\'s sheet');
+}
 export function onboard(c: Ctx, o: { lang?: Lang; door: 'faith' | 'mindset'; band: 'adult' | 'teen'; journey?: string; mic?: boolean }): void {
   const lang = o.lang ?? 'en';
+  // A sheet left by a check that ended mid-way would cover the new app (gate run 46230785796): it is cancelled first.
+  if (has(c.ui.tree(), OPEN_IN)) tap(c, { text: 'Cancel', type: /Button/ }, 'Cancel on a phone sheet left from before');
   c.sim.freshInstall(c.app); step(c, `installed the ${c.build} build`);
   // iOS ends a running app when one of its permissions is changed (gate run 46224104132: the app was gone after the
   // grant), so the microphone is allowed before the first launch, as an Allow tapped earlier leaves it.
@@ -487,7 +496,7 @@ export const CHECKS: Record<string, Check> = {
       if (w.some(x => x.startsWith(t('ownNight.title')))) miss(c, `a paid teen sees "${t('ownNight.title')}" on ${k}`);
       else step(c, `no Write your own night on ${k}`);
     }
-    c.sim.openUrl('peacebestill://own-night'); step(c, 'opened the own-night link');
+    openLink(c, 'peacebestill://own-night');
     pause(4000);
     const w = allWords(c);
     if (w.some(x => x.startsWith(t('ownNight.new')) || x.startsWith(t('ownNight.wish')))) miss(c, 'the own-night link opens the editor for a teen');
