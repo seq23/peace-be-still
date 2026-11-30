@@ -5,8 +5,8 @@
   "https://peacebestillapp.com/es/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
-   "last_crawl": "2026-11-22T22:17:05Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "last_crawl": "2026-11-30T12:46:33Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/questions/": {
    "verdict": "PASS",
@@ -15,22 +15,22 @@
    "inspected_at": "2026-11-23T22:15:17.627Z"
   },
   "https://peacebestillapp.com/about": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-23T15:47:48Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-26T12:23:28Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-18T20:34:29Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
-   "last_crawl": "2026-11-22T01:54:24Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "last_crawl": "2026-11-27T22:24:24Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/": {
    "verdict": "PASS",
@@ -39,10 +39,10 @@
    "inspected_at": "2026-11-23T22:15:17.627Z"
   },
   "https://peacebestillapp.com/es/preguntas/salmos-para-dormir/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-18T22:37:56Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-26T15:30:46Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/questions/how-to-cancel-haven-subscription/": {
    "verdict": "PASS",
@@ -69,124 +69,124 @@
    "inspected_at": "2026-11-23T22:15:17.627Z"
   },
   "https://peacebestillapp.com/bible-chat-alternative/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-18T22:29:21Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/ai-bible-verse/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-19T00:35:52Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-26T13:00:58Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/black-bible-app/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-20T00:50:06Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/black-bible-chat/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
-   "last_crawl": "2026-11-18T21:57:06Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "last_crawl": "2026-11-21T13:32:26Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/bible-chat-cancel-subscription/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-19T00:07:22Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-24T19:14:23Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/bible-app-for-women/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-19T00:17:36Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/bible-app-for-teens/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-19T00:42:59Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/ai-bible/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-19T00:28:46Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/chat-biblico-gratis/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-19T00:12:01Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-27T20:25:58Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/oracion-de-la-manana-de-hoy/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-18T23:27:40Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/oracion-de-la-manana/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-18T23:18:37Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/devocional-diario/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-22T13:18:53Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/oracion-de-la-noche/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-18T22:42:33Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-24T19:43:04Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/christian-ai/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-19T00:04:54Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/oracion-para-dormir/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-19T01:47:02Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/oracion-por-la-noche/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-22T20:49:23Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/salmo-4-8/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-19T01:43:24Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/versiculos-de-agradecimiento/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-19T01:50:22Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/versiculos-de-fe/": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/versiculos-de-fortaleza/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-18T23:35:22Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/versiculos-para-jovenes/": {
    "verdict": "PASS",
@@ -351,16 +351,16 @@
    "inspected_at": "2026-11-23T22:15:17.627Z"
   },
   "https://peacebestillapp.com/es/preguntas/salmo-91-reina-valera/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-18T23:00:50Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/oracion-para-dormir-en-paz/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-18T23:14:06Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/questions/hush-harbor/": {
    "verdict": "NEUTRAL",
@@ -369,10 +369,10 @@
    "inspected_at": "2026-11-23T22:15:17.627Z"
   },
   "https://peacebestillapp.com/es/preguntas/salmo-91-salmo-23/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-23T02:02:25Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/questions/who-is-black-in-the-bible/": {
    "verdict": "PASS",
@@ -483,88 +483,88 @@
    "inspected_at": "2026-11-23T22:15:17.627Z"
   },
   "https://peacebestillapp.com/daily-bible-verse-app/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-22T18:13:58Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/afirmaciones-positivas/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-23T20:13:17Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-26T11:08:17Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/afirmaciones-diarias/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-23T18:45:58Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/afirmaciones-yo-soy/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-23T18:32:07Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/ayuno-de-21-dias/": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-24T18:27:03Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/afirmaciones-poderosas/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-23T20:21:44Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/mentalidad/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-23T00:30:06Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/como-manifestar/": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-24T22:37:27Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/cuentos-para-dormir-adultos/": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-24T04:51:47Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/diario-de-gratitud/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-23T20:38:52Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/culto-de-fin-de-ano/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-23T18:18:11Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/versiculos-para-el-duelo/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-23T20:31:11Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/frases-de-gratitud/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-23T19:27:59Z",
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/es/preguntas/meditacion-guiada-para-dormir/": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-23T22:15:17.627Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-26T11:45:48Z",
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   },
   "https://peacebestillapp.com/kjv-bible-app/": {
    "verdict": "PASS",
@@ -835,16 +835,664 @@
    "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "inspected_at": "2026-11-23T22:15:17.627Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-law-of-attraction-toolbox/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-innertune/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-i-am/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-aya/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-manifest/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/manifestation-apps/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-manifest-affirmations/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-soul/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/abraham-hicks-ensenanzas/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-mantra/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/afirmaciones-biblicas/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/afirmaciones-cristianas/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-thinkup/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/compare/peace-be-still-vs-stella/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/declaraciones-de-fe/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/escala-de-guia-emocional/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/libros-de-neville-goddard/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/manifestar-a-una-persona-especifica/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/meditacion-abraham-hicks/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/metodo-369/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/metodo-del-calcetin/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/metodo-de-la-escalera/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/metodo-del-loto/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/metodo-del-susurro/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/metodo-o-manifestacion/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/metodo-sats/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/racha-de-apreciacion/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/neville-goddard/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/revision-neville-goddard/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/que-es-la-ley-de-la-asuncion/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/rueda-del-enfoque/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/es/preguntas/tecnicas-de-neville-goddard/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/hk/en/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/369-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/bible-affirmations/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/hk/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/abraham-hicks-meditation/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/abraham-hicks/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/christian-affirmations/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/emotional-guidance-scale/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/faith-declarations/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/ladder-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/focus-wheel/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/neville-goddard-books/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/manifest-a-specific-person/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/lotus-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/neville-goddard-revision/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/neville-goddard-techniques/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/neville-goddard/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/o-method-manifestation/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/rampage-of-appreciation/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/sats-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/sock-method/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/what-is-the-law-of-assumption/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/ko/questions/whisper-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/kr/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/kr/en/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/369-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/abraham-hicks-meditation/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/abraham-hicks/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/bible-verses-about-manifesting/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/bible-affirmations/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/christian-affirmations/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/emotional-guidance-scale/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/faith-declarations/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/focus-wheel/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/ladder-method/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/is-manifesting-christian/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/lotus-method/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/law-of-attraction-in-the-bible/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/manifest-a-specific-person/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/manifesting-and-the-bible/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/neville-goddard-books/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/neville-goddard-revision/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/neville-goddard-techniques/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/neville-goddard/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/o-method-manifestation/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/rampage-of-appreciation/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/sats-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/sock-method/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/what-is-the-law-of-assumption/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/sg/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/questions/whisper-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/sg/en/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/tw/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/tw/en/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/369-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/abraham-hicks-meditation/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/abraham-hicks/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/christian-affirmations/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/bible-affirmations/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/emotional-guidance-scale/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/faith-declarations/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/focus-wheel/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/ladder-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/lotus-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/manifest-a-specific-person/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/neville-goddard-books/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/neville-goddard-revision/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/neville-goddard-techniques/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/neville-goddard/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/o-method-manifestation/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/rampage-of-appreciation/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/sats-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/sock-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/what-is-the-law-of-assumption/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
+  },
+  "https://peacebestillapp.com/zh/questions/whisper-method/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-11-30T23:41:07.931Z"
   }
  },
  "property": "sc-domain:peacebestillapp.com",
- "generated_at": "2026-11-23T22:15:17.627Z",
- "sitemap_urls": 139,
- "inspected": 139,
+ "generated_at": "2026-11-30T23:41:07.931Z",
+ "sitemap_urls": 247,
+ "inspected": 247,
  "states": {
-  "Submitted and indexed": 124,
-  "Crawled - currently not indexed": 1,
-  "Discovered - currently not indexed": 9,
-  "URL is unknown to Google": 5
+  "Submitted and indexed": 93,
+  "Crawled - currently not indexed": 36,
+  "URL is unknown to Google": 23,
+  "Discovered - currently not indexed": 95
  }
 }

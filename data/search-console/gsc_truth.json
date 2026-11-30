@@ -3,18 +3,58 @@
  "site": "https://peacebestillapp.com",
  "property": "sc-domain:peacebestillapp.com",
  "window": {
-  "start": "2026-10-24",
-  "end": "2026-11-20"
+  "start": "2026-10-31",
+  "end": "2026-11-27"
  },
- "generated_at": "2026-11-23T22:15:17.627Z",
+ "generated_at": "2026-11-30T23:41:07.931Z",
  "totals": {
-  "rows": 31,
-  "clicks": 0,
-  "impressions": 48,
-  "queries": 28,
-  "pages": 14
+  "rows": 135,
+  "clicks": 1,
+  "impressions": 266,
+  "queries": 124,
+  "pages": 49
  },
  "rows": [
+  {
+   "query": "bible stories for adults",
+   "page": "https://peacebestillapp.com/questions/bible-stories-for-adults/",
+   "clicks": 1,
+   "impressions": 5,
+   "ctr": 0.2,
+   "position": 24
+  },
+  {
+   "query": "aa nighttime prayer",
+   "page": "https://peacebestillapp.com/questions/night-prayer/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 79
+  },
+  {
+   "query": "african american bible",
+   "page": "https://peacebestillapp.com/questions/african-american-bible/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "query": "african american vernacular bible",
+   "page": "https://peacebestillapp.com/questions/african-american-bible/",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 19.7
+  },
+  {
+   "query": "ai private",
+   "page": "https://peacebestillapp.com/questions/is-my-ai-chat-private/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
   {
    "query": "bible ai free",
    "page": "https://peacebestillapp.com/ai-bible/",
@@ -24,12 +64,44 @@
    "position": 57
   },
   {
-   "query": "bible declarations",
-   "page": "https://peacebestillapp.com/questions/daily-bible-declarations/",
+   "query": "bible app verse of the day",
+   "page": "https://peacebestillapp.com/daily-bible-verse-app/",
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 55
+   "position": 36
+  },
+  {
+   "query": "bible declarations",
+   "page": "https://peacebestillapp.com/questions/daily-bible-declarations/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 56.5
+  },
+  {
+   "query": "bible passages about loss",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-grief/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 86
+  },
+  {
+   "query": "bible quotes about sleep",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-sleep/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 63
+  },
+  {
+   "query": "bible scriptures on losing a loved one",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-grief/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 94
   },
   {
    "query": "bible stories for young adults",
@@ -48,6 +120,78 @@
    "position": 56
   },
   {
+   "query": "bible verse for bereaved family",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-grief/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 65
+  },
+  {
+   "query": "bible verse of the day app",
+   "page": "https://peacebestillapp.com/daily-bible-verse-app/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 40.5
+  },
+  {
+   "query": "bible verses about death of a loved one",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-grief/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 51
+  },
+  {
+   "query": "bible verses about loss and death",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-grief/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 93
+  },
+  {
+   "query": "bible verses about sleep",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-sleep/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 46
+  },
+  {
+   "query": "bible verses for grief",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-grief/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 51
+  },
+  {
+   "query": "bible verses for loss of loved one",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-grief/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 97
+  },
+  {
+   "query": "bible verses for sleep and anxiety",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-sleep-and-anxiety/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 12
+  },
+  {
+   "query": "bible verses loss of loved one",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-grief/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 83
+  },
+  {
    "query": "black christian",
    "page": "https://peacebestillapp.com/questions/black-christian/",
    "clicks": 0,
@@ -56,44 +200,196 @@
    "position": 18
   },
   {
+   "query": "black christianity",
+   "page": "https://peacebestillapp.com/questions/black-christian/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 38
+  },
+  {
+   "query": "black christians",
+   "page": "https://peacebestillapp.com/questions/black-christian/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 26
+  },
+  {
+   "query": "black history in the bible",
+   "page": "https://peacebestillapp.com/questions/black-history-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 12
+  },
+  {
+   "query": "black people in the bible",
+   "page": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 14
+  },
+  {
+   "query": "cancel haven",
+   "page": "https://peacebestillapp.com/questions/how-to-cancel-haven-subscription/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 81
+  },
+  {
+   "query": "christian ai chat",
+   "page": "https://peacebestillapp.com/christian-ai/",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 74.3
+  },
+  {
    "query": "como cancelar bible chat",
    "page": "https://peacebestillapp.com/bible-chat-cancel-subscription/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 8,
    "ctr": 0,
-   "position": 9
+   "position": 8.4
   },
   {
    "query": "como cancelar bible chat",
    "page": "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 10,
    "ctr": 0,
-   "position": 6.2
+   "position": 6.8
   },
   {
    "query": "creed bible app cost",
    "page": "https://peacebestillapp.com/questions/is-creed-bible-app-free/",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 6,
    "ctr": 0,
-   "position": 11
+   "position": 10.7
+  },
+  {
+   "query": "cuanto cuesta hallow app",
+   "page": "https://peacebestillapp.com/questions/hallow-app-cost/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 9.5
   },
   {
    "query": "do you have to pay for creed bible app",
    "page": "https://peacebestillapp.com/questions/is-creed-bible-app-free/",
    "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 10.3
+  },
+  {
+   "query": "do you have to pay for the creed app",
+   "page": "https://peacebestillapp.com/questions/is-creed-bible-app-free/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "query": "do you have to pay for the hallow app",
+   "page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+   "clicks": 0,
    "impressions": 2,
    "ctr": 0,
-   "position": 10.5
+   "position": 8
+  },
+  {
+   "query": "does haven app cost money",
+   "page": "https://peacebestillapp.com/questions/is-the-haven-bible-app-free/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "query": "does the bible say jesus is black?",
+   "page": "https://peacebestillapp.com/questions/was-jesus-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "query": "does the bible say jesus was black?",
+   "page": "https://peacebestillapp.com/questions/was-jesus-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
   },
   {
    "query": "does the haven app cost money",
    "page": "https://peacebestillapp.com/questions/is-the-haven-bible-app-free/",
    "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "query": "duomo app cost",
+   "page": "https://peacebestillapp.com/questions/is-duomo-bible-app-free/",
+   "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 7
+   "position": 6
+  },
+  {
+   "query": "easy to read bible stories for adults",
+   "page": "https://peacebestillapp.com/questions/bible-stories-for-adults/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 34
+  },
+  {
+   "query": "en paz me acostaré biblia",
+   "page": "https://peacebestillapp.com/es/preguntas/salmo-4-8/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 40
+  },
+  {
+   "query": "free bible stories for adults",
+   "page": "https://peacebestillapp.com/questions/bible-stories-for-adults/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 15.5
+  },
+  {
+   "query": "glorify app lifetime deal",
+   "page": "https://peacebestillapp.com/questions/glorify-app-reviews/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 68
+  },
+  {
+   "query": "hallow app 3 months free",
+   "page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 18
+  },
+  {
+   "query": "hallow app erfahrungen",
+   "page": "https://peacebestillapp.com/questions/hallow-app-review/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 50
   },
   {
    "query": "hallow app plans",
@@ -120,10 +416,18 @@
    "position": 38
   },
   {
+   "query": "hallow for free",
+   "page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
    "query": "hallow free version",
    "page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 7,
    "ctr": 0,
    "position": 10.6
   },
@@ -136,12 +440,28 @@
    "position": 69
   },
   {
+   "query": "hallow inc",
+   "page": "https://peacebestillapp.com/questions/hallow-app-review/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
    "query": "hallow subscription",
    "page": "https://peacebestillapp.com/questions/hallow-app-cost/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 3,
    "ctr": 0,
-   "position": 37.5
+   "position": 50.3
+  },
+  {
+   "query": "hallow subscription",
+   "page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 46
   },
   {
    "query": "haven chat app",
@@ -152,12 +472,68 @@
    "position": 10
   },
   {
+   "query": "headspace subscription",
+   "page": "https://peacebestillapp.com/questions/how-to-cancel-headspace-subscription/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 49.5
+  },
+  {
+   "query": "how can i scripting",
+   "page": "https://peacebestillapp.com/questions/scripting-manifestation/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 40.5
+  },
+  {
+   "query": "how do i cancel bible chat subscription",
+   "page": "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "query": "how many locks of hair did samson have",
+   "page": "https://peacebestillapp.com/questions/was-samson-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "query": "how much does hallow cost per month",
+   "page": "https://peacebestillapp.com/questions/hallow-app-cost/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 15
+  },
+  {
+   "query": "how much does hallow cost per month",
+   "page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 31
+  },
+  {
    "query": "how much is creed app",
    "page": "https://peacebestillapp.com/questions/is-creed-bible-app-free/",
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
    "position": 16
+  },
+  {
+   "query": "how much is hallow",
+   "page": "https://peacebestillapp.com/questions/hallow-app-cost/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 20
   },
   {
    "query": "how much is hallow app",
@@ -200,28 +576,116 @@
    "position": 6
   },
   {
+   "query": "hush harbors",
+   "page": "http://peacebestillapp.com/questions/hush-harbor/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 58
+  },
+  {
+   "query": "is duomo bible app legit",
+   "page": "https://peacebestillapp.com/questions/is-duomo-bible-app-free/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 29
+  },
+  {
+   "query": "is hallo free",
+   "page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "query": "is hallow catholic based",
+   "page": "https://peacebestillapp.com/questions/is-hallow-only-for-catholics/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 33
+  },
+  {
+   "query": "is hallow free",
+   "page": "https://peacebestillapp.com/questions/hallow-app-cost/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 18.5
+  },
+  {
+   "query": "is hallow free",
+   "page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 11.5
+  },
+  {
+   "query": "is hallow free app",
+   "page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 40
+  },
+  {
    "query": "is haven bible app free",
+   "page": "https://peacebestillapp.com/questions/is-the-haven-bible-app-free/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 10.5
+  },
+  {
+   "query": "is haven bible chat free",
    "page": "https://peacebestillapp.com/questions/is-the-haven-bible-app-free/",
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 10
+   "position": 5
+  },
+  {
+   "query": "is the hallow app free",
+   "page": "https://peacebestillapp.com/questions/hallow-app-cost/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 53.5
+  },
+  {
+   "query": "is the hallow app free",
+   "page": "https://peacebestillapp.com/questions/hallow-app-review/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 54
+  },
+  {
+   "query": "is the hallow app free",
+   "page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 44
   },
   {
    "query": "is the haven app free",
    "page": "https://peacebestillapp.com/questions/is-the-haven-bible-app-free/",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
-   "position": 11
+   "position": 9.5
   },
   {
    "query": "is the haven bible app free",
    "page": "https://peacebestillapp.com/questions/is-the-haven-bible-app-free/",
    "clicks": 0,
-   "impressions": 3,
+   "impressions": 8,
    "ctr": 0,
-   "position": 9.7
+   "position": 9.9
   },
   {
    "query": "is the hello app free",
@@ -232,12 +696,100 @@
    "position": 7
   },
   {
-   "query": "prayer for sleep",
-   "page": "https://peacebestillapp.com/questions/prayer-for-sleep/",
+   "query": "is this conversation private",
+   "page": "https://peacebestillapp.com/questions/is-my-ai-chat-private/",
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 10
+   "position": 9
+  },
+  {
+   "query": "list of black people in the bible kjv",
+   "page": "http://peacebestillapp.com/questions/who-are-black-people-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 42
+  },
+  {
+   "query": "list of black people in the bible kjv",
+   "page": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 37
+  },
+  {
+   "query": "night vigil",
+   "page": "https://peacebestillapp.com/questions/how-to-hold-a-night-vigil-at-home/",
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 9.3
+  },
+  {
+   "query": "oracion con el verbo dormir",
+   "page": "https://peacebestillapp.com/es/preguntas/oracion-para-dormir/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 61
+  },
+  {
+   "query": "passed away mourning comforting bible verses for loss",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-grief/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 56
+  },
+  {
+   "query": "prayer for sleep",
+   "page": "https://peacebestillapp.com/questions/prayer-for-sleep/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 10.5
+  },
+  {
+   "query": "prayers to help you sleep",
+   "page": "https://peacebestillapp.com/questions/prayer-for-sleep/",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 27.7
+  },
+  {
+   "query": "praying for sleep",
+   "page": "https://peacebestillapp.com/questions/prayer-for-sleep/",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 8.3
+  },
+  {
+   "query": "salmo 4 8",
+   "page": "https://peacebestillapp.com/es/preguntas/salmo-4-8/",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 26
+  },
+  {
+   "query": "salmo 4 8 biblia católica",
+   "page": "https://peacebestillapp.com/es/preguntas/salmo-4-8/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 43.5
+  },
+  {
+   "query": "salmo 4 versículo 8",
+   "page": "https://peacebestillapp.com/es/preguntas/salmo-4-8/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 14
   },
   {
    "query": "salmo 4.8",
@@ -248,12 +800,68 @@
    "position": 23
   },
   {
-   "query": "salmos 4:8",
+   "query": "salmo 4:8",
    "page": "https://peacebestillapp.com/es/preguntas/salmo-4-8/",
+   "clicks": 0,
+   "impressions": 8,
+   "ctr": 0,
+   "position": 29.9
+  },
+  {
+   "query": "salmo 91 reina valera completo",
+   "page": "https://peacebestillapp.com/es/preguntas/salmo-91-reina-valera/",
    "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 38
+   "position": 59
+  },
+  {
+   "query": "salmos 4 8",
+   "page": "https://peacebestillapp.com/es/preguntas/salmo-4-8/",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 40
+  },
+  {
+   "query": "salmos 4:8",
+   "page": "https://peacebestillapp.com/es/preguntas/salmo-4-8/",
+   "clicks": 0,
+   "impressions": 9,
+   "ctr": 0,
+   "position": 35.8
+  },
+  {
+   "query": "sleep in the bible verse",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-sleep/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 73
+  },
+  {
+   "query": "the african american bible",
+   "page": "https://peacebestillapp.com/questions/african-american-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "query": "verses about loss",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-grief/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 83
+  },
+  {
+   "query": "verses about sleep",
+   "page": "https://peacebestillapp.com/questions/bible-verses-for-sleep/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 52
   },
   {
    "query": "versiculos de agradecimento",
@@ -262,6 +870,230 @@
    "impressions": 1,
    "ctr": 0,
    "position": 48
+  },
+  {
+   "query": "versiculos para jovenes",
+   "page": "https://peacebestillapp.com/es/preguntas/versiculos-para-jovenes/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 45.5
+  },
+  {
+   "query": "versiculos para jóvenes",
+   "page": "https://peacebestillapp.com/es/preguntas/versiculos-para-jovenes/",
+   "clicks": 0,
+   "impressions": 11,
+   "ctr": 0,
+   "position": 51.9
+  },
+  {
+   "query": "versículo del día devocional",
+   "page": "https://peacebestillapp.com/es/preguntas/devocional-diario/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 65
+  },
+  {
+   "query": "versículo dela biblia para jóvenes",
+   "page": "https://peacebestillapp.com/es/preguntas/versiculos-para-jovenes/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 51
+  },
+  {
+   "query": "was bathsheba black",
+   "page": "http://peacebestillapp.com/questions/was-bathsheba-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "query": "was bathsheba black",
+   "page": "https://peacebestillapp.com/questions/was-bathsheba-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "query": "was bathsheba black in the bible",
+   "page": "http://peacebestillapp.com/questions/was-bathsheba-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "query": "was bathsheba black in the bible",
+   "page": "https://peacebestillapp.com/questions/was-bathsheba-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "query": "was hagar black",
+   "page": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 91
+  },
+  {
+   "query": "was jesus described as black in the bible?",
+   "page": "https://peacebestillapp.com/questions/was-jesus-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 10.5
+  },
+  {
+   "query": "was samson a black man in the bible",
+   "page": "https://peacebestillapp.com/questions/was-samson-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "query": "was samson black",
+   "page": "https://peacebestillapp.com/questions/was-samson-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "query": "was samson black in the bible",
+   "page": "https://peacebestillapp.com/questions/was-samson-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 9.3
+  },
+  {
+   "query": "was samson black or white",
+   "page": "http://peacebestillapp.com/questions/was-samson-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "query": "watch night",
+   "page": "https://peacebestillapp.com/questions/watch-night-service/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 60
+  },
+  {
+   "query": "watch night service",
+   "page": "https://peacebestillapp.com/questions/watch-night-service/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 57
+  },
+  {
+   "query": "watch night services",
+   "page": "https://peacebestillapp.com/questions/watch-night-service/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 55
+  },
+  {
+   "query": "watchnight",
+   "page": "https://peacebestillapp.com/questions/watch-night-service/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 61
+  },
+  {
+   "query": "watchnight service",
+   "page": "https://peacebestillapp.com/questions/watch-night-service/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 48
+  },
+  {
+   "query": "what color was samson in the bible",
+   "page": "http://peacebestillapp.com/questions/was-samson-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "query": "what ethnicity was samson",
+   "page": "https://peacebestillapp.com/questions/was-samson-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "query": "what is haven bible chat",
+   "page": "https://peacebestillapp.com/questions/haven-bible-chat/",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "query": "what is the hallow app",
+   "page": "https://peacebestillapp.com/questions/hallow-app-review/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 39
+  },
+  {
+   "query": "which of the three kings was black",
+   "page": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 97
+  },
+  {
+   "query": "worry journal template",
+   "page": "https://peacebestillapp.com/questions/journaling-prompts-for-anxiety/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 55
+  },
+  {
+   "query": "yo soy... ejemplos",
+   "page": "https://peacebestillapp.com/es/preguntas/afirmaciones-yo-soy/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "query": "새벽기도 시간",
+   "page": "https://peacebestillapp.com/ko/questions/saebyeok-gido-time/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "query": "특새 뜻",
+   "page": "https://peacebestillapp.com/ko/questions/special-dawn-prayer/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
   }
  ]
 }
