@@ -473,15 +473,19 @@ for (const shot of RUN) {
     // The real chat: her one-time yes to free chat, the question, and the live answer.
     await page.getByText(t['chat.free.continue'], { exact: true }).first().click({ timeout: 8000 }).catch(() => undefined);
     await page.waitForTimeout(800);
+    // A failed attempt's errors count only if no later attempt brings a real answer.
+    let tried = [];
     for (let attempt = 0; attempt < 3 && answer?.kind !== 'answer'; attempt++) {
+      tried = [];
       if (attempt) { console.log('retry chat', shot.id, attempt); await page.getByText(t['chat.new'], { exact: true }).first().click().catch(() => undefined); await page.waitForTimeout(5000 * attempt); }
-      await page.getByLabel(t['chat.input']).first().fill(shot.chat).catch((e) => errors.push(`chat input: ${String(e).slice(0, 120)}`));
+      await page.getByLabel(t['chat.input']).first().fill(shot.chat).catch((e) => tried.push(`chat input: ${String(e).slice(0, 120)}`));
       const reply = page.waitForResponse((r) => /\/api\/chat$/.test(new URL(r.url()).pathname) && r.request().method() === 'POST', { timeout: 120000 }).catch(() => null);
-      await page.getByRole('button', { name: t['chat.send'] }).first().click().catch((e) => errors.push(`chat send: ${String(e).slice(0, 120)}`));
+      await page.getByRole('button', { name: t['chat.send'] }).first().click().catch((e) => tried.push(`chat send: ${String(e).slice(0, 120)}`));
       const res = await reply;
       answer = res ? await res.json().catch(() => null) : null;
       await page.waitForTimeout(3000);
     }
+    errors.push(...tried);
     await scrollTo(page, shot.chat, 24, errors);
   }
   if (shot.replay) {
