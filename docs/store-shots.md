@@ -28,14 +28,24 @@ sizes, the word rules for every headline and sub line, and checks that each chat
   promotional text). It names no competitor.
 - Korean and Chinese captions say when the audio is in English (the app says so on the Nights screen).
 - No empty or near-empty screen. "Made for you" with one row is out.
+- No English on a Korean or Chinese screen (only the app's name and "AI"; the capture fails on any other English
+  word). The daily story and the night titles are English, so Today and Nights are left out of those sets; Bible
+  chapters for a night worry stand in (Psalm 4, Psalm 91, Matthew 6:34) beside the chat, the dawn word and grief.
+- No Bible search shot in Korean or Chinese: the search matches whole words only (FTS), so a word inside a longer
+  Korean or Chinese word finds nothing. The app's search needs a fix before it is shown there.
+- The web preview's sample nights ("Sample grief night (preview)") are hidden: a phone or store build never lists them.
+- The Korean and Chinese community listings' chat screen replays the real answer saved in
+  `scripts/store-shots/chat/<language>.json` (checked word for word by the release gate); every other chat shot asks
+  the live Worker on the free lane, up to 3 tries.
 
 ## Counts
 | Store | Listing | Languages | Shots |
 |---|---|---|---|
 | App Store | default page | en-US, es-MX, ko, zh-Hans, zh-Hant | 10 each, at 6.9" and 6.5" (iPad: `supportsTablet` is off) |
-| App Store | Imagination Nights custom page | en-US | "Write your own night" (unchanged slot 2) |
+| App Store | Imagination Nights custom page | en-US | "Write your own night" (slot 2, recaptured) |
+| App Store | 새벽기도 and 和合本 custom pages | ko; zh-Hans, zh-Hant | unchanged (5 each, #169) |
 | Google Play | main listing | en-US, es-US, ko-KR, zh-CN, zh-TW | 8 phone each + feature graphic |
-| Google Play | 8 custom listings | 10 listing languages | 8 phone each + feature graphic |
+| Google Play | 10 custom listings (incl. 새벽기도 and 和合本圣经) | 13 listing languages | 8 phone each + feature graphic |
 
 ## How each store gets them
 - **Google Play main listing:** an edit through the Play Developer API (the `play-release.mjs` pattern in keepmyproof,
