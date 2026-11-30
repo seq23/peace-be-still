@@ -36,7 +36,11 @@ function PriceLine({ t }: { t: ReturnType<typeof useT> }) {
   const c = usePalette();
   const prices = usePlanPrices();
   if (!prices) return null;
-  return <Text testID="offer-price" style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 20, textAlign: 'center', color: c.muted }}>{t('paid.offer.price', prices)}</Text>;
+  const line = { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, textAlign: 'center', color: c.muted } as const;
+  return <View style={{ gap: 2 }}>
+    <Text testID="offer-price" style={line}>{t('paid.offer.price', prices)}</Text>
+    <Text style={line}>{t('paid.keepFree')}</Text>
+  </View>;
 }
 
 /** Settings: the one button for anyone 13 and over on the free lane; "Your plan" for someone paid. Settings is
