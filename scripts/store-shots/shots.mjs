@@ -334,7 +334,7 @@ const PLAY_CUSTOM = {
 const fromPlay = (key, keep, page, locale) => PLAY_CUSTOM[key].filter(s => keep.includes(s.n)).map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), page, locale }));
 // Imagination Nights custom product page, screenshot 2 (store/custom/imagination-nights.md): adults on the Mindset door only.
 const APPLE_CUSTOM = [...shots(S.mindset, [
-  ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { page: 'imagination-nights', locale: 'en-US', wish: 'my son calling to tell me about his new hospital job' }],
+  ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { page: 'imagination-nights', locale: 'en-US', wish: 'my son calling to tell me about his new hospital job', scroll: 'YOUR MOMENT', gap: 16 }],
 ]),
   // The Korean and Chinese community product pages (store/custom/saebyeok.md, chinese-bible.md): 5 shots each, the
   // same screens and captions as their Google Play listings, so the whole store/ set comes from one proven run.

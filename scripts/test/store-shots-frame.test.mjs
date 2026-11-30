@@ -2,7 +2,7 @@
 // a list that scrolls on under the tab bar is not, and the nearest clean scroll position is found.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanScroll, cutAtEdges } from '../store-shots/frame.mjs';
+import { cleanAt, cleanScroll, cutAtEdges } from '../store-shots/frame.mjs';
 
 const H = 800;
 test('a Bible line sliced by the top of the frame is cut', () => {
@@ -16,7 +16,6 @@ test('a line running on under a scroll area that ends above the tab bar is not c
     { top: 700, bottom: 740, clipTop: 0, clipBottom: 720, text: 'under the tab bar' },
     { top: -60, bottom: -20, clipTop: 0, clipBottom: 720, text: 'scrolled away' },
     { top: 8, bottom: 30, clipTop: 0, clipBottom: 720, scrolls: true, text: 'clear of the top' },
-    { top: -30, bottom: 2, clipTop: 0, clipBottom: 720, text: 'a 2 px sliver no one can read' },
     { top: 10, bottom: 40, clipTop: 60, clipBottom: 720, text: 'under a header' },
   ], H), []);
 });
@@ -28,16 +27,24 @@ test('a tab bar pinned to the bottom edge is not cut, and a flush last line over
   assert.deepEqual(cutAtEdges([{ top: 780, bottom: 798, clipTop: 0, clipBottom: 800, scrolls: false, text: 'Today' }], H), []);
   assert.deepEqual(cutAtEdges([{ top: 756, bottom: 776, clipTop: 0, clipBottom: 776, scrolls: true, text: 'last line' }], 776, { safeBottom: 0 }), []);
 });
-test('a chip whose border shows by 3 px at the bottom (run 46478892620) is cut; a 3 px text sliver is not', () => {
+test('a chip whose border shows by 3 px at the bottom (run 46478892620) is cut, and so is its 3 px of text', () => {
   assert.deepEqual(cutAtEdges([{ top: 773, bottom: 819, clipTop: 0, clipBottom: 776, scrolls: true, box: true, text: '[control] English' }], 776, { safeBottom: 0 }).map(c => c.edge), ['bottom']);
-  assert.deepEqual(cutAtEdges([{ top: 773, bottom: 795, clipTop: 0, clipBottom: 776, scrolls: true, text: 'English' }], 776, { safeBottom: 0 }), []);
+  assert.deepEqual(cutAtEdges([{ top: 773, bottom: 795, clipTop: 0, clipBottom: 776, scrolls: true, text: 'English' }], 776, { safeBottom: 0 }).map(c => c.edge), ['bottom']);
   assert.equal(cleanScroll([[0, 30], [773, 819, true]], 0, 0, 776, true, true, { safeBottom: 0 }), null);
+});
+test('any text on screen at the edge is cut: 1.3 px of Hangul tops at the bottom (run 46489133699), 2 px at the top', () => {
+  assert.deepEqual(cutAtEdges([{ top: 798.7, bottom: 820.7, clipTop: 0, clipBottom: 800, scrolls: true, text: '내가 너를 영화롭게 하였느니라' }], H).map(c => c.edge), ['bottom']);
+  assert.deepEqual(cutAtEdges([{ top: 798.7, bottom: 820.7, clipTop: 0, clipBottom: 800, scrolls: false, text: 'not in a scroll area' }], H).map(c => c.edge), ['bottom']);
+  assert.deepEqual(cutAtEdges([{ top: -30, bottom: 2, clipTop: 0, clipBottom: 720, text: '2 px of a line at the top' }], H).map(c => c.edge), ['top']);
+  assert.equal(cleanAt([[776.7, 798.7], [798.7, 820.7]], 0, 800, true, true), false);
+  assert.deepEqual(cutAtEdges([{ top: 800, bottom: 822, clipTop: 0, clipBottom: 800, scrolls: true, text: 'wholly below the frame' }], H), []);
 });
 test('the nearest clean scroll position: past the sliced line, never into another', () => {
   // A stray "Not now" at 100..130 and a title at 0..40; asked for 112 (slices "Not now").
   const lines = [[0, 40], [100, 130], [140, 170], [880, 900]];
   const s = cleanScroll(lines, 112, 200, 800, true, false);
-  assert.equal(s, 127, "past the stray line, never flush against it");
+  assert.equal(s, 94, "the nearest whole frame: the line wholly in and 6 px clear (127 left 3 px of it showing)");
+  assert.equal(cleanAt(lines, 127, 800, true, false), false);
   assert.equal(cleanScroll(lines, 50, 200, 800, true, false), 50);
 });
 test('both edges at once, and null when no position is clean', () => {

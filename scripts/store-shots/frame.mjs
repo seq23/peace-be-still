@@ -3,8 +3,10 @@
 // scripts/test/store-shots-frame.test.mjs proves them without a browser; shots.mjs feeds them what the page measured.
 //
 // A "line" is one rendered line of text, or one button-sized control (72 px or less tall), as [top, bottom, box] in px.
-// A line is cut when more than TOL px of it is on screen and it is not SAFE px clear of the frame's edge.
-export const TOL = 3;
+// A line is cut when any of it is on screen (more than TOL px) and it is not SAFE px clear of the frame's edge. There is
+// no sliver allowance for text: at 3x density 1.3 px of Hangul tops reads as a sliced line (run 46489133699, Korean
+// Isaiah 55 closing shot); a 3 px allowance had passed it.
+export const TOL = 0;
 export const BUTTON_MAX = 72;
 // A whole line still needs SAFE px of clear space from the frame's edge: a descender touching the phone's border reads
 // as cut (Psalm 4's last line, run 46473754948).
@@ -23,7 +25,7 @@ export function cutAtEdges(items, h, { tol = TOL, safeTop = SAFE, safeBottom = S
     const t = it.box ? 0.5 : tol;
     const visTop = Math.max(it.top, it.clipTop ?? -Infinity, 0);
     const visBottom = Math.min(it.bottom, it.clipBottom ?? Infinity, h);
-    if (visBottom - visTop <= t) continue; // not on screen (or a sliver no one can read)
+    if (visBottom - visTop <= t) continue; // not on screen
     if ((it.top < -t || (it.scrolls && it.top < safeTop)) && (it.clipTop ?? -Infinity) <= 1) out.push({ edge: 'top', text: it.text, top: Math.round(it.top), bottom: Math.round(it.bottom) });
     else if ((it.bottom > h + t || (it.scrolls && it.bottom > h - safeBottom)) && (it.clipBottom ?? Infinity) >= h - 1) out.push({ edge: 'bottom', text: it.text, top: Math.round(it.top), bottom: Math.round(it.bottom) });
   }
