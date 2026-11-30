@@ -41,7 +41,7 @@ jobs:
         env:
           PW_DIR: ${{ runner.temp }}/pw
           # On a pull request, the preview of main's current commit (the same app the store build carries).
-          PREVIEW: ${{ inputs.preview || vars.STORE_SHOTS_PREVIEW || 'https://0601e39a.peace-be-still-app-preview.pages.dev' }}
+          PREVIEW: ${{ inputs.preview || vars.STORE_SHOTS_PREVIEW || 'https://fc3c3f5e.peace-be-still-app-preview.pages.dev' }}
           ONLY: ${{ inputs.only }}
         run: node scripts/store-shots/shots.mjs "$PREVIEW" "$RUNNER_TEMP/out" --${{ matrix.mode }} ${ONLY:+--only=$ONLY}
       - uses: actions/upload-artifact@v4
