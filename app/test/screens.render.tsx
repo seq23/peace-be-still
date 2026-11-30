@@ -2054,6 +2054,10 @@ test('the rendered paid lane discloses benefits, actual store prices, renewal te
       assert.match(choices()[1].props['aria-label'], es ? /Mensual.*\$6\.29.*al mes/ : /Monthly.*\$6\.29.*a month/);
       assert.equal(choices()[0].props['aria-checked'], true);
       assert.match(textOf(paidControls(tree)[0]), /\$38\.49/);
+      // "Apple charges … renews …" is fine print under the button: smaller than every body line, never a headline.
+      const renewal = host(tree, 'Text').filter(n => /(charges|cobra) \$38\.49/.test(textOf(n)));
+      assert.ok(renewal.length > 0);
+      for (const n of renewal) assert.ok([n.props.style].flat(9).filter(Boolean).every((x: any) => x.fontSize === undefined || x.fontSize <= 12));
       for (const meaning of es
         ? [/memoria/, /cada noche/, /historias anteriores/, /sin conexión/, /sin período de prueba/i, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Chat bíblico ilimitado \\| Privado en los primeros ${PAID_CHAT_MESSAGES} mensajes de cada día; después, el chat sigue, pero ya no es privado\\. \\| Los chats privados nunca`), /servicios de IA gratis, que pueden usarlo para entrenar/, /24 horas/]
         : [/remembers/, /every night/, /past story/, /offline/, /no trial/i, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Unlimited Bible chat \\| Private for your first ${PAID_CHAT_MESSAGES} messages each day; after that, chat keeps going, just not private\\. \\| Your private chats are never`), /free AI services first, and they may use it for training/, /24 hours/]) {

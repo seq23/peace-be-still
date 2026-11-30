@@ -157,7 +157,8 @@ export default function PaidScreen() {
         <Body size={13} style={{ textAlign: 'center' }}>{t('paid.previewJoinNote')}</Body>
       ) : null}
       {offers && !paid ? (
-        <Body size={13} style={{ textAlign: 'center' }}>{t(shop.renew[selected], values)}</Body>
+        // The store's renewal terms stay right under the button (App Review 3.1.2) but read as fine print, not a headline.
+        <Body size={12} style={{ textAlign: 'center' }}>{t(shop.renew[selected], values)}</Body>
       ) : null}
       {!paid && loading ? <ActivityIndicator accessibilityLabel={t(shop.loading)} color={c.accent} /> : null}
       {!paid && !offers && !loading ? (
@@ -184,7 +185,7 @@ export default function PaidScreen() {
       {linkFailed ? <Body size={14}>{t('paid.linkFailed')}</Body> : null}
       {/* Google Play's reviewer only: App Review buys in the sandbox, and Apple forbids an own unlock (3.1.1). */}
       {Platform.OS === 'android' && store && !paid ? <ReviewCode redeem={redeem} /> : null}
-      <Body size={13}>{t(shop.charge)}</Body>
+      <Body size={12}>{t(shop.charge)}</Body>
     </Screen>
   );
 }
