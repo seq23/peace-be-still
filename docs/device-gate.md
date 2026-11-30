@@ -2,7 +2,7 @@
 
 Peace Be Still's real iPhone app, built from the PR's commit, runs on an iOS Simulator on a free GitHub macOS runner
 (public repo), and a robot (AXe) taps through every journey a person uses. Workflow: `.github/workflows/device-gate.yml`
-(every PR to main that touches `app/` or the gate; a manual run; a push to `device-gate/mutate*` for the mutation
+(nightly on main at 02:00 CST and by hand before each store build, never on every PR (30 Nov 2026);  a push to `device-gate/mutate*` for the mutation
 proof). Harness: `scripts/device-gate/` (copied from keepmyproof `@ 50a866b`, each copied file says so at its top).
 
 ## Two builds of one commit

@@ -14,13 +14,11 @@
 # broken app makes its check FAIL.
 name: Device gate (Simulator)
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'app/**'
-      - 'scripts/device-gate/**'
-      - '.github/workflows/device-gate.yml'
-      - '.github/actions/device-gate-setup/**'
+  # Nightly on main and by hand before each store build, never on every PR (her words 30 Nov 2026: "no u need to
+  # change it now , no reviewer just land it"): on each PR a one-line fix waited 20-40 min for a Mac plus a 45-90 min
+  # run; fixes land on the fast checks (ci.yml), and a red nightly holds the next store build.
+  schedule:
+    - cron: '0 8 * * *'   # 02:00 CST / 03:00 CDT, before her 07:00 Mac day starts (runs on GitHub, not the Mac)
   workflow_dispatch:
     inputs:
       group:
@@ -283,7 +281,7 @@ jobs:
 
   merge:
     needs: checks
-    if: always() && needs.checks.result != 'skipped' && (github.event.inputs.group == '' || github.event.inputs.group == 'all' || github.event_name == 'pull_request')
+    if: always() && needs.checks.result != 'skipped' && (github.event.inputs.group == '' || github.event.inputs.group == 'all' || github.event_name == 'schedule')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
