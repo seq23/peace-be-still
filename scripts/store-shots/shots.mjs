@@ -3,6 +3,7 @@
 //   --apple        App Store: 10 shots for every store language (en-US, es-MX, ko, zh-Hans, zh-Hant) at 6.9"
 //                  (1320x2868, APP_IPHONE_67) and 6.5" (1284x2778, APP_IPHONE_65), plus the Imagination Nights custom
 //                  page's "Write your own night" shot (adults, Mindset door: never on a default page a teen sees).
+//                  and the 5 shots of the Korean (saebyeok) and Chinese (chinese-bible) custom product pages.
 //   --play-main    Google Play main listing: 8 phone shots (1080x1920) per Play language and its 1024x500 feature graphic.
 //   --play-custom  Google Play custom store listings (store/google-play/custom/<page>.md): 8 phone shots per listing
 //                  language, its feature graphic and (on the Mac only, sips keeps the alpha) the 512x512 icon.
@@ -21,12 +22,14 @@
 // feature-graphic.png and <out>/icon-512.png; always <out>/shots.json (every screen's visible text, the chat answers).
 // Exits 1 (NAMED STOP STORE_SHOTS_BAD) on a missing line, an error screen, a preview label left on screen, an
 // iPhone-only word on a Play shot, a chat that did not answer, a caption or feature-graphic line that does not fit, or
-// a page error; STORE_SHOTS_SHORT when a listing is not full (10 Apple, 8 Play).
+// a page error, or a line of text or a button cut by the frame's top or bottom edge (frame.mjs); STORE_SHOTS_SHORT
+// when a listing is not full (10 Apple, 8 Play). The run's pictures go into store/ only by take.mjs (proof.mjs checks).
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
+import { cleanScroll, cutAtEdges, BUTTON_MAX } from './frame.mjs';
 import { asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
 
 const args = process.argv.slice(2);
@@ -79,7 +82,8 @@ const NIGHT = {
 const BIBLE_23 = '/bible/chapter?book=PSA&chapter=23';
 const PSALM_4 = '/bible/chapter?book=PSA&chapter=4';
 const PSALM_91 = '/bible/chapter?book=PSA&chapter=91';
-const MATTHEW_6 = '/bible/chapter?book=MAT&chapter=6';
+// Isaiah 55:1, "without money and without price": the closing free shot's screen, from the chapter's top.
+const ISAIAH_55 = '/bible/chapter?book=ISA&chapter=55';
 const MOMENT = "I hear Marcus' voice on the phone, his words tumbling out in excitement. My son is talking about his new job at the hospital. Marcus is making plans for us to celebrate this weekend.";
 // Real questions people bring at night, typed into the real chat (the answer is the live Worker's, on the free lane).
 const ASK = {
@@ -115,10 +119,10 @@ const APPLE = {
     ['03', 'morning', '/today/declaration', 'light', 'A word for every morning', 'One verse, one line to say out loud, and a short prayer', 'Daily declaration', { hour: '7' }],
     ['04', 'story', '/today/story', 'light', 'A new Bible story every day', 'Say it back, call and response, the way church does', 'Retold with AI help'],
     ['05', 'stories', '/nights', 'dark', 'Bible stories told in a Black church voice', 'Hush Harbor: read aloud, every verse King James', 'Hush Harbor', { tap: ['Hush Harbor · Black Bible Chat & Stories'], scroll: 'Hush Harbor · Black Bible Chat & Stories', gap: 16 }],
-    ['06', 'bible', BIBLE_23, 'light', 'The whole King James Bible, free', 'Read every chapter. Hear nearly every one read aloud.', 'my shepherd'],
+    ['06', 'bible', BIBLE_23, 'light', 'The whole King James Bible, free', 'Read every chapter. Hear most of them read aloud.', 'my shepherd'],
     ['07', 'psalms', '/nights', 'dark', 'A whispered Psalm for each night', 'Psalm Nights · Whispered Scripture for Sleep', 'Psalm 1', { tap: ['Psalm Nights'] }],
     ['08', 'grief', '/grief', 'light', 'For the days after a loss', 'Verses and a few quiet words to say. Free.', "For when you've lost someone"],
-    ['09', 'plans', '/today/plans', 'light', 'Reading plans for every season', 'Seven-day plans are free. Longer ones come with a plan.', 'A week of rest'],
+    ['09', 'plans', '/today/plans', 'light', 'Reading plans for every season', 'Seven-day plans are free. Longer ones come with a subscription.', 'A week of rest'],
     ['10', 'free', '/today', 'light', 'No ads. No trial. Free stays free.', 'The Bible, today’s story, a morning word and a chat every day, free', 'Open declaration'],
   ]),
   'es-MX': shots(S.es, [
@@ -130,7 +134,7 @@ const APPLE = {
     ['06', 'bible', BIBLE_23, 'light', 'Toda la Reina-Valera 1909, gratis', 'Cada capítulo, palabra por palabra', 'JEHOVÁ es mi pastor'],
     ['07', 'psalms', '/nights', 'dark', 'Un Salmo susurrado para cada noche', 'Salmos para dormir: Escritura susurrada', 'Salmo 1', { tap: ['Salmos para dormir'] }],
     ['08', 'grief', '/grief', 'light', 'Para los días después de una pérdida', 'Versículos y unas palabras tranquilas para decir. Gratis.', 'Para cuando has perdido a alguien'],
-    ['09', 'plans', '/today/plans', 'light', 'Planes de lectura para cada etapa', 'Los planes de siete días son gratis. Los más largos vienen con un plan.', 'Una semana de descanso'],
+    ['09', 'plans', '/today/plans', 'light', 'Planes de lectura para cada etapa', 'Los planes de siete días son gratis. Los más largos vienen con la suscripción.', 'Una semana de descanso'],
     ['10', 'free', '/today', 'light', 'Sin anuncios. Sin prueba.', 'Lo gratis sigue gratis: la Biblia, la historia de hoy y un chat cada día', 'Abrir declaración'],
   ]),
   // Korean and Chinese sets show only screens with no English on them (the daily story and the night titles are
@@ -142,10 +146,10 @@ const APPLE = {
     ['04', 'ask', '/chat', 'light', '새벽기도, 어디서 시작할지 물어보세요', '성경 대화가 말씀으로 답해요 · 모든 답변에 AI 표시', ASK.koDawn, { chat: ASK.koDawn }],
     ['05', 'sleep', PSALM_4, 'light', '평안히 눕고 잠드는 밤', '시편 4편 · 잠들기 전에 읽는 말씀', '내가 평안히 눕고 자기도 하리니', { scroll: '내가 평안히 눕고 자기도 하리니', gap: 'end' }],
     ['06', 'grief', '/grief', 'light', '사랑하는 사람을 잃은 날들에', '말씀과 조용히 드릴 몇 마디 · 무료', '사랑하는 사람을 잃었을 때'],
-    ['07', 'plans', '/today/plans', 'light', '삶의 계절마다 읽기 계획', '7일 계획은 무료, 더 긴 계획은 플랜으로', '쉼의 한 주'],
+    ['07', 'plans', '/today/plans', 'light', '삶의 계절마다 읽기 계획', '7일 계획은 무료, 더 긴 계획은 구독으로', '쉼의 한 주'],
     ['08', 'refuge', PSALM_91, 'light', '두려운 밤, 피난처가 되는 말씀', '시편 91편 · 개역한글', '지존자의 은밀한 곳에 거하는 자는'],
     ['09', 'books', '/bible/books', 'light', '원하는 책과 장으로 바로', '개역한글판 (1961) · 저장한 구절까지', '책과 장'],
-    ['10', 'free', MATTHEW_6, 'light', '광고 없음. 체험판 없음. 무료는 계속 무료.', '성경, 새벽 말씀, 매일의 대화가 무료예요', '내일 일을 위하여 염려하지 말라', { scroll: '내일 일을 위하여 염려하지 말라', gap: 'end' }],
+    ['10', 'free', ISAIAH_55, 'light', '광고 없음. 체험판 없음. 무료는 계속 무료.', '성경, 새벽 말씀, 매일의 대화가 무료예요', '목마른'],
   ]),
   'zh-Hans': shots(S.zhHans, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '诗篇 23 篇 · 每一章逐字呈现', '耶和华是我的牧者'],
@@ -154,10 +158,10 @@ const APPLE = {
     ['04', 'ask', '/chat', 'light', '想读圣经，不知从哪开始？', '问一问，圣经聊天用经文回答 · 每个回答都标有 AI', ASK.zhHansStart, { chat: ASK.zhHansStart }],
     ['05', 'sleep', PSALM_4, 'light', '安然躺下，安然睡觉', '诗篇第 4 篇 · 睡前读的经文', '我必安然躺下睡觉', { scroll: '我必安然躺下睡觉', gap: 'end' }],
     ['06', 'grief', '/grief', 'light', '失去亲人的日子里', '经文和几句安静的话 · 免费', '诗篇 34:18'],
-    ['07', 'plans', '/today/plans', 'light', '每个季节都有读经计划', '七天计划免费，更长的计划需要方案', '安息的一周'],
+    ['07', 'plans', '/today/plans', 'light', '每个季节都有读经计划', '七天计划免费，更长的计划需要订阅', '安息的一周'],
     ['08', 'refuge', PSALM_91, 'light', '害怕的夜里，有处可藏', '诗篇第 91 篇 · 和合本', '住在至高者隐密处的'],
     ['09', 'books', '/bible/books', 'light', '直接翻到想读的书卷和章节', '和合本（1919 年版） · 还能保存经文', '和合本'],
-    ['10', 'free', MATTHEW_6, 'light', '没有广告，没有试用期，免费的一直免费', '圣经、今日宣告和每天的聊天都免费', '所以不要为明天忧虑', { scroll: '所以不要为明天忧虑', gap: 'end' }],
+    ['10', 'free', ISAIAH_55, 'light', '没有广告，没有试用期，免费的一直免费', '圣经、今日宣告和每天的聊天都免费', '干渴'],
   ]),
   'zh-Hant': shots(S.zhHant, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '詩篇 23 篇 · 每一章逐字呈現', '耶和華是我的牧者'],
@@ -166,16 +170,12 @@ const APPLE = {
     ['04', 'ask', '/chat', 'light', '想讀聖經，不知從哪開始？', '問一問，聖經聊天用經文回答 · 每個回答都標有 AI', ASK.zhHantStart, { chat: ASK.zhHantStart }],
     ['05', 'sleep', PSALM_4, 'light', '安然躺下，安然睡覺', '詩篇第 4 篇 · 睡前讀的經文', '我必安然躺下睡覺', { scroll: '我必安然躺下睡覺', gap: 'end' }],
     ['06', 'grief', '/grief', 'light', '失去親人的日子裡', '經文和幾句安靜的話 · 免費', '詩篇 34:18'],
-    ['07', 'plans', '/today/plans', 'light', '每個季節都有讀經計畫', '七天計畫免費，更長的計畫需要方案', '安息的一週'],
+    ['07', 'plans', '/today/plans', 'light', '每個季節都有讀經計畫', '七天計畫免費，更長的計畫需要訂閱', '安息的一週'],
     ['08', 'refuge', PSALM_91, 'light', '害怕的夜裡，有處可藏', '詩篇第 91 篇 · 和合本', '住在至高者隱密處的'],
     ['09', 'books', '/bible/books', 'light', '直接翻到想讀的書卷和章節', '和合本（1919 年版） · 還能儲存經文', '和合本'],
-    ['10', 'free', MATTHEW_6, 'light', '沒有廣告，沒有試用期，免費的一直免費', '聖經、今日宣告和每天的聊天都免費', '明天自有明天的憂慮', { scroll: '明天自有明天的憂慮', gap: 'end' }],
+    ['10', 'free', ISAIAH_55, 'light', '沒有廣告，沒有試用期，免費的一直免費', '聖經、今日宣告和每天的聊天都免費', '乾渴'],
   ]),
 };
-// Imagination Nights custom product page, screenshot 2 (store/custom/imagination-nights.md): adults on the Mindset door only.
-const APPLE_CUSTOM = shots(S.mindset, [
-  ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { page: 'imagination-nights', locale: 'en-US', wish: 'my son calling to tell me about his new hospital job' }],
-]);
 
 // Google Play main listing: the App Store set for that language less two (Play takes 8), never the price screen.
 const pick = (locale, keep) => APPLE[locale].filter(s => keep.includes(s.n)).map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0') }));
@@ -195,9 +195,9 @@ const PLAY_CUSTOM = {
     ['03', 'alone', '/grief', 'light', 'You do not have to carry this alone', 'And a pointer to someone you can talk to', 'the Father of mercies', { scroll: 'the Father of mercies', gap: 24 }],
     ['04', 'nights', '/nights', 'dark', 'Quiet nights for the hardest hours', 'Whispered Scripture for the nights after a loss', "For when you've lost someone", { tap: ["For when you've lost someone"] }],
     ['05', 'chat', '/chat', 'light', 'Talk it through, any hour', 'Bible chat answers with Scripture. Every answer is marked AI.', ASK.griefEn, { chat: ASK.griefEn }],
-    ['06', 'plan', '/today/plans', 'light', 'Thirty days for a hard season', 'Laments, Job, Ruth and the promises that held them. With a plan.', 'When it is heavy', { scroll: 'When it is heavy', gap: 'end' }],
+    ['06', 'plan', '/today/plans', 'light', 'Thirty days for a hard season', 'Laments, Job, Ruth and the promises that held them. With a subscription.', 'When it is heavy', { scroll: 'When it is heavy', gap: 'end' }],
     ['07', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to Psalm 23, whispered', 'Word for word from the King James Bible', 'my shepherd', night],
-    ['08', 'today', '/today', 'light', 'Find it any day, from Today', 'Free, and no ads', 'lost someone', { scroll: 'More for today', gap: 'end' }],
+    ['08', 'today', '/today', 'light', 'Find it any day, from Today', 'Free, and no ads', 'lost someone', { hideOffer: true, scroll: 'Whispered scripture. Your first night is free.', gap: 44 }],
   ]),
   'grief es-US': shots(S.es, [
     ['01', 'grief', '/grief', 'light', 'Para los días después de una pérdida', 'Versículos de la Reina-Valera 1909 y unas palabras tranquilas para decir', 'Para cuando has perdido a alguien'],
@@ -205,9 +205,9 @@ const PLAY_CUSTOM = {
     ['03', 'alone', '/grief', 'light', 'No tienes que cargar esto a solas', 'Y alguien con quien hablar cuando lo necesites', 'Padre de misericordias', { scroll: 'Padre de misericordias', gap: 24 }],
     ['04', 'nights', '/nights', 'dark', 'Noches tranquilas para las horas más duras', 'Escritura susurrada para las noches después de una pérdida', 'Para cuando has perdido a alguien', { tap: ['Para cuando has perdido a alguien'] }],
     ['05', 'chat', '/chat', 'light', 'Habla de lo que sientes, a cualquier hora', 'El chat bíblico responde con la Escritura. Cada respuesta va marcada como IA.', ASK.griefEs, { chat: ASK.griefEs }],
-    ['06', 'plan', '/today/plans', 'light', 'Treinta días para una temporada difícil', 'Lamentos, Job, Rut y las promesas que los sostuvieron. Con un plan.', 'Cuando la carga pesa', { scroll: 'Cuando la carga pesa', gap: 'end' }],
+    ['06', 'plan', '/today/plans', 'light', 'Treinta días para una temporada difícil', 'Lamentos, Job, Rut y las promesas que los sostuvieron. Con la suscripción.', 'Cuando la carga pesa', { scroll: 'Cuando la carga pesa', gap: 'end' }],
     ['07', 'night', NIGHT.psalm23es, 'dark', 'Duérmete con el Salmo 23, susurrado', 'Palabra por palabra de la Reina-Valera 1909', 'JEHOVÁ es mi pastor', night],
-    ['08', 'today', '/today', 'light', 'Encuéntralo cualquier día, desde Hoy', 'Gratis y sin anuncios', 'has perdido a alguien', { scroll: 'Más para hoy', gap: 'end' }],
+    ['08', 'today', '/today', 'light', 'Encuéntralo cualquier día, desde Hoy', 'Gratis y sin anuncios', 'has perdido a alguien', { hideOffer: true, scroll: 'Escrituras susurradas. Tu primera noche es gratis.', gap: 44 }],
   ]),
   'hush-harbor en-US': shots(S.hush, [
     ['01', 'story', '/today/story', 'light', 'A new Bible story every day', 'Told in a Black church voice, with call and response', 'Retold with AI help'],
@@ -257,15 +257,15 @@ const PLAY_CUSTOM = {
     ['05', 'story', '/today/story', 'light', 'A new Bible story every day', 'Read it in a few minutes', 'Retold with AI help', { hour: '7' }],
     ['06', 'plans', '/today/plans', 'light', 'Reading plans for every season', 'Seven-day plans are free', 'A week of rest', { hour: '7' }],
     ['07', 'night', NIGHT.psalm23, 'dark', 'And a whispered Psalm at night', 'Your first night is free, then one a week', 'my shepherd', night],
-    ['08', 'free', '/today', 'light', 'No ads. No trial. Free stays free.', 'A morning word, today’s story and a chat every day', 'lost someone', { hour: '7', scroll: 'More for today', gap: 'end' }],
+    ['08', 'free', ISAIAH_55, 'light', 'No ads. No trial. Free stays free.', 'A morning word, today’s story and a chat every day', 'without money and without price', { hour: '7' }],
   ]),
   'psalm-nights en-US': shots(S.plain, [
     ['01', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to the Psalms, whispered', 'Word for word from the King James Bible', 'my shepherd', night],
     ['02', 'psalms', '/nights', 'dark', 'A whispered Psalm for each night', 'Psalm Nights · Whispered Scripture for Sleep', 'Psalm 1', { tap: ['Psalm Nights'] }],
     ['03', 'psalm-4', NIGHT.psalm4, 'dark', 'Psalm 4, for when sleep will not come', 'A sleep timer that fades out softly', 'Psalm 4', night],
-    ['04', 'books', '/nights', 'dark', 'Nearly every chapter, read aloud', 'The Bible by book, for the dark', 'Bible by book', { tap: ['Bible by book'] }],
+    ['04', 'books', '/nights', 'dark', 'Most chapters, read aloud', 'The Bible by book, for the dark', 'Bible by book', { tap: ['Bible by book'] }],
     ['05', 'bible', BIBLE_23, 'dark', 'The whole King James Bible, free to read', 'Read along in the dark', 'my shepherd'],
-    ['06', 'plan', '/today/plans', 'dark', 'Thirty nights in the Psalms', 'A psalm before bed each night. With a plan.', 'Thirty nights in the Psalms', { scroll: 'LONGER PLANS', gap: 8 }],
+    ['06', 'plan', '/today/plans', 'dark', 'Thirty nights in the Psalms', 'A psalm before bed each night. With a subscription.', 'Thirty nights in the Psalms', { scroll: 'LONGER PLANS', gap: 8 }],
     ['07', 'chat', '/chat', 'dark', 'Awake at 3 AM? Bring it here.', 'Bible chat answers with Scripture. Every answer is marked AI.', ASK.awakeEn, { chat: ASK.awakeEn }],
     ['08', 'free', '/nights', 'dark', 'No ads. No trial. Free stays free.', 'Your first Psalm Night is free, then one a week', 'Psalm Nights'],
   ]),
@@ -275,7 +275,7 @@ const PLAY_CUSTOM = {
     ['03', 'psalm-4', NIGHT.psalm4es, 'dark', 'Salmo 4, para cuando el sueño no llega', 'Un temporizador que se apaga suavemente', 'Salmo 4', night],
     ['04', 'psalm-91', NIGHT.psalm91es, 'dark', 'Salmo 91, debajo de sus alas', 'Doce minutos, leído en voz baja', 'Salmo 91', night],
     ['05', 'bible', BIBLE_23, 'dark', 'Toda la Reina-Valera 1909, gratis para leer', 'Lee en la oscuridad', 'JEHOVÁ es mi pastor'],
-    ['06', 'plan', '/today/plans', 'dark', 'Treinta noches en los Salmos', 'Un salmo antes de dormir cada noche. Con un plan.', 'Treinta noches en los Salmos', { scroll: 'PLANES MÁS LARGOS', gap: 8 }],
+    ['06', 'plan', '/today/plans', 'dark', 'Treinta noches en los Salmos', 'Un salmo antes de dormir cada noche. Con la suscripción.', 'Treinta noches en los Salmos', { scroll: 'PLANES MÁS LARGOS', gap: 8 }],
     ['07', 'chat', '/chat', 'dark', '¿Despierto a las 3 de la mañana? Tráelo aquí.', 'El chat bíblico responde con la Escritura. Cada respuesta va marcada como IA.', ASK.awakeEs, { chat: ASK.awakeEs }],
     ['08', 'free', '/nights', 'dark', 'Sin anuncios. Sin prueba. Lo gratis sigue gratis.', 'Tu primera noche es gratis, luego una por semana', 'Salmos para dormir'],
   ]),
@@ -286,42 +286,54 @@ const PLAY_CUSTOM = {
     ['02', 'chat', '/chat', 'light', '마음에 걸린 것은 한국어로 물어보세요', '말씀으로 답하는 성경 대화 · 모든 답변에 AI 표시', chatMust('ko'), { hour: '5', replay: 'ko', verse: 'PSA 56:3 KRV' }],
     ['03', 'bible', BIBLE_23, 'light', '개역한글 성경 전체를 무료로', '모든 장을 한 구절 한 구절 그대로', '여호와는 나의 목자시니', { hour: '5', verse: 'PSA 23:1 KRV' }],
     ['04', 'sleep', PSALM_4, 'light', '평안히 눕고 잠드는 밤', '시편 4편 · 잠들기 전에 읽는 말씀', '내가 평안히 눕고 자기도 하리니', { hour: '5', scroll: '내가 평안히 눕고 자기도 하리니', gap: 'end' }],
-    ['05', 'plans', '/today/plans', 'light', '7일 읽기 계획도 무료예요', '더 긴 계획은 플랜으로', '쉼의 한 주', { hour: '5' }],
+    ['05', 'plans', '/today/plans', 'light', '7일 읽기 계획도 무료예요', '더 긴 계획은 구독으로', '쉼의 한 주', { hour: '5' }],
     ['06', 'grief', '/grief', 'light', '사랑하는 사람을 잃은 날들에', '말씀과 조용히 드릴 몇 마디 · 무료', '사랑하는 사람을 잃었을 때', { hour: '5' }],
     ['07', 'refuge', PSALM_91, 'light', '두려운 밤, 피난처가 되는 말씀', '시편 91편 · 개역한글', '지존자의 은밀한 곳에 거하는 자는', { hour: '5' }],
-    ['08', 'free', MATTHEW_6, 'light', '광고 없음. 체험판 없음. 무료는 계속 무료.', '성경, 새벽 말씀, 매일의 대화가 무료예요', '내일 일을 위하여 염려하지 말라', { hour: '5', scroll: '내일 일을 위하여 염려하지 말라', gap: 'end' }],
+    ['08', 'free', ISAIAH_55, 'light', '광고 없음. 체험판 없음. 무료는 계속 무료.', '성경, 새벽 말씀, 매일의 대화가 무료예요', '목마른', { hour: '5' }],
   ]),
   'chinese-bible zh-CN': shots(S.zhHans, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '诗篇 23 篇 · 每一章逐字呈现', '耶和华是我的牧者', { verse: 'PSA 23:1 CUVS' }],
     ['02', 'chat', '/chat', 'light', '心里有事，用中文聊一聊', '圣经聊天用经文回答 · 每个回答都标有 AI', chatMust('zh-Hans'), { replay: 'zh-Hans', verse: 'PSA 56:3 CUVS' }],
     ['03', 'declaration', '/today/declaration', 'light', '每天一节经文和一句祷告', '和合本（1919 年版，公有领域）', '和合本', { hour: '7' }],
     ['04', 'sleep', PSALM_4, 'light', '安然躺下，安然睡觉', '诗篇第 4 篇 · 睡前读的经文', '我必安然躺下睡觉', { scroll: '我必安然躺下睡觉', gap: 'end' }],
-    ['05', 'plans', '/today/plans', 'light', '七天读经计划，免费', '更长的计划需要方案', '安息的一周'],
+    ['05', 'plans', '/today/plans', 'light', '七天读经计划，免费', '更长的计划需要订阅', '安息的一周'],
     ['06', 'grief', '/grief', 'light', '失去亲人的日子里', '经文和几句安静的话 · 免费', '诗篇 34:18', { verse: 'PSA 34:18 CUVS' }],
     ['07', 'refuge', PSALM_91, 'light', '害怕的夜里，有处可藏', '诗篇第 91 篇 · 和合本', '住在至高者隐密处的'],
-    ['08', 'free', MATTHEW_6, 'light', '没有广告，没有试用期，免费的一直免费', '圣经、今日宣告和每天的聊天都免费', '所以不要为明天忧虑', { scroll: '所以不要为明天忧虑', gap: 'end' }],
+    ['08', 'free', ISAIAH_55, 'light', '没有广告，没有试用期，免费的一直免费', '圣经、今日宣告和每天的聊天都免费', '干渴'],
   ]),
   'chinese-bible zh-TW': shots(S.zhHant, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '詩篇 23 篇 · 每一章逐字呈現', '耶和華是我的牧者', { verse: 'PSA 23:1 CUV' }],
     ['02', 'chat', '/chat', 'light', '心裡有事，用中文聊一聊', '聖經聊天用經文回答 · 每個回答都標有 AI', chatMust('zh-Hant'), { replay: 'zh-Hant', verse: 'PSA 139:1-4 CUV' }],
     ['03', 'declaration', '/today/declaration', 'light', '每天一節經文和一句禱告', '和合本（1919 年版，公有領域）', '和合本', { hour: '7' }],
     ['04', 'sleep', PSALM_4, 'light', '安然躺下，安然睡覺', '詩篇第 4 篇 · 睡前讀的經文', '我必安然躺下睡覺', { scroll: '我必安然躺下睡覺', gap: 'end' }],
-    ['05', 'plans', '/today/plans', 'light', '七天讀經計畫，免費', '更長的計畫需要方案', '安息的一週'],
+    ['05', 'plans', '/today/plans', 'light', '七天讀經計畫，免費', '更長的計畫需要訂閱', '安息的一週'],
     ['06', 'grief', '/grief', 'light', '失去親人的日子裡', '經文和幾句安靜的話 · 免費', '詩篇 34:18', { verse: 'PSA 34:18 CUV' }],
     ['07', 'refuge', PSALM_91, 'light', '害怕的夜裡，有處可藏', '詩篇第 91 篇 · 和合本', '住在至高者隱密處的'],
-    ['08', 'free', MATTHEW_6, 'light', '沒有廣告，沒有試用期，免費的一直免費', '聖經、今日宣告和每天的聊天都免費', '明天自有明天的憂慮', { scroll: '明天自有明天的憂慮', gap: 'end' }],
+    ['08', 'free', ISAIAH_55, 'light', '沒有廣告，沒有試用期，免費的一直免費', '聖經、今日宣告和每天的聊天都免費', '乾渴'],
   ]),
   'whispered-bible en-US': shots(S.plain, [
     ['01', 'night', NIGHT.psalm23, 'dark', 'Scripture, whispered close', 'Word for word from the King James Bible', 'my shepherd', night],
     ['02', 'psalms', '/nights', 'dark', 'A whispered Psalm for each night', 'No ads, ever', 'Psalm 1', { tap: ['Psalm Nights'] }],
     ['03', 'bible', BIBLE_23, 'dark', 'Read along in the King James Bible', 'The whole Bible, free to read', 'my shepherd'],
-    ['04', 'books', '/nights', 'dark', 'Nearly every chapter, read aloud', 'Choose a book, choose a chapter', 'Bible by book', { tap: ['Bible by book'] }],
+    ['04', 'books', '/nights', 'dark', 'Most chapters, read aloud', 'Choose a book, choose a chapter', 'Bible by book', { tap: ['Bible by book'] }],
     ['05', 'psalm-91', NIGHT.psalm91, 'dark', 'Psalm 91, read softly', 'Twelve minutes, with a sleep timer that fades out', 'Psalm 91', night],
     ['06', 'stories', '/nights', 'dark', 'Bible stories, read aloud', 'A new one every day', 'Bible Stories', { tap: ['Bible Stories'] }],
-    ['07', 'plan', '/today/plans', 'dark', 'Thirty nights in the Psalms', 'A psalm before bed each night. With a plan.', 'Thirty nights in the Psalms', { scroll: 'LONGER PLANS', gap: 8 }],
+    ['07', 'plan', '/today/plans', 'dark', 'Thirty nights in the Psalms', 'A psalm before bed each night. With a subscription.', 'Thirty nights in the Psalms', { scroll: 'LONGER PLANS', gap: 8 }],
     ['08', 'free', '/today', 'dark', 'No ads. No trial. Free stays free.', 'Your first night is free, then one a week', 'Open declaration'],
   ]),
 };
+
+const fromPlay = (key, keep, page, locale) => PLAY_CUSTOM[key].filter(s => keep.includes(s.n)).map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), page, locale }));
+// Imagination Nights custom product page, screenshot 2 (store/custom/imagination-nights.md): adults on the Mindset door only.
+const APPLE_CUSTOM = [...shots(S.mindset, [
+  ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { page: 'imagination-nights', locale: 'en-US', wish: 'my son calling to tell me about his new hospital job' }],
+]),
+  // The Korean and Chinese community product pages (store/custom/saebyeok.md, chinese-bible.md): 5 shots each, the
+  // same screens and captions as their Google Play listings, so the whole store/ set comes from one proven run.
+  ...fromPlay('saebyeok ko-KR', ['01', '02', '03', '05', '06'], 'saebyeok', 'ko'),
+  ...fromPlay('chinese-bible zh-CN', ['01', '02', '03', '05', '06'], 'chinese-bible', 'zh-Hans'),
+  ...fromPlay('chinese-bible zh-TW', ['01', '02', '03', '05', '06'], 'chinese-bible', 'zh-Hant'),
+];
 
 // Each Play listing's 1024x500 feature graphic: its name and one line, on the night tile of the app icon. God's Word
 // listings carry the dawn line; the Mindset listing uses still water only (design-every-tongue).
@@ -438,7 +450,7 @@ const log = [], bad = [];
 for (const shot of RUN) {
   const t = I18N[langOf(shot.locale)];
   const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
-  const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes' };
+  const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
   await ctx.addInitScript((entries) => {
     // Every audio element the player starts, so the run can move the night to a minute inside it.
     const play = HTMLMediaElement.prototype.play;
@@ -556,6 +568,36 @@ for (const shot of RUN) {
   await page.waitForTimeout(300);
   // The web preview prefixes the buy button with "Preview ·" (paid.previewJoin); the store build shows the action alone.
   await page.evaluate((re) => { const rx = new RegExp(re); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) n.nodeValue = n.nodeValue.replace(rx, ''); }, PREVIEW_LABEL.source);
+  // Clean edges (frame.mjs): move the screen's scroll area to the nearest position where no line of text or button
+  // is cut by the top or bottom of the frame, then measure every line once more; a cut line fails the run.
+  const geo = await page.evaluate((buttonMax) => {
+    const H = innerHeight;
+    const scrollers = [...document.querySelectorAll('*')].filter(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 2);
+    const sc = scrollers.sort((a, b) => b.clientHeight * b.clientWidth - a.clientHeight * a.clientWidth)[0];
+    if (!sc) return null;
+    sc.setAttribute('data-pbs-frame', '1');
+    const r = sc.getBoundingClientRect(), lines = [];
+    const add = (x) => { if (x.height > 0 && x.width > 0) lines.push([x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop]); };
+    const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const x of rg.getClientRects()) add(x); }
+    for (const e of sc.querySelectorAll('[role=button],button,input,textarea,[role=radio],[role=switch],[role=checkbox]')) { const x = e.getBoundingClientRect(); if (x.height <= buttonMax) add(x); }
+    return { view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines };
+  }, BUTTON_MAX);
+  let framedAt = null;
+  if (geo) {
+    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge);
+    if (framedAt !== null && framedAt !== Math.round(geo.scroll)) { await page.evaluate((y) => { document.querySelector('[data-pbs-frame]').scrollTop = y; }, framedAt); await page.waitForTimeout(600); }
+  }
+  const lineBoxes = await page.evaluate((buttonMax) => {
+    const out = [];
+    const clipOf = (el) => { let t = -Infinity, b = Infinity; for (let p = el; p && p !== document.documentElement; p = p.parentElement) { if (getComputedStyle(p).overflowY !== 'visible') { const r = p.getBoundingClientRect(); t = Math.max(t, r.top); b = Math.min(b, r.bottom); } } return [t, b]; };
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim() || !n.parentElement) continue; const [clipTop, clipBottom] = clipOf(n.parentElement); const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const x of rg.getClientRects()) if (x.height > 0 && x.width > 0) out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, text: n.nodeValue.trim().slice(0, 60) }); }
+    for (const e of document.querySelectorAll('[role=button],button,input,textarea,[role=radio],[role=switch],[role=checkbox]')) { const x = e.getBoundingClientRect(); if (x.height > 0 && x.height <= buttonMax) { const [clipTop, clipBottom] = clipOf(e.parentElement ?? e); out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, text: `[control] ${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 50)}` }); } }
+    return out;
+  }, BUTTON_MAX);
+  const cut = cutAtEdges(lineBoxes, 800);
   const png = await page.screenshot({ fullPage: false });
   writeFileSync(join(OUT, 'raw', `${shot.id}.png`), png);
   const text = await page.evaluate(() => document.body.innerText);
@@ -569,7 +611,8 @@ for (const shot of RUN) {
   const playBad = shot.playAt && position !== 'not started' && !(position ?? []).some(p => p >= shot.playAt - 5) ? `night not moved to ${shot.playAt}s (${JSON.stringify(position)})` : null;
   const english = /^(?:ko|zh)/.test(shot.locale) ? onScreen.replace(/Peace Be Still|\bAI\b/g, '').match(/[A-Za-z]{2,}(?:[ '’-]+[A-Za-z]+)*/)?.[0] : null;
   const notReady = english ? `English on a ${shot.locale} screen: ${english}` : BAD.test(onScreen) ? onScreen.match(BAD)?.[0] : PLAY && NOT_ON_ANDROID.test(`${onScreen}\n${shot.caption}\n${shot.sub}`) ? `${`${onScreen}\n${shot.caption}\n${shot.sub}`.match(NOT_ON_ANDROID)?.[0]} (not on Android)` : chatBad ?? playBad;
-  if (missing || notReady || errors.length) bad.push({ id: shot.id, missing, notReady, errors });
+  const cutBad = cut.length ? `cut at the ${cut[0].edge} edge: "${cut[0].text}" (${cut[0].top}..${cut[0].bottom})` : null;
+  if (missing || notReady || cutBad || errors.length) bad.push({ id: shot.id, missing, notReady: notReady ?? cutBad, cut, errors });
   await ctx.close();
   for (const { dir, size, L: Lx } of shot.dirs) {
     mkdirSync(dir, { recursive: true });
@@ -583,9 +626,9 @@ for (const shot of RUN) {
     await fp.screenshot({ path: join(dir, `${shot.n}-${shot.key}.png`), fullPage: false });
     await fctx.close();
   }
-  log.push({ id: shot.id, ...(PLAY ? { play: shot.play, locale: shot.locale } : {}), url: BASE + shot.route, finalUrl: page.url(), caption: shot.caption, sub: shot.sub, ...(shot.verse ? { verse: shot.verse } : {}), errors, text: text.slice(0, 900), onScreen: onScreen.slice(0, 1500),
+  log.push({ id: shot.id, ...(PLAY ? { play: shot.play, locale: shot.locale } : {}), url: BASE + shot.route, finalUrl: page.url(), framedAt, cut, caption: shot.caption, sub: shot.sub, ...(shot.verse ? { verse: shot.verse } : {}), errors, text: text.slice(0, 900), onScreen: onScreen.slice(0, 1500),
     ...(shot.chat || shot.replay ? { question: shot.chat ?? CHAT[shot.replay].request.messages[0].text, answer, ...(recorded || shot.replay ? { replayed: true } : {}) } : {}), ...(shot.playAt ? { position } : {}) });
-  console.log('shot', shot.id, missing ? `MISSING "${missing}"` : notReady ? `NOT READY "${notReady}"` : errors.length ? `errors ${errors.length}: ${errors[0]}` : 'clean');
+  console.log('shot', shot.id, missing ? `MISSING "${missing}"` : notReady ? `NOT READY "${notReady}"` : cutBad ? `CUT ${cutBad}` : errors.length ? `errors ${errors.length}: ${errors[0]}` : 'clean');
 }
 const art = [];
 if (PLAY && !ONLY) {

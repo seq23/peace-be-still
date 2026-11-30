@@ -47,9 +47,19 @@ sizes, the word rules for every headline and sub line, and checks that each chat
 |---|---|---|---|
 | App Store | default page | en-US, es-MX, ko, zh-Hans, zh-Hant | 10 each, at 6.9" and 6.5" (iPad: `supportsTablet` is off) |
 | App Store | Imagination Nights custom page | en-US | "Write your own night" (slot 2, recaptured) |
-| App Store | 새벽기도 and 和合本 custom pages | ko; zh-Hans, zh-Hant | unchanged (5 each, #169) |
+| App Store | 새벽기도 and 和合本 custom pages | ko; zh-Hans, zh-Hant | 5 each, the Play listing's screens (captured with the rest) |
 | Google Play | main listing | en-US, es-US, ko-KR, zh-CN, zh-TW | 8 phone each + feature graphic |
 | Google Play | 10 custom listings (incl. 새벽기도 and 和合本圣经) | 13 listing languages | 8 phone each + feature graphic |
+
+## From the run to store/ (PR #191 review, 30 Nov 2026)
+- **Only one green run's bytes go in.** A full run's `proof` job bundles every picture with its sha256
+  (`store-shots-store`, `store-shots-proof`); `node scripts/store-shots/take.mjs <run id>` replaces every captured file in
+  store/ with that bundle and copies `store/shots-proof.json`. Never copy, re-make or edit a picture by hand.
+- **ci.yml `store-proof`** fails when any committed picture or shots.json differs from the proof, and (on a PR touching
+  them or the capture) when the run is not green, not on the proof's commit, or the capture changed after it.
+- **Clean edges:** every shot is moved to the nearest scroll position where no text line or button is cut by the frame,
+  and a cut line fails the run (`scripts/store-shots/frame.mjs`). The Korean and Chinese closing "free" shot is Isaiah 55
+  from the chapter's top ("without money and without price"), as is Morning Word's.
 
 ## How each store gets them
 - **Google Play main listing:** an edit through the Play Developer API (the `play-release.mjs` pattern in keepmyproof,

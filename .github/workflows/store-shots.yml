@@ -1,7 +1,9 @@
 # Store screenshots (scripts/store-shots/shots.mjs; storyboard docs/store-shots.md): the full App Store and Google Play
 # set, captured from a main web preview on GitHub's runners, never on the 8 GB Mac. Three jobs on three runners (each
 # chat shot makes a fresh install, and the Worker allows 20 installs a day per network). The pictures come back as
-# artifacts; a person judges them and copies them into store/ in a PR. Nothing here uploads to App Store Connect or Play.
+# artifacts; the `proof` job bundles a full run's pictures with every file's sha256 (store-shots-store, store-shots-proof),
+# and only `node scripts/store-shots/take.mjs <run id>` copies them into store/ (ci.yml's store-proof job checks the
+# bytes against this run). Nothing here uploads to App Store Connect or Play.
 name: Store screenshots
 on:
   workflow_dispatch:
@@ -51,4 +53,33 @@ jobs:
         with:
           name: store-shots-${{ matrix.mode }}
           path: ${{ runner.temp }}/out
+          if-no-files-found: error
+  # A full run (not --only) that passed on every runner: its pictures laid out as repo paths, and the proof of them.
+  proof:
+    needs: shots
+    if: ${{ !inputs.only }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: store-shots-*
+          path: ${{ runner.temp }}/art
+      - run: node scripts/store-shots/take.mjs bundle "$RUNNER_TEMP/art" "$RUNNER_TEMP/bundle" "$GITHUB_RUN_ID" "$SHA"
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-shots-proof
+          path: ${{ runner.temp }}/bundle/shots-proof.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-shots-store
+          path: ${{ runner.temp }}/bundle
           if-no-files-found: error

@@ -14,7 +14,7 @@ One verse. One thing to say out loud.
 
 Morning Word starts the day with one verse from the King James Bible, one declaration to say out loud and a short prayer. Mark it as said, or make a card to share. One gentle reminder a day at most, if you want it, and you can turn it off.
 
-Free, and it stays free: the whole Bible to read, and nearly every chapter read aloud. Today's story. One chat a day, up to 5 messages (ages 13 to 17: one AI answer a day). Your first sleep night, then one a week. A word for each morning, a journal and saved verses.
+Free, and it stays free: the whole Bible to read, and most chapters read aloud. Today's story. One chat a day, up to 5 messages (ages 13 to 17: one AI answer a day). Your first sleep night, then one a week. A word for each morning, a journal and saved verses.
 
 A paid plan adds declaration topics, unlimited Bible chat, chat that remembers what you are carrying, a session every night, every past story, longer plans and offline listening. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
 

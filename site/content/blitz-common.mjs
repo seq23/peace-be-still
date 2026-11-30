@@ -16,7 +16,7 @@ export const KJV_SRC = ["King James Version, eBible.org", "https://ebible.org/fi
 export const PICK_EN = (lead) => `<p><strong>${lead}</strong></p>
 <ul>
 <li>No trial and no weekly plan: $7.99 a month or $39.99 a year in the US, the price shown before you tap.</li>
-<li>A free version that stays free: the whole King James Bible to read, and nearly every chapter read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night and then one a week, and a daily declaration.</li>
+<li>A free version that stays free: the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night and then one a week, and a daily declaration.</li>
 <li>No ads, ever.</li>
 <li>Every verse pasted word for word from a stored King James Version (Reina-Valera 1909 in Spanish). The AI never writes a verse.</li>
 <li>Hush Harbor · Black Bible Chat &amp; Stories, in a Black church voice, and Mi Refugio in Spanish, both at launch.</li>

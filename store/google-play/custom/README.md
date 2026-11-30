@@ -12,10 +12,9 @@ no country targeting. Contact details, privacy policy and category are shared wi
 - `icon-512.png`: the app icon at 512x512 with alpha (the same on every listing).
 - `shots.json`: every screen's text on screen, from the run that made the pictures.
 
-Made by `PW_DIR=<dir with playwright-core> node scripts/store-shots/shots.mjs <main web preview url> <out> --play`,
-then copied here without `raw/`. A listing added later is shot alone, without re-shooting the others:
-`... --play --only=<page>[,<page>] --merge=store/google-play/custom/shots.json` (the record keeps every other entry;
-the same flags work for the App Store custom pages in store/app-store/custom with store/app-store/shots.json).
+Made by `.github/workflows/store-shots.yml` (scripts/store-shots/shots.mjs) on GitHub's runners and copied here only by
+`node scripts/store-shots/take.mjs <run id>`, exactly that green run's files (`store/shots-proof.json`; ci.yml `store-proof`).
+A re-shoot is a full run, never a few files swapped by hand.
 
 The Korean (saebyeok) and Chinese (chinese-bible) listings go live with 1.0.1, the build with those screens: saved as
 drafts in Play Console (Managed publishing on) and published the day 1.0.1 is live on Google Play. app/test/releaseGate.unit.ts checks the text, the pictures and the record.
