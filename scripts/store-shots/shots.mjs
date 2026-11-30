@@ -202,7 +202,7 @@ const PLAY_CUSTOM = {
     ['05', 'chat', '/chat', 'light', 'Habla de lo que sientes, a cualquier hora', 'El chat bíblico responde con la Escritura. Cada respuesta va marcada como IA.', ASK.griefEs, { chat: ASK.griefEs }],
     ['06', 'plan', '/today/plans', 'light', 'Treinta días para una temporada difícil', 'Lamentos, Job, Rut y las promesas que los sostuvieron. Con un plan.', 'Cuando la carga pesa', { scroll: 'Cuando la carga pesa', gap: 'end' }],
     ['07', 'night', NIGHT.psalm23es, 'dark', 'Duérmete con el Salmo 23, susurrado', 'Palabra por palabra de la Reina-Valera 1909', 'JEHOVÁ es mi pastor', night],
-    ['08', 'today', '/today', 'light', 'Encuéntralo cualquier día, desde Hoy', 'Gratis y sin anuncios', 'Para cuando has perdido a alguien', { scroll: 'Más para hoy', gap: 'end' }],
+    ['08', 'today', '/today', 'light', 'Encuéntralo cualquier día, desde Hoy', 'Gratis y sin anuncios', 'has perdido a alguien', { scroll: 'Más para hoy', gap: 'end' }],
   ]),
   'hush-harbor en-US': shots(S.hush, [
     ['01', 'story', '/today/story', 'light', 'A new Bible story every day', 'Told in a Black church voice, with call and response', 'Retold with AI help'],
@@ -345,7 +345,8 @@ const FEATURE_MAIN = {
 };
 
 // Words a Play shot must never show: Apple's billing and account words, and the recording Android cannot make.
-const NOT_ON_ANDROID = /\bApple\b|App Store|iPhone|Restore Purchases|Restaurar compras|Ask to Buy|My voice|Mi voz/;
+// "My voice" / "Mi voz" is the iPhone-only recording choice, a label on its own line; Psalm 5:3 ("My voice shalt thou hear") in a chat answer is Scripture, not that label.
+const NOT_ON_ANDROID = /\bApple\b|App Store|iPhone|Restore Purchases|Restaurar compras|Ask to Buy|^\s*(?:My voice|Mi voz)\s*$/m;
 const PREVIEW_LABEL = /^(Preview|Vista previa|미리보기|预览|預覽) · /;
 // TEST is the preview's own label (the TEST recording), matched as a whole word so "Testament" is not one.
 const BAD = /could not be loaded|no se pudo cargar|not available here|no está disponible|\bTEST\b|\(preview\)|\(vista previa\)/i;
