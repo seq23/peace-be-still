@@ -1,0 +1,3154 @@
+{
+ "kind": "moment",
+ "journey": "moments",
+ "door": "gods-word",
+ "lang": "es",
+ "ai_label": "label.ai_written_checked",
+ "items": [
+  {
+   "moment": "anxious",
+   "id": "ax-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PHI 4:6",
+   "label": "Filipenses 4:6",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 6,
+     "text": "Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias."
+    }
+   ],
+   "declaration": "Mi mente se adelanta a todo. Me detengo, le digo a Dios cada preocupación por su nombre, y le doy gracias por lo que ya ha cargado.",
+   "words": 48,
+   "est_seconds": 23,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la oración en primera persona de quien escucha junto a un versículo de la RV1909 guardada, nunca Dios hablando; la preocupación se entrega por nombre (Fil 4:6, 1 Pe 5:7) y el miedo se permite (Sal 56:3); ninguna promesa de que la ansiedad se acaba."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente: 'se me va', 'sin vergüenza'; sin jerga de iglesia; sin género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "anxious",
+   "id": "ax-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "1PE 5:7",
+   "label": "1 Pedro 5:7",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 7,
+     "text": "Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros."
+    }
+   ],
+   "declaration": "Le entrego esta carga, la que vuelvo a levantar una y otra vez. Él cuida de mí, aun en esto.",
+   "words": 32,
+   "est_seconds": 16,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la oración en primera persona de quien escucha junto a un versículo de la RV1909 guardada, nunca Dios hablando; la preocupación se entrega por nombre (Fil 4:6, 1 Pe 5:7) y el miedo se permite (Sal 56:3); ninguna promesa de que la ansiedad se acaba."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente: 'se me va', 'sin vergüenza'; sin jerga de iglesia; sin género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "anxious",
+   "id": "ax-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "PSA 94:19",
+   "label": "Salmos 94:19",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 19,
+     "text": "En la multitud de mis pensamientos dentro de mí, tus consolaciones alegraban mi alma."
+    }
+   ],
+   "declaration": "Esta noche tengo muchos pensamientos. En medio de ellos, dejo que su consuelo me encuentre.",
+   "words": 29,
+   "est_seconds": 14,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 14 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la oración en primera persona de quien escucha junto a un versículo de la RV1909 guardada, nunca Dios hablando; la preocupación se entrega por nombre (Fil 4:6, 1 Pe 5:7) y el miedo se permite (Sal 56:3); ninguna promesa de que la ansiedad se acaba."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente: 'se me va', 'sin vergüenza'; sin jerga de iglesia; sin género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "anxious",
+   "id": "ax-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "PSA 56:3",
+   "label": "Salmos 56:3",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 3,
+     "text": "En el día que temo, yo en ti confío."
+    }
+   ],
+   "declaration": "Tengo miedo, y lo puedo decir sin vergüenza. Aun con miedo, esta noche puedo confiar en Él.",
+   "words": 26,
+   "est_seconds": 13,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 13 s outside 15-25 s",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la oración en primera persona de quien escucha junto a un versículo de la RV1909 guardada, nunca Dios hablando; la preocupación se entrega por nombre (Fil 4:6, 1 Pe 5:7) y el miedo se permite (Sal 56:3); ninguna promesa de que la ansiedad se acaba."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente: 'se me va', 'sin vergüenza'; sin jerga de iglesia; sin género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "anxious",
+   "id": "ax-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "ISA 26:3",
+   "label": "Isaías 26:3",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 3,
+     "text": "Tú le guardarás en completa paz, cuyo pensamiento en ti persevera; porque en ti se ha confiado."
+    }
+   ],
+   "declaration": "Vuelvo mi mente a Él, con calma, cada vez que se me va.",
+   "words": 30,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la oración en primera persona de quien escucha junto a un versículo de la RV1909 guardada, nunca Dios hablando; la preocupación se entrega por nombre (Fil 4:6, 1 Pe 5:7) y el miedo se permite (Sal 56:3); ninguna promesa de que la ansiedad se acaba."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente: 'se me va', 'sin vergüenza'; sin jerga de iglesia; sin género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "anxious",
+   "id": "ax-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "MAT 6:34",
+   "label": "Mateo 6:34",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 34,
+     "text": "Así que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán."
+    }
+   ],
+   "declaration": "Mañana todavía no llega. Solo tengo que vivir esta hora, y Él está en ella conmigo.",
+   "words": 39,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la oración en primera persona de quien escucha junto a un versículo de la RV1909 guardada, nunca Dios hablando; la preocupación se entrega por nombre (Fil 4:6, 1 Pe 5:7) y el miedo se permite (Sal 56:3); ninguna promesa de que la ansiedad se acaba."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente: 'se me va', 'sin vergüenza'; sin jerga de iglesia; sin género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "family",
+   "id": "fm-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "EPH 4:2",
+   "label": "Efesios 4:2",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 2,
+     "text": "Con toda humildad y mansedumbre, con paciencia soportando los unos á los otros en amor;"
+    }
+   ],
+   "declaration": "Ahora mismo las cosas están difíciles en casa. Le pido a Dios paciencia con los que amo, y conmigo.",
+   "words": 34,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Paciencia, palabras suaves y paz (Ef 4:2, Pr 15:1, Stg 1:19, Ro 12:18) con el 'si se puede hacer' de Ro 12:18: 'La paz nunca me pide quedarme donde no estoy a salvo'; 1 Co 13:7 se dejó fuera a propósito."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Casa' incluye pareja, hijos, padres; nadie es señalado como culpable; 'a salvo' no marca género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "family",
+   "id": "fm-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "PRO 15:1",
+   "label": "Proverbios 15:1",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 1,
+     "text": "La blanda respuesta quita la ira: mas la palabra áspera hace subir el furor."
+    }
+   ],
+   "declaration": "Cuando quiero responder con dureza, pido una palabra más suave. Puedo decir la verdad con ternura.",
+   "words": 30,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Paciencia, palabras suaves y paz (Ef 4:2, Pr 15:1, Stg 1:19, Ro 12:18) con el 'si se puede hacer' de Ro 12:18: 'La paz nunca me pide quedarme donde no estoy a salvo'; 1 Co 13:7 se dejó fuera a propósito."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Casa' incluye pareja, hijos, padres; nadie es señalado como culpable; 'a salvo' no marca género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "family",
+   "id": "fm-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "JAM 1:19",
+   "label": "Santiago 1:19",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 19,
+     "text": "Por esto, mis amados hermanos, todo hombre sea pronto para oir, tardío para hablar, tardío para airarse:"
+    }
+   ],
+   "declaration": "Esta noche quiero escuchar primero. Le pido a Dios que calme mis palabras y mi enojo.",
+   "words": 33,
+   "est_seconds": 16,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Paciencia, palabras suaves y paz (Ef 4:2, Pr 15:1, Stg 1:19, Ro 12:18) con el 'si se puede hacer' de Ro 12:18: 'La paz nunca me pide quedarme donde no estoy a salvo'; 1 Co 13:7 se dejó fuera a propósito."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Casa' incluye pareja, hijos, padres; nadie es señalado como culpable; 'a salvo' no marca género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "family",
+   "id": "fm-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "ROM 12:18",
+   "label": "Romanos 12:18",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 18,
+     "text": "Si se puede hacer, cuanto está en vosotros, tened paz con todos los hombres."
+    }
+   ],
+   "declaration": "Hago mi parte para tener paz. La paz nunca me pide quedarme donde no estoy a salvo.",
+   "words": 31,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Paciencia, palabras suaves y paz (Ef 4:2, Pr 15:1, Stg 1:19, Ro 12:18) con el 'si se puede hacer' de Ro 12:18: 'La paz nunca me pide quedarme donde no estoy a salvo'; 1 Co 13:7 se dejó fuera a propósito."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Casa' incluye pareja, hijos, padres; nadie es señalado como culpable; 'a salvo' no marca género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "family",
+   "id": "fm-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PSA 147:3",
+   "label": "Salmos 147:3",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 3,
+     "text": "El sana á los quebrantados de corazón, y liga sus heridas."
+    }
+   ],
+   "declaration": "Nuestra casa tiene heridas. Le llevo cada una a Dios, el que venda a los quebrantados.",
+   "words": 27,
+   "est_seconds": 13,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 13 s outside 15-25 s",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Paciencia, palabras suaves y paz (Ef 4:2, Pr 15:1, Stg 1:19, Ro 12:18) con el 'si se puede hacer' de Ro 12:18: 'La paz nunca me pide quedarme donde no estoy a salvo'; 1 Co 13:7 se dejó fuera a propósito."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Casa' incluye pareja, hijos, padres; nadie es señalado como culpable; 'a salvo' no marca género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "forgive",
+   "id": "fg-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "EPH 4:32",
+   "label": "Efesios 4:32",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 32,
+     "text": "Antes sed los unos con los otros benignos, misericordiosos, perdonándoos los unos á los otros, como también Dios os perdonó en Cristo."
+    }
+   ],
+   "declaration": "Alguien me hirió. Le pido a Dios un corazón tierno, aun hacia esa persona, porque Él me ha perdonado.",
+   "words": 41,
+   "est_seconds": 20,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Perdonar como soltar delante de Dios porque fuimos perdonados (Ef 4:32, Col 3:13, Mt 6:12, Mr 11:25, Sal 103:12); 'Perdonar no es decir que estuvo bien' nunca excusa el daño ni exige volver a confiar."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Esa persona' no marca género; permite perdonar otra vez mañana; sin presión para reconciliarse."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "forgive",
+   "id": "fg-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "COL 3:13",
+   "label": "Colosenses 3:13",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 13,
+     "text": "Sufriéndoos los unos á los otros, y perdonándoos los unos á los otros si alguno tuviere queja del otro: de la manera que Cristo os perdonó, así también hacedlo vosotros."
+    }
+   ],
+   "declaration": "Perdonar no es decir que estuvo bien. Es dejar que Dios cargue lo que yo ya no puedo.",
+   "words": 48,
+   "est_seconds": 23,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Perdonar como soltar delante de Dios porque fuimos perdonados (Ef 4:32, Col 3:13, Mt 6:12, Mr 11:25, Sal 103:12); 'Perdonar no es decir que estuvo bien' nunca excusa el daño ni exige volver a confiar."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Esa persona' no marca género; permite perdonar otra vez mañana; sin presión para reconciliarse."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "forgive",
+   "id": "fg-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "MAT 6:12",
+   "label": "Mateo 6:12",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 12,
+     "text": "Y perdónanos nuestras deudas, como también nosotros perdonamos á nuestros deudores."
+    }
+   ],
+   "declaration": "Esta noche lo oro despacio, y nombro a quien todavía no suelto.",
+   "words": 23,
+   "est_seconds": 12,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 12 s outside 15-25 s",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Perdonar como soltar delante de Dios porque fuimos perdonados (Ef 4:32, Col 3:13, Mt 6:12, Mr 11:25, Sal 103:12); 'Perdonar no es decir que estuvo bien' nunca excusa el daño ni exige volver a confiar."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Esa persona' no marca género; permite perdonar otra vez mañana; sin presión para reconciliarse."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "forgive",
+   "id": "fg-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "MAR 11:25",
+   "label": "Marcos 11:25",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 25,
+     "text": "Y cuando estuviereis orando, perdonad, si tenéis algo contra alguno, para que vuestro Padre que está en los cielos os perdone también á vosotros vuestras ofensas."
+    }
+   ],
+   "declaration": "Mientras oro, suelto lo que tengo contra esa persona. Si mañana vuelve, lo suelto otra vez.",
+   "words": 42,
+   "est_seconds": 20,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Perdonar como soltar delante de Dios porque fuimos perdonados (Ef 4:32, Col 3:13, Mt 6:12, Mr 11:25, Sal 103:12); 'Perdonar no es decir que estuvo bien' nunca excusa el daño ni exige volver a confiar."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Esa persona' no marca género; permite perdonar otra vez mañana; sin presión para reconciliarse."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "forgive",
+   "id": "fg-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PSA 103:12",
+   "label": "Salmos 103:12",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 12,
+     "text": "Cuanto está lejos el oriente del occidente, hizo alejar de nosotros nuestras rebeliones."
+    }
+   ],
+   "declaration": "Dios alejó mis faltas de mí. Le pido que esa misma misericordia pase por mí hacia otros.",
+   "words": 30,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Perdonar como soltar delante de Dios porque fuimos perdonados (Ef 4:32, Col 3:13, Mt 6:12, Mr 11:25, Sal 103:12); 'Perdonar no es decir que estuvo bien' nunca excusa el daño ni exige volver a confiar."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Esa persona' no marca género; permite perdonar otra vez mañana; sin presión para reconciliarse."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PSA 34:18",
+   "label": "Salmos 34:18",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 18,
+     "text": "Cercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu."
+    }
+   ],
+   "declaration": "Hoy tengo el corazón partido, y no se lo escondo a Dios. Él se acerca a los quebrantados, y yo lo dejo acercarse a mí.",
+   "words": 40,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la respuesta en primera persona de quien escucha a un versículo de la RV1909 guardada, nunca Dios hablando; permiso para el duelo (Mat 5:4, Ecl 3:4, Juan 11:35) y no un llamado a ser fuerte; Apocalipsis 21:4 repite la esperanza de la Escritura, nunca una afirmación sobre dónde está quien murió; sin razones para una muerte, sin plazos, sin resultados prometidos."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente (no traducido): 'corazón partido', 'tal cual', 'a solas', 'apurarme'; 'la persona que extraño' y 'quien perdí' no suponen quién murió ni el género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "JOH 11:35",
+   "label": "Juan 11:35",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 35,
+     "text": "Y lloró Jesús."
+    }
+   ],
+   "declaration": "Jesús lloró por su amigo Lázaro, aun sabiendo lo que iba a hacer. Llorar no es falta de fe. Yo puedo llorar, y Él me entiende.",
+   "words": 29,
+   "est_seconds": 14,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 14 s outside 15-25 s",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la respuesta en primera persona de quien escucha a un versículo de la RV1909 guardada, nunca Dios hablando; permiso para el duelo (Mat 5:4, Ecl 3:4, Juan 11:35) y no un llamado a ser fuerte; Apocalipsis 21:4 repite la esperanza de la Escritura, nunca una afirmación sobre dónde está quien murió; sin razones para una muerte, sin plazos, sin resultados prometidos."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente (no traducido): 'corazón partido', 'tal cual', 'a solas', 'apurarme'; 'la persona que extraño' y 'quien perdí' no suponen quién murió ni el género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "MAT 5:4",
+   "label": "Mateo 5:4",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 4,
+     "text": "Bienaventurados los que lloran: porque ellos recibirán consolación."
+    }
+   ],
+   "declaration": "Me doy permiso para estar de luto. No tengo que apurarme, ni darle explicaciones a nadie.",
+   "words": 24,
+   "est_seconds": 12,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 12 s outside 15-25 s",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la respuesta en primera persona de quien escucha a un versículo de la RV1909 guardada, nunca Dios hablando; permiso para el duelo (Mat 5:4, Ecl 3:4, Juan 11:35) y no un llamado a ser fuerte; Apocalipsis 21:4 repite la esperanza de la Escritura, nunca una afirmación sobre dónde está quien murió; sin razones para una muerte, sin plazos, sin resultados prometidos."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente (no traducido): 'corazón partido', 'tal cual', 'a solas', 'apurarme'; 'la persona que extraño' y 'quien perdí' no suponen quién murió ni el género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "PSA 56:8",
+   "label": "Salmos 56:8",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 8,
+     "text": "Mis huídas has tú contado: pon mis lágrimas en tu redoma: ¿no están ellas en tu libro?"
+    }
+   ],
+   "declaration": "Ninguna de mis lágrimas se pierde. Dios las ve todas, y conoce el nombre de la persona que extraño.",
+   "words": 36,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la respuesta en primera persona de quien escucha a un versículo de la RV1909 guardada, nunca Dios hablando; permiso para el duelo (Mat 5:4, Ecl 3:4, Juan 11:35) y no un llamado a ser fuerte; Apocalipsis 21:4 repite la esperanza de la Escritura, nunca una afirmación sobre dónde está quien murió; sin razones para una muerte, sin plazos, sin resultados prometidos."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente (no traducido): 'corazón partido', 'tal cual', 'a solas', 'apurarme'; 'la persona que extraño' y 'quien perdí' no suponen quién murió ni el género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "ECC 3:4",
+   "label": "Eclesiastés 3:4",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 4,
+     "text": "Tiempo de llorar, y tiempo de reir; tiempo de endechar, y tiempo de bailar;"
+    }
+   ],
+   "declaration": "Este es mi tiempo de llorar. Lo dejo ser lo que es, sin fingir y sin apurarme.",
+   "words": 31,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la respuesta en primera persona de quien escucha a un versículo de la RV1909 guardada, nunca Dios hablando; permiso para el duelo (Mat 5:4, Ecl 3:4, Juan 11:35) y no un llamado a ser fuerte; Apocalipsis 21:4 repite la esperanza de la Escritura, nunca una afirmación sobre dónde está quien murió; sin razones para una muerte, sin plazos, sin resultados prometidos."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente (no traducido): 'corazón partido', 'tal cual', 'a solas', 'apurarme'; 'la persona que extraño' y 'quien perdí' no suponen quién murió ni el género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "PSA 31:9",
+   "label": "Salmos 31:9",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 9,
+     "text": "Ten misericordia de mí, oh Jehová, que estoy en angustia: hanse consumido de pesar mis ojos, mi alma, y mis entrañas."
+    }
+   ],
+   "declaration": "Hay días en que el dolor me pesa en todo el cuerpo. A Dios le puedo decir cuánto pesa, tal cual.",
+   "words": 42,
+   "est_seconds": 20,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la respuesta en primera persona de quien escucha a un versículo de la RV1909 guardada, nunca Dios hablando; permiso para el duelo (Mat 5:4, Ecl 3:4, Juan 11:35) y no un llamado a ser fuerte; Apocalipsis 21:4 repite la esperanza de la Escritura, nunca una afirmación sobre dónde está quien murió; sin razones para una muerte, sin plazos, sin resultados prometidos."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente (no traducido): 'corazón partido', 'tal cual', 'a solas', 'apurarme'; 'la persona que extraño' y 'quien perdí' no suponen quién murió ni el género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-007",
+   "day": 7,
+   "speaker": "narrator",
+   "ref": "PSA 23:4",
+   "label": "Salmos 23:4",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 4,
+     "text": "Aunque ande en valle de sombra de muerte, no temeré mal alguno; porque tú estarás conmigo: tu vara y tu cayado me infundirán aliento."
+    }
+   ],
+   "declaration": "Voy por un valle que yo no escogí. Pero no lo camino a solas.",
+   "words": 38,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la respuesta en primera persona de quien escucha a un versículo de la RV1909 guardada, nunca Dios hablando; permiso para el duelo (Mat 5:4, Ecl 3:4, Juan 11:35) y no un llamado a ser fuerte; Apocalipsis 21:4 repite la esperanza de la Escritura, nunca una afirmación sobre dónde está quien murió; sin razones para una muerte, sin plazos, sin resultados prometidos."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente (no traducido): 'corazón partido', 'tal cual', 'a solas', 'apurarme'; 'la persona que extraño' y 'quien perdí' no suponen quién murió ni el género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-008",
+   "day": 8,
+   "speaker": "narrator",
+   "ref": "ISA 43:2",
+   "label": "Isaías 43:2",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 2,
+     "text": "Cuando pasares por las aguas, yo seré contigo; y por los ríos, no te anegarán. Cuando pasares por el fuego, no te quemarás, ni la llama arderá en ti."
+    }
+   ],
+   "declaration": "Ahora mismo las aguas se sienten hondas. El Señor no me deja cruzarlas a solas.",
+   "words": 44,
+   "est_seconds": 21,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la respuesta en primera persona de quien escucha a un versículo de la RV1909 guardada, nunca Dios hablando; permiso para el duelo (Mat 5:4, Ecl 3:4, Juan 11:35) y no un llamado a ser fuerte; Apocalipsis 21:4 repite la esperanza de la Escritura, nunca una afirmación sobre dónde está quien murió; sin razones para una muerte, sin plazos, sin resultados prometidos."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente (no traducido): 'corazón partido', 'tal cual', 'a solas', 'apurarme'; 'la persona que extraño' y 'quien perdí' no suponen quién murió ni el género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-009",
+   "day": 9,
+   "speaker": "narrator",
+   "ref": "2CO 1:3",
+   "label": "2 Corintios 1:3",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 3,
+     "text": "Bendito sea el Dios y Padre del Señor Jesucristo, el Padre de misericordias, y el Dios de toda consolación,"
+    }
+   ],
+   "declaration": "Necesito un consuelo que yo no me puedo dar. Ahora se lo pido al Dios de toda consolación, y dejo que me ayuden los que me quieren.",
+   "words": 46,
+   "est_seconds": 22,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la respuesta en primera persona de quien escucha a un versículo de la RV1909 guardada, nunca Dios hablando; permiso para el duelo (Mat 5:4, Ecl 3:4, Juan 11:35) y no un llamado a ser fuerte; Apocalipsis 21:4 repite la esperanza de la Escritura, nunca una afirmación sobre dónde está quien murió; sin razones para una muerte, sin plazos, sin resultados prometidos."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente (no traducido): 'corazón partido', 'tal cual', 'a solas', 'apurarme'; 'la persona que extraño' y 'quien perdí' no suponen quién murió ni el género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-010",
+   "day": 10,
+   "speaker": "narrator",
+   "ref": "REV 21:4",
+   "label": "Apocalipsis 21:4",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 4,
+     "text": "Y limpiará Dios toda lágrima de los ojos de ellos; y la muerte no será más; y no habrá más llanto, ni clamor, ni dolor: porque las primeras cosas son pasadas."
+    }
+   ],
+   "declaration": "Un día Dios va a secar toda lágrima. Por ahora dejo que corran las mías, y sigo amando a quien perdí.",
+   "words": 52,
+   "est_seconds": 25,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "note: not in the first person",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Cada línea es la respuesta en primera persona de quien escucha a un versículo de la RV1909 guardada, nunca Dios hablando; permiso para el duelo (Mat 5:4, Ecl 3:4, Juan 11:35) y no un llamado a ser fuerte; Apocalipsis 21:4 repite la esperanza de la Escritura, nunca una afirmación sobre dónde está quien murió; sin razones para una muerte, sin plazos, sin resultados prometidos."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Español de América Latina escrito directamente (no traducido): 'corazón partido', 'tal cual', 'a solas', 'apurarme'; 'la persona que extraño' y 'quien perdí' no suponen quién murió ni el género de quien habla."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "lonely",
+   "id": "ln-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PSA 25:16",
+   "label": "Salmos 25:16",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 16,
+     "text": "Mírame, y ten misericordia de mí; porque estoy solo y afligido."
+    }
+   ],
+   "declaration": "Esta noche me siento a solas, y no tengo que fingir lo contrario. Le pido a Dios que se vuelva hacia mí.",
+   "words": 33,
+   "est_seconds": 16,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La cercanía de Dios (Sal 139:7, Jn 14:18, Mt 28:20) sin negar el sentimiento (Sal 25:16); pedir una amistad es oración, no promesa."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Sientes soledad' y 'a solas' no marcan género; cálido y sencillo."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "lonely",
+   "id": "ln-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "PSA 27:10",
+   "label": "Salmos 27:10",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 10,
+     "text": "Aunque mi padre y mi madre me dejaran, Jehová con todo me recogerá."
+    }
+   ],
+   "declaration": "Aunque los más cercanos a mí no estén, el Señor me recoge.",
+   "words": 25,
+   "est_seconds": 13,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 13 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La cercanía de Dios (Sal 139:7, Jn 14:18, Mt 28:20) sin negar el sentimiento (Sal 25:16); pedir una amistad es oración, no promesa."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Sientes soledad' y 'a solas' no marcan género; cálido y sencillo."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "lonely",
+   "id": "ln-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "PSA 139:7",
+   "label": "Salmos 139:7",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 7,
+     "text": "¿Adónde me iré de tu espíritu? ¿y adónde huiré de tu presencia?"
+    }
+   ],
+   "declaration": "No hay cuarto donde yo esté y Él no. Él está aquí, en este.",
+   "words": 26,
+   "est_seconds": 13,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 13 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La cercanía de Dios (Sal 139:7, Jn 14:18, Mt 28:20) sin negar el sentimiento (Sal 25:16); pedir una amistad es oración, no promesa."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Sientes soledad' y 'a solas' no marcan género; cálido y sencillo."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "lonely",
+   "id": "ln-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "JOH 14:18",
+   "label": "Juan 14:18",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 18,
+     "text": "No os dejaré huérfanos: vendré á vosotros."
+    }
+   ],
+   "declaration": "No me quedo sin consuelo. Ahora mismo, en este silencio, le pido que se acerque a mí.",
+   "words": 24,
+   "est_seconds": 12,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 12 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La cercanía de Dios (Sal 139:7, Jn 14:18, Mt 28:20) sin negar el sentimiento (Sal 25:16); pedir una amistad es oración, no promesa."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Sientes soledad' y 'a solas' no marcan género; cálido y sencillo."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "lonely",
+   "id": "ln-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "MAT 28:20",
+   "label": "Mateo 28:20",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 20,
+     "text": "Enseñándoles que guarden todas las cosas que os he mandado: y he aquí, yo estoy con vosotros todos los días, hasta el fin del mundo. Amén."
+    }
+   ],
+   "declaration": "Él está conmigo siempre, también en las noches calladas. Le pido una buena amistad, y el valor para buscarla.",
+   "words": 45,
+   "est_seconds": 22,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La cercanía de Dios (Sal 139:7, Jn 14:18, Mt 28:20) sin negar el sentimiento (Sal 25:16); pedir una amistad es oración, no promesa."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Sientes soledad' y 'a solas' no marcan género; cálido y sencillo."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "MAT 6:26",
+   "label": "Mateo 6:26",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 26,
+     "text": "Mirad las aves del cielo, que no siembran, ni siegan, ni allegan en alfolíes; y vuestro Padre celestial las alimenta. ¿No sois vosotros mucho mejores que ellas?"
+    }
+   ],
+   "declaration": "Las cuentas me dan vueltas esta noche. Miro las aves, y recuerdo que Dios ve lo que necesito.",
+   "words": 45,
+   "est_seconds": 22,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "El pan de cada día y el peso dicho con honestidad (Mt 6:26, Heb 13:5, Pr 30:8, Fil 4:11); Mt 6:33 se cita como Escritura y la línea no promete dinero."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Las cuentas me dan vueltas', 'el dinero no alcanza': palabras reales; 'vivir en paz con lo que tengo' evita 'contento/contenta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "HEB 13:5",
+   "label": "Hebreos 13:5",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 5,
+     "text": "Sean las costumbres vuestras sin avaricia; contentos de lo presente; porque él dijo: No te desampararé, ni te dejaré."
+    }
+   ],
+   "declaration": "Aunque tengo menos de lo que quisiera, Dios no me deja. No me ha soltado.",
+   "words": 34,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "El pan de cada día y el peso dicho con honestidad (Mt 6:26, Heb 13:5, Pr 30:8, Fil 4:11); Mt 6:33 se cita como Escritura y la línea no promete dinero."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Las cuentas me dan vueltas', 'el dinero no alcanza': palabras reales; 'vivir en paz con lo que tengo' evita 'contento/contenta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "PSA 55:22",
+   "label": "Salmos 55:22",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 22,
+     "text": "Echa sobre Jehová tu carga, y él te sustentará; no dejará para siempre caído al justo."
+    }
+   ],
+   "declaration": "Este peso es demasiado para cargarlo yo. Se lo entrego al Señor, y le pido que me sostenga.",
+   "words": 34,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "El pan de cada día y el peso dicho con honestidad (Mt 6:26, Heb 13:5, Pr 30:8, Fil 4:11); Mt 6:33 se cita como Escritura y la línea no promete dinero."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Las cuentas me dan vueltas', 'el dinero no alcanza': palabras reales; 'vivir en paz con lo que tengo' evita 'contento/contenta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "PRO 30:8",
+   "label": "Proverbios 30:8",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 8,
+     "text": "Vanidad y palabra mentirosa aparta de mí. No me des pobreza ni riquezas; manténme del pan que he menester;"
+    }
+   ],
+   "declaration": "Le pido a Dios lo de hoy: comida, un techo, el siguiente paso correcto.",
+   "words": 33,
+   "est_seconds": 16,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "El pan de cada día y el peso dicho con honestidad (Mt 6:26, Heb 13:5, Pr 30:8, Fil 4:11); Mt 6:33 se cita como Escritura y la línea no promete dinero."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Las cuentas me dan vueltas', 'el dinero no alcanza': palabras reales; 'vivir en paz con lo que tengo' evita 'contento/contenta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PHI 4:11",
+   "label": "Filipenses 4:11",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 11,
+     "text": "No lo digo en razón de indigencia, pues he aprendido á contentarme con lo que tengo."
+    }
+   ],
+   "declaration": "Estoy aprendiendo a vivir en paz con lo que tengo. Puedo admitir que cuesta.",
+   "words": 30,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "El pan de cada día y el peso dicho con honestidad (Mt 6:26, Heb 13:5, Pr 30:8, Fil 4:11); Mt 6:33 se cita como Escritura y la línea no promete dinero."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Las cuentas me dan vueltas', 'el dinero no alcanza': palabras reales; 'vivir en paz con lo que tengo' evita 'contento/contenta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "MAT 6:33",
+   "label": "Mateo 6:33",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 33,
+     "text": "Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas."
+    }
+   ],
+   "declaration": "Esta noche pongo a Dios primero, antes que los números. Mañana daré el siguiente paso con sabiduría.",
+   "words": 34,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "El pan de cada día y el peso dicho con honestidad (Mt 6:26, Heb 13:5, Pr 30:8, Fil 4:11); Mt 6:33 se cita como Escritura y la línea no promete dinero."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Las cuentas me dan vueltas', 'el dinero no alcanza': palabras reales; 'vivir en paz con lo que tengo' evita 'contento/contenta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PSA 4:8",
+   "label": "Salmos 4:8",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 8,
+     "text": "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado."
+    }
+   ],
+   "declaration": "Acuesto mi cuerpo. No tengo que obligar al sueño a venir. Solo descanso en el que vela por mí.",
+   "words": 34,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Descanso en primera persona junto a los salmos de la noche (Sal 4, 3, 91, 121, 139, 42); Sal 3:5 se lee como la noche de David, no como promesa; nunca una promesa de sueño ('No tengo que obligar al sueño a venir')."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Frases cortas y lentas para la madrugada; 'No tengo que vigilar toda la noche' evita 'despierto/despierta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "PSA 3:5",
+   "label": "Salmos 3:5",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 5,
+     "text": "Yo me acosté, y dormí, y desperté; porque Jehová me sostuvo."
+    }
+   ],
+   "declaration": "David se acostó rodeado de problemas, y el Señor lo sostuvo. Esta noche yo me acuesto igual.",
+   "words": 28,
+   "est_seconds": 14,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 14 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Descanso en primera persona junto a los salmos de la noche (Sal 4, 3, 91, 121, 139, 42); Sal 3:5 se lee como la noche de David, no como promesa; nunca una promesa de sueño ('No tengo que obligar al sueño a venir')."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Frases cortas y lentas para la madrugada; 'No tengo que vigilar toda la noche' evita 'despierto/despierta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "PSA 91:5",
+   "label": "Salmos 91:5",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 5,
+     "text": "No tendrás temor de espanto nocturno, ni de saeta que vuele de día;"
+    }
+   ],
+   "declaration": "La oscuridad a veces pesa. Le digo a Dios lo que temo de noche, y se lo entrego.",
+   "words": 31,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Descanso en primera persona junto a los salmos de la noche (Sal 4, 3, 91, 121, 139, 42); Sal 3:5 se lee como la noche de David, no como promesa; nunca una promesa de sueño ('No tengo que obligar al sueño a venir')."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Frases cortas y lentas para la madrugada; 'No tengo que vigilar toda la noche' evita 'despierto/despierta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "PSA 121:4",
+   "label": "Salmos 121:4",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 4,
+     "text": "He aquí, no se adormecerá ni dormirá el que guarda á Israel."
+    }
+   ],
+   "declaration": "No tengo que vigilar toda la noche. Él no duerme, y yo puedo soltar.",
+   "words": 26,
+   "est_seconds": 13,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 13 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Descanso en primera persona junto a los salmos de la noche (Sal 4, 3, 91, 121, 139, 42); Sal 3:5 se lee como la noche de David, no como promesa; nunca una promesa de sueño ('No tengo que obligar al sueño a venir')."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Frases cortas y lentas para la madrugada; 'No tengo que vigilar toda la noche' evita 'despierto/despierta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PSA 139:12",
+   "label": "Salmos 139:12",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 12,
+     "text": "Aun las tinieblas no encubren de ti, y la noche resplandece como el día: lo mismo te son las tinieblas que la luz."
+    }
+   ],
+   "declaration": "Para Él la oscuridad no es oscura. Él ve este cuarto, y me ve a mí en él.",
+   "words": 41,
+   "est_seconds": 20,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Descanso en primera persona junto a los salmos de la noche (Sal 4, 3, 91, 121, 139, 42); Sal 3:5 se lee como la noche de David, no como promesa; nunca una promesa de sueño ('No tengo que obligar al sueño a venir')."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Frases cortas y lentas para la madrugada; 'No tengo que vigilar toda la noche' evita 'despierto/despierta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "PSA 42:8",
+   "label": "Salmos 42:8",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 8,
+     "text": "De día mandará Jehová su misericordia, y de noche su canción será conmigo, y oración al Dios de mi vida."
+    }
+   ],
+   "declaration": "Si sigo sin dormir, puedo orar aquí mismo. Su canción puede estar conmigo en la noche, respirando despacio.",
+   "words": 38,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Descanso en primera persona junto a los salmos de la noche (Sal 4, 3, 91, 121, 139, 42); Sal 3:5 se lee como la noche de David, no como promesa; nunca una promesa de sueño ('No tengo que obligar al sueño a venir')."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Frases cortas y lentas para la madrugada; 'No tengo que vigilar toda la noche' evita 'despierto/despierta'."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PSA 6:2",
+   "label": "Salmos 6:2",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 2,
+     "text": "Ten misericordia de mí, oh Jehová, porque yo estoy debilitado: sáname, oh Jehová, porque mis huesos están conmovidos."
+    }
+   ],
+   "declaration": "Estoy débil, y se lo puedo decir a Dios tal cual. Le pido misericordia, y ayuda para este cuerpo.",
+   "words": 37,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Oración honesta por misericordia y ayuda (Sal 6:2) y fuerza en la debilidad; Sal 41:3 se cita como Escritura y la línea solo dice que el Señor está cerca; nunca 'Dios te va a sanar'; los médicos son bienvenidos; ningún resultado prometido."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Sirve al enfermo y a quien lo acompaña ('a quienes nos cuidan'); 'Dios no se olvida de mí' evita el género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "PSA 41:3",
+   "label": "Salmos 41:3",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 3,
+     "text": "Jehová lo sustentará sobre el lecho del dolor: mullirás toda su cama en su enfermedad."
+    }
+   ],
+   "declaration": "En las noches duras en esta cama, Dios no se olvida de mí. El Señor está cerca del que sufre.",
+   "words": 35,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Oración honesta por misericordia y ayuda (Sal 6:2) y fuerza en la debilidad; Sal 41:3 se cita como Escritura y la línea solo dice que el Señor está cerca; nunca 'Dios te va a sanar'; los médicos son bienvenidos; ningún resultado prometido."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Sirve al enfermo y a quien lo acompaña ('a quienes nos cuidan'); 'Dios no se olvida de mí' evita el género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "PSA 73:26",
+   "label": "Salmos 73:26",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 26,
+     "text": "Mi carne y mi corazón desfallecen: mas la roca de mi corazón y mi porción es Dios para siempre."
+    }
+   ],
+   "declaration": "Mi cuerpo está cansado y mi corazón también. Me apoyo en Dios, la fuerza que yo no tengo.",
+   "words": 37,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Oración honesta por misericordia y ayuda (Sal 6:2) y fuerza en la debilidad; Sal 41:3 se cita como Escritura y la línea solo dice que el Señor está cerca; nunca 'Dios te va a sanar'; los médicos son bienvenidos; ningún resultado prometido."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Sirve al enfermo y a quien lo acompaña ('a quienes nos cuidan'); 'Dios no se olvida de mí' evita el género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "2CO 4:16",
+   "label": "2 Corintios 4:16",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 16,
+     "text": "Por tanto, no desmayamos: antes aunque este nuestro hombre exterior se va desgastando, el interior empero se renueva de día en día."
+    }
+   ],
+   "declaration": "Pase lo que pase con mi cuerpo, Dios sigue obrando en mí, un día a la vez.",
+   "words": 39,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Oración honesta por misericordia y ayuda (Sal 6:2) y fuerza en la debilidad; Sal 41:3 se cita como Escritura y la línea solo dice que el Señor está cerca; nunca 'Dios te va a sanar'; los médicos son bienvenidos; ningún resultado prometido."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Sirve al enfermo y a quien lo acompaña ('a quienes nos cuidan'); 'Dios no se olvida de mí' evita el género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PSA 62:8",
+   "label": "Salmos 62:8",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 8,
+     "text": "Esperad en él en todo tiempo, oh pueblos; derramad delante de él vuestro corazón: Dios es nuestro amparo. (Selah.)"
+    }
+   ],
+   "declaration": "Le derramo todo mi corazón: el miedo, la espera, las preguntas. Él puede con todo eso.",
+   "words": 35,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Oración honesta por misericordia y ayuda (Sal 6:2) y fuerza en la debilidad; Sal 41:3 se cita como Escritura y la línea solo dice que el Señor está cerca; nunca 'Dios te va a sanar'; los médicos son bienvenidos; ningún resultado prometido."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Sirve al enfermo y a quien lo acompaña ('a quienes nos cuidan'); 'Dios no se olvida de mí' evita el género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "NAH 1:7",
+   "label": "Nahum 1:7",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 7,
+     "text": "Bueno es Jehová para fortaleza en el día de la angustia; y conoce á los que en él confían."
+    }
+   ],
+   "declaration": "Le traigo los médicos, los resultados y a quienes nos cuidan. Él conoce a cada uno.",
+   "words": 35,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Oración honesta por misericordia y ayuda (Sal 6:2) y fuerza en la debilidad; Sal 41:3 se cita como Escritura y la línea solo dice que el Señor está cerca; nunca 'Dios te va a sanar'; los médicos son bienvenidos; ningún resultado prometido."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Sirve al enfermo y a quien lo acompaña ('a quienes nos cuidan'); 'Dios no se olvida de mí' evita el género."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PSA 27:14",
+   "label": "Salmos 27:14",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 14,
+     "text": "Aguarda á Jehová; esfuérzate, y aliéntese tu corazón: sí, espera á Jehová."
+    }
+   ],
+   "declaration": "Estoy esperando, y cuesta. Le pido a Dios valor para seguir esperando.",
+   "words": 24,
+   "est_seconds": 12,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 12 s outside 15-25 s",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La espera dicha como difícil; Is 40:31 se vuelve una petición, no una promesa; sin plazos ni respuestas prometidas."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Ya me cansé de esperar' evita el género; sirve para un trabajo perdido o una oración larga."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "ISA 40:31",
+   "label": "Isaías 40:31",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 31,
+     "text": "Mas los que esperan á Jehová tendrán nuevas fuerzas; levantarán las alas como águilas; correrán, y no se cansarán; caminarán, y no se fatigarán."
+    }
+   ],
+   "declaration": "Ya me cansé de esperar. Aun así espero en el Señor, y le pido que renueve mis fuerzas.",
+   "words": 42,
+   "est_seconds": 20,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La espera dicha como difícil; Is 40:31 se vuelve una petición, no una promesa; sin plazos ni respuestas prometidas."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Ya me cansé de esperar' evita el género; sirve para un trabajo perdido o una oración larga."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "LAM 3:26",
+   "label": "Lamentaciones 3:26",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 26,
+     "text": "Bueno es esperar callando en la salud de Jehová."
+    }
+   ],
+   "declaration": "Puedo esperar con esperanza y en silencio. No tengo que forzar la respuesta esta noche.",
+   "words": 24,
+   "est_seconds": 12,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 12 s outside 15-25 s",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La espera dicha como difícil; Is 40:31 se vuelve una petición, no una promesa; sin plazos ni respuestas prometidas."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Ya me cansé de esperar' evita el género; sirve para un trabajo perdido o una oración larga."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "PSA 130:5",
+   "label": "Salmos 130:5",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 5,
+     "text": "Esperé yo á Jehová, esperó mi alma; en su palabra he esperado."
+    }
+   ],
+   "declaration": "Mi alma espera, y a veces se cansa. Mientras espero, me aferro a su palabra.",
+   "words": 27,
+   "est_seconds": 13,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 13 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La espera dicha como difícil; Is 40:31 se vuelve una petición, no una promesa; sin plazos ni respuestas prometidas."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Ya me cansé de esperar' evita el género; sirve para un trabajo perdido o una oración larga."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PSA 31:15",
+   "label": "Salmos 31:15",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 15,
+     "text": "En tu mano están mis tiempos: líbrame de la mano de mis enemigos, y de mis perseguidores."
+    }
+   ],
+   "declaration": "El trabajo, la respuesta, el momento: los pongo en su mano y dejo que Él los sostenga.",
+   "words": 34,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "note: not in the first person"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La espera dicha como difícil; Is 40:31 se vuelve una petición, no una promesa; sin plazos ni respuestas prometidas."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Ya me cansé de esperar' evita el género; sirve para un trabajo perdido o una oración larga."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "MIC 7:7",
+   "label": "Miqueas 7:7",
+   "translation": "RV1909",
+   "verses": [
+    {
+     "v": 7,
+     "text": "Yo empero á Jehová esperaré, esperaré al Dios de mi salud: el Dios mío me oirá."
+    }
+   ],
+   "declaration": "Sigo mirando hacia Él. Sigo orando, y confío en que me escucha.",
+   "words": 28,
+   "est_seconds": 14,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "latin_american": "pass",
+     "no_english": "pass",
+     "word_for_word": "pass",
+     "length": "note: 14 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "La espera dicha como difícil; Is 40:31 se vuelve una petición, no una promesa; sin plazos ni respuestas prometidas."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Ya me cansé de esperar' evita el género; sirve para un trabajo perdido o una oración larga."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import { BackLink, Card, Label, LinkRow, Screen, SwitchRow, Title, usePalette } 
 import { fonts } from '../src/theme/tokens';
 import { MadeForYouSettings } from '../src/madeForYou/Settings';
 import { ReminderSettings } from '../src/reminders';
+import { PaidButton } from '../src/purchases/PaidOffer';
 
 export default function SettingsScreen() {
   const { settings, save } = useSettings();
@@ -30,7 +31,7 @@ export default function SettingsScreen() {
     <Screen>
       <BackLink onPress={() => (router.canGoBack() ? router.back() : router.replace('/more'))}>{tabs('tabs.more')}</BackLink>
       <Title>{t('settings.title')}</Title>
-      {settings.age !== 'child' && <LinkRow label={t('paid.title')} onPress={() => router.push('/paid')} />}
+      <PaidButton />
       {settings.age !== 'child' && <LinkRow label={t('memory.title')} onPress={() => router.push('/chat-memory')} />}
       <LinkRow label={t('settings.door')} value={settings.door ? t(`doorName.${settings.door}`) : null} onPress={() => router.push({ pathname: '/door', params: { change: '1' } })} />
       <LinkRow label={t('settings.birthYear')} onPress={() => router.push({ pathname: '/age', params: { correct: '1' } })} />

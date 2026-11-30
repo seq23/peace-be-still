@@ -13,7 +13,8 @@ import type { Key, Language } from '../i18n';
 import { crisisLinks as linksFor, type HelpLink } from './crisisLines';
 import { FREE_CHAT_MESSAGES } from '../gates';
 import { usePurchases } from '../purchases/provider';
-import { plansFrom } from '../purchases/revenuecat';
+import { usePlanPrices } from '../purchases/prices';
+import { PaidCard } from '../purchases/PaidOffer';
 import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
 import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, type ReportReason } from './api';
@@ -70,18 +71,12 @@ export const OVERFLOW_KEY = 'peace-be-still-chat-overflow-day';
 export const FIRST_HAD_KEY = 'peace-be-still-first-private-had';
 const today = () => new Date().toDateString();
 
-export default function ChatScreen() {
+/** `seed`: her first words from a "For when…" moment's "Talk it through", put in the box for her to send or change (never sent for her). */
+export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const { settings } = useSettings();
-  const { paid, store, preview } = usePurchases();
+  const { paid } = usePurchases();
   // The monthly price for the free day's last message, from the store product (never hard-coded).
-  const [monthly, setMonthly] = useState<string | null>(null);
-  useEffect(() => {
-    if (paid) return;
-    let live = true;
-    const plans = preview ? preview.getOfferings().then(v => plansFrom(v)) : store?.getOfferings().then(v => plansFrom(v));
-    void plans?.then(p => { if (live) setMonthly(p?.monthly.product.priceString ?? null); }, () => {});
-    return () => { live = false; };
-  }, [paid, store, preview]);
+  const monthly = usePlanPrices()?.monthly ?? null;
   const t = useT('journey') as T;
   const c = usePalette();
   const router = useRouter();
@@ -121,6 +116,7 @@ export default function ChatScreen() {
     void askFirstPrivate(settings, conversation).then(p => { if (live) setFirstPrivate(p); });
     return () => { live = false; };
   }, [paid, conversation]);
+  useEffect(() => { if (seed) setInput(seed); }, [seed]);
   if (accepted === null || freeOk === null) return null;
   // Waiting for the Worker's word before the free-chat screen: a private first chat never shows it.
   if (!paid && !freeOk && firstPrivate === null) return null;
@@ -227,6 +223,8 @@ export default function ChatScreen() {
       <Pressable accessibilityRole="button" onPress={() => { setConversation(randomUUID()); setEntries([]); }}><Text style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>
     </View>
     {entries.length === 0 && <Text style={[s.body, { color: c.muted, marginTop: 16 }]}>{t(mind ? 'chat.empty.mindset' : 'chat.empty.faith')}</Text>}
+    {/* The paid card waits under the empty chat only: once she writes, the conversation is all there is. */}
+    {entries.length === 0 && <View style={{ marginTop: 16 }}><PaidCard /></View>}
     {entries.map((e, i) => e.role === 'user'
       ? <Text key={i} style={[s.me, { backgroundColor: c.accent, color: c.on }]}>{e.text}</Text>
       : e.role === 'note'

@@ -3,9 +3,9 @@
 import { contentLanguage } from '../i18n';
 import type { Age, JourneyId, Language } from '../model';
 import raw from './library.json';
-import type { DawnWord, Declaration, GriefLine, Library, Story, Telling } from './types';
+import type { DawnWord, Declaration, Library, MomentLine, Story, Telling } from './types';
 
-export type { Block, DawnWord, Declaration, GriefLine, Story, Telling } from './types';
+export type { Block, DawnWord, Declaration, MomentLine, Story, Telling } from './types';
 
 const library = raw as unknown as Library;
 export const topics = library.topics;
@@ -66,9 +66,9 @@ export function dailyDeclaration(language: Language, date: Date, topic?: Topic):
   return all.find(item => item.day === dayOfYear) ?? at(all, dayOfYear - 1);
 }
 
-/** "For when you've lost someone": every line, in order. Free; the same for every age band. */
-export function griefLines(language: Language): readonly GriefLine[] {
-  return library.grief[contentLanguage(language)];
+/** One "For when…" moment's lines, in order (src/moments.ts). Free; the same for every age band. */
+export function momentLines(moment: string, language: Language): readonly MomentLine[] {
+  return library.moments[contentLanguage(language)].filter(line => line.moment === moment);
 }
 
 export function byTopic(language: Language, topic: Topic): Declaration[] {
