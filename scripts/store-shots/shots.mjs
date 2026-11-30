@@ -29,7 +29,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
-import { cleanScroll, cutAtEdges, BUTTON_MAX } from './frame.mjs';
+import { cleanScroll, cutAtEdges, BUTTON_MAX, SAFE } from './frame.mjs';
 import { asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
 
 const args = process.argv.slice(2);
@@ -107,7 +107,10 @@ const PLAY_AT = 252; // the night player, 4:12 in
 // it is captured HOME_BAR px shorter and set in the same 390x800 phone over its own background, so its last line sits
 // clear of the phone's edge as on a real phone, never against it (run 46473754948: Psalm 4's last line touched it).
 const HOME_BAR = 24;
-const FRAME_MOVE = 80;
+// The farthest a shot is moved to get clean edges: one button-sized control cleared at each edge, with its safe space
+// (run 46484380326: grief en-US 03 needed 97 px to clear a 61 px card at the bottom, and 80 px failed it). The shot's
+// own line (`must`) is checked on screen after the move, so a move never loses what the shot is about.
+const FRAME_MOVE = 2 * (BUTTON_MAX + SAFE);
 
 // A shot: [n, key, route, scheme, headline, sub line, line the screen must show, extra]. extra: hour (the phone's hour,
 // Today changes with it), tap (open a shelf), scroll (bring a line near the top, `gap` px below it, or 'end'), chat
