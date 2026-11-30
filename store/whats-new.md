@@ -1,28 +1,28 @@
-# What's new in 1.0.1
+# What's new in 1.0.2
 
-App Store "What's New in This Version" per locale (## en-US … ## zh-Hant), and Google Play release notes: Play's own
-en-US and es-MX notes (## play-en-US, ## play-es-MX), because Android cannot record a voice (recording is iPhone only);
-Play's ko, zh-CN and zh-TW notes are the ko, zh-Hans and zh-Hant words. Play allows 500 characters each.
-app/test/releaseGate.unit.ts checks each one with the listing rules. Write your own night is never named on Korean or
-Chinese pages: those phones do not show it in 1.0.1.
+App Store "What's New in This Version" per locale (## en-US … ## zh-Hant), and Google Play release notes (## play-en-US,
+## play-es-MX; Play's ko, zh-CN and zh-TW notes are the ko, zh-Hans and zh-Hant words). Play allows 500 characters each.
+app/test/releaseGate.unit.ts checks each one with the listing rules and that each names the app's own "Home" and
+"For when…" words in its language. Write your own night is never named on Korean or Chinese pages: those phones do
+not show it.
 
 ## en-US
-Write your own night: with a paid plan, adults (18 and over) can write a moment from their own life and fall asleep to it, in the phone's voice or their own recording, which stays on the phone. Korean and Chinese: the screens, the whole Bible and chat now speak your language, quoting the 개역한글 or the 1919 Chinese Union Version. 새벽기도: 40 Korean dawn mornings, each with a verse, a short prayer and a reminder at the hour you pick. Crisis lines now follow the country your phone is set to.
+Tap "Home" at the top of any tab to go back to the two doors. The second door is now called "With meditation & creating your reality". New with God's Word: "For when…" on Today, with verses and quiet words for when you're anxious, can't sleep, feel alone, have lost someone, and more.
 
 ## es-MX
-Escribe tu propia noche: con un plan de pago, los adultos (mayores de 18) escriben un momento de su propia vida y se duermen escuchándolo, con la voz del teléfono o con su propia grabación, que no sale del teléfono. Coreano y chino: las pantallas, toda la Biblia y el chat en tu idioma. 새벽기도: 40 madrugadas de oración en coreano, con un versículo, una oración breve y un recordatorio a la hora que elijas. Las líneas de crisis ahora siguen el país de tu teléfono.
+Toca «Inicio», arriba en cualquier pestaña, para volver a las dos puertas. La segunda puerta ahora se llama «Con meditación y creando tu realidad». Nuevo con la Palabra de Dios: «Para cuando…» en Hoy, con versículos y palabras serenas para cuando la preocupación no te suelta, no puedes dormir, sientes soledad, has perdido a alguien y más.
 
 ## ko
-이제 한국어로 만나요. 화면, 성경 전체, 성경 대화가 한국어로 나오고, 말씀은 개역한글로 인용해요. 새벽기도 40일: 매일 새벽 말씀 한 구절과 짧은 기도, 원하는 시간에 알림. 위기 상담 전화는 휴대폰에 설정된 나라에 맞춰 안내해요.
+어느 탭에서든 맨 위의 "홈"을 누르면 두 개의 문으로 돌아가요. 두 번째 문의 이름이 "명상과 나의 현실 창조와 함께"로 바뀌었어요. 하나님의 말씀과 함께: 오늘 화면에 "이럴 때"가 생겼어요. 불안할 때, 잠이 오지 않을 때, 외로울 때, 사랑하는 사람을 잃었을 때 붙잡을 말씀이 있어요.
 
 ## zh-Hans
-现在可以用中文了。界面、整本圣经和圣经聊天都用中文，经文引用 1919 年和合本。危机求助热线会按手机设置的国家或地区显示。
+在任何页面顶部点“首页”，就能回到两扇门。第二扇门现在叫“借着冥想与创造自己的现实”。借着神的话语：“今天”页面新增“这些时候”，在焦虑、睡不着、孤单或失去亲人的时候，都有经文陪伴你。
 
 ## zh-Hant
-現在可以用中文了。介面、整本聖經和聖經聊天都用中文，經文引用 1919 年和合本。危機求助熱線會按手機設定的國家或地區顯示。
+在任何頁面頂部點「首頁」，就能回到兩扇門。第二扇門現在叫「藉著冥想與創造自己的現實」。藉著神的話語：「今天」頁面新增「這些時候」，在焦慮、睡不著、孤單或失去親人的時候，都有經文陪伴你。
 
 ## play-en-US
-Write your own night: with a paid plan, adults (18 and over) can write a moment from their own life and fall asleep to it, read in the phone's voice. Korean and Chinese: the screens, the whole Bible and chat now speak your language, quoting the 개역한글 or the 1919 Chinese Union Version. 새벽기도: 40 Korean dawn mornings, each with a verse, a short prayer and a reminder at the hour you pick. Crisis lines now follow the country your phone is set to.
+Tap "Home" at the top of any tab to go back to the two doors. The second door is now called "With meditation & creating your reality". New with God's Word: "For when…" on Today, with verses and quiet words for when you're anxious, can't sleep, feel alone, have lost someone, and more.
 
 ## play-es-MX
-Escribe tu propia noche: con un plan de pago, los adultos (mayores de 18) escriben un momento de su propia vida y se duermen escuchándolo, leído con la voz del teléfono. Coreano y chino: las pantallas, toda la Biblia y el chat en tu idioma. 새벽기도: 40 madrugadas de oración en coreano, con un versículo, una oración breve y un recordatorio a la hora que elijas. Las líneas de crisis ahora siguen el país de tu teléfono.
+Toca «Inicio», arriba en cualquier pestaña, para volver a las dos puertas. La segunda puerta ahora se llama «Con meditación y creando tu realidad». Nuevo con la Palabra de Dios: «Para cuando…» en Hoy, con versículos y palabras serenas para cuando la preocupación no te suelta, no puedes dormir, sientes soledad, has perdido a alguien y más.

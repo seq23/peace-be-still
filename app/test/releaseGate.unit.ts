@@ -419,10 +419,15 @@ test('every free chat count in a store, review or legal file, in every language,
   assert.ok(seenKoZh >= 6, `only ${seenKoZh} Korean and Chinese free counts read`);
 });
 
-test('what\'s new: every store language, within Play\'s 500 characters, and never Write your own night where phones do not show it', () => {
+test('what\'s new: every store language, within Play\'s 500 characters, names Home, For when… and the Mindset door as the app shows them, and never Write your own night where phones do not show it', () => {
   assert.deepEqual(Object.keys(whatsNew).sort(), ['en-US', 'es-MX', 'ko', 'play-en-US', 'play-es-MX', 'zh-Hans', 'zh-Hant']);
   const ownNight = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
-  assert.ok(ownNight.every(Boolean) && whatsNew['en-US'].includes(ownNight[0]) && whatsNew['es-MX'].includes(ownNight[1]) && whatsNew['play-en-US'].includes(ownNight[0]) && whatsNew['play-es-MX'].includes(ownNight[1]), 'the en/es notes name the new feature by its screen title');
+  // 1.0.2: every note names the new Home link and the "For when…" list by the words the app shows in that language.
+  const langOf: Record<string, string> = { 'en-US': 'en', 'es-MX': 'es', ko: 'ko', 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant', 'play-en-US': 'en', 'play-es-MX': 'es' };
+  for (const [locale, text] of Object.entries(whatsNew)) {
+    const t = JSON.parse(read(`app/src/i18n/${langOf[locale]}.json`)) as Record<string, string>;
+    for (const key of ['home.label', 'moment.list.label', 'door.mindset.title']) assert.ok(t[key] && text.includes(t[key]), `${locale}: the note does not name ${key} ("${t[key]}") as the app shows it`);
+  }
   for (const [locale, text] of Object.entries(whatsNew)) {
     assert.ok([...text].length >= 40 && [...text].length <= 500, `${locale}: ${[...text].length} characters`);
     if (/^(?:ko|zh)/.test(locale)) for (const title of ownNight) assert.ok(!text.includes(title), `${locale} names ${title}, which Korean and Chinese phones never show`);

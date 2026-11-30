@@ -1,7 +1,7 @@
-# Review notes, 1.0.1
+# Review notes, 1.0.2
 
 Two parts: the App Store Connect "Notes" field (App Review Information, at most 4,000 characters; app/test/releaseGate.unit.ts
-counts it) and Google Play's "App access" instructions. Every step is reachable in the 1.0.1 build. The Play review code
+counts it) and Google Play's "App access" instructions. Every step is reachable in the 1.0.2 build. The Play review code
 is never written here (public repo): it is the vault's PBS_PLAY_REVIEW_CODE, pasted into Play Console by hand.
 
 ## App Store notes
@@ -13,10 +13,10 @@ HOW TO REACH EACH PART
 2. Chat tab: before the first free chat, a screen says free chat uses a free AI service that may keep what is typed, and offers "Continue with free chat" or "Make chat private" (paid). Nothing is sent without that tap.
 3. Bible tab: the whole Bible, free. King James Version; Reina-Valera 1909 in Spanish; 개역한글 (1961) in Korean; the 1919 Chinese Union Version in Chinese.
 4. Nights tab: Psalm Nights and other whispered audio (English and Spanish). The first night is free, then one a week.
-5. Today: "For when you've lost someone", a short grief page with verses and the crisis line for the phone's region. Between midnight and 5 AM, Nights and Today show one "Go back to sleep" button (Psalm 4, free).
+5. Today: "For when…" lists nine moments, for example "For when you've lost someone": verses, a few quiet words, "Talk it through" (opens Bible chat with words already in the box; nothing is sent) and, where it fits, the crisis line for the phone's region. Between midnight and 5 AM, Nights and Today show one "Go back to sleep" button (Psalm 4, free).
 
 PAID FEATURES
-6. More > Settings > A paid plan opens the price screen. Use a sandbox Apple ID to buy Monthly ($7.99) or Yearly ($39.99). Restore Purchases, Terms, Privacy and Manage are on that screen.
+6. More > Settings > "Get unlimited Bible chat" opens the price screen. Use a sandbox Apple ID to buy Monthly ($7.99) or Yearly ($39.99). Restore Purchases, Terms, Privacy and Manage are on that screen.
 7. Paid chat: unlimited, private for the first 50 messages a day; after that the app asks before any message goes to free chat.
 8. Made for you: Nights > Made for you. Write a short note, tap "Make my session". The audio is made overnight.
 9. Every past story, longer reading plans and declaration topics (Today). Without a purchase each opens the price screen.
