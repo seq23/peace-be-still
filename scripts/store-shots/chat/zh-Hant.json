@@ -1,0 +1,46 @@
+{
+  "asked": "2026-11-28T17:44:48.179Z",
+  "note": "TEST: store screenshot question, real answer from the live chat worker",
+  "request": {
+    "conversation": "ea35a2af-b4b6-4c7e-b3ab-5486f08f5bb6",
+    "messages": [
+      {
+        "role": "user",
+        "text": "睡不著的晚上，可以讀哪一段經文？"
+      }
+    ],
+    "door": "faith",
+    "voice": "plain",
+    "language": "zh-Hant",
+    "journey": "psalm-nights",
+    "freeConsent": true,
+    "region": "TW"
+  },
+  "response": {
+    "kind": "answer",
+    "ai": true,
+    "text": "當夜晚安靜下來，思緒卻停不下來時，那種孤單感是很真實的。你可以試著讀詩篇 139 篇，這段經文描述了神如何了解你，甚至在你還沒說出口之前就深知你的心思。神並不在你睡覺時離開，祂就在這裡。你也可以翻開詩篇 4:8，這段話提醒我們可以在平安中躺下睡覺。把那些讓你擔心的事交給神，試著深呼吸，把注意力放在祂的陪伴上。天父，求祢在靜謐的深夜裡陪伴這人，讓焦慮的心平靜下來，賜下安穩的睡眠。",
+    "scripture": [
+      {
+        "ref": "詩篇 139:1-4",
+        "translation": "CUVT",
+        "text": "大衞的詩、交與伶長。耶和華阿、你已經鑒察我、認識我． 我坐下、我起來、你都曉得．你從遠處知道我的意念。 我行路、我躺臥、你都細察、你也深知我一切所行的。 耶和華阿、我舌頭上的話、你沒有一句不知道的．",
+        "book": "PSA",
+        "chapter": 139,
+        "verse": 1,
+        "endVerse": 4
+      },
+      {
+        "ref": "詩篇 4:8",
+        "translation": "CUVT",
+        "text": "我必安然躺下睡覺、因爲獨有你耶和華使我安然居住。",
+        "book": "PSA",
+        "chapter": 4,
+        "verse": 8
+      }
+    ],
+    "remaining": 4,
+    "reminder": false,
+    "limit": 5
+  }
+}

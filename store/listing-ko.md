@@ -3,7 +3,7 @@
 Name: Peace Be Still
 Subtitle: 개역한글 성경과 새벽기도
 Keywords: 성경,큐티,기도,말씀,묵상,교회,크리스천,기독교,성경읽기
-Unassigned keywords: 성경,큐티,기도,말씀,묵상,교회,크리스천,기독교,성경읽기
+Unassigned keywords:
 Promotional text: 새벽마다 개역한글 말씀 한 구절과 짧은 기도. 성경 전체를 무료로 읽고, 마음에 걸린 것은 한국어로 물어보세요. 무료 체험도, 광고도 없어요.
 Category: Reference (primary), Health & Fitness (secondary)
 Age rating: 13+ (questionnaire answers in store/privacy-label.md)

@@ -24,6 +24,8 @@ const words = (list: string[]) => new RegExp(`\\b(?:${list.join('|')})\\b`, 'iu'
 
 // The 7 custom product pages that launch together (her call 18 Nov 2026: one launch, all 7).
 const LAUNCH_PAGES = ['hush-harbor', 'psalm-nights', 'whispered-bible', 'mi-refugio', 'imagination-nights', 'morning-word', 'young-faith'];
+// The Korean and Chinese community pages (her "go. second batch", 28 Nov 2026), made with 1.0.1, the build with those screens.
+const COMMUNITY_PAGES = { saebyeok: { tongue: 'ko', apple: ['ko'], play: ['ko-KR'] }, 'chinese-bible': { tongue: 'zh-Hans', apple: ['zh-Hans', 'zh-Hant'], play: ['zh-CN', 'zh-TW'] } } as const;
 
 // Rules ------------------------------------------------------------------------------------
 const UI = new RegExp(`${words(banned.ui).source}|[—!]|\\p{Extended_Pictographic}`, 'iu');
@@ -100,17 +102,23 @@ const diagnosticsIssues = (label: string, deps: string[]) =>
 const disclosureIssues = (policy: string, names: string[]) => names.filter(n => !policy.includes(n)).map(n => `AI provider not named: ${n}`);
 
 // Reading the store files ------------------------------------------------------------------
-type Page = { slug: string; text: string; door: string; captions: [number, string][]; keywords: string[]; locale: string };
+type Page = { slug: string; text: string; door: string; captions: [number, string][]; keywords: string[]; locale: string; hant: { promo: string; captions: [number, string][]; keywords: string[] } | null };
 const pageFiles = readdirSync(join(ROOT, 'store/custom')).filter(f => f.endsWith('.md'));
-const pages: Page[] = pageFiles.map(file => {
-  const text = read(`store/custom/${file}`);
-  return {
-    slug: file.replace(/\.md$/, ''), text, door: field(text, 'Door') ?? '',
-    captions: [1, 2, 3].map(n => [n, field(text, `Screenshot ${n}`) ?? ''] as [number, string]),
-    keywords: (field(text, 'Keywords assigned') ?? '').split(',').filter(Boolean),
-    locale: (field(text, 'Keywords locale') ?? '').slice(0, 5),
-  };
+// Screenshots 1-3 are required; a page may show up to 10 (Apple's limit).
+const captionsOf = (text: string, suffix = '') => Array.from({ length: 10 }, (_, i) => i + 1)
+  .filter(n => n <= 3 || field(text, `Screenshot ${n}${suffix}`)).map(n => [n, field(text, `Screenshot ${n}${suffix}`) ?? ''] as [number, string]);
+const pageOf = (file: string, text: string): Page => ({
+  slug: file.replace(/\.md$/, ''), text, door: field(text, 'Door') ?? '',
+  captions: captionsOf(text),
+  keywords: (field(text, 'Keywords assigned') ?? '').split(',').filter(Boolean),
+  // The locale is the field's first word ("es-MX (…)", "zh-Hans"): never cut to 5 characters, which made zh-Hans "zh-Ha".
+  locale: (field(text, 'Keywords locale') ?? '').split(' ')[0],
+  // A Chinese page's Traditional version (zh-Hant): its own promotional text, captions and keywords.
+  hant: field(text, 'Promotional text zh-Hant') ? { promo: field(text, 'Promotional text zh-Hant')!, captions: captionsOf(text, ' zh-Hant'), keywords: (field(text, 'Keywords assigned zh-Hant') ?? '').split(',').filter(Boolean) } : null,
 });
+const pages: Page[] = pageFiles.map(file => pageOf(file, read(`store/custom/${file}`)));
+/** The keywords each page takes from one listing's keyword field: its own locale's, or its Traditional version's. */
+const keywordsFor = (locale: string, list: Page[] = pages) => list.flatMap(p => p.locale === locale ? [p.keywords] : locale === 'zh-Hant' && p.hant ? [p.hant.keywords] : []);
 const storeConfig = JSON.parse(read('site/config/store.json'));
 const esLegal = esListingLegal(storeConfig.es_listing_spanish_legal);
 const listings = { 'en-US': read('store/listing-en.md'), 'es-MX': read('store/listing-es.md'), ko: read('store/listing-ko.md'), 'zh-Hans': read('store/listing-zh-Hans.md'), 'zh-Hant': read('store/listing-zh-Hant.md') };
@@ -134,12 +142,12 @@ const whatsNew = Object.fromEntries([...read('store/whats-new.md').matchAll(/^##
 const playNotes: Record<keyof typeof playListings, string> = { 'en-US': whatsNew['play-en-US'], 'es-US': whatsNew['play-es-MX'], 'ko-KR': whatsNew.ko, 'zh-CN': whatsNew['zh-Hans'], 'zh-TW': whatsNew['zh-Hant'] };
 // Google Play custom store listings (store/google-play/custom/<page>.md, one per App Store custom product page): each
 // listing's text per Play language, its door, and its unique-URL parameter (Play: lowercase letters, digits, . - _ ~).
-type PlayCustom = { slug: string; door: string; param: string; url: string; lang: string; pictures: string; sections: { locale: string; title: string; short: string; full: string }[] };
+type PlayCustom = { slug: string; door: string; param: string; url: string; lang: string; pictures: string[]; sections: { locale: string; title: string; short: string; full: string }[] };
 const PLAY_CUSTOM_DIR = 'store/google-play/custom';
 const playCustomOf = (slug: string, text: string): PlayCustom => ({
   slug, door: field(text, 'Door') ?? '', param: field(text, 'URL parameter') ?? '', url: field(text, 'Listing URL') ?? '',
   // A listing written in one language for every slot (Mi Refugio: Spanish) names it; its pictures come from that slot.
-  lang: (field(text, 'Text language') ?? '').split(' ')[0], pictures: field(text, 'Pictures') ?? '',
+  lang: (field(text, 'Text language') ?? '').split(' ')[0], pictures: (field(text, 'Pictures') ?? '').split(' ').filter(Boolean),
   sections: text.split(/^## /m).slice(1).map(sec => ({ locale: sec.split('\n')[0].trim(), ...playFieldsOf(sec) })),
 });
 const playCustom: PlayCustom[] = readdirSync(join(ROOT, PLAY_CUSTOM_DIR)).filter(f => f.endsWith('.md') && f !== 'README.md')
@@ -148,7 +156,9 @@ const playCustom: PlayCustom[] = readdirSync(join(ROOT, PLAY_CUSTOM_DIR)).filter
 const APPLE_ONLY = /\bApple\b|App Store|iPhone|\biOS\b|Ask to Buy|Restore Purchases|Restaurar compras|first chat is private|primer chat es privado|tap your name|toca tu nombre/i;
 // Play's title rules (doc 9898842): no emoji, no price or promotion, no ranking words, no repeated special characters.
 const PLAY_TITLE_BAD = /\p{Extended_Pictographic}|\bfree\b|\bgratis\b|\bsale\b|\boferta\b|\bbest\b|\bmejor\b|\btop\b|#1|\bno\.? ?1\b|[!?.*·:|-]{2,}/iu;
-const PLAY_LOCALES = ['en-US', 'es-US'];
+const PLAY_LOCALES = ['en-US', 'es-US', 'ko-KR', 'zh-CN', 'zh-TW'];
+/** The language a Play slot is written in: its own locale, or the listing's one language in the en-US default slot. */
+const tongueOf = (l: PlayCustom, locale: string) => locale === 'en-US' && l.lang ? l.lang : locale;
 type PlayShot = { id: string; play: string; locale: string; url: string; caption: string; onScreen: string };
 const playShots = JSON.parse(read(`${PLAY_CUSTOM_DIR}/shots.json`)) as { log: PlayShot[]; art: { id: string }[]; bad: unknown[] };
 function playCustomIssues(l: PlayCustom): string[] {
@@ -158,7 +168,7 @@ function playCustomIssues(l: PlayCustom): string[] {
   if (l.url !== `https://play.google.com/store/apps/details?id=com.peacebestillapp.mobile&listing=${l.param}`) out.push('listing URL');
   if (!l.sections.length) out.push('no language section');
   for (const s of l.sections) {
-    const at = `${l.slug} ${s.locale}`, es = l.lang ? l.lang === 'es' : s.locale.startsWith('es'), all = `${s.title}\n${s.short}\n${s.full}`;
+    const at = `${l.slug} ${s.locale}`, tongue = tongueOf(l, s.locale), es = tongue.startsWith('es'), all = `${s.title}\n${s.short}\n${s.full}`;
     if (!PLAY_LOCALES.includes(s.locale)) out.push(`${at}: not a Play language here`);
     if (!s.title || [...s.title].length > 30) out.push(`${at}: title ${[...s.title].length}/30`);
     if (PLAY_TITLE_BAD.test(s.title)) out.push(`${at}: title breaks Play's title rules`);
@@ -171,11 +181,55 @@ function playCustomIssues(l: PlayCustom): string[] {
     if (!(es ? /https:\/\/peacebestillapp\.com\/es\/privacidad/ : /https:\/\/peacebestillapp\.com\/privacy/).test(s.full)) out.push(`${at}: privacy link`);
     // Paid chat is sold as unlimited with the private count as its small print; a teen page never sells it
     // (teen chat gets no paid capacity, her ruling 23 Nov 2026).
-    if (/unlimited|ilimitado/i.test(all) && !wordsFor(es ? 'es' : s.locale).paid.test(s.full)) out.push(`${at}: unlimited chat without its private count`);
+    if (/unlimited|ilimitado|무제한|无限|無限/i.test(all) && !wordsFor(tongue).paid.test(s.full)) out.push(`${at}: unlimited chat without its private count`);
+    out.push(...communityIssues(l.slug, at, tongue, [s.title, s.short], s.full));
     if (l.slug === 'young-faith' && /unlimited|ilimitado|chat that remembers/i.test(all)) out.push(`${at}: sells teens chat they do not get`);
     // A teen gets one AI answer a day (TEEN_AI_ANSWERS_DAILY in worker/src/index.ts), never the adult 5 messages.
     if (l.slug === 'young-faith' && /\b5 (messages|mensajes)\b/i.test(all)) out.push(`${at}: promises teens 5 chat messages; they get one AI answer a day`);
   }
+  return out;
+}
+
+// Korean and Chinese community pages ---------------------------------------------------------
+// A teen's chat is one AI answer a day (worker/src/index.ts TEEN_AI_ANSWERS_DAILY), never the adult free count; the
+// constant is read from the worker so a change there fails here until every line is rewritten.
+const TEEN_AI_ANSWERS_DAILY = Number(read('worker/src/index.ts').match(/^const TEEN_AI_ANSWERS_DAILY = (\d+);$/m)?.[1]);
+const TEEN_WORDS: Record<number, { ko: RegExp; 'zh-Hans': RegExp; 'zh-Hant': RegExp }> = {
+  1: { ko: /13~17세는 하루 한 번 답을 받아요/, 'zh-Hans': /13 至 17 岁每天可以得到一次回答/, 'zh-Hant': /13 至 17 歲每天可以得到一次回答/ },
+};
+// Every chat count a page states, by language: a number of messages.
+const MESSAGE_COUNT = /메시지 (\d+)개|(\d+)개의 메시지|(\d+) [条條](?:消息|訊息)/g;
+// Another app's name never sells: KakaoTalk only as the card's share destination in the full description.
+const KAKAO = /카카오|kakao/i;
+// "Free for N days" reads as a trial (the brand bans trial wording; review N1): 새벽기도 is free for good and repeats.
+const FREE_FOR_DAYS = /\d+\s*일\s*동안\s*무료|\d+\s*天(?:内)?免[费費]|免[费費]\s*\d+\s*天/;
+// What stays English in 1.0.1 (Bible listening, the sleep sessions, today's story) is said on every community page.
+const ENGLISH_LINE: Record<string, RegExp> = { ko: /영어예요/, 'zh-Hans': /是英语的|都是英语/, 'zh-Hant': /是英語的|都是英語/ };
+// Simplified and Traditional never share a page: each script's own characters, from the app's two Chinese string files.
+const hanOf = (file: string) => new Set([...read(file)].filter(c => /\p{Script=Han}/u.test(c)));
+const [HANS, HANT] = [hanOf('app/src/i18n/zh-Hans.json'), hanOf('app/src/i18n/zh-Hant.json')];
+const ONLY_HANT = new Set([...HANT].filter(c => !HANS.has(c))), ONLY_HANS = new Set([...HANS].filter(c => !HANT.has(c)));
+const scriptIssues = (text: string, tongue: string) => {
+  const other = tongue === 'zh-Hant' ? ONLY_HANS : tongue === 'zh-Hans' ? ONLY_HANT : null;
+  const found = other ? [...new Set([...text].filter(c => other.has(c)))] : [];
+  return found.length ? [`${tongue} text has the other script's characters: ${found.join('')}`] : [];
+};
+const ownNightTitles = () => ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
+/** One community page's text: `short` is what a passer-by reads (title, short description, captions, promo), `full` the rest. */
+function communityIssues(slug: string, at: string, tongue: string, short: string[], full: string): string[] {
+  if (!(slug in COMMUNITY_PAGES)) return [];
+  const t = /^zh-(?:Hant|TW)/.test(tongue) ? 'zh-Hant' : tongue.startsWith('zh') ? 'zh-Hans' : 'ko';
+  const out: string[] = [], all = `${short.join('\n')}\n${full}`;
+  for (const s of short) if (KAKAO.test(s)) out.push(`${at}: names KakaoTalk outside the description: ${s}`);
+  for (const m of all.matchAll(MESSAGE_COUNT)) { const n = Number(m[1] ?? m[2] ?? m[3]); if (n !== FREE_CHAT_MESSAGES && n !== PAID_CHAT_MESSAGES) out.push(`${at}: ${n} messages is not a count the app enforces`); }
+  if (all.includes(`메시지 ${FREE_CHAT_MESSAGES}개`) || new RegExp(`${FREE_CHAT_MESSAGES} [条條](?:消息|訊息)`).test(all)) {
+    const teen = TEEN_WORDS[TEEN_AI_ANSWERS_DAILY]?.[t];
+    if (!teen || !teen.test(all)) out.push(`${at}: states the free ${FREE_CHAT_MESSAGES} messages without a teen's ${TEEN_AI_ANSWERS_DAILY} answer a day`);
+  }
+  if (!ENGLISH_LINE[t].test(all)) out.push(`${at}: does not say what stays English`);
+  if (FREE_FOR_DAYS.test(all)) out.push(`${at}: "${all.match(FREE_FOR_DAYS)![0]}" reads as a free trial`);
+  for (const title of ownNightTitles()) if (all.includes(title)) out.push(`${at}: names ${title}, which Korean and Chinese phones never show`);
+  out.push(...scriptIssues(all, t).map(x => `${at}: ${x}`));
   return out;
 }
 
@@ -197,6 +251,7 @@ function visibleItems(): Item[] {
     items.push({ where: `${p.slug} title`, text: p.text.split('\n')[0].replace(/^# /, ''), kind });
     items.push({ where: `${p.slug} promotional text`, text: field(p.text, 'Promotional text') ?? '', kind });
     for (const [n, caption] of p.captions) items.push({ where: `${p.slug} screenshot ${n}`, text: caption, kind });
+    if (p.hant) { items.push({ where: `${p.slug} zh-Hant promotional text`, text: p.hant.promo, kind }); for (const [n, caption] of p.hant.captions) items.push({ where: `${p.slug} zh-Hant screenshot ${n}`, text: caption, kind }); }
     for (const [n] of p.captions) { const shows = field(p.text, `Screenshot ${n} shows`); if (shows) items.push({ where: `${p.slug} screenshot ${n} shows`, text: shows, kind: 'shows' }); }
   }
   for (const e of events) {
@@ -404,13 +459,13 @@ test('keyword fields are valid and each keyword belongs to exactly one page', ()
     const kw = field(text, 'Keywords')!;
     assert.deepEqual(keywordIssues(kw, field(text, 'Name')!, field(text, 'Subtitle')!), [], locale);
     const unassigned = (field(text, 'Unassigned keywords') ?? '').split(',').filter(Boolean);
-    assert.deepEqual(assignmentIssues(kw, unassigned, pages.filter(p => p.locale === locale).map(p => p.keywords)), [], locale);
+    assert.deepEqual(assignmentIssues(kw, unassigned, keywordsFor(locale)), [], locale);
     checked += kw.split(',').length;
   }
   assert.ok(checked > 0);
 });
 
-test('every scripture shown on a store asset equals the stored KJV or RV1909 text', () => {
+test('every scripture shown on a store asset equals the stored KJV, RV1909, 개역한글 or 和合本 text', () => {
   const lines = read('store/scripture.md').split('\n').filter(l => /^[1-4A-Z]{3} \d+:\d+(?:-\d+)? \| /.test(l));
   assert.ok(lines.length > 0);
   const found = lines.flatMap(l => { const [ref, tr, shown] = l.split(' | '); return scriptureIssues(ref, tr, shown, true); });
@@ -516,7 +571,8 @@ test('screenshots: both iPhone sizes in every store language, exact pixels, no a
   const record = JSON.parse(read(`${shotsDir}/shots.json`)) as { bad: unknown[]; log: { id: string; text: string; caption: string }[] };
   assert.deepEqual(record.bad, [], 'the capture run named a bad screen');
   const titles = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
-  const defaults = record.log.filter(l => !l.id.startsWith('imagination-nights-'));
+  // A custom page's entries start with its slug; every other entry is a default-page shot.
+  const defaults = record.log.filter(l => !pages.some(p => l.id.startsWith(`${p.slug}-`)));
   assert.equal(defaults.length, sets.flat().length, 'shots.json covers every default-page shot');
   for (const l of defaults) for (const title of titles) assert.ok(!l.text.includes(title) && !l.caption.includes(title), `${l.id} shows ${title} on a default page`);
   const own = record.log.filter(l => l.id.startsWith('imagination-nights-'));
@@ -531,8 +587,13 @@ test('a sleep session is 助眠音频 / 音频 in every Chinese store file and s
   for (const f of files) assert.doesNotMatch(read(f), /[时時]段/, f);
   const record = JSON.parse(read('store/app-store/shots.json')) as { log: { id: string; text: string; caption: string }[] };
   const zh = record.log.filter(l => /zh-Han[st]/.test(l.id));
-  assert.equal(zh.length, 8, 'shots.json has the 8 Chinese screens');
+  const custom = zh.filter(l => l.id.startsWith('chinese-bible-'));
+  assert.equal(zh.length - custom.length, 8, 'shots.json has the 8 Chinese default-page screens');
+  assert.equal(custom.length, 10, 'shots.json has the 10 Chinese community-page screens (5 Simplified, 5 Traditional)');
   for (const l of zh) assert.doesNotMatch(`${l.caption}\n${l.text}`, /[时時]段/, l.id);
+  const play = playShots.log.filter(l => /-zh-(?:CN|TW)-/.test(l.id));
+  assert.equal(play.length, 10, 'the Play record has the 10 Chinese community-listing screens');
+  for (const l of play) assert.doesNotMatch(`${l.caption}\n${l.onScreen}`, /[时時]段/, l.id);
   for (const f of files.slice(0, 4)) assert.match(read(f), /助眠音[频訊頻]/, `${f} names the sleep audio`);
 });
 
@@ -568,7 +629,7 @@ test('Google Play custom listings: one per App Store custom page, true on Androi
 test('Google Play custom listing pictures: 2-8 phone shots at 1080x1920, a feature graphic, the icon; no price screen, no iPhone-only word', () => {
   const MB = 1024 * 1024;
   let shots = 0;
-  for (const l of playCustom) for (const sec of l.sections.filter(s => !l.pictures || s.locale === l.pictures)) {
+  for (const l of playCustom) for (const sec of l.sections.filter(s => !l.pictures.length || l.pictures.includes(s.locale))) {
     const dir = `${PLAY_CUSTOM_DIR}/${l.slug}/${sec.locale}`;
     const names = readdirSync(join(ROOT, dir, 'phone')).filter(f => f.endsWith('.png')).sort();
     assert.ok(names.length >= 2 && names.length <= 8, `${dir}: ${names.length} phone shots (Play takes 2 to 8)`);
@@ -591,5 +652,118 @@ test('Google Play custom listing pictures: 2-8 phone shots at 1080x1920, a featu
     assert.doesNotMatch(new URL(s.url).pathname, /^\/paid/, `${s.id}: the price screen prints Apple's billing words in the web preview`);
     assert.doesNotMatch(`${s.caption}\n${s.onScreen}`, APPLE_ONLY, `${s.id}: Apple-only words`);
     assert.doesNotMatch(`${s.caption}\n${s.onScreen}`, /My voice|Mi voz/, `${s.id}: recording is iPhone only`);
+  }
+});
+
+// Korean and Chinese community pages (store/custom/saebyeok.md, store/custom/chinese-bible.md and their Play listings).
+type ShotLog = { id: string; caption: string; text: string; onScreen?: string; verse?: string; url: string };
+const appleRecord = () => JSON.parse(read('store/app-store/shots.json')) as { bad: unknown[]; log: ShotLog[] };
+const captionsIn = (p: Page, locale: string) => locale === 'zh-Hant' ? p.hant!.captions : p.captions;
+
+test('community rules catch what they name: KakaoTalk outside the description, a count the app does not enforce, the free count without the teen line, no English line, Write your own night, mixed scripts, free-for-N-days', () => {
+  assert.ok(Number.isInteger(TEEN_AI_ANSWERS_DAILY) && TEEN_AI_ANSWERS_DAILY > 0, 'TEEN_AI_ANSWERS_DAILY read from worker/src/index.ts');
+  const ko = playCustom.find(l => l.slug === 'saebyeok')!.sections.find(s => s.locale === 'ko-KR')!;
+  const zh = playCustom.find(l => l.slug === 'chinese-bible')!.sections.find(s => s.locale === 'zh-TW')!;
+  assert.deepEqual(communityIssues('saebyeok', 'ko', 'ko-KR', [ko.title, ko.short], ko.full), []);
+  assert.deepEqual(communityIssues('chinese-bible', 'zh', 'zh-TW', [zh.title, zh.short], zh.full), []);
+  const one = (slug: string, tongue: string, short: string[], full: string) => communityIssues(slug, 'x', tongue, short, full);
+  assert.ok(one('saebyeok', 'ko-KR', [ko.title, '카카오톡으로 말씀 카드를 보내요'], ko.full).length, 'KakaoTalk in the short description');
+  assert.ok(one('saebyeok', 'ko-KR', [ko.title, ko.short], ko.full.replace(`메시지 ${FREE_CHAT_MESSAGES}개`, '메시지 10개')).length, 'a count the app does not enforce');
+  assert.ok(one('saebyeok', 'ko-KR', [ko.title, ko.short], ko.full.replace('(13~17세는 하루 한 번 답을 받아요)', '')).length, 'the free count without the teen line');
+  assert.ok(one('chinese-bible', 'zh-TW', [zh.title, zh.short], zh.full.replace(/（13 至 17 歲每天可以得到一次回答）/, '')).length, 'zh: the free count without the teen line');
+  assert.ok(one('saebyeok', 'ko-KR', [ko.title, ko.short], ko.full.replace('영어로 된 것도 있어요. 성경 듣기, 속삭이는 수면 세션, 오늘의 이야기는 영어예요.', '')).length, 'no line on what stays English');
+  assert.ok(one('chinese-bible', 'zh-TW', [zh.title, zh.short], `${zh.full}\n${ownNightTitles()[4]}`).length, 'Write your own night on a Chinese page');
+  assert.ok(one('chinese-bible', 'zh-TW', [zh.title, '整本和合本圣经免费读'], zh.full).length, 'Simplified characters on the Traditional slot');
+  assert.ok(one('chinese-bible', 'zh-CN', ['和合本聖經'], '').length, 'Traditional characters on a Simplified slot');
+  assert.ok(one('saebyeok', 'ko-KR', [ko.title, '새벽마다 말씀 한 구절, 40일 동안 무료예요'], ko.full).length, 'free for 40 days (reads as a trial)');
+  assert.ok(one('chinese-bible', 'zh-CN', ['和合本圣经，30 天免费'], '').length, 'zh: free for 30 days');
+});
+
+test('the Korean and Chinese community pages: every field, tied to 1.0.1, their own link, Apple\'s limits and the community rules', () => {
+  const store = storeConfig.custom_pages as { page: string; ppid?: string; play_listing: string; prefixes?: string[] }[];
+  for (const [slug, { tongue, apple, play }] of Object.entries(COMMUNITY_PAGES)) {
+    const page = pages.find(p => p.slug === slug);
+    assert.ok(page, `missing store/custom/${slug}.md`);
+    assert.equal(page.door, "God's Word", slug);
+    assert.equal(field(page.text, 'Post link'), `https://peacebestillapp.com/open/${slug}`, `${slug}: its own link`);
+    // The App Store Deep link opens an installed app; with no universal links it would bounce back to the store (review N2).
+    assert.match(field(page.text, 'Deep link') ?? '', /^none \(/, `${slug}: the App Store Connect Deep link stays empty until universal links ship`);
+    assert.match(field(page.text, 'Live with') ?? '', /^1\.0\.1 /, `${slug}: tied to 1.0.1, the build with these screens`);
+    assert.equal(page.locale, tongue, `${slug}: keywords from the ${tongue} field`);
+    const entry = store.find(c => c.page === slug);
+    assert.ok(entry && entry.play_listing === slug && !('ppid' in entry), `${slug}: in store.json with its Play listing and no App Store id until App Store Connect makes one`);
+    assert.deepEqual(entry.prefixes, [slug === 'saebyeok' ? 'ko/' : 'zh/'], `${slug}: its language's site pages link it`);
+    // Apple custom pages have no name or subtitle: what shows is the promotional text (170) and the captions.
+    const versions: [string, string, [number, string][]][] = [[tongue, field(page.text, 'Promotional text') ?? '', page.captions], ...(page.hant ? [['zh-Hant', page.hant.promo, page.hant.captions] as [string, string, [number, string][]]] : [])];
+    assert.deepEqual(versions.map(v => v[0]), [...apple], `${slug}: one text per App Store language`);
+    for (const [locale, promo, captions] of versions) {
+      assert.ok([...promo].length >= 40 && [...promo].length <= 170, `${slug} ${locale}: promotional text ${[...promo].length}/170`);
+      assert.ok(captions.length >= 3 && captions.every(([, c]) => c), `${slug} ${locale}: captions`);
+      assert.deepEqual(communityIssues(slug, `${slug} ${locale}`, locale, [promo, ...captions.map(([, c]) => c)], ''), []);
+    }
+    if (page.hant) assert.equal(page.hant.captions.length, page.captions.length, `${slug}: the same shots in both scripts`);
+    // The Play listing: the same language in the en-US default slot as in its own slot(s), never English.
+    const l = playCustom.find(x => x.slug === slug)!;
+    assert.deepEqual(l.sections.map(s => s.locale), ['en-US', ...play], `${slug}: Play slots`);
+    assert.deepEqual(l.pictures, [...play], `${slug}: pictures per Play language`);
+    assert.deepEqual(l.sections[0], { ...l.sections[1], locale: 'en-US' }, `${slug}: the en-US slot carries the ${tongue} text`);
+  }
+});
+
+test('community page pictures: real screens at both iPhone sizes per App Store language, one record entry each, captions as written', () => {
+  const record = appleRecord();
+  assert.deepEqual(record.bad, []);
+  for (const [slug, { apple }] of Object.entries(COMMUNITY_PAGES)) {
+    const page = pages.find(p => p.slug === slug)!;
+    for (const locale of apple) {
+      const dir = `store/app-store/custom/${slug}/${locale}`;
+      const names = Object.keys(APPLE_SIZES).map(type => readdirSync(join(ROOT, dir, type)).filter(f => f.endsWith('.png')).sort());
+      assert.deepEqual(names[0], names[1], `${dir}: the two sizes hold different shots`);
+      const captions = captionsIn(page, locale);
+      assert.equal(names[0].length, captions.length, `${dir}: one picture per caption`);
+      for (const [type, [w, h]] of Object.entries(APPLE_SIZES)) for (const f of names[0]) assert.deepEqual(Object.values(png(`${dir}/${type}/${f}`)), [w, h, false], `${dir}/${type}/${f}`);
+      names[0].forEach((f, i) => {
+        const entry = record.log.find(e => e.id === `${slug}-${locale}-${f.replace(/\.png$/, '')}`);
+        assert.ok(entry, `${dir}/${f} has no capture record`);
+        assert.equal(entry.caption, captions[i][1], `${dir}/${f}: the caption on the picture is the page's caption ${i + 1}`);
+        assert.ok(entry.onScreen?.trim(), `${dir}/${f}: no screen text recorded`);
+      });
+    }
+  }
+});
+
+test('every verse on a community page screen is the stored 개역한글 or 和合本 text, word for word, at least one per page and language', () => {
+  const stored = new Map(read('store/scripture.md').split('\n').filter(l => /^[1-4A-Z]{3} \d+:\d+(?:-\d+)? \| /.test(l)).map(l => { const [ref, tr, shown] = l.split(' | '); return [`${ref} ${tr}`, shown]; }));
+  const all = [...appleRecord().log, ...playShots.log as unknown as ShotLog[]].filter(e => Object.keys(COMMUNITY_PAGES).some(s => e.id.startsWith(`${s}-`)));
+  assert.ok(all.length >= 20, `read only ${all.length} community screens`);
+  for (const [slug, { apple, play }] of Object.entries(COMMUNITY_PAGES)) for (const locale of [...apple, ...play]) {
+    const withVerse = all.filter(e => e.id.startsWith(`${slug}-${locale}-`) && e.verse);
+    assert.ok(withVerse.length >= 1, `${slug} ${locale}: no verse checked`);
+    for (const e of withVerse) {
+      const [ref, tr] = [e.verse!.slice(0, e.verse!.lastIndexOf(' ')), e.verse!.slice(e.verse!.lastIndexOf(' ') + 1)];
+      assert.ok(['KRV', 'CUVS', 'CUV'].includes(tr), `${e.id}: ${tr}`);
+      const shown = stored.get(e.verse!);
+      assert.ok(shown, `${e.id}: ${e.verse} is not listed in store/scripture.md`);
+      assert.deepEqual(scriptureIssues(ref, tr, shown, true), [], `${e.id}: store/scripture.md`);
+      assert.ok((e.onScreen ?? '').replace(/\s+/g, '').includes(shown.replace(/\s+/g, '')), `${e.id}: the screen does not show ${e.verse} word for word`);
+    }
+  }
+});
+
+test('the community chat screens show one real answer per language, as the live worker gave it, and no English anywhere', () => {
+  const records = [...appleRecord().log, ...(playShots.log as unknown as ShotLog[])].filter(e => Object.keys(COMMUNITY_PAGES).some(p => e.id.startsWith(`${p}-`)));
+  // No English on any community screen: only the app's name and "AI" (the chat header once said "AI · KJV 구절", #171).
+  for (const e of records) assert.doesNotMatch((e.onScreen ?? '').replace(/Peace Be Still|\bAI\b/g, ''), /[A-Za-z]{2,}/, `${e.id}: English on a ${e.id} screen`);
+  for (const [slug, { apple, play }] of Object.entries(COMMUNITY_PAGES)) for (const locale of [...apple, ...play]) {
+    const lang = /^ko/.test(locale) ? 'ko' : /^zh-(?:Hant|TW)/.test(locale) ? 'zh-Hant' : 'zh-Hans';
+    const saved = JSON.parse(read(`scripts/store-shots/chat/${lang}.json`)) as { note: string; request: { language: string; messages: { text: string }[] }; response: { kind: string; ai: boolean; text: string } };
+    assert.match(saved.note, /TEST/, `${lang}: the store-shot question is marked TEST`);
+    assert.equal(saved.request.language, lang);
+    assert.ok(saved.response.kind === 'answer' && saved.response.ai && saved.response.text.length > 40, `${lang}: a real AI answer, not a busy or fixed reply`);
+    const chat = records.find(e => e.id.startsWith(`${slug}-${locale}-`) && /-chat$/.test(e.id));
+    assert.ok(chat, `${slug} ${locale}: no chat screen`);
+    const flat = (t: string) => t.replace(/\s+/g, '');
+    assert.ok(flat(chat.onScreen ?? '').includes(flat(saved.request.messages[0].text)), `${chat.id}: the question asked is on screen`);
+    assert.ok(flat(chat.onScreen ?? '').includes(flat(saved.response.text).slice(0, 60)), `${chat.id}: the saved answer, word for word, is on screen`);
   }
 });

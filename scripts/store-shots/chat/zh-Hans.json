@@ -1,0 +1,46 @@
+{
+  "asked": "2026-11-28T17:43:06.286Z",
+  "note": "TEST: store screenshot question, real answer from the live chat worker",
+  "request": {
+    "conversation": "f9189aba-f233-4896-b608-954ad7e2b524",
+    "messages": [
+      {
+        "role": "user",
+        "text": "最近晚上总是睡不着，心里很乱。有什么经文可以读？"
+      }
+    ],
+    "door": "faith",
+    "voice": "plain",
+    "language": "zh-Hans",
+    "journey": "psalm-nights",
+    "freeConsent": true,
+    "region": "SG"
+  },
+  "response": {
+    "kind": "answer",
+    "ai": true,
+    "text": "当你感到心乱如麻、无法入睡时，这种不安是很真实的。上帝并不要求你必须时刻保持平静，祂能接纳你所有的焦虑。在诗篇 56:3 中，你可以看到当恐惧袭来时，你可以选择依靠上帝。与其试图强迫自己停止思考，不如把那些让你睡不着的事一件件告诉祂。把你的担忧当作一种对话，即使你只是在心里默默诉说。上帝在深夜里依然听着，祂并不觉得你的烦恼是负担。愿祂在黑夜中赐你安稳。",
+    "scripture": [
+      {
+        "ref": "诗篇 56:3",
+        "translation": "CUVS",
+        "text": "我惧怕的时候要倚靠你。",
+        "book": "PSA",
+        "chapter": 56,
+        "verse": 3
+      },
+      {
+        "ref": "腓立比书 4:6-7",
+        "translation": "CUVS",
+        "text": "应当一无挂虑、只要凡事借着祷告、祈求、和感谢、将你们所要的告诉　神。 神所赐出人意外的平安、必在基督耶稣里、保守你们的心怀意念。",
+        "book": "PHI",
+        "chapter": 4,
+        "verse": 6,
+        "endVerse": 7
+      }
+    ],
+    "remaining": 4,
+    "reminder": false,
+    "limit": 5
+  }
+}
