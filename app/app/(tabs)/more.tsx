@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { tabsFor } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { LinkRow, Screen, Title } from '../../src/ui';
+import { HomeLink } from '../../src/ui/home';
 
 export default function More() {
   const t = useT('journey');
@@ -14,7 +15,8 @@ export default function More() {
   const router = useRouter();
   return (
     <Screen edges={['top']}>
-      <View style={{ marginTop: 24, marginBottom: 6 }}><Title>{t('tabs.more')}</Title></View>
+      <HomeLink />
+      <View style={{ marginTop: 8, marginBottom: 6 }}><Title>{t('tabs.more')}</Title></View>
       <LinkRow label={t('more.settings')} onPress={() => router.push('/settings')} />
       {tabsFor(settings).includes('bible') && <LinkRow label={t('more.saved')} onPress={() => router.push('/bible/saved')} />}
       <LinkRow label={t('more.journal')} onPress={() => router.push('/today/journal')} />

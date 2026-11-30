@@ -12,6 +12,7 @@ import { daily, pages, useDeclaration, useStories, type DailyPage } from '../../
 import { DeclarationVerse } from '../../src/screens/daily/DeclarationVerse';
 import { dawnLabel } from '../../src/screens/daily/Dawn';
 import { WeekStrip } from '../../src/ui/week';
+import { HomeLink } from '../../src/ui/home';
 import { ReminderOffer, useReminder } from '../../src/reminders';
 import { clock } from '../../src/clock';
 import { listenTracks, isPreviewSample } from '../../src/screens/listen/preview';
@@ -60,6 +61,7 @@ export default function Today() {
 
   return (
     <Screen edges={['top']}>
+      <HomeLink />
       {canUse('streak') && <WeekStrip />}
       <ReminderOffer />
       {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t('today.declaration.label'), word.key ? t(word.key) : word.text!, <>

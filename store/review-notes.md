@@ -22,7 +22,7 @@ PAID FEATURES
 9. Every past story, longer reading plans and declaration topics (Today). Without a purchase each opens the price screen.
 
 WRITE YOUR OWN NIGHT (new in 1.0.1; paid, 18 and over, English and Spanish)
-10. Delete and reinstall (or More > Settings to change the door). Tap "With mindset & imagination", enter birth year 1990, pick any start.
+10. Tap Home at the top of any tab to change the door (or delete and reinstall). Tap "With meditation & creating your reality", enter birth year 1990, pick any start.
 11. Nights tab > "Write your own night" (marked Paid plan). Its screen explains it; "See plans" opens the price screen. Buy with the sandbox Apple ID.
 12. Type a hope (for example "a quiet morning in a new apartment"), tap "Write my moment". The first time, a screen names every service that reads it (Cloudflare Workers AI safety model, then DeepSeek V4.1 Flash via OpenRouter, Google Gemini as fallback; none trains on it); tap "Agree and write my moment". Change any word, then "Start the night" with the phone voice, or record your own voice (the recording stays on the phone and is left out of iCloud backup).
 13. Under 18, or on a Korean or Chinese phone, it is never shown.
@@ -50,7 +50,7 @@ DATA
 ## Google Play: App access
 
 The paid plan has no account. To review it without buying:
-1. Tap "With God's Word" (or "With mindset & imagination" for Write your own night), enter birth year 1990, pick any start.
+1. Tap "With God's Word" (or "With meditation & creating your reality" for Write your own night), enter birth year 1990, pick any start.
 2. More > Settings > A paid plan. Under the plans, tap "Have a review code?".
 3. Type the 10-digit code: PBS_PLAY_REVIEW_CODE (vault; pasted here in Play Console, never in this file). The paid plan opens for 7 days on that device.
 Then follow steps 7 to 15 above (Write your own night, Korean and Chinese and 새벽기도 work the same on Android; recording your own voice is iPhone only, so Android reads the moment in the phone's voice).

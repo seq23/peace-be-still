@@ -338,6 +338,9 @@ export const CHECKS: Record<string, Check> = {
     const bar = c.ui.tree();
     for (const k of TABS) if (!has(bar, tab('en', k))) miss(c, `an adult on the God's Word door has no ${k} tab`);
     step(c, 'looked for all five tabs');
+    // 12-5 AM on the runner's clock Today opens on "Go back to sleep" (gate run 46333302893, 02:49 UTC): the declaration
+    // sits behind "Show everything", as it does for a person awake then.
+    past3am(c);
     look(c, label(t('today.declaration.label')), 30_000, 'Today\'s declaration');
     const ref = c.ui.waitFor(els => els.find(e => /\b\d+:\d+/.test(e.text) && /[A-Z][a-z]+/.test(e.text)), 30_000, 'a verse reference on Today', false);
     if (!ref) miss(c, 'Today shows no verse reference (book chapter:verse) under the declaration');
