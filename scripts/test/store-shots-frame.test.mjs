@@ -28,6 +28,11 @@ test('a tab bar pinned to the bottom edge is not cut, and a flush last line over
   assert.deepEqual(cutAtEdges([{ top: 780, bottom: 798, clipTop: 0, clipBottom: 800, scrolls: false, text: 'Today' }], H), []);
   assert.deepEqual(cutAtEdges([{ top: 756, bottom: 776, clipTop: 0, clipBottom: 776, scrolls: true, text: 'last line' }], 776, { safeBottom: 0 }), []);
 });
+test('a chip whose border shows by 3 px at the bottom (run 46478892620) is cut; a 3 px text sliver is not', () => {
+  assert.deepEqual(cutAtEdges([{ top: 773, bottom: 819, clipTop: 0, clipBottom: 776, scrolls: true, box: true, text: '[control] English' }], 776, { safeBottom: 0 }).map(c => c.edge), ['bottom']);
+  assert.deepEqual(cutAtEdges([{ top: 773, bottom: 795, clipTop: 0, clipBottom: 776, scrolls: true, text: 'English' }], 776, { safeBottom: 0 }), []);
+  assert.equal(cleanScroll([[0, 30], [773, 819, true]], 0, 0, 776, true, true, { safeBottom: 0 }), null);
+});
 test('the nearest clean scroll position: past the sliced line, never into another', () => {
   // A stray "Not now" at 100..130 and a title at 0..40; asked for 112 (slices "Not now").
   const lines = [[0, 40], [100, 130], [140, 170], [880, 900]];

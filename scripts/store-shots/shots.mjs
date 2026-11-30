@@ -107,6 +107,7 @@ const PLAY_AT = 252; // the night player, 4:12 in
 // it is captured HOME_BAR px shorter and set in the same 390x800 phone over its own background, so its last line sits
 // clear of the phone's edge as on a real phone, never against it (run 46473754948: Psalm 4's last line touched it).
 const HOME_BAR = 24;
+const FRAME_MOVE = 80;
 
 // A shot: [n, key, route, scheme, headline, sub line, line the screen must show, extra]. extra: hour (the phone's hour,
 // Today changes with it), tap (open a shelf), scroll (bring a line near the top, `gap` px below it, or 'end'), chat
@@ -583,18 +584,21 @@ for (const shot of RUN) {
     if (!sc) return null;
     sc.setAttribute('data-pbs-frame', '1');
     const r = sc.getBoundingClientRect(), lines = [];
-    const add = (x) => { if (x.height > 0 && x.width > 0) lines.push([x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop]); };
+    const add = (x, box = false) => { if (x.height > 0 && x.width > 0) lines.push([x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop, box]); };
     const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const x of rg.getClientRects()) add(x); }
     for (const e of sc.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
-      const control = e.matches('[role=button],button,input,textarea,[role=radio],[role=switch],[role=checkbox]') || parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
-      if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x); }
+      const control = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+      if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x, true); }
     return { view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines };
   }, BUTTON_MAX);
   const edges = VH < 800 ? { safeBottom: 0 } : {};
+  // A box counts only with an edge you can see (a border or a fill); a whole verse row you can tap has neither, and its
+  // text lines count. The nearest clean position within FRAME_MOVE px; past that the shot fails, never reframed blind.
   let framedAt = null;
   if (geo) {
     framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, edges);
+    if (framedAt !== null && Math.abs(framedAt - geo.scroll) > FRAME_MOVE) { errors.push(`clean edges only ${Math.round(framedAt - geo.scroll)} px from the asked position`); framedAt = null; }
     if (framedAt !== null && framedAt !== Math.round(geo.scroll)) { await page.evaluate((y) => { document.querySelector('[data-pbs-frame]').scrollTop = y; }, framedAt); await page.waitForTimeout(600); }
   }
   const lineBoxes = await page.evaluate((buttonMax) => {
@@ -604,8 +608,8 @@ for (const shot of RUN) {
     for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim() || !n.parentElement) continue; const [clipTop, clipBottom, scrolls] = clipOf(n.parentElement); const rg = document.createRange(); rg.selectNodeContents(n);
       for (const x of rg.getClientRects()) if (x.height > 0 && x.width > 0) out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, scrolls, text: n.nodeValue.trim().slice(0, 60) }); }
     for (const e of document.body.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
-      const control = e.matches('[role=button],button,input,textarea,[role=radio],[role=switch],[role=checkbox]') || parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
-      if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) { const [clipTop, clipBottom, scrolls] = clipOf(e.parentElement ?? e); out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, scrolls, text: `[control] ${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 50)}` }); } }
+      const control = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+      if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) { const [clipTop, clipBottom, scrolls] = clipOf(e.parentElement ?? e); out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, scrolls, box: true, text: `[control] ${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 50)}` }); } }
     return out;
   }, BUTTON_MAX);
   const cut = cutAtEdges(lineBoxes, VH, edges);
