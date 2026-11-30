@@ -32,9 +32,23 @@ export function cutAtEdges(items, h, { tol = TOL, safeTop = SAFE, safeBottom = S
   return out;
 }
 
+/** A text line's ink, from its box and the font's measures (canvas measureText): the box is the primary font's
+ *  ascent + descent around the baseline; the ink is the glyphs' own ascent and descent, which a fallback font can push
+ *  past the box (Hangul tops at the box's very top, run 46489133699) or keep well inside it (Noto CJK leaves ~3.7 px of
+ *  empty box under the glyphs, run 46494538895). Box tolerances could not fit both; ink does.
+ *  m: { fontAscent, inkAscent, inkDescent } in px. */
+export function inkOf(top, bottom, m) {
+  if (!m || !(m.fontAscent > 0) || !(m.inkAscent + m.inkDescent > 0)) return [top, bottom];
+  const base = top + m.fontAscent;
+  return [base - m.inkAscent, base + m.inkDescent];
+}
+
 /** True when no line is cut at a scroll position s. lines: [top, bottom] in the scroll content's own coordinates;
  *  view: the scroll area's height; topEdge / bottomEdge: whether that side of the scroll area is the frame's edge. */
-export function cleanAt(lines, s, view, topEdge, bottomEdge, { tol = TOL, safeTop = SAFE, safeBottom = SAFE } = {}) {
+export function cleanAt(lines, s, view, topEdge, bottomEdge, { tol = TOL, safeTop = SAFE, safeBottom = SAFE, keep = null } = {}) {
+  // keep: the shot's own line [top, bottom] in the same coordinates; a position that does not show it whole and clear
+  // of both edges is no frame for this shot (run 46494538895 framed "the Father of mercies" off the screen).
+  if (keep && (keep[0] < s + safeTop || keep[1] > s + view - safeBottom)) return false;
   for (const [a, b, box] of lines) {
     const t = box ? 0.5 : tol;
     if (topEdge && b > s + t && a < s + safeTop) return false;

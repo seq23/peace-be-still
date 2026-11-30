@@ -580,7 +580,13 @@ for (const shot of RUN) {
   await page.evaluate((re) => { const rx = new RegExp(re); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) n.nodeValue = n.nodeValue.replace(rx, ''); }, PREVIEW_LABEL.source);
   // Clean edges (frame.mjs): move the screen's scroll area to the nearest position where no line of text or button
   // is cut by the top or bottom of the frame, then measure every line once more; a cut line fails the run.
-  const geo = await page.evaluate((buttonMax) => {
+  // Every text line is measured as ink (frame.mjs inkOf): the page gets the same formula, fed by canvas measureText.
+  await page.evaluate(() => { const cv = document.createElement('canvas').getContext('2d'), memo = new Map();
+    window.__pbsInk = (el, text, top, bottom) => { const cs = getComputedStyle(el), font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, k = `${font}\u0000${text}`;
+      if (!memo.has(k)) { cv.font = font; const m = cv.measureText(text); memo.set(k, { fontAscent: m.fontBoundingBoxAscent, inkAscent: m.actualBoundingBoxAscent, inkDescent: m.actualBoundingBoxDescent }); }
+      const m = memo.get(k); if (!(m.fontAscent > 0) || !(m.inkAscent + m.inkDescent > 0)) return [top, bottom];
+      const base = top + m.fontAscent; return [base - m.inkAscent, base + m.inkDescent]; }; });
+  const geo = await page.evaluate(([buttonMax, must]) => {
     const H = innerHeight;
     const scrollers = [...document.querySelectorAll('*')].filter(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 2);
     const sc = scrollers.sort((a, b) => b.clientHeight * b.clientWidth - a.clientHeight * a.clientWidth)[0];
@@ -589,18 +595,22 @@ for (const shot of RUN) {
     const r = sc.getBoundingClientRect(), lines = [];
     const add = (x, box = false) => { if (x.height > 0 && x.width > 0) lines.push([x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop, box]); };
     const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
-    for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const x of rg.getClientRects()) add(x); }
+    let keep = null;
+    for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim() || !n.parentElement) continue; const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const x of rg.getClientRects()) { if (!(x.height > 0 && x.width > 0)) continue; const [a, b] = window.__pbsInk(n.parentElement, n.nodeValue.trim(), x.top, x.bottom);
+        lines.push([a - r.top + sc.scrollTop, b - r.top + sc.scrollTop, false]);
+        if (must && n.nodeValue.includes(must)) keep = keep ? [Math.min(keep[0], a - r.top + sc.scrollTop), Math.max(keep[1], b - r.top + sc.scrollTop)] : [a - r.top + sc.scrollTop, b - r.top + sc.scrollTop]; } }
     for (const e of sc.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
       const control = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x, true); }
-    return { view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines };
-  }, BUTTON_MAX);
+    return { view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines, keep };
+  }, [BUTTON_MAX, shot.must]);
   const edges = VH < 800 ? { safeBottom: 0 } : {};
   // A box counts only with an edge you can see (a border or a fill); a whole verse row you can tap has neither, and its
   // text lines count. The nearest clean position within FRAME_MOVE px; past that the shot fails, never reframed blind.
   let framedAt = null;
   if (geo) {
-    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, edges);
+    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, keep: geo.keep });
     if (framedAt !== null && Math.abs(framedAt - geo.scroll) > FRAME_MOVE) { errors.push(`clean edges only ${Math.round(framedAt - geo.scroll)} px from the asked position`); framedAt = null; }
     if (framedAt !== null && framedAt !== Math.round(geo.scroll)) { await page.evaluate((y) => { document.querySelector('[data-pbs-frame]').scrollTop = y; }, framedAt); await page.waitForTimeout(600); }
   }
@@ -609,7 +619,7 @@ for (const shot of RUN) {
     const clipOf = (el) => { let t = -Infinity, b = Infinity, sc = false; for (let p = el; p && p !== document.documentElement; p = p.parentElement) { const oy = getComputedStyle(p).overflowY; if (oy !== 'visible') { const r = p.getBoundingClientRect(); t = Math.max(t, r.top); b = Math.min(b, r.bottom); if (/auto|scroll/.test(oy) && p.scrollHeight > p.clientHeight + 2) sc = true; } } return [t, b, sc]; };
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim() || !n.parentElement) continue; const [clipTop, clipBottom, scrolls] = clipOf(n.parentElement); const rg = document.createRange(); rg.selectNodeContents(n);
-      for (const x of rg.getClientRects()) if (x.height > 0 && x.width > 0) out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, scrolls, text: n.nodeValue.trim().slice(0, 60) }); }
+      for (const x of rg.getClientRects()) if (x.height > 0 && x.width > 0) { const [top, bottom] = window.__pbsInk(n.parentElement, n.nodeValue.trim(), x.top, x.bottom); out.push({ top, bottom, clipTop, clipBottom, scrolls, text: n.nodeValue.trim().slice(0, 60) }); } }
     for (const e of document.body.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
       const control = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) { const [clipTop, clipBottom, scrolls] = clipOf(e.parentElement ?? e); out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, scrolls, box: true, text: `[control] ${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 50)}` }); } }

@@ -2,7 +2,7 @@
 // a list that scrolls on under the tab bar is not, and the nearest clean scroll position is found.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanAt, cleanScroll, cutAtEdges } from '../store-shots/frame.mjs';
+import { cleanAt, cleanScroll, cutAtEdges, inkOf } from '../store-shots/frame.mjs';
 
 const H = 800;
 test('a Bible line sliced by the top of the frame is cut', () => {
@@ -52,4 +52,26 @@ test('both edges at once, and null when no position is clean', () => {
   const s = cleanScroll([[27, 64], [764, 812]], 0, 40, 800, true, true);
   assert.ok(s >= 18 && s <= 21, `got ${s}`);
   assert.equal(cleanScroll([[0, 900]], 0, 100, 800, true, true), null);
+});
+test('ink, not the line box: Hangul ink above its box is caught, Noto CJK padding under the glyphs is not counted', () => {
+  // Box 798.7..820.7 (primary font ascent 17), Hangul glyphs 18.3 up from the baseline: ink starts above the box.
+  const ko = inkOf(798.7, 820.7, { fontAscent: 17, inkAscent: 18.3, inkDescent: 1.5 });
+  assert.ok(ko[0] < 798.7, `ink top ${ko[0]}`);
+  assert.deepEqual(cutAtEdges([{ top: ko[0], bottom: ko[1], clipTop: 0, clipBottom: 800, scrolls: true, text: '하였느니라' }], 800).map(c => c.edge), ['bottom']);
+  // Box 769..791 with 3.7 px of empty box under the glyphs: ink ends at 787.3, 12.7 px clear of an 800 frame.
+  const zh = inkOf(769, 791, { fontAscent: 17, inkAscent: 15, inkDescent: 1.3 });
+  assert.ok(Math.abs(zh[1] - 787.3) < 1e-9, `ink bottom ${zh[1]}`);
+  assert.deepEqual(cutAtEdges([{ top: zh[0], bottom: zh[1], clipTop: 0, clipBottom: 800, scrolls: true, text: '哭有时' }], 800), []);
+  assert.deepEqual(inkOf(10, 30, null), [10, 30], 'no measures: the box itself');
+  assert.deepEqual(inkOf(10, 30, { fontAscent: 0, inkAscent: 5, inkDescent: 1 }), [10, 30], 'broken measures: the box itself');
+});
+test("keep: never a frame that loses the shot's own line (run 46494538895: the Father of mercies)", () => {
+  // The shot's line at 24..48 and a line at 796..818 just showing at the bottom. Without keep the nearest clean frame
+  // is 48: the bottom line whole, the shot's line scrolled off the top. With keep there is none, so the shot fails.
+  const lines = [[24, 48], [796, 818]];
+  assert.equal(cleanScroll(lines, 0, 200, 800, true, true), 48);
+  assert.equal(cleanScroll(lines, 0, 200, 800, true, true, { keep: [24, 48] }), null);
+  assert.equal(cleanAt(lines, 48, 800, true, true, { keep: [24, 48] }), false);
+  assert.equal(cleanAt([[24, 48], [700, 722]], 0, 800, true, true, { keep: [24, 48] }), true);
+  assert.equal(cleanScroll([[0, 900]], 0, 100, 800, true, true, { keep: [0, 900] }), null);
 });
