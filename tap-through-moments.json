@@ -1,0 +1,298 @@
+{
+  "app": "Peace Be Still",
+  "brand": "every-tongue",
+  "about": "The \"For when…\" moments, the journey picker one tap from Today, and the paid button and card (her asks 29 Nov 2026), split from tap-through.json (one flow holds at most 40 steps). Preview switches and storage as in tap-through.json: ?paid=0 is the free lane, ?paid=1 preview paid access (no purchase). Each paid line on the Today card is mapped to the screen behind it, opened directly with ?paid=1 (the same steps as tap-through.json, repeated here so this file's promises are proven in this run). Every journey states its hour (pbs-preview-hour 21, 9 PM).",
+  "route_storage": {
+    "peace-be-still-settings": {
+      "door": "faith",
+      "age": "adult",
+      "ageSetAt": 0,
+      "voice": "church",
+      "language": "en",
+      "journey": "hush-harbor"
+    },
+    "pbs-preview-hour": "21"
+  },
+  "journeys": [
+    {
+      "name": "moments",
+      "start": "/today",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "faith",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "church",
+          "language": "en",
+          "journey": "hush-harbor"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "see": "For when…",
+          "id": "list"
+        },
+        {
+          "tap": "For when you can't sleep",
+          "then": "Someone to talk to",
+          "id": "moment"
+        },
+        {
+          "see": "Talk it through",
+          "id": "talk"
+        },
+        {
+          "sweep": true
+        }
+      ]
+    },
+    {
+      "name": "grief-route",
+      "start": "/grief",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "faith",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "church",
+          "language": "en",
+          "journey": "hush-harbor"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "see": "For when you've lost someone",
+          "id": "grief"
+        },
+        {
+          "sweep": true
+        }
+      ]
+    },
+    {
+      "name": "journey-change",
+      "start": "/today",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "faith",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "church",
+          "language": "en",
+          "journey": "hush-harbor"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "see": "Your journey",
+          "id": "journey"
+        },
+        {
+          "tap": "Change your journey",
+          "then": "Choose your journey",
+          "id": "picker"
+        }
+      ]
+    },
+    {
+      "name": "today-paid-card",
+      "start": "/today?paid=0",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "faith",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "church",
+          "language": "en",
+          "journey": "hush-harbor"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "see": "Unlimited Bible chat, and a session every night",
+          "id": "card"
+        },
+        {
+          "tap": "Get unlimited Bible chat",
+          "then": "A paid plan",
+          "id": "to-paywall"
+        }
+      ]
+    },
+    {
+      "name": "settings-paid",
+      "start": "/settings?paid=0",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "faith",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "church",
+          "language": "en",
+          "journey": "hush-harbor"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "see": "Get unlimited Bible chat",
+          "id": "button"
+        },
+        {
+          "tap": "Get unlimited Bible chat",
+          "then": "A paid plan",
+          "id": "to-paywall"
+        }
+      ]
+    },
+    {
+      "name": "paid-chat",
+      "start": "/chat?paid=1",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "faith",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "church",
+          "language": "en",
+          "journey": "hush-harbor"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "see": "Your chat is private: the paid AI service does not use what you type to improve its AI.",
+          "id": "private"
+        }
+      ]
+    },
+    {
+      "name": "paid-night",
+      "start": "/listen/preview-psalm-night-en?paid=1&nights=used",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "faith",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "church",
+          "language": "en",
+          "journey": "hush-harbor"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "wait": 1500
+        },
+        {
+          "see": "This audio is not ready yet. Please try again later.",
+          "id": "open"
+        }
+      ]
+    },
+    {
+      "name": "chat-memory",
+      "start": "/settings?paid=1",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "faith",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "church",
+          "language": "en",
+          "journey": "hush-harbor"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "tap": "What the chat remembers",
+          "then": "/^With a paid plan, the chat keeps one short note of what you.ve shared/",
+          "id": "memory"
+        }
+      ]
+    },
+    {
+      "name": "paid-stories",
+      "start": "/today/stories?paid=1",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "faith",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "church",
+          "language": "en",
+          "journey": "hush-harbor"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "/^[A-Z][a-z]{2} \\d{1,2}, \\d{4}, /"
+          },
+          "then": "Read in Bible ›",
+          "id": "past-story"
+        }
+      ]
+    },
+    {
+      "name": "made-for-you",
+      "start": "/made-for-you?paid=1",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "faith",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "church",
+          "language": "en",
+          "journey": "hush-harbor"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "fill": "What’s on your mind tonight?",
+          "value": "TEST tap-through note, never sent"
+        },
+        {
+          "see": "/^Make my session/",
+          "id": "form"
+        }
+      ]
+    }
+  ],
+  "promises": [
+    {
+      "text": "Unlimited Bible chat, and a session every night",
+      "on": "today-paid-card:card",
+      "built": "paid-chat:private"
+    },
+    {
+      "text": "a session every night",
+      "on": "today-paid-card:card",
+      "built": "paid-night:open"
+    },
+    {
+      "text": "Whispered sessions made for you",
+      "on": "today-paid-card:card",
+      "built": "made-for-you:form"
+    },
+    {
+      "text": "a chat that remembers what you share",
+      "on": "today-paid-card:card",
+      "built": "chat-memory:memory"
+    },
+    {
+      "text": "every past story",
+      "on": "today-paid-card:card",
+      "built": "paid-stories:past-story"
+    }
+  ],
+  "native_only": []
+}
