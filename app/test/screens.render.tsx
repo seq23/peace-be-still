@@ -4022,3 +4022,18 @@ test('Today and the empty chat: an adult on the free lane sees one calm paid car
   try { assert.equal(card(child).length, 0); } finally { await act(async () => child.unmount()); }
 });
 
+
+test('Today\'s verse card names its reference while the bundled Bible is still opening (fresh install, slow first open)', async () => {
+  (globalThis as any).__pbsSqlFailures = 3;
+  const tree = await mount('today', { ...base, journey: 'psalm-nights' });
+  try {
+    const shown = strings(tree);
+    const card = texts(tree).find(x => x.startsWith(en['reader.loading']));
+    assert.ok(card, `the verse words are still loading: ${shown}`);
+    assert.match(card!, /\n[1-3]?\s?[A-Z][a-z]+ \d+:\d+(-\d+)? · KJV$/, `a reference shows under "Loading…" before the verse loads`);
+  } finally {
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 2000)); });
+    (globalThis as any).__pbsSqlFailures = 0;
+    await act(async () => tree.unmount());
+  }
+});
