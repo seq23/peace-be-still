@@ -580,11 +580,16 @@ test('screenshots: both iPhone sizes in every store language, exact pixels, no a
     sets.push(names[0]);
   }
   assert.equal(sets.length, 5);
-  const record = JSON.parse(read(`${shotsDir}/shots.json`)) as { bad: unknown[]; log: { id: string; text: string; caption: string; url?: string; answer?: { kind: string; ai: boolean } }[] };
+  const record = JSON.parse(read(`${shotsDir}/shots.json`)) as { bad: unknown[]; added?: { pages: string[] }[]; log: { id: string; text: string; caption: string; url?: string; answer?: { kind: string; ai: boolean } }[] };
   assert.deepEqual(record.bad, [], 'the capture run named a bad screen');
+  // Pages merged in by an earlier run (`added`, the Korean and Chinese pages of 28 Nov 2026) were recorded before the
+  // capture kept the answer itself: their chat shot must still show an answer under the on-screen AI mark.
+  const merged = (record.added ?? []).flatMap(a => a.pages);
+  const isAnswer = (l: (typeof record.log)[number]) => l.answer ? l.answer.kind === 'answer' && l.answer.ai
+    : merged.some(p => l.id.startsWith(`${p}-`)) && /^AI · .+\n(?!\s*$).{40,}/mu.test(l.text);
   // The paywall is never a default-page shot, and every chat shot is a real AI answer, marked AI.
   assert.ok(record.log.every(l => !/\/paid/.test(l.url ?? '')), 'a price screen is in the default set');
-  for (const l of record.log.filter(x => /-(?:chat|ask)$/.test(x.id))) assert.ok(l.answer?.kind === 'answer' && l.answer.ai, `${l.id}: the chat shot is not a real AI answer`);
+  for (const l of record.log.filter(x => /-(?:chat|ask)$/.test(x.id))) assert.ok(isAnswer(l), `${l.id}: the chat shot is not a real AI answer`);
   const titles = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
   // A custom page's entries start with its slug; every other entry is a default-page shot.
   const defaults = record.log.filter(l => !pages.some(p => l.id.startsWith(`${p.slug}-`)));

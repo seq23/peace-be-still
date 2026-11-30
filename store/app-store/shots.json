@@ -1,165 +1,670 @@
 {
-  "base": "https://06cb4452.peace-be-still-app-preview.pages.dev",
+  "base": "https://0ba93159.peace-be-still-app-preview.pages.dev",
   "log": [
     {
-      "id": "en-US-01-private",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/paid",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/paid",
-      "caption": "Unlimited Bible chat, kept private",
+      "id": "en-US-01-night",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/listen/c10885fa4115a5242d8168a181befd093cc41b1576fe515f9665ba2e556b00df",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/listen/c10885fa4115a5242d8168a181befd093cc41b1576fe515f9665ba2e556b00df",
+      "caption": "Fall asleep to the Psalms",
+      "sub": "Whispered, word for word from the King James Bible",
       "errors": [],
-      "text": "Close\nA paid plan\nEverything free stays yours. A plan adds:\nUnlimited Bible chat\nPrivate for your first 50 messages each day; after that, chat keeps going, just not private.\nYour private chats are never used to train AI.\nThe chat remembers what you share.\nA sleep session every night, plus ones made for you.\nEvery past story, and reading plans of 30 days and more.\nDeclaration topics and offline downloads.\nWhat you write for a session made for you goes to free AI services first, and they may use it for training.\n●\nYearly\n$39.99 a year, About $3.33 a month\n○\nMonthly\n$7.99 a month\nJoin for $39.99 a year  ›\nNo trial. Apple charges $39.99 when your purchase is confirmed. It renews yearly at $39.99 unless you cancel.\nCancel in two taps ›\nNothing free is ever taken back.\nYour price never rises while you stay.\nRestore Purchases\nTerms\nPrivacy\nPayment is charged to your Apple Account. To stop renew"
+      "text": "Close\nPSALM NIGHTS\nPsalm 23: The Lord Is My Shepherd\n12 min · Voice made with AI\nA Psalm of David. The LORD is my shepherd; I shall not want.\nPSALM 23:1 · KJV\n0:00\n12:03\n−15\n+15\nSleep timer\nOff · fades out\nYour first night is free. After that, one Psalm Night a week.\nDownloads are included with a subscription.",
+      "onScreen": "Close\nPsalm Nights\nPsalm 23: The Lord Is My Shepherd\n12 min · Voice made with AI\nA Psalm of David. The LORD \nis\n my shepherd; I shall not want.\nPsalm 23:1\n · \nKJV\n0:00\n12:03\n−15\n+15\nSleep timer\nOff · fades out\nYour first night is free. After that, one Psalm Night a week.\nDownloads are included with a subscription.",
+      "position": "not started"
     },
     {
-      "id": "en-US-02-night",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/listen/c10885fa4115a5242d8168a181befd093cc41b1576fe515f9665ba2e556b00df",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/listen/c10885fa4115a5242d8168a181befd093cc41b1576fe515f9665ba2e556b00df",
-      "caption": "Fall asleep to whispered Psalms",
+      "id": "en-US-02-chat",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "caption": "Bring what keeps you up at night",
+      "sub": "Bible chat answers with Scripture, day or night. Every answer is marked AI.",
       "errors": [],
-      "text": "Close\nPSALM NIGHTS\nPsalm 23: The Lord Is My Shepherd\n12 min · Voice made with AI\nA Psalm of David. The LORD is my shepherd; I shall not want.\nPSALM 23:1 · KJV\n0:00\n12:03\n−15\n+15\nSleep timer\nOff · fades out\nYour first night is free. After that, one Psalm Night a week.\nDownloads are included with a subscription."
+      "text": "Home\nChat\nAI · VERSES FROM KJV\n+ New chat\nI can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?\nAI · NOT A PASTOR OR A PERSON\nMoney worries have a way of filling the whole night until the ceiling feels low and the air runs thin. We try to calculate our way out of tomorrow before tomorrow even arrives. Scripture tells us not to be anxious about those things, but to let our requests be made known to God with thanksgiving (Philippians 4:6-7). He is not surprised by a dry account or a steep bill. Let go of trying to fix the whole year in the middle of the night. Ask your church family to join you in prayer for peace over your home this week.\nPHILIPPIANS 4:6-7 · KJV\nBe careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, ",
+      "onScreen": "I can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?\nAI · not a pastor or a person\nMoney worries have a way of filling the whole night until the ceiling feels low and the air runs thin. We try to calculate our way out of tomorrow before tomorrow even arrives. Scripture tells us not to be anxious about those things, but to let our requests be made known to God with thanksgiving (Philippians 4:6-7). He is not surprised by a dry account or a steep bill. Let go of trying to fix the whole year in the middle of the night. Ask your church family to join you in prayer for peace over your home this week.\nPhilippians 4:6-7 · KJV\nBe careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.\nReport this answer\nToday\nChat\nBible\nNights\nMore",
+      "question": "I can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?",
+      "answer": {
+        "kind": "answer",
+        "ai": true,
+        "text": "Money worries have a way of filling the whole night until the ceiling feels low and the air runs thin. We try to calculate our way out of tomorrow before tomorrow even arrives. Scripture tells us not to be anxious about those things, but to let our requests be made known to God with thanksgiving (Philippians 4:6-7). He is not surprised by a dry account or a steep bill. Let go of trying to fix the whole year in the middle of the night. Ask your church family to join you in prayer for peace over your home this week.",
+        "scripture": [
+          {
+            "ref": "Philippians 4:6-7",
+            "translation": "KJV",
+            "text": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
+            "book": "PHI",
+            "chapter": 4,
+            "verse": 6,
+            "endVerse": 7
+          }
+        ],
+        "remaining": 4,
+        "reminder": false,
+        "limit": 5
+      }
     },
     {
-      "id": "en-US-03-grief",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/grief",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/grief",
-      "caption": "For when you’ve lost someone",
+      "id": "en-US-03-morning",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "caption": "A word for every morning",
+      "sub": "One verse, one line to say out loud, and a short prayer",
       "errors": [],
-      "text": "←  Back\nGOD'S WORD\nFor when you've lost someone\nVerses and a few quiet words to say, for the days and the nights after a loss. Take only what helps.\nThe LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.\nPSALM 34:18 · KJV\nMy heart is broken. I do not have to hide that from God. He comes near to the broken, so I let Him come near to me.\nJesus wept.\nJOHN 11:35 · KJV\nJesus wept for His friend Lazarus, even knowing what He was about to do. My tears are not a lack of faith. I can cry, and He understands.\nBlessed are they that mourn: for they shall be comforted.\nMATTHEW 5:4 · KJV\nI am allowed to mourn. I do not have to rush it, and I do not have to explain it to anyone.\nThou tellest my wanderings: put thou my tears into thy bottle: are they not in thy book?\nPSALM 56:8 · KJV\nNot one of my tears is lost. God sees every one, and He knows the name of the"
+      "text": "Back\nDaily declaration\nJesus is knocking. This morning I open the door and invite Him in.\nBehold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me.\nRevelation 3:20 · KJV\nLord, help me trust you in what today brings. Amen.\nMark as said  ›\nShare card\nTopics for your declaration come with a plan ›",
+      "onScreen": "Back\nDaily declaration\nJesus is knocking. This morning I open the door and invite Him in.\nBehold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me.\nRevelation 3:20 · KJV\nLord, help me trust you in what today brings. Amen.\nMark as said  ›\nShare card\nTopics for your declaration come with a plan ›"
     },
     {
-      "id": "en-US-04-mfy",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/made-for-you?paid=1&state=ready",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/made-for-you?paid=1&state=ready",
-      "caption": "Made from what you write, with a paid plan",
+      "id": "en-US-04-story",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/story",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/story",
+      "caption": "A new Bible story every day",
+      "sub": "Say it back, call and response, the way church does",
       "errors": [],
-      "text": "←  Back\nMade for you\nPSALM NIGHTS\nYOUR SESSIONS\nPsalm Nights · 12 min\nNovember 20, 2026\nNEW\n›\nYou can ask for another tomorrow."
+      "text": "Back\nIn the Beginning\nRetold with AI help and checked before publishing.\nIn the beginning God created the heaven and the earth.\nGENESIS 1:1 · KJV\nAnd the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.\nGENESIS 1:2 · KJV\nRETELLING\nBefore anything else, there was God. The earth had no shape. It was empty, and darkness covered the deep waters. But even there, Church, in the dark, the Spirit of God was moving.\nAnd God said, Let there be light: and there was light.\nGENESIS 1:3 · KJV\nRETELLING\nThe first thing God made was light. He saw that it was good, and he divided the light from the dark. He named the light Day and named the darkness Night. Evening came, then morning, and that was the first day.\nDay two, God made the sky, the wide firmament, and divided the waters above from the waters below. Day three, ",
+      "onScreen": "Back\nIn the Beginning\nRetold with AI help and checked before publishing.\nIn the beginning God created the heaven and the earth.\nGenesis 1:1 · KJV\nAnd the earth was without form, and void; and darkness \nwas\n upon the face of the deep. And the Spirit of God moved upon the face of the waters.\nGenesis 1:2 · KJV\nRetelling\nBefore anything else, there was God. The earth had no shape. It was empty, and darkness covered the deep waters. But even there, Church, in the dark, the Spirit of God was moving."
     },
     {
-      "id": "es-MX-01-private",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/paid",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/paid",
-      "caption": "Chat bíblico ilimitado y privado",
+      "id": "en-US-05-stories",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
+      "caption": "Bible stories told in a Black church voice",
+      "sub": "Hush Harbor: read aloud, every verse King James",
       "errors": [],
-      "text": "Cerrar\nLa suscripción\nLa versión gratuita sigue siendo tuya. Con la suscripción tienes:\nChat bíblico ilimitado\nPrivado en los primeros 50 mensajes de cada día; después, el chat sigue, pero ya no es privado.\nLos chats privados nunca se usan para entrenar IA.\nEl chat tiene memoria de lo que compartes.\nUna sesión para dormir cada noche y sesiones hechas para ti.\nTodas las historias anteriores y planes de lectura de 30 días o más.\nTemas para tus declaraciones y descargas para usar sin conexión.\nLo que escribes para una sesión hecha para ti va primero a servicios de IA gratis, que pueden usarlo para entrenar.\n●\nAnual\n$39.99 al año, Aproximadamente $3.33 al mes\n○\nMensual\n$7.99 al mes\nSuscríbete por $39.99 al año  ›\nSin período de prueba. Apple cobra $39.99 al confirmar la compra. Se renueva cada año por $39.99 hasta que canceles.\nCancela en dos toques ›\nLo que es gratis sigue siendo gratis.\nTu"
+      "text": "Home\nNights\nMade for you\n›\nPsalm Nights\n181 nights · whispered\n›\nFor when you've lost someone\n4 nights\n›\nBible by book\n65 books\n›\nBible Stories\n60 stories\n›\nHush Harbor · Black Bible Chat & Stories\n69 stories\n›\nPeace, Be Still\n›\nJoseph and the Coat\n›\nWhither Thou Goest\n›\nBut If Not\n›\nFor Such a Time as This\n›\nIn the Beginning\n›\nWoman, Thou Art Loosed\n›\nIt Is Well\n›\nCan These Bones Live?\n›\nTroubled Water at Bethesda\n›\nSimon of Cyrene Carries the Cross\n›\nMoses and the Ethiopian Woman\n›\nHe Called Her Name\n›\nBrother Saul\n›\nThe Ethiopian on the Desert Road\n›\nThe Man at the Gate\n›\nHe Went After the One\n›\nHe Took a Towel\n›\nOne Thing Thou Lackest\n›\nA Prayer at the Well\n›\nThe Queen of Sheba\n›\nLet My People Go\n›\nFather, Forgive Them\n›\nThe God Who Sees Me\n›\nEbed-melech and the Prophet in the Pit\n›\nMoses and Zipporah at the Well\n›\nI Will Not Let Thee Go\n›\nLet Us Rise Up and Build\n›\nPaul and Silas Si",
+      "onScreen": "Hush Harbor · Black Bible Chat & Stories\n69 stories\n›\nPeace, Be Still\n›\nJoseph and the Coat\n›\nWhither Thou Goest\n›\nBut If Not\n›\nFor Such a Time as This\n›\nIn the Beginning\n›\nWoman, Thou Art Loosed\n›\nIt Is Well\n›\nCan These Bones Live?\n›\nTroubled Water at Bethesda\n›\nSimon of Cyrene Carries the Cross\n›\nToday\nChat\nBible\nNights\nMore"
     },
     {
-      "id": "es-MX-02-night",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/listen/e2a7d1e8f455d757d48a35154b722d6cbf3a7a531446f386f420dd15f8fe5b51",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/listen/e2a7d1e8f455d757d48a35154b722d6cbf3a7a531446f386f420dd15f8fe5b51",
-      "caption": "Salmos susurrados para dormir",
+      "id": "en-US-06-bible",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "caption": "The whole King James Bible, free",
+      "sub": "Read every chapter. Hear nearly every one read aloud.",
       "errors": [],
-      "text": "Cerrar\nSALMOS PARA DORMIR\nSalmo 23: Jehová es mi pastor\n13 min · Voz generada con IA\nSalmo de David. JEHOVÁ es mi pastor; nada me faltará.\nSALMOS 23:1 · RV1909\n0:00\n12:40\n−15\n+15\nTemporizador de sueño\nApagado · el sonido se desvanece\nTu primera noche es gratis. Después, una Noche de Salmos por semana.\nLas descargas están incluidas en la suscripción."
+      "text": "←  Back\nKING JAMES VERSION\nPsalm 23\nBooks and chapters\nSearch\nSaved and highlighted\n1  A Psalm of David. The LORD is my shepherd; I shall not want.\n2  He maketh me to lie down in green pastures: he leadeth me beside the still waters.\n3  He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.\n4  Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.\n5  Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over.\n6  Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.\nPrevious chapter\nNext chapter",
+      "onScreen": "←  Back\nKing James Version\nPsalm 23\nBooks and chapters\nSearch\nSaved and highlighted\n1\nA Psalm of David. The LORD \nis\n my shepherd; I shall not want.\n2\nHe maketh me to lie down in green pastures: he leadeth me beside the still waters.\n3\nHe restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.\n4\nYea, though I walk through the valley of the shadow of death, I will fear no evil: for thou \nart\n with me; thy rod and thy staff they comfort me.\n5\nThou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over."
     },
     {
-      "id": "es-MX-03-grief",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/grief",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/grief",
-      "caption": "Para cuando has perdido a alguien",
+      "id": "en-US-07-psalms",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
+      "caption": "A whispered Psalm for each night",
+      "sub": "Psalm Nights · Whispered Scripture for Sleep",
       "errors": [],
-      "text": "←  Volver\nLA PALABRA DE DIOS\nPara cuando has perdido a alguien\nVersículos y unas pocas palabras para decir, para los días y las noches después de una pérdida. Toma solo lo que te ayude.\nCercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu.\nSALMOS 34:18 · RV1909\nHoy tengo el corazón partido, y no se lo escondo a Dios. Él se acerca a los quebrantados, y yo lo dejo acercarse a mí.\nY lloró Jesús.\nJUAN 11:35 · RV1909\nJesús lloró por su amigo Lázaro, aun sabiendo lo que iba a hacer. Llorar no es falta de fe. Yo puedo llorar, y Él me entiende.\nBienaventurados los que lloran: porque ellos recibirán consolación.\nMATEO 5:4 · RV1909\nMe doy permiso para estar de luto. No tengo que apurarme, ni darle explicaciones a nadie.\nMis huídas has tú contado: pon mis lágrimas en tu redoma: ¿no están ellas en tu libro?\nSALMOS 56:8 · RV1909\nNinguna de mis lágrimas se pierde. D"
+      "text": "Home\nNights\nMade for you\n›\nPsalm Nights\n181 nights · whispered\n›\nPsalm 1\n›\nPsalm 2\n›\nPsalm 3\n›\nPsalm 4\n›\nPsalm 5\n›\nPsalm 6\n›\nPsalm 7\n›\nPsalm 8\n›\nPsalm 9\n›\nPsalm 10\n›\nPsalm 11\n›\nPsalm 12\n›\nPsalm 13\n›\nPsalm 14\n›\nPsalm 16\n›\nPsalm 17\n›\nPsalm 18\n›\nPsalm 19\n›\nPsalm 20\n›\nPsalm 21\n›\nPsalm 22\n›\nPsalm 23\n›\nPsalm 24\n›\nPsalm 25\n›\nPsalm 26\n›\nPsalm 27\n›\nPsalm 28\n›\nPsalm 29\n›\nPsalm 30\n›\nPsalm 31\n›\nPsalm 32\n›\nPsalm 33\n›\nPsalm 34\n›\nPsalm 35\n›\nPsalm 36\n›\nPsalm 37\n›\nPsalm 38\n›\nPsalm 39\n›\nPsalm 41\n›\nPsalm 42\n›\nPsalm 43\n›\nPsalm 44\n›\nPsalm 45\n›\nPsalm 46\n›\nPsalm 47\n›\nPsalm 48\n›\nPsalm 49\n›\nPsalm 50\n›\nPsalm 51\n›\nPsalm 52\n›\nPsalm 53\n›\nPsalm 54\n›\nPsalm 55\n›\nPsalm 56\n›\nPsalm 57\n›\nPsalm 58\n›\nPsalm 59\n›\nPsalm 60\n›\nPsalm 61\n›\nPsalm 62\n›\nPsalm 63\n›\nPsalm 64\n›\nPsalm 65\n›\nPsalm 66\n›\nPsalm 67\n›\nPsalm 68\n›\nPsalm 69\n›\nPsalm 70\n›\nPsalm 71\n›\nPsalm 72\n›\nPsalm 73\n›\nPsalm 75\n›\nPsalm 76\n›\nPsalm 77\n›\nPsalm 78\n›\nPsalm 79\n›\nPsalm 80",
+      "onScreen": "Home\nNights\nMade for you\n›\nPsalm Nights\n181 nights · whispered\n›\nPsalm 1\n›\nPsalm 2\n›\nPsalm 3\n›\nPsalm 4\n›\nPsalm 5\n›\nPsalm 6\n›\nPsalm 7\n›\nToday\nChat\nBible\nNights\nMore"
     },
     {
-      "id": "es-MX-04-mfy",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/made-for-you?paid=1&state=ready",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/made-for-you?paid=1&state=ready",
-      "caption": "Hecha con lo que escribes, con un plan de pago",
+      "id": "en-US-08-grief",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "caption": "For the days after a loss",
+      "sub": "Verses and a few quiet words to say. Free.",
       "errors": [],
-      "text": "←  Volver\nPara ti\nSALMOS PARA DORMIR\nTUS SESIONES\nSalmos para dormir · 12 min\n20 de noviembre de 2026\nNUEVA\n›\nPuedes pedir otra mañana."
+      "text": "←  Back\nGOD'S WORD\nFor when you've lost someone\nVerses and a few quiet words to say, for the days and the nights after a loss. Take only what helps.\nThe LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.\nPSALM 34:18 · KJV\nMy heart is broken. I do not have to hide that from God. He comes near to the broken, so I let Him come near to me.\nJesus wept.\nJOHN 11:35 · KJV\nJesus wept for His friend Lazarus, even knowing what He was about to do. My tears are not a lack of faith. I can cry, and He understands.\nBlessed are they that mourn: for they shall be comforted.\nMATTHEW 5:4 · KJV\nI am allowed to mourn. I do not have to rush it, and I do not have to explain it to anyone.\nThou tellest my wanderings: put thou my tears into thy bottle: are they not in thy book?\nPSALM 56:8 · KJV\nNot one of my tears is lost. God sees every one, and He knows the name of the",
+      "onScreen": "←  Back\nGod's Word\nFor when you've lost someone\nVerses and a few quiet words to say, for the days and the nights after a loss. Take only what helps.\nThe LORD \nis\n nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.\nPsalm 34:18 · KJV\nMy heart is broken. I do not have to hide that from God. He comes near to the broken, so I let Him come near to me.\nJesus wept.\nJohn 11:35 · KJV\nJesus wept for His friend Lazarus, even knowing what He was about to do. My tears are not a lack of faith. I can cry, and He understands.\nBlessed \nare\n they that mourn: for they shall be comforted.\nMatthew 5:4 · KJV"
+    },
+    {
+      "id": "en-US-09-plans",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "caption": "Reading plans for every season",
+      "sub": "Seven-day plans are free. Longer ones come with a plan.",
+      "errors": [],
+      "text": "Back\nReading plans\nSEVEN DAYS\nA week of rest\n0 of 7 days read\nA week of courage\n0 of 7 days read\nA week of mercy\n0 of 7 days read\nLONGER PLANS\nThirty nights in the Psalms\nA psalm before bed each night, the ones people pray when sleep will not come.\nWith a plan ›\nA month in Proverbs\nOne chapter a day for 31 days. Short sayings for ordinary choices.\nWith a plan ›\nMark and John, a chapter a day\nMark tells it fast and John slows down. Thirty-seven days with Jesus.\nWith a plan ›\nWhen it is heavy\nThirty days for a hard season: laments, Job, Ruth, Elijah under the juniper tree, and the promises that held them.\nWith a plan ›",
+      "onScreen": "Back\nReading plans\nSeven days\nA week of rest\n0 of 7 days read\nA week of courage\n0 of 7 days read\nA week of mercy\n0 of 7 days read\nLonger plans\nThirty nights in the Psalms\nA psalm before bed each night, the ones people pray when sleep will not come.\nWith a plan ›\nA month in Proverbs\nOne chapter a day for 31 days. Short sayings for ordinary choices.\nWith a plan ›\nMark and John, a chapter a day\nMark tells it fast and John slows down. Thirty-seven days with Jesus."
+    },
+    {
+      "id": "en-US-10-free",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today",
+      "caption": "No ads. No trial. Free stays free.",
+      "sub": "The Bible, today’s story, a morning word and a chat every day, free",
+      "errors": [],
+      "text": "Home\nYOUR JOURNEY\nHush Harbor\nBlack Bible Chat & Stories\nChange  ›\nMON, NOV 30\n1 day this week\nS\nM\nT\nW\nT\nF\nS\nTODAY'S DECLARATION\nJesus is knocking. This morning I open the door and invite Him in.\nBehold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me.\nRevelation 3:20 · KJV\nOpen declaration\nTODAY'S STORY\nIn the Beginning\nRead story\nTonight: Psalm Nights\nWhispered scripture. Your first night is free.\nOpen  ›\nWITH A PAID PLAN\nUnlimited Bible chat, and a session every night\nWhispered sessions made for you, a chat that remembers what you share, and every past story.\nGet unlimited Bible chat  ›\n$7.99 a month or $39.99 a year.\nNothing free is ever taken back.\nNot now\nFOR WHEN…\nyou've lost someone\n›\nyou're anxious\n›\nyou can't sleep\n›\nyou or someone you love is sick\n›\nyou feel alone\n›\nhome is hurting\n›\nmone",
+      "onScreen": "Home\nYour journey\nHush Harbor\nBlack Bible Chat & Stories\nChange  ›\nMon, Nov 30\n1 day this week\nS\nM\nT\nW\nT\nF\nS\nToday's declaration\nJesus is knocking. This morning I open the door and invite Him in.\nBehold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me.\nRevelation 3:20 · KJV\nOpen declaration\nToday's story\nIn the Beginning\nRead story\nTonight: Psalm Nights\nWhispered scripture. Your first night is free.\nOpen  ›\nWith a paid plan\nToday\nChat\nBible\nNights\nMore"
+    },
+    {
+      "id": "es-MX-01-night",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/listen/e2a7d1e8f455d757d48a35154b722d6cbf3a7a531446f386f420dd15f8fe5b51",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/listen/e2a7d1e8f455d757d48a35154b722d6cbf3a7a531446f386f420dd15f8fe5b51",
+      "caption": "Duérmete con los Salmos",
+      "sub": "Susurrados, palabra por palabra de la Reina-Valera 1909",
+      "errors": [],
+      "text": "Cerrar\nSALMOS PARA DORMIR\nSalmo 23: Jehová es mi pastor\n13 min · Voz generada con IA\nSalmo de David. JEHOVÁ es mi pastor; nada me faltará.\nSALMOS 23:1 · RV1909\n0:00\n12:40\n−15\n+15\nTemporizador de sueño\nApagado · el sonido se desvanece\nTu primera noche es gratis. Después, una Noche de Salmos por semana.\nLas descargas están incluidas en la suscripción.",
+      "onScreen": "Cerrar\nSalmos para dormir\nSalmo 23: Jehová es mi pastor\n13 min · Voz generada con IA\nSalmo de David. JEHOVÁ es mi pastor; nada me faltará.\nSalmos 23:1\n · \nRV1909\n0:00\n12:40\n−15\n+15\nTemporizador de sueño\nApagado · el sonido se desvanece\nTu primera noche es gratis. Después, una Noche de Salmos por semana.\nLas descargas están incluidas en la suscripción.",
+      "position": "not started"
+    },
+    {
+      "id": "es-MX-02-chat",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "caption": "Trae lo que no te deja dormir",
+      "sub": "El chat bíblico responde con la Escritura, de día o de noche. Cada respuesta va marcada como IA.",
+      "errors": [],
+      "text": "Inicio\nChat\nIA · VERSÍCULOS DE LA REINA-VALERA 1909\n+ Chat nuevo\nNo puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?\nIA · NO ES UN PASTOR NI UNA PERSONA\nDar vueltas en la cama con cuentas pendientes quita el descanso. La Escritura nos anima a no vivir con ansiedad por las necesidades de cada día, recordando que el Padre cuida de la creación (Mateo 6:34). Cuando el dinero no alcanza, la preocupación no cambia los números, pero sí desgasta la mente. Es bueno poner esas cargas en oración con gratitud, sabiendo que la paz de Dios cuida el corazón (Filipenses 4:6-7). Padre, concédenos descanso en medio de la inquietud y ayúdanos a confiar en tu providencia para cada jornada.\nMATEO 6:34 · RV1909\nAsí que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.\nFILIPENSES 4:6-7 · RV1909\nPor nada estéis afanosos",
+      "onScreen": "No puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?\nIA · no es un pastor ni una persona\nDar vueltas en la cama con cuentas pendientes quita el descanso. La Escritura nos anima a no vivir con ansiedad por las necesidades de cada día, recordando que el Padre cuida de la creación (Mateo 6:34). Cuando el dinero no alcanza, la preocupación no cambia los números, pero sí desgasta la mente. Es bueno poner esas cargas en oración con gratitud, sabiendo que la paz de Dios cuida el corazón (Filipenses 4:6-7). Padre, concédenos descanso en medio de la inquietud y ayúdanos a confiar en tu providencia para cada jornada.\nMateo 6:34 · RV1909\nAsí que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.\nFilipenses 4:6-7 · RV1909\nPor nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias. Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús.\nHoy\nChat\nBiblia\nNoches\nMás",
+      "question": "No puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?",
+      "answer": {
+        "kind": "answer",
+        "ai": true,
+        "text": "Dar vueltas en la cama con cuentas pendientes quita el descanso. La Escritura nos anima a no vivir con ansiedad por las necesidades de cada día, recordando que el Padre cuida de la creación (Mateo 6:34). Cuando el dinero no alcanza, la preocupación no cambia los números, pero sí desgasta la mente. Es bueno poner esas cargas en oración con gratitud, sabiendo que la paz de Dios cuida el corazón (Filipenses 4:6-7). Padre, concédenos descanso en medio de la inquietud y ayúdanos a confiar en tu providencia para cada jornada.",
+        "scripture": [
+          {
+            "ref": "Mateo 6:34",
+            "translation": "RV1909",
+            "text": "Así que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.",
+            "book": "MAT",
+            "chapter": 6,
+            "verse": 34
+          },
+          {
+            "ref": "Filipenses 4:6-7",
+            "translation": "RV1909",
+            "text": "Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias. Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús.",
+            "book": "PHI",
+            "chapter": 4,
+            "verse": 6,
+            "endVerse": 7
+          }
+        ],
+        "remaining": 4,
+        "reminder": false,
+        "limit": 5
+      }
+    },
+    {
+      "id": "es-MX-03-morning",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "caption": "Una palabra para cada mañana",
+      "sub": "Un versículo, una frase para decir en voz alta y una oración corta",
+      "errors": [],
+      "text": "Volver\nDeclaración diaria\nJesús está tocando. Esta mañana le abro la puerta de mi casa y de mi corazón, y lo invito a pasar.\nHe aquí, yo estoy á la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré á él, y cenaré con él, y él conmigo.\nApocalipsis 3:20 · RV1909\nSeñor, ayúdame a confiar en ti en lo que traiga este día. Amén.\nMarcar como dicha  ›\nTarjeta para compartir\nLos temas para tu declaración vienen con un plan ›",
+      "onScreen": "Volver\nDeclaración diaria\nJesús está tocando. Esta mañana le abro la puerta de mi casa y de mi corazón, y lo invito a pasar.\nHe aquí, yo estoy á la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré á él, y cenaré con él, y él conmigo.\nApocalipsis 3:20 · RV1909\nSeñor, ayúdame a confiar en ti en lo que traiga este día. Amén.\nMarcar como dicha  ›\nTarjeta para compartir\nLos temas para tu declaración vienen con un plan ›"
+    },
+    {
+      "id": "es-MX-04-story",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/story",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/story",
+      "caption": "Una historia bíblica nueva cada día",
+      "sub": "Dilo conmigo: llamada y respuesta, como en la iglesia",
+      "errors": [],
+      "text": "Volver\nLa hija de Jairo\nContada con ayuda de IA y revisada antes de publicarse.\nRELATO\nJesús acababa de cruzar el lago en una barca, y en la orilla ya lo esperaba una multitud. Entre toda esa gente, un hombre se abrió paso con desesperación.\nY vino uno de los príncipes de la sinagoga, llamado Jairo; y luego que le vió, se postró á sus pies,\nMARCOS 5:22 · RV 1909\nDILO CONMIGO\nCuando yo diga Dios es bueno, ustedes dicen, todo el tiempo. Dios es bueno.\nTú dices: Todo el tiempo\nY todo el tiempo.\nTú dices: Dios es bueno\nJesús se detuvo por un padre que tenía a su hija enferma.\nRELATO\nJairo era un hombre importante en su pueblo. Era uno de los encargados de la sinagoga. Pero ese día no le importó su posición. Se tiró a los pies de Jesús, delante de todos.\nY le rogaba mucho, diciendo: Mi hija está á la muerte: ven y pondrás las manos sobre ella para que sea salva, y vivirá.\nMARCOS 5:23 · RV 190",
+      "onScreen": "Volver\nLa hija de Jairo\nContada con ayuda de IA y revisada antes de publicarse.\nRelato\nJesús acababa de cruzar el lago en una barca, y en la orilla ya lo esperaba una multitud. Entre toda esa gente, un hombre se abrió paso con desesperación.\nY vino uno de los príncipes de la sinagoga, llamado Jairo; y luego que le vió, se postró á sus pies,\nMarcos 5:22 · RV 1909\nDilo conmigo\nCuando yo diga Dios es bueno, ustedes dicen, todo el tiempo. Dios es bueno.\nTú dices: Todo el tiempo"
+    },
+    {
+      "id": "es-MX-05-stories",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
+      "caption": "Historias de la Biblia, en español",
+      "sub": "Mi Refugio: leídas en voz alta",
+      "errors": [],
+      "text": "Inicio\nNoches\nPara ti\n›\nSalmos para dormir\n181 noches · susurradas\n›\nPara cuando has perdido a alguien\n4 noches\n›\nBiblia por libro\n65 libros\n›\nMi Refugio\n60 historias\n›\nEl hijo que volvió a casa\n›\nMarta y María\n›\nDavid y Jonathán\n›\nLos muros de Jericó\n›\nEl rico y Lázaro\n›\nDavid y Goliath\n›\nMoisés y la zarza ardiendo\n›\nEl buen samaritano\n›\nLos talentos\n›\nLa oveja perdida\n›\nCalla, enmudece\n›\nJob, que no soltó a Dios\n›\nLa noche que oyeron los pastores\n›\nSamuel oye su nombre\n›\nLa última oración de Sansón\n›\nDaniel en el foso de los leones\n›\nLa mujer junto al pozo\n›\nEl aceite de la viuda\n›\nEl ciego Bartimeo\n›\nEl agua hecha vino en Caná\n›\nNoé y el arco en las nubes\n›\nZaqueo baja del árbol\n›\nJacob y Esaú hacen las paces\n›\nEl joven rico\n›\nMaría Magdalena en el sepulcro\n›\nEsther, para esta hora\n›\nLos amigos que abrieron el techo\n›\nCinco panes y dos peces\n›\nRebeca junto al pozo\n›\nEl camino a Emmaús",
+      "onScreen": "Inicio\nNoches\nPara ti\n›\nSalmos para dormir\n181 noches · susurradas\n›\nPara cuando has perdido a alguien\n4 noches\n›\nBiblia por libro\n65 libros\n›\nMi Refugio\n60 historias\n›\nEl hijo que volvió a casa\n›\nMarta y María\n›\nHoy\nChat\nBiblia\nNoches\nMás"
+    },
+    {
+      "id": "es-MX-06-bible",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "caption": "Toda la Reina-Valera 1909, gratis",
+      "sub": "Cada capítulo, palabra por palabra",
+      "errors": [],
+      "text": "←  Volver\nREINA-VALERA 1909\nSalmos 23\nLibros y capítulos\nBuscar\nGuardados y resaltados\n1  Salmo de David. JEHOVÁ es mi pastor; nada me faltará.\n2  En lugares de delicados pastos me hará yacer: junto á aguas de reposo me pastoreará.\n3  Confortará mi alma; guiaráme por sendas de justicia por amor de su nombre.\n4  Aunque ande en valle de sombra de muerte, no temeré mal alguno; porque tú estarás conmigo: tu vara y tu cayado me infundirán aliento.\n5  Aderezarás mesa delante de mí, en presencia de mis angustiadores: ungiste mi cabeza con aceite: mi copa está rebosando.\n6  Ciertamente el bien y la misericordia me seguirán todos los días de mi vida: y en la casa de Jehová moraré por largos días.\nCapítulo anterior\nCapítulo siguiente",
+      "onScreen": "←  Volver\nReina-Valera 1909\nSalmos 23\nLibros y capítulos\nBuscar\nGuardados y resaltados\n1\nSalmo de David. JEHOVÁ es mi pastor; nada me faltará.\n2\nEn lugares de delicados pastos me hará yacer: junto á aguas de reposo me pastoreará.\n3\nConfortará mi alma; guiaráme por sendas de justicia por amor de su nombre.\n4\nAunque ande en valle de sombra de muerte, no temeré mal alguno; porque tú estarás conmigo: tu vara y tu cayado me infundirán aliento.\n5\nAderezarás mesa delante de mí, en presencia de mis angustiadores: ungiste mi cabeza con aceite: mi copa está rebosando."
+    },
+    {
+      "id": "es-MX-07-psalms",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
+      "caption": "Un Salmo susurrado para cada noche",
+      "sub": "Salmos para dormir: Escritura susurrada",
+      "errors": [],
+      "text": "Inicio\nNoches\nPara ti\n›\nSalmos para dormir\n181 noches · susurradas\n›\nSalmo 23: Jehová es mi pastor\n›\nSalmo 4: En paz me acostaré\n›\nSalmo 121: El que te guarda\n›\nSalmo 91: Debajo de sus alas\n›\nSalmo 46: Quédense quietos\n›\nSalmo 131: Como un niño destetado\n›\nSalmo 139: Tú me has examinado\n›\nSalmo 90: Nuestro refugio\n›\nSalmo 31: En tu mano encomiendo mi espíritu\n›\nSalmo 61: La peña más alta que yo\n›\nSalmo 57: A la sombra de tus alas\n›\nSalmo 34: Prueben y vean\n›\nSalmo 36: En tu luz veremos la luz\n›\nSalmo 63: En las velas de la noche\n›\nSalmo 40: Se inclinó a mí\n›\nSalmo 1\n›\nSalmo 2\n›\nSalmo 3\n›\nSalmo 5\n›\nSalmo 6\n›\nSalmo 7\n›\nSalmo 8\n›\nSalmo 9\n›\nSalmo 10\n›\nSalmo 11\n›\nSalmo 12\n›\nSalmo 13\n›\nSalmo 14\n›\nSalmo 15\n›\nSalmo 16\n›\nSalmo 18\n›\nSalmo 19\n›\nSalmo 20\n›\nSalmo 21\n›\nSalmo 22\n›\nSalmo 23\n›\nSalmo 24\n›\nSalmo 25\n›\nSalmo 26\n›\nSalmo 27\n›\nSalmo 28\n›\nSalmo 29\n›\nSalmo 31\n›\nSalmo 32\n›\nSalmo 33\n›\nSalmo 34\n›\nSa",
+      "onScreen": "Inicio\nNoches\nPara ti\n›\nSalmos para dormir\n181 noches · susurradas\n›\nSalmo 23: Jehová es mi pastor\n›\nSalmo 4: En paz me acostaré\n›\nSalmo 121: El que te guarda\n›\nSalmo 91: Debajo de sus alas\n›\nSalmo 46: Quédense quietos\n›\nSalmo 131: Como un niño destetado\n›\nSalmo 139: Tú me has examinado\n›\nHoy\nChat\nBiblia\nNoches\nMás"
+    },
+    {
+      "id": "es-MX-08-grief",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "caption": "Para los días después de una pérdida",
+      "sub": "Versículos y unas palabras tranquilas para decir. Gratis.",
+      "errors": [],
+      "text": "←  Volver\nLA PALABRA DE DIOS\nPara cuando has perdido a alguien\nVersículos y unas pocas palabras para decir, para los días y las noches después de una pérdida. Toma solo lo que te ayude.\nCercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu.\nSALMOS 34:18 · RV1909\nHoy tengo el corazón partido, y no se lo escondo a Dios. Él se acerca a los quebrantados, y yo lo dejo acercarse a mí.\nY lloró Jesús.\nJUAN 11:35 · RV1909\nJesús lloró por su amigo Lázaro, aun sabiendo lo que iba a hacer. Llorar no es falta de fe. Yo puedo llorar, y Él me entiende.\nBienaventurados los que lloran: porque ellos recibirán consolación.\nMATEO 5:4 · RV1909\nMe doy permiso para estar de luto. No tengo que apurarme, ni darle explicaciones a nadie.\nMis huídas has tú contado: pon mis lágrimas en tu redoma: ¿no están ellas en tu libro?\nSALMOS 56:8 · RV1909\nNinguna de mis lágrimas se pierde. D",
+      "onScreen": "←  Volver\nLa Palabra de Dios\nPara cuando has perdido a alguien\nVersículos y unas pocas palabras para decir, para los días y las noches después de una pérdida. Toma solo lo que te ayude.\nCercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu.\nSalmos 34:18 · RV1909\nHoy tengo el corazón partido, y no se lo escondo a Dios. Él se acerca a los quebrantados, y yo lo dejo acercarse a mí.\nY lloró Jesús.\nJuan 11:35 · RV1909\nJesús lloró por su amigo Lázaro, aun sabiendo lo que iba a hacer. Llorar no es falta de fe. Yo puedo llorar, y Él me entiende.\nBienaventurados los que lloran: porque ellos recibirán consolación.\nMateo 5:4 · RV1909"
+    },
+    {
+      "id": "es-MX-09-plans",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "caption": "Planes de lectura para cada etapa",
+      "sub": "Los planes de siete días son gratis. Los más largos vienen con un plan.",
+      "errors": [],
+      "text": "Volver\nPlanes de lectura\nSIETE DÍAS\nUna semana de descanso\n0 de 7 días leídos\nUna semana de valentía\n0 de 7 días leídos\nUna semana de misericordia\n0 de 7 días leídos\nPLANES MÁS LARGOS\nTreinta noches en los Salmos\nUn salmo antes de dormir cada noche, de los que se oran cuando no llega el sueño.\nCon un plan ›\nUn mes en Proverbios\nUn capítulo al día durante 31 días. Dichos cortos para las decisiones de cada día.\nCon un plan ›\nMarcos y Juan, un capítulo al día\nMarcos lo cuenta de prisa y Juan va despacio. Treinta y siete días con Jesús.\nCon un plan ›\nCuando la carga pesa\nTreinta días para una temporada difícil: lamentos, Job, Rut, Elías bajo el enebro, y las promesas que los sostuvieron.\nCon un plan ›",
+      "onScreen": "Volver\nPlanes de lectura\nSiete días\nUna semana de descanso\n0 de 7 días leídos\nUna semana de valentía\n0 de 7 días leídos\nUna semana de misericordia\n0 de 7 días leídos\nPlanes más largos\nTreinta noches en los Salmos\nUn salmo antes de dormir cada noche, de los que se oran cuando no llega el sueño.\nCon un plan ›\nUn mes en Proverbios\nUn capítulo al día durante 31 días. Dichos cortos para las decisiones de cada día.\nCon un plan ›\nMarcos y Juan, un capítulo al día\nMarcos lo cuenta de prisa y Juan va despacio. Treinta y siete días con Jesús."
+    },
+    {
+      "id": "es-MX-10-free",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today",
+      "caption": "Sin anuncios. Sin prueba.",
+      "sub": "Lo gratis sigue gratis: la Biblia, la historia de hoy y un chat cada día",
+      "errors": [],
+      "text": "Inicio\nTU CAMINO\nMi Refugio\nBiblia y Chat en Español\nCambiar  ›\nLUN, 30 NOV\n1 día esta semana\nD\nL\nM\nX\nJ\nV\nS\nLA DECLARACIÓN DE HOY\nJesús está tocando. Esta mañana le abro la puerta de mi casa y de mi corazón, y lo invito a pasar.\nHe aquí, yo estoy á la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré á él, y cenaré con él, y él conmigo.\nApocalipsis 3:20 · RV1909\nAbrir declaración\nLA HISTORIA DE HOY\nLa hija de Jairo\nLeer historia\nEsta noche: Salmos para dormir\nEscrituras susurradas. Tu primera noche es gratis.\nAbrir  ›\nCON UN PLAN DE PAGO\nChat bíblico ilimitado y una sesión cada noche\nSesiones susurradas hechas para ti, un chat que recuerda lo que compartes y todas las historias anteriores.\nObtén chat bíblico ilimitado  ›\n$7.99 al mes o $39.99 al año.\nLo que es gratis sigue siendo gratis.\nAhora no\nPARA CUANDO…\nhas perdido a alguien\n›\nla preocupación no te suelta\n›\nno pue",
+      "onScreen": "Inicio\nTu camino\nMi Refugio\nBiblia y Chat en Español\nCambiar  ›\nlun, 30 nov\n1 día esta semana\nD\nL\nM\nX\nJ\nV\nS\nLa declaración de hoy\nJesús está tocando. Esta mañana le abro la puerta de mi casa y de mi corazón, y lo invito a pasar.\nHe aquí, yo estoy á la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré á él, y cenaré con él, y él conmigo.\nApocalipsis 3:20 · RV1909\nAbrir declaración\nLa historia de hoy\nLa hija de Jairo\nLeer historia\nEsta noche: Salmos para dormir\nEscrituras susurradas. Tu primera noche es gratis.\nAbrir  ›\nHoy\nChat\nBiblia\nNoches\nMás"
     },
     {
       "id": "ko-01-dawn",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/today/declaration",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/today/declaration",
-      "caption": "새벽마다 말씀 한 구절과 짧은 기도",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "caption": "새벽마다 말씀 한 구절과 기도",
+      "sub": "40일 새벽기도 · 개역한글 성경",
       "errors": [],
-      "text": "뒤로\n오늘의 새벽 말씀\n새벽 말씀 · 40일 중 1일째\n아침의 첫 소리\n여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다\n시편 5:3\n개역한글판 (대한성서공회 번역, 1961)\n주님, 오늘 아침 제 첫 목소리를 주님께 드립니다. 아직 정리되지 않은 마음이지만 있는 그대로 주님 앞에 내려놓습니다. 오늘 하루를 주님을 바라보며 시작하게 하소서. 예수님의 이름으로 기도합니다. 아멘.\n기도했어요  ›\n카카오톡 공유 카드\n새벽 알림\n매일 알림\n꺼짐. 아무것도 보내지 않아요.\n신년 특새 6일 말씀과 기도, 웹사이트에서 보기"
+      "text": "뒤로\n오늘의 새벽 말씀\n새벽 말씀 · 40일 중 1일째\n아침의 첫 소리\n여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다\n시편 5:3\n개역한글판 (대한성서공회 번역, 1961)\n주님, 오늘 아침 제 첫 목소리를 주님께 드립니다. 아직 정리되지 않은 마음이지만 있는 그대로 주님 앞에 내려놓습니다. 오늘 하루를 주님을 바라보며 시작하게 하소서. 예수님의 이름으로 기도합니다. 아멘.\n기도했어요  ›\n카카오톡 공유 카드\n새벽 알림\n매일 알림\n꺼짐. 아무것도 보내지 않아요.\n신년 특새 6일 말씀과 기도, 웹사이트에서 보기",
+      "onScreen": "뒤로\n오늘의 새벽 말씀\n새벽 말씀 · 40일 중 1일째\n아침의 첫 소리\n여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다\n시편 5:3\n개역한글판 (대한성서공회 번역, 1961)\n주님, 오늘 아침 제 첫 목소리를 주님께 드립니다. 아직 정리되지 않은 마음이지만 있는 그대로 주님 앞에 내려놓습니다. 오늘 하루를 주님을 바라보며 시작하게 하소서. 예수님의 이름으로 기도합니다. 아멘.\n기도했어요  ›\n카카오톡 공유 카드\n새벽 알림\n매일 알림\n꺼짐. 아무것도 보내지 않아요.\n신년 특새 6일 말씀과 기도, 웹사이트에서 보기"
     },
     {
-      "id": "ko-02-today",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/today",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/today",
-      "caption": "40일 새벽기도, 매일 새벽 한 구절",
+      "id": "ko-02-chat",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "caption": "잠 못 드는 밤, 마음을 털어놓으세요",
+      "sub": "말씀으로 답하는 성경 대화 · 모든 답변에 AI 표시",
       "errors": [],
-      "text": "11월 28일 (토)\n이번 주 1일\n일\n월\n화\n수\n목\n금\n토\n새벽 말씀 · 40일 중 1일째\n아침의 첫 소리\n여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다\n시편 5:3\n개역한글판 (대한성서공회 번역, 1961)\n새벽 말씀 열기\n오늘의 이야기\nLazarus, Come Forth\n이야기는 영어로 되어 있어요.\n이야기 읽기\n오늘 밤: 시편의 밤\n영어로 속삭이는 말씀. 첫날 밤은 무료예요.\n열기  ›\n오늘을 위한 더 많은 것\n읽기 계획\n일기\n사랑하는 사람을 잃었을 때\n오늘\n대화\n성경\n밤\n더 보기"
+      "text": "홈\n대화\nAI 답변\n+ 새 대화\n걱정 때문에 잠이 안 와요. 성경은 염려에 대해 뭐라고 하나요?\nAI · 목사님이나 사람이 아니에요\n잠 못 드는 밤에 마음의 무거운 짐을 하나님께 내려놓으라고 성경은 말합니다. 바울은 아무것도 염려하지 말고 모든 일을 기도와 간구로 하나님께 아뢰라고 권면합니다 (빌립보서 4:6-7). 그분께서는 우리의 연약함을 아시고 평안을 주시기를 원하십니다. 오늘 밤 당신의 모든 걱정과 불안을 그분께 솔직하게 털어놓아 보세요.\n빌립보서 4:6-7\n아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
+      "onScreen": "대화\nAI 답변\n+ 새 대화\n걱정 때문에 잠이 안 와요. 성경은 염려에 대해 뭐라고 하나요?\nAI · 목사님이나 사람이 아니에요\n잠 못 드는 밤에 마음의 무거운 짐을 하나님께 내려놓으라고 성경은 말합니다. 바울은 아무것도 염려하지 말고 모든 일을 기도와 간구로 하나님께 아뢰라고 권면합니다 (빌립보서 4:6-7). 그분께서는 우리의 연약함을 아시고 평안을 주시기를 원하십니다. 오늘 밤 당신의 모든 걱정과 불안을 그분께 솔직하게 털어놓아 보세요.\n빌립보서 4:6-7\n아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
+      "question": "걱정 때문에 잠이 안 와요. 성경은 염려에 대해 뭐라고 하나요?",
+      "answer": {
+        "kind": "answer",
+        "ai": true,
+        "text": "잠 못 드는 밤에 마음의 무거운 짐을 하나님께 내려놓으라고 성경은 말합니다. 바울은 아무것도 염려하지 말고 모든 일을 기도와 간구로 하나님께 아뢰라고 권면합니다 (빌립보서 4:6-7). 그분께서는 우리의 연약함을 아시고 평안을 주시기를 원하십니다. 오늘 밤 당신의 모든 걱정과 불안을 그분께 솔직하게 털어놓아 보세요.",
+        "scripture": [
+          {
+            "ref": "빌립보서 4:6-7",
+            "translation": "KRV",
+            "text": "아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라",
+            "book": "PHI",
+            "chapter": 4,
+            "verse": 6,
+            "endVerse": 7
+          }
+        ],
+        "remaining": 4,
+        "reminder": false,
+        "limit": 5
+      }
     },
     {
       "id": "ko-03-bible",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
       "caption": "개역한글 성경 전체를 무료로",
+      "sub": "모든 장을 한 구절 한 구절 그대로",
       "errors": [],
-      "text": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n시편 23\n책과 장\n검색\n저장하고 표시한 구절\n1  여호와는 나의 목자시니 내가 부족함이 없으리로다\n2  그가 나를 푸른 초장에 누이시며 쉴만한 물 가으로 인도하시는도다\n3  내 영혼을 소생시키시고 자기 이름을 위하여 의의 길로 인도하시는도다\n4  내가 사망의 음침한 골짜기로 다닐찌라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시나이다\n5  주께서 내 원수의 목전에서 내게 상을 베푸시고 기름으로 내 머리에 바르셨으니 내 잔이 넘치나이다\n6  나의 평생에 선하심과 인자하심이 정녕 나를 따르리니 내가 여호와의 집에 영원히 거하리로다\n이전 장\n다음 장"
+      "text": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n시편 23\n책과 장\n검색\n저장하고 표시한 구절\n1  여호와는 나의 목자시니 내가 부족함이 없으리로다\n2  그가 나를 푸른 초장에 누이시며 쉴만한 물 가으로 인도하시는도다\n3  내 영혼을 소생시키시고 자기 이름을 위하여 의의 길로 인도하시는도다\n4  내가 사망의 음침한 골짜기로 다닐찌라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시나이다\n5  주께서 내 원수의 목전에서 내게 상을 베푸시고 기름으로 내 머리에 바르셨으니 내 잔이 넘치나이다\n6  나의 평생에 선하심과 인자하심이 정녕 나를 따르리니 내가 여호와의 집에 영원히 거하리로다\n이전 장\n다음 장",
+      "onScreen": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n시편 23\n책과 장\n검색\n저장하고 표시한 구절\n1\n여호와는 나의 목자시니 내가 부족함이 없으리로다\n2\n그가 나를 푸른 초장에 누이시며 쉴만한 물 가으로 인도하시는도다\n3\n내 영혼을 소생시키시고 자기 이름을 위하여 의의 길로 인도하시는도다\n4\n내가 사망의 음침한 골짜기로 다닐찌라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시나이다\n5\n주께서 내 원수의 목전에서 내게 상을 베푸시고 기름으로 내 머리에 바르셨으니 내 잔이 넘치나이다\n6\n나의 평생에 선하심과 인자하심이 정녕 나를 따르리니 내가 여호와의 집에 영원히 거하리로다"
     },
     {
-      "id": "ko-04-grief",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/grief",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/grief",
-      "caption": "사랑하는 사람을 잃은 날들에",
+      "id": "ko-04-ask",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "caption": "새벽기도, 어디서 시작할지 물어보세요",
+      "sub": "성경 대화가 말씀으로 답해요 · 모든 답변에 AI 표시",
       "errors": [],
-      "text": "←  뒤로\n하나님의 말씀\n사랑하는 사람을 잃었을 때\n상실 뒤의 낮과 밤을 위한 말씀. 도움이 되는 것만 가져가세요.\n여호와는 마음이 상한 자에게 가까이 하시고 중심에 통회하는 자를 구원하시는도다\n시편 34:18\n개역한글판 (대한성서공회 번역, 1961)\n예수께서 눈물을 흘리시더라\n요한복음 11:35\n개역한글판 (대한성서공회 번역, 1961)\n애통하는 자는 복이 있나니 저희가 위로를 받을 것임이요\n마태복음 5:4\n개역한글판 (대한성서공회 번역, 1961)\n나의 유리함을 주께서 계수하셨으니 나의 눈물을 주의 병에 담으소서 이것이 주의 책에 기록되지 아니하였나이까\n시편 56:8\n개역한글판 (대한성서공회 번역, 1961)\n울 때가 있고 웃을 때가 있으며 슬퍼할 때가 있고 춤출 때가 있으며\n전도서 3:4\n개역한글판 (대한성서공회 번역, 1961)\n여호와여 내 고통을 인하여 나를 긍휼히 여기소서 내가 근심으로 눈과 혼과 몸이 쇠하였나이다\n시편 31:9\n개역한글판 (대한성서공회 번역, 1961)\n내가 사망의 음침한 골짜기로 다닐찌라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시나이다\n시편 23:4\n개역한글판 (대한성서공회 번역, 1961)\n네가 물 가운데로 지날 때에 내가 함께할 것이라 강을 건널 때에 물이 너를 침몰치 못할 것이며 네가 불 가운데로 행할 때에 타지도 아니할 것이요 불꽃이 너를 사르지도 못하리니\n이사야 43:2\n개역한글판 (대한성서공회 번역, 1961)\n찬송하리로다 그는 우리 주 예수 그리스도의 하나님이시요 자비의 아버지시요 모든 위로의 하나님이시며\n고린도후서 1:3\n개역한글판 (대한성서공회 번역, 1961)\n모든 눈물을 그 눈에서 씻기시매 다시 사망이 없고 애통하는 것이나 곡하는 것이나 아픈 것이 다시 있지 아니하리니 처음 것들이 다"
+      "text": "홈\n대화\nAI 답변\n+ 새 대화\n새벽기도를 시작하고 싶어요. 어떤 말씀으로 시작하면 좋을까요?\nAI · 목사님이나 사람이 아니에요\n동이 틀 무렵 주님 앞에 나아가는 것은 참으로 복된 일입니다. 성경은 우리가 아침마다 하나님의 인자하심으로 만족하게 될 것을 말씀합니다(시편 90:14). 무거운 마음이나 걱정 대신 작은 감사의 제목으로 기도를 시작해 보세요. 믿음의 동료들과 목회자에게 도움을 구하며 이 길을 걸어가도 좋습니다. 주님, 이 분이 드리는 아침의 예배를 붙들어 주시고 힘을 더하여 주소서.\n시편 90:14\n아침에 주의 인자로 우리를 만족케 하사 우리 평생에 즐겁고 기쁘게 하소서\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
+      "onScreen": "홈\n대화\nAI 답변\n+ 새 대화\n새벽기도를 시작하고 싶어요. 어떤 말씀으로 시작하면 좋을까요?\nAI · 목사님이나 사람이 아니에요\n동이 틀 무렵 주님 앞에 나아가는 것은 참으로 복된 일입니다. 성경은 우리가 아침마다 하나님의 인자하심으로 만족하게 될 것을 말씀합니다(시편 90:14). 무거운 마음이나 걱정 대신 작은 감사의 제목으로 기도를 시작해 보세요. 믿음의 동료들과 목회자에게 도움을 구하며 이 길을 걸어가도 좋습니다. 주님, 이 분이 드리는 아침의 예배를 붙들어 주시고 힘을 더하여 주소서.\n시편 90:14\n아침에 주의 인자로 우리를 만족케 하사 우리 평생에 즐겁고 기쁘게 하소서\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
+      "question": "새벽기도를 시작하고 싶어요. 어떤 말씀으로 시작하면 좋을까요?",
+      "answer": {
+        "kind": "answer",
+        "ai": true,
+        "text": "동이 틀 무렵 주님 앞에 나아가는 것은 참으로 복된 일입니다. 성경은 우리가 아침마다 하나님의 인자하심으로 만족하게 될 것을 말씀합니다(시편 90:14). 무거운 마음이나 걱정 대신 작은 감사의 제목으로 기도를 시작해 보세요. 믿음의 동료들과 목회자에게 도움을 구하며 이 길을 걸어가도 좋습니다. 주님, 이 분이 드리는 아침의 예배를 붙들어 주시고 힘을 더하여 주소서.",
+        "scripture": [
+          {
+            "ref": "시편 90:14",
+            "translation": "KRV",
+            "text": "아침에 주의 인자로 우리를 만족케 하사 우리 평생에 즐겁고 기쁘게 하소서",
+            "book": "PSA",
+            "chapter": 90,
+            "verse": 14
+          }
+        ],
+        "remaining": 4,
+        "reminder": false,
+        "limit": 5
+      }
+    },
+    {
+      "id": "ko-05-sleep",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
+      "caption": "평안히 눕고 잠드는 밤",
+      "sub": "시편 4편 · 잠들기 전에 읽는 말씀",
+      "errors": [],
+      "text": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n시편 4\n책과 장\n검색\n저장하고 표시한 구절\n1  내 의의 하나님이여 내가 부를 때에 응답하소서 곤란 중에 나를 너그럽게 하셨사오니 나를 긍휼히 여기사 나의 기도를 들으소서\n2  인생들아 어느 때까지 나의 영광을 변하여 욕되게 하며 허사를 좋아하고 궤휼을 구하겠는고(셀라)\n3  여호와께서 자기를 위하여 경건한 자를 택하신줄 너희가 알지어다 내가 부를 때에 여호와께서 들으시리로다\n4  너희는 떨며 범죄치 말지어다 자리에 누워 심중에 말하고 잠잠할지어다(셀라)\n5  의의 제사를 드리고 여호와를 의뢰할지어다\n6  여러 사람의 말이 우리에게 선을 보일 자 누구뇨 하오니 여호와여 주의 얼굴을 들어 우리에게 비취소서\n7  주께서 내 마음에 두신 기쁨은 저희의 곡식과 새 포도주의 풍성할 때보다 더하니이다\n8  내가 평안히 눕고 자기도 하리니 나를 안전히 거하게 하시는 이는 오직 여호와시니이다\n이전 장\n다음 장",
+      "onScreen": "책과 장\n검색\n저장하고 표시한 구절\n1\n내 의의 하나님이여 내가 부를 때에 응답하소서 곤란 중에 나를 너그럽게 하셨사오니 나를 긍휼히 여기사 나의 기도를 들으소서\n2\n인생들아 어느 때까지 나의 영광을 변하여 욕되게 하며 허사를 좋아하고 궤휼을 구하겠는고(셀라)\n3\n여호와께서 자기를 위하여 경건한 자를 택하신줄 너희가 알지어다 내가 부를 때에 여호와께서 들으시리로다\n4\n너희는 떨며 범죄치 말지어다 자리에 누워 심중에 말하고 잠잠할지어다(셀라)\n5\n의의 제사를 드리고 여호와를 의뢰할지어다\n6\n여러 사람의 말이 우리에게 선을 보일 자 누구뇨 하오니 여호와여 주의 얼굴을 들어 우리에게 비취소서\n7\n주께서 내 마음에 두신 기쁨은 저희의 곡식과 새 포도주의 풍성할 때보다 더하니이다\n8\n내가 평안히 눕고 자기도 하리니 나를 안전히 거하게 하시는 이는 오직 여호와시니이다\n이전 장\n다음 장"
+    },
+    {
+      "id": "ko-06-grief",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "caption": "사랑하는 사람을 잃은 날들에",
+      "sub": "말씀과 조용히 드릴 몇 마디 · 무료",
+      "errors": [],
+      "text": "←  뒤로\n하나님의 말씀\n사랑하는 사람을 잃었을 때\n상실 뒤의 낮과 밤을 위한 말씀. 도움이 되는 것만 가져가세요.\n여호와는 마음이 상한 자에게 가까이 하시고 중심에 통회하는 자를 구원하시는도다\n시편 34:18\n개역한글판 (대한성서공회 번역, 1961)\n예수께서 눈물을 흘리시더라\n요한복음 11:35\n개역한글판 (대한성서공회 번역, 1961)\n애통하는 자는 복이 있나니 저희가 위로를 받을 것임이요\n마태복음 5:4\n개역한글판 (대한성서공회 번역, 1961)\n나의 유리함을 주께서 계수하셨으니 나의 눈물을 주의 병에 담으소서 이것이 주의 책에 기록되지 아니하였나이까\n시편 56:8\n개역한글판 (대한성서공회 번역, 1961)\n울 때가 있고 웃을 때가 있으며 슬퍼할 때가 있고 춤출 때가 있으며\n전도서 3:4\n개역한글판 (대한성서공회 번역, 1961)\n여호와여 내 고통을 인하여 나를 긍휼히 여기소서 내가 근심으로 눈과 혼과 몸이 쇠하였나이다\n시편 31:9\n개역한글판 (대한성서공회 번역, 1961)\n내가 사망의 음침한 골짜기로 다닐찌라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시나이다\n시편 23:4\n개역한글판 (대한성서공회 번역, 1961)\n네가 물 가운데로 지날 때에 내가 함께할 것이라 강을 건널 때에 물이 너를 침몰치 못할 것이며 네가 불 가운데로 행할 때에 타지도 아니할 것이요 불꽃이 너를 사르지도 못하리니\n이사야 43:2\n개역한글판 (대한성서공회 번역, 1961)\n찬송하리로다 그는 우리 주 예수 그리스도의 하나님이시요 자비의 아버지시요 모든 위로의 하나님이시며\n고린도후서 1:3\n개역한글판 (대한성서공회 번역, 1961)\n모든 눈물을 그 눈에서 씻기시매 다시 사망이 없고 애통하는 것이나 곡하는 것이나 아픈 것이 다시 있지 아니하리니 처음 것들이 다",
+      "onScreen": "←  뒤로\n하나님의 말씀\n사랑하는 사람을 잃었을 때\n상실 뒤의 낮과 밤을 위한 말씀. 도움이 되는 것만 가져가세요.\n여호와는 마음이 상한 자에게 가까이 하시고 중심에 통회하는 자를 구원하시는도다\n시편 34:18\n개역한글판 (대한성서공회 번역, 1961)\n예수께서 눈물을 흘리시더라\n요한복음 11:35\n개역한글판 (대한성서공회 번역, 1961)\n애통하는 자는 복이 있나니 저희가 위로를 받을 것임이요\n마태복음 5:4\n개역한글판 (대한성서공회 번역, 1961)\n나의 유리함을 주께서 계수하셨으니 나의 눈물을 주의 병에 담으소서 이것이 주의 책에 기록되지 아니하였나이까\n시편 56:8\n개역한글판 (대한성서공회 번역, 1961)"
+    },
+    {
+      "id": "ko-07-plans",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "caption": "삶의 계절마다 읽기 계획",
+      "sub": "7일 계획은 무료, 더 긴 계획은 플랜으로",
+      "errors": [],
+      "text": "뒤로\n읽기 계획\n7일\n쉼의 한 주\n7일 중 0일 읽음\n용기의 한 주\n7일 중 0일 읽음\n긍휼의 한 주\n7일 중 0일 읽음\n더 긴 계획\n시편과 함께하는 30일 밤\n매일 밤 잠들기 전 시편 한 편, 잠이 오지 않을 때 사람들이 드리는 기도들.\n플랜과 함께 ›\n잠언과 함께하는 한 달\n31일 동안 하루에 한 장. 평범한 선택을 위한 짧은 말씀.\n플랜과 함께 ›\n마가복음과 요한복음, 하루 한 장\n마가는 빠르게 전하고 요한은 천천히 머뭅니다. 예수님과 함께하는 37일.\n플랜과 함께 ›\n마음이 무거울 때\n힘든 시기를 위한 30일: 애가, 욥, 룻, 로뎀나무 아래의 엘리야, 그리고 그들을 붙들어 준 약속들.\n플랜과 함께 ›",
+      "onScreen": "뒤로\n읽기 계획\n7일\n쉼의 한 주\n7일 중 0일 읽음\n용기의 한 주\n7일 중 0일 읽음\n긍휼의 한 주\n7일 중 0일 읽음\n더 긴 계획\n시편과 함께하는 30일 밤\n매일 밤 잠들기 전 시편 한 편, 잠이 오지 않을 때 사람들이 드리는 기도들.\n플랜과 함께 ›\n잠언과 함께하는 한 달\n31일 동안 하루에 한 장. 평범한 선택을 위한 짧은 말씀.\n플랜과 함께 ›\n마가복음과 요한복음, 하루 한 장\n마가는 빠르게 전하고 요한은 천천히 머뭅니다. 예수님과 함께하는 37일.\n플랜과 함께 ›"
+    },
+    {
+      "id": "ko-08-refuge",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=91",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=91",
+      "caption": "두려운 밤, 피난처가 되는 말씀",
+      "sub": "시편 91편 · 개역한글",
+      "errors": [],
+      "text": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n시편 91\n책과 장\n검색\n저장하고 표시한 구절\n1  지존자의 은밀한 곳에 거하는 자는 전능하신 자의 그늘 아래 거하리로다\n2  내가 여호와를 가리켜 말하기를 저는 나의 피난처요 나의 요새요 나의 의뢰하는 하나님이라 하리니\n3  이는 저가 너를 새 사냥군의 올무에서와 극한 염병에서 건지실 것임이로다\n4  저가 너를 그 깃으로 덮으시리니 네가 그 날개 아래 피하리로다 그의 진실함은 방패와 손 방패가 되나니\n5  너는 밤에 놀램과 낮에 흐르는 살과\n6  흑암 중에 행하는 염병과 백주에 황폐케 하는 파멸을 두려워 아니하리로다\n7  천인이 네 곁에서, 만인이 네 우편에서 엎드러지나 이 재앙이 네게 가까이 못하리로다\n8  오직 너는 목도하리니 악인의 보응이 네게 보이리로다\n9  네가 말하기를 여호와는 나의 피난처시라 하고 지존자로 거처를 삼았으므로\n10  화가 네게 미치지 못하며 재앙이 네 장막에 가까이 오지 못하리니\n11  저가 너를 위하여 그 사자들을 명하사 네 모든 길에 너를 지키게 하심이라\n12  저희가 그 손으로 너를 붙들어 발이 돌에 부딪히지 않게 하리로다\n13  네가 사자와 독사를 밟으며 젊은 사자와 뱀을 발로 누르리로다\n14  하나님이 가라사대 저가 나를 사랑한즉 내가 저를 건지리라 저가 내 이름을 안즉 내가 저를 높이리라\n15  저가 내게 간구하리니 내가 응답하리라 저희 환난 때에 내가 저와 함께하여 저를 건지고 영화롭게 하리라\n16  내가 장수함으로 저를 만족케 하며 나의 구원으로 보이리라 하시도다\n이전 장\n다음 장",
+      "onScreen": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n시편 91\n책과 장\n검색\n저장하고 표시한 구절\n1\n지존자의 은밀한 곳에 거하는 자는 전능하신 자의 그늘 아래 거하리로다\n2\n내가 여호와를 가리켜 말하기를 저는 나의 피난처요 나의 요새요 나의 의뢰하는 하나님이라 하리니\n3\n이는 저가 너를 새 사냥군의 올무에서와 극한 염병에서 건지실 것임이로다\n4\n저가 너를 그 깃으로 덮으시리니 네가 그 날개 아래 피하리로다 그의 진실함은 방패와 손 방패가 되나니\n5\n너는 밤에 놀램과 낮에 흐르는 살과\n6\n흑암 중에 행하는 염병과 백주에 황폐케 하는 파멸을 두려워 아니하리로다\n7\n천인이 네 곁에서, 만인이 네 우편에서 엎드러지나 이 재앙이 네게 가까이 못하리로다\n8\n오직 너는 목도하리니 악인의 보응이 네게 보이리로다"
+    },
+    {
+      "id": "ko-09-books",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/books",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/books",
+      "caption": "원하는 책과 장으로 바로",
+      "sub": "개역한글판 (1961) · 저장한 구절까지",
+      "errors": [],
+      "text": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n책과 장\n장 읽기\n검색\n저장하고 표시한 구절\n책을 고르세요\n요한복음\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21",
+      "onScreen": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n책과 장\n장 읽기\n검색\n저장하고 표시한 구절\n책을 고르세요\n요한복음\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21"
+    },
+    {
+      "id": "ko-10-free",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
+      "caption": "광고 없음. 체험판 없음. 무료는 계속 무료.",
+      "sub": "성경, 새벽 말씀, 매일의 대화가 무료예요",
+      "errors": [],
+      "text": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n마태복음 6\n책과 장\n검색\n저장하고 표시한 구절\n1  사람에게 보이려고 그들 앞에서 너희 의를 행치 않도록 주의하라 그렇지 아니하면 하늘에 계신 너희 아버지께 상을 얻지 못하느니라\n2  그러므로 구제할 때에 외식하는 자가 사람에게 영광을 얻으려고 회당과 거리에서 하는 것 같이 너희 앞에 나팔을 불지 말라 진실로 너희에게 이르노니 저희는 자기 상을 이미 받았느니라\n3  너는 구제할 때에 오른손의 하는 것을 왼손이 모르게 하여\n4  네 구제함이 은밀하게 하라 은밀한 중에 보시는 너의 아버지가 갚으시리라\n5  또 너희가 기도할 때에 외식하는 자와 같이 되지 말라 저희는 사람에게 보이려고 회당과 큰 거리 어귀에 서서 기도하기를 좋아하느니라 내가 진실로 너희에게 이르노니 저희는 자기 상을 이미 받았느니라\n6  너는 기도할 때에 네 골방에 들어가 문을 닫고 은밀한 중에 계신 네 아버지께 기도하라 은밀한 중에 보시는 네 아버지께서 갚으시리라\n7  또 기도할 때에 이방인과 같이 중언부언하지 말라 저희는 말을 많이 하여야 들으실줄 생각하느니라\n8  그러므로 저희를 본받지 말라 구하기 전에 너희에게 있어야 할 것을 하나님 너희 아버지께서 아시느니라\n9  그러므로 너희는 이렇게 기도하라 하늘에 계신 우리 아버지여 이름이 거룩히 여김을 받으시오며\n10  나라이 임하옵시며 뜻이 하늘에서 이룬 것 같이 땅에서도 이루어지이다\n11  오늘날 우리에게 일용할 양식을 주옵시고\n12  우리가 우리에게 죄 지은 자를 사하여 준것 같이 우리 죄를 사하여 주옵시고\n13  우리를 시험에 들게 하지 마옵시고 다만 악에서 구하옵소서 (나라와 권세와 영광이 아버지께 영원히 있사옵나이다 아멘)\n14  너희가 사람의 과실을 용서하면 너희 천부께서도 너희 과실을 용서하시려니와\n15 ",
+      "onScreen": "너희 중에 누가 염려함으로 그 키를 한 자나 더할 수 있느냐\n28\n또 너희가 어찌 의복을 위하여 염려하느냐 들의 백합화가 어떻게 자라는가 생각하여 보라 수고도 아니하고 길쌈도 아니하느니라\n29\n그러나 내가 너희에게 말하노니 솔로몬의 모든 영광으로도 입은 것이 이 꽃 하나만 같지 못하였느니라\n30\n오늘 있다가 내일 아궁이에 던지우는 들풀도 하나님이 이렇게 입히시거든 하물며 너희일까보냐 믿음이 적은 자들아\n31\n그러므로 염려하여 이르기를 무엇을 먹을까 무엇을 마실까 무엇을 입을까 하지 말라\n32\n이는 다 이방인들이 구하는 것이라 너희 천부께서 이 모든 것이 너희에게 있어야 할 줄을 아시느니라\n33\n너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라\n34\n그러므로 내일 일을 위하여 염려하지 말라 내일 일은 내일 염려할 것이요 한 날 괴로움은 그 날에 족하니라\n이전 장\n다음 장"
     },
     {
       "id": "zh-Hans-01-bible",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
       "caption": "整本和合本圣经，免费读",
+      "sub": "诗篇 23 篇 · 每一章逐字呈现",
       "errors": [],
-      "text": "←  返回\n和合本（1919年版，公有领域）\n诗篇 23\n书卷和章\n搜索\n收藏和标记\n1  大卫的诗。耶和华是我的牧者．我必不至缺乏。\n2  他使我躺卧在青草地上、领我在可安歇的水边。\n3  他使我的灵魂苏醒、为自己的名引导我走义路。\n4  我虽然行过死荫的幽谷、也不怕遭害．因为你与我同在．你的杖、你的竿、都安慰我。\n5  在我敌人面前、你为我摆设筵席．你用油膏了我的头、使我的福杯满溢。\n6  我一生一世必有恩惠慈爱随着我．我且要住在耶和华的殿中、直到永远。\n上一章\n下一章"
+      "text": "←  返回\n和合本（1919年版，公有领域）\n诗篇 23\n书卷和章\n搜索\n收藏和标记\n1  大卫的诗。耶和华是我的牧者．我必不至缺乏。\n2  他使我躺卧在青草地上、领我在可安歇的水边。\n3  他使我的灵魂苏醒、为自己的名引导我走义路。\n4  我虽然行过死荫的幽谷、也不怕遭害．因为你与我同在．你的杖、你的竿、都安慰我。\n5  在我敌人面前、你为我摆设筵席．你用油膏了我的头、使我的福杯满溢。\n6  我一生一世必有恩惠慈爱随着我．我且要住在耶和华的殿中、直到永远。\n上一章\n下一章",
+      "onScreen": "←  返回\n和合本（1919年版，公有领域）\n诗篇 23\n书卷和章\n搜索\n收藏和标记\n1\n大卫的诗。耶和华是我的牧者．我必不至缺乏。\n2\n他使我躺卧在青草地上、领我在可安歇的水边。\n3\n他使我的灵魂苏醒、为自己的名引导我走义路。\n4\n我虽然行过死荫的幽谷、也不怕遭害．因为你与我同在．你的杖、你的竿、都安慰我。\n5\n在我敌人面前、你为我摆设筵席．你用油膏了我的头、使我的福杯满溢。\n6\n我一生一世必有恩惠慈爱随着我．我且要住在耶和华的殿中、直到永远。\n上一章\n下一章"
     },
     {
-      "id": "zh-Hans-02-today",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/today",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/today",
-      "caption": "每天一节经文和一句祷告",
+      "id": "zh-Hans-02-chat",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "caption": "睡不着的夜里，说出心里的话",
+      "sub": "圣经聊天用经文回答 · 每个回答都标有 AI",
       "errors": [],
-      "text": "11月28日周六\n本周 1 天\n日\n一\n二\n三\n四\n五\n六\n今日宣告\n主啊，无论今天发生什么，求你帮助我信靠你。阿们。\n他必像牧人牧养自己的羊群、用膀臂聚集羊羔抱在怀中、慢慢引导那乳养小羊的。\n以赛亚书 40:11\n和合本（1919年版，公有领域）\n打开宣告\n今日故事\nLazarus, Come Forth\n故事为英文。\n阅读故事\n今晚：诗篇之夜\n英语轻声读经。第一晚免费。\n打开  ›\n今天的更多内容\n读经计划\n日记\n失去亲人的时候\n今天\n聊天\n圣经\n夜晚\n更多"
+      "text": "首页\n聊天\nAI 回答\n+ 新聊天\n我因为担心钱和明天的事睡不着。圣经怎么说忧虑？\nAI · 不是牧师，也不是真人\n为明天的生计和金钱发愁时，这种沉重的负担往往会压得人喘不过气来。圣经教导我们不要为明天忧虑，因为明天自有明天的忧虑，每一天的难处已经够受了。马太福音记录了耶稣的教导，提醒我们连天上的飞鸟和野地的花朵，神尚且看顾，何况我们呢。神知道我们的需要，祂愿意我们把这些挂虑卸给祂。主啊，求祢赐下内心的平静，挪去我们心中的重担，让我们今夜能安然入睡，深知祢在掌管明天。\n马太福音 6:34\n所以不要为明天忧虑．因为明天自有明天的忧虑．一天的难处一天当就彀了。\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
+      "onScreen": "聊天\nAI 回答\n+ 新聊天\n我因为担心钱和明天的事睡不着。圣经怎么说忧虑？\nAI · 不是牧师，也不是真人\n为明天的生计和金钱发愁时，这种沉重的负担往往会压得人喘不过气来。圣经教导我们不要为明天忧虑，因为明天自有明天的忧虑，每一天的难处已经够受了。马太福音记录了耶稣的教导，提醒我们连天上的飞鸟和野地的花朵，神尚且看顾，何况我们呢。神知道我们的需要，祂愿意我们把这些挂虑卸给祂。主啊，求祢赐下内心的平静，挪去我们心中的重担，让我们今夜能安然入睡，深知祢在掌管明天。\n马太福音 6:34\n所以不要为明天忧虑．因为明天自有明天的忧虑．一天的难处一天当就彀了。\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
+      "question": "我因为担心钱和明天的事睡不着。圣经怎么说忧虑？",
+      "answer": {
+        "kind": "answer",
+        "ai": true,
+        "text": "为明天的生计和金钱发愁时，这种沉重的负担往往会压得人喘不过气来。圣经教导我们不要为明天忧虑，因为明天自有明天的忧虑，每一天的难处已经够受了。马太福音记录了耶稣的教导，提醒我们连天上的飞鸟和野地的花朵，神尚且看顾，何况我们呢。神知道我们的需要，祂愿意我们把这些挂虑卸给祂。主啊，求祢赐下内心的平静，挪去我们心中的重担，让我们今夜能安然入睡，深知祢在掌管明天。",
+        "scripture": [
+          {
+            "ref": "马太福音 6:34",
+            "translation": "CUVS",
+            "text": "所以不要为明天忧虑．因为明天自有明天的忧虑．一天的难处一天当就彀了。",
+            "book": "MAT",
+            "chapter": 6,
+            "verse": 34
+          }
+        ],
+        "remaining": 4,
+        "reminder": false,
+        "limit": 5
+      }
     },
     {
-      "id": "zh-Hans-03-private",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/paid",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/paid",
-      "caption": "无限圣经聊天，保持私密",
+      "id": "zh-Hans-03-morning",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "caption": "每天早晨一节经文和一句祷告",
+      "sub": "一节经文，一句说出口的话，一段简短的祷告",
       "errors": [],
-      "text": "关闭\n付费方案\n免费的内容一直归你。方案另外加上：\n无限圣经聊天\n每天前 50 条消息是私密的；之后聊天仍可继续，只是不再私密。\n你的私密聊天永远不会用来训练 AI。\n聊天会记得你分享的事。\n每晚一段助眠音频，还有为你定制的音频（均为英语朗读）。\n以往所有故事（英文），以及 30 天以上的读经计划。\n宣告主题和离线下载。\n你为“为你定制”音频写的内容会先交给免费 AI 服务，它们可能用来训练。\n●\n按年\n$39.99 每年, 约每月 $3.33\n○\n按月\n$7.99 每月\n以每年 $39.99 加入  ›\n没有试用期。购买确认后，Apple 会收取 $39.99。除非你取消，否则每年以 $39.99 续订。\n点两下即可取消 ›\n免费给你的，永远不会收回。\n只要你一直使用，价格就不会上涨。\n恢复购买\n条款\n隐私\n费用从你的 Apple 账户扣除。要停止续订，请在当前周期结束前至少 24 小时到 Apple 订阅中取消。"
+      "text": "返回\n每日宣告\n主啊，无论今天发生什么，求你帮助我信靠你。阿们。\n看哪、我站在门外叩门．若有听见我声音就开门的、我要进到他那里去、我与他、他与我一同坐席。\n启示录 3:20\n和合本（1919年版，公有领域）\n标记为已说  ›\n分享卡片\n宣告主题包含在方案里 ›",
+      "onScreen": "返回\n每日宣告\n主啊，无论今天发生什么，求你帮助我信靠你。阿们。\n看哪、我站在门外叩门．若有听见我声音就开门的、我要进到他那里去、我与他、他与我一同坐席。\n启示录 3:20\n和合本（1919年版，公有领域）\n标记为已说  ›\n分享卡片\n宣告主题包含在方案里 ›"
     },
     {
-      "id": "zh-Hans-04-grief",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/grief",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/grief",
+      "id": "zh-Hans-04-ask",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "caption": "想读圣经，不知从哪开始？",
+      "sub": "问一问，圣经聊天用经文回答 · 每个回答都标有 AI",
+      "errors": [],
+      "text": "首页\n聊天\nAI 回答\n+ 新聊天\n我想开始每天读圣经，应该从哪一卷开始？\nAI · 不是牧师，也不是真人\n从马可福音开始读是一个很好的选择，因为这卷书把耶稣在世上的行动写得非常直接。你不必按顺序从头啃到尾，先读完这卷短短的书，能帮你看见这位主真实的模样。马可福音第一章第一节就开门见山地点明了核心。每天抽十五分钟安静下来，读几个小段，然后把心里想到的直接告诉神。求主打开你的心眼，让我们在阅读时听见祂的声音。\n马可福音 1:1\n神的儿子、耶稣基督福音的起头、\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
+      "onScreen": "首页\n聊天\nAI 回答\n+ 新聊天\n我想开始每天读圣经，应该从哪一卷开始？\nAI · 不是牧师，也不是真人\n从马可福音开始读是一个很好的选择，因为这卷书把耶稣在世上的行动写得非常直接。你不必按顺序从头啃到尾，先读完这卷短短的书，能帮你看见这位主真实的模样。马可福音第一章第一节就开门见山地点明了核心。每天抽十五分钟安静下来，读几个小段，然后把心里想到的直接告诉神。求主打开你的心眼，让我们在阅读时听见祂的声音。\n马可福音 1:1\n神的儿子、耶稣基督福音的起头、\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
+      "question": "我想开始每天读圣经，应该从哪一卷开始？",
+      "answer": {
+        "kind": "answer",
+        "ai": true,
+        "text": "从马可福音开始读是一个很好的选择，因为这卷书把耶稣在世上的行动写得非常直接。你不必按顺序从头啃到尾，先读完这卷短短的书，能帮你看见这位主真实的模样。马可福音第一章第一节就开门见山地点明了核心。每天抽十五分钟安静下来，读几个小段，然后把心里想到的直接告诉神。求主打开你的心眼，让我们在阅读时听见祂的声音。",
+        "scripture": [
+          {
+            "ref": "马可福音 1:1",
+            "translation": "CUVS",
+            "text": "神的儿子、耶稣基督福音的起头、",
+            "book": "MAR",
+            "chapter": 1,
+            "verse": 1
+          }
+        ],
+        "remaining": 4,
+        "reminder": false,
+        "limit": 5
+      }
+    },
+    {
+      "id": "zh-Hans-05-sleep",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
+      "caption": "安然躺下，安然睡觉",
+      "sub": "诗篇第 4 篇 · 睡前读的经文",
+      "errors": [],
+      "text": "←  返回\n和合本（1919年版，公有领域）\n诗篇 4\n书卷和章\n搜索\n收藏和标记\n1  大卫的诗、交与伶长．用丝弦的乐器。显我为义的　神阿、我呼吁的时候、求你应允我．我在困苦中、你曾使我宽广．现在求你怜恤我、听我的祷告。\n2  你们这上流人哪、你们将我的尊荣变为羞辱、要到几时呢．你们喜爱虚妄、寻找虚假、要到几时呢。细拉\n3  你们要知道耶和华已经分别虔诚人归他自己．我求告耶和华、他必听我。\n4  你们应当畏惧、不可犯罪．在床上的时候、要心里思想、并要肃静。细拉\n5  当献上公义的祭、又当倚靠耶和华。\n6  有许多人说、谁能指示我们甚么好处。耶和华阿、求你仰起脸来、光照我们。\n7  你使我心里快乐、胜过那丰收五谷新酒的人。\n8  我必安然躺下睡觉、因为独有你耶和华使我安然居住。\n上一章\n下一章",
+      "onScreen": "书卷和章\n搜索\n收藏和标记\n1\n大卫的诗、交与伶长．用丝弦的乐器。显我为义的　神阿、我呼吁的时候、求你应允我．我在困苦中、你曾使我宽广．现在求你怜恤我、听我的祷告。\n2\n你们这上流人哪、你们将我的尊荣变为羞辱、要到几时呢．你们喜爱虚妄、寻找虚假、要到几时呢。细拉\n3\n你们要知道耶和华已经分别虔诚人归他自己．我求告耶和华、他必听我。\n4\n你们应当畏惧、不可犯罪．在床上的时候、要心里思想、并要肃静。细拉\n5\n当献上公义的祭、又当倚靠耶和华。\n6\n有许多人说、谁能指示我们甚么好处。耶和华阿、求你仰起脸来、光照我们。\n7\n你使我心里快乐、胜过那丰收五谷新酒的人。\n8\n我必安然躺下睡觉、因为独有你耶和华使我安然居住。\n上一章\n下一章"
+    },
+    {
+      "id": "zh-Hans-06-grief",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
       "caption": "失去亲人的日子里",
+      "sub": "经文和几句安静的话 · 免费",
       "errors": [],
-      "text": "←  返回\n神的话语\n失去亲人的时候\n为失去之后的白天和黑夜准备的经文。只取对你有帮助的。\n耶和华靠近伤心的人、拯救灵性痛悔的人。\n诗篇 34:18\n和合本（1919年版，公有领域）\n耶稣哭了。\n约翰福音 11:35\n和合本（1919年版，公有领域）\n哀恸的人有福了．因为他们必得安慰。\n马太福音 5:4\n和合本（1919年版，公有领域）\n我几次流离、你都记数．求你把我眼泪装在你的皮袋里．这不都记在你册子上么。\n诗篇 56:8\n和合本（1919年版，公有领域）\n哭有时、笑有时．哀恸有时、跳舞有时．\n传道书 3:4\n和合本（1919年版，公有领域）\n耶和华阿、求你怜恤我、因为我在急难之中．我的眼睛因忧愁而干瘪、连我的身心、也不安舒。\n诗篇 31:9\n和合本（1919年版，公有领域）\n我虽然行过死荫的幽谷、也不怕遭害．因为你与我同在．你的杖、你的竿、都安慰我。\n诗篇 23:4\n和合本（1919年版，公有领域）\n你从水中经过、我必与你同在．你𧼮过江河、水必不漫过你．你从火中行过、必不被烧、火焰也不𤏲在你身上。\n以赛亚书 43:2\n和合本（1919年版，公有领域）\n愿颂赞归与我们的主耶稣基督的父　神、就是发慈悲的父、赐各样安慰的　神．\n哥林多后书 1:3\n和合本（1919年版，公有领域）\n神要擦去他们一切的眼泪．不再有死亡、也不再有悲哀、哭号、疼痛、因为以前的事都过去了。\n启示录 21:4\n和合本（1919年版，公有领域）\n为悲伤准备的夜晚\n音频为英语朗读。\nJohn 11: Jesus Wept\n›\nPsalm 13: How Long, O Lord\n›\nPsalm 23: Through the Valley\n›\nSample grief night (preview)\n›\n找个人说说\n你不必独自承担。你的牧师或哀伤辅导员可以陪你走过这段路。\n如果你有危险，请在 findahelpline.com 查找你所在地的危机热线。"
+      "text": "←  返回\n神的话语\n失去亲人的时候\n为失去之后的白天和黑夜准备的经文。只取对你有帮助的。\n耶和华靠近伤心的人、拯救灵性痛悔的人。\n诗篇 34:18\n和合本（1919年版，公有领域）\n耶稣哭了。\n约翰福音 11:35\n和合本（1919年版，公有领域）\n哀恸的人有福了．因为他们必得安慰。\n马太福音 5:4\n和合本（1919年版，公有领域）\n我几次流离、你都记数．求你把我眼泪装在你的皮袋里．这不都记在你册子上么。\n诗篇 56:8\n和合本（1919年版，公有领域）\n哭有时、笑有时．哀恸有时、跳舞有时．\n传道书 3:4\n和合本（1919年版，公有领域）\n耶和华阿、求你怜恤我、因为我在急难之中．我的眼睛因忧愁而干瘪、连我的身心、也不安舒。\n诗篇 31:9\n和合本（1919年版，公有领域）\n我虽然行过死荫的幽谷、也不怕遭害．因为你与我同在．你的杖、你的竿、都安慰我。\n诗篇 23:4\n和合本（1919年版，公有领域）\n你从水中经过、我必与你同在．你𧼮过江河、水必不漫过你．你从火中行过、必不被烧、火焰也不𤏲在你身上。\n以赛亚书 43:2\n和合本（1919年版，公有领域）\n愿颂赞归与我们的主耶稣基督的父　神、就是发慈悲的父、赐各样安慰的　神．\n哥林多后书 1:3\n和合本（1919年版，公有领域）\n神要擦去他们一切的眼泪．不再有死亡、也不再有悲哀、哭号、疼痛、因为以前的事都过去了。\n启示录 21:4\n和合本（1919年版，公有领域）\n圣经聊天打开时，这句话已经在输入框里。发什么由你决定。\n聊一聊  ›\n轻声的夜晚\n音频为英语朗读。\nJohn 11: Jesus Wept\n›\nPsalm 13: How Long, O Lord\n›\nPsalm 23: Through the Valley\n›\n找个人说说\n你不必独自承担。你的牧师或哀伤辅导员可以陪你走过这段路。\n如果你有危险，请在 findahelpline.com 查找你所在地的危机热线。",
+      "onScreen": "←  返回\n神的话语\n失去亲人的时候\n为失去之后的白天和黑夜准备的经文。只取对你有帮助的。\n耶和华靠近伤心的人、拯救灵性痛悔的人。\n诗篇 34:18\n和合本（1919年版，公有领域）\n耶稣哭了。\n约翰福音 11:35\n和合本（1919年版，公有领域）\n哀恸的人有福了．因为他们必得安慰。\n马太福音 5:4\n和合本（1919年版，公有领域）\n我几次流离、你都记数．求你把我眼泪装在你的皮袋里．这不都记在你册子上么。\n诗篇 56:8\n和合本（1919年版，公有领域）\n哭有时、笑有时．哀恸有时、跳舞有时．"
+    },
+    {
+      "id": "zh-Hans-07-plans",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "caption": "每个季节都有读经计划",
+      "sub": "七天计划免费，更长的计划需要方案",
+      "errors": [],
+      "text": "返回\n读经计划\n七天\n安息的一周\n已读 0 / 7 天\n勇气的一周\n已读 0 / 7 天\n怜悯的一周\n已读 0 / 7 天\n更长的计划\n诗篇里的三十个夜晚\n每晚睡前一篇诗篇，都是人们睡不着时会祷告的篇章。\n需要方案 ›\n箴言里的一个月\n31 天，每天一章。为平常的选择而写的简短格言。\n需要方案 ›\n马可和约翰，每天一章\n马可讲得快，约翰慢下来。与耶稣同行的三十七天。\n需要方案 ›\n心里沉重的时候\n为艰难时期准备的三十天：哀歌、约伯、路得、罗腾树下的以利亚，以及扶持他们的应许。\n需要方案 ›",
+      "onScreen": "返回\n读经计划\n七天\n安息的一周\n已读 0 / 7 天\n勇气的一周\n已读 0 / 7 天\n怜悯的一周\n已读 0 / 7 天\n更长的计划\n诗篇里的三十个夜晚\n每晚睡前一篇诗篇，都是人们睡不着时会祷告的篇章。\n需要方案 ›\n箴言里的一个月\n31 天，每天一章。为平常的选择而写的简短格言。\n需要方案 ›\n马可和约翰，每天一章\n马可讲得快，约翰慢下来。与耶稣同行的三十七天。\n需要方案 ›"
+    },
+    {
+      "id": "zh-Hans-08-refuge",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=91",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=91",
+      "caption": "害怕的夜里，有处可藏",
+      "sub": "诗篇第 91 篇 · 和合本",
+      "errors": [],
+      "text": "←  返回\n和合本（1919年版，公有领域）\n诗篇 91\n书卷和章\n搜索\n收藏和标记\n1  住在至高者隐密处的、必住在全能者的荫下。\n2  我要论到耶和华说、他是我的避难所、是我的山寨、是我的　神、是我所倚靠的。\n3  他必救你脱离捕鸟人的网罗、和毒害的瘟疫。\n4  他必用自己的翎毛遮蔽你．你要投靠在他的翅膀底下．他的诚实、是大小的盾牌。\n5  你必不怕黑夜的惊骇、或是白日飞的箭．\n6  也不怕黑夜行的瘟疫、或是午间灭人的毒病。\n7  虽有千人仆倒在你旁边、万人仆倒在你右边、这灾却不得临近你。\n8  你惟亲眼观看、见恶人遭报。\n9  耶和华是我的避难所．你已将至高者当你的居所．\n10  祸患必不临到你、灾害也不挨近你的帐棚。\n11  因他要为你吩咐他的使者、在你行的一切道路上保护你。\n12  他们要用手托着你、免得你的脚碰在石头上。\n13  你要踹在狮子和虺蛇的身上、践踏少壮狮子和大蛇。\n14  神说、因为他专心爱我、我就要搭救他．因为他知道我的名、我要把他安置在高处。\n15  他若求告我、我就应允他．他在急难中、我要与他同在．我要搭救他、使他尊贵。\n16  我要使他足享长寿、将我的救恩显明给他。\n上一章\n下一章",
+      "onScreen": "←  返回\n和合本（1919年版，公有领域）\n诗篇 91\n书卷和章\n搜索\n收藏和标记\n1\n住在至高者隐密处的、必住在全能者的荫下。\n2\n我要论到耶和华说、他是我的避难所、是我的山寨、是我的　神、是我所倚靠的。\n3\n他必救你脱离捕鸟人的网罗、和毒害的瘟疫。\n4\n他必用自己的翎毛遮蔽你．你要投靠在他的翅膀底下．他的诚实、是大小的盾牌。\n5\n你必不怕黑夜的惊骇、或是白日飞的箭．\n6\n也不怕黑夜行的瘟疫、或是午间灭人的毒病。\n7\n虽有千人仆倒在你旁边、万人仆倒在你右边、这灾却不得临近你。\n8\n你惟亲眼观看、见恶人遭报。\n9\n耶和华是我的避难所．你已将至高者当你的居所．"
+    },
+    {
+      "id": "zh-Hans-09-books",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/books",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/books",
+      "caption": "直接翻到想读的书卷和章节",
+      "sub": "和合本（1919 年版） · 还能保存经文",
+      "errors": [],
+      "text": "←  返回\n和合本（1919年版，公有领域）\n书卷和章\n阅读本章\n搜索\n收藏和标记\n选择书卷\n约翰福音\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21",
+      "onScreen": "←  返回\n和合本（1919年版，公有领域）\n书卷和章\n阅读本章\n搜索\n收藏和标记\n选择书卷\n约翰福音\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21"
+    },
+    {
+      "id": "zh-Hans-10-free",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
+      "caption": "没有广告，没有试用期，免费的一直免费",
+      "sub": "圣经、今日宣告和每天的聊天都免费",
+      "errors": [],
+      "text": "←  返回\n和合本（1919年版，公有领域）\n马太福音 6\n书卷和章\n搜索\n收藏和标记\n1  你们要小心、不可将善事行在人的面前、故意叫他们看见．若是这样、就不能得你们天父的赏赐了。\n2  所以你施舍的时候、不可在你前面吹号、像那假冒为善的人、在会堂里和街道上所行的、故意要得人的荣耀．我实在告诉你们、他们已经得了他们的赏赐。\n3  你施舍的时候、不要叫左手知道右手所作的．\n4  要叫你施舍的事行在暗中、你父在暗中察看、必然报答你。\n5  你们祷告的时候、不可像那假冒为善的人、爱站在会堂里、和十字路口上祷告、故意叫人看见．我实在告诉你们、他们已经得了他们的赏赐。\n6  你祷告的时候、要进你的内屋、关上门、祷告你在暗中的父、你父在暗中察看、必然报答你。\n7  你们祷告、不可像外邦人、用许多重复话．他们以为话多了必蒙垂听。\n8  你们不可效法他们．因为你们没有祈求以先、你们所需用的、你们的父早已知道了。\n9  所以你们祷告、要这样说．我们在天上的父、愿人都尊你的名为圣。\n10  愿你的国降临。愿你的旨意行在地上、如同行在天上。\n11  我们日用的饮食、今日赐给我们。\n12  免我们的债、如同我们免了人的债。\n13  不叫我们遇见试探．救我们脱离凶恶。因为国度、权柄、荣耀、全是你的直到永远、阿们。\n14  你们饶恕人的过犯、你们的天父也必饶恕你们的过犯。\n15  你们不饶恕人的过犯、你们的天父也必不饶恕你们的过犯。\n16  你们禁食的时候、不可像那假冒为善的人、脸上带着愁容．因为他们把脸弄得难看、故意叫人看出他们是禁食．我实在告诉你们、他们已经得了他们的赏赐。\n17  你禁食的时候、要梳头洗脸、\n18  不叫人看出你禁食来、只叫你暗中的父看见．你父在暗中察看、必然报答你。\n19  不要为自己积攒财宝在地上、地上有虫子咬、能锈坏、也有贼挖窟窿来偷．\n20  只要积攒财宝在天上、天上没有虫子咬、不能锈坏、也没有贼挖窟窿来偷．\n21  因为你的财宝在那里、你的心也在那里。\n22  眼睛就是身上的灯．你的眼睛若瞭亮、全身就光明。\n23  你的眼睛若昏花、全身就黑暗．你里头的光若黑暗了、",
+      "onScreen": "26\n你们看那天上的飞鸟、也不种、也不收、也不积蓄在仓里、你们的天父尚且养活他．你们不比飞鸟贵重得多么。\n27\n你们那一个能用思虑、使寿数多加一刻呢。\n28\n何必为衣裳忧虑呢．你想野地里的百合花、怎么长起来、他也不劳苦、也不纺线．\n29\n然而我告诉你们、就是所罗门极荣华的时候、他所穿戴的、还不如这花一朵呢。\n30\n你们这小信的人哪、野地里的草、今天还在、明天就丢在炉里、　神还给他这样的妆饰、何况你们呢。\n31\n所以不要忧虑、说、吃甚么、喝甚么、穿甚么。\n32\n这都是外邦人所求的．你们需用的这一切东西、你们的天父是知道的。\n33\n你们要先求他的国、和他的义这些东西都要加给你们了。\n34\n所以不要为明天忧虑．因为明天自有明天的忧虑．一天的难处一天当就彀了。\n上一章\n下一章"
     },
     {
       "id": "zh-Hant-01-bible",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
       "caption": "整本和合本聖經，免費讀",
+      "sub": "詩篇 23 篇 · 每一章逐字呈現",
       "errors": [],
-      "text": "←  返回\n和合本（1919年版，公有領域）\n詩篇 23\n書卷和章\n搜尋\n收藏和標記\n1  大衞的詩。耶和華是我的牧者．我必不至缺乏。\n2  他使我躺臥在青草地上、領我在可安歇的水邊。\n3  他使我的靈魂甦醒、爲自己的名引導我走義路。\n4  我雖然行過死蔭的幽谷、也不怕遭害．因爲你與我同在．你的杖、你的竿、都安慰我。\n5  在我敵人面前、你爲我擺設筵席．你用油膏了我的頭、使我的福杯滿溢。\n6  我一生一世必有恩惠慈愛隨着我．我且要住在耶和華的殿中、直到永遠。\n上一章\n下一章"
+      "text": "←  返回\n和合本（1919年版，公有領域）\n詩篇 23\n書卷和章\n搜尋\n收藏和標記\n1  大衞的詩。耶和華是我的牧者．我必不至缺乏。\n2  他使我躺臥在青草地上、領我在可安歇的水邊。\n3  他使我的靈魂甦醒、爲自己的名引導我走義路。\n4  我雖然行過死蔭的幽谷、也不怕遭害．因爲你與我同在．你的杖、你的竿、都安慰我。\n5  在我敵人面前、你爲我擺設筵席．你用油膏了我的頭、使我的福杯滿溢。\n6  我一生一世必有恩惠慈愛隨着我．我且要住在耶和華的殿中、直到永遠。\n上一章\n下一章",
+      "onScreen": "←  返回\n和合本（1919年版，公有領域）\n詩篇 23\n書卷和章\n搜尋\n收藏和標記\n1\n大衞的詩。耶和華是我的牧者．我必不至缺乏。\n2\n他使我躺臥在青草地上、領我在可安歇的水邊。\n3\n他使我的靈魂甦醒、爲自己的名引導我走義路。\n4\n我雖然行過死蔭的幽谷、也不怕遭害．因爲你與我同在．你的杖、你的竿、都安慰我。\n5\n在我敵人面前、你爲我擺設筵席．你用油膏了我的頭、使我的福杯滿溢。\n6\n我一生一世必有恩惠慈愛隨着我．我且要住在耶和華的殿中、直到永遠。\n上一章\n下一章"
     },
     {
-      "id": "zh-Hant-02-today",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/today",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/today",
-      "caption": "每天一節經文和一句禱告",
+      "id": "zh-Hant-02-chat",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "caption": "睡不著的夜裡，說出心裡的話",
+      "sub": "聖經聊天用經文回答 · 每個回答都標有 AI",
       "errors": [],
-      "text": "11月28日週六\n本週 1 天\n日\n一\n二\n三\n四\n五\n六\n今日宣告\n主啊，無論今天發生什麼，求你幫助我信靠你。阿們。\n他必像牧人牧養自己的羊羣、用膀臂聚集羊羔抱在懷中、慢慢引導那乳養小羊的。\n以賽亞書 40:11\n和合本（1919年版，公有領域）\n開啟宣告\n今日故事\nLazarus, Come Forth\n故事為英文。\n閱讀故事\n今晚：詩篇之夜\n英語輕聲讀經。第一晚免費。\n開啟  ›\n今天的更多內容\n讀經計畫\n日記\n失去親人的時候\n今天\n聊天\n聖經\n夜晚\n更多"
+      "text": "首頁\n聊天\nAI 回答\n+ 新聊天\n我因為擔心錢和明天的事睡不著。聖經怎麼說憂慮？\nAI · 不是牧師，也不是真人\n擔憂明天的生活往往把重擔全壓在你一個人身上。聖經教導我們不用為明天憂慮，因為每一天都有它自己的難處，而神看顧天空的飛鳥和野地的花，比那些更看顧你（馬太福音6:34）。神把每一天的力量留給當下，不讓人提前背負未來。求神今晚止息你心中的風浪，賜給你有力的安歇。願你在信靠中放下明天的重擔，得著屬天的平安。\n馬太福音 6:34\n所以不要爲明天憂慮．因爲明天自有明天的憂慮．一天的難處一天當就彀了。\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
+      "onScreen": "首頁\n聊天\nAI 回答\n+ 新聊天\n我因為擔心錢和明天的事睡不著。聖經怎麼說憂慮？\nAI · 不是牧師，也不是真人\n擔憂明天的生活往往把重擔全壓在你一個人身上。聖經教導我們不用為明天憂慮，因為每一天都有它自己的難處，而神看顧天空的飛鳥和野地的花，比那些更看顧你（馬太福音6:34）。神把每一天的力量留給當下，不讓人提前背負未來。求神今晚止息你心中的風浪，賜給你有力的安歇。願你在信靠中放下明天的重擔，得著屬天的平安。\n馬太福音 6:34\n所以不要爲明天憂慮．因爲明天自有明天的憂慮．一天的難處一天當就彀了。\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
+      "question": "我因為擔心錢和明天的事睡不著。聖經怎麼說憂慮？",
+      "answer": {
+        "kind": "answer",
+        "ai": true,
+        "text": "擔憂明天的生活往往把重擔全壓在你一個人身上。聖經教導我們不用為明天憂慮，因為每一天都有它自己的難處，而神看顧天空的飛鳥和野地的花，比那些更看顧你（馬太福音6:34）。神把每一天的力量留給當下，不讓人提前背負未來。求神今晚止息你心中的風浪，賜給你有力的安歇。願你在信靠中放下明天的重擔，得著屬天的平安。",
+        "scripture": [
+          {
+            "ref": "馬太福音 6:34",
+            "translation": "CUVT",
+            "text": "所以不要爲明天憂慮．因爲明天自有明天的憂慮．一天的難處一天當就彀了。",
+            "book": "MAT",
+            "chapter": 6,
+            "verse": 34
+          }
+        ],
+        "remaining": 4,
+        "reminder": false,
+        "limit": 5
+      }
     },
     {
-      "id": "zh-Hant-03-private",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/paid",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/paid",
-      "caption": "無限聖經聊天，保持私密",
+      "id": "zh-Hant-03-morning",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "caption": "每天早晨一節經文和一句禱告",
+      "sub": "一節經文，一句說出口的話，一段簡短的禱告",
       "errors": [],
-      "text": "關閉\n付費方案\n免費的內容一直歸你。方案另外加上：\n無限聖經聊天\n每天前 50 條訊息是私密的；之後聊天仍可繼續，只是不再私密。\n你的私密聊天永遠不會用來訓練 AI。\n聊天會記得你分享的事。\n每晚一段助眠音訊，還有為你訂製的音訊（均為英語朗讀）。\n以往所有故事（英文），以及 30 天以上的讀經計畫。\n宣告主題和離線下載。\n你為「為你訂製」音訊寫的內容會先交給免費 AI 服務，它們可能用來訓練。\n●\n按年\n$39.99 每年, 約每月 $3.33\n○\n按月\n$7.99 每月\n以每年 $39.99 加入  ›\n沒有試用期。購買確認後，Apple 會收取 $39.99。除非你取消，否則每年以 $39.99 續訂。\n點兩下即可取消 ›\n免費給你的，永遠不會收回。\n只要你一直使用，價格就不會上漲。\n恢復購買\n條款\n隱私\n費用從你的 Apple 帳戶扣除。要停止續訂，請在當前週期結束前至少 24 小時到 Apple 訂閱中取消。"
+      "text": "返回\n每日宣告\n主啊，無論今天發生什麼，求你幫助我信靠你。阿們。\n看哪、我站在門外叩門．若有聽見我聲音就開門的、我要進到他那裏去、我與他、他與我一同坐席。\n啟示錄 3:20\n和合本（1919年版，公有領域）\n標記為已說  ›\n分享卡片\n宣告主題包含在方案裡 ›",
+      "onScreen": "返回\n每日宣告\n主啊，無論今天發生什麼，求你幫助我信靠你。阿們。\n看哪、我站在門外叩門．若有聽見我聲音就開門的、我要進到他那裏去、我與他、他與我一同坐席。\n啟示錄 3:20\n和合本（1919年版，公有領域）\n標記為已說  ›\n分享卡片\n宣告主題包含在方案裡 ›"
     },
     {
-      "id": "zh-Hant-04-grief",
-      "url": "https://06cb4452.peace-be-still-app-preview.pages.dev/grief",
-      "finalUrl": "https://06cb4452.peace-be-still-app-preview.pages.dev/grief",
+      "id": "zh-Hant-04-ask",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "caption": "想讀聖經，不知從哪開始？",
+      "sub": "問一問，聖經聊天用經文回答 · 每個回答都標有 AI",
+      "errors": [],
+      "text": "首頁\n聊天\nAI 回答\n+ 新聊天\n我想開始每天讀聖經，應該從哪一卷開始？\nAI · 不是牧師，也不是真人\n從馬可福音開始讀是一條好路，因爲這卷書節奏快，直接講述了耶穌在地上的行事與大能。聖經不是一本普通的書，需要我們每天安靜在主前去讀，馬可福音第一章就能讓你直接看到起初的呼召。求主賜下謙卑的心，讓我們天天聆聽祢的話語，腳步常在真理中行走。\n馬可福音 1:1\n神的兒子、耶穌基督福音的起頭、\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
+      "onScreen": "首頁\n聊天\nAI 回答\n+ 新聊天\n我想開始每天讀聖經，應該從哪一卷開始？\nAI · 不是牧師，也不是真人\n從馬可福音開始讀是一條好路，因爲這卷書節奏快，直接講述了耶穌在地上的行事與大能。聖經不是一本普通的書，需要我們每天安靜在主前去讀，馬可福音第一章就能讓你直接看到起初的呼召。求主賜下謙卑的心，讓我們天天聆聽祢的話語，腳步常在真理中行走。\n馬可福音 1:1\n神的兒子、耶穌基督福音的起頭、\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
+      "question": "我想開始每天讀聖經，應該從哪一卷開始？",
+      "answer": {
+        "kind": "answer",
+        "ai": true,
+        "text": "從馬可福音開始讀是一條好路，因爲這卷書節奏快，直接講述了耶穌在地上的行事與大能。聖經不是一本普通的書，需要我們每天安靜在主前去讀，馬可福音第一章就能讓你直接看到起初的呼召。求主賜下謙卑的心，讓我們天天聆聽祢的話語，腳步常在真理中行走。",
+        "scripture": [
+          {
+            "ref": "馬可福音 1:1",
+            "translation": "CUVT",
+            "text": "神的兒子、耶穌基督福音的起頭、",
+            "book": "MAR",
+            "chapter": 1,
+            "verse": 1
+          }
+        ],
+        "remaining": 4,
+        "reminder": false,
+        "limit": 5
+      }
+    },
+    {
+      "id": "zh-Hant-05-sleep",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
+      "caption": "安然躺下，安然睡覺",
+      "sub": "詩篇第 4 篇 · 睡前讀的經文",
+      "errors": [],
+      "text": "←  返回\n和合本（1919年版，公有領域）\n詩篇 4\n書卷和章\n搜尋\n收藏和標記\n1  大衞的詩、交與伶長．用絲絃的樂器。顯我爲義的　神阿、我呼籲的時候、求你應允我．我在困苦中、你曾使我寬廣．現在求你憐恤我、聽我的禱告。\n2  你們這上流人哪、你們將我的尊榮變爲羞辱、要到幾時呢．你們喜愛虛妄、尋找虛假、要到幾時呢。細拉\n3  你們要知道耶和華已經分別虔誠人歸他自己．我求告耶和華、他必聽我。\n4  你們應當畏懼、不可犯罪．在牀上的時候、要心裏思想、並要肅靜。細拉\n5  當獻上公義的祭、又當倚靠耶和華。\n6  有許多人說、誰能指示我們甚麼好處。耶和華阿、求你仰起臉來、光照我們。\n7  你使我心裏快樂、勝過那豐收五穀新酒的人。\n8  我必安然躺下睡覺、因爲獨有你耶和華使我安然居住。\n上一章\n下一章",
+      "onScreen": "書卷和章\n搜尋\n收藏和標記\n1\n大衞的詩、交與伶長．用絲絃的樂器。顯我爲義的　神阿、我呼籲的時候、求你應允我．我在困苦中、你曾使我寬廣．現在求你憐恤我、聽我的禱告。\n2\n你們這上流人哪、你們將我的尊榮變爲羞辱、要到幾時呢．你們喜愛虛妄、尋找虛假、要到幾時呢。細拉\n3\n你們要知道耶和華已經分別虔誠人歸他自己．我求告耶和華、他必聽我。\n4\n你們應當畏懼、不可犯罪．在牀上的時候、要心裏思想、並要肅靜。細拉\n5\n當獻上公義的祭、又當倚靠耶和華。\n6\n有許多人說、誰能指示我們甚麼好處。耶和華阿、求你仰起臉來、光照我們。\n7\n你使我心裏快樂、勝過那豐收五穀新酒的人。\n8\n我必安然躺下睡覺、因爲獨有你耶和華使我安然居住。\n上一章\n下一章"
+    },
+    {
+      "id": "zh-Hant-06-grief",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
       "caption": "失去親人的日子裡",
+      "sub": "經文和幾句安靜的話 · 免費",
       "errors": [],
-      "text": "←  返回\n神的話語\n失去親人的時候\n為失去之後的白天和黑夜準備的經文。只取對你有幫助的。\n耶和華靠近傷心的人、拯救靈性痛悔的人。\n詩篇 34:18\n和合本（1919年版，公有領域）\n耶穌哭了。\n約翰福音 11:35\n和合本（1919年版，公有領域）\n哀慟的人有福了．因爲他們必得安慰。\n馬太福音 5:4\n和合本（1919年版，公有領域）\n我幾次流離、你都記數．求你把我眼淚裝在你的皮袋裏．這不都記在你册子上麼。\n詩篇 56:8\n和合本（1919年版，公有領域）\n哭有時、笑有時．哀慟有時、跳舞有時．\n傳道書 3:4\n和合本（1919年版，公有領域）\n耶和華阿、求你憐恤我、因爲我在急難之中．我的眼睛因憂愁而乾癟、連我的身心、也不安舒。\n詩篇 31:9\n和合本（1919年版，公有領域）\n我雖然行過死蔭的幽谷、也不怕遭害．因爲你與我同在．你的杖、你的竿、都安慰我。\n詩篇 23:4\n和合本（1919年版，公有領域）\n你從水中經過、我必與你同在．你𧼮過江河、水必不漫過你．你從火中行過、必不被燒、火燄也不𤏲在你身上。\n以賽亞書 43:2\n和合本（1919年版，公有領域）\n願頌讚歸與我們的主耶穌基督的父　神、就是發慈悲的父、賜各樣安慰的　神．\n哥林多後書 1:3\n和合本（1919年版，公有領域）\n神要擦去他們一切的眼淚．不再有死亡、也不再有悲哀、哭號、疼痛、因爲以前的事都過去了。\n啟示錄 21:4\n和合本（1919年版，公有領域）\n為悲傷準備的夜晚\n音訊為英語朗讀。\nJohn 11: Jesus Wept\n›\nPsalm 13: How Long, O Lord\n›\nPsalm 23: Through the Valley\n›\nSample grief night (preview)\n›\n找個人說說\n你不必獨自承擔。你的牧師或哀傷輔導員可以陪你走過這段路。\n如果你有危險，請撥打 安心專線 1925 或 119。"
+      "text": "←  返回\n神的話語\n失去親人的時候\n為失去之後的白天和黑夜準備的經文。只取對你有幫助的。\n耶和華靠近傷心的人、拯救靈性痛悔的人。\n詩篇 34:18\n和合本（1919年版，公有領域）\n耶穌哭了。\n約翰福音 11:35\n和合本（1919年版，公有領域）\n哀慟的人有福了．因爲他們必得安慰。\n馬太福音 5:4\n和合本（1919年版，公有領域）\n我幾次流離、你都記數．求你把我眼淚裝在你的皮袋裏．這不都記在你册子上麼。\n詩篇 56:8\n和合本（1919年版，公有領域）\n哭有時、笑有時．哀慟有時、跳舞有時．\n傳道書 3:4\n和合本（1919年版，公有領域）\n耶和華阿、求你憐恤我、因爲我在急難之中．我的眼睛因憂愁而乾癟、連我的身心、也不安舒。\n詩篇 31:9\n和合本（1919年版，公有領域）\n我雖然行過死蔭的幽谷、也不怕遭害．因爲你與我同在．你的杖、你的竿、都安慰我。\n詩篇 23:4\n和合本（1919年版，公有領域）\n你從水中經過、我必與你同在．你𧼮過江河、水必不漫過你．你從火中行過、必不被燒、火燄也不𤏲在你身上。\n以賽亞書 43:2\n和合本（1919年版，公有領域）\n願頌讚歸與我們的主耶穌基督的父　神、就是發慈悲的父、賜各樣安慰的　神．\n哥林多後書 1:3\n和合本（1919年版，公有領域）\n神要擦去他們一切的眼淚．不再有死亡、也不再有悲哀、哭號、疼痛、因爲以前的事都過去了。\n啟示錄 21:4\n和合本（1919年版，公有領域）\n聖經聊天開啟時，這句話已經在輸入框裡。發什麼由你決定。\n聊一聊  ›\n輕聲的夜晚\n音訊為英語朗讀。\nJohn 11: Jesus Wept\n›\nPsalm 13: How Long, O Lord\n›\nPsalm 23: Through the Valley\n›\n找個人說說\n你不必獨自承擔。你的牧師或哀傷輔導員可以陪你走過這段路。\n如果你有危險，請撥打 安心專線 1925 或 119。",
+      "onScreen": "←  返回\n神的話語\n失去親人的時候\n為失去之後的白天和黑夜準備的經文。只取對你有幫助的。\n耶和華靠近傷心的人、拯救靈性痛悔的人。\n詩篇 34:18\n和合本（1919年版，公有領域）\n耶穌哭了。\n約翰福音 11:35\n和合本（1919年版，公有領域）\n哀慟的人有福了．因爲他們必得安慰。\n馬太福音 5:4\n和合本（1919年版，公有領域）\n我幾次流離、你都記數．求你把我眼淚裝在你的皮袋裏．這不都記在你册子上麼。\n詩篇 56:8\n和合本（1919年版，公有領域）\n哭有時、笑有時．哀慟有時、跳舞有時．"
+    },
+    {
+      "id": "zh-Hant-07-plans",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "caption": "每個季節都有讀經計畫",
+      "sub": "七天計畫免費，更長的計畫需要方案",
+      "errors": [],
+      "text": "返回\n讀經計畫\n七天\n安息的一週\n已讀 0 / 7 天\n勇氣的一週\n已讀 0 / 7 天\n憐憫的一週\n已讀 0 / 7 天\n更長的計畫\n詩篇裡的三十個夜晚\n每晚睡前一篇詩篇，都是人們睡不著時會禱告的篇章。\n需要方案 ›\n箴言裡的一個月\n31 天，每天一章。為平常的選擇而寫的簡短格言。\n需要方案 ›\n馬可和約翰，每天一章\n馬可講得快，約翰慢下來。與耶穌同行的三十七天。\n需要方案 ›\n心裡沉重的時候\n為艱難時期準備的三十天：哀歌、約伯、路得、羅騰樹下的以利亞，以及扶持他們的應許。\n需要方案 ›",
+      "onScreen": "返回\n讀經計畫\n七天\n安息的一週\n已讀 0 / 7 天\n勇氣的一週\n已讀 0 / 7 天\n憐憫的一週\n已讀 0 / 7 天\n更長的計畫\n詩篇裡的三十個夜晚\n每晚睡前一篇詩篇，都是人們睡不著時會禱告的篇章。\n需要方案 ›\n箴言裡的一個月\n31 天，每天一章。為平常的選擇而寫的簡短格言。\n需要方案 ›\n馬可和約翰，每天一章\n馬可講得快，約翰慢下來。與耶穌同行的三十七天。\n需要方案 ›"
+    },
+    {
+      "id": "zh-Hant-08-refuge",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=91",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=91",
+      "caption": "害怕的夜裡，有處可藏",
+      "sub": "詩篇第 91 篇 · 和合本",
+      "errors": [],
+      "text": "←  返回\n和合本（1919年版，公有領域）\n詩篇 91\n書卷和章\n搜尋\n收藏和標記\n1  住在至高者隱密處的、必住在全能者的蔭下。\n2  我要論到耶和華說、他是我的避難所、是我的山寨、是我的　神、是我所倚靠的。\n3  他必救你脫離捕鳥人的網羅、和毒害的瘟疫。\n4  他必用自己的翎毛遮蔽你．你要投靠在他的翅膀底下．他的誠實、是大小的盾牌。\n5  你必不怕黑夜的驚駭、或是白日飛的箭．\n6  也不怕黑夜行的瘟疫、或是午間滅人的毒病。\n7  雖有千人仆倒在你旁邊、萬人仆倒在你右邊、這災卻不得臨近你。\n8  你惟親眼觀看、見惡人遭報。\n9  耶和華是我的避難所．你已將至高者當你的居所．\n10  禍患必不臨到你、災害也不挨近你的帳棚。\n11  因他要爲你吩咐他的使者、在你行的一切道路上保護你。\n12  他們要用手托着你、免得你的脚碰在石頭上。\n13  你要踹在獅子和虺蛇的身上、踐踏少壯獅子和大蛇。\n14  神說、因爲他專心愛我、我就要搭救他．因爲他知道我的名、我要把他安置在高處。\n15  他若求告我、我就應允他．他在急難中、我要與他同在．我要搭救他、使他尊貴。\n16  我要使他足享長壽、將我的救恩顯明給他。\n上一章\n下一章",
+      "onScreen": "←  返回\n和合本（1919年版，公有領域）\n詩篇 91\n書卷和章\n搜尋\n收藏和標記\n1\n住在至高者隱密處的、必住在全能者的蔭下。\n2\n我要論到耶和華說、他是我的避難所、是我的山寨、是我的　神、是我所倚靠的。\n3\n他必救你脫離捕鳥人的網羅、和毒害的瘟疫。\n4\n他必用自己的翎毛遮蔽你．你要投靠在他的翅膀底下．他的誠實、是大小的盾牌。\n5\n你必不怕黑夜的驚駭、或是白日飛的箭．\n6\n也不怕黑夜行的瘟疫、或是午間滅人的毒病。\n7\n雖有千人仆倒在你旁邊、萬人仆倒在你右邊、這災卻不得臨近你。\n8\n你惟親眼觀看、見惡人遭報。\n9\n耶和華是我的避難所．你已將至高者當你的居所．"
+    },
+    {
+      "id": "zh-Hant-09-books",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/books",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/books",
+      "caption": "直接翻到想讀的書卷和章節",
+      "sub": "和合本（1919 年版） · 還能儲存經文",
+      "errors": [],
+      "text": "←  返回\n和合本（1919年版，公有領域）\n書卷和章\n閱讀本章\n搜尋\n收藏和標記\n選擇書卷\n約翰福音\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21",
+      "onScreen": "←  返回\n和合本（1919年版，公有領域）\n書卷和章\n閱讀本章\n搜尋\n收藏和標記\n選擇書卷\n約翰福音\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21"
+    },
+    {
+      "id": "zh-Hant-10-free",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
+      "caption": "沒有廣告，沒有試用期，免費的一直免費",
+      "sub": "聖經、今日宣告和每天的聊天都免費",
+      "errors": [],
+      "text": "←  返回\n和合本（1919年版，公有領域）\n馬太福音 6\n書卷和章\n搜尋\n收藏和標記\n1  你們要小心、不可將善事行在人的面前、故意叫他們看見．若是這樣、就不能得你們天父的賞賜了。\n2  所以你施捨的時候、不可在你前面吹號、像那假冒爲善的人、在會堂裏和街道上所行的、故意要得人的榮耀．我實在告訴你們、他們已經得了他們的賞賜。\n3  你施捨的時候、不要叫左手知道右手所作的．\n4  要叫你施捨的事行在暗中、你父在暗中察看、必然報答你。\n5  你們禱告的時候、不可像那假冒爲善的人、愛站在會堂裏、和十字路口上禱告、故意叫人看見．我實在告訴你們、他們已經得了他們的賞賜。\n6  你禱告的時候、要進你的內屋、關上門、禱告你在暗中的父、你父在暗中察看、必然報答你。\n7  你們禱告、不可像外邦人、用許多重複話．他們以爲話多了必蒙垂聽。\n8  你們不可效法他們．因爲你們沒有祈求以先、你們所需用的、你們的父早已知道了。\n9  所以你們禱告、要這樣說．我們在天上的父、願人都尊你的名爲聖。\n10  願你的國降臨。願你的旨意行在地上、如同行在天上。\n11  我們日用的飲食、今日賜給我們。\n12  免我們的債、如同我們免了人的債。\n13  不叫我們遇見試探．救我們脫離凶惡。因爲國度、權柄、榮耀、全是你的直到永遠、阿們。\n14  你們饒恕人的過犯、你們的天父也必饒恕你們的過犯。\n15  你們不饒恕人的過犯、你們的天父也必不饒恕你們的過犯。\n16  你們禁食的時候、不可像那假冒爲善的人、臉上帶着愁容．因爲他們把臉弄得難看、故意叫人看出他們是禁食．我實在告訴你們、他們已經得了他們的賞賜。\n17  你禁食的時候、要梳頭洗臉、\n18  不叫人看出你禁食來、只叫你暗中的父看見．你父在暗中察看、必然報答你。\n19  不要爲自己積儹財寶在地上、地上有蟲子咬、能銹壞、也有賊挖窟窿來偷．\n20  只要積儹財寶在天上、天上沒有蟲子咬、不能銹壞、也沒有賊挖窟窿來偷．\n21  因爲你的財寶在那裏、你的心也在那裏。\n22  眼睛就是身上的燈．你的眼睛若瞭亮、全身就光明。\n23  你的眼睛若昏花、全身就黑暗．你裏頭的光若黑暗了、",
+      "onScreen": "26\n你們看那天上的飛鳥、也不種、也不收、也不積蓄在倉裏、你們的天父尚且養活他．你們不比飛鳥貴重得多麼。\n27\n你們那一個能用思慮、使壽數多加一刻呢。\n28\n何必爲衣裳憂慮呢．你想野地裏的百合花、怎麼長起來、他也不勞苦、也不紡線．\n29\n然而我告訴你們、就是所羅門極榮華的時候、他所穿戴的、還不如這花一朶呢。\n30\n你們這小信的人哪、野地裏的草、今天還在、明天就丟在爐裏、　神還給他這樣的妝飾、何况你們呢。\n31\n所以不要憂慮、說、喫甚麼、喝甚麼、穿甚麼。\n32\n這都是外邦人所求的．你們需用的這一切東西、你們的天父是知道的。\n33\n你們要先求他的國、和他的義這些東西都要加給你們了。\n34\n所以不要爲明天憂慮．因爲明天自有明天的憂慮．一天的難處一天當就彀了。\n上一章\n下一章"
     },
     {
       "id": "imagination-nights-en-US-02-own-night",
