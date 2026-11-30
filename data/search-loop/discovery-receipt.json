@@ -1,14 +1,14 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "peacebestillapp.com",
-  "week": "2026-W48",
-  "generated_at": "2026-11-23T18:58:35.980Z",
+  "week": "2026-W49",
+  "generated_at": "2026-11-30T23:37:33.719Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
     "searchconsole.googleapis.com": {
-      "calls": 1,
-      "ok": 1,
+      "calls": 2,
+      "ok": 2,
       "failed": 0,
       "cost_usd": 0
     },
@@ -19,15 +19,15 @@
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
-      "calls": 77,
-      "ok": 77,
+      "calls": 40,
+      "ok": 40,
       "failed": 0,
       "cost_usd": 0
     },
     "api.bing.com": {
-      "calls": 3,
-      "ok": 0,
-      "failed": 3,
+      "calls": 40,
+      "ok": 40,
+      "failed": 0,
       "cost_usd": 0
     },
     "api.search.brave.com": {
@@ -38,33 +38,41 @@
     }
   },
   "sources": {
-    "search_console": "ok: 31 rows",
+    "search_console": "ok: 135 rows",
+    "comparison_pull": "ok: 0 row(s)",
     "bing_webmaster": "ok: 0 rows",
-    "easy_wins": "ok: 0 easy win(s) in Search Console",
+    "easy_wins": "ok: 2 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
-    "relevance_screen": "ok: kept 80 of 150 (free model)",
+    "api.bing.com": "ok",
+    "relevance_screen": "ok: kept 88 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
-    "planned": 460,
-    "asked": 77,
+    "planned": 458,
+    "asked": 40,
     "topics": 60,
-    "topics_asked": 60,
+    "topics_asked": 39,
     "priority_topics": 8,
-    "priority_targets": 57
+    "priority_targets": 53
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (77 of 460 planned questions asked)"
+    "NAMED NOTE [FIND_TOPICS_UNASKED] autocomplete stopped at its budget of 80 calls before 21 of 60 topic seed(s) were asked (first: \"salmos para dormir\"); raise find.max_autocomplete_calls or trim topics",
+    "autocomplete stopped at its budget of 80 calls (40 of 458 planned questions asked)"
   ],
   "competition": "ok: 15 top-10 read(s) via brave",
+  "comparison": {
+    "pulled": "ok: 0 row(s)",
+    "candidates": 0,
+    "confirmed": 0,
+    "queued": []
+  },
   "lanes": {
     "ratio": {
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 4,
-    "striking": 76,
+    "can_be_one": 11,
+    "striking": 77,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -73,9 +81,13 @@
     }
   },
   "counts": {
-    "candidates": 546,
-    "targets": 80,
-    "strengthen_candidates": 46,
+    "candidates": 649,
+    "targets": 88,
+    "strengthen_candidates": 56,
     "dropped_shared_audience": 0
+  },
+  "seeds_given": {
+    "configured": 9,
+    "queued": 9
   }
 }

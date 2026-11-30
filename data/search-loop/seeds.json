@@ -1,0 +1,63 @@
+{
+  "schema": "search-loop-seeds-v1",
+  "seeds": {
+    "app asleep bible fall free kjv read softly": {
+      "query": "free bible app to fall asleep to with the kjv read softly",
+      "status": "answered_by",
+      "reason": "same intent as https://peacebestillapp.com/kjv-bible-app/ (same 3 intent words plus modifiers), a page the engine does not edit",
+      "at": "2026-11-30",
+      "url": "https://peacebestillapp.com/kjv-bible-app/",
+      "route": "/kjv-bible-app/"
+    },
+    "app bible calm jam k read sleep soft voice": {
+      "query": "sleep app that reads king james bible in soft calm voice",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: off-audience: this search asks for a sleep app with a soft voice for the King James Bible, but Peace Be Still is an iPhone app by Spry",
+      "at": "2026-11-30"
+    },
+    "app christian free free no pray sleep trial": {
+      "query": "free christian sleep and prayer app no free trial",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: off-audience: Search focuses on generic free sleep apps and free trials, not on the specific King James Bible and Spanish Reina-Valera",
+      "at": "2026-11-30"
+    },
+    "app asleep christian fall scripture": {
+      "query": "christian app for falling asleep to scripture",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 12 words (aim 40-60): \"Does Peace Be Still have a sleep timer?\"",
+      "at": "2026-11-30"
+    },
+    "adult app bedtime bible free stori": {
+      "query": "free app with bedtime bible stories for adults",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: b4 direct answer under the H1 is 29 words (aim 40-60)",
+      "at": "2026-11-30"
+    },
+    "alternative app calm christian sleep": {
+      "query": "christian alternative to the calm app for sleep",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: off-audience: This page is not ready yet.",
+      "at": "2026-11-30"
+    },
+    "app bible black christian": {
+      "query": "bible app for black christians",
+      "status": "answered_by",
+      "reason": "same intent as https://peacebestillapp.com/black-bible-app/ (high token overlap (0.75 >= 0.6)), a page the engine does not edit",
+      "at": "2026-11-30",
+      "url": "https://peacebestillapp.com/black-bible-app/",
+      "route": "/black-bible-app/"
+    },
+    "adult asleep bedtime bible fall stori": {
+      "query": "bedtime bible stories for adults to fall asleep",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: off-audience: This page is not built for general secular bedtime stories.",
+      "at": "2026-11-30"
+    },
+    "3am anxiety bible pray short vers": {
+      "query": "short prayers and bible verses for anxiety at 3am",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: off-audience: This search for a specific time and symptom does not map to the primary bedtime and morning scripture reading focus of t",
+      "at": "2026-11-30"
+    }
+  }
+}

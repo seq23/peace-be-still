@@ -935,6 +935,81 @@
         "b5 FAQ answer is 18 words (aim 40-60): \"Where can I read scripture word for word?\"",
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov/news-events/news/press-releases/2022/11/ftc-cracks-down-on-companies-that-impose-illegal-negative-option-subscriptions-on-consumers (HTTP 403: this site refuses automated checks, so cite a different publisher)"
       ]
+    },
+    {
+      "query": "sleep app that reads king james bible in soft calm voice",
+      "at": "2026-11-30",
+      "gate": 2,
+      "reason": [
+        "off-audience: this search asks for a sleep app with a soft voice for the King James Bible, but Peace Be Still is an iPhone app by Spry"
+      ]
+    },
+    {
+      "query": "free christian sleep and prayer app no free trial",
+      "at": "2026-11-30",
+      "gate": 2,
+      "reason": [
+        "off-audience: Search focuses on generic free sleep apps and free trials, not on the specific King James Bible and Spanish Reina-Valera"
+      ]
+    },
+    {
+      "query": "christian app for falling asleep to scripture",
+      "at": "2026-11-30",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 12 words (aim 40-60): \"Does Peace Be Still have a sleep timer?\"",
+        "b5 FAQ answer is 17 words (aim 40-60): \"Is the King James Version available in Peace Be St\"",
+        "b5 FAQ answer is 16 words (aim 40-60): \"Can I use Peace Be Still on Android devices?\"",
+        "b5 FAQ answer is 23 words (aim 40-60): \"Does Peace Be Still require a free trial before pa\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1)"
+      ]
+    },
+    {
+      "query": "free app with bedtime bible stories for adults",
+      "at": "2026-11-30",
+      "gate": 2,
+      "reason": [
+        "b4 direct answer under the H1 is 29 words (aim 40-60)",
+        "b5 FAQ answer is 25 words (aim 40-60): \"Are bedtime Bible apps guaranteed to help me sleep\"",
+        "b5 FAQ answer is 28 words (aim 40-60): \"Can I use Peace Be Still on an Android phone?\"",
+        "b5 FAQ answer is 29 words (aim 40-60): \"Does Peace Be Still require a free trial to test i\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.ftc.gov/news-events/news/press-releases/2024/10/ftc-announces-final-click-cancel-rule-making-it-easier-consumers-close-subscriptions (HTTP 403: this site refuses automated checks, so cite a different publisher)"
+      ]
+    },
+    {
+      "query": "christian alternative to the calm app for sleep",
+      "at": "2026-11-30",
+      "gate": 2,
+      "reason": [
+        "off-audience: This page is not ready yet."
+      ]
+    },
+    {
+      "query": "bedtime bible stories for adults to fall asleep",
+      "at": "2026-11-30",
+      "gate": 2,
+      "reason": [
+        "off-audience: This page is not built for general secular bedtime stories."
+      ]
+    },
+    {
+      "query": "short prayers and bible verses for anxiety at 3am",
+      "at": "2026-11-30",
+      "gate": 2,
+      "reason": [
+        "off-audience: This search for a specific time and symptom does not map to the primary bedtime and morning scripture reading focus of t"
+      ]
+    },
+    {
+      "query": "free bible story for adult sleep",
+      "at": "2026-11-30",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.nhlbi.nih.gov/health/sleep/healthy-sleep (HTTP 404)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"heal\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
     }
   ],
   "redirected": [
@@ -1677,6 +1752,26 @@
       "matched_by": "same wording",
       "matched_text": "Is Hallow free? What you can use without paying",
       "stage": "draft"
+    },
+    {
+      "query": "free bible app to fall asleep to with the kjv read softly",
+      "at": "2026-11-30",
+      "url": "https://peacebestillapp.com/kjv-bible-app/",
+      "route": "/kjv-bible-app/",
+      "kind": "sitemap",
+      "matched_by": "same 3 intent words plus modifiers",
+      "matched_text": "kjv bible app",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for black christians",
+      "at": "2026-11-30",
+      "url": "https://peacebestillapp.com/black-bible-app/",
+      "route": "/black-bible-app/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "black bible app",
+      "stage": "search"
     }
   ]
 }

@@ -1,14 +1,14 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W48",
+  "week": "2026-W49",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-11-29T18:50:24.164Z",
+  "generated_at": "2026-11-30T23:37:33.719Z",
   "state": "slow",
   "published": 0,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 202,
+  "ai_bot_hits": 45,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -170,19 +170,32 @@
       "strengthen": "https://peacebestillapp.com/questions/is-hallow-app-free/",
       "matched_by": "same wording",
       "at": "2026-11-29"
+    },
+    {
+      "query": "free bible app to fall asleep to with the kjv read softly",
+      "strengthen": "https://peacebestillapp.com/kjv-bible-app/",
+      "matched_by": "same 3 intent words plus modifiers",
+      "at": "2026-11-30"
+    },
+    {
+      "query": "bible app for black christians",
+      "strengthen": "https://peacebestillapp.com/black-bible-app/",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-11-30"
     }
   ],
   "cap": {
-    "max_live_pages": 17,
+    "max_live_pages": 19,
     "live": 10,
-    "room": 7,
-    "why": "up from 15 to 17: Google impressions 856 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-09-30..2026-10-27: the site had no impressions before 2026-10-28)"
+    "room": 9,
+    "why": "up from 17 to 19: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-03..2026-10-30: the site had no impressions before 2026-10-31)"
   },
   "notes": [
     "site config lowers the mode to slow",
+    "NAMED NOTE [FIND_TOPICS_UNASKED] autocomplete stopped at its budget of 80 calls before 21 of 60 topic seed(s) were asked (first: \"salmos para dormir\"); raise find.max_autocomplete_calls or trim topics",
+    "cap: up from 17 to 19: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-03..2026-10-30: the site had no impressions before 2026-10-31)",
     "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 3: 7 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-11-24"
+    "BUILD published 0 of quota 3: 8 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
   ],
   "lanes": {
     "ratio": {
@@ -219,81 +232,89 @@
     "skipped": [
       {
         "id": "1533e5176bf70e30f0275743bff04908b97ef34c",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "2a4a07b6d8aa434e8173b4d079511d775d815aa9",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "675d80b6387907d431c171a6ece9e1a1322e89cd",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "b022671e5127a093601e21081da7e59434b4eeef",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "c5a2df520ef68acfa6cce3fddd7c543444498ebb",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "f025ec5599d62fd1262c4d251f3fd404d156d448",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "f3d7e985d2949ac18d87baa81203f8f35fd53113",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       }
     ],
     "rejected": [],
-    "could_not_tell": 5
+    "could_not_tell": 3
   },
-  "comparison": "not read: FIND has not run since v1.16.0",
+  "comparison": {
+    "pulled": "ok: 0 row(s)",
+    "candidates": 0,
+    "confirmed": 0,
+    "queued": []
+  },
   "seeds": {
     "configured": 9,
     "built": [],
     "strengthened": [],
-    "answered_by": [],
+    "answered_by": [
+      {
+        "query": "free bible app to fall asleep to with the kjv read softly",
+        "url": "https://peacebestillapp.com/kjv-bible-app/",
+        "reason": "same intent as https://peacebestillapp.com/kjv-bible-app/ (same 3 intent words plus modifiers), a page the engine does not edit"
+      },
+      {
+        "query": "bible app for black christians",
+        "url": "https://peacebestillapp.com/black-bible-app/",
+        "reason": "same intent as https://peacebestillapp.com/black-bible-app/ (high token overlap (0.75 >= 0.6)), a page the engine does not edit"
+      }
+    ],
     "refused": [],
     "queued": [
       {
         "query": "christian app for falling asleep to scripture",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "free bible app to fall asleep to with the kjv read softly",
-        "reason": "FIND has not read this seed yet"
+        "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 12 words (aim 40-60): \"Does Peace Be Still have a sleep timer?\""
       },
       {
         "query": "free app with bedtime bible stories for adults",
-        "reason": "FIND has not read this seed yet"
+        "reason": "dropped by the page gate, tried again later: b4 direct answer under the H1 is 29 words (aim 40-60)"
       },
       {
         "query": "christian alternative to the calm app for sleep",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "bible app for black christians",
-        "reason": "FIND has not read this seed yet"
+        "reason": "dropped by the page gate, tried again later: off-audience: This page is not ready yet."
       },
       {
         "query": "sleep app that reads king james bible in soft calm voice",
-        "reason": "FIND has not read this seed yet"
+        "reason": "dropped by the page gate, tried again later: off-audience: this search asks for a sleep app with a soft voice for the King James Bible, but Peace Be Still is an iPhone app by Spry"
       },
       {
         "query": "bedtime bible stories for adults to fall asleep",
-        "reason": "FIND has not read this seed yet"
+        "reason": "dropped by the page gate, tried again later: off-audience: This page is not built for general secular bedtime stories."
       },
       {
         "query": "short prayers and bible verses for anxiety at 3am",
-        "reason": "FIND has not read this seed yet"
+        "reason": "dropped by the page gate, tried again later: off-audience: This search for a specific time and symptom does not map to the primary bedtime and morning scripture reading focus of t"
       },
       {
         "query": "free christian sleep and prayer app no free trial",
-        "reason": "FIND has not read this seed yet"
+        "reason": "dropped by the page gate, tried again later: off-audience: Search focuses on generic free sleep apps and free trials, not on the specific King James Bible and Spanish Reina-Valera"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/46297448796"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/46538233393"
 }

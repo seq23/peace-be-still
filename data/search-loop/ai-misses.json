@@ -1,6 +1,51 @@
 {
   "schema": "search-loop-ai-misses-v1",
-  "weeks": {},
+  "weeks": {
+    "2026-W48": {
+      "1533e5176bf70e30f0275743bff04908b97ef34c": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/whispered-bible-for-sleep",
+        "at": "2026-11-30"
+      },
+      "2a4a07b6d8aa434e8173b4d079511d775d815aa9": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/sleep-stories-for-adults",
+        "at": "2026-11-30"
+      },
+      "675d80b6387907d431c171a6ece9e1a1322e89cd": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/bedtime-bible-stories",
+        "at": "2026-11-30"
+      },
+      "b022671e5127a093601e21081da7e59434b4eeef": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/is-my-ai-chat-private",
+        "at": "2026-11-30"
+      },
+      "c5a2df520ef68acfa6cce3fddd7c543444498ebb": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/bible-verses-for-sleep",
+        "at": "2026-11-30"
+      },
+      "f025ec5599d62fd1262c4d251f3fd404d156d448": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/bedtime-prayer",
+        "at": "2026-11-30"
+      },
+      "f3d7e985d2949ac18d87baa81203f8f35fd53113": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/psalms-for-sleep",
+        "at": "2026-11-30"
+      }
+    }
+  },
   "reads": [
     {
       "at": "2026-11-23T18:58:35.980Z",
@@ -53,6 +98,13 @@
     },
     {
       "at": "2026-11-29T18:50:24.164Z",
+      "status": "read",
+      "week": "2026-W48",
+      "misses": 7,
+      "rejected": 0
+    },
+    {
+      "at": "2026-11-30T23:37:33.719Z",
       "status": "read",
       "week": "2026-W48",
       "misses": 7,
