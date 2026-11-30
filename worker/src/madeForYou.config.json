@@ -15,6 +15,11 @@
     "judge": 24,
     "answer": 109
   },
+  "workersAiBilled": {
+    "_": "Chat's Workers AI answers (WORKERS_AI_ANSWER_CALLS_DAILY) run past the free 10,000 neurons, billed at Cloudflare's $0.011 per 1,000 neurons; her ruling 30 Nov 2026: \"yes 220 cloudflare catching everything ---worst case $9\". worker/test/madeForYou.unit.mjs fails if a full day of every capped call, for 31 days, costs more.",
+    "usdPerThousandNeurons": 0.011,
+    "ceilingUsdPerMonth": 9
+  },
   "draftNeuronsWorstCase": 466,
   "_draftNeurons": "llama-3.3-70b fp8-fast at Cloudflare's published rate: 2,200 output tokens x 0.2045 + ~600 input tokens x 0.0266 neurons.",
   "judgeNeuronsWorstCase": 217,

@@ -36,6 +36,13 @@ test('chat caps plus made-for-you caps fit inside every free allowance, and the 
     assert.ok(row.chat + row.madeForYou <= row.allowance, `${name} is over its free allowance: ${JSON.stringify(row)}`);
   }
   assert.ok(books.workersAiNeurons.madeForYou > 0, 'Workers AI stays the first rung with a real share');
+  // Chat's Workers AI answers: billed past the free neurons, never past her monthly ceiling (30 Nov 2026, "worst case $9").
+  const billed = books.workersAiAnswersBilled;
+  assert.ok(billed.answerNeurons > 0, `chat's answer cap was read: ${JSON.stringify(billed)}`);
+  assert.ok(billed.usdPerMonth <= billed.ceilingUsdPerMonth, `Workers AI answers cost more than her ceiling: ${JSON.stringify(billed)}`);
+  assert.equal(billed.ceilingUsdPerMonth, 9);
+  const dearer = mfy.allowanceBooks({ ...config.vars, WORKERS_AI_ANSWER_CALLS_DAILY: '300' }).workersAiAnswersBilled;
+  assert.ok(dearer.usdPerMonth > dearer.ceilingUsdPerMonth, `300 answers a day would pass her ceiling: ${JSON.stringify(dearer)}`);
   assert.ok(books.sessions.promised > 0 && books.sessions.promised <= books.sessions.budget && books.sessions.promised <= books.sessions.mac,
     JSON.stringify(books.sessions));
   // Each kind is budgeted at its own measured cost (calls per made session), and the promise holds for any mix.
