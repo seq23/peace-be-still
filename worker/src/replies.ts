@@ -218,6 +218,14 @@ export const busyText = say('busy', 'Chat is busy for a moment. Give it a minute
 // CHAT_NO_FREE_MODEL: every free allowance is really used up for today (measured, not a guess).
 export const noFreeModelText = say('noFreeModel', 'Chat is resting until tomorrow. Your Bible, today\'s story and the night sessions are all still here.', 'El chat descansa hasta mañana. Tu Biblia, la historia de hoy y las sesiones de la noche siguen aquí.');
 export const noFreeModelMindsetText = say('noFreeModelMindset', 'Chat is resting until tomorrow. Your night sessions are all still here.', 'El chat descansa hasta mañana. Tus sesiones de la noche siguen aquí.');
+// Her ruling 30 Nov 2026 ("invite to upgrade always upsell"): a free ADULT who meets chat resting is invited to make
+// chat private, in calm words, with the app's existing make-private button (ChatResponse.upgrade). Never a teen
+// (teens are never sold chat) and never a reply that names crisis lines (her ruling 23 Nov 2026).
+const upgradeInvite = say('upgradeInvite', "If you'd like to keep talking now, you can make chat private.", 'Si quieres seguir conversando ahora, puedes hacer tu chat privado.');
+/** The global free day is full: the resting words, then (adults only, the caller decides) the invite. */
+export function noFreeModelInviteText(lang: ReplyLang, door: Door): string {
+  return [(door === 'mindset' ? noFreeModelMindsetText : noFreeModelText)[lang], upgradeInvite[lang]].join(lang === 'zh-Hans' || lang === 'zh-Hant' ? '' : ' ');
+}
 // The free day's wall (its messages used, a second conversation the same day, or the network's share). No
 // model reads her words there, so the reply never depends on what she wrote: it always ends on her region's
 // free crisis lines (a second conversation that opens with "I'm not safe" meets them, never a closed door alone).

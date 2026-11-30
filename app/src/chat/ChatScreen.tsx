@@ -258,7 +258,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
             </Pressable>
             <Text style={[s.body, { color: c.muted }]}>{t('chat.limit.tomorrow', { count: FREE_CHAT_MESSAGES })}</Text>
           </View> : null}
-          {e.res.kind === 'no_free_model' && !paid ? <Pressable accessibilityRole="button" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
+          {e.res.upgrade && !e.res.helpLines && e.res.kind !== 'crisis' && !paid ? <Pressable accessibilityRole="button" testID="chat-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
             <Text style={[s.linkText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
           </Pressable> : null}
           {e.res.kind === 'overflow_consent' && pending && i === entries.length - 1 ? <>

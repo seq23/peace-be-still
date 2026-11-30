@@ -49,6 +49,9 @@ export type ChatResponse = {
   notPrivate?: boolean;
   /** This answer is the install's private first chat (the Worker decides; firstprivate.ts). */
   firstPrivate?: boolean;
+  /** Free chat could not answer a free adult: show the make-private button under it. Never set for a teen, a paid
+   *  user or a reply that names crisis lines (the Worker decides; her ruling 30 Nov 2026). */
+  upgrade?: boolean;
 };
 
 /** Null when chat is closed to her (under 13, or no door chosen yet). Only the last 12 turns travel. */
