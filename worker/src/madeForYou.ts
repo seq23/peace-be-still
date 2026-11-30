@@ -132,12 +132,18 @@ export function sessionsAffordable(kind: Kind): number {
 export function allowanceBooks(chat: Record<string, string>) {
   const n = (key: string) => Number(chat[key]);
   const per = config.chatNeuronsPerCall;
+  // Safety and judging (and made-for-you) stay inside the free daily neurons.
   const chatNeurons = n('WORKERS_AI_RISK_CALLS_DAILY') * per.risk + n('WORKERS_AI_RISK_CONFIRM_CALLS_DAILY') * per.riskConfirm +
-    n('WORKERS_AI_JUDGE_CALLS_DAILY') * per.judge + n('WORKERS_AI_ANSWER_CALLS_DAILY') * per.answer;
+    n('WORKERS_AI_JUDGE_CALLS_DAILY') * per.judge;
   const mfyNeurons = config.draft['workers-ai'] * config.draftNeuronsWorstCase + config.judge['workers-ai'] * config.judgeNeuronsWorstCase;
   const a = config.allowance;
+  // Chat's Workers AI answers are billed past the free neurons, inside her monthly ceiling (her ruling 30 Nov 2026,
+  // "yes 220 cloudflare catching everything ---worst case $9"): a full day of every capped call, a 31-day month.
+  const answerNeurons = n('WORKERS_AI_ANSWER_CALLS_DAILY') * per.answer;
+  const billedNeurons = Math.max(0, chatNeurons + mfyNeurons + answerNeurons - a.workersAiNeurons);
   return {
     workersAiNeurons: { chat: chatNeurons, madeForYou: mfyNeurons, allowance: a.workersAiNeurons },
+    workersAiAnswersBilled: { answerNeurons, billedNeurons, usdPerMonth: billedNeurons * 31 * config.workersAiBilled.usdPerThousandNeurons / 1000, ceilingUsdPerMonth: config.workersAiBilled.ceilingUsdPerMonth },
     geminiPerModel: { chat: n('GEMINI_CALLS_DAILY'), madeForYou: config.draft['gemini-free'] + config.judge['gemini-free'], allowance: a.geminiRequestsPerModel },
     openRouter: {
       chat: n('OPENROUTER_CALLS_DAILY') + a.openRouterRotationMargin,

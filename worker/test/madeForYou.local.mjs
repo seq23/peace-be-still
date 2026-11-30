@@ -246,8 +246,8 @@ test('chat wins: made-for-you books a rung only up to half of chat\'s cap, is re
   for (const other of freeMetrics.filter(m => m.startsWith('calls:gemini-free:') && m !== `calls:${rung}`)) {
     await db.prepare('INSERT INTO chat_counts (day, metric, n) VALUES (?, ?, 200)').bind(day, other).run();
   }
-  await db.prepare("INSERT INTO chat_counts (day, metric, n) VALUES (?, 'calls:workers-ai', 10), (?, 'calls:openrouter-free', 450)")
-    .bind(new Date(at).toISOString().slice(0, 10), new Date(at).toISOString().slice(0, 10)).run();
+  await db.prepare("INSERT INTO chat_counts (day, metric, n) VALUES (?, 'calls:workers-ai', ?), (?, 'calls:openrouter-free', 450)")
+    .bind(new Date(at).toISOString().slice(0, 10), Math.floor(Number(config.vars.WORKERS_AI_ANSWER_CALLS_DAILY) / 2), new Date(at).toISOString().slice(0, 10)).run();
   await call(id.owner, { body: note });
   await call(id.other, { body: note });
   const one = await claim(at);
