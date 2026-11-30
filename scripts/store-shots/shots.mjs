@@ -103,6 +103,10 @@ const ASK = {
   zhHantStart: '我想開始每天讀聖經，應該從哪一卷開始？',
 };
 const PLAY_AT = 252; // the night player, 4:12 in
+// A screen with no tab bar (the night player, Write your own night) ends where a phone keeps its home-indicator area:
+// it is captured HOME_BAR px shorter and set in the same 390x800 phone over its own background, so its last line sits
+// clear of the phone's edge as on a real phone, never against it (run 46473754948: Psalm 4's last line touched it).
+const HOME_BAR = 24;
 
 // A shot: [n, key, route, scheme, headline, sub line, line the screen must show, extra]. extra: hour (the phone's hour,
 // Today changes with it), tap (open a shelf), scroll (bring a line near the top, `gap` px below it, or 'end'), chat
@@ -388,8 +392,9 @@ const frame = (shot, png, size, Lx) => {
 .cap{position:absolute;top:${Lx.top}px;left:${Lx.side}px;right:${Lx.side}px;text-align:center}
 h1{margin:0;color:${t.ink};font:${cjk ? 500 : 400} ${cjk ? Lx.cjkFont : Lx.font}px/1.2 '${serif(shot.locale)}',Georgia,serif;letter-spacing:${cjk ? 0 : -0.8}px;text-wrap:balance;word-break:keep-all}
 p{margin:${Lx.gap}px 0 0;color:${t.muted};font:400 ${cjk ? Lx.cjkSub : Lx.sub}px/1.4 '${sans(shot.locale)}',sans-serif;text-wrap:balance;word-break:keep-all}
-img{position:absolute;left:${Lx.img.left}px;top:${Lx.img.top}px;width:${Lx.img.w}px;height:${Lx.img.h}px;border-radius:${Lx.img.r}px;border:2px solid ${t.line};box-sizing:border-box;object-fit:cover;object-position:top;box-shadow:0 24px 64px rgba(14,26,34,${shot.scheme === 'dark' ? 0.5 : 0.14})}
-</style></head><body><div class="c"><div class="cap"><h1>${esc(shot.caption)}</h1><p>${esc(shot.sub)}</p></div><img src="data:image/png;base64,${png.toString('base64')}"></div></body></html>`;
+.ph{position:absolute;left:${Lx.img.left}px;top:${Lx.img.top}px;width:${Lx.img.w}px;height:${Lx.img.h}px;border-radius:${Lx.img.r}px;border:2px solid ${t.line};box-sizing:border-box;overflow:hidden;background:${t.bg};box-shadow:0 24px 64px rgba(14,26,34,${shot.scheme === 'dark' ? 0.5 : 0.14})}
+.ph img{display:block;width:100%;height:auto}
+</style></head><body><div class="c"><div class="cap"><h1>${esc(shot.caption)}</h1><p>${esc(shot.sub)}</p></div><div class="ph"><img src="data:image/png;base64,${png.toString('base64')}"></div></div></body></html>`;
 };
 const MARK = (line) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="56" height="56"><rect width="64" height="64" rx="15" fill="#16252F"/><path d="M14 27 q6 -8 12 0 t12 0 t12 0" fill="none" stroke="#F4F0E6" stroke-opacity="0.62" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 41 H50" fill="none" stroke="${line}" stroke-width="4.5" stroke-linecap="round"/></svg>`;
 const feature = (title, line, mindset, locale) => { const accent = mindset ? '#86CBC1' : '#E0A33E', cjk = !!SCRIPT[locale];
@@ -449,7 +454,8 @@ const browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-po
 const log = [], bad = [];
 for (const shot of RUN) {
   const t = I18N[langOf(shot.locale)];
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
+  const VH = 800 - (shot.playAt || shot.wish ? HOME_BAR : 0);
+  const ctx = await browser.newContext({ viewport: { width: 390, height: VH }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
   const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
   await ctx.addInitScript((entries) => {
     // Every audio element the player starts, so the run can move the night to a minute inside it.
@@ -580,24 +586,29 @@ for (const shot of RUN) {
     const add = (x) => { if (x.height > 0 && x.width > 0) lines.push([x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop]); };
     const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const x of rg.getClientRects()) add(x); }
-    for (const e of sc.querySelectorAll('[role=button],button,input,textarea,[role=radio],[role=switch],[role=checkbox]')) { const x = e.getBoundingClientRect(); if (x.height <= buttonMax) add(x); }
+    for (const e of sc.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
+      const control = e.matches('[role=button],button,input,textarea,[role=radio],[role=switch],[role=checkbox]') || parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+      if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x); }
     return { view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines };
   }, BUTTON_MAX);
+  const edges = VH < 800 ? { safeBottom: 0 } : {};
   let framedAt = null;
   if (geo) {
-    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge);
+    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, edges);
     if (framedAt !== null && framedAt !== Math.round(geo.scroll)) { await page.evaluate((y) => { document.querySelector('[data-pbs-frame]').scrollTop = y; }, framedAt); await page.waitForTimeout(600); }
   }
   const lineBoxes = await page.evaluate((buttonMax) => {
     const out = [];
-    const clipOf = (el) => { let t = -Infinity, b = Infinity; for (let p = el; p && p !== document.documentElement; p = p.parentElement) { if (getComputedStyle(p).overflowY !== 'visible') { const r = p.getBoundingClientRect(); t = Math.max(t, r.top); b = Math.min(b, r.bottom); } } return [t, b]; };
+    const clipOf = (el) => { let t = -Infinity, b = Infinity, sc = false; for (let p = el; p && p !== document.documentElement; p = p.parentElement) { const oy = getComputedStyle(p).overflowY; if (oy !== 'visible') { const r = p.getBoundingClientRect(); t = Math.max(t, r.top); b = Math.min(b, r.bottom); if (/auto|scroll/.test(oy) && p.scrollHeight > p.clientHeight + 2) sc = true; } } return [t, b, sc]; };
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim() || !n.parentElement) continue; const [clipTop, clipBottom] = clipOf(n.parentElement); const rg = document.createRange(); rg.selectNodeContents(n);
-      for (const x of rg.getClientRects()) if (x.height > 0 && x.width > 0) out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, text: n.nodeValue.trim().slice(0, 60) }); }
-    for (const e of document.querySelectorAll('[role=button],button,input,textarea,[role=radio],[role=switch],[role=checkbox]')) { const x = e.getBoundingClientRect(); if (x.height > 0 && x.height <= buttonMax) { const [clipTop, clipBottom] = clipOf(e.parentElement ?? e); out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, text: `[control] ${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 50)}` }); } }
+    for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim() || !n.parentElement) continue; const [clipTop, clipBottom, scrolls] = clipOf(n.parentElement); const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const x of rg.getClientRects()) if (x.height > 0 && x.width > 0) out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, scrolls, text: n.nodeValue.trim().slice(0, 60) }); }
+    for (const e of document.body.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
+      const control = e.matches('[role=button],button,input,textarea,[role=radio],[role=switch],[role=checkbox]') || parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+      if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) { const [clipTop, clipBottom, scrolls] = clipOf(e.parentElement ?? e); out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, scrolls, text: `[control] ${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 50)}` }); } }
     return out;
   }, BUTTON_MAX);
-  const cut = cutAtEdges(lineBoxes, 800);
+  const cut = cutAtEdges(lineBoxes, VH, edges);
   const png = await page.screenshot({ fullPage: false });
   writeFileSync(join(OUT, 'raw', `${shot.id}.png`), png);
   const text = await page.evaluate(() => document.body.innerText);
@@ -621,7 +632,7 @@ for (const shot of RUN) {
     await fp.setContent(frame(shot, png, size, Lx), { waitUntil: 'networkidle' });
     await fp.evaluate(() => document.fonts.ready);
     // A caption that runs into the screen under it is a broken shot, not a near miss.
-    const fits = await fp.evaluate(() => document.querySelector('.cap').getBoundingClientRect().bottom + 16 <= document.querySelector('img').getBoundingClientRect().top);
+    const fits = await fp.evaluate(() => document.querySelector('.cap').getBoundingClientRect().bottom + 16 <= document.querySelector('.ph').getBoundingClientRect().top);
     if (!fits) bad.push({ id: shot.id, missing: null, notReady: `caption does not fit above the screen (${size.w}x${size.h})`, errors: [] });
     await fp.screenshot({ path: join(dir, `${shot.n}-${shot.key}.png`), fullPage: false });
     await fctx.close();
