@@ -10,7 +10,7 @@ on:
         description: 'Main web preview URL (https://<id>.peace-be-still-app-preview.pages.dev)'
         required: true
       only:
-        description: 'Optional regex on shot ids (rerun a few)'
+        description: 'Optional comma list of shot id pieces, e.g. grief-es-US,psalm-nights (rerun a few)'
         default: ''
   pull_request:
     paths:

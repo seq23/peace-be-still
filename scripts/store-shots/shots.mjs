@@ -14,7 +14,7 @@
 // then moved to a minute inside it). The chat shots are real: the question is typed into the preview's chat and the
 // live Worker answers on the free lane (no DeviceCheck on the web, so never the paid route); the answer is kept in
 // shots.json and a shot whose answer is not kind "answer" fails.
-// Usage: PW_DIR=<dir with playwright-core> node scripts/store-shots/shots.mjs <preview url> <out dir> --apple|--play-main|--play-custom [--only=<regex on shot id>]
+// Usage: PW_DIR=<dir with playwright-core> node scripts/store-shots/shots.mjs <preview url> <out dir> --apple|--play-main|--play-custom [--only=<id piece>[,<id piece>]]
 // Output: --apple <out>/<locale>/<DISPLAY_TYPE>/NN-key.png and <out>/custom/...; --play-main <out>/<locale>/phone/NN-key.png
 // and <out>/<locale>/feature-graphic.png; --play-custom <out>/<page>/<locale>/phone/NN-key.png, <out>/<page>/<locale>/
 // feature-graphic.png and <out>/icon-512.png; always <out>/shots.json (every screen's visible text, the chat answers).
@@ -31,7 +31,7 @@ const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
 const MODE = args.find(a => /^--(apple|play-main|play-custom)$/.test(a))?.slice(2);
 const ONLY = args.find(a => a.startsWith('--only='))?.slice(7);
-if (!/^https:\/\//.test(BASE ?? '') || !OUT_ARG || !MODE) { console.error('usage: node scripts/store-shots/shots.mjs <preview url> <out dir> --apple|--play-main|--play-custom [--only=<regex>]'); process.exit(2); }
+if (!/^https:\/\//.test(BASE ?? '') || !OUT_ARG || !MODE) { console.error('usage: node scripts/store-shots/shots.mjs <preview url> <out dir> --apple|--play-main|--play-custom [--only=<id piece>[,<id piece>]]'); process.exit(2); }
 const PLAY = MODE !== 'apple';
 const OUT = resolve(OUT_ARG);
 const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
@@ -414,7 +414,9 @@ if (MODE === 'apple') {
     for (const s of list) LIST.push({ ...s, locale, id: `${page}-${locale}-${s.n}-${s.key}`, play: page, dirs: [{ dir: join(OUT, page, locale, 'phone'), size: LAYOUT.play, L: LAYOUT.play }], group: key }); }
 }
 for (const [group, n] of Object.entries(FULL)) if (LIST.filter(s => s.group === group).length !== n) { console.error(`NAMED STOP STORE_SHOTS_SHORT ${group} has ${LIST.filter(s => s.group === group).length} of ${n}`); process.exit(1); }
-const RUN = ONLY ? LIST.filter(s => new RegExp(ONLY).test(s.id)) : LIST;
+// --only takes a comma list of pieces of shot ids (a page, a language, a whole id); plain text, never a pattern.
+const ONLY_PARTS = (ONLY ?? '').split(',').map(x => x.trim()).filter(Boolean);
+const RUN = ONLY_PARTS.length ? LIST.filter(s => ONLY_PARTS.some(p => s.id.includes(p))) : LIST;
 
 mkdirSync(join(OUT, 'raw'), { recursive: true });
 const require = createRequire(join(resolve(process.env.PW_DIR ?? '.'), 'node_modules', 'x.js'));
