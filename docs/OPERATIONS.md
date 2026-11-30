@@ -6,6 +6,10 @@ What an operator can do and what the Worker reports. The code is in `worker/src`
 
 `POST /api/admin/chat-block` with `Authorization: Bearer $CHAT_ADMIN_TOKEN` and `{"installId": "...", "reason": "short-code", "hours": 72}` (leave out `hours` to pause until lifted). `DELETE` with `{"installId": "..."}` lifts it. That person sees "Chat is paused on this account" and the support link. With no `CHAT_ADMIN_TOKEN` the route answers `CHAT_ADMIN_TOKEN_MISSING` (503).
 
+## Our own test traffic (captures, tap-throughs) never spends the free day
+
+Every chat or "Write your own night" request we send ourselves carries `x-pbs-test-key: $CHAT_TEST_KEY` (Worker secret `CHAT_TEST_KEY`, 16+ characters; vault and GitHub secret `PBS_CHAT_TEST_KEY`). With the right key the message is admitted and counted on its device and IP as usual, but the app-wide free day (`chat_global_day`, `CHAT_GLOBAL_MESSAGES_DAILY`) is neither spent nor met; each one is counted as `test_admitted` in `chat_counts`. A missing, wrong or short key is a normal user. Code: `testTraffic` and `admit` in `worker/src/counts.ts`; test in `worker/test/chat.test.ts`.
+
 ## Store review access (no accounts, one code)
 
 Google Play's reviewer reaches the paid plan with a 10-digit code (Android only: App Review buys in the sandbox, and Apple forbids an own unlock, Guideline 3.1.1), never a free switch: `worker/src/review.ts`, tested in `worker/test/review.test.ts` and the paid-screen render tests.

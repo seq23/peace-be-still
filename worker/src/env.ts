@@ -7,6 +7,10 @@ type Secrets = {
   PBS_GEMINI_API_KEY?: string;
   PBS_FREE_GEMINI_API_KEY?: string;
   CHAT_ADMIN_TOKEN?: string;
+  // Our own capture and test runs send it as x-pbs-test-key (GitHub secret PBS_CHAT_TEST_KEY, vault PBS_CHAT_TEST_KEY):
+  // their messages are still admitted and counted per device and IP, but never spend the app-wide free day
+  // (chat_global_day) that real people share. Missing or short: every request is a normal user.
+  CHAT_TEST_KEY?: string;
   OPENROUTER_API_KEY?: string;
   REVENUECAT_SECRET_KEY?: string;
   // Store review access (review.ts), Worker secrets: REVIEW_CODE (10 digits, vault PBS_PLAY_REVIEW_CODE) and REVIEW_UNTIL (a date, "2026-12-05"); either missing, the review routes answer 404.
