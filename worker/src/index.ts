@@ -33,7 +33,7 @@ import { checkAnswer } from './quality/answer';
 import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, varietyObjection, type Shape } from './quality/variety';
 import { examplesFor, sampleSet } from './voice/samples';
 import { chatJudgeListSchema, chatJudgeSchema, chatJudgeVerdict, judgeMessages, type JudgeInput, type JudgeVerdict } from './quality/judge';
-import { busyText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
+import { busyText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelInviteText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
 import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
 import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
@@ -555,7 +555,13 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     const code = /CHAT_(?:GLOBAL|IP|DEVICE|CONVERSATION)_LIMIT/.exec(String(error))?.[0];
     if (!code) throw error;
     tally(metrics, code.toLowerCase());
-    if (code === 'CHAT_GLOBAL_LIMIT') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL', { reason: 'global_ceiling' }); return reply({ kind: 'no_free_model', ai: false, text: (mind ? noFreeModelMindsetText : noFreeModelText)[v.lang], scripture: [], remaining: null, limit: null, reminder: false }); }
+    if (code === 'CHAT_GLOBAL_LIMIT') {
+      tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL', { reason: 'global_ceiling' });
+      // A teen keeps chat open (a closed chat could not take a crisis message) and is never offered paid chat.
+      if (teenOnly) return reply({ kind: 'busy', ai: false, fixed: true, text: (mind ? noFreeModelMindsetText : noFreeModelText)[v.lang], scripture: [], remaining: null, limit: null, reminder: false });
+      // An adult: resting, and the invite to make chat private (her ruling 30 Nov 2026).
+      return reply({ kind: 'no_free_model', ai: false, upgrade: true, text: noFreeModelInviteText(v.lang, mind ? 'mindset' : 'faith'), scripture: [], remaining: null, limit: null, reminder: false });
+    }
     // The free day's wall (her messages, a second conversation the same day, or the network's share): the
     // count stays enforced here at the server, whatever the request claims; only the words differ. Every wall
     // reply names her region's crisis lines (no model reads her words here, so nothing depends on what she
@@ -750,9 +756,16 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
         }
         // A teen past her one answer today: fixed words, and chat stays open (a closed chat could not take a crisis message).
         if (teenSlot === 'used') return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, text: teenDailyText(v.lang, region, mind ? 'mindset' : 'faith'), scripture: [], remaining: null, limit: null, reminder });
-        if (out.empty === 'out') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL'); return reply({ kind: 'no_free_model', ai: false, text: freeRestingText[v.lang], scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit }); }
+        // A teen (Workers AI out or busy) is never offered paid chat (teens are never sold chat), and chat stays open.
+        if (teenOnly) {
+          tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: true });
+          return reply({ kind: 'busy', ai: false, fixed: true, text: (out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang], scripture: [], remaining: null, limit: null, reminder });
+        }
+        // An adult on free chat: resting, with the invite to make chat private (her ruling 30 Nov 2026, "invite to upgrade always upsell").
+        const upgrade = !paid.paid;
+        if (out.empty === 'out') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL'); return reply({ kind: 'no_free_model', ai: false, ...(upgrade ? { upgrade } : {}), text: freeRestingText[v.lang], scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit }); }
         tally(metrics, 'busy'); logCode('CHAT_BUSY');
-        return reply({ kind: 'busy', ai: false, text: freeRestingText[v.lang], scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
+        return reply({ kind: 'busy', ai: false, ...(upgrade ? { upgrade } : {}), text: freeRestingText[v.lang], scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
       }
       break;
     }
