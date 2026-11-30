@@ -11,6 +11,7 @@ import { byChapter, groupBible, shelfOf, trackBelongsToDoor } from '../../src/sc
 import { usePublishedAudio } from '../../src/screens/listen/availability';
 import { downloadAvailable, useOffline } from '../../src/screens/listen/offline';
 import { Body, Card, Chevron, Label, Screen, styles, Title } from '../../src/ui';
+import { HomeLink } from '../../src/ui/home';
 import { BackToSleep, useSmallHours } from '../../src/screens/listen/HushScreen';
 import { backToSleepTrack } from '../../src/screens/listen/hush';
 import { clock } from '../../src/clock';
@@ -60,6 +61,7 @@ export default function Nights() {
 
   return (
     <Screen edges={['top']}>
+      <HomeLink />
       <Title>{t('tabs.nights')}</Title>
       {isCjk(t.locale) && <Body>{t('content.audioInEnglish')}</Body>}
       <MadeForYouEntry />
@@ -68,7 +70,7 @@ export default function Nights() {
         <Shelf title={t('journey.imaginationNights.name')} detail={t('listen.nights', { count: imagination.length })}>{imagination.map(row)}</Shelf> : <>
           <Shelf title={t('journey.psalmNights.name')} detail={t('listen.whisperedNights', { count: psalms.length })}>{psalms.map(row)}</Shelf>
           {grief.length > 0 &&
-            <Shelf title={t('grief.name')} detail={t('listen.nights', { count: grief.length })}>{grief.map(row)}</Shelf>}
+            <Shelf title={t('moment.grief.title')} detail={t('listen.nights', { count: grief.length })}>{grief.map(row)}</Shelf>}
           <Shelf title={t('listen.bibleByBook')} detail={t('listen.books', { count: bible.length })}>{bible.map(book => (
             <Disclosure key={book.code} title={book.title} detail={t('listen.chapters', { count: book.chapters.length })}>{book.chapters.map(row)}</Disclosure>
           ))}</Shelf>

@@ -12,7 +12,7 @@ Una gran calma, cada noche.
 
 Peace Be Still es un rincón de calma para cerrar el día y empezar el siguiente: sesiones susurradas para dormir, una palabra para la mañana y un chat sereno para platicar. Una rutina sencilla antes de dormir.
 
-Elige tu camino: la Palabra de Dios, o mente e imaginación. Cada uno es su propio espacio, y puedes cambiar cuando quieras en Ajustes.
+Elige tu camino: la Palabra de Dios, o meditación y creando tu realidad. Cada uno es su propio espacio, y puedes cambiar cuando quieras en Ajustes.
 
 Gratis, y sigue gratis: toda la Biblia para leer, y casi todos los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana. Planes básicos de 7 días, versículos guardados, un diario, una racha que nunca regaña, tarjetas para compartir y, si lo quieres, un recordatorio suave al día.
 

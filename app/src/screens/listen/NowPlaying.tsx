@@ -118,7 +118,7 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
     : shelf === 'imagination' ? t('journey.imaginationNights.name')
     : shelf === 'hushHarbor' ? [t('journey.hushHarbor.name'), t('journey.hushHarbor.subtitle')].join(' · ')
     : shelf === 'miRefugio' ? [t('journey.miRefugio.name'), t('journey.miRefugio.subtitle')].join(' · ')
-    : shelf === 'grief' ? t('grief.name') : shelf === 'backToSleep' ? t('hush.label') : t('listen.bibleByBook'));
+    : shelf === 'grief' ? t('moment.grief.title') : shelf === 'backToSleep' ? t('hush.label') : t('listen.bibleByBook'));
   const minutes = state.sleepEndsAt === null ? null : Math.max(1, Math.ceil((state.sleepEndsAt - now) / 60_000));
   const position = current ? Math.min(track.seconds, state.position) : 0;
   const progress = Math.floor(position / track.seconds * 100);

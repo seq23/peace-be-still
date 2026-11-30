@@ -21,15 +21,18 @@ const KINDS = {
   "psalm-night": { dir: "psalm-nights", langs: ["en", "es"] },
   "imagination-night": { dir: "imagination-nights", langs: ["en", "es"] },
   declaration: { dir: "morning-word", langs: ["en", "es"] },
-  // "For when you've lost someone" (21 Nov 2026): a stored verse and a short, gentle line, free; its nights are Psalm Nights with `journey: grief`.
-  grief: { dir: "grief", langs: ["en", "es"] },
+  // The "For when…" moments (grief 21 Nov 2026; eight more 29 Nov 2026): a stored verse and a short, gentle line, free.
+  // One source file per moment (content/src/moments/<lang>/<moment>.txt); grief's nights are Psalm Nights with `journey: grief`.
+  moment: { dir: "moments", langs: ["en", "es"] },
 };
+// Each moment's id prefix (grief keeps gr-, so its lines keep their ids). A file with no prefix here is an error, never skipped.
+export const MOMENT_PREFIX = { grief: "gr", anxious: "ax", night: "nt", sick: "sk", lonely: "ln", family: "fm", money: "mn", waiting: "wt", forgive: "fg" };
 const TELLING_LANG = { plain: "en", "hush-harbor": "en", "mi-refugio": "es" };
 const langOf = (kind, l) => (kind === "story" ? TELLING_LANG[l] : l);
-const JOURNEY = { story: { plain: "gods-word", "hush-harbor": "hush-harbor", "mi-refugio": "mi-refugio" }, "psalm-night": { en: "psalm-nights", es: "mi-refugio" }, "imagination-night": { en: "imagination-nights", es: "imagination-nights" }, declaration: { en: "morning-word", es: "mi-refugio" }, grief: { en: "grief", es: "grief" } };
+const JOURNEY = { story: { plain: "gods-word", "hush-harbor": "hush-harbor", "mi-refugio": "mi-refugio" }, "psalm-night": { en: "psalm-nights", es: "mi-refugio" }, "imagination-night": { en: "imagination-nights", es: "imagination-nights" }, declaration: { en: "morning-word", es: "mi-refugio" }, moment: { en: "moments", es: "moments" } };
 // A night's own journey (a `journey:` source line) beyond its kind's default: the grief nights and the one "3 AM, back to sleep".
 const NIGHT_JOURNEYS = Object.keys(NIGHT_BANDS);
-const AI_LABEL = { story: "label.ai_retold_checked", "psalm-night": "label.ai_voice_checked", "imagination-night": "label.ai_written_voice_checked", declaration: "label.ai_written_checked", grief: "label.ai_written_checked" };
+const AI_LABEL = { story: "label.ai_retold_checked", "psalm-night": "label.ai_voice_checked", "imagination-night": "label.ai_written_voice_checked", declaration: "label.ai_written_checked", moment: "label.ai_written_checked" };
 
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : "");
 const srcFiles = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".txt")).sort().map((f) => join(dir, f)) : []);
@@ -307,12 +310,25 @@ export function buildAll() {
   for (const [kind, { dir, langs }] of Object.entries(KINDS)) {
     for (const lang of langs) {
       const sdir = join(SRC, dir, lang);
-      if (kind === "declaration" || kind === "grief") {
+      if (kind === "moment") {
+        const items = srcFiles(sdir).flatMap((f) => {
+          const moment = f.split("/").at(-1).replace(/\.txt$/, "");
+          if (!MOMENT_PREFIX[moment]) throw new Error(`MOMENT_UNKNOWN ${f}: add its prefix to MOMENT_PREFIX`);
+          return buildDeclarations(read(f), lang, MOMENT_PREFIX[moment]).map((d) => ({ moment, ...d }));
+        });
+        if (!items.length) continue;
+        const rv = loadReviews(kind, lang, items.map((i) => i.id));
+        // Grief keeps its own wording check (no hurrying, explaining or promising a loss); every moment gets the declaration checks.
+        for (const d of items) add(kind, lang, d, d.moment === "grief" ? checkGriefLine(d, lang) : checkDeclaration(d, lang), rv[d.id]);
+        out.push({ path: join(CONTENT, dir, `${lang}.json`), json: { kind, journey: JOURNEY[kind][lang], door: "gods-word", lang, ai_label: AI_LABEL[kind], items } });
+        continue;
+      }
+      if (kind === "declaration") {
         const txt = srcFiles(sdir).map(read).join("\n");
         if (!txt.trim()) continue;
-        const items = buildDeclarations(txt, lang, kind === "grief" ? "gr" : "mw");
+        const items = buildDeclarations(txt, lang, "mw");
         const rv = loadReviews(kind, lang, items.map((i) => i.id));
-        for (const d of items) add(kind, lang, d, kind === "grief" ? checkGriefLine(d, lang) : checkDeclaration(d, lang), rv[d.id]);
+        for (const d of items) add(kind, lang, d, checkDeclaration(d, lang), rv[d.id]);
         out.push({ path: join(CONTENT, dir, `${lang}.json`), json: { kind, journey: JOURNEY[kind][lang], door: "gods-word", lang, ai_label: AI_LABEL[kind], items } });
         continue;
       }

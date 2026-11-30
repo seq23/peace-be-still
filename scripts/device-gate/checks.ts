@@ -38,6 +38,8 @@ const starts = (s: string, type?: RegExp): Target => ({ text: new RegExp(`^${esc
 // iOS reads it out as shown, "TODAY'S DECLARATION", so the copy's words are matched whole, in any case.
 const label = (s: string): Target => ({ text: new RegExp(`^${esc(s.trim())}$`, 'i') });
 const sameStart = (shown: string, copy: string) => shown.toLocaleUpperCase().startsWith(copy.toLocaleUpperCase());
+/** Settings' paid entry (app/src/purchases/PaidOffer.tsx): the free lane's button, by door and age, or "Your plan" once paid. */
+const PAID_ENTRY = ['paid.offer.cta.faith', 'paid.offer.cta.mindset', 'paid.offer.cta.teen', 'paid.yours'] as const;
 const button = (s: string): Target => ({ text: new RegExp(`^${esc(s.trim())}(\\s+›)?$`), type: /Button|Link/ });
 const TABS = ['today', 'chat', 'bible', 'nights', 'more'] as const;
 const tabNames = (lang: Lang) => TABS.map(k => tr(lang, `tabs.${k}`));
@@ -164,7 +166,8 @@ function openPaidScreen(c: Ctx) {
   // Settings first, then its row: a tap read while More was still sliding out scrolled More looking for the row
   // (gate run 46233813842, member-never-sees-buy try 1: "A paid plan": missing, and no scroll area to move it).
   see(c, { text: t('settings.title'), type: /Heading/ }, 30_000, 'the Settings title'); // More's row "Settings" is a Button
-  tap(c, starts(t('paid.title')), 'A paid plan');
+  // Settings' paid entry is the plan button for the free lane (its words follow the door and age) or "Your plan" once paid.
+  tap(c, { text: new RegExp(`^(?:${PAID_ENTRY.map(k => esc(t(k))).join('|')})`) }, 'the paid plan button');
   see(c, { text: t('paid.intro') }, 30_000, 'the price screen');
 }
 /** From the price screen opened in Settings: Close, then back to More, where the tab bar is (Settings has none). */
@@ -338,6 +341,9 @@ export const CHECKS: Record<string, Check> = {
     const bar = c.ui.tree();
     for (const k of TABS) if (!has(bar, tab('en', k))) miss(c, `an adult on the God's Word door has no ${k} tab`);
     step(c, 'looked for all five tabs');
+    // 12-5 AM on the runner's clock Today opens on "Go back to sleep" (gate run 46333302893, 02:49 UTC): the declaration
+    // sits behind "Show everything", as it does for a person awake then.
+    past3am(c);
     look(c, label(t('today.declaration.label')), 30_000, 'Today\'s declaration');
     const ref = c.ui.waitFor(els => els.find(e => /\b\d+:\d+/.test(e.text) && /[A-Z][a-z]+/.test(e.text)), 30_000, 'a verse reference on Today', false);
     if (!ref) miss(c, 'Today shows no verse reference (book chapter:verse) under the declaration');
@@ -353,8 +359,13 @@ export const CHECKS: Record<string, Check> = {
     onboard(c, { door: 'faith', band: 'adult' });
     goTab(c, 'en', 'more'); tap(c, button(t('more.settings')), 'Settings');
     see(c, { text: t('settings.title') }, 30_000, 'the Settings title');
+    // The title draws before the list under it: gate run 46386441647 settings try 2 read the screen 6 s after the
+    // title, saw no row at all, then tapped "Español" 13 s later. So the list is judged once its first row is drawn
+    // (not found in 30 s: the misses below still count, never a pass).
+    c.ui.waitFor(els => els.some(e => e.text === t('settings.language') || sameStart(e.text ?? '', t('memory.title'))), 30_000, 'the Settings list', false);
     const words = allWords(c);
-    for (const k of ['paid.title', 'memory.title', 'settings.door', 'settings.birthYear', 'settings.language', 'language.es', 'language.ko', 'language.zh-Hans', 'language.zh-Hant']) {
+    if (!words.some(w => PAID_ENTRY.some(k => sameStart(w, t(k))))) miss(c, `Settings has no paid plan button (${PAID_ENTRY.map(k => t(k)).join(' / ')})`);
+    for (const k of ['memory.title', 'settings.door', 'settings.birthYear', 'settings.language', 'language.es', 'language.ko', 'language.zh-Hans', 'language.zh-Hant']) {
       // A language row is its name alone: "Español (Mi Refugio)" is a chat voice, not the Spanish language.
       const shown = (w: string) => k.startsWith('language.') ? w === t(k) : sameStart(w, t(k));
       if (!words.some(shown)) miss(c, `Settings has no "${t(k)}"`);

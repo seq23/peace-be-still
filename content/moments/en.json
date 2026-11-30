@@ -1,0 +1,3044 @@
+{
+ "kind": "moment",
+ "journey": "moments",
+ "door": "gods-word",
+ "lang": "en",
+ "ai_label": "label.ai_written_checked",
+ "items": [
+  {
+   "moment": "anxious",
+   "id": "ax-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PHI 4:6",
+   "label": "Philippians 4:6",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 6,
+     "text": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God."
+    }
+   ],
+   "declaration": "My mind keeps running ahead of me. I stop and tell God each worry by name, and I thank Him for what He has already carried.",
+   "words": 48,
+   "est_seconds": 23,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person prayer beside a stored KJV verse, never God speaking; worry is handed to God by name (Phi 4:6, 1 Pe 5:7) and fear is allowed (Ps 56:3); no promise that the anxiety ends, no shame for feeling it."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Plain, calm English for someone lying awake with a racing mind; 'without shame' and 'as many times as it wanders' meet a real anxious night; no church jargon, no hype."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "anxious",
+   "id": "ax-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "1PE 5:7",
+   "label": "1 Peter 5:7",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 7,
+     "text": "Casting all your care upon him; for he careth for you."
+    }
+   ],
+   "declaration": "I hand Him this care, the one I keep picking back up. He cares for me, even in this.",
+   "words": 30,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person prayer beside a stored KJV verse, never God speaking; worry is handed to God by name (Phi 4:6, 1 Pe 5:7) and fear is allowed (Ps 56:3); no promise that the anxiety ends, no shame for feeling it."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Plain, calm English for someone lying awake with a racing mind; 'without shame' and 'as many times as it wanders' meet a real anxious night; no church jargon, no hype."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "anxious",
+   "id": "ax-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "PSA 94:19",
+   "label": "Psalm 94:19",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 19,
+     "text": "In the multitude of my thoughts within me thy comforts delight my soul."
+    }
+   ],
+   "declaration": "My thoughts are many tonight. In the middle of them, I let His comfort find me.",
+   "words": 29,
+   "est_seconds": 14,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "note: 14 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person prayer beside a stored KJV verse, never God speaking; worry is handed to God by name (Phi 4:6, 1 Pe 5:7) and fear is allowed (Ps 56:3); no promise that the anxiety ends, no shame for feeling it."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Plain, calm English for someone lying awake with a racing mind; 'without shame' and 'as many times as it wanders' meet a real anxious night; no church jargon, no hype."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "anxious",
+   "id": "ax-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "PSA 56:3",
+   "label": "Psalm 56:3",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 3,
+     "text": "What time I am afraid, I will trust in thee."
+    }
+   ],
+   "declaration": "I am afraid, and I can say so without shame. Even afraid, I can trust Him tonight.",
+   "words": 27,
+   "est_seconds": 13,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "note: 13 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person prayer beside a stored KJV verse, never God speaking; worry is handed to God by name (Phi 4:6, 1 Pe 5:7) and fear is allowed (Ps 56:3); no promise that the anxiety ends, no shame for feeling it."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Plain, calm English for someone lying awake with a racing mind; 'without shame' and 'as many times as it wanders' meet a real anxious night; no church jargon, no hype."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "anxious",
+   "id": "ax-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "ISA 26:3",
+   "label": "Isaiah 26:3",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 3,
+     "text": "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."
+    }
+   ],
+   "declaration": "I bring my mind back to Him, gently, as many times as it wanders.",
+   "words": 32,
+   "est_seconds": 16,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person prayer beside a stored KJV verse, never God speaking; worry is handed to God by name (Phi 4:6, 1 Pe 5:7) and fear is allowed (Ps 56:3); no promise that the anxiety ends, no shame for feeling it."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Plain, calm English for someone lying awake with a racing mind; 'without shame' and 'as many times as it wanders' meet a real anxious night; no church jargon, no hype."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "anxious",
+   "id": "ax-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "MAT 6:34",
+   "label": "Matthew 6:34",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 34,
+     "text": "Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof."
+    }
+   ],
+   "declaration": "Tomorrow is not here yet. I only have to live this hour, and He is in it with me.",
+   "words": 45,
+   "est_seconds": 22,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person prayer beside a stored KJV verse, never God speaking; worry is handed to God by name (Phi 4:6, 1 Pe 5:7) and fear is allowed (Ps 56:3); no promise that the anxiety ends, no shame for feeling it."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Plain, calm English for someone lying awake with a racing mind; 'without shame' and 'as many times as it wanders' meet a real anxious night; no church jargon, no hype."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "family",
+   "id": "fm-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "EPH 4:2",
+   "label": "Ephesians 4:2",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 2,
+     "text": "With all lowliness and meekness, with longsuffering, forbearing one another in love;"
+    }
+   ],
+   "declaration": "It is hard at home right now. I ask God for patience with the people I love, and with myself.",
+   "words": 32,
+   "est_seconds": 16,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Patience, soft words and peace-making (Eph 4:2, Pr 15:1, Jas 1:19, Ro 12:18), with Ro 12:18's own 'if it be possible' honoured: 'Peace never asks me to stay where I am not safe'; 1 Co 13:7 was left out on purpose so no line can read as 'endure abuse'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Home' covers a marriage, children, parents; nobody is named as the one at fault; plain and warm."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "family",
+   "id": "fm-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "PRO 15:1",
+   "label": "Proverbs 15:1",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 1,
+     "text": "A soft answer turneth away wrath: but grievous words stir up anger."
+    }
+   ],
+   "declaration": "When I want to answer sharp, I ask for a softer word. I can say true things gently.",
+   "words": 30,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Patience, soft words and peace-making (Eph 4:2, Pr 15:1, Jas 1:19, Ro 12:18), with Ro 12:18's own 'if it be possible' honoured: 'Peace never asks me to stay where I am not safe'; 1 Co 13:7 was left out on purpose so no line can read as 'endure abuse'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Home' covers a marriage, children, parents; nobody is named as the one at fault; plain and warm."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "family",
+   "id": "fm-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "JAM 1:19",
+   "label": "James 1:19",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 19,
+     "text": "Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath:"
+    }
+   ],
+   "declaration": "Tonight I want to listen first. I ask God to slow my words and my anger down.",
+   "words": 34,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Patience, soft words and peace-making (Eph 4:2, Pr 15:1, Jas 1:19, Ro 12:18), with Ro 12:18's own 'if it be possible' honoured: 'Peace never asks me to stay where I am not safe'; 1 Co 13:7 was left out on purpose so no line can read as 'endure abuse'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Home' covers a marriage, children, parents; nobody is named as the one at fault; plain and warm."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "family",
+   "id": "fm-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "ROM 12:18",
+   "label": "Romans 12:18",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 18,
+     "text": "If it be possible, as much as lieth in you, live peaceably with all men."
+    }
+   ],
+   "declaration": "I do my part to make peace. Peace never asks me to stay where I am not safe.",
+   "words": 33,
+   "est_seconds": 16,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Patience, soft words and peace-making (Eph 4:2, Pr 15:1, Jas 1:19, Ro 12:18), with Ro 12:18's own 'if it be possible' honoured: 'Peace never asks me to stay where I am not safe'; 1 Co 13:7 was left out on purpose so no line can read as 'endure abuse'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Home' covers a marriage, children, parents; nobody is named as the one at fault; plain and warm."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "family",
+   "id": "fm-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PSA 147:3",
+   "label": "Psalm 147:3",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 3,
+     "text": "He healeth the broken in heart, and bindeth up their wounds."
+    }
+   ],
+   "declaration": "Our home has wounds. I bring each one to God, the One who binds up the broken.",
+   "words": 28,
+   "est_seconds": 14,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "note: 14 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Patience, soft words and peace-making (Eph 4:2, Pr 15:1, Jas 1:19, Ro 12:18), with Ro 12:18's own 'if it be possible' honoured: 'Peace never asks me to stay where I am not safe'; 1 Co 13:7 was left out on purpose so no line can read as 'endure abuse'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "'Home' covers a marriage, children, parents; nobody is named as the one at fault; plain and warm."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "forgive",
+   "id": "fg-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "EPH 4:32",
+   "label": "Ephesians 4:32",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 32,
+     "text": "And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ’s sake hath forgiven you."
+    }
+   ],
+   "declaration": "Someone hurt me. I ask God for a tender heart, even toward them, because He has forgiven me.",
+   "words": 38,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Forgiveness as letting go before God because we are forgiven (Eph 4:32, Col 3:13, Mt 6:12, Mk 11:25, Ps 103:12); 'Forgiving is not saying it was fine' keeps it from excusing harm or demanding trust again."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Gentle with someone still hurt; allows forgiving more than once ('If it comes back tomorrow, I let go again'); no pressure to reconcile."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "forgive",
+   "id": "fg-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "COL 3:13",
+   "label": "Colossians 3:13",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 13,
+     "text": "Forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye."
+    }
+   ],
+   "declaration": "Forgiving is not saying it was fine. It is letting God hold what I cannot carry anymore.",
+   "words": 41,
+   "est_seconds": 20,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Forgiveness as letting go before God because we are forgiven (Eph 4:32, Col 3:13, Mt 6:12, Mk 11:25, Ps 103:12); 'Forgiving is not saying it was fine' keeps it from excusing harm or demanding trust again."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Gentle with someone still hurt; allows forgiving more than once ('If it comes back tomorrow, I let go again'); no pressure to reconcile."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "forgive",
+   "id": "fg-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "MAT 6:12",
+   "label": "Matthew 6:12",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 12,
+     "text": "And forgive us our debts, as we forgive our debtors."
+    }
+   ],
+   "declaration": "I pray it slowly tonight, and I name the one I am still holding.",
+   "words": 24,
+   "est_seconds": 12,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "note: 12 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Forgiveness as letting go before God because we are forgiven (Eph 4:32, Col 3:13, Mt 6:12, Mk 11:25, Ps 103:12); 'Forgiving is not saying it was fine' keeps it from excusing harm or demanding trust again."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Gentle with someone still hurt; allows forgiving more than once ('If it comes back tomorrow, I let go again'); no pressure to reconcile."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "forgive",
+   "id": "fg-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "MAR 11:25",
+   "label": "Mark 11:25",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 25,
+     "text": "And when ye stand praying, forgive, if ye have ought against any: that your Father also which is in heaven may forgive you your trespasses."
+    }
+   ],
+   "declaration": "As I pray, I let go of what I hold against them. If it comes back tomorrow, I let go again.",
+   "words": 46,
+   "est_seconds": 22,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Forgiveness as letting go before God because we are forgiven (Eph 4:32, Col 3:13, Mt 6:12, Mk 11:25, Ps 103:12); 'Forgiving is not saying it was fine' keeps it from excusing harm or demanding trust again."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Gentle with someone still hurt; allows forgiving more than once ('If it comes back tomorrow, I let go again'); no pressure to reconcile."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "forgive",
+   "id": "fg-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PSA 103:12",
+   "label": "Psalm 103:12",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 12,
+     "text": "As far as the east is from the west, so far hath he removed our transgressions from us."
+    }
+   ],
+   "declaration": "God has taken my wrongs far away from me. I ask for that same mercy to flow through me.",
+   "words": 37,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Forgiveness as letting go before God because we are forgiven (Eph 4:32, Col 3:13, Mt 6:12, Mk 11:25, Ps 103:12); 'Forgiving is not saying it was fine' keeps it from excusing harm or demanding trust again."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Gentle with someone still hurt; allows forgiving more than once ('If it comes back tomorrow, I let go again'); no pressure to reconcile."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PSA 34:18",
+   "label": "Psalm 34:18",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 18,
+     "text": "The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit."
+    }
+   ],
+   "declaration": "My heart is broken. I do not have to hide that from God. He comes near to the broken, so I let Him come near to me.",
+   "words": 48,
+   "est_seconds": 23,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person response to a stored KJV verse, never God speaking; permission to grieve (Mat 5:4, Ecc 3:4, John 11:35) rather than a call to be strong; Rev 21:4 restates Scripture's own hope, never a claim about where the person who died is; no reason given for a death, no timeline, no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, warm, plain English for someone in a fresh or old loss; 'the one I miss' and 'the one I lost' never assume who died; no church jargon; nothing to do but say it."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "JOH 11:35",
+   "label": "John 11:35",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 35,
+     "text": "Jesus wept."
+    }
+   ],
+   "declaration": "Jesus wept for His friend Lazarus, even knowing what He was about to do. My tears are not a lack of faith. I can cry, and He understands.",
+   "words": 30,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person response to a stored KJV verse, never God speaking; permission to grieve (Mat 5:4, Ecc 3:4, John 11:35) rather than a call to be strong; Rev 21:4 restates Scripture's own hope, never a claim about where the person who died is; no reason given for a death, no timeline, no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, warm, plain English for someone in a fresh or old loss; 'the one I miss' and 'the one I lost' never assume who died; no church jargon; nothing to do but say it."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "MAT 5:4",
+   "label": "Matthew 5:4",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 4,
+     "text": "Blessed are they that mourn: for they shall be comforted."
+    }
+   ],
+   "declaration": "I am allowed to mourn. I do not have to rush it, and I do not have to explain it to anyone.",
+   "words": 32,
+   "est_seconds": 16,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person response to a stored KJV verse, never God speaking; permission to grieve (Mat 5:4, Ecc 3:4, John 11:35) rather than a call to be strong; Rev 21:4 restates Scripture's own hope, never a claim about where the person who died is; no reason given for a death, no timeline, no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, warm, plain English for someone in a fresh or old loss; 'the one I miss' and 'the one I lost' never assume who died; no church jargon; nothing to do but say it."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "PSA 56:8",
+   "label": "Psalm 56:8",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 8,
+     "text": "Thou tellest my wanderings: put thou my tears into thy bottle: are they not in thy book?"
+    }
+   ],
+   "declaration": "Not one of my tears is lost. God sees every one, and He knows the name of the one I miss.",
+   "words": 38,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person response to a stored KJV verse, never God speaking; permission to grieve (Mat 5:4, Ecc 3:4, John 11:35) rather than a call to be strong; Rev 21:4 restates Scripture's own hope, never a claim about where the person who died is; no reason given for a death, no timeline, no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, warm, plain English for someone in a fresh or old loss; 'the one I miss' and 'the one I lost' never assume who died; no church jargon; nothing to do but say it."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "ECC 3:4",
+   "label": "Ecclesiastes 3:4",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 4,
+     "text": "A time to weep, and a time to laugh; a time to mourn, and a time to dance;"
+    }
+   ],
+   "declaration": "This is a time to weep. I let it be what it is, without pretending and without hurrying myself.",
+   "words": 37,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person response to a stored KJV verse, never God speaking; permission to grieve (Mat 5:4, Ecc 3:4, John 11:35) rather than a call to be strong; Rev 21:4 restates Scripture's own hope, never a claim about where the person who died is; no reason given for a death, no timeline, no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, warm, plain English for someone in a fresh or old loss; 'the one I miss' and 'the one I lost' never assume who died; no church jargon; nothing to do but say it."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "PSA 31:9",
+   "label": "Psalm 31:9",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 9,
+     "text": "Have mercy upon me, O LORD, for I am in trouble: mine eye is consumed with grief, yea, my soul and my belly."
+    }
+   ],
+   "declaration": "Some days the grief is in my whole body. I can tell God exactly how heavy it is.",
+   "words": 41,
+   "est_seconds": 20,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person response to a stored KJV verse, never God speaking; permission to grieve (Mat 5:4, Ecc 3:4, John 11:35) rather than a call to be strong; Rev 21:4 restates Scripture's own hope, never a claim about where the person who died is; no reason given for a death, no timeline, no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, warm, plain English for someone in a fresh or old loss; 'the one I miss' and 'the one I lost' never assume who died; no church jargon; nothing to do but say it."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-007",
+   "day": 7,
+   "speaker": "narrator",
+   "ref": "PSA 23:4",
+   "label": "Psalm 23:4",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 4,
+     "text": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me."
+    }
+   ],
+   "declaration": "I am walking through a valley I did not choose. I am not walking it alone.",
+   "words": 46,
+   "est_seconds": 22,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person response to a stored KJV verse, never God speaking; permission to grieve (Mat 5:4, Ecc 3:4, John 11:35) rather than a call to be strong; Rev 21:4 restates Scripture's own hope, never a claim about where the person who died is; no reason given for a death, no timeline, no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, warm, plain English for someone in a fresh or old loss; 'the one I miss' and 'the one I lost' never assume who died; no church jargon; nothing to do but say it."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-008",
+   "day": 8,
+   "speaker": "narrator",
+   "ref": "ISA 43:2",
+   "label": "Isaiah 43:2",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 2,
+     "text": "When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee."
+    }
+   ],
+   "declaration": "The waters feel deep right now. The Lord does not ask me to cross them by myself.",
+   "words": 55,
+   "est_seconds": 26,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "note: 26 s outside 15-25 s",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person response to a stored KJV verse, never God speaking; permission to grieve (Mat 5:4, Ecc 3:4, John 11:35) rather than a call to be strong; Rev 21:4 restates Scripture's own hope, never a claim about where the person who died is; no reason given for a death, no timeline, no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, warm, plain English for someone in a fresh or old loss; 'the one I miss' and 'the one I lost' never assume who died; no church jargon; nothing to do but say it."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-009",
+   "day": 9,
+   "speaker": "narrator",
+   "ref": "2CO 1:3",
+   "label": "2 Corinthians 1:3",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 3,
+     "text": "Blessed be God, even the Father of our Lord Jesus Christ, the Father of mercies, and the God of all comfort;"
+    }
+   ],
+   "declaration": "I need a comfort I cannot give myself. I ask the God of all comfort for it now, and I let the people who love me help.",
+   "words": 48,
+   "est_seconds": 23,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person response to a stored KJV verse, never God speaking; permission to grieve (Mat 5:4, Ecc 3:4, John 11:35) rather than a call to be strong; Rev 21:4 restates Scripture's own hope, never a claim about where the person who died is; no reason given for a death, no timeline, no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, warm, plain English for someone in a fresh or old loss; 'the one I miss' and 'the one I lost' never assume who died; no church jargon; nothing to do but say it."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "grief",
+   "id": "gr-010",
+   "day": 10,
+   "speaker": "narrator",
+   "ref": "REV 21:4",
+   "label": "Revelation 21:4",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 4,
+     "text": "And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away."
+    }
+   ],
+   "declaration": "One day God will wipe away every tear. For now I let mine fall, and I keep loving the one I lost.",
+   "words": 57,
+   "est_seconds": 27,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "note: 27 s outside 15-25 s",
+     "first_person": "pass",
+     "grief_words": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-21",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Each line is the listener's own first-person response to a stored KJV verse, never God speaking; permission to grieve (Mat 5:4, Ecc 3:4, John 11:35) rather than a call to be strong; Rev 21:4 restates Scripture's own hope, never a claim about where the person who died is; no reason given for a death, no timeline, no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, warm, plain English for someone in a fresh or old loss; 'the one I miss' and 'the one I lost' never assume who died; no church jargon; nothing to do but say it."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "lonely",
+   "id": "ln-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PSA 25:16",
+   "label": "Psalm 25:16",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 16,
+     "text": "Turn thee unto me, and have mercy upon me; for I am desolate and afflicted."
+    }
+   ],
+   "declaration": "I feel alone tonight, and I do not have to pretend I don't. I ask God to turn toward me.",
+   "words": 35,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "God's nearness (Ps 139:7, Jn 14:18, Mt 28:20) without denying the feeling (Ps 25:16); the last line asks God for a friend and courage, a prayer, not a promise of one."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Speaks to the widow, the student far from home, the person in a full house who still feels alone; never says they are alone because of something they did."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "lonely",
+   "id": "ln-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "PSA 27:10",
+   "label": "Psalm 27:10",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 10,
+     "text": "When my father and my mother forsake me, then the LORD will take me up."
+    }
+   ],
+   "declaration": "Even when the people closest to me are not there, the Lord takes me up.",
+   "words": 30,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "God's nearness (Ps 139:7, Jn 14:18, Mt 28:20) without denying the feeling (Ps 25:16); the last line asks God for a friend and courage, a prayer, not a promise of one."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Speaks to the widow, the student far from home, the person in a full house who still feels alone; never says they are alone because of something they did."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "lonely",
+   "id": "ln-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "PSA 139:7",
+   "label": "Psalm 139:7",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 7,
+     "text": "Whither shall I go from thy spirit? or whither shall I flee from thy presence?"
+    }
+   ],
+   "declaration": "There is no room I can be in where He is not. He is here in this one.",
+   "words": 33,
+   "est_seconds": 16,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "God's nearness (Ps 139:7, Jn 14:18, Mt 28:20) without denying the feeling (Ps 25:16); the last line asks God for a friend and courage, a prayer, not a promise of one."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Speaks to the widow, the student far from home, the person in a full house who still feels alone; never says they are alone because of something they did."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "lonely",
+   "id": "ln-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "JOH 14:18",
+   "label": "John 14:18",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 18,
+     "text": "I will not leave you comfortless: I will come to you."
+    }
+   ],
+   "declaration": "I am not left without comfort. Right now, in this quiet, I ask Him to come near to me.",
+   "words": 30,
+   "est_seconds": 15,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "God's nearness (Ps 139:7, Jn 14:18, Mt 28:20) without denying the feeling (Ps 25:16); the last line asks God for a friend and courage, a prayer, not a promise of one."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Speaks to the widow, the student far from home, the person in a full house who still feels alone; never says they are alone because of something they did."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "lonely",
+   "id": "ln-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "MAT 28:20",
+   "label": "Matthew 28:20",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 20,
+     "text": "Teaching them to observe all things whatsoever I have commanded you: and, lo, I am with you alway, even unto the end of the world. Amen."
+    }
+   ],
+   "declaration": "He is with me always, on the quiet nights too. I ask Him for one good friend, and the courage to reach out.",
+   "words": 49,
+   "est_seconds": 24,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "God's nearness (Ps 139:7, Jn 14:18, Mt 28:20) without denying the feeling (Ps 25:16); the last line asks God for a friend and courage, a prayer, not a promise of one."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Speaks to the widow, the student far from home, the person in a full house who still feels alone; never says they are alone because of something they did."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "MAT 6:26",
+   "label": "Matthew 6:26",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 26,
+     "text": "Behold the fowls of the air: for they sow not, neither do they reap, nor gather into barns; yet your heavenly Father feedeth them. Are ye not much better than they?"
+    }
+   ],
+   "declaration": "The bills are on my mind tonight. I look at the birds, and I remember that God sees what I need.",
+   "words": 52,
+   "est_seconds": 25,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Daily bread and honest weight (Mt 6:26, Heb 13:5, Pr 30:8, Phi 4:11); Mt 6:33 is quoted as Scripture and the line promises nothing about money; no seed-faith, no 'breakthrough'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Real words for a tight month ('the bills', 'food, a roof'); no shame about being short; ends on a practical next step."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "HEB 13:5",
+   "label": "Hebrews 13:5",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 5,
+     "text": "Let your conversation be without covetousness; and be content with such things as ye have: for he hath said, I will never leave thee, nor forsake thee."
+    }
+   ],
+   "declaration": "Even with less than I want, I am not left alone. He has not let go of me.",
+   "words": 45,
+   "est_seconds": 22,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Daily bread and honest weight (Mt 6:26, Heb 13:5, Pr 30:8, Phi 4:11); Mt 6:33 is quoted as Scripture and the line promises nothing about money; no seed-faith, no 'breakthrough'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Real words for a tight month ('the bills', 'food, a roof'); no shame about being short; ends on a practical next step."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "PSA 55:22",
+   "label": "Psalm 55:22",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 22,
+     "text": "Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved."
+    }
+   ],
+   "declaration": "This weight is too much to carry by myself. I hand it to the Lord, and I ask Him to hold me up.",
+   "words": 43,
+   "est_seconds": 21,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Daily bread and honest weight (Mt 6:26, Heb 13:5, Pr 30:8, Phi 4:11); Mt 6:33 is quoted as Scripture and the line promises nothing about money; no seed-faith, no 'breakthrough'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Real words for a tight month ('the bills', 'food, a roof'); no shame about being short; ends on a practical next step."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "PRO 30:8",
+   "label": "Proverbs 30:8",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 8,
+     "text": "Remove far from me vanity and lies: give me neither poverty nor riches; feed me with food convenient for me:"
+    }
+   ],
+   "declaration": "I ask God for what I need for today: food, a roof, the next right step.",
+   "words": 36,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Daily bread and honest weight (Mt 6:26, Heb 13:5, Pr 30:8, Phi 4:11); Mt 6:33 is quoted as Scripture and the line promises nothing about money; no seed-faith, no 'breakthrough'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Real words for a tight month ('the bills', 'food, a roof'); no shame about being short; ends on a practical next step."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PHI 4:11",
+   "label": "Philippians 4:11",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 11,
+     "text": "Not that I speak in respect of want: for I have learned, in whatsoever state I am, therewith to be content."
+    }
+   ],
+   "declaration": "I am learning to be at peace with what I have. I can be honest that it is hard.",
+   "words": 40,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Daily bread and honest weight (Mt 6:26, Heb 13:5, Pr 30:8, Phi 4:11); Mt 6:33 is quoted as Scripture and the line promises nothing about money; no seed-faith, no 'breakthrough'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Real words for a tight month ('the bills', 'food, a roof'); no shame about being short; ends on a practical next step."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "money",
+   "id": "mn-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "MAT 6:33",
+   "label": "Matthew 6:33",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 33,
+     "text": "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."
+    }
+   ],
+   "declaration": "I put God first tonight, before the numbers. Tomorrow I will take the next wise step.",
+   "words": 36,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Daily bread and honest weight (Mt 6:26, Heb 13:5, Pr 30:8, Phi 4:11); Mt 6:33 is quoted as Scripture and the line promises nothing about money; no seed-faith, no 'breakthrough'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Real words for a tight month ('the bills', 'food, a roof'); no shame about being short; ends on a practical next step."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PSA 4:8",
+   "label": "Psalm 4:8",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 8,
+     "text": "I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety."
+    }
+   ],
+   "declaration": "I lay my body down. I do not have to make sleep come. I only have to rest in the One who keeps watch.",
+   "words": 43,
+   "est_seconds": 21,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "First-person rest beside the night psalms (Ps 4, 3, 91, 121, 139, 42); Ps 3:5 is read as David's own night, not as a promise to the listener; never a promise of sleep: 'I do not have to make sleep come'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, slow lines for 2 a.m.; nothing to do but breathe and remember; no pressure, no clinical words."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "PSA 3:5",
+   "label": "Psalm 3:5",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 5,
+     "text": "I laid me down and slept; I awaked; for the LORD sustained me."
+    }
+   ],
+   "declaration": "David lay down with trouble all around him, and the Lord held him up. I lie down tonight the same way.",
+   "words": 34,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "First-person rest beside the night psalms (Ps 4, 3, 91, 121, 139, 42); Ps 3:5 is read as David's own night, not as a promise to the listener; never a promise of sleep: 'I do not have to make sleep come'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, slow lines for 2 a.m.; nothing to do but breathe and remember; no pressure, no clinical words."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "PSA 91:5",
+   "label": "Psalm 91:5",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 5,
+     "text": "Thou shalt not be afraid for the terror by night; nor for the arrow that flieth by day;"
+    }
+   ],
+   "declaration": "The dark can feel loud. I name what I fear at night, and I hand it to God.",
+   "words": 36,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "First-person rest beside the night psalms (Ps 4, 3, 91, 121, 139, 42); Ps 3:5 is read as David's own night, not as a promise to the listener; never a promise of sleep: 'I do not have to make sleep come'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, slow lines for 2 a.m.; nothing to do but breathe and remember; no pressure, no clinical words."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "PSA 121:4",
+   "label": "Psalm 121:4",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 4,
+     "text": "Behold, he that keepeth Israel shall neither slumber nor sleep."
+    }
+   ],
+   "declaration": "I do not have to stay up and keep watch. He is awake, so I can let go.",
+   "words": 28,
+   "est_seconds": 14,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "note: 14 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "First-person rest beside the night psalms (Ps 4, 3, 91, 121, 139, 42); Ps 3:5 is read as David's own night, not as a promise to the listener; never a promise of sleep: 'I do not have to make sleep come'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, slow lines for 2 a.m.; nothing to do but breathe and remember; no pressure, no clinical words."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PSA 139:12",
+   "label": "Psalm 139:12",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 12,
+     "text": "Yea, the darkness hideth not from thee; but the night shineth as the day: the darkness and the light are both alike to thee."
+    }
+   ],
+   "declaration": "The dark is not dark to Him. He sees this room, and He sees me in it.",
+   "words": 41,
+   "est_seconds": 20,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "First-person rest beside the night psalms (Ps 4, 3, 91, 121, 139, 42); Ps 3:5 is read as David's own night, not as a promise to the listener; never a promise of sleep: 'I do not have to make sleep come'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, slow lines for 2 a.m.; nothing to do but breathe and remember; no pressure, no clinical words."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "night",
+   "id": "nt-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "PSA 42:8",
+   "label": "Psalm 42:8",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 8,
+     "text": "Yet the LORD will command his lovingkindness in the daytime, and in the night his song shall be with me, and my prayer unto the God of my life."
+    }
+   ],
+   "declaration": "If I am still awake, I can pray right here. His song can be with me in the night, one slow breath at a time.",
+   "words": 54,
+   "est_seconds": 26,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "note: 26 s outside 15-25 s",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "First-person rest beside the night psalms (Ps 4, 3, 91, 121, 139, 42); Ps 3:5 is read as David's own night, not as a promise to the listener; never a promise of sleep: 'I do not have to make sleep come'."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Short, slow lines for 2 a.m.; nothing to do but breathe and remember; no pressure, no clinical words."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PSA 6:2",
+   "label": "Psalm 6:2",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 2,
+     "text": "Have mercy upon me, O LORD; for I am weak: O LORD, heal me; for my bones are vexed."
+    }
+   ],
+   "declaration": "I am weak, and I can tell God so plainly. I ask Him for mercy, and for help in this body.",
+   "words": 40,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Honest prayer for mercy and help (Ps 6:2) and strength in weakness (Ps 73:26, 2 Co 4:16); Ps 41:3 is quoted as Scripture and the line says only that the Lord is near, never 'God will heal you'; doctors and carers are welcomed, never set against faith; no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Works for the one who is sick and the one sitting beside them ('the people caring for us'); warm and plain; no blame for being ill."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "PSA 41:3",
+   "label": "Psalm 41:3",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 3,
+     "text": "The LORD will strengthen him upon the bed of languishing: thou wilt make all his bed in his sickness."
+    }
+   ],
+   "declaration": "On the hard nights in this bed, I am not forgotten. The Lord is near the sickbed.",
+   "words": 36,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Honest prayer for mercy and help (Ps 6:2) and strength in weakness (Ps 73:26, 2 Co 4:16); Ps 41:3 is quoted as Scripture and the line says only that the Lord is near, never 'God will heal you'; doctors and carers are welcomed, never set against faith; no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Works for the one who is sick and the one sitting beside them ('the people caring for us'); warm and plain; no blame for being ill."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "PSA 73:26",
+   "label": "Psalm 73:26",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 26,
+     "text": "My flesh and my heart faileth: but God is the strength of my heart, and my portion for ever."
+    }
+   ],
+   "declaration": "My body is tired and my heart is tired. I lean on God as the strength I do not have.",
+   "words": 39,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Honest prayer for mercy and help (Ps 6:2) and strength in weakness (Ps 73:26, 2 Co 4:16); Ps 41:3 is quoted as Scripture and the line says only that the Lord is near, never 'God will heal you'; doctors and carers are welcomed, never set against faith; no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Works for the one who is sick and the one sitting beside them ('the people caring for us'); warm and plain; no blame for being ill."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "2CO 4:16",
+   "label": "2 Corinthians 4:16",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 16,
+     "text": "For which cause we faint not; but though our outward man perish, yet the inward man is renewed day by day."
+    }
+   ],
+   "declaration": "Whatever is happening to my body, God is still at work in me, one day at a time.",
+   "words": 39,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Honest prayer for mercy and help (Ps 6:2) and strength in weakness (Ps 73:26, 2 Co 4:16); Ps 41:3 is quoted as Scripture and the line says only that the Lord is near, never 'God will heal you'; doctors and carers are welcomed, never set against faith; no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Works for the one who is sick and the one sitting beside them ('the people caring for us'); warm and plain; no blame for being ill."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PSA 62:8",
+   "label": "Psalm 62:8",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 8,
+     "text": "Trust in him at all times; ye people, pour out your heart before him: God is a refuge for us. Selah."
+    }
+   ],
+   "declaration": "I pour out my whole heart: the fear, the waiting, the questions. He can hold all of it.",
+   "words": 39,
+   "est_seconds": 19,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Honest prayer for mercy and help (Ps 6:2) and strength in weakness (Ps 73:26, 2 Co 4:16); Ps 41:3 is quoted as Scripture and the line says only that the Lord is near, never 'God will heal you'; doctors and carers are welcomed, never set against faith; no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Works for the one who is sick and the one sitting beside them ('the people caring for us'); warm and plain; no blame for being ill."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "sick",
+   "id": "sk-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "NAH 1:7",
+   "label": "Nahum 1:7",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 7,
+     "text": "The LORD is good, a strong hold in the day of trouble; and he knoweth them that trust in him."
+    }
+   ],
+   "declaration": "I bring Him the doctors, the results, and the people caring for us. He knows each one.",
+   "words": 37,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Honest prayer for mercy and help (Ps 6:2) and strength in weakness (Ps 73:26, 2 Co 4:16); Ps 41:3 is quoted as Scripture and the line says only that the Lord is near, never 'God will heal you'; doctors and carers are welcomed, never set against faith; no outcome promised."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Works for the one who is sick and the one sitting beside them ('the people caring for us'); warm and plain; no blame for being ill."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-001",
+   "day": 1,
+   "speaker": "narrator",
+   "ref": "PSA 27:14",
+   "label": "Psalm 27:14",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 14,
+     "text": "Wait on the LORD: be of good courage, and he shall strengthen thine heart: wait, I say, on the LORD."
+    }
+   ],
+   "declaration": "I am waiting, and it is hard. I ask God for courage to keep waiting.",
+   "words": 35,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Waiting named as hard (Ps 27:14, Lam 3:26, Ps 130:5, Mic 7:7); Isa 40:31 becomes a request, not a promise; no timeline and no promised answer for a job or a prayer."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Fits a lost job, a long prayer, a test result; tired is allowed; short and plain."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-002",
+   "day": 2,
+   "speaker": "narrator",
+   "ref": "ISA 40:31",
+   "label": "Isaiah 40:31",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 31,
+     "text": "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."
+    }
+   ],
+   "declaration": "I am tired of waiting. I wait on the Lord anyway, and I ask Him to renew my strength.",
+   "words": 52,
+   "est_seconds": 25,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Waiting named as hard (Ps 27:14, Lam 3:26, Ps 130:5, Mic 7:7); Isa 40:31 becomes a request, not a promise; no timeline and no promised answer for a job or a prayer."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Fits a lost job, a long prayer, a test result; tired is allowed; short and plain."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-003",
+   "day": 3,
+   "speaker": "narrator",
+   "ref": "LAM 3:26",
+   "label": "Lamentations 3:26",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 26,
+     "text": "It is good that a man should both hope and quietly wait for the salvation of the LORD."
+    }
+   ],
+   "declaration": "I can hope and wait quietly. I do not have to force the answer tonight.",
+   "words": 33,
+   "est_seconds": 16,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Waiting named as hard (Ps 27:14, Lam 3:26, Ps 130:5, Mic 7:7); Isa 40:31 becomes a request, not a promise; no timeline and no promised answer for a job or a prayer."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Fits a lost job, a long prayer, a test result; tired is allowed; short and plain."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-004",
+   "day": 4,
+   "speaker": "narrator",
+   "ref": "PSA 130:5",
+   "label": "Psalm 130:5",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 5,
+     "text": "I wait for the LORD, my soul doth wait, and in his word do I hope."
+    }
+   ],
+   "declaration": "My soul is waiting, and some nights it is tired. While I wait, I hold on to His word.",
+   "words": 35,
+   "est_seconds": 17,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Waiting named as hard (Ps 27:14, Lam 3:26, Ps 130:5, Mic 7:7); Isa 40:31 becomes a request, not a promise; no timeline and no promised answer for a job or a prayer."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Fits a lost job, a long prayer, a test result; tired is allowed; short and plain."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-005",
+   "day": 5,
+   "speaker": "narrator",
+   "ref": "PSA 31:15",
+   "label": "Psalm 31:15",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 15,
+     "text": "My times are in thy hand: deliver me from the hand of mine enemies, and from them that persecute me."
+    }
+   ],
+   "declaration": "The job, the answer, the timing: I put them in His hand and let Him hold them.",
+   "words": 37,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Waiting named as hard (Ps 27:14, Lam 3:26, Ps 130:5, Mic 7:7); Isa 40:31 becomes a request, not a promise; no timeline and no promised answer for a job or a prayer."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Fits a lost job, a long prayer, a test result; tired is allowed; short and plain."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  },
+  {
+   "moment": "waiting",
+   "id": "wt-006",
+   "day": 6,
+   "speaker": "narrator",
+   "ref": "MIC 7:7",
+   "label": "Micah 7:7",
+   "translation": "KJV",
+   "verses": [
+    {
+     "v": 7,
+     "text": "Therefore I will look unto the LORD; I will wait for the God of my salvation: my God will hear me."
+    }
+   ],
+   "declaration": "I keep looking to Him. I keep praying, and I trust that He hears me.",
+   "words": 36,
+   "est_seconds": 18,
+   "qa": {
+    "gate_version": "library-1",
+    "checks": {
+     "never_words": "pass",
+     "mindset_words": "pass",
+     "theology_redlines": "pass",
+     "split_topics": "pass",
+     "no_promises": "pass",
+     "voice_dialect": "pass",
+     "no_quoted_runs": "pass",
+     "no_refs_in_text": "pass",
+     "no_typed_scripture": "pass",
+     "word_for_word": "pass",
+     "length": "pass",
+     "first_person": "pass"
+    },
+    "first_reader": {
+     "route": "none",
+     "note": "Drafted and read by Claude in the landing session; no free-model draft (QA_NO_FREE_MODEL not needed)."
+    },
+    "final": {
+     "reviewer": "claude",
+     "date": "2026-11-29",
+     "pastor": {
+      "verdict": "pass",
+      "note": "Waiting named as hard (Ps 27:14, Lam 3:26, Ps 130:5, Mic 7:7); Isa 40:31 becomes a request, not a promise; no timeline and no promised answer for a job or a prayer."
+     },
+     "cultural": {
+      "verdict": "pass",
+      "note": "Fits a lost job, a long prayer, a test result; tired is allowed; short and plain."
+     },
+     "verdict": "pass"
+    },
+    "rewritten": null,
+    "person_read": false
+   },
+   "status": "passed"
+  }
+ ]
+}
