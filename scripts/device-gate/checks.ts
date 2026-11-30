@@ -359,6 +359,10 @@ export const CHECKS: Record<string, Check> = {
     onboard(c, { door: 'faith', band: 'adult' });
     goTab(c, 'en', 'more'); tap(c, button(t('more.settings')), 'Settings');
     see(c, { text: t('settings.title') }, 30_000, 'the Settings title');
+    // The title draws before the list under it: gate run 46386441647 settings try 2 read the screen 6 s after the
+    // title, saw no row at all, then tapped "Español" 13 s later. So the list is judged once its first row is drawn
+    // (not found in 30 s: the misses below still count, never a pass).
+    c.ui.waitFor(els => els.some(e => e.text === t('settings.language') || sameStart(e.text ?? '', t('memory.title'))), 30_000, 'the Settings list', false);
     const words = allWords(c);
     if (!words.some(w => PAID_ENTRY.some(k => sameStart(w, t(k))))) miss(c, `Settings has no paid plan button (${PAID_ENTRY.map(k => t(k)).join(' / ')})`);
     for (const k of ['memory.title', 'settings.door', 'settings.birthYear', 'settings.language', 'language.es', 'language.ko', 'language.zh-Hans', 'language.zh-Hant']) {
