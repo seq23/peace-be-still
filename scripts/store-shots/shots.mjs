@@ -12,8 +12,9 @@
 // Two things the app cannot show by itself are answered here, never invented: one "Write your own night" moment (a
 // real model output saved from the 27 Nov 2026 prompt run) and the night player's position (the real night, played,
 // then moved to a minute inside it). The chat shots are real: the question is typed into the preview's chat and the
-// live Worker answers on the free lane (no DeviceCheck on the web, so never the paid route); the answer is kept in
-// shots.json and a shot whose answer is not kind "answer" fails.
+// live Worker answered on the free lane (no DeviceCheck on the web, so never the paid route) once; that real answer is
+// saved in chat/live.json (record.mjs) and replayed by later runs, so captures never spend the free allowance real
+// people chat on. A shot with no recording asks live. The answer is kept in shots.json; one not kind "answer" fails.
 // Usage: PW_DIR=<dir with playwright-core> node scripts/store-shots/shots.mjs <preview url> <out dir> --apple|--play-main|--play-custom [--only=<id piece>[,<id piece>]]
 // Output: --apple <out>/<locale>/<DISPLAY_TYPE>/NN-key.png and <out>/custom/...; --play-main <out>/<locale>/phone/NN-key.png
 // and <out>/<locale>/feature-graphic.png; --play-custom <out>/<page>/<locale>/phone/NN-key.png, <out>/<page>/<locale>/
@@ -26,7 +27,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
-import { asNewInstall, CHAT_ATTEMPTS, retryWaitMs } from './chatRetry.mjs';
+import { asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -42,6 +43,9 @@ const I18N = Object.fromEntries(['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l =
 // 28 Nov 2026 (scripts/store-shots/chat/<language>.json, marked TEST), never written or edited by hand.
 const CHAT = Object.fromEntries(['ko', 'zh-Hans', 'zh-Hant'].map((l) => [l, JSON.parse(readFileSync(fileURLToPath(new URL(`chat/${l}.json`, import.meta.url)), 'utf8'))]));
 const chatMust = (l) => CHAT[l].response.text.slice(0, 16);
+// Every other chat shot's real answer from an earlier run (chatRetry.mjs recordedFor; saved by record.mjs).
+const RECORDED = JSON.parse(readFileSync(fileURLToPath(RECORDED_URL), 'utf8'));
+let askedLive = 0;
 const adult = { age: 'adult', ageSetAt: 0 };
 const S = {
   hush: { door: 'faith', ...adult, voice: 'church', language: 'en', journey: 'hush-harbor' },
@@ -459,6 +463,14 @@ for (const shot of RUN) {
     await ctx.route('**/api/token', reply({ token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' }));
     await ctx.route('**/api/chat', reply(CHAT[shot.replay].response));
   }
+  // A chat shot with a recorded real answer to this exact question replays it: no live model call (chatRetry.mjs).
+  const recorded = shot.chat ? recordedFor(RECORDED, shot.id, shot.chat) : null;
+  if (recorded) {
+    await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' }, headers: { 'access-control-allow-origin': '*' } }));
+    await ctx.route('**/api/chat', (r) => r.request().method() === 'OPTIONS'
+      ? r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'POST, OPTIONS' } })
+      : r.fulfill({ json: recorded, headers: { 'access-control-allow-origin': '*' } }));
+  } else if (shot.chat) { askedLive++; console.log('chat asks live (no recording for this question)', shot.id); }
   if (shot.wish) {
     await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' } }));
     await ctx.route('**/api/own-night/scene', (r) => r.fulfill({ json: { kind: 'scene', scene: MOMENT, remaining: 49 } }));
@@ -482,7 +494,7 @@ for (const shot of RUN) {
     await page.waitForTimeout(800);
     // A failed attempt's errors count only if no later attempt brings a real answer.
     let tried = [];
-    for (let attempt = 0; attempt < CHAT_ATTEMPTS && answer?.kind !== 'answer'; attempt++) {
+    for (let attempt = 0; attempt < (recorded ? 1 : CHAT_ATTEMPTS) && answer?.kind !== 'answer'; attempt++) {
       tried = [];
       // A retry is a new install, never a second conversation on this one (chatRetry.mjs).
       if (attempt) {
@@ -572,7 +584,7 @@ for (const shot of RUN) {
     await fctx.close();
   }
   log.push({ id: shot.id, ...(PLAY ? { play: shot.play, locale: shot.locale } : {}), url: BASE + shot.route, finalUrl: page.url(), caption: shot.caption, sub: shot.sub, ...(shot.verse ? { verse: shot.verse } : {}), errors, text: text.slice(0, 900), onScreen: onScreen.slice(0, 1500),
-    ...(shot.chat || shot.replay ? { question: shot.chat ?? CHAT[shot.replay].request.messages[0].text, answer } : {}), ...(shot.playAt ? { position } : {}) });
+    ...(shot.chat || shot.replay ? { question: shot.chat ?? CHAT[shot.replay].request.messages[0].text, answer, ...(recorded || shot.replay ? { replayed: true } : {}) } : {}), ...(shot.playAt ? { position } : {}) });
   console.log('shot', shot.id, missing ? `MISSING "${missing}"` : notReady ? `NOT READY "${notReady}"` : errors.length ? `errors ${errors.length}: ${errors[0]}` : 'clean');
 }
 const art = [];
@@ -598,6 +610,7 @@ if (PLAY && !ONLY) {
   if (MODE === 'play-custom' && process.platform === 'darwin') execFileSync('sips', ['-z', '512', '512', fileURLToPath(new URL('../../app/assets/icon.png', import.meta.url)), '--out', join(OUT, 'icon-512.png')], { stdio: 'ignore' });
 }
 await browser.close();
+console.log(`OUTPUT chat: ${askedLive} shot(s) asked the live Worker; every other chat shot replayed a recorded real answer`);
 writeFileSync(join(OUT, 'shots.json'), JSON.stringify({ base: BASE, log, art, bad }, null, 2));
 if (log.length !== RUN.length) { console.error('NAMED STOP STORE_SHOTS_SHORT'); process.exit(1); }
 if (bad.length) { console.error(`NAMED STOP STORE_SHOTS_BAD ${bad.map((b) => b.id).join(' ')}`); process.exit(1); }

@@ -35,8 +35,12 @@ sizes, the word rules for every headline and sub line, and checks that each chat
   Korean or Chinese word finds nothing. The app's search needs a fix before it is shown there.
 - The web preview's sample nights ("Sample grief night (preview)") are hidden: a phone or store build never lists them.
 - The Korean and Chinese community listings' chat screen replays the real answer saved in
-  `scripts/store-shots/chat/<language>.json` (checked word for word by the release gate); every other chat shot asks
-  the live Worker on the free lane, up to 3 tries.
+  `scripts/store-shots/chat/<language>.json` (checked word for word by the release gate). Every other chat shot
+  replays the real answer the live Worker gave that shot in an earlier run (`scripts/store-shots/chat/live.json`,
+  keyed by shot id and the exact question). Asking live spent the free daily allowance real people chat on (30 Nov
+  2026: free rungs used up, 99 "busy" answers). Only a shot whose question is new or changed asks live (the log says
+  `chat asks live`); record its answer after a clean run:
+  `node scripts/store-shots/record.mjs <run-id>:<shots.json> ...` (oldest run first; only clean real answers).
 
 ## Counts
 | Store | Listing | Languages | Shots |

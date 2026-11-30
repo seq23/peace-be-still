@@ -74,6 +74,36 @@ test('busy retries wait out a full per-minute rate-limit window', async () => {
   for (let attempt = 1; attempt < CHAT_ATTEMPTS; attempt++) waited += retryWaitMs(attempt);
   assert.ok(waited > 60000, `retries wait ${waited} ms in all, not past one minute`);
   const shots = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
-  assert.match(shots, /attempt < CHAT_ATTEMPTS/);
+  // A shot with no recording still gets every attempt; a recorded one needs none (it never asks live).
+  assert.match(shots, /attempt < \(recorded \? 1 : CHAT_ATTEMPTS\)/);
   assert.match(shots, /waitForTimeout\(retryWaitMs\(attempt\)\)/);
+});
+
+test('recorded answers: a shot replays its own real answer, never a different question or a busy one', async () => {
+  const { recordedFor, fold, RECORDED_URL } = await import('../store-shots/chatRetry.mjs');
+  const real = { kind: 'answer', ai: true, text: 'A real answer.', scripture: [] };
+  const book = { 'en-US-02-chat': { question: 'Q1', response: real }, busy: { question: 'Q', response: { kind: 'busy', ai: false, text: 'resting' } } };
+  assert.deepEqual(recordedFor(book, 'en-US-02-chat', 'Q1'), real);
+  assert.equal(recordedFor(book, 'en-US-02-chat', 'Q1 changed'), null, 'a changed question asks live');
+  assert.equal(recordedFor(book, 'busy', 'Q'), null, 'a busy reply is never replayed as an answer');
+  assert.equal(recordedFor(book, 'missing', 'Q'), null);
+  // fold: newer clean answers win; errors, busy and replayed shots are never recorded.
+  const out = fold(book, [
+    { run: '1', log: [{ id: 'a', question: 'Qa', errors: [], answer: real }, { id: 'b', question: 'Qb', errors: ['x'], answer: real }] },
+    { run: '2', log: [{ id: 'a', question: 'Qa', errors: [], answer: { ...real, text: 'newer' } }, { id: 'c', question: 'Qc', errors: [], answer: { kind: 'busy' } }, { id: 'd', question: 'Qd', errors: [], answer: real, replayed: true }] },
+  ]);
+  assert.equal(out.a.response.text, 'newer');
+  assert.equal(out.a.asked, '2');
+  assert.ok(!('b' in out) && !('c' in out) && !('d' in out));
+  // The committed book: every entry is a real answer, so every recorded shot replays.
+  const committed = JSON.parse(readFileSync(RECORDED_URL, 'utf8'));
+  assert.ok(Object.keys(committed).length >= 20, 'recordings missing');
+  for (const [id, r] of Object.entries(committed)) assert.ok(recordedFor(committed, id, r.question), `${id} is not a replayable answer`);
+});
+
+test('shots.mjs replays a recorded answer with no live retry, and asks live only without one', () => {
+  const src = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
+  assert.match(src, /recordedFor\(RECORDED, shot\.id, shot\.chat\)/);
+  assert.match(src, /attempt < \(recorded \? 1 : CHAT_ATTEMPTS\)/);
+  assert.match(src, /r\.fulfill\(\{ json: recorded/);
 });
