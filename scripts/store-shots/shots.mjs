@@ -26,7 +26,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
-import { asNewInstall } from './chatRetry.mjs';
+import { asNewInstall, CHAT_ATTEMPTS, retryWaitMs } from './chatRetry.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -482,12 +482,12 @@ for (const shot of RUN) {
     await page.waitForTimeout(800);
     // A failed attempt's errors count only if no later attempt brings a real answer.
     let tried = [];
-    for (let attempt = 0; attempt < 3 && answer?.kind !== 'answer'; attempt++) {
+    for (let attempt = 0; attempt < CHAT_ATTEMPTS && answer?.kind !== 'answer'; attempt++) {
       tried = [];
       // A retry is a new install, never a second conversation on this one (chatRetry.mjs).
       if (attempt) {
         console.log('retry chat', shot.id, attempt, `(answered ${answer?.kind ?? 'nothing'})`);
-        await page.waitForTimeout(5000 * attempt);
+        await page.waitForTimeout(retryWaitMs(attempt));
         await asNewInstall(page);
         await settle(page);
         await page.getByText(t['chat.free.continue'], { exact: true }).first().click({ timeout: 8000 }).catch(() => undefined);

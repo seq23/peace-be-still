@@ -15,3 +15,9 @@ export async function asNewInstall(page) {
   await page.evaluate((key) => localStorage.removeItem(key), TOKEN_KEY);
   await page.reload({ waitUntil: 'load', timeout: 60000 });
 }
+
+// A "busy" answer is Workers AI rate-limiting or out of capacity (worker/src/providers/workers-ai.ts: 429/3040).
+// Its limits are per minute, and the three store-shot jobs ask at once, so the waits between attempts must span
+// more than a full minute; 5 s + 10 s did not (run 46447658817, 30 Nov 2026: 4 shots busy on every attempt).
+export const CHAT_ATTEMPTS = 5;
+export const retryWaitMs = (attempt) => 15000 * attempt; // 15 + 30 + 45 + 60 s = 150 s across the retries

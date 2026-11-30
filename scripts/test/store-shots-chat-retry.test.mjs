@@ -67,3 +67,13 @@ test('shots.mjs retries through asNewInstall, never a bare "+ New chat" on the w
   assert.ok(retry.length > 0, 'retry block not found');
   assert.ok(retry.indexOf('asNewInstall(page)') >= 0 && retry.indexOf('asNewInstall(page)') < retry.indexOf("t['chat.new']"));
 });
+
+test('busy retries wait out a full per-minute rate-limit window', async () => {
+  const { CHAT_ATTEMPTS, retryWaitMs } = await import('../store-shots/chatRetry.mjs');
+  let waited = 0;
+  for (let attempt = 1; attempt < CHAT_ATTEMPTS; attempt++) waited += retryWaitMs(attempt);
+  assert.ok(waited > 60000, `retries wait ${waited} ms in all, not past one minute`);
+  const shots = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
+  assert.match(shots, /attempt < CHAT_ATTEMPTS/);
+  assert.match(shots, /waitForTimeout\(retryWaitMs\(attempt\)\)/);
+});
