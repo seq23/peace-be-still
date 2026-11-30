@@ -1,0 +1,47 @@
+# Store screenshots: the storyboard (29 Nov 2026)
+
+Her rule: "make as many screenshots as the app store allows for all apps fill it up to max and put our best foot
+forward -----always use the POV of an expert marketer". Every caption and screen is defined once, in
+`scripts/store-shots/shots.mjs`, and captured by `.github/workflows/store-shots.yml` on GitHub's runners from a main
+web preview. `app/test/releaseGate.unit.ts` holds the counts (10 per App Store size, 8 per Play listing), the
+sizes, the word rules for every headline and sub line, and checks that each chat shot is a real AI answer.
+
+## What the top faith and sleep apps do (read 29 Nov 2026 from their public App Store pages)
+- **Bible App (YouVersion):** opens on a full-bleed Psalm 23 with "Start your day with Truth". Shot 2 is "God's Word.
+  100% Free." over the home screen. Shot 3 is reviews. Then the reader ("Study the Bible at any time, even offline").
+- **Hallow:** big, short headlines of 3 to 5 words, with a seasonal theme across the whole set, a "#1" claim and celebrity
+  faces. Reviews in shot 4, and the product screen sits inside a phone under the headline.
+- **The pattern we take:** the first 3 sell on their own, each with one benefit headline of up to about 6 words. A
+  quieter sub line says what is on the screen. The real screen sits under the caption, a "free" or "why us" shot
+  comes early, and the price screen is never the opener.
+- **What we skip:** review quotes and "#1" claims (we have neither to quote truthfully), faces (no pictures in the
+  app), and seasonal art (it goes stale, and every change to Apple's shots needs a new app version).
+
+## Rules every set follows
+- Shots 1 to 3 are the most beautiful real screens: the Psalm Nights player mid-night, Bible chat answering a real
+  question (the live free-lane answer, kept in `shots.json`), and the Morning Word declaration.
+- One benefit headline and one sub line per shot, in the brand's type (Libre Caslon Text, Figtree; Noto Serif and Sans
+  in Korean and Chinese), on linen for light screens and night for sleep screens.
+- No price screen anywhere in a default set or on Play. "Write your own night" (paid, 18+) appears only on the
+  Imagination Nights pages, never on a default page a teen sees.
+- The "why us" shot says only what the built app does: no ads, no trial, the free part stays free (the listing's own
+  promotional text). It names no competitor.
+- Korean and Chinese captions say when the audio is in English (the app says so on the Nights screen).
+- No empty or near-empty screen. "Made for you" with one row is out.
+
+## Counts
+| Store | Listing | Languages | Shots |
+|---|---|---|---|
+| App Store | default page | en-US, es-MX, ko, zh-Hans, zh-Hant | 10 each, at 6.9" and 6.5" (iPad: `supportsTablet` is off) |
+| App Store | Imagination Nights custom page | en-US | "Write your own night" (unchanged slot 2) |
+| Google Play | main listing | en-US, es-US, ko-KR, zh-CN, zh-TW | 8 phone each + feature graphic |
+| Google Play | 8 custom listings | 10 listing languages | 8 phone each + feature graphic |
+
+## How each store gets them
+- **Google Play main listing:** an edit through the Play Developer API (the `play-release.mjs` pattern in keepmyproof,
+  `listings/<lang>/phoneScreenshots` and `featureGraphic`; PBS's own staging copy is
+  `~/Work/tasks/logs/pbs-101-stage-scripts/stage-play.mjs`). This account sends every saved change to review at once.
+- **Google Play custom listings:** Play Console by hand (Play has no API for custom listings), one listing at a time,
+  phone shots uploaded one by one in order, then "Send changes for review". AI labels stay as declared on 28 Nov.
+- **App Store:** a live version's screenshots cannot change. They go on with the next version in App Store Connect
+  (the `stage-asc.mjs` pattern: `appScreenshotSets` for APP_IPHONE_67 and APP_IPHONE_65 per localization).

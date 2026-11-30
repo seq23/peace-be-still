@@ -1,0 +1,52 @@
+# Store screenshots (scripts/store-shots/shots.mjs; storyboard docs/store-shots.md): the full App Store and Google Play
+# set, captured from a main web preview on GitHub's runners, never on the 8 GB Mac. Three jobs on three runners (each
+# chat shot makes a fresh install, and the Worker allows 20 installs a day per network). The pictures come back as
+# artifacts; a person judges them and copies them into store/ in a PR. Nothing here uploads to App Store Connect or Play.
+name: Store screenshots
+on:
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: 'Main web preview URL (https://<id>.peace-be-still-app-preview.pages.dev)'
+        required: true
+      only:
+        description: 'Optional regex on shot ids (rerun a few)'
+        default: ''
+  pull_request:
+    paths:
+      - 'scripts/store-shots/**'
+      - '.github/workflows/store-shots.yml'
+permissions:
+  contents: read
+concurrency:
+  group: store-shots-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [apple, play-main, play-custom]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Korean and Chinese screens need CJK system fonts (the app's own text renders with the phone's fonts).
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji >/dev/null
+      - run: npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright-core@1.62.1 >/dev/null
+      - name: Capture
+        env:
+          PW_DIR: ${{ runner.temp }}/pw
+          # On a pull request, the preview of main's current commit (the same app the store build carries).
+          PREVIEW: ${{ inputs.preview || vars.STORE_SHOTS_PREVIEW || 'https://0601e39a.peace-be-still-app-preview.pages.dev' }}
+          ONLY: ${{ inputs.only }}
+        run: node scripts/store-shots/shots.mjs "$PREVIEW" "$RUNNER_TEMP/out" --${{ matrix.mode }} ${ONLY:+--only=$ONLY}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-shots-${{ matrix.mode }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
