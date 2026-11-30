@@ -418,6 +418,12 @@ for (const [group, n] of Object.entries(FULL)) if (LIST.filter(s => s.group === 
 const ONLY_PARTS = (ONLY ?? '').split(',').map(x => x.trim()).filter(Boolean);
 const RUN = ONLY_PARTS.length ? LIST.filter(s => ONLY_PARTS.some(p => s.id.includes(p))) : LIST;
 
+// Every request proxied to the live Worker carries the test key, so the Worker keeps it out of the shared free chat
+// budget real people use. On CI a missing key stops the run rather than spending that budget. The key is never printed.
+const TEST_KEY = (process.env.PBS_CHAT_TEST_KEY ?? '').trim();
+if (!TEST_KEY && process.env.CI) { console.error('NAMED STOP [TEST_KEY_MISSING] PBS_CHAT_TEST_KEY is empty; the captures would spend the shared free chat budget'); process.exit(1); }
+if (!TEST_KEY) console.error('warning: PBS_CHAT_TEST_KEY not set; live chat calls count against the shared free budget');
+
 mkdirSync(join(OUT, 'raw'), { recursive: true });
 const require = createRequire(join(resolve(process.env.PW_DIR ?? '.'), 'node_modules', 'x.js'));
 const { chromium } = require('playwright-core');
@@ -442,7 +448,7 @@ for (const shot of RUN) {
     const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization,content-type', 'access-control-allow-methods': 'GET,POST,OPTIONS' };
     if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
     let res = null;
-    for (let i = 0; i < 3 && !(res && res.status() < 500); i++) { if (i) await new Promise(ok => setTimeout(ok, 4000)); res = await r.fetch({ timeout: 90000 }).catch(() => res); }
+    for (let i = 0; i < 3 && !(res && res.status() < 500); i++) { if (i) await new Promise(ok => setTimeout(ok, 4000)); res = await r.fetch({ timeout: 90000, headers: TEST_KEY ? { ...r.request().headers(), 'x-pbs-test-key': TEST_KEY } : undefined }).catch(() => res); }
     return res ? r.fulfill({ response: res, headers: { ...res.headers(), ...cors } }) : r.abort();
   });
   if (shot.replay) {

@@ -43,6 +43,8 @@ jobs:
           # On a pull request, the preview of main's current commit (the same app the store build carries).
           PREVIEW: ${{ inputs.preview || vars.STORE_SHOTS_PREVIEW || 'https://0ba93159.peace-be-still-app-preview.pages.dev' }}
           ONLY: ${{ inputs.only }}
+          # Keeps the captures' live chat calls out of the shared free budget; the script stops if it is empty.
+          PBS_CHAT_TEST_KEY: ${{ secrets.PBS_CHAT_TEST_KEY }}
         run: node scripts/store-shots/shots.mjs "$PREVIEW" "$RUNNER_TEMP/out" --${{ matrix.mode }} ${ONLY:+--only=$ONLY}
       - uses: actions/upload-artifact@v4
         if: always()
