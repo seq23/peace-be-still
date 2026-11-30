@@ -12,7 +12,7 @@
 import './env';
 import { cleanup } from './cleanup';
 import { addUserSpend, appSpendMonth, blockFor, capAlert, openRouterHeadroom, safetyBudgetLeft, safetyMicro, spendStatus, liftBlock, resetsOn, setBlock, throttle, userCeilingUsd, userSpend } from './controls';
-import { bump, logCode, refundMessage, reserve } from './counts';
+import { admit, bump, logCode, refundMessage, reserve, testTraffic } from './counts';
 import { aboutScripture, CRISIS_THINKING_HEADROOM, confirmRisk, crisisLevel, crisisPrompt, crisisSchema, crisisWords, distress, floor, phraseHit, saysNotSafe, saysSafe, RISK_TAG, riskMessages, riskSchema, riskVerdict, tripwire, type CrisisKind, type CrisisLevel, type RiskVerdict, type Turn } from './crisis';
 import { centralDay, pacificDay, utcDay } from './day';
 import { paidStatus, recheckMemory, type Paid } from './entitlement';
@@ -347,6 +347,7 @@ async function renew(request: Request, env: Env, deps: Deps): Promise<Response> 
 async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Deps): Promise<Response> {
   const now = deps.now();
   const day = centralDay(now);
+  const isTest = testTraffic(request, env);
   const who = await install(request, env, now);
   if (who === 'missing') return fail('CHAT_TOKEN_SECRET_MISSING', 503);
   if (!who) return json({ error: 'UNAUTHORIZED' }, 401);
@@ -546,9 +547,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const deviceLimit = unwalled ? PAID_UNCAPPED : FREE_CHAT_MESSAGES;
   let hash: string;
   try { hash = await ipHash(env.IP_HASH_SECRET, day, request.headers.get('cf-connecting-ip') ?? '0.0.0.0'); } catch { return cleared(() => fail('IP_HASH_SECRET_MISSING', 503)); }
+  // Our own capture and test runs never spend or meet the app-wide free day (admit, counts.ts).
   try {
-    await env.DB.prepare('INSERT INTO chat_admission VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(day, who.installId, req.conversation, hash, unwalled ? 1 : 0, deviceLimit, unwalled ? PAID_UNCAPPED : int(env.CHAT_IP_MESSAGES_DAILY, 120), unwalled ? PAID_UNCAPPED : int(env.CHAT_GLOBAL_MESSAGES_DAILY, 150), now).run();
+    await admit(env.DB, env.DB.prepare('INSERT INTO chat_admission VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(day, who.installId, req.conversation, hash, unwalled ? 1 : 0, deviceLimit, unwalled ? PAID_UNCAPPED : int(env.CHAT_IP_MESSAGES_DAILY, 120), unwalled || isTest ? PAID_UNCAPPED : int(env.CHAT_GLOBAL_MESSAGES_DAILY, 150), now), day, isTest);
   } catch (error) {
     const code = /CHAT_(?:GLOBAL|IP|DEVICE|CONVERSATION)_LIMIT/.exec(String(error))?.[0];
     if (!code) throw error;
@@ -703,7 +705,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       : await runLadder(env.DB, rungs, messages, answerSchema, answerTokens, metrics, isAnswer);
     if ('empty' in out) {
       if (attempt === 0) {
-        await refundMessage(env.DB, day, me.installId, hash);
+        await refundMessage(env.DB, day, me.installId, hash, 1, !isTest);
         if (teenSlot === 'claimed') await releaseTeenAnswer();
         // A message on the crisis lane is never told chat is resting or busy: if the crisis model
         // gives nothing, she gets the fixed check-in and her region's lines (review of c7910f6, F2).

@@ -7,7 +7,7 @@
 // one message of today's private allowance -> write -> check -> the scene, or the crisis card, or the fixed refusal,
 // or "write it yourself". A write that ends without a model answer gives the message back.
 import { addUserSpend, appSpendMonth, blockFor, safetyBudgetLeft } from './controls';
-import { bump, logCode, refundMessage } from './counts';
+import { admit, bump, logCode, refundMessage, testTraffic } from './counts';
 import { crisisLevel, phraseHit, type CrisisKind, type RiskVerdict, type Turn } from './crisis';
 import { centralDay } from './day';
 import { ipHash } from './iphash';
@@ -86,6 +86,7 @@ const hope = (wish: string, who: string) => `<hope>${wish}</hope>${who ? `\n<peo
 export async function ownNightScene(request: Request, env: Env, ctx: ExecutionContext, deps: Deps, install: InstallReader): Promise<Response> {
   const now = deps.now();
   const day = centralDay(now);
+  const isTest = testTraffic(request, env);
   const who = await install(request, env, now);
   if (who === 'missing') { logCode('CHAT_TOKEN_SECRET_MISSING'); return json({ error: 'CHAT_TOKEN_SECRET_MISSING' }, 503); }
   if (!who) return json({ error: 'UNAUTHORIZED' }, 401);
@@ -109,7 +110,7 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
 
   const metrics: Metrics = new Map();
   const outcome = async (reply: SceneReply, refund: boolean) => {
-    if (refund) await refundMessage(env.DB, day, who.installId, hashed, SCENE_MESSAGE_COST);
+    if (refund) await refundMessage(env.DB, day, who.installId, hashed, SCENE_MESSAGE_COST, !isTest);
     await bookPaidSpend(env.DB, now, metrics, usd(env.PAID_AI_MONTHLY_CAP_USD, 100));
     await addUserSpend(env.DB, who.installId, metrics.get('paid_spend_micro') ?? 0, paid.paidUntil, now);
     const code = reply.kind === 'unavailable' ? `unavailable:${reply.reason}` : reply.kind;
@@ -141,12 +142,12 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
   let admitted = 0;
   try {
     for (; admitted < SCENE_MESSAGE_COST; admitted++) {
-      await env.DB.prepare('INSERT INTO chat_admission VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(day, who.installId, current?.conversation ?? 'own-night', hashed, 1, PAID_CHAT_MESSAGES, PAID_UNCAPPED, PAID_UNCAPPED, now).run();
+      await admit(env.DB, env.DB.prepare('INSERT INTO chat_admission VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(day, who.installId, current?.conversation ?? 'own-night', hashed, 1, PAID_CHAT_MESSAGES, PAID_UNCAPPED, PAID_UNCAPPED, now), day, isTest);
     }
   } catch (error) {
     if (!/CHAT_(?:GLOBAL|IP|DEVICE|CONVERSATION)_LIMIT/.test(String(error))) throw error;
-    if (admitted) await refundMessage(env.DB, day, who.installId, hashed, admitted);
+    if (admitted) await refundMessage(env.DB, day, who.installId, hashed, admitted, !isTest);
     return outcome({ kind: 'unavailable', reason: 'limit' }, false);
   }
 
