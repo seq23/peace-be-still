@@ -5,6 +5,7 @@ import { canUse } from '../../gates';
 import { useSettings, useT } from '../../settings';
 import { fonts } from '../../theme/tokens';
 import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, usePalette } from '../../ui';
+import { HomeLink } from '../../ui/home';
 import { localRecord } from '../daily/local';
 import { ShareCard } from '../../share/ShareCard';
 
@@ -101,7 +102,7 @@ export function Reader({ page, location = home, open, go, back }: {
 
   return (
     <Screen edges={back ? ['top', 'bottom'] : ['top']} scrollRef={scroll}>
-      {back && <BackLink onPress={back}>{t('common.back')}</BackLink>}
+      {back ? <BackLink onPress={back}>{t('common.back')}</BackLink> : <HomeLink />}
       <Label>{translation === 'RV1909' ? t('reader.rv') : translation === 'KJV' ? t('reader.kjv') : TRANSLATION_CREDIT[translation]}</Label>
       <Title>{page === 'chapter' ? formatReference(location, t.locale) : t(`reader.${page}`)}</Title>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 18 }}>

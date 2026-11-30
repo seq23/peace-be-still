@@ -11,6 +11,7 @@ import { byChapter, groupBible, shelfOf, trackBelongsToDoor } from '../../src/sc
 import { usePublishedAudio } from '../../src/screens/listen/availability';
 import { downloadAvailable, useOffline } from '../../src/screens/listen/offline';
 import { Body, Card, Chevron, Label, Screen, styles, Title } from '../../src/ui';
+import { HomeLink } from '../../src/ui/home';
 import { BackToSleep, useSmallHours } from '../../src/screens/listen/HushScreen';
 import { backToSleepTrack } from '../../src/screens/listen/hush';
 import { clock } from '../../src/clock';
@@ -60,6 +61,7 @@ export default function Nights() {
 
   return (
     <Screen edges={['top']}>
+      <HomeLink />
       <Title>{t('tabs.nights')}</Title>
       {isCjk(t.locale) && <Body>{t('content.audioInEnglish')}</Body>}
       <MadeForYouEntry />

@@ -500,7 +500,7 @@ test('Mindset Today with the switch on shows the day\'s line plus its stored KJV
 
 test('changing the door from Settings keeps the old journey until a new one is started', async () => {
   const tree = await mount('door', { ...base, journey: 'psalm-nights' });
-  await press(tree, 'With mindset');
+  await press(tree, 'With meditation');
   assert.equal(store().door, 'faith');
   assert.deepEqual(calls, [['push', { pathname: '/journeys', params: { door: 'mindset', change: '1' } }]]);
   calls = [];
@@ -514,6 +514,62 @@ test('changing the door from Settings keeps the old journey until a new one is s
   calls = [];
   await press(settings, 'Your door');
   assert.deepEqual(calls, [['push', { pathname: '/door', params: { change: '1' } }]]);
+});
+
+test('every main tab on both doors has a visible Home that opens the two doors in change mode, in every language', async () => {
+  // Her ask 29 Nov 2026: a way back to the two doors from inside either door, not only through Settings.
+  const people = { faith: { ...base, journey: 'psalm-nights' }, mindset: { ...base, door: 'mindset', journey: 'imagination-nights' } } as const;
+  const copies = { en, es, ko: require('../src/i18n/ko.json'), 'zh-Hans': require('../src/i18n/zh-Hans.json'), 'zh-Hant': require('../src/i18n/zh-Hant.json') } as Record<string, Record<string, string>>;
+  for (const [language, copy] of Object.entries(copies)) for (const [door, person] of Object.entries(people)) {
+    const tabs: Name[] = door === 'faith' ? ['today', 'chat', 'bible', 'nights', 'more'] : ['today', 'chat', 'nights', 'more'];
+    for (const tab of tabs) {
+      const where = `${tab} ${door} ${language}`;
+      const tree = await mount(tab, { ...person, language });
+      const home = host(tree, 'Pressable').filter(n => n.props.testID === 'home-doors');
+      assert.equal(home.length, 1, `${where}: expected one Home link`);
+      assert.equal(textOf(home[0]), copy['home.label'], `${where}: Home label`);
+      assert.equal(home[0].props.accessibilityLabel, copy['home.a11y'], `${where}: spoken label`);
+      assert.equal(home[0].props.accessibilityRole, 'link');
+      calls = [];
+      await act(async () => home[0].props.onPress());
+      assert.deepEqual(calls, [['push', { pathname: '/door', params: { change: '1' } }]], where);
+      await act(async () => tree.unmount());
+    }
+  }
+});
+
+test('from the Mindset door, Home leads out to God\'s Word without Settings: door, journey, back on Today', async () => {
+  const mind = { ...base, door: 'mindset', journey: 'imagination-nights' } as const;
+  const today = await mount('today', mind);
+  calls = [];
+  await press(today, 'Home: back to the two doors');
+  assert.deepEqual(calls, [['push', { pathname: '/door', params: { change: '1' } }]]);
+  const door = await mount('door', mind, { change: '1' });
+  assert.match(strings(door), /Back/, 'the door screen opened from Home has a Back');
+  calls = [];
+  await press(door, 'With God\'s Word');
+  assert.equal(store().door, 'mindset', 'the door is not switched until a journey behind it starts');
+  assert.deepEqual(calls, [['push', { pathname: '/journeys', params: { door: 'faith', change: '1' } }]]);
+  calls = [];
+  const picker = await mount('journeys', mind, { door: 'faith', change: '1' });
+  await press(picker, 'Psalm Nights');
+  await press(picker, 'Start Psalm Nights');
+  assert.equal(store().door, 'faith'); assert.equal(store().journey, 'psalm-nights');
+  assert.deepEqual(calls, [['dismissTo', '/today']]);
+});
+
+test('the two doors read "With God\'s Word" and "With meditation & creating your reality" (her pick 29 Nov 2026), in every language', async () => {
+  const tree = await mount('door', { ...base, door: null, age: null, journey: undefined });
+  const titles = host(tree, 'Text').map(textOf);
+  assert.ok(titles.includes('With God\'s Word'), titles.join(' | '));
+  assert.ok(titles.includes('With meditation & creating your reality'), titles.join(' | '));
+  assert.doesNotMatch(strings(tree), /imagination/i);
+  const meditation: Record<string, RegExp> = { es: /meditación.*realidad/, ko: /명상.*현실/, 'zh-Hans': /冥想.*现实/, 'zh-Hant': /冥想.*現實/ };
+  for (const [language, word] of Object.entries(meditation)) {
+    const copy = require(`../src/i18n/${language}.json`) as Record<string, string>;
+    assert.match(copy['door.mindset.title'], word, language);
+    assert.match(copy['door.mindset.detail'], /meditaci|명상|冥想/i, `${language} detail`);
+  }
 });
 
 test('tabs follow the door and the age (expo-router Tabs, hidden with href null)', async () => {
@@ -623,7 +679,8 @@ test('More: every row opens a real screen on both doors, in English and Spanish,
     const more = await mount('more', value);
     const shown = strings(more);
     assert.doesNotMatch(shown, /(?<![\p{L}])(?:soon|coming soon|pronto|pr[oó]ximamente)(?![\p{L}])/iu, shown);
-    const buttons = host(more, 'Pressable');
+    // Home (tested on its own above) opens the door screen; the rows below it are More's own.
+    const buttons = host(more, 'Pressable').filter(n => n.props.testID !== 'home-doors');
     assert.deepEqual(buttons.map(textOf).map(s => s.replace(/\s*›$/, '')), rows.map(key => copy[key]), JSON.stringify(value));
     for (const button of buttons) {
       calls = [];
@@ -724,7 +781,7 @@ async function faithWalk(language: 'en' | 'es', age: 'child' | 'teen' | 'adult')
   const out: Array<[string, string]> = [];
   // The front door names both doors. Canonical verses are covered by the exact-source tests:
   // the KJV uses “manifest” in John 3:21 and it must remain in the displayed verse.
-  for (const [name, value, params] of pages) out.push([`${name} ${language} ${age}`, texts(await mount(name, value, params), false).join(' | ').replace(/With mindset & imagination|Con mente e imaginación/g, '')]);
+  for (const [name, value, params] of pages) out.push([`${name} ${language} ${age}`, texts(await mount(name, value, params), false).join(' | ').replace(/With meditation & creating your reality|Con meditación y creando tu realidad/g, '')]);
   return out;
 }
 
