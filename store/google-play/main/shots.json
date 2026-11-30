@@ -7,6 +7,8 @@
       "locale": "en-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/listen/c10885fa4115a5242d8168a181befd093cc41b1576fe515f9665ba2e556b00df",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/listen/c10885fa4115a5242d8168a181befd093cc41b1576fe515f9665ba2e556b00df",
+      "framedAt": null,
+      "cut": [],
       "caption": "Fall asleep to the Psalms",
       "sub": "Whispered, word for word from the King James Bible",
       "errors": [],
@@ -20,30 +22,34 @@
       "locale": "en-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "framedAt": 105,
+      "cut": [],
       "caption": "Bring what keeps you up at night",
       "sub": "Bible chat answers with Scripture, day or night. Every answer is marked AI.",
       "errors": [],
-      "text": "Home\nChat\nAI · VERSES FROM KJV\n+ New chat\nI can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?\nAI · NOT A PASTOR OR A PERSON\nRacing thoughts in the dark have kept many a good person awake, and the weight of tomorrow can feel heavy before the sun even rises. The apostle Paul told the church not to be anxious about anything, but to bring every need to God with thanksgiving (Philippians 4:6). God is not surprised by tomorrow's bills, and He holds every hour that is coming. When the mind refuses to quiet down, ask your church family to join you in prayer for peace of mind. Lord, quiet these racing thoughts and let Your peace guard this mind tonight.\nPHILIPPIANS 4:6 · KJV\nBe careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.\nReport this answer\n4 of 5 messages left today\n↑\n",
-      "onScreen": "I can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?\nAI · not a pastor or a person\nRacing thoughts in the dark have kept many a good person awake, and the weight of tomorrow can feel heavy before the sun even rises. The apostle Paul told the church not to be anxious about anything, but to bring every need to God with thanksgiving (Philippians 4:6). God is not surprised by tomorrow's bills, and He holds every hour that is coming. When the mind refuses to quiet down, ask your church family to join you in prayer for peace of mind. Lord, quiet these racing thoughts and let Your peace guard this mind tonight.\nPhilippians 4:6 · KJV\nBe careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.\nReport this answer\n4 of 5 messages left today\n↑\nToday\nChat\nBible\nNights\nMore",
+      "text": "Home\nChat\nAI · VERSES FROM KJV\n+ New chat\nI can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?\nAI · NOT A PASTOR OR A PERSON\nThe clock ticking in the dark is no match for the sovereignty of God. You are trying to solve things that have not happened yet, but the peace of God is meant to anchor you right now. Philippians 4:6-7 shows that your specific petitions are welcome before the throne, and in return, He provides a calm that guards your spirit. You do not have to carry the ledger of your life by yourself tonight. When the thoughts start running, pick one bill or one deadline and talk to God about it specifically, then ask a deacon or a mother in your congregation to pray with you about that one detail during the week. Lord, still this restless spirit and grant us your perfect peace.\nPHILIPPIANS 4:6-7 · KJV\nBe careful for nothing; but in ev",
+      "onScreen": "I can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?\nAI · not a pastor or a person\nThe clock ticking in the dark is no match for the sovereignty of God. You are trying to solve things that have not happened yet, but the peace of God is meant to anchor you right now. Philippians 4:6-7 shows that your specific petitions are welcome before the throne, and in return, He provides a calm that guards your spirit. You do not have to carry the ledger of your life by yourself tonight. When the thoughts start running, pick one bill or one deadline and talk to God about it specifically, then ask a deacon or a mother in your congregation to pray with you about that one detail during the week. Lord, still this restless spirit and grant us your perfect peace.\nPhilippians 4:6-7 · KJV\nBe careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.\nToday\nChat\nBible\nNights\nMore",
       "question": "I can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?",
       "answer": {
         "kind": "answer",
         "ai": true,
-        "text": "Racing thoughts in the dark have kept many a good person awake, and the weight of tomorrow can feel heavy before the sun even rises. The apostle Paul told the church not to be anxious about anything, but to bring every need to God with thanksgiving (Philippians 4:6). God is not surprised by tomorrow's bills, and He holds every hour that is coming. When the mind refuses to quiet down, ask your church family to join you in prayer for peace of mind. Lord, quiet these racing thoughts and let Your peace guard this mind tonight.",
+        "text": "The clock ticking in the dark is no match for the sovereignty of God. You are trying to solve things that have not happened yet, but the peace of God is meant to anchor you right now. Philippians 4:6-7 shows that your specific petitions are welcome before the throne, and in return, He provides a calm that guards your spirit. You do not have to carry the ledger of your life by yourself tonight. When the thoughts start running, pick one bill or one deadline and talk to God about it specifically, then ask a deacon or a mother in your congregation to pray with you about that one detail during the week. Lord, still this restless spirit and grant us your perfect peace.",
         "scripture": [
           {
-            "ref": "Philippians 4:6",
+            "ref": "Philippians 4:6-7",
             "translation": "KJV",
-            "text": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.",
+            "text": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
             "book": "PHI",
             "chapter": 4,
-            "verse": 6
+            "verse": 6,
+            "endVerse": 7
           }
         ],
         "remaining": 4,
         "reminder": false,
         "limit": 5
-      }
+      },
+      "replayed": true
     },
     {
       "id": "main-en-US-03-morning",
@@ -51,6 +57,8 @@
       "locale": "en-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "framedAt": null,
+      "cut": [],
       "caption": "A word for every morning",
       "sub": "One verse, one line to say out loud, and a short prayer",
       "errors": [],
@@ -63,6 +71,8 @@
       "locale": "en-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/story",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/story",
+      "framedAt": 0,
+      "cut": [],
       "caption": "A new Bible story every day",
       "sub": "Say it back, call and response, the way church does",
       "errors": [],
@@ -75,6 +85,8 @@
       "locale": "en-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
+      "framedAt": 672,
+      "cut": [],
       "caption": "Bible stories told in a Black church voice",
       "sub": "Hush Harbor: read aloud, every verse King James",
       "errors": [],
@@ -87,6 +99,8 @@
       "locale": "en-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "framedAt": 7,
+      "cut": [],
       "caption": "The whole King James Bible, free",
       "sub": "Read every chapter. Hear most of them read aloud.",
       "errors": [],
@@ -99,6 +113,8 @@
       "locale": "en-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "framedAt": 0,
+      "cut": [],
       "caption": "For the days after a loss",
       "sub": "Verses and a few quiet words to say. Free.",
       "errors": [],
@@ -111,6 +127,8 @@
       "locale": "en-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today",
+      "framedAt": 0,
+      "cut": [],
       "caption": "No ads. No trial. Free stays free.",
       "sub": "The Bible, today’s story, a morning word and a chat every day, free",
       "errors": [],
@@ -123,6 +141,8 @@
       "locale": "es-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/listen/e2a7d1e8f455d757d48a35154b722d6cbf3a7a531446f386f420dd15f8fe5b51",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/listen/e2a7d1e8f455d757d48a35154b722d6cbf3a7a531446f386f420dd15f8fe5b51",
+      "framedAt": null,
+      "cut": [],
       "caption": "Duérmete con los Salmos",
       "sub": "Susurrados, palabra por palabra de la Reina-Valera 1909",
       "errors": [],
@@ -136,16 +156,18 @@
       "locale": "es-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "framedAt": 119,
+      "cut": [],
       "caption": "Trae lo que no te deja dormir",
       "sub": "El chat bíblico responde con la Escritura, de día o de noche. Cada respuesta va marcada como IA.",
       "errors": [],
-      "text": "Inicio\nChat\nIA · VERSÍCULOS DE LA REINA-VALERA 1909\n+ Chat nuevo\nNo puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?\nIA · NO ES UN PASTOR NI UNA PERSONA\nCuando el dinero no alcanza y el mañana asusta, el cuerpo responde con insomnio. La Escritura dice que no te afanes por el día de mañana, porque cada día tiene su propio afán (Mateo 6:34). Puedes hablar con tu pastor de confianza para buscar ayuda práctica con los gastos y la administración. Padre, dale paz a quien hoy no puede dormir y pon el pan en su mesa.\nMATEO 6:34 · RV1909\nAsí que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.\nFILIPENSES 4:6-7 · RV1909\nPor nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias. Y la paz de Dios, que sobrepuja todo entendimiento, gua",
-      "onScreen": "No puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?\nIA · no es un pastor ni una persona\nCuando el dinero no alcanza y el mañana asusta, el cuerpo responde con insomnio. La Escritura dice que no te afanes por el día de mañana, porque cada día tiene su propio afán (Mateo 6:34). Puedes hablar con tu pastor de confianza para buscar ayuda práctica con los gastos y la administración. Padre, dale paz a quien hoy no puede dormir y pon el pan en su mesa.\nMateo 6:34 · RV1909\nAsí que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.\nFilipenses 4:6-7 · RV1909\nPor nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias. Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús.\nHoy\nChat\nBiblia\nNoches\nMás",
+      "text": "Inicio\nChat\nIA · VERSÍCULOS DE LA REINA-VALERA 1909\n+ Chat nuevo\nNo puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?\nIA · NO ES UN PASTOR NI UNA PERSONA\nEl temor por los días que vendrán suele robar el descanso, pero la Escritura nos invita a confiar en el cuidado de Dios día a día (Mateo 6:34). Es humano sentir agobio cuando los números no cuadran o el futuro se ve incierto. Al exponer cada necesidad específica en oración, permites que la tranquilidad que supera cualquier lógica cuide tu mente (Filipenses 4:6-7). Si la angustia continúa, recuerda que el reposo es vital para encontrar soluciones con perspectiva. Te sugiero anotar tus preocupaciones para despejar la mente antes de acostarte y, si gustas, conversa con tu pastor sobre cómo organizar tus prioridades. Que el Señor otorgue un descanso profundo a tu espíritu y te regale un despertar ll",
+      "onScreen": "No puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?\nIA · no es un pastor ni una persona\nEl temor por los días que vendrán suele robar el descanso, pero la Escritura nos invita a confiar en el cuidado de Dios día a día (Mateo 6:34). Es humano sentir agobio cuando los números no cuadran o el futuro se ve incierto. Al exponer cada necesidad específica en oración, permites que la tranquilidad que supera cualquier lógica cuide tu mente (Filipenses 4:6-7). Si la angustia continúa, recuerda que el reposo es vital para encontrar soluciones con perspectiva. Te sugiero anotar tus preocupaciones para despejar la mente antes de acostarte y, si gustas, conversa con tu pastor sobre cómo organizar tus prioridades. Que el Señor otorgue un descanso profundo a tu espíritu y te regale un despertar lleno de confianza.\nMateo 6:34 · RV1909\nAsí que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.\nFilipenses 4:6-7 · RV1909\nHoy\nChat\nBiblia\nNoches\nMás",
       "question": "No puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?",
       "answer": {
         "kind": "answer",
         "ai": true,
-        "text": "Cuando el dinero no alcanza y el mañana asusta, el cuerpo responde con insomnio. La Escritura dice que no te afanes por el día de mañana, porque cada día tiene su propio afán (Mateo 6:34). Puedes hablar con tu pastor de confianza para buscar ayuda práctica con los gastos y la administración. Padre, dale paz a quien hoy no puede dormir y pon el pan en su mesa.",
+        "text": "El temor por los días que vendrán suele robar el descanso, pero la Escritura nos invita a confiar en el cuidado de Dios día a día (Mateo 6:34). Es humano sentir agobio cuando los números no cuadran o el futuro se ve incierto. Al exponer cada necesidad específica en oración, permites que la tranquilidad que supera cualquier lógica cuide tu mente (Filipenses 4:6-7). Si la angustia continúa, recuerda que el reposo es vital para encontrar soluciones con perspectiva. Te sugiero anotar tus preocupaciones para despejar la mente antes de acostarte y, si gustas, conversa con tu pastor sobre cómo organizar tus prioridades. Que el Señor otorgue un descanso profundo a tu espíritu y te regale un despertar lleno de confianza.",
         "scripture": [
           {
             "ref": "Mateo 6:34",
@@ -168,7 +190,8 @@
         "remaining": 4,
         "reminder": false,
         "limit": 5
-      }
+      },
+      "replayed": true
     },
     {
       "id": "main-es-US-03-morning",
@@ -176,6 +199,8 @@
       "locale": "es-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "framedAt": null,
+      "cut": [],
       "caption": "Una palabra para cada mañana",
       "sub": "Un versículo, una frase para decir en voz alta y una oración corta",
       "errors": [],
@@ -188,6 +213,8 @@
       "locale": "es-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/story",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/story",
+      "framedAt": 15,
+      "cut": [],
       "caption": "Una historia bíblica nueva cada día",
       "sub": "Dilo conmigo: llamada y respuesta, como en la iglesia",
       "errors": [],
@@ -200,6 +227,8 @@
       "locale": "es-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/nights",
+      "framedAt": 0,
+      "cut": [],
       "caption": "Historias de la Biblia, en español",
       "sub": "Mi Refugio: leídas en voz alta",
       "errors": [],
@@ -212,6 +241,8 @@
       "locale": "es-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "framedAt": 7,
+      "cut": [],
       "caption": "Toda la Reina-Valera 1909, gratis",
       "sub": "Cada capítulo, palabra por palabra",
       "errors": [],
@@ -224,6 +255,8 @@
       "locale": "es-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "framedAt": 0,
+      "cut": [],
       "caption": "Para los días después de una pérdida",
       "sub": "Versículos y unas palabras tranquilas para decir. Gratis.",
       "errors": [],
@@ -236,6 +269,8 @@
       "locale": "es-US",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today",
+      "framedAt": 0,
+      "cut": [],
       "caption": "Sin anuncios. Sin prueba.",
       "sub": "Lo gratis sigue gratis: la Biblia, la historia de hoy y un chat cada día",
       "errors": [],
@@ -248,6 +283,8 @@
       "locale": "ko-KR",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "framedAt": null,
+      "cut": [],
       "caption": "새벽마다 말씀 한 구절과 기도",
       "sub": "40일 새벽기도 · 개역한글 성경",
       "errors": [],
@@ -260,30 +297,34 @@
       "locale": "ko-KR",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "framedAt": 112,
+      "cut": [],
       "caption": "잠 못 드는 밤, 마음을 털어놓으세요",
       "sub": "말씀으로 답하는 성경 대화 · 모든 답변에 AI 표시",
       "errors": [],
-      "text": "홈\n대화\nAI 답변\n+ 새 대화\n걱정 때문에 잠이 안 와요. 성경은 염려에 대해 뭐라고 하나요?\nAI · 목사님이나 사람이 아니에요\n밤에 찾아오는 걱정은 마음의 짐을 더 무겁게 만듭니다. 성경은 마음의 근심이 있을 때 그것을 혼자 품지 말고 하나님께 아뢰라고 말합니다 (빌립보서 4:6). 숨기고 싶었던 불안까지 그대로 꺼내어 기도로 바꾸어 보십시오. 하나님은 밤의 깊은 곳에서도 우리의 속마음을 들으십니다. 주님, 잠 못 드는 이 밤에 우리의 마음에 평안을 더하여 주옵소서.\n빌립보서 4:6\n아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
-      "onScreen": "홈\n대화\nAI 답변\n+ 새 대화\n걱정 때문에 잠이 안 와요. 성경은 염려에 대해 뭐라고 하나요?\nAI · 목사님이나 사람이 아니에요\n밤에 찾아오는 걱정은 마음의 짐을 더 무겁게 만듭니다. 성경은 마음의 근심이 있을 때 그것을 혼자 품지 말고 하나님께 아뢰라고 말합니다 (빌립보서 4:6). 숨기고 싶었던 불안까지 그대로 꺼내어 기도로 바꾸어 보십시오. 하나님은 밤의 깊은 곳에서도 우리의 속마음을 들으십니다. 주님, 잠 못 드는 이 밤에 우리의 마음에 평안을 더하여 주옵소서.\n빌립보서 4:6\n아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
+      "text": "홈\n대화\nAI 답변\n+ 새 대화\n걱정 때문에 잠이 안 와요. 성경은 염려에 대해 뭐라고 하나요?\nAI · 목사님이나 사람이 아니에요\n걱정으로 밤을 지새우는 마음이 얼마나 지칠지 짐작이 갑니다. 성경은 근심에 매이지 말고 기도로 하나님과 대화하라고 말씀합니다. 빌립보서 4장 6절과 7절은 모든 염려를 아뢰고 감사함으로 구하면, 이해할 수 없는 하나님의 평안이 당신의 생각과 마음을 보호할 것이라고 가르쳐 줍니다. 지금 당장 해결되지 않는 문제라도 주님께 그저 정직하게 말씀드려 보세요. 하나님께서 당신의 밤을 평안으로 감싸주시고 지친 몸과 마음을 쉬게 하시기를 기도합니다.\n빌립보서 4:6-7\n아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
+      "onScreen": "걱정 때문에 잠이 안 와요. 성경은 염려에 대해 뭐라고 하나요?\nAI · 목사님이나 사람이 아니에요\n걱정으로 밤을 지새우는 마음이 얼마나 지칠지 짐작이 갑니다. 성경은 근심에 매이지 말고 기도로 하나님과 대화하라고 말씀합니다. 빌립보서 4장 6절과 7절은 모든 염려를 아뢰고 감사함으로 구하면, 이해할 수 없는 하나님의 평안이 당신의 생각과 마음을 보호할 것이라고 가르쳐 줍니다. 지금 당장 해결되지 않는 문제라도 주님께 그저 정직하게 말씀드려 보세요. 하나님께서 당신의 밤을 평안으로 감싸주시고 지친 몸과 마음을 쉬게 하시기를 기도합니다.\n빌립보서 4:6-7\n아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
       "question": "걱정 때문에 잠이 안 와요. 성경은 염려에 대해 뭐라고 하나요?",
       "answer": {
         "kind": "answer",
         "ai": true,
-        "text": "밤에 찾아오는 걱정은 마음의 짐을 더 무겁게 만듭니다. 성경은 마음의 근심이 있을 때 그것을 혼자 품지 말고 하나님께 아뢰라고 말합니다 (빌립보서 4:6). 숨기고 싶었던 불안까지 그대로 꺼내어 기도로 바꾸어 보십시오. 하나님은 밤의 깊은 곳에서도 우리의 속마음을 들으십니다. 주님, 잠 못 드는 이 밤에 우리의 마음에 평안을 더하여 주옵소서.",
+        "text": "걱정으로 밤을 지새우는 마음이 얼마나 지칠지 짐작이 갑니다. 성경은 근심에 매이지 말고 기도로 하나님과 대화하라고 말씀합니다. 빌립보서 4장 6절과 7절은 모든 염려를 아뢰고 감사함으로 구하면, 이해할 수 없는 하나님의 평안이 당신의 생각과 마음을 보호할 것이라고 가르쳐 줍니다. 지금 당장 해결되지 않는 문제라도 주님께 그저 정직하게 말씀드려 보세요. 하나님께서 당신의 밤을 평안으로 감싸주시고 지친 몸과 마음을 쉬게 하시기를 기도합니다.",
         "scripture": [
           {
-            "ref": "빌립보서 4:6",
+            "ref": "빌립보서 4:6-7",
             "translation": "KRV",
-            "text": "아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라",
+            "text": "아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라",
             "book": "PHI",
             "chapter": 4,
-            "verse": 6
+            "verse": 6,
+            "endVerse": 7
           }
         ],
         "remaining": 4,
         "reminder": false,
         "limit": 5
-      }
+      },
+      "replayed": true
     },
     {
       "id": "main-ko-KR-03-bible",
@@ -291,6 +332,8 @@
       "locale": "ko-KR",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "framedAt": 0,
+      "cut": [],
       "caption": "개역한글 성경 전체를 무료로",
       "sub": "모든 장을 한 구절 한 구절 그대로",
       "errors": [],
@@ -303,16 +346,18 @@
       "locale": "ko-KR",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "framedAt": 15,
+      "cut": [],
       "caption": "새벽기도, 어디서 시작할지 물어보세요",
       "sub": "성경 대화가 말씀으로 답해요 · 모든 답변에 AI 표시",
       "errors": [],
-      "text": "홈\n대화\nAI 답변\n+ 새 대화\n새벽기도를 시작하고 싶어요. 어떤 말씀으로 시작하면 좋을까요?\nAI · 목사님이나 사람이 아니에요\n이른 아침에 조용히 하루를 여는 일은 참 귀한 결심입니다. 시편 5편 3절은 아침에 주의 음성을 듣고 주께 간구하며 바라보겠다고 고백합니다. 먼저 성경 한 구절을 조용히 읽고 그 말씀대로 살아갈 힘을 달라고 하나님께 기도해 보십시오. 담임 목사님께 여쭈어 보면 새벽마다 읽기 좋은 본문을 더 자세히 안내해 주실 것입니다. 하나님 아버지, 오늘 아침에도 주님을 찾는 마음을 붙들어 주시고 하루를 온전히 인도하여 주옵소서.\n시편 5:3\n여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
-      "onScreen": "대화\nAI 답변\n+ 새 대화\n새벽기도를 시작하고 싶어요. 어떤 말씀으로 시작하면 좋을까요?\nAI · 목사님이나 사람이 아니에요\n이른 아침에 조용히 하루를 여는 일은 참 귀한 결심입니다. 시편 5편 3절은 아침에 주의 음성을 듣고 주께 간구하며 바라보겠다고 고백합니다. 먼저 성경 한 구절을 조용히 읽고 그 말씀대로 살아갈 힘을 달라고 하나님께 기도해 보십시오. 담임 목사님께 여쭈어 보면 새벽마다 읽기 좋은 본문을 더 자세히 안내해 주실 것입니다. 하나님 아버지, 오늘 아침에도 주님을 찾는 마음을 붙들어 주시고 하루를 온전히 인도하여 주옵소서.\n시편 5:3\n여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
+      "text": "홈\n대화\nAI 답변\n+ 새 대화\n새벽기도를 시작하고 싶어요. 어떤 말씀으로 시작하면 좋을까요?\nAI · 목사님이나 사람이 아니에요\n새벽의 고요함 속에서 주님을 마주하는 시간은 영혼의 큰 위로가 됩니다. 시편 5편을 보면 다윗이 아침마다 자신의 상황을 주님께 맡기고 도움을 구하며 하루를 열었던 것을 알 수 있습니다. 익숙한 시편 구절을 하나 정해 매일 그 의미를 되새기며 기도를 이어가 보세요. 당신이 주님께 드리는 아침의 고백마다 하늘의 평안이 가득하기를 바랍니다.\n시편 5:3\n여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
+      "onScreen": "홈\n대화\nAI 답변\n+ 새 대화\n새벽기도를 시작하고 싶어요. 어떤 말씀으로 시작하면 좋을까요?\nAI · 목사님이나 사람이 아니에요\n새벽의 고요함 속에서 주님을 마주하는 시간은 영혼의 큰 위로가 됩니다. 시편 5편을 보면 다윗이 아침마다 자신의 상황을 주님께 맡기고 도움을 구하며 하루를 열었던 것을 알 수 있습니다. 익숙한 시편 구절을 하나 정해 매일 그 의미를 되새기며 기도를 이어가 보세요. 당신이 주님께 드리는 아침의 고백마다 하늘의 평안이 가득하기를 바랍니다.\n시편 5:3\n여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다\n개역한글판 (대한성서공회 번역, 1961)\n이 답 신고하기\n오늘 5개 중 4개 남음\n↑\n오늘\n대화\n성경\n밤\n더 보기",
       "question": "새벽기도를 시작하고 싶어요. 어떤 말씀으로 시작하면 좋을까요?",
       "answer": {
         "kind": "answer",
         "ai": true,
-        "text": "이른 아침에 조용히 하루를 여는 일은 참 귀한 결심입니다. 시편 5편 3절은 아침에 주의 음성을 듣고 주께 간구하며 바라보겠다고 고백합니다. 먼저 성경 한 구절을 조용히 읽고 그 말씀대로 살아갈 힘을 달라고 하나님께 기도해 보십시오. 담임 목사님께 여쭈어 보면 새벽마다 읽기 좋은 본문을 더 자세히 안내해 주실 것입니다. 하나님 아버지, 오늘 아침에도 주님을 찾는 마음을 붙들어 주시고 하루를 온전히 인도하여 주옵소서.",
+        "text": "새벽의 고요함 속에서 주님을 마주하는 시간은 영혼의 큰 위로가 됩니다. 시편 5편을 보면 다윗이 아침마다 자신의 상황을 주님께 맡기고 도움을 구하며 하루를 열었던 것을 알 수 있습니다. 익숙한 시편 구절을 하나 정해 매일 그 의미를 되새기며 기도를 이어가 보세요. 당신이 주님께 드리는 아침의 고백마다 하늘의 평안이 가득하기를 바랍니다.",
         "scripture": [
           {
             "ref": "시편 5:3",
@@ -326,7 +371,8 @@
         "remaining": 4,
         "reminder": false,
         "limit": 5
-      }
+      },
+      "replayed": true
     },
     {
       "id": "main-ko-KR-05-sleep",
@@ -334,6 +380,8 @@
       "locale": "ko-KR",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
+      "framedAt": 191,
+      "cut": [],
       "caption": "평안히 눕고 잠드는 밤",
       "sub": "시편 4편 · 잠들기 전에 읽는 말씀",
       "errors": [],
@@ -346,6 +394,8 @@
       "locale": "ko-KR",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "framedAt": 0,
+      "cut": [],
       "caption": "사랑하는 사람을 잃은 날들에",
       "sub": "말씀과 조용히 드릴 몇 마디 · 무료",
       "errors": [],
@@ -358,8 +408,10 @@
       "locale": "ko-KR",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "framedAt": 17,
+      "cut": [],
       "caption": "삶의 계절마다 읽기 계획",
-      "sub": "7일 계획은 무료, 더 긴 계획은 플랜으로",
+      "sub": "7일 계획은 무료, 더 긴 계획은 구독으로",
       "errors": [],
       "text": "뒤로\n읽기 계획\n7일\n쉼의 한 주\n7일 중 0일 읽음\n용기의 한 주\n7일 중 0일 읽음\n긍휼의 한 주\n7일 중 0일 읽음\n더 긴 계획\n시편과 함께하는 30일 밤\n매일 밤 잠들기 전 시편 한 편, 잠이 오지 않을 때 사람들이 드리는 기도들.\n플랜과 함께 ›\n잠언과 함께하는 한 달\n31일 동안 하루에 한 장. 평범한 선택을 위한 짧은 말씀.\n플랜과 함께 ›\n마가복음과 요한복음, 하루 한 장\n마가는 빠르게 전하고 요한은 천천히 머뭅니다. 예수님과 함께하는 37일.\n플랜과 함께 ›\n마음이 무거울 때\n힘든 시기를 위한 30일: 애가, 욥, 룻, 로뎀나무 아래의 엘리야, 그리고 그들을 붙들어 준 약속들.\n플랜과 함께 ›",
       "onScreen": "뒤로\n읽기 계획\n7일\n쉼의 한 주\n7일 중 0일 읽음\n용기의 한 주\n7일 중 0일 읽음\n긍휼의 한 주\n7일 중 0일 읽음\n더 긴 계획\n시편과 함께하는 30일 밤\n매일 밤 잠들기 전 시편 한 편, 잠이 오지 않을 때 사람들이 드리는 기도들.\n플랜과 함께 ›\n잠언과 함께하는 한 달\n31일 동안 하루에 한 장. 평범한 선택을 위한 짧은 말씀.\n플랜과 함께 ›\n마가복음과 요한복음, 하루 한 장\n마가는 빠르게 전하고 요한은 천천히 머뭅니다. 예수님과 함께하는 37일.\n플랜과 함께 ›"
@@ -368,13 +420,15 @@
       "id": "main-ko-KR-08-free",
       "play": "main",
       "locale": "ko-KR",
-      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
-      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=ISA&chapter=55",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=ISA&chapter=55",
+      "framedAt": 66,
+      "cut": [],
       "caption": "광고 없음. 체험판 없음. 무료는 계속 무료.",
       "sub": "성경, 새벽 말씀, 매일의 대화가 무료예요",
       "errors": [],
-      "text": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n마태복음 6\n책과 장\n검색\n저장하고 표시한 구절\n1  사람에게 보이려고 그들 앞에서 너희 의를 행치 않도록 주의하라 그렇지 아니하면 하늘에 계신 너희 아버지께 상을 얻지 못하느니라\n2  그러므로 구제할 때에 외식하는 자가 사람에게 영광을 얻으려고 회당과 거리에서 하는 것 같이 너희 앞에 나팔을 불지 말라 진실로 너희에게 이르노니 저희는 자기 상을 이미 받았느니라\n3  너는 구제할 때에 오른손의 하는 것을 왼손이 모르게 하여\n4  네 구제함이 은밀하게 하라 은밀한 중에 보시는 너의 아버지가 갚으시리라\n5  또 너희가 기도할 때에 외식하는 자와 같이 되지 말라 저희는 사람에게 보이려고 회당과 큰 거리 어귀에 서서 기도하기를 좋아하느니라 내가 진실로 너희에게 이르노니 저희는 자기 상을 이미 받았느니라\n6  너는 기도할 때에 네 골방에 들어가 문을 닫고 은밀한 중에 계신 네 아버지께 기도하라 은밀한 중에 보시는 네 아버지께서 갚으시리라\n7  또 기도할 때에 이방인과 같이 중언부언하지 말라 저희는 말을 많이 하여야 들으실줄 생각하느니라\n8  그러므로 저희를 본받지 말라 구하기 전에 너희에게 있어야 할 것을 하나님 너희 아버지께서 아시느니라\n9  그러므로 너희는 이렇게 기도하라 하늘에 계신 우리 아버지여 이름이 거룩히 여김을 받으시오며\n10  나라이 임하옵시며 뜻이 하늘에서 이룬 것 같이 땅에서도 이루어지이다\n11  오늘날 우리에게 일용할 양식을 주옵시고\n12  우리가 우리에게 죄 지은 자를 사하여 준것 같이 우리 죄를 사하여 주옵시고\n13  우리를 시험에 들게 하지 마옵시고 다만 악에서 구하옵소서 (나라와 권세와 영광이 아버지께 영원히 있사옵나이다 아멘)\n14  너희가 사람의 과실을 용서하면 너희 천부께서도 너희 과실을 용서하시려니와\n15 ",
-      "onScreen": "너희 중에 누가 염려함으로 그 키를 한 자나 더할 수 있느냐\n28\n또 너희가 어찌 의복을 위하여 염려하느냐 들의 백합화가 어떻게 자라는가 생각하여 보라 수고도 아니하고 길쌈도 아니하느니라\n29\n그러나 내가 너희에게 말하노니 솔로몬의 모든 영광으로도 입은 것이 이 꽃 하나만 같지 못하였느니라\n30\n오늘 있다가 내일 아궁이에 던지우는 들풀도 하나님이 이렇게 입히시거든 하물며 너희일까보냐 믿음이 적은 자들아\n31\n그러므로 염려하여 이르기를 무엇을 먹을까 무엇을 마실까 무엇을 입을까 하지 말라\n32\n이는 다 이방인들이 구하는 것이라 너희 천부께서 이 모든 것이 너희에게 있어야 할 줄을 아시느니라\n33\n너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라\n34\n그러므로 내일 일을 위하여 염려하지 말라 내일 일은 내일 염려할 것이요 한 날 괴로움은 그 날에 족하니라\n이전 장\n다음 장"
+      "text": "←  뒤로\n개역한글판 (대한성서공회 번역, 1961)\n이사야 55\n책과 장\n검색\n저장하고 표시한 구절\n1  너희 목마른 자들아 물로 나아오라 돈 없는 자도 오라 너희는 와서 사 먹되 돈 없이, 값 없이 와서 포도주와 젖을 사라\n2  너희가 어찌하여 양식 아닌 것을 위하여 은을 달아 주며 배부르게 못할 것을 위하여 수고하느냐 나를 청종하라 그리하면 너희가 좋은 것을 먹을 것이며 너희 마음이 기름진 것으로 즐거움을 얻으리라\n3  너희는 귀를 기울이고 내게 나아와 들으라 그리하면 너희 영혼이 살리라 내가 너희에게 영원한 언약을 세우리니 곧 다윗에게 허락한 확실한 은혜니라\n4  내가 그를 만민에게 증거로 세웠고 만민의 인도자와 명령자를 삼았었나니\n5  네가 알지 못하는 나라를 부를 것이며 너를 알지 못하는 나라가 네게 달려올 것은 나 여호와 네 하나님 곧 이스라엘의 거룩한 자를 인함이니라 내가 너를 영화롭게 하였느니라\n6  너희는 여호와를 만날만한 때에 찾으라 가까이 계실 때에 그를 부르라\n7  악인은 그 길을, 불의한 자는 그 생각을 버리고 여호와께로 돌아오라 그리하면 그가 긍휼히 여기시리라 우리 하나님께로 나아오라 그가 널리 용서하시리라\n8  여호와의 말씀에 내 생각은 너희 생각과 다르며 내 길은 너희 길과 달라서\n9  하늘이 땅보다 높음 같이 내 길은 너희 길보다 높으며 내 생각은 너희 생각보다 높으니라\n10  비와 눈이 하늘에서 내려서는 다시 그리로 가지 않고 토지를 적시어서 싹이 나게 하며 열매가 맺게 하여 파종하는 자에게 종자를 주며 먹는 자에게 양식을 줌과 같이\n11  내 입에서 나가는 말도 헛되이 내게로 돌아오지 아니하고 나의 뜻을 이루며 나의 명하여 보낸 일에 형통하리라\n12  너희는 기쁨으로 나아가며 평안히 인도함을 받을 것이요 산들과 작은 산들이 너희 앞에서 노래를 발하고",
+      "onScreen": "개역한글판 (대한성서공회 번역, 1961)\n이사야 55\n책과 장\n검색\n저장하고 표시한 구절\n1\n너희 목마른 자들아 물로 나아오라 돈 없는 자도 오라 너희는 와서 사 먹되 돈 없이, 값 없이 와서 포도주와 젖을 사라\n2\n너희가 어찌하여 양식 아닌 것을 위하여 은을 달아 주며 배부르게 못할 것을 위하여 수고하느냐 나를 청종하라 그리하면 너희가 좋은 것을 먹을 것이며 너희 마음이 기름진 것으로 즐거움을 얻으리라\n3\n너희는 귀를 기울이고 내게 나아와 들으라 그리하면 너희 영혼이 살리라 내가 너희에게 영원한 언약을 세우리니 곧 다윗에게 허락한 확실한 은혜니라\n4\n내가 그를 만민에게 증거로 세웠고 만민의 인도자와 명령자를 삼았었나니\n5\n네가 알지 못하는 나라를 부를 것이며 너를 알지 못하는 나라가 네게 달려올 것은 나 여호와 네 하나님 곧 이스라엘의 거룩한 자를 인함이니라 내가 너를 영화롭게 하였느니라\n6\n너희는 여호와를 만날만한 때에 찾으라 가까이 계실 때에 그를 부르라"
     },
     {
       "id": "main-zh-CN-01-bible",
@@ -382,6 +436,8 @@
       "locale": "zh-CN",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "framedAt": null,
+      "cut": [],
       "caption": "整本和合本圣经，免费读",
       "sub": "诗篇 23 篇 · 每一章逐字呈现",
       "errors": [],
@@ -394,31 +450,34 @@
       "locale": "zh-CN",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "framedAt": 62,
+      "cut": [],
       "caption": "睡不着的夜里，说出心里的话",
       "sub": "圣经聊天用经文回答 · 每个回答都标有 AI",
       "errors": [],
-      "text": "首页\n聊天\nAI 回答\n+ 新聊天\n我因为担心钱和明天的事睡不着。圣经怎么说忧虑？\nAI · 不是牧师，也不是真人\n明天的忧虑不用今天来背，因为每一天都有够用的重担。天空的飞鸟不种也不收，天父尚且养活它们，更何况是有价值的你呢（马太福音6:26-34）。把那些还没有发生的事情交在上帝手里，不要让明天的风浪吹灭今天的平静。主啊，求你平静我们心里的风浪，赐下安稳的睡眠。请把你的忧虑告诉你的牧者，让他带你一起在祷告中卸下重担。\n马太福音 6:26-31\n你们看那天上的飞鸟、也不种、也不收、也不积蓄在仓里、你们的天父尚且养活他．你们不比飞鸟贵重得多么。 你们那一个能用思虑、使寿数多加一刻呢。 何必为衣裳忧虑呢．你想野地里的百合花、怎么长起来、他也不劳苦、也不纺线． 然而我告诉你们、就是所罗门极荣华的时候、他所穿戴的、还不如这花一朵呢。 你们这小信的人哪、野地里的草、今天还在、明天就丢在炉里、　神还给他这样的妆饰、何况你们呢。 所以不要忧虑、说、吃甚么、喝甚么、穿甚么。\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
-      "onScreen": "我因为担心钱和明天的事睡不着。圣经怎么说忧虑？\nAI · 不是牧师，也不是真人\n明天的忧虑不用今天来背，因为每一天都有够用的重担。天空的飞鸟不种也不收，天父尚且养活它们，更何况是有价值的你呢（马太福音6:26-34）。把那些还没有发生的事情交在上帝手里，不要让明天的风浪吹灭今天的平静。主啊，求你平静我们心里的风浪，赐下安稳的睡眠。请把你的忧虑告诉你的牧者，让他带你一起在祷告中卸下重担。\n马太福音 6:26-31\n你们看那天上的飞鸟、也不种、也不收、也不积蓄在仓里、你们的天父尚且养活他．你们不比飞鸟贵重得多么。 你们那一个能用思虑、使寿数多加一刻呢。 何必为衣裳忧虑呢．你想野地里的百合花、怎么长起来、他也不劳苦、也不纺线． 然而我告诉你们、就是所罗门极荣华的时候、他所穿戴的、还不如这花一朵呢。 你们这小信的人哪、野地里的草、今天还在、明天就丢在炉里、　神还给他这样的妆饰、何况你们呢。 所以不要忧虑、说、吃甚么、喝甚么、穿甚么。\n和合本（1919年版，公有领域）\n举报这个回答\n今天\n聊天\n圣经\n夜晚\n更多",
+      "text": "首页\n聊天\nAI 回答\n+ 新聊天\n我因为担心钱和明天的事睡不着。圣经怎么说忧虑？\nAI · 不是牧师，也不是真人\n当你感到忧虑时，请记得上帝比明天更强大。在腓立比书 4:6-7 中，圣经建议我们不要为任何事忧虑，而是将一切需要带到上帝面前，用祷告和感谢来祈求。这样做并不能立刻解决财务问题，但能让你的心得到真正的宁静。无论明天发生什么，这份安静都是你可以支取的。天父，请将你的平安赐给这颗不安的心，让它在今夜找到安息。\n腓立比书 4:6-7\n应当一无挂虑、只要凡事借着祷告、祈求、和感谢、将你们所要的告诉　神。 神所赐出人意外的平安、必在基督耶稣里、保守你们的心怀意念。\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
+      "onScreen": "聊天\nAI 回答\n+ 新聊天\n我因为担心钱和明天的事睡不着。圣经怎么说忧虑？\nAI · 不是牧师，也不是真人\n当你感到忧虑时，请记得上帝比明天更强大。在腓立比书 4:6-7 中，圣经建议我们不要为任何事忧虑，而是将一切需要带到上帝面前，用祷告和感谢来祈求。这样做并不能立刻解决财务问题，但能让你的心得到真正的宁静。无论明天发生什么，这份安静都是你可以支取的。天父，请将你的平安赐给这颗不安的心，让它在今夜找到安息。\n腓立比书 4:6-7\n应当一无挂虑、只要凡事借着祷告、祈求、和感谢、将你们所要的告诉　神。 神所赐出人意外的平安、必在基督耶稣里、保守你们的心怀意念。\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
       "question": "我因为担心钱和明天的事睡不着。圣经怎么说忧虑？",
       "answer": {
         "kind": "answer",
         "ai": true,
-        "text": "明天的忧虑不用今天来背，因为每一天都有够用的重担。天空的飞鸟不种也不收，天父尚且养活它们，更何况是有价值的你呢（马太福音6:26-34）。把那些还没有发生的事情交在上帝手里，不要让明天的风浪吹灭今天的平静。主啊，求你平静我们心里的风浪，赐下安稳的睡眠。请把你的忧虑告诉你的牧者，让他带你一起在祷告中卸下重担。",
+        "text": "当你感到忧虑时，请记得上帝比明天更强大。在腓立比书 4:6-7 中，圣经建议我们不要为任何事忧虑，而是将一切需要带到上帝面前，用祷告和感谢来祈求。这样做并不能立刻解决财务问题，但能让你的心得到真正的宁静。无论明天发生什么，这份安静都是你可以支取的。天父，请将你的平安赐给这颗不安的心，让它在今夜找到安息。",
         "scripture": [
           {
-            "ref": "马太福音 6:26-31",
+            "ref": "腓立比书 4:6-7",
             "translation": "CUVS",
-            "text": "你们看那天上的飞鸟、也不种、也不收、也不积蓄在仓里、你们的天父尚且养活他．你们不比飞鸟贵重得多么。 你们那一个能用思虑、使寿数多加一刻呢。 何必为衣裳忧虑呢．你想野地里的百合花、怎么长起来、他也不劳苦、也不纺线． 然而我告诉你们、就是所罗门极荣华的时候、他所穿戴的、还不如这花一朵呢。 你们这小信的人哪、野地里的草、今天还在、明天就丢在炉里、　神还给他这样的妆饰、何况你们呢。 所以不要忧虑、说、吃甚么、喝甚么、穿甚么。",
-            "book": "MAT",
-            "chapter": 6,
-            "verse": 26,
-            "endVerse": 31
+            "text": "应当一无挂虑、只要凡事借着祷告、祈求、和感谢、将你们所要的告诉　神。 神所赐出人意外的平安、必在基督耶稣里、保守你们的心怀意念。",
+            "book": "PHI",
+            "chapter": 4,
+            "verse": 6,
+            "endVerse": 7
           }
         ],
         "remaining": 4,
         "reminder": false,
         "limit": 5
-      }
+      },
+      "replayed": true
     },
     {
       "id": "main-zh-CN-03-morning",
@@ -426,6 +485,8 @@
       "locale": "zh-CN",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "framedAt": null,
+      "cut": [],
       "caption": "每天早晨一节经文和一句祷告",
       "sub": "一节经文，一句说出口的话，一段简短的祷告",
       "errors": [],
@@ -438,30 +499,41 @@
       "locale": "zh-CN",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "framedAt": 110,
+      "cut": [],
       "caption": "想读圣经，不知从哪开始？",
       "sub": "问一问，圣经聊天用经文回答 · 每个回答都标有 AI",
       "errors": [],
-      "text": "首页\n聊天\nAI 回答\n+ 新聊天\n我想开始每天读圣经，应该从哪一卷开始？\nAI · 不是牧师，也不是真人\n从马太福音读起是一个很好的选择，因为这卷书直接带你走进耶稣在地上的生平和教导。圣经里的话语是灵里的食物，正如提摩太后书三章十六节所提醒的那样，全部写下来都是为了造就我们。你不必一下子读很多，每天抽出短短的几分钟安静默想就足够了。求神赐给你每日打开圣经的渴望，并在阅读中亲自对你的心说话。\n提摩太后书 3:16\n圣经都是　神所默示的、于教训、督责、使人归正、教导人学义、都是有益的．\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
-      "onScreen": "首页\n聊天\nAI 回答\n+ 新聊天\n我想开始每天读圣经，应该从哪一卷开始？\nAI · 不是牧师，也不是真人\n从马太福音读起是一个很好的选择，因为这卷书直接带你走进耶稣在地上的生平和教导。圣经里的话语是灵里的食物，正如提摩太后书三章十六节所提醒的那样，全部写下来都是为了造就我们。你不必一下子读很多，每天抽出短短的几分钟安静默想就足够了。求神赐给你每日打开圣经的渴望，并在阅读中亲自对你的心说话。\n提摩太后书 3:16\n圣经都是　神所默示的、于教训、督责、使人归正、教导人学义、都是有益的．\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
+      "text": "首页\n聊天\nAI 回答\n+ 新聊天\n我想开始每天读圣经，应该从哪一卷开始？\nAI · 不是牧师，也不是真人\n从马可福音开始是一个很好的选择，因为这卷书简洁明了地记述了耶稣的生平与教导。读的时候可以先从一小段开始，不必为了进度而赶时间。圣经不仅仅是为了增加知识，更是为了让你在生活中认识那位爱你、陪伴你的上帝。愿你在阅读每一章时，都能感受到上帝的话语是你生命中的亮光。\n马可福音 1:1\n神的儿子、耶稣基督福音的起头、\n和合本（1919年版，公有领域）\n诗篇 119:105\n你的话是我脚前的灯、是我路上的光。\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
+      "onScreen": "AI 回答\n我想开始每天读圣经，应该从哪一卷开始？\nAI · 不是牧师，也不是真人\n从马可福音开始是一个很好的选择，因为这卷书简洁明了地记述了耶稣的生平与教导。读的时候可以先从一小段开始，不必为了进度而赶时间。圣经不仅仅是为了增加知识，更是为了让你在生活中认识那位爱你、陪伴你的上帝。愿你在阅读每一章时，都能感受到上帝的话语是你生命中的亮光。\n马可福音 1:1\n神的儿子、耶稣基督福音的起头、\n和合本（1919年版，公有领域）\n诗篇 119:105\n你的话是我脚前的灯、是我路上的光。\n和合本（1919年版，公有领域）\n举报这个回答\n今天还剩 4 / 5 条消息\n↑\n今天\n聊天\n圣经\n夜晚\n更多",
       "question": "我想开始每天读圣经，应该从哪一卷开始？",
       "answer": {
         "kind": "answer",
         "ai": true,
-        "text": "从马太福音读起是一个很好的选择，因为这卷书直接带你走进耶稣在地上的生平和教导。圣经里的话语是灵里的食物，正如提摩太后书三章十六节所提醒的那样，全部写下来都是为了造就我们。你不必一下子读很多，每天抽出短短的几分钟安静默想就足够了。求神赐给你每日打开圣经的渴望，并在阅读中亲自对你的心说话。",
+        "text": "从马可福音开始是一个很好的选择，因为这卷书简洁明了地记述了耶稣的生平与教导。读的时候可以先从一小段开始，不必为了进度而赶时间。圣经不仅仅是为了增加知识，更是为了让你在生活中认识那位爱你、陪伴你的上帝。愿你在阅读每一章时，都能感受到上帝的话语是你生命中的亮光。",
         "scripture": [
           {
-            "ref": "提摩太后书 3:16",
+            "ref": "马可福音 1:1",
             "translation": "CUVS",
-            "text": "圣经都是　神所默示的、于教训、督责、使人归正、教导人学义、都是有益的．",
-            "book": "2TI",
-            "chapter": 3,
-            "verse": 16
+            "text": "神的儿子、耶稣基督福音的起头、",
+            "book": "MAR",
+            "chapter": 1,
+            "verse": 1
+          },
+          {
+            "ref": "诗篇 119:105",
+            "translation": "CUVS",
+            "text": "你的话是我脚前的灯、是我路上的光。",
+            "book": "PSA",
+            "chapter": 119,
+            "verse": 105
           }
         ],
         "remaining": 4,
         "reminder": false,
         "limit": 5
-      }
+      },
+      "replayed": true
     },
     {
       "id": "main-zh-CN-05-sleep",
@@ -469,6 +541,8 @@
       "locale": "zh-CN",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
+      "framedAt": 161,
+      "cut": [],
       "caption": "安然躺下，安然睡觉",
       "sub": "诗篇第 4 篇 · 睡前读的经文",
       "errors": [],
@@ -481,6 +555,8 @@
       "locale": "zh-CN",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "framedAt": 5,
+      "cut": [],
       "caption": "失去亲人的日子里",
       "sub": "经文和几句安静的话 · 免费",
       "errors": [],
@@ -493,8 +569,10 @@
       "locale": "zh-CN",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "framedAt": 18,
+      "cut": [],
       "caption": "每个季节都有读经计划",
-      "sub": "七天计划免费，更长的计划需要方案",
+      "sub": "七天计划免费，更长的计划需要订阅",
       "errors": [],
       "text": "返回\n读经计划\n七天\n安息的一周\n已读 0 / 7 天\n勇气的一周\n已读 0 / 7 天\n怜悯的一周\n已读 0 / 7 天\n更长的计划\n诗篇里的三十个夜晚\n每晚睡前一篇诗篇，都是人们睡不着时会祷告的篇章。\n需要方案 ›\n箴言里的一个月\n31 天，每天一章。为平常的选择而写的简短格言。\n需要方案 ›\n马可和约翰，每天一章\n马可讲得快，约翰慢下来。与耶稣同行的三十七天。\n需要方案 ›\n心里沉重的时候\n为艰难时期准备的三十天：哀歌、约伯、路得、罗腾树下的以利亚，以及扶持他们的应许。\n需要方案 ›",
       "onScreen": "返回\n读经计划\n七天\n安息的一周\n已读 0 / 7 天\n勇气的一周\n已读 0 / 7 天\n怜悯的一周\n已读 0 / 7 天\n更长的计划\n诗篇里的三十个夜晚\n每晚睡前一篇诗篇，都是人们睡不着时会祷告的篇章。\n需要方案 ›\n箴言里的一个月\n31 天，每天一章。为平常的选择而写的简短格言。\n需要方案 ›\n马可和约翰，每天一章\n马可讲得快，约翰慢下来。与耶稣同行的三十七天。\n需要方案 ›"
@@ -503,13 +581,15 @@
       "id": "main-zh-CN-08-free",
       "play": "main",
       "locale": "zh-CN",
-      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
-      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=ISA&chapter=55",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=ISA&chapter=55",
+      "framedAt": 9,
+      "cut": [],
       "caption": "没有广告，没有试用期，免费的一直免费",
       "sub": "圣经、今日宣告和每天的聊天都免费",
       "errors": [],
-      "text": "←  返回\n和合本（1919年版，公有领域）\n马太福音 6\n书卷和章\n搜索\n收藏和标记\n1  你们要小心、不可将善事行在人的面前、故意叫他们看见．若是这样、就不能得你们天父的赏赐了。\n2  所以你施舍的时候、不可在你前面吹号、像那假冒为善的人、在会堂里和街道上所行的、故意要得人的荣耀．我实在告诉你们、他们已经得了他们的赏赐。\n3  你施舍的时候、不要叫左手知道右手所作的．\n4  要叫你施舍的事行在暗中、你父在暗中察看、必然报答你。\n5  你们祷告的时候、不可像那假冒为善的人、爱站在会堂里、和十字路口上祷告、故意叫人看见．我实在告诉你们、他们已经得了他们的赏赐。\n6  你祷告的时候、要进你的内屋、关上门、祷告你在暗中的父、你父在暗中察看、必然报答你。\n7  你们祷告、不可像外邦人、用许多重复话．他们以为话多了必蒙垂听。\n8  你们不可效法他们．因为你们没有祈求以先、你们所需用的、你们的父早已知道了。\n9  所以你们祷告、要这样说．我们在天上的父、愿人都尊你的名为圣。\n10  愿你的国降临。愿你的旨意行在地上、如同行在天上。\n11  我们日用的饮食、今日赐给我们。\n12  免我们的债、如同我们免了人的债。\n13  不叫我们遇见试探．救我们脱离凶恶。因为国度、权柄、荣耀、全是你的直到永远、阿们。\n14  你们饶恕人的过犯、你们的天父也必饶恕你们的过犯。\n15  你们不饶恕人的过犯、你们的天父也必不饶恕你们的过犯。\n16  你们禁食的时候、不可像那假冒为善的人、脸上带着愁容．因为他们把脸弄得难看、故意叫人看出他们是禁食．我实在告诉你们、他们已经得了他们的赏赐。\n17  你禁食的时候、要梳头洗脸、\n18  不叫人看出你禁食来、只叫你暗中的父看见．你父在暗中察看、必然报答你。\n19  不要为自己积攒财宝在地上、地上有虫子咬、能锈坏、也有贼挖窟窿来偷．\n20  只要积攒财宝在天上、天上没有虫子咬、不能锈坏、也没有贼挖窟窿来偷．\n21  因为你的财宝在那里、你的心也在那里。\n22  眼睛就是身上的灯．你的眼睛若瞭亮、全身就光明。\n23  你的眼睛若昏花、全身就黑暗．你里头的光若黑暗了、",
-      "onScreen": "26\n你们看那天上的飞鸟、也不种、也不收、也不积蓄在仓里、你们的天父尚且养活他．你们不比飞鸟贵重得多么。\n27\n你们那一个能用思虑、使寿数多加一刻呢。\n28\n何必为衣裳忧虑呢．你想野地里的百合花、怎么长起来、他也不劳苦、也不纺线．\n29\n然而我告诉你们、就是所罗门极荣华的时候、他所穿戴的、还不如这花一朵呢。\n30\n你们这小信的人哪、野地里的草、今天还在、明天就丢在炉里、　神还给他这样的妆饰、何况你们呢。\n31\n所以不要忧虑、说、吃甚么、喝甚么、穿甚么。\n32\n这都是外邦人所求的．你们需用的这一切东西、你们的天父是知道的。\n33\n你们要先求他的国、和他的义这些东西都要加给你们了。\n34\n所以不要为明天忧虑．因为明天自有明天的忧虑．一天的难处一天当就彀了。\n上一章\n下一章"
+      "text": "←  返回\n和合本（1919年版，公有领域）\n以赛亚书 55\n书卷和章\n搜索\n收藏和标记\n1  你们一切干渴的都当就近水来．没有银钱的也可以来．你们都来、买了吃．不用银钱、不用价值、也来买酒和奶。\n2  你们为何花钱买那不足为食物的、用劳碌得来的买那不使人饱足的呢．你们要留意听我的话、就能吃那美物、得享肥甘、心中喜乐。\n3  你们当就近我来．侧耳而听、就必得活．我必与你们立永约、就是应许大卫那可靠的恩典。\n4  我已立他作万民的见证、为万民的君王和司令。\n5  你素不认识的国民、你也必召来．素不认识你的国民、也必向你奔跑、都因耶和华你的　神以色列的圣者．因为他已经荣耀你。\n6  当趁耶和华可寻找的时候寻找他、相近的时候求告他．\n7  恶人当离弃自己的道路．不义的人当除掉自己的意念、归向耶和华、耶和华就必怜恤他．当归向我们的　神、因为　神必广行赦免。\n8  耶和华说、我的意念、非同你们的意念、我的道路、非同你们的道路。\n9  天怎样高过地、照样我的道路、高过你们的道路、我的意念、高过你们的意念。\n10  雨雪从天而降、并不返回、却滋润地土、使地上发芽结实、使撒种的有种、使要吃的有粮．\n11  我口所出的话、也必如此、决不徒然返回、却要成就我所喜悦的、在我发他去成就的事上必然亨通。\n12  你们必欢欢喜喜而出来、平平安安蒙引导．大山小山必在你们面前发声歌唱．田野的树木也都拍掌。\n13  松树长出代替荆棘．番石榴长出代替蒺藜．这要为耶和华留名、作为永远的证据、不能剪除。\n上一章\n下一章",
+      "onScreen": "←  返回\n和合本（1919年版，公有领域）\n以赛亚书 55\n书卷和章\n搜索\n收藏和标记\n1\n你们一切干渴的都当就近水来．没有银钱的也可以来．你们都来、买了吃．不用银钱、不用价值、也来买酒和奶。\n2\n你们为何花钱买那不足为食物的、用劳碌得来的买那不使人饱足的呢．你们要留意听我的话、就能吃那美物、得享肥甘、心中喜乐。\n3\n你们当就近我来．侧耳而听、就必得活．我必与你们立永约、就是应许大卫那可靠的恩典。\n4\n我已立他作万民的见证、为万民的君王和司令。\n5\n你素不认识的国民、你也必召来．素不认识你的国民、也必向你奔跑、都因耶和华你的　神以色列的圣者．因为他已经荣耀你。\n6\n当趁耶和华可寻找的时候寻找他、相近的时候求告他．"
     },
     {
       "id": "main-zh-TW-01-bible",
@@ -517,6 +597,8 @@
       "locale": "zh-TW",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=23",
+      "framedAt": null,
+      "cut": [],
       "caption": "整本和合本聖經，免費讀",
       "sub": "詩篇 23 篇 · 每一章逐字呈現",
       "errors": [],
@@ -529,16 +611,18 @@
       "locale": "zh-TW",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "framedAt": 112,
+      "cut": [],
       "caption": "睡不著的夜裡，說出心裡的話",
       "sub": "聖經聊天用經文回答 · 每個回答都標有 AI",
       "errors": [],
-      "text": "首頁\n聊天\nAI 回答\n+ 新聊天\n我因為擔心錢和明天的事睡不著。聖經怎麼說憂慮？\nAI · 不是牧師，也不是真人\n為錢和明天發愁的時候，身體往往先吃不消。聖經提醒我們，每一天都有夠用的難處，不必把明天的擔子壓在今天的肩膀上。馬太福音第6章記錄了不要為明天憂慮的話，因為天父知道我們的需要。求主在夜裡安撫翻滾的心思，賜下出人意外的平安。腓立比書第4章告訴我們把重擔交給神。\n馬太福音 6:34\n所以不要爲明天憂慮．因爲明天自有明天的憂慮．一天的難處一天當就彀了。\n和合本（1919年版，公有領域）\n腓立比書 4:6\n應當一無罣慮、只要凡事藉着禱告、祈求、和感謝、將你們所要的告訴　神。\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
-      "onScreen": "我因為擔心錢和明天的事睡不著。聖經怎麼說憂慮？\nAI · 不是牧師，也不是真人\n為錢和明天發愁的時候，身體往往先吃不消。聖經提醒我們，每一天都有夠用的難處，不必把明天的擔子壓在今天的肩膀上。馬太福音第6章記錄了不要為明天憂慮的話，因為天父知道我們的需要。求主在夜裡安撫翻滾的心思，賜下出人意外的平安。腓立比書第4章告訴我們把重擔交給神。\n馬太福音 6:34\n所以不要爲明天憂慮．因爲明天自有明天的憂慮．一天的難處一天當就彀了。\n和合本（1919年版，公有領域）\n腓立比書 4:6\n應當一無罣慮、只要凡事藉着禱告、祈求、和感謝、將你們所要的告訴　神。\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
+      "text": "首頁\n聊天\nAI 回答\n+ 新聊天\n我因為擔心錢和明天的事睡不著。聖經怎麼說憂慮？\nAI · 不是牧師，也不是真人\n擔心明天的事是人的常情，這不代表你缺乏信心。聖經在馬太福音第六章提醒我們，不需要為了明天憂慮，因為每一天都有足夠的難處要面對。上帝看顧空中的飛鳥與田野的花草，祂同樣也看顧你，知道你一切的需要。你可以將這些重擔帶到祂面前，求祂賜給你平靜。天父，求祢在黑夜中安撫這顆焦慮的心，讓你知道祢時刻與你同在。\n馬太福音 6:34\n所以不要爲明天憂慮．因爲明天自有明天的憂慮．一天的難處一天當就彀了。\n和合本（1919年版，公有領域）\n馬太福音 6:26\n你們看那天上的飛鳥、也不種、也不收、也不積蓄在倉裏、你們的天父尚且養活他．你們不比飛鳥貴重得多麼。\n和合本（1919年版，公有領域）\n彼得前書 5:7\n你們要將一切的憂慮卸給　神、因爲他顧念你們。\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
+      "onScreen": "我因為擔心錢和明天的事睡不著。聖經怎麼說憂慮？\nAI · 不是牧師，也不是真人\n擔心明天的事是人的常情，這不代表你缺乏信心。聖經在馬太福音第六章提醒我們，不需要為了明天憂慮，因為每一天都有足夠的難處要面對。上帝看顧空中的飛鳥與田野的花草，祂同樣也看顧你，知道你一切的需要。你可以將這些重擔帶到祂面前，求祂賜給你平靜。天父，求祢在黑夜中安撫這顆焦慮的心，讓你知道祢時刻與你同在。\n馬太福音 6:34\n所以不要爲明天憂慮．因爲明天自有明天的憂慮．一天的難處一天當就彀了。\n和合本（1919年版，公有領域）\n馬太福音 6:26\n你們看那天上的飛鳥、也不種、也不收、也不積蓄在倉裏、你們的天父尚且養活他．你們不比飛鳥貴重得多麼。\n和合本（1919年版，公有領域）\n彼得前書 5:7\n你們要將一切的憂慮卸給　神、因爲他顧念你們。\n和合本（1919年版，公有領域）\n今天\n聊天\n聖經\n夜晚\n更多",
       "question": "我因為擔心錢和明天的事睡不著。聖經怎麼說憂慮？",
       "answer": {
         "kind": "answer",
         "ai": true,
-        "text": "為錢和明天發愁的時候，身體往往先吃不消。聖經提醒我們，每一天都有夠用的難處，不必把明天的擔子壓在今天的肩膀上。馬太福音第6章記錄了不要為明天憂慮的話，因為天父知道我們的需要。求主在夜裡安撫翻滾的心思，賜下出人意外的平安。腓立比書第4章告訴我們把重擔交給神。",
+        "text": "擔心明天的事是人的常情，這不代表你缺乏信心。聖經在馬太福音第六章提醒我們，不需要為了明天憂慮，因為每一天都有足夠的難處要面對。上帝看顧空中的飛鳥與田野的花草，祂同樣也看顧你，知道你一切的需要。你可以將這些重擔帶到祂面前，求祂賜給你平靜。天父，求祢在黑夜中安撫這顆焦慮的心，讓你知道祢時刻與你同在。",
         "scripture": [
           {
             "ref": "馬太福音 6:34",
@@ -549,18 +633,27 @@
             "verse": 34
           },
           {
-            "ref": "腓立比書 4:6",
+            "ref": "馬太福音 6:26",
             "translation": "CUVT",
-            "text": "應當一無罣慮、只要凡事藉着禱告、祈求、和感謝、將你們所要的告訴　神。",
-            "book": "PHI",
-            "chapter": 4,
-            "verse": 6
+            "text": "你們看那天上的飛鳥、也不種、也不收、也不積蓄在倉裏、你們的天父尚且養活他．你們不比飛鳥貴重得多麼。",
+            "book": "MAT",
+            "chapter": 6,
+            "verse": 26
+          },
+          {
+            "ref": "彼得前書 5:7",
+            "translation": "CUVT",
+            "text": "你們要將一切的憂慮卸給　神、因爲他顧念你們。",
+            "book": "1PE",
+            "chapter": 5,
+            "verse": 7
           }
         ],
         "remaining": 4,
         "reminder": false,
         "limit": 5
-      }
+      },
+      "replayed": true
     },
     {
       "id": "main-zh-TW-03-morning",
@@ -568,6 +661,8 @@
       "locale": "zh-TW",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/declaration",
+      "framedAt": null,
+      "cut": [],
       "caption": "每天早晨一節經文和一句禱告",
       "sub": "一節經文，一句說出口的話，一段簡短的禱告",
       "errors": [],
@@ -580,17 +675,27 @@
       "locale": "zh-TW",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/chat",
+      "framedAt": 110,
+      "cut": [],
       "caption": "想讀聖經，不知從哪開始？",
       "sub": "問一問，聖經聊天用經文回答 · 每個回答都標有 AI",
       "errors": [],
-      "text": "首頁\n聊天\nAI 回答\n+ 新聊天\n我想開始每天讀聖經，應該從哪一卷開始？\nAI · 不是牧師，也不是真人\n馬可福音是一卷很好的起點，因為它用清楚又緊湊的筆幅記錄了耶穌的生平與腳步。你可以一邊讀，一邊祈求上帝讓這些古老的字句在日常生活中成為你的亮光（詩篇 119:105）。當我們翻開聖經時，我們其實是在安靜中聆聽神對這世代說話。願上帝厚厚賜福你每日親近祂的腳步。\n詩篇 119:105\n你的話是我脚前的燈、是我路上的光。\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
-      "onScreen": "首頁\n聊天\nAI 回答\n+ 新聊天\n我想開始每天讀聖經，應該從哪一卷開始？\nAI · 不是牧師，也不是真人\n馬可福音是一卷很好的起點，因為它用清楚又緊湊的筆幅記錄了耶穌的生平與腳步。你可以一邊讀，一邊祈求上帝讓這些古老的字句在日常生活中成為你的亮光（詩篇 119:105）。當我們翻開聖經時，我們其實是在安靜中聆聽神對這世代說話。願上帝厚厚賜福你每日親近祂的腳步。\n詩篇 119:105\n你的話是我脚前的燈、是我路上的光。\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
+      "text": "首頁\n聊天\nAI 回答\n+ 新聊天\n我想開始每天讀聖經，應該從哪一卷開始？\nAI · 不是牧師，也不是真人\n從馬可福音開始讀是一個很好的選擇，因為它講述耶穌生平的節奏非常快，能讓你很快進入祂的故事。如果你覺得這卷書太過陌生，可以考慮先閱讀詩篇，那裡記錄了人們對上帝真實的感受和祈禱。每天閱讀幾章或幾節，比一次讀很多更能幫助你建立習慣。上帝，請引導你在閱讀經文時，心靈得著平靜與啟發。\n馬可福音 1:1\n神的兒子、耶穌基督福音的起頭、\n和合本（1919年版，公有領域）\n詩篇 119:105\n你的話是我脚前的燈、是我路上的光。\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
+      "onScreen": "AI 回答\n我想開始每天讀聖經，應該從哪一卷開始？\nAI · 不是牧師，也不是真人\n從馬可福音開始讀是一個很好的選擇，因為它講述耶穌生平的節奏非常快，能讓你很快進入祂的故事。如果你覺得這卷書太過陌生，可以考慮先閱讀詩篇，那裡記錄了人們對上帝真實的感受和祈禱。每天閱讀幾章或幾節，比一次讀很多更能幫助你建立習慣。上帝，請引導你在閱讀經文時，心靈得著平靜與啟發。\n馬可福音 1:1\n神的兒子、耶穌基督福音的起頭、\n和合本（1919年版，公有領域）\n詩篇 119:105\n你的話是我脚前的燈、是我路上的光。\n和合本（1919年版，公有領域）\n舉報這個回答\n今天還剩 4 / 5 條訊息\n↑\n今天\n聊天\n聖經\n夜晚\n更多",
       "question": "我想開始每天讀聖經，應該從哪一卷開始？",
       "answer": {
         "kind": "answer",
         "ai": true,
-        "text": "馬可福音是一卷很好的起點，因為它用清楚又緊湊的筆幅記錄了耶穌的生平與腳步。你可以一邊讀，一邊祈求上帝讓這些古老的字句在日常生活中成為你的亮光（詩篇 119:105）。當我們翻開聖經時，我們其實是在安靜中聆聽神對這世代說話。願上帝厚厚賜福你每日親近祂的腳步。",
+        "text": "從馬可福音開始讀是一個很好的選擇，因為它講述耶穌生平的節奏非常快，能讓你很快進入祂的故事。如果你覺得這卷書太過陌生，可以考慮先閱讀詩篇，那裡記錄了人們對上帝真實的感受和祈禱。每天閱讀幾章或幾節，比一次讀很多更能幫助你建立習慣。上帝，請引導你在閱讀經文時，心靈得著平靜與啟發。",
         "scripture": [
+          {
+            "ref": "馬可福音 1:1",
+            "translation": "CUVT",
+            "text": "神的兒子、耶穌基督福音的起頭、",
+            "book": "MAR",
+            "chapter": 1,
+            "verse": 1
+          },
           {
             "ref": "詩篇 119:105",
             "translation": "CUVT",
@@ -603,7 +708,8 @@
         "remaining": 4,
         "reminder": false,
         "limit": 5
-      }
+      },
+      "replayed": true
     },
     {
       "id": "main-zh-TW-05-sleep",
@@ -611,6 +717,8 @@
       "locale": "zh-TW",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=PSA&chapter=4",
+      "framedAt": 161,
+      "cut": [],
       "caption": "安然躺下，安然睡覺",
       "sub": "詩篇第 4 篇 · 睡前讀的經文",
       "errors": [],
@@ -623,6 +731,8 @@
       "locale": "zh-TW",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/grief",
+      "framedAt": 5,
+      "cut": [],
       "caption": "失去親人的日子裡",
       "sub": "經文和幾句安靜的話 · 免費",
       "errors": [],
@@ -635,8 +745,10 @@
       "locale": "zh-TW",
       "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
       "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/today/plans",
+      "framedAt": 18,
+      "cut": [],
       "caption": "每個季節都有讀經計畫",
-      "sub": "七天計畫免費，更長的計畫需要方案",
+      "sub": "七天計畫免費，更長的計畫需要訂閱",
       "errors": [],
       "text": "返回\n讀經計畫\n七天\n安息的一週\n已讀 0 / 7 天\n勇氣的一週\n已讀 0 / 7 天\n憐憫的一週\n已讀 0 / 7 天\n更長的計畫\n詩篇裡的三十個夜晚\n每晚睡前一篇詩篇，都是人們睡不著時會禱告的篇章。\n需要方案 ›\n箴言裡的一個月\n31 天，每天一章。為平常的選擇而寫的簡短格言。\n需要方案 ›\n馬可和約翰，每天一章\n馬可講得快，約翰慢下來。與耶穌同行的三十七天。\n需要方案 ›\n心裡沉重的時候\n為艱難時期準備的三十天：哀歌、約伯、路得、羅騰樹下的以利亞，以及扶持他們的應許。\n需要方案 ›",
       "onScreen": "返回\n讀經計畫\n七天\n安息的一週\n已讀 0 / 7 天\n勇氣的一週\n已讀 0 / 7 天\n憐憫的一週\n已讀 0 / 7 天\n更長的計畫\n詩篇裡的三十個夜晚\n每晚睡前一篇詩篇，都是人們睡不著時會禱告的篇章。\n需要方案 ›\n箴言裡的一個月\n31 天，每天一章。為平常的選擇而寫的簡短格言。\n需要方案 ›\n馬可和約翰，每天一章\n馬可講得快，約翰慢下來。與耶穌同行的三十七天。\n需要方案 ›"
@@ -645,13 +757,15 @@
       "id": "main-zh-TW-08-free",
       "play": "main",
       "locale": "zh-TW",
-      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
-      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=MAT&chapter=6",
+      "url": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=ISA&chapter=55",
+      "finalUrl": "https://0ba93159.peace-be-still-app-preview.pages.dev/bible/chapter?book=ISA&chapter=55",
+      "framedAt": 9,
+      "cut": [],
       "caption": "沒有廣告，沒有試用期，免費的一直免費",
       "sub": "聖經、今日宣告和每天的聊天都免費",
       "errors": [],
-      "text": "←  返回\n和合本（1919年版，公有領域）\n馬太福音 6\n書卷和章\n搜尋\n收藏和標記\n1  你們要小心、不可將善事行在人的面前、故意叫他們看見．若是這樣、就不能得你們天父的賞賜了。\n2  所以你施捨的時候、不可在你前面吹號、像那假冒爲善的人、在會堂裏和街道上所行的、故意要得人的榮耀．我實在告訴你們、他們已經得了他們的賞賜。\n3  你施捨的時候、不要叫左手知道右手所作的．\n4  要叫你施捨的事行在暗中、你父在暗中察看、必然報答你。\n5  你們禱告的時候、不可像那假冒爲善的人、愛站在會堂裏、和十字路口上禱告、故意叫人看見．我實在告訴你們、他們已經得了他們的賞賜。\n6  你禱告的時候、要進你的內屋、關上門、禱告你在暗中的父、你父在暗中察看、必然報答你。\n7  你們禱告、不可像外邦人、用許多重複話．他們以爲話多了必蒙垂聽。\n8  你們不可效法他們．因爲你們沒有祈求以先、你們所需用的、你們的父早已知道了。\n9  所以你們禱告、要這樣說．我們在天上的父、願人都尊你的名爲聖。\n10  願你的國降臨。願你的旨意行在地上、如同行在天上。\n11  我們日用的飲食、今日賜給我們。\n12  免我們的債、如同我們免了人的債。\n13  不叫我們遇見試探．救我們脫離凶惡。因爲國度、權柄、榮耀、全是你的直到永遠、阿們。\n14  你們饒恕人的過犯、你們的天父也必饒恕你們的過犯。\n15  你們不饒恕人的過犯、你們的天父也必不饒恕你們的過犯。\n16  你們禁食的時候、不可像那假冒爲善的人、臉上帶着愁容．因爲他們把臉弄得難看、故意叫人看出他們是禁食．我實在告訴你們、他們已經得了他們的賞賜。\n17  你禁食的時候、要梳頭洗臉、\n18  不叫人看出你禁食來、只叫你暗中的父看見．你父在暗中察看、必然報答你。\n19  不要爲自己積儹財寶在地上、地上有蟲子咬、能銹壞、也有賊挖窟窿來偷．\n20  只要積儹財寶在天上、天上沒有蟲子咬、不能銹壞、也沒有賊挖窟窿來偷．\n21  因爲你的財寶在那裏、你的心也在那裏。\n22  眼睛就是身上的燈．你的眼睛若瞭亮、全身就光明。\n23  你的眼睛若昏花、全身就黑暗．你裏頭的光若黑暗了、",
-      "onScreen": "26\n你們看那天上的飛鳥、也不種、也不收、也不積蓄在倉裏、你們的天父尚且養活他．你們不比飛鳥貴重得多麼。\n27\n你們那一個能用思慮、使壽數多加一刻呢。\n28\n何必爲衣裳憂慮呢．你想野地裏的百合花、怎麼長起來、他也不勞苦、也不紡線．\n29\n然而我告訴你們、就是所羅門極榮華的時候、他所穿戴的、還不如這花一朶呢。\n30\n你們這小信的人哪、野地裏的草、今天還在、明天就丟在爐裏、　神還給他這樣的妝飾、何况你們呢。\n31\n所以不要憂慮、說、喫甚麼、喝甚麼、穿甚麼。\n32\n這都是外邦人所求的．你們需用的這一切東西、你們的天父是知道的。\n33\n你們要先求他的國、和他的義這些東西都要加給你們了。\n34\n所以不要爲明天憂慮．因爲明天自有明天的憂慮．一天的難處一天當就彀了。\n上一章\n下一章"
+      "text": "←  返回\n和合本（1919年版，公有領域）\n以賽亞書 55\n書卷和章\n搜尋\n收藏和標記\n1  你們一切乾渴的都當就近水來．沒有銀錢的也可以來．你們都來、買了喫．不用銀錢、不用價值、也來買酒和奶。\n2  你們爲何花錢買那不足爲食物的、用勞碌得來的買那不使人飽足的呢．你們要留意聽我的話、就能喫那美物、得享肥甘、心中喜樂。\n3  你們當就近我來．側耳而聽、就必得活．我必與你們立永約、就是應許大衞那可靠的恩典。\n4  我已立他作萬民的見證、爲萬民的君王和司令。\n5  你素不認識的國民、你也必召來．素不認識你的國民、也必向你奔跑、都因耶和華你的　神以色列的聖者．因爲他已經榮耀你。\n6  當趁耶和華可尋找的時候尋找他、相近的時候求告他．\n7  惡人當離棄自己的道路．不義的人當除掉自己的意念、歸向耶和華、耶和華就必憐恤他．當歸向我們的　神、因爲　神必廣行赦免。\n8  耶和華說、我的意念、非同你們的意念、我的道路、非同你們的道路。\n9  天怎樣高過地、照樣我的道路、高過你們的道路、我的意念、高過你們的意念。\n10  雨雪從天而降、並不返回、卻滋潤地土、使地上發芽結實、使撒種的有種、使要喫的有糧．\n11  我口所出的話、也必如此、決不徒然返回、卻要成就我所喜悅的、在我發他去成就的事上必然亨通。\n12  你們必歡歡喜喜而出來、平平安安蒙引導．大山小山必在你們面前發聲歌唱．田野的樹木也都拍掌。\n13  松樹長出代替荊棘．番石榴長出代替蒺藜．這要爲耶和華留名、作爲永遠的證據、不能剪除。\n上一章\n下一章",
+      "onScreen": "←  返回\n和合本（1919年版，公有領域）\n以賽亞書 55\n書卷和章\n搜尋\n收藏和標記\n1\n你們一切乾渴的都當就近水來．沒有銀錢的也可以來．你們都來、買了喫．不用銀錢、不用價值、也來買酒和奶。\n2\n你們爲何花錢買那不足爲食物的、用勞碌得來的買那不使人飽足的呢．你們要留意聽我的話、就能喫那美物、得享肥甘、心中喜樂。\n3\n你們當就近我來．側耳而聽、就必得活．我必與你們立永約、就是應許大衞那可靠的恩典。\n4\n我已立他作萬民的見證、爲萬民的君王和司令。\n5\n你素不認識的國民、你也必召來．素不認識你的國民、也必向你奔跑、都因耶和華你的　神以色列的聖者．因爲他已經榮耀你。\n6\n當趁耶和華可尋找的時候尋找他、相近的時候求告他．"
     }
   ],
   "art": [
