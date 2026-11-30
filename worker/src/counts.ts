@@ -17,12 +17,30 @@ export async function reserve(db: D1Database, day: string, metric: string, cap: 
 export function logCode(code: string, extra: Record<string, string | number | boolean> = {}): void {
   console.log(JSON.stringify({ code, ...extra }));
 }
+/** Our own capture or test run: x-pbs-test-key equals the CHAT_TEST_KEY secret (16+ characters). Anything else,
+ *  a forged, empty or short key included, is a normal user. */
+export function testTraffic(request: Request, env: { CHAT_TEST_KEY?: string }): boolean {
+  const key = env.CHAT_TEST_KEY ?? '';
+  if (key.length < 16) return false;
+  const given = new TextEncoder().encode(request.headers.get('x-pbs-test-key') ?? '');
+  const want = new TextEncoder().encode(key);
+  return given.byteLength === want.byteLength && crypto.subtle.timingSafeEqual(given, want);
+}
+/** Runs one chat_admission insert. A test message (testTraffic) is admitted and counted per device and IP like
+ *  anyone, but the trigger's +1 to the app-wide free day (chat_global_day) is taken back in the same transaction,
+ *  so real people never meet it (30 Nov 2026: six screenshot runs used 110 of the day's 220). Pass a test message
+ *  an uncapped global limit too, so it is never refused by a day real people used up. */
+export async function admit(db: D1Database, insert: D1PreparedStatement, day: string, test: boolean): Promise<void> {
+  if (!test) { await insert.run(); return; }
+  await db.batch([insert, db.prepare('UPDATE chat_global_day SET messages = max(0, messages - 1) WHERE day = ?').bind(day), bumpStatement(db, day, 'test_admitted')]);
+}
 /** Gives back messages admitted but never answered (busy, or every rung out): she is not charged for them.
  *  Chat and "Write your own night" share it (one write is SCENE_MESSAGE_COST messages). */
-export async function refundMessage(db: D1Database, day: string, device: string, hash: string, n = 1): Promise<void> {
+export async function refundMessage(db: D1Database, day: string, device: string, hash: string, n = 1, global = true): Promise<void> {
+  // global false: a test message (index.ts testTraffic) never took from the app-wide day, so it gives nothing back to it.
   await db.batch([
     db.prepare('UPDATE chat_device_day SET messages = max(0, messages - ?) WHERE day = ? AND device = ?').bind(n, day, device),
     db.prepare('UPDATE chat_ip_day SET messages = max(0, messages - ?) WHERE day = ? AND ip_hash = ?').bind(n, day, hash),
-    db.prepare('UPDATE chat_global_day SET messages = max(0, messages - ?) WHERE day = ?').bind(n, day),
+    ...(global ? [db.prepare('UPDATE chat_global_day SET messages = max(0, messages - ?) WHERE day = ?').bind(n, day)] : []),
   ]);
 }
