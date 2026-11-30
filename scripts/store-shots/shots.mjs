@@ -596,14 +596,20 @@ for (const shot of RUN) {
     const add = (x, box = false) => { if (x.height > 0 && x.width > 0) lines.push([x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop, box]); };
     const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
     let keep = null;
-    // keep is the LAST text node holding the shot's line, the one scrollTo brought into view (getByText(...).last()); a line
-    // the screen shows twice (grief es-US "Y lloró Jesús", run 46500316000) once spanned both copies, 2,400 px, and no
-    // frame could hold it.
+    // keep is the ONE text node holding the shot's line that is nearest the screen as it stands (scrollTo has already
+    // brought its copy into view): a line the screen shows twice (grief es-US "Y lloró Jesús", run 46500316000) once
+    // spanned both copies, 2,400 px, and no frame could hold it; "Psalm 1" also matches "Psalm 150" 12,000 px down
+    // (run 46505118641), and Spanish "Salmo 1" sits off screen while "Salmo 121: …" shows it: the copy nearest the
+    // visible window wins, an exact match breaking a tie.
+    let keepScore = Infinity;
     for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim() || !n.parentElement) continue; const rg = document.createRange(); rg.selectNodeContents(n); let mine = null;
       for (const x of rg.getClientRects()) { if (!(x.height > 0 && x.width > 0)) continue; const [a, b] = window.__pbsInk(n.parentElement, n.nodeValue.trim(), x.top, x.bottom);
         lines.push([a - r.top + sc.scrollTop, b - r.top + sc.scrollTop, false]);
         mine = mine ? [Math.min(mine[0], a - r.top + sc.scrollTop), Math.max(mine[1], b - r.top + sc.scrollTop)] : [a - r.top + sc.scrollTop, b - r.top + sc.scrollTop]; }
-      if (must && mine && n.nodeValue.includes(must)) keep = mine; }
+      if (must && mine && n.nodeValue.includes(must)) {
+        const away = Math.max(0, sc.scrollTop - mine[1], mine[0] - (sc.scrollTop + sc.clientHeight));
+        const score = away * 2 + (n.nodeValue.trim() === must ? 0 : 1);
+        if (score < keepScore) { keepScore = score; keep = mine; } } }
     for (const e of sc.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
       const control = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x, true); }
