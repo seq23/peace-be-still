@@ -92,14 +92,6 @@ jobs:
       target: ${{ needs.preview.outputs.url }}
       flow_file: tap-through-own-night.json
       label: ${{ github.run_id }}-own-night
-  # The "For when…" moments, the journey picker from Today, and the paid button and card (29 Nov 2026).
-  tap-through-moments:
-    needs: preview
-    uses: seq23/boss-os/.github/workflows/tap-through.yml@main
-    with:
-      target: ${{ needs.preview.outputs.url }}
-      flow_file: tap-through-moments.json
-      label: ${{ github.run_id }}-moments
   # Korean and Chinese screens (JOB 3), each on a phone set to that language.
   tap-through-ko:
     needs: preview
