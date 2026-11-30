@@ -126,7 +126,7 @@ const APPLE = {
     ['07', 'psalms', '/nights', 'dark', 'Un Salmo susurrado para cada noche', 'Salmos para dormir: Escritura susurrada', 'Salmo 1', { tap: ['Salmos para dormir'] }],
     ['08', 'grief', '/grief', 'light', 'Para los días después de una pérdida', 'Versículos y unas palabras tranquilas para decir. Gratis.', 'Para cuando has perdido a alguien'],
     ['09', 'plans', '/today/plans', 'light', 'Planes de lectura para cada etapa', 'Los planes de siete días son gratis. Los más largos vienen con un plan.', 'Una semana de descanso'],
-    ['10', 'free', '/today', 'light', 'Sin anuncios. Sin prueba. Lo gratis sigue gratis.', 'La Biblia, la historia de hoy y un chat cada día, gratis', 'Abrir declaración'],
+    ['10', 'free', '/today', 'light', 'Sin anuncios. Sin prueba.', 'Lo gratis sigue gratis: la Biblia, la historia de hoy y un chat cada día', 'Abrir declaración'],
   ]),
   // Korean and Chinese sets show only screens with no English on them (the daily story and the night titles are
   // English, so Today and Nights are left out); Bible chapters stand in, each one a verse for a night worry.
@@ -135,36 +135,36 @@ const APPLE = {
     ['02', 'chat', '/chat', 'light', '잠 못 드는 밤, 마음을 털어놓으세요', '말씀으로 답하는 성경 대화 · 모든 답변에 AI 표시', ASK.ko, { chat: ASK.ko }],
     ['03', 'bible', BIBLE_23, 'light', '개역한글 성경 전체를 무료로', '모든 장을 한 구절 한 구절 그대로', '여호와는 나의 목자시니'],
     ['04', 'ask', '/chat', 'light', '새벽기도, 어디서 시작할지 물어보세요', '성경 대화가 말씀으로 답해요 · 모든 답변에 AI 표시', ASK.koDawn, { chat: ASK.koDawn }],
-    ['05', 'sleep', PSALM_4, 'light', '평안히 눕고 잠드는 밤', '시편 4편 · 잠들기 전에 읽는 말씀', '내가 평안히 눕고 자기도 하리니'],
+    ['05', 'sleep', PSALM_4, 'light', '평안히 눕고 잠드는 밤', '시편 4편 · 잠들기 전에 읽는 말씀', '내가 평안히 눕고 자기도 하리니', { scroll: '내가 평안히 눕고 자기도 하리니', gap: 'end' }],
     ['06', 'grief', '/grief', 'light', '사랑하는 사람을 잃은 날들에', '말씀과 조용히 드릴 몇 마디 · 무료', '사랑하는 사람을 잃었을 때'],
     ['07', 'plans', '/today/plans', 'light', '삶의 계절마다 읽기 계획', '7일 계획은 무료, 더 긴 계획은 플랜으로', '쉼의 한 주'],
     ['08', 'refuge', PSALM_91, 'light', '두려운 밤, 피난처가 되는 말씀', '시편 91편 · 개역한글', '지존자의 은밀한 곳에 거하는 자는'],
     ['09', 'books', '/bible/books', 'light', '원하는 책과 장으로 바로', '개역한글판 (1961) · 저장한 구절까지', '책과 장'],
-    ['10', 'free', MATTHEW_6, 'light', '광고 없음. 체험판 없음. 무료는 계속 무료.', '성경, 새벽 말씀, 매일의 대화가 무료예요', '내일 일을 위하여 염려하지 말라', { scroll: '내일 일을 위하여 염려하지 말라', gap: 160 }],
+    ['10', 'free', MATTHEW_6, 'light', '광고 없음. 체험판 없음. 무료는 계속 무료.', '성경, 새벽 말씀, 매일의 대화가 무료예요', '내일 일을 위하여 염려하지 말라', { scroll: '내일 일을 위하여 염려하지 말라', gap: 'end' }],
   ]),
   'zh-Hans': shots(S.zhHans, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '诗篇 23 篇 · 每一章逐字呈现', '耶和华是我的牧者'],
     ['02', 'chat', '/chat', 'light', '睡不着的夜里，说出心里的话', '圣经聊天用经文回答 · 每个回答都标有 AI', ASK['zh-Hans'], { chat: ASK['zh-Hans'] }],
     ['03', 'morning', '/today/declaration', 'light', '每天早晨一节经文和一句祷告', '一节经文，一句说出口的话，一段简短的祷告', '和合本', { hour: '7' }],
     ['04', 'ask', '/chat', 'light', '想读圣经，不知从哪开始？', '问一问，圣经聊天用经文回答 · 每个回答都标有 AI', ASK.zhHansStart, { chat: ASK.zhHansStart }],
-    ['05', 'sleep', PSALM_4, 'light', '安然躺下，安然睡觉', '诗篇第 4 篇 · 睡前读的经文', '我必安然躺下睡觉'],
+    ['05', 'sleep', PSALM_4, 'light', '安然躺下，安然睡觉', '诗篇第 4 篇 · 睡前读的经文', '我必安然躺下睡觉', { scroll: '我必安然躺下睡觉', gap: 'end' }],
     ['06', 'grief', '/grief', 'light', '失去亲人的日子里', '经文和几句安静的话 · 免费', '诗篇 34:18'],
     ['07', 'plans', '/today/plans', 'light', '每个季节都有读经计划', '七天计划免费，更长的计划需要方案', '安息的一周'],
     ['08', 'refuge', PSALM_91, 'light', '害怕的夜里，有处可藏', '诗篇第 91 篇 · 和合本', '住在至高者隐密处的'],
     ['09', 'books', '/bible/books', 'light', '直接翻到想读的书卷和章节', '和合本（1919 年版） · 还能保存经文', '和合本'],
-    ['10', 'free', MATTHEW_6, 'light', '没有广告，没有试用期，免费的一直免费', '圣经、今日宣告和每天的聊天都免费', '所以不要为明天忧虑', { scroll: '所以不要为明天忧虑', gap: 160 }],
+    ['10', 'free', MATTHEW_6, 'light', '没有广告，没有试用期，免费的一直免费', '圣经、今日宣告和每天的聊天都免费', '所以不要为明天忧虑', { scroll: '所以不要为明天忧虑', gap: 'end' }],
   ]),
   'zh-Hant': shots(S.zhHant, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '詩篇 23 篇 · 每一章逐字呈現', '耶和華是我的牧者'],
     ['02', 'chat', '/chat', 'light', '睡不著的夜裡，說出心裡的話', '聖經聊天用經文回答 · 每個回答都標有 AI', ASK['zh-Hant'], { chat: ASK['zh-Hant'] }],
     ['03', 'morning', '/today/declaration', 'light', '每天早晨一節經文和一句禱告', '一節經文，一句說出口的話，一段簡短的禱告', '和合本', { hour: '7' }],
     ['04', 'ask', '/chat', 'light', '想讀聖經，不知從哪開始？', '問一問，聖經聊天用經文回答 · 每個回答都標有 AI', ASK.zhHantStart, { chat: ASK.zhHantStart }],
-    ['05', 'sleep', PSALM_4, 'light', '安然躺下，安然睡覺', '詩篇第 4 篇 · 睡前讀的經文', '我必安然躺下睡覺'],
+    ['05', 'sleep', PSALM_4, 'light', '安然躺下，安然睡覺', '詩篇第 4 篇 · 睡前讀的經文', '我必安然躺下睡覺', { scroll: '我必安然躺下睡覺', gap: 'end' }],
     ['06', 'grief', '/grief', 'light', '失去親人的日子裡', '經文和幾句安靜的話 · 免費', '詩篇 34:18'],
     ['07', 'plans', '/today/plans', 'light', '每個季節都有讀經計畫', '七天計畫免費，更長的計畫需要方案', '安息的一週'],
     ['08', 'refuge', PSALM_91, 'light', '害怕的夜裡，有處可藏', '詩篇第 91 篇 · 和合本', '住在至高者隱密處的'],
     ['09', 'books', '/bible/books', 'light', '直接翻到想讀的書卷和章節', '和合本（1919 年版） · 還能儲存經文', '和合本'],
-    ['10', 'free', MATTHEW_6, 'light', '沒有廣告，沒有試用期，免費的一直免費', '聖經、今日宣告和每天的聊天都免費', '明天自有明天的憂慮', { scroll: '明天自有明天的憂慮', gap: 160 }],
+    ['10', 'free', MATTHEW_6, 'light', '沒有廣告，沒有試用期，免費的一直免費', '聖經、今日宣告和每天的聊天都免費', '明天自有明天的憂慮', { scroll: '明天自有明天的憂慮', gap: 'end' }],
   ]),
 };
 // Imagination Nights custom product page, screenshot 2 (store/custom/imagination-nights.md): adults on the Mindset door only.
@@ -280,31 +280,31 @@ const PLAY_CUSTOM = {
     ['01', 'dawn', '/today/declaration', 'dark', '새벽기도 40일, 매일 새벽 말씀과 기도', '개역한글판 (대한성서공회 번역, 1961)', '개역한글', { hour: '5', verse: 'PSA 5:3 KRV' }],
     ['02', 'chat', '/chat', 'light', '마음에 걸린 것은 한국어로 물어보세요', '말씀으로 답하는 성경 대화 · 모든 답변에 AI 표시', chatMust('ko'), { hour: '5', replay: 'ko', verse: 'PSA 56:3 KRV' }],
     ['03', 'bible', BIBLE_23, 'light', '개역한글 성경 전체를 무료로', '모든 장을 한 구절 한 구절 그대로', '여호와는 나의 목자시니', { hour: '5', verse: 'PSA 23:1 KRV' }],
-    ['04', 'sleep', PSALM_4, 'light', '평안히 눕고 잠드는 밤', '시편 4편 · 잠들기 전에 읽는 말씀', '내가 평안히 눕고 자기도 하리니', { hour: '5' }],
+    ['04', 'sleep', PSALM_4, 'light', '평안히 눕고 잠드는 밤', '시편 4편 · 잠들기 전에 읽는 말씀', '내가 평안히 눕고 자기도 하리니', { hour: '5', scroll: '내가 평안히 눕고 자기도 하리니', gap: 'end' }],
     ['05', 'plans', '/today/plans', 'light', '7일 읽기 계획도 무료예요', '더 긴 계획은 플랜으로', '쉼의 한 주', { hour: '5' }],
     ['06', 'grief', '/grief', 'light', '사랑하는 사람을 잃은 날들에', '말씀과 조용히 드릴 몇 마디 · 무료', '사랑하는 사람을 잃었을 때', { hour: '5' }],
     ['07', 'refuge', PSALM_91, 'light', '두려운 밤, 피난처가 되는 말씀', '시편 91편 · 개역한글', '지존자의 은밀한 곳에 거하는 자는', { hour: '5' }],
-    ['08', 'free', MATTHEW_6, 'light', '광고 없음. 체험판 없음. 무료는 계속 무료.', '성경, 새벽 말씀, 매일의 대화가 무료예요', '내일 일을 위하여 염려하지 말라', { hour: '5', scroll: '내일 일을 위하여 염려하지 말라', gap: 160 }],
+    ['08', 'free', MATTHEW_6, 'light', '광고 없음. 체험판 없음. 무료는 계속 무료.', '성경, 새벽 말씀, 매일의 대화가 무료예요', '내일 일을 위하여 염려하지 말라', { hour: '5', scroll: '내일 일을 위하여 염려하지 말라', gap: 'end' }],
   ]),
   'chinese-bible zh-CN': shots(S.zhHans, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '诗篇 23 篇 · 每一章逐字呈现', '耶和华是我的牧者', { verse: 'PSA 23:1 CUVS' }],
     ['02', 'chat', '/chat', 'light', '心里有事，用中文聊一聊', '圣经聊天用经文回答 · 每个回答都标有 AI', chatMust('zh-Hans'), { replay: 'zh-Hans', verse: 'PSA 56:3 CUVS' }],
     ['03', 'declaration', '/today/declaration', 'light', '每天一节经文和一句祷告', '和合本（1919 年版，公有领域）', '和合本', { hour: '7' }],
-    ['04', 'sleep', PSALM_4, 'light', '安然躺下，安然睡觉', '诗篇第 4 篇 · 睡前读的经文', '我必安然躺下睡觉'],
+    ['04', 'sleep', PSALM_4, 'light', '安然躺下，安然睡觉', '诗篇第 4 篇 · 睡前读的经文', '我必安然躺下睡觉', { scroll: '我必安然躺下睡觉', gap: 'end' }],
     ['05', 'plans', '/today/plans', 'light', '七天读经计划，免费', '更长的计划需要方案', '安息的一周'],
     ['06', 'grief', '/grief', 'light', '失去亲人的日子里', '经文和几句安静的话 · 免费', '诗篇 34:18', { verse: 'PSA 34:18 CUVS' }],
     ['07', 'refuge', PSALM_91, 'light', '害怕的夜里，有处可藏', '诗篇第 91 篇 · 和合本', '住在至高者隐密处的'],
-    ['08', 'free', MATTHEW_6, 'light', '没有广告，没有试用期，免费的一直免费', '圣经、今日宣告和每天的聊天都免费', '所以不要为明天忧虑', { scroll: '所以不要为明天忧虑', gap: 160 }],
+    ['08', 'free', MATTHEW_6, 'light', '没有广告，没有试用期，免费的一直免费', '圣经、今日宣告和每天的聊天都免费', '所以不要为明天忧虑', { scroll: '所以不要为明天忧虑', gap: 'end' }],
   ]),
   'chinese-bible zh-TW': shots(S.zhHant, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '詩篇 23 篇 · 每一章逐字呈現', '耶和華是我的牧者', { verse: 'PSA 23:1 CUV' }],
     ['02', 'chat', '/chat', 'light', '心裡有事，用中文聊一聊', '聖經聊天用經文回答 · 每個回答都標有 AI', chatMust('zh-Hant'), { replay: 'zh-Hant', verse: 'PSA 139:1-4 CUV' }],
     ['03', 'declaration', '/today/declaration', 'light', '每天一節經文和一句禱告', '和合本（1919 年版，公有領域）', '和合本', { hour: '7' }],
-    ['04', 'sleep', PSALM_4, 'light', '安然躺下，安然睡覺', '詩篇第 4 篇 · 睡前讀的經文', '我必安然躺下睡覺'],
+    ['04', 'sleep', PSALM_4, 'light', '安然躺下，安然睡覺', '詩篇第 4 篇 · 睡前讀的經文', '我必安然躺下睡覺', { scroll: '我必安然躺下睡覺', gap: 'end' }],
     ['05', 'plans', '/today/plans', 'light', '七天讀經計畫，免費', '更長的計畫需要方案', '安息的一週'],
     ['06', 'grief', '/grief', 'light', '失去親人的日子裡', '經文和幾句安靜的話 · 免費', '詩篇 34:18', { verse: 'PSA 34:18 CUV' }],
     ['07', 'refuge', PSALM_91, 'light', '害怕的夜裡，有處可藏', '詩篇第 91 篇 · 和合本', '住在至高者隱密處的'],
-    ['08', 'free', MATTHEW_6, 'light', '沒有廣告，沒有試用期，免費的一直免費', '聖經、今日宣告和每天的聊天都免費', '明天自有明天的憂慮', { scroll: '明天自有明天的憂慮', gap: 160 }],
+    ['08', 'free', MATTHEW_6, 'light', '沒有廣告，沒有試用期，免費的一直免費', '聖經、今日宣告和每天的聊天都免費', '明天自有明天的憂慮', { scroll: '明天自有明天的憂慮', gap: 'end' }],
   ]),
   'whispered-bible en-US': shots(S.plain, [
     ['01', 'night', NIGHT.psalm23, 'dark', 'Scripture, whispered close', 'Word for word from the King James Bible', 'my shepherd', night],
@@ -392,12 +392,13 @@ async function settle(page) {
   await page.waitForTimeout(2500);
 }
 // Bring a line to `gap` px below the top of its scrolling list (the card around it stays whole), or the list to its end.
-async function scrollTo(page, text, gap, errors) {
+async function scrollTo(page, text, gap, errors, again = false) {
   await page.getByText(text).last().evaluate((el, g) => {
     el.scrollIntoView({ block: 'start' });
     for (let p = el.parentElement; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight && /auto|scroll/.test(getComputedStyle(p).overflowY)) { p.scrollTop = g === 'end' ? p.scrollHeight : p.scrollTop - g; break; }
   }, gap ?? 40).catch((e) => errors.push(`scroll "${text}": ${String(e).slice(0, 120)}`));
   await page.waitForTimeout(800);
+  if (!again) await scrollTo(page, text, gap, errors, true);
 }
 
 // The run's list: every shot with its id, locale, where it is written and the expected count per listing.
