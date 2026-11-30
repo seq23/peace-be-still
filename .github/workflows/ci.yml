@@ -44,6 +44,8 @@ jobs:
       - run: node --test scripts/test/tap-through-flows.test.mjs
       # The PR app check's locked-file step (scripts/leave-out-locked.mjs) leaves out ciphertext only.
       - run: node --test scripts/test/leave-out-locked.test.mjs
+      # A store-shot chat retry is a new install, never a walled second conversation (scripts/store-shots/chatRetry.mjs).
+      - run: node --test scripts/test/store-shots-chat-retry.test.mjs
   # The device gate's own logic (scripts/device-gate: taps only where they land, tries never add up to a false pass,
   # every check in one group with a mutation of its own), with no Simulator. The gate itself is device-gate.yml.
   device-gate-harness:

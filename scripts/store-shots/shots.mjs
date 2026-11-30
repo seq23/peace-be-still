@@ -26,6 +26,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
+import { asNewInstall } from './chatRetry.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -483,7 +484,16 @@ for (const shot of RUN) {
     let tried = [];
     for (let attempt = 0; attempt < 3 && answer?.kind !== 'answer'; attempt++) {
       tried = [];
-      if (attempt) { console.log('retry chat', shot.id, attempt); await page.getByText(t['chat.new'], { exact: true }).first().click().catch(() => undefined); await page.waitForTimeout(5000 * attempt); }
+      // A retry is a new install, never a second conversation on this one (chatRetry.mjs).
+      if (attempt) {
+        console.log('retry chat', shot.id, attempt, `(answered ${answer?.kind ?? 'nothing'})`);
+        await page.waitForTimeout(5000 * attempt);
+        await asNewInstall(page);
+        await settle(page);
+        await page.getByText(t['chat.free.continue'], { exact: true }).first().click({ timeout: 8000 }).catch(() => undefined);
+        await page.getByText(t['chat.new'], { exact: true }).first().click({ timeout: 8000 }).catch(() => undefined);
+        await page.waitForTimeout(800);
+      }
       await page.getByLabel(t['chat.input']).first().fill(shot.chat).catch((e) => tried.push(`chat input: ${String(e).slice(0, 120)}`));
       const reply = page.waitForResponse((r) => /\/api\/chat$/.test(new URL(r.url()).pathname) && r.request().method() === 'POST', { timeout: 120000 }).catch(() => null);
       await page.getByRole('button', { name: t['chat.send'] }).first().click().catch((e) => tried.push(`chat send: ${String(e).slice(0, 120)}`));
