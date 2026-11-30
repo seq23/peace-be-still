@@ -56,10 +56,14 @@ export function DeclarationVerse({ passage }: { passage: string }) {
   const t = useT('journey');
   const translation = translationFor(t.locale);
   const verses = useStoredVerses(passage, translation);
-  if (verses === undefined) return <Body size={14}>{t('reader.loading')}</Body>;
+  // The reference is known from the passage alone, so it shows at once; only the words wait on the bundled Bible,
+  // whose first open on a fresh install can take many seconds (gate run 46360895543: over 30 s on a busy runner).
+  const ref = parseReference(passage);
+  const cite = ref ? citation(formatReference(ref, t.locale), translation) : null;
+  if (verses === undefined) return <Body size={14}>{t('reader.loading')}{cite ? <>{'\n'}{cite}</> : null}</Body>;
   if (!verses) return <Body size={14}>{t('daily.verseUnavailable')}</Body>;
   return <Body size={14}>
     <VerseText verses={verses} />
-    {'\n'}{citation(formatReference(parseReference(passage)!, t.locale), translation)}
+    {cite ? <>{'\n'}{cite}</> : null}
   </Body>;
 }

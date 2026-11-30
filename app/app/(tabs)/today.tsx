@@ -2,10 +2,10 @@
 import { contentLanguage, isCjk } from '../../src/i18n';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { dayKey, journeyById } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
-import { Body, Card, Label, Screen, TextLink, hangulWords, styles, usePalette } from '../../src/ui';
+import { Body, Card, Chevron, Label, Screen, TextLink, hangulWords, styles, usePalette } from '../../src/ui';
 import { fonts } from '../../src/theme/tokens';
 import { useCanUse } from '../../src/purchases/provider';
 import { daily, pages, useDeclaration, useStories, type DailyPage } from '../../src/screens/daily/Daily';
@@ -13,7 +13,7 @@ import { DeclarationVerse } from '../../src/screens/daily/DeclarationVerse';
 import { dawnLabel } from '../../src/screens/daily/Dawn';
 import { WeekStrip } from '../../src/ui/week';
 import { HomeLink } from '../../src/ui/home';
-import { ReminderOffer, useReminder } from '../../src/reminders';
+import { offersReminder, ReminderOffer, useReminder } from '../../src/reminders';
 import { clock } from '../../src/clock';
 import { listenTracks, isPreviewSample } from '../../src/screens/listen/preview';
 import { usePublishedAudio } from '../../src/screens/listen/availability';
@@ -21,6 +21,10 @@ import { BackToSleep, useSmallHours } from '../../src/screens/listen/HushScreen'
 import { backToSleepTrack } from '../../src/screens/listen/hush';
 import type { Track } from '../../src/player/library';
 import { OwnNightEntry } from '../../src/ownNight/Entry';
+import { PaidCard } from '../../src/purchases/PaidOffer';
+import { MOMENTS } from '../../src/moments';
+import { momentKey } from '../../src/screens/moments/Moment';
+
 
 export default function Today() {
   const { settings } = useSettings();
@@ -62,6 +66,7 @@ export default function Today() {
   return (
     <Screen edges={['top']}>
       <HomeLink />
+      <JourneyRow />
       {canUse('streak') && <WeekStrip />}
       <ReminderOffer />
       {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t('today.declaration.label'), word.key ? t(word.key) : word.text!, <>
@@ -84,12 +89,61 @@ export default function Today() {
           <TextLink onPress={() => router.navigate('/nights')}>{`${t('today.open')}  ›`}</TextLink>
         </View>
       </Card>
+      {/* The paid card sits under today's own items, never above them, and waits while the reminder asks (one pill a screen). */}
+      {!offersReminder(reminder) && <PaidCard />}
+      {faith && <Moments />}
       {faith && (canUse(pages.plans.feature) || canUse(pages.journal.feature)) && <Card>
         <Label>{t('daily.more')}</Label>
         {canUse(pages.plans.feature) && <TextLink onPress={() => open('plans')}>{t('daily.title.plans')}</TextLink>}
         {canUse(pages.journal.feature) && <TextLink onPress={() => open('journal')}>{t('daily.title.journal')}</TextLink>}
-        <TextLink onPress={() => router.push('/grief')}>{t('grief.name')}</TextLink>
       </Card>}
     </Screen>
+  );
+}
+
+/** Her journey's name and "Change ›", one tap to the journey picker for this door (her words 29 Nov 2026: "the page u see
+ * after u select god's word is hard to find again too!!!"). Change mode, so Back returns here and nothing is lost. */
+function JourneyRow() {
+  const { settings } = useSettings();
+  const t = useT('journey');
+  const c = usePalette();
+  const router = useRouter();
+  const journey = settings.journey ? journeyById(settings.journey) : undefined;
+  if (!journey) return null;
+  return (
+    <View testID="journey-row" style={[styles.row, { alignItems: 'center', marginTop: -6 }]}>
+      <View style={[styles.grow, { gap: 2 }]}>
+        <Label>{t('today.journey.label')}</Label>
+        <Text style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{t(journey.name)}</Text>
+        {journey.subtitle && <Body size={14}>{t(journey.subtitle)}</Body>}
+      </View>
+      <Pressable testID="journey-change" accessibilityRole="link" accessibilityLabel={t('today.journey.changeA11y')} hitSlop={10}
+        onPress={() => router.push({ pathname: '/journeys', params: { change: '1', door: settings.door ?? 'faith' } })}
+        style={{ minHeight: 44, justifyContent: 'center', paddingLeft: 12 }}>
+        <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: c.accent }}>{`${t('today.journey.change')}  ›`}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+/** "For when…": every moment of the God's Word door, one quiet row each (src/moments.ts). */
+function Moments() {
+  const t = useT('journey');
+  const c = usePalette();
+  const router = useRouter();
+  return (
+    <Card style={{ paddingVertical: 8 }}>
+      <View testID="moments" accessibilityRole="list">
+        <Label style={{ paddingTop: 8, paddingBottom: 4 }}>{t('moment.list.label')}</Label>
+        {MOMENTS.map((moment, i) => (
+          <Pressable key={moment.id} accessibilityRole="link" accessibilityLabel={t(momentKey(moment.id, 'title'))}
+            onPress={() => router.push({ pathname: '/moment/[id]', params: { id: moment.id } })}
+            style={({ pressed }) => [styles.row, { minHeight: 48, borderTopWidth: i ? 1 : 0, borderColor: c.line, opacity: pressed ? 0.7 : 1 }]}>
+            <Text style={[styles.grow, { fontFamily: fonts.body, fontSize: 16, lineHeight: 22, color: c.ink, paddingVertical: 10 }, hangulWords(t(momentKey(moment.id, 'row'))).style]}>{t(momentKey(moment.id, 'row'))}</Text>
+            <Chevron />
+          </Pressable>
+        ))}
+      </View>
+    </Card>
   );
 }

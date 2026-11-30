@@ -1,43 +1,54 @@
-// "For when you've lost someone" (21 Nov 2026), a journey in the God's Word door. Free: every stored verse (KJV or
-// RV1909, read by reference from the bundled Bible) with one short, gentle line. Its whispered nights are listed
-// only once their audio is published, and follow the sleep-night rule (first night free, then one a week).
-// It points to a pastor or a grief counselor; the crisis lines are the same as the disclaimer's.
+// A "For when…" moment (src/moments.ts) in the God's Word door: grief (21 Nov 2026) and the moments added 29 Nov 2026.
+// Free: every stored verse (KJV, RV1909, 개역한글 or 1919 和合本, read by reference from the bundled Bible) with one
+// short first-person line, "Talk it through" into Bible chat with the moment as her first words (never sent for her),
+// a shelf of whispered nights only once their audio is published, and the region's crisis line where it can touch harm.
 import { contentLanguage, isCjk } from '../../i18n';
 import React from 'react';
 import { Text, View } from 'react-native';
 import { citation, formatReference, parseReference, translationFor } from '../../bible/core';
-import { griefLines, type GriefLine } from '../../content';
+import { momentLines, type MomentLine } from '../../content';
+import type { Key } from '../../i18n';
+import { tabsFor } from '../../model';
+import { momentNights, type Moment as MomentEntry } from '../../moments';
 import { onePerScript, trackTitle, type Track } from '../../player/library';
 import { useSettings, useT } from '../../settings';
 import { fonts } from '../../theme/tokens';
-import { BackLink, Body, Card, Chevron, Label, Screen, Title, styles, usePalette } from '../../ui';
+import { BackLink, Body, Card, Chevron, Label, PillButton, Screen, Title, styles, usePalette } from '../../ui';
 import { HelpLine, phoneRegion } from '../../chat/HelpLine';
 import { useStoredVerses, VerseText } from '../daily/DeclarationVerse';
 import { usePublishedAudio } from '../listen/availability';
-import { shelfOf, trackBelongsToDoor } from '../listen/catalog';
+import { trackBelongsToDoor } from '../listen/catalog';
 import { downloadAvailable, useOffline } from '../listen/offline';
 import { isPreviewSample, listenTracks } from '../listen/preview';
 
-export function Grief({ back, listen }: { back: () => void; listen: (track: Track) => void }) {
+export const momentKey = (id: string, part: 'title' | 'row' | 'intro' | 'chat' | 'help') => `moment.${id}.${part}` as Key;
+
+export function Moment({ moment, back, listen, talk }: { moment: MomentEntry; back: () => void; listen: (track: Track) => void; talk: () => void }) {
   const t = useT('journey');
   const c = usePalette();
   const { settings } = useSettings();
   const published = usePublishedAudio();
   const user = useOffline(settings.age);
   const playable = (track: Track) => isPreviewSample(track) || published?.get(track.file) === track.sha256 || downloadAvailable(track, user);
-  const nights = onePerScript(listenTracks().filter(track => track.lang === contentLanguage(t.locale) && trackBelongsToDoor(track, settings.door) && shelfOf(track) === 'grief'), playable)
-    .filter(playable);
+  const mine = listenTracks().filter(track => track.lang === contentLanguage(t.locale) && trackBelongsToDoor(track, settings.door));
+  const nights = onePerScript(momentNights(moment, mine), playable).filter(playable);
+  // Under 13 there is no chat, so no way into it either.
+  const canTalk = tabsFor(settings).includes('chat');
   return (
     <Screen>
       <BackLink onPress={back}>{t('common.back')}</BackLink>
       <View style={{ gap: 6 }}>
         <Label>{t('doorName.faith')}</Label>
-        <Title>{t('grief.name')}</Title>
-        <Body>{t('grief.intro')}</Body>
+        <Title>{t(momentKey(moment.id, 'title'))}</Title>
+        <Body>{t(momentKey(moment.id, 'intro'))}</Body>
       </View>
-      {griefLines(t.locale).map(line => <Line key={line.id} line={line} />)}
+      {momentLines(moment.id, t.locale).map(line => <Line key={line.id} line={line} />)}
+      {canTalk && <View style={{ gap: 8 }}>
+        <Body size={14}>{t('moment.talk.detail')}</Body>
+        <PillButton onPress={talk}>{t('moment.talk')}</PillButton>
+      </View>}
       {nights.length > 0 && <View style={{ gap: 8 }}>
-        <Label>{t('grief.nights')}</Label>
+        <Label>{t('moment.nights')}</Label>
         {isCjk(t.locale) && <Body size={14}>{t('content.audioInEnglish')}</Body>}
         {nights.map(track => <Card key={track.file} onPress={() => listen(track)} label={trackTitle(track, contentLanguage(t.locale))}>
           <View style={styles.row}>
@@ -46,16 +57,16 @@ export function Grief({ back, listen }: { back: () => void; listen: (track: Trac
           </View>
         </Card>)}
       </View>}
-      <Card style={{ gap: 8 }}>
-        <Label>{t('grief.help.label')}</Label>
-        <Body muted={false}>{t('grief.help.people')}</Body>
+      {moment.help && <Card style={{ gap: 8 }}>
+        <Label>{t('moment.help.label')}</Label>
+        <Body muted={false}>{t(momentKey(moment.id, 'help'))}</Body>
         <HelpLine region={phoneRegion()} t={t} style={{ color: c.muted, fontFamily: fonts.body, fontSize: 14, lineHeight: 20 }} link={c.accent} />
-      </Card>
+      </Card>}
     </Screen>
   );
 }
 
-function Line({ line }: { line: GriefLine }) {
+function Line({ line }: { line: MomentLine }) {
   const t = useT('journey');
   const c = usePalette();
   const translation = translationFor(t.locale);

@@ -6,9 +6,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync } from 'node:zlib';
-import { displayRuns, formatReference, parseReference } from '../src/bible/core';
+import { displayRuns, formatReference, parseReference, TRANSLATION_CREDIT, translationFor } from '../src/bible/core';
 import { mindsetDeclarations, mindsetTopics, plans } from '../src/screens/daily/content';
-import { byTopic, dailyDeclaration, griefLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
+import { byTopic, dailyDeclaration, momentLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
 import type { DailyPage } from '../src/screens/daily/Daily';
 import { test, beforeEach, mock } from 'node:test';
 import { strict as assert } from 'node:assert';
@@ -147,6 +147,7 @@ const screens = {
   paid: require('../app/paid').default,
   notFound: require('../app/+not-found').default,
   grief: require('../app/grief').default,
+  moment: require('../app/moment/[id]').default,
 };
 const { clock } = require('../src/clock') as typeof import('../src/clock');
 const { shelfOf } = require('../src/screens/listen/catalog') as typeof import('../src/screens/listen/catalog');
@@ -844,7 +845,7 @@ test('Korean and Chinese screens never show English silently: English audio and 
         const english = shown.filter(text => englishRun.test(text.replace(names, ' ')));
         if (english.length && !said.some(note => shown.includes(note))) leaks.push(`${language} ${person.journey} ${name}: ${english.slice(0, 2).join(' / ')}`);
         // The quiet lines are written in English and Spanish only: the verse shows alone (a note about the English audio below never excuses them).
-        if (name === 'grief') for (const line of griefLines('en')) assert.ok(!shown.includes(line.text), `${language} grief shows English: ${line.text}`);
+        if (name === 'grief') for (const line of momentLines('grief', 'en')) assert.ok(!shown.includes(line.text), `${language} grief shows English: ${line.text}`);
         if (name === 'today' && person.door !== 'mindset') assert.ok(shown.includes(said[1]), `${language} Today says the story is in English`);
         if (name === 'nights') {
           // The shelves list the English audio the library has (never "audio is not ready" on every shelf).
@@ -1255,7 +1256,7 @@ async function assertShelvesFollowLibrary(tree: ReactTestRenderer, locale: 'en' 
     ? [[loc['journey.imaginationNights.name'], count('listen.nights', on('imagination').length), on('imagination'), true]]
     : [
       [loc['journey.psalmNights.name'], count('listen.whisperedNights', on('psalms').length), on('psalms'), true],
-      [loc['grief.name'], count('listen.nights', on('grief').length), on('grief'), false],
+      [loc['moment.grief.title'], count('listen.nights', on('grief').length), on('grief'), false],
       [loc['listen.bibleByBook'], count('listen.books', books.size), [...books.values()].flat(), true],
       [loc['listen.bibleStories'], count('listen.stories', on('bibleStories').length), locale === 'en' ? on('bibleStories') : [], false],
       locale === 'es'
@@ -2019,7 +2020,7 @@ const gate = (tree: ReactTestRenderer) => texts(tree).at(-1);
 
 test('Settings opens the paid plan and its close control takes the visitor back', async () => {
   const settings = await mount('settings', readyForPaid);
-  await press(settings, /paid plan/i);
+  await press(settings, en['paid.offer.cta.faith']);
   assert.deepEqual(calls, [['push', '/paid']]);
   const tree = await mount('paid', readyForPaid);
   assert.match(strings(tree), /App Store prices are unavailable/i);
@@ -2053,6 +2054,10 @@ test('the rendered paid lane discloses benefits, actual store prices, renewal te
       assert.match(choices()[1].props['aria-label'], es ? /Mensual.*\$6\.29.*al mes/ : /Monthly.*\$6\.29.*a month/);
       assert.equal(choices()[0].props['aria-checked'], true);
       assert.match(textOf(paidControls(tree)[0]), /\$38\.49/);
+      // "Apple charges … renews …" is fine print under the button: smaller than every body line, never a headline.
+      const renewal = host(tree, 'Text').filter(n => /(charges|cobra) \$38\.49/.test(textOf(n)));
+      assert.ok(renewal.length > 0);
+      for (const n of renewal) assert.ok([n.props.style].flat(9).filter(Boolean).every((x: any) => x.fontSize === undefined || x.fontSize <= 12));
       for (const meaning of es
         ? [/memoria/, /cada noche/, /historias anteriores/, /sin conexión/, /sin período de prueba/i, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Chat bíblico ilimitado \\| Privado en los primeros ${PAID_CHAT_MESSAGES} mensajes de cada día; después, el chat sigue, pero ya no es privado\\. \\| Los chats privados nunca`), /servicios de IA gratis, que pueden usarlo para entrenar/, /24 horas/]
         : [/remembers/, /every night/, /past story/, /offline/, /no trial/i, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Unlimited Bible chat \\| Private for your first ${PAID_CHAT_MESSAGES} messages each day; after that, chat keeps going, just not private\\. \\| Your private chats are never`), /free AI services first, and they may use it for training/, /24 hours/]) {
@@ -3200,10 +3205,11 @@ test('For when you\'ve lost someone: free stored verses and gentle lines, a past
   const person = { ...base, journey: 'psalm-nights' };
   const today = await mount('today', person);
   try {
-    await press(today, en['grief.name']);
-    assert.deepEqual(calls.pop(), ['push', '/grief']);
+    await press(today, en['moment.grief.title']);
+    assert.deepEqual(calls.pop(), ['push', { pathname: '/moment/[id]', params: { id: 'grief' } }]);
   } finally { await act(async () => today.unmount()); }
-  const lines = JSON.parse(readFileSync('../content/grief/en.json', 'utf8')).items as { ref: string; declaration: string }[];
+  const lines = (JSON.parse(readFileSync('../content/moments/en.json', 'utf8')).items as { moment: string; ref: string; declaration: string }[]).filter(line => line.moment === 'grief');
+  assert.equal(lines.length, 10, 'the grief lines are all there');
   const voiced = griefTrack();
   await withTracks([voiced], [], async () => {
     let tree = await mount('grief', person);
@@ -3215,7 +3221,7 @@ test('For when you\'ve lost someone: free stored verses and gentle lines, a past
       assert.ok(texts(tree).includes(storedVerse('ECC', 3, 4)), strings(tree));
       // The crisis line is the phone region's (the render phone is en-US: 988), as one line with its links.
       const links = () => host(tree, 'Text').filter(n => n.props.accessibilityRole === 'link').map(n => n.props.accessibilityLabel);
-      assert.ok(shown.includes(en['grief.help.people']));
+      assert.ok(shown.includes(en['moment.grief.help']));
       assert.deepEqual(links(), [en['chat.call.988'], en['chat.text.988']], 'an en-US phone gets 988');
       await act(async () => tree.unmount());
       // The phone's region picks the line, never its language: Mexico gets Línea de la Vida; a Korean phone in the US 988.
@@ -3227,7 +3233,7 @@ test('For when you\'ve lost someone: free stored verses and gentle lines, a past
       tree = await mount('grief', { ...person, language: 'ko' });
       assert.deepEqual(links(), [ko['chat.call.988'], ko['chat.text.988']], 'a Korean phone in the US');
       delete (globalThis as any).__pbsRegion;
-      assert.ok(!shown.includes(en['grief.nights']) && !strings(tree).includes(trackTitle(voiced, 'en')), 'a voiced but unpublished night is not shown');
+      assert.ok(!shown.includes(en['moment.nights']) && !strings(tree).includes(trackTitle(voiced, 'en')), 'a voiced but unpublished night is not shown');
       assert.deepEqual(faithContentIssues(strings(tree)), []);
     } finally { await act(async () => tree.unmount()); }
     publishedTracks = [...publishedTracks, voiced];
@@ -3241,7 +3247,7 @@ test('For when you\'ve lost someone: free stored verses and gentle lines, a past
     tree = await mount('nights', person);
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
     try {
-      await press(tree, en['grief.name']);
+      await press(tree, en['moment.grief.title']);
       assert.ok(strings(tree).includes(trackTitle(voiced, 'en')));
     } finally { await act(async () => tree.unmount()); }
   });
@@ -3250,8 +3256,8 @@ test('For when you\'ve lost someone: free stored verses and gentle lines, a past
   const spanish = await mount('grief', { ...base, journey: 'mi-refugio', voice: 'spanish' });
   await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
   try {
-    const es1 = JSON.parse(readFileSync('../content/grief/es.json', 'utf8')).items[0].declaration;
-    assert.ok(texts(spanish).includes(es['grief.name']) && texts(spanish).includes(es1));
+    const es1 = JSON.parse(readFileSync('../content/moments/es.json', 'utf8')).items.find((line: { moment: string }) => line.moment === 'grief').declaration;
+    assert.ok(texts(spanish).includes(es['moment.grief.title']) && texts(spanish).includes(es1));
   } finally { await act(async () => spanish.unmount()); }
 });
 
@@ -3793,4 +3799,241 @@ test('Write your own night deletes only its own recordings: a file outside its f
   assert.deepEqual(await savedNights.remove('x1'), { ok: false, reason: 'failed' });
   assert.equal(ownNightsSaved().length, 1);
   clearNights();
+});
+
+// ---- Her asks 29 Nov 2026: more "For when…" moments, the journey picker one tap from Today, a real paid button in
+// Settings, and one calm paid card on Today and the empty chat for the free lane.
+const { MOMENTS } = require('../src/moments') as typeof import('../src/moments');
+const { OFFER_HIDDEN_KEY } = require('../src/purchases/PaidOffer') as typeof import('../src/purchases/PaidOffer');
+const zhHans = require('../src/i18n/zh-Hans.json');
+const zhHant = require('../src/i18n/zh-Hant.json');
+const momentCopy = { en, es, ko, 'zh-Hans': zhHans, 'zh-Hant': zhHant } as Record<string, Record<string, string>>;
+/** Waits until every verse card has loaded (the Bible opens on the first read). */
+async function versesLoaded(tree: ReactTestRenderer, loading: string) {
+  for (let i = 0; i < 150 && texts(tree).includes(loading); i++) await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
+}
+
+test('Today on the God\'s Word door lists every "For when…" moment and each opens its own screen; the Mindset door never sees them', async () => {
+  assert.ok(MOMENTS.length >= 7 && MOMENTS.length <= 9, `${MOMENTS.length} moments`);
+  const person = { ...base, journey: 'psalm-nights' };
+  const today = await mount('today', person);
+  try {
+    const list = today.root.findAll(n => n.props.testID === 'moments' && (n.type as unknown) === 'View');
+    assert.equal(list.length, 1, 'one "For when…" list');
+    const rows = list[0].findAll(n => (n.type as unknown) === 'Pressable');
+    assert.deepEqual(rows.map(r => r.props.accessibilityLabel), MOMENTS.map(m => en[`moment.${m.id}.title`]));
+    assert.deepEqual(rows.map(textOf), MOMENTS.map(m => `${en[`moment.${m.id}.row`]} ›`));
+    for (const m of MOMENTS) {
+      await press(today, en[`moment.${m.id}.title`]);
+      assert.deepEqual(calls.pop(), ['push', { pathname: '/moment/[id]', params: { id: m.id } }]);
+    }
+  } finally { await act(async () => today.unmount()); }
+  const mindset = { ...base, door: 'mindset', journey: 'imagination-nights' } as const;
+  const mind = await mount('today', mindset);
+  try {
+    assert.equal(mind.root.findAll(n => n.props.testID === 'moments').length, 0);
+    for (const m of MOMENTS) assert.ok(!strings(mind).includes(en[`moment.${m.id}.row`]), m.id);
+  } finally { await act(async () => mind.unmount()); }
+  for (const m of MOMENTS) {
+    const tree = await mount('moment', mindset, { id: m.id });
+    assert.equal(host(tree, 'Redirect')[0]?.props.href, '/today', `the Mindset door never opens ${m.id}`);
+    await act(async () => tree.unmount());
+  }
+  const unknown = await mount('moment', person, { id: 'not-a-moment' });
+  assert.equal(host(unknown, 'Redirect')[0]?.props.href, '/today');
+  await act(async () => unknown.unmount());
+});
+
+test('every moment shows its stored verses in each language\'s Bible, its own quiet lines (never English on a Korean or Chinese screen), the help card only where it can touch harm, and Talk it through', async () => {
+  for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
+    const loc = momentCopy[language];
+    const cjk = language !== 'en' && language !== 'es';
+    for (const m of MOMENTS) {
+      const tree = await mount('moment', { ...base, journey: 'psalm-nights', language }, { id: m.id });
+      try {
+        await versesLoaded(tree, loc['reader.loading']);
+        const shown = texts(tree);
+        const at = `${language} ${m.id}`;
+        assert.ok(shown.includes(loc[`moment.${m.id}.title`]) && shown.includes(loc[`moment.${m.id}.intro`]), at);
+        assert.ok(!shown.includes(loc['daily.verseUnavailable']) && !shown.includes(loc['reader.loading']), `${at}: every verse loads`);
+        const lines = momentLines(m.id, language);
+        assert.ok(lines.length >= 4 && lines.length <= 10, `${at}: ${lines.length} lines`);
+        const english = momentLines(m.id, 'en');
+        for (const line of lines) assert.equal(shown.includes(line.text), !cjk, `${at}: ${line.text}`);
+        if (cjk) for (const line of english) assert.ok(!shown.includes(line.text), `${at} shows English: ${line.text}`);
+        // One citation per line, in this language's Bible: "· KJV" / "· RV1909", or the 개역한글 / 和合本 credit line under it.
+        const credit = TRANSLATION_CREDIT[translationFor(language)];
+        const cites = shown.filter(text => credit ? text.endsWith(`\n${credit}`) : / · (KJV|RV1909)$/.test(text));
+        assert.equal(!!credit, cjk, at);
+        assert.equal(cites.length, lines.length, `${at}: ${cites.join(', ')}`);
+        const crisis = host(tree, 'Text').filter(n => n.props.accessibilityRole === 'link');
+        assert.equal(shown.includes(loc['moment.help.label']), m.help, `${at}: help card`);
+        assert.equal(crisis.length > 0, m.help, `${at}: crisis line links`);
+        if (m.help) assert.ok(shown.includes(loc[`moment.${m.id}.help`]), at);
+        assert.deepEqual(faithContentIssues(strings(tree)), [], at);
+        await press(tree, loc['moment.talk']);
+        assert.deepEqual(calls.pop(), ['navigate', { pathname: '/chat', params: { moment: m.id } }], at);
+      } finally { await act(async () => tree.unmount()); }
+    }
+  }
+  // Under 13 there is no chat, so no Talk it through.
+  const child = await mount('moment', { ...base, age: 'child', journey: 'psalm-nights' }, { id: 'lonely' });
+  try { assert.ok(!texts(child).includes(en['moment.talk'])); } finally { await act(async () => child.unmount()); }
+});
+
+test('a moment\'s whispered nights shelf appears only with published audio that fits it, never empty', async () => {
+  const night = MOMENTS.find(m => m.id === 'night')!;
+  const family = MOMENTS.find(m => m.id === 'family')!;
+  assert.deepEqual(family.psalms, [], 'home is hurting has no night that fits');
+  const psalm4 = audioTracks.find(track => track.kind === 'psalm-night' && track.lang === 'en' && !track.journey && track.scriptureRef?.startsWith('PSA 4:'))!;
+  assert.ok(psalm4, 'the library has the Psalm 4 night');
+  const person = { ...base, journey: 'psalm-nights' };
+  for (const [published, id, shelf] of [[[], 'night', false], [[psalm4], 'night', true], [audioTracks, 'family', false]] as const) {
+    publishedTracks = [...published];
+    const tree = await mount('moment', person, { id });
+    try {
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
+      assert.equal(texts(tree).includes(en['moment.nights']), shelf, `${id} with ${published.length} published`);
+      if (shelf) {
+        assert.ok(strings(tree).includes(trackTitle(psalm4, 'en')));
+        await press(tree, trackTitle(psalm4, 'en'));
+        assert.deepEqual(calls.pop(), ['push', { pathname: '/listen/[track]', params: { track: psalm4.sha256 } }]);
+      }
+    } finally { await act(async () => tree.unmount()); }
+  }
+  assert.ok(night.psalms.includes(4));
+});
+
+test('/grief still opens "For when you\'ve lost someone"', async () => {
+  const tree = await mount('grief', { ...base, journey: 'psalm-nights' });
+  try {
+    assert.ok(texts(tree).includes(en['moment.grief.title']));
+    assert.equal(host(tree, 'Redirect').length, 0);
+  } finally { await act(async () => tree.unmount()); }
+});
+
+test('Today on both doors names her journey with "Change ›", one tap to the journey picker for that door', async () => {
+  for (const [person, door, name] of [
+    [{ ...base, journey: 'hush-harbor', voice: 'church' }, 'faith', en['journey.hushHarbor.name']],
+    [{ ...base, door: 'mindset', journey: 'imagination-nights' }, 'mindset', en['journey.imaginationNights.name']],
+  ] as const) {
+    const tree = await mount('today', person);
+    try {
+      const row = tree.root.findAll(n => n.props.testID === 'journey-row' && (n.type as unknown) === 'View');
+      assert.equal(row.length, 1, door);
+      assert.ok(textOf(row[0]).includes(name), `${door}: ${textOf(row[0])}`);
+      // It sits right under the Home mark, before today's own items.
+      const all = texts(tree);
+      assert.ok(all.indexOf(en['home.label']) < all.indexOf(name) && all.indexOf(name) < all.indexOf(en['today.journey.change'] + '  ›'));
+      await press(tree, en['today.journey.changeA11y']);
+      assert.deepEqual(calls.pop(), ['push', { pathname: '/journeys', params: { change: '1', door } }]);
+    } finally { await act(async () => tree.unmount()); }
+  }
+  // The picker says where it really lives now, in every language (it is no longer only in Settings).
+  for (const [lang, loc] of Object.entries(momentCopy)) {
+    assert.ok(loc['journeys.intro'].includes(loc['tabs.today']), `${lang}: ${loc['journeys.intro']}`);
+    assert.ok(!loc['journeys.intro'].includes(loc['settings.title']), `${lang} still says Settings: ${loc['journeys.intro']}`);
+  }
+});
+
+const pills = (tree: ReactTestRenderer) => host(tree, 'Pressable').filter(n => n.props.accessibilityRole === 'button' && textOf(n).endsWith('›') && n.props.style?.({ pressed: false })?.some?.((s: any) => s?.borderRadius === 999));
+
+test('Settings: the free lane gets the one still-water button, verb first, with the store\'s own prices; a member sees their plan; nobody under 13 sees either', async () => {
+  try {
+    asSubscriber(false);
+    const free = await mount('settings', readyForPaid);
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    try {
+      const button = pills(free);
+      assert.equal(button.length, 1, 'one pill');
+      assert.equal(button[0].props.accessibilityLabel, en['paid.offer.cta.faith']);
+      assert.ok(texts(free).includes(en['paid.offer.price'].replace('%{monthly}', '$6.29').replace('%{yearly}', '$38.49')), strings(free));
+      assert.ok(!texts(free).includes(en['paid.title']), 'the old "A paid plan" row is gone');
+      assert.doesNotMatch(strings(free), /trial|week|today only|hurry|ends soon/i);
+      await press(free, en['paid.offer.cta.faith']);
+      assert.deepEqual(calls.pop(), ['push', '/paid']);
+    } finally { await act(async () => free.unmount()); }
+    const mind = await mount('settings', { ...base, door: 'mindset', journey: 'imagination-nights' });
+    try { assert.equal(pills(mind)[0]?.props.accessibilityLabel, en['paid.offer.cta.mindset']); } finally { await act(async () => mind.unmount()); }
+    // A teen is never sold chat (teen chat has no paid capacity).
+    const teen = await mount('settings', { ...base, age: 'teen', journey: 'young-faith' });
+    try { assert.equal(pills(teen)[0]?.props.accessibilityLabel, en['paid.offer.cta.teen']); } finally { await act(async () => teen.unmount()); }
+    asSubscriber(true);
+    const member = await mount('settings', readyForPaid);
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    try {
+      assert.equal(pills(member).length, 0, 'a member gets no buy button');
+      assert.ok(texts(member).includes(en['paid.yours']) && texts(member).includes(en['paid.yours.value']), strings(member));
+      assert.ok(!host(member, 'Text').some(n => n.props.testID === 'offer-price'));
+    } finally { await act(async () => member.unmount()); }
+  } finally { storePaid = false; (globalThis as any).__pbsPlatform = 'web'; (globalThis as any).__pbsExpoConfig = undefined; }
+  (globalThis as any).__pbsPlatform = 'web';
+  const child = await mount('settings', { ...base, age: 'child', journey: 'psalm-nights' });
+  try {
+    assert.equal(pills(child).length, 0);
+    for (const key of ['paid.offer.cta.faith', 'paid.offer.cta.teen', 'paid.yours', 'paid.title']) assert.ok(!texts(child).includes(en[key]), key);
+  } finally { await act(async () => child.unmount()); }
+});
+
+test('Today and the empty chat: an adult on the free lane sees one calm paid card under today\'s items (door words, store prices, Not now for two weeks); a member, a teen or a child never does', async () => {
+  local.delete(OFFER_HIDDEN_KEY);
+  const card = (tree: ReactTestRenderer) => tree.root.findAll(n => n.props.testID === 'paid-card' && (n.type as unknown) === 'View');
+  try {
+    asSubscriber(false);
+    const faith = await mount('today', readyForPaid);
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    try {
+      assert.equal(card(faith).length, 1, strings(faith));
+      const words = textOf(card(faith)[0]);
+      for (const key of ['paid.offer.head.faith', 'paid.offer.body.faith']) assert.ok(words.includes(en[key]), key);
+      assert.ok(words.includes(en['paid.offer.price'].replace('%{monthly}', '$6.29').replace('%{yearly}', '$38.49')));
+      assert.deepEqual(faithContentIssues(words), []);
+      assert.doesNotMatch(words, /trial|week|today only|hurry|ends soon|guarantee/i);
+      // Below today's own items (the declaration and the night), never above them.
+      const all = texts(faith);
+      assert.ok(all.indexOf(en['paid.offer.head.faith']) > all.indexOf(en['today.declaration.label']), all.join(' | '));
+      assert.ok(all.indexOf(en['paid.offer.head.faith']) > all.findIndex(text => text.startsWith(en['today.tonight'].split('%{')[0])));
+      assert.equal(pills(faith).length, 1, 'the card\'s button is Today\'s one pill');
+      await press(faith, en['paid.offer.cta.faith']);
+      assert.deepEqual(calls.pop(), ['push', '/paid']);
+      await press(faith, en['paid.offer.notNow']);
+      assert.equal(card(faith).length, 0, 'Not now puts it away');
+      const until = Number(local.get(OFFER_HIDDEN_KEY));
+      assert.ok(until > Date.now() + 13 * 86_400_000 && until < Date.now() + 15 * 86_400_000, 'for two weeks');
+    } finally { await act(async () => faith.unmount()); }
+    const later = await mount('today', readyForPaid);
+    try { assert.equal(card(later).length, 0, 'still away on the next open'); } finally { await act(async () => later.unmount()); }
+    local.delete(OFFER_HIDDEN_KEY);
+    const mind = await mount('today', { ...base, door: 'mindset', journey: 'imagination-nights' });
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    try {
+      assert.equal(card(mind).length, 1);
+      const words = textOf(card(mind)[0]);
+      assert.ok(words.includes(en['paid.offer.head.mindset']) && !words.includes(en['paid.offer.head.faith']) && !/Bible/.test(words), words);
+    } finally { await act(async () => mind.unmount()); }
+    for (const person of [{ ...base, age: 'teen', journey: 'young-faith' }, { ...readyForPaid }] as Settings[]) {
+      if (person.age === 'adult') asSubscriber(true);
+      const tree = await mount('today', person);
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      try { assert.equal(card(tree).length, 0, `${person.age} ${storePaid ? 'member' : 'free'}`); } finally { await act(async () => tree.unmount()); }
+    }
+  } finally { storePaid = false; (globalThis as any).__pbsPlatform = 'web'; (globalThis as any).__pbsExpoConfig = undefined; local.delete(OFFER_HIDDEN_KEY); }
+  const child = await mount('today', { ...base, age: 'child', journey: 'psalm-nights' });
+  try { assert.equal(card(child).length, 0); } finally { await act(async () => child.unmount()); }
+});
+
+
+test('Today\'s verse card names its reference while the bundled Bible is still opening (fresh install, slow first open)', async () => {
+  (globalThis as any).__pbsSqlFailures = 3;
+  const tree = await mount('today', { ...base, journey: 'psalm-nights' });
+  try {
+    const shown = strings(tree);
+    const card = texts(tree).find(x => x.startsWith(en['reader.loading']));
+    assert.ok(card, `the verse words are still loading: ${shown}`);
+    assert.match(card!, /\n[1-3]?\s?[A-Z][a-z]+ \d+:\d+(-\d+)? · KJV$/, `a reference shows under "Loading…" before the verse loads`);
+  } finally {
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 2000)); });
+    (globalThis as any).__pbsSqlFailures = 0;
+    await act(async () => tree.unmount());
+  }
 });

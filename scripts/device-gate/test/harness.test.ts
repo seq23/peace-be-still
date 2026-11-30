@@ -274,3 +274,10 @@ test('Today in the small hours: the morning-word check opens "Show everything" b
   const night = body.search(/^\s*past3am\(c\);/m), look = body.indexOf("t('today.declaration.label')");
   assert.ok(night > 0 && look > night, 'past3am(c) runs before the declaration is looked for');
 });
+
+test('Settings is judged once its list is drawn, not on the first read after the title', () => {
+  const src = readFileSync(pathJoin(root, 'scripts/device-gate/checks.ts'), 'utf8');
+  const body = src.slice(src.indexOf("'settings': {"), src.indexOf("'korean': {"));
+  const wait = body.search(/^\s*c\.ui\.waitFor\(els => els\.some\(e => e\.text === t\('settings\.language'\)/m), read = body.indexOf('const words = allWords(c);');
+  assert.ok(wait > 0 && read > wait, 'the Settings list is waited for before its words are read');
+});

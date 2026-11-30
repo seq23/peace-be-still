@@ -126,12 +126,17 @@ export function useReminder() {
 
 export { formatTime } from './reminder';
 
+/** Whether Today shows the reminder's pre-ask now (its pill is then Today's one button, so the paid card waits). */
+export function offersReminder(reminder: ReturnType<typeof useReminder>) {
+  return reminder.ready && reminder.available && shouldOffer(reminder.state);
+}
+
 /** Our own calm pre-ask, shown after first value. "Turn on" leads to the phone's prompt; "Not now" waits 7 days. */
 export function ReminderOffer() {
   const t = useT('journey');
   const c = usePalette();
   const reminder = useReminder();
-  if (!reminder.ready || !reminder.available || !shouldOffer(reminder.state)) return null;
+  if (!offersReminder(reminder)) return null;
   return (
     <Card>
       <View testID="reminder-offer" style={{ gap: 8 }}>
