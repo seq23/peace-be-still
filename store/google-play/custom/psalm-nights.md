@@ -14,7 +14,7 @@ Fall asleep to the Psalms, whispered.
 
 Psalm Nights reads the Psalms of the King James Bible in a soft whisper, one for each night, with a sleep timer that fades out and a screen that dims while you listen. Your first night is free, then one a week. The whole Bible is free to read.
 
-Free, and it stays free: the whole Bible to read, and nearly every chapter read aloud. Today's story. One chat a day, up to 5 messages (ages 13 to 17: one AI answer a day). Your first sleep night, then one a week. A word for each morning, a journal and saved verses.
+Free, and it stays free: the whole Bible to read, and most chapters read aloud. Today's story. One chat a day, up to 5 messages (ages 13 to 17: one AI answer a day). Your first sleep night, then one a week. A word for each morning, a journal and saved verses.
 
 A paid plan adds unlimited Bible chat, chat that remembers what you are carrying, a session every night, every past story, longer plans and offline listening. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
 
@@ -33,7 +33,7 @@ Duérmete con los Salmos, susurrados.
 
 Salmos para dormir lee los Salmos de la Reina-Valera 1909 en un susurro suave, uno para cada noche, con un temporizador que se desvanece y una pantalla que se oscurece mientras escuchas. Tu primera noche es gratis, y luego una por semana. Toda la Biblia es gratis para leer.
 
-Gratis, y sigue gratis: toda la Biblia para leer, y casi todos los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana, un diario y versículos guardados.
+Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana, un diario y versículos guardados.
 
 Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, todas las historias anteriores, planes más largos y escuchar sin conexión. Privado en los primeros 50 mensajes de cada día; después, el chat sigue, pero ya no es privado. Los chats privados nunca se usan para entrenar IA.
 

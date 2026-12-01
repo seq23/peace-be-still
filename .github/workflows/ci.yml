@@ -44,6 +44,32 @@ jobs:
       - run: node --test scripts/test/tap-through-flows.test.mjs
       # The PR app check's locked-file step (scripts/leave-out-locked.mjs) leaves out ciphertext only.
       - run: node --test scripts/test/leave-out-locked.test.mjs
+      # A store-shot chat retry is a new install, never a walled second conversation (scripts/store-shots/chatRetry.mjs).
+      - run: node --test scripts/test/store-shots-chat-retry.test.mjs
+  # Every store picture is byte for byte one green Store screenshots run's output (scripts/store-shots/proof.mjs; PR #191
+  # review 30 Nov 2026). The bytes are checked on every run; on a PR that changes store pictures, the proof or the
+  # capture's inputs, the run itself is checked too (green, on the proof's commit, its own proof artifact, inputs unchanged).
+  store-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, actions: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --test scripts/test/store-shots-proof.test.mjs scripts/test/store-shots-frame.test.mjs
+      - run: node scripts/store-shots/proof.mjs
+      - name: The proof run itself (PRs that touch the store pictures or the capture)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          touched=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- store/app-store store/google-play/main store/google-play/custom store/shots-proof.json scripts/store-shots .github/workflows/store-shots.yml | grep -E '\.png$|shots\.json$|shots-proof\.json$|^scripts/|^\.github/' || true)
+          if [ -z "$touched" ]; then echo "OUTPUT store-proof remote: this PR changes no store picture, proof or capture input; bytes checked above"; exit 0; fi
+          node scripts/store-shots/proof.mjs --remote
   # The device gate's own logic (scripts/device-gate: taps only where they land, tries never add up to a false pass,
   # every check in one group with a mutation of its own), with no Simulator. The gate itself is device-gate.yml.
   device-gate-harness:

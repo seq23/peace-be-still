@@ -21,7 +21,7 @@ export const words = ({ F, FEAT }) => {
     faithApp: (lead) => ["Say it every morning with Peace Be Still", `<p>${lead}</p>
 <ul>
 <li><strong>Morning Word:</strong> a daily declaration tied to a King James verse, free every day.</li>
-<li><strong>The whole King James Bible</strong> to read, with nearly every chapter read aloud, so you can listen while you get ready.</li>
+<li><strong>The whole King James Bible</strong> to read, with most chapters read aloud, so you can listen while you get ready.</li>
 <li><strong>Bible chat:</strong> ask a question and get a short answer with the verse, marked AI every time; free is one chat a day of up to ${F.free} messages (ages 13 to 17: one AI answer a day).</li>
 </ul>
 ${PRICE}

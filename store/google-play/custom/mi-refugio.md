@@ -14,9 +14,9 @@ Short description: La Reina-Valera 1909 completa, gratis. Chat en español y Sal
 Full description:
 Mi Refugio · Biblia y Chat en Español.
 
-La Biblia Reina-Valera 1909 completa, gratis para leer, y casi todos los capítulos en voz alta. Habla de lo que cargas con un chat en español, con cada versículo citado palabra por palabra. Duerme con Salmos susurrados, con un temporizador que se desvanece. Cada mañana, una palabra para decir en voz alta y una oración corta. Historias de la Biblia en español en Noches.
+La Biblia Reina-Valera 1909 completa, gratis para leer, y la mayoría de los capítulos en voz alta. Habla de lo que cargas con un chat en español, con cada versículo citado palabra por palabra. Duerme con Salmos susurrados, con un temporizador que se desvanece. Cada mañana, una palabra para decir en voz alta y una oración corta. Historias de la Biblia en español en Noches.
 
-Gratis, y sigue gratis: toda la Biblia para leer, y casi todos los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana, un diario y versículos guardados.
+Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana, un diario y versículos guardados.
 
 Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Privado en los primeros 50 mensajes de cada día; después, el chat sigue, pero ya no es privado. Los chats privados nunca se usan para entrenar IA.
 
@@ -33,9 +33,9 @@ Short description: La Reina-Valera 1909 completa, gratis. Chat en español y Sal
 Full description:
 Mi Refugio · Biblia y Chat en Español.
 
-La Biblia Reina-Valera 1909 completa, gratis para leer, y casi todos los capítulos en voz alta. Habla de lo que cargas con un chat en español, con cada versículo citado palabra por palabra. Duerme con Salmos susurrados, con un temporizador que se desvanece. Cada mañana, una palabra para decir en voz alta y una oración corta. Historias de la Biblia en español en Noches.
+La Biblia Reina-Valera 1909 completa, gratis para leer, y la mayoría de los capítulos en voz alta. Habla de lo que cargas con un chat en español, con cada versículo citado palabra por palabra. Duerme con Salmos susurrados, con un temporizador que se desvanece. Cada mañana, una palabra para decir en voz alta y una oración corta. Historias de la Biblia en español en Noches.
 
-Gratis, y sigue gratis: toda la Biblia para leer, y casi todos los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana, un diario y versículos guardados.
+Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana, un diario y versículos guardados.
 
 Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Privado en los primeros 50 mensajes de cada día; después, el chat sigue, pero ya no es privado. Los chats privados nunca se usan para entrenar IA.
 

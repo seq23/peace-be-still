@@ -25,7 +25,7 @@ const AQ = {
 const BASE_AF = { ...D, lang: "en", door: "faith", group: G };
 
 const TODAY_TABLE = `<table class="t"><thead><tr><th>In the app</th><th>Today</th></tr></thead><tbody>
-<tr><td>The Bible</td><td>The whole King James Version to read, free. Nearly every chapter read aloud.</td></tr>
+<tr><td>The Bible</td><td>The whole King James Version to read, free. Most chapters read aloud.</td></tr>
 <tr><td>Morning Word · Daily Declarations</td><td>A declaration each morning, built on a verse (sometimes two) quoted word for word.</td></tr>
 <tr><td>Bible chat</td><td>In the app now. It is AI, and every answer says so.</td></tr>
 <tr><td>Psalm Nights</td><td>A psalm whispered at bedtime with the screen dark (an AI voice).</td></tr>
@@ -71,7 +71,7 @@ ${V("PSA 118:17")}`],
       ["Which Bible does it use?", "The King James Version, read from a stored copy, with book, chapter and verse."],
       ["Is it for one church or denomination?", "No. It keeps to the text of Scripture so believers from Pentecostal, Anglican, Methodist, Presbyterian, Baptist and independent churches can all use it. For your own situation, it points you to your pastor."],
       ["Is the chat a pastor or a prophet?", "No. The Bible chat is AI and says so on every answer. It is not a pastor or a person; for your own situation, talk with your pastor."],
-      ["Is it free?", "Yes. The free version stays free: the whole KJV to read, and nearly every chapter read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night and then one a week, and a daily declaration. A paid plan is $7.99 a month or $39.99 a year."],
+      ["Is it free?", "Yes. The free version stays free: the whole KJV to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night and then one a week, and a daily declaration. A paid plan is $7.99 a month or $39.99 a year."],
     ],
     relatedTitle: "Prayer points and vigils",
     related: [...Object.values(AQ), "/questions/daily-bible-declarations/"],

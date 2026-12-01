@@ -122,7 +122,7 @@ ${V("PSA 4:8")}`],
 <p>Google notes that when you uninstall the app, your subscription won't cancel.</p>`],
       ["Does deleting the app cancel the subscription?", `<p>No. The subscription is billed by Apple or Google, not by the app on your phone, so it keeps renewing until you cancel it in Settings (iPhone) or Google Play (Android).</p>`],
       ["What if I am on a free trial?", `<p>Cancel at least 24 hours before the trial ends, as Apple advises, so it does not turn into a paid plan. You can usually keep using the trial until its end date after cancelling.</p>`],
-      ["Is there a Bible app with no trial?", `<p>Peace Be Still, {{stores.tag}}, has no trial and no weekly plan: a free version that stays free (the whole King James Bible to read, and nearly every chapter read aloud, one chat a day, a daily story) and a paid plan at $7.99 a month or $39.99 a year, with the price shown before you tap and a cancel link on the paid screen.</p>`],
+      ["Is there a Bible app with no trial?", `<p>Peace Be Still, {{stores.tag}}, has no trial and no weekly plan: a free version that stays free (the whole King James Bible to read, and most chapters read aloud, one chat a day, a daily story) and a paid plan at $7.99 a month or $39.99 a year, with the price shown before you tap and a cancel link on the paid screen.</p>`],
     ],
     faq: [
       ["Why can't I find Bible Chat in my subscriptions?", "Check that you are signed in with the same Apple ID or Google account you used to subscribe. If you subscribed on the app's website instead of in the store, you need to cancel it there. A missing Cancel button on iPhone means it is already cancelled."],
@@ -193,7 +193,7 @@ ${V("PSA 4:8")}`],
 <li><strong>The King James Version, word for word.</strong> The AI never writes a verse from memory. It names the reference; the app pastes the stored King James text.</li>
 </ul>`],
       ["Is the Black Bible chat a real pastor?", `<p>No. It is an AI helper, and it says so on every answer. It is not a pastor, a prophet or a person, and it never speaks as God or Jesus. Before your first free chat, the app tells you that what you type goes to free AI providers that may learn from it, so leave out names. If you mention self-harm or abuse, the app does not send it to the AI; it shows the 988 Suicide &amp; Crisis Lifeline and other help straight away.</p>`],
-      ["What does it cost?", `<p>The free version stays free: the whole King James Bible to read, and nearly every chapter read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a daily declaration. The paid plan is $7.99 a month or $39.99 a year and adds unlimited chat, chat that remembers what you are carrying, and every past story. ${claimText("en")} There is no trial, no weekly plan and no ads, and you can cancel any time from the paid screen.</p>`],
+      ["What does it cost?", `<p>The free version stays free: the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a daily declaration. The paid plan is $7.99 a month or $39.99 a year and adds unlimited chat, chat that remembers what you are carrying, and every past story. ${claimText("en")} There is no trial, no weekly plan and no ads, and you can cancel any time from the paid screen.</p>`],
       ["Is the black version of Bible chat a different Bible?", `<p>No. The Bible is the same in every journey: the King James Version in English, and the Reina-Valera 1909 in Spanish. What changes is the voice of the chat and of the stories. The words of scripture are never changed.</p>
 ${V("MAR 4:39")}`],
     ],
@@ -232,7 +232,7 @@ ${V("PRO 30:5-6")}`],
 </ul>`],
       ["What does Bible chat include free in Peace Be Still?", `<table class="t"><thead><tr><th>Free version, forever</th><th>Paid plan ($7.99 a month or $39.99 a year)</th></tr></thead><tbody>
 <tr><td>One chat a day, up to 5 messages, with a count of what is left (ages 13 to 17: one AI answer a day, no count)</td><td>${claimText("en")}</td></tr>
-<tr><td>The whole King James Bible to read, and nearly every chapter read aloud</td><td>Chat that remembers what you are carrying</td></tr>
+<tr><td>The whole King James Bible to read, and most chapters read aloud</td><td>Chat that remembers what you are carrying</td></tr>
 <tr><td>Today's Bible story</td><td>Every past story and longer reading plans</td></tr>
 <tr><td>Your first sleep night free, then one a week</td><td>A sleep session every night, plus ones made for you</td></tr>
 <tr><td>A daily declaration, basic 7-day plans, saved verses, journal, streak and share cards</td><td>Declaration topics and offline downloads</td></tr>

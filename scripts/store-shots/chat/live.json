@@ -1,0 +1,660 @@
+{
+  "en-US-02-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "I can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "The fear of what might happen tomorrow often keeps the mind spinning long after the sun has set. Scripture does not command you to ignore the reality of your bank account, but it does invite you to leave the burden of your future with the One who made it (Philippians 4:6-7). When your heart feels like a storm, you are invited to put your anxiety into words and tell God exactly what is troubling you. You were never created to manage the weight of the coming days in your own strength. Call your church office and ask to speak with someone there who can pray with you about these pressing needs. You do not have to fight this battle in the dark alone. Lord, grant this person a calm spirit and the rest that only You can provide.",
+      "scripture": [
+        {
+          "ref": "Philippians 4:6-7",
+          "translation": "KJV",
+          "text": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
+          "book": "PHI",
+          "chapter": 4,
+          "verse": 6,
+          "endVerse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "es-MX-02-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "No puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "Sentir ansiedad ante la incertidumbre económica es una reacción humana frente a situaciones reales. Pensar en lo que ocurrirá mañana agota nuestras fuerzas y nos quita el sueño. Las Escrituras nos sugieren llevar nuestras cargas a Dios con gratitud, permitiendo que su serenidad inunde nuestro entendimiento (Filipenses 4:6-7). Enfrentar la vida no requiere que cargues tú solo con el peso de los días venideros. Si las cuentas pendientes o la escasez te mantienen despierto, escribe tus dudas en un papel para vaciar tu mente y busca asesoría o apoyo práctico para planificar tus finanzas de manera sensata. El Señor ya conoce tus necesidades desde antes de que se las digas. Padre, permite que esta persona descanse al soltar sus preocupaciones en tus manos.",
+      "scripture": [
+        {
+          "ref": "Filipenses 4:6-7",
+          "translation": "RV1909",
+          "text": "Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias. Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús.",
+          "book": "PHI",
+          "chapter": 4,
+          "verse": 6,
+          "endVerse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "grief-en-US-05-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "My mom passed last month and the nights are the hardest. What does the Bible say?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "The silence of the house can make the loss feel very heavy when everything else is still. The Bible does not promise that grief will be quick, but it does show that God stays close to those who are hurting and brokenhearted (Psalm 34:18). Jesus wept when His friend Lazarus died, so you are not wrong for feeling this deep ache (John 11:35). You do not need to hide your tears or your questions from Him. Lord, be the comfort and the quiet presence that is needed in the long hours of the night.",
+      "scripture": [
+        {
+          "ref": "Psalm 34:18",
+          "translation": "KJV",
+          "text": "The LORD [is] nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.",
+          "book": "PSA",
+          "chapter": 34,
+          "verse": 18
+        },
+        {
+          "ref": "John 11:35",
+          "translation": "KJV",
+          "text": "Jesus wept.",
+          "book": "JOH",
+          "chapter": 11,
+          "verse": 35
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "grief-es-US-05-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "Mi mamá falleció el mes pasado y las noches son lo más difícil. ¿Qué dice la Biblia?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "La partida de una madre cambia el ritmo de la vida cotidiana y el silencio de la noche suele traer recuerdos que duelen. La Escritura nos muestra que Jesús mismo lloró ante la muerte de un amigo (Juan 11:35), validando así el dolor que hoy atraviesas. No hay un tiempo marcado para dejar de sentir este peso, así que sé paciente contigo mientras transitas este duelo. Si sientes que la carga te supera, conversa con tu pastor para desahogar lo que guardas en tu interior. Señor, te pedimos que sostengas a esta persona en la quietud de la noche y le des descanso.",
+      "scripture": [
+        {
+          "ref": "Juan 11:35",
+          "translation": "RV1909",
+          "text": "Y lloró Jesús.",
+          "book": "JOH",
+          "chapter": 11,
+          "verse": 35
+        },
+        {
+          "ref": "Salmos 34:18",
+          "translation": "RV1909",
+          "text": "Cercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu.",
+          "book": "PSA",
+          "chapter": 34,
+          "verse": 18
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "hush-harbor-en-US-03-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "I can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "It is hard to find peace when the bills are loud and the night is quiet. You are trying to predict what the next week holds, but even the birds do not spin their wheels about what they will eat tomorrow. The Bible invites us to cast every bit of that care onto the One who knows exactly what you need (1 Peter 5:7). You do not have to walk through these money troubles alone. Ask someone from your church to sit down with you and help you look at your budget with a clear head. God, grant this heart the stillness to trust that You are providing for us even in the dark.",
+      "scripture": [
+        {
+          "ref": "First Peter 5:7",
+          "translation": "KJV",
+          "text": "Casting all your care upon him; for he careth for you.",
+          "book": "1PE",
+          "chapter": 5,
+          "verse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "imagination-nights-en-US-07-chat": {
+    "asked": "46440456780",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "How do I quiet my mind before bed when tomorrow feels big?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "Many people find that their thoughts race when they face a schedule that feels intimidating. Rather than keeping those burdens in your head, jot down the top priorities you must address on a piece of paper beside your bed. Once they are on paper, your mind can let go of the need to keep them active. Lie flat and feel the weight of your body sinking into the surface beneath you. Focus only on the sensation of your chest rising and falling, like a calm tide. If a thought about tomorrow drifts back in, acknowledge it and gently return your focus to your breath. You have completed all that was required for this evening, and you can trust yourself to handle what comes when the time arrives. Rest is your only task now.",
+      "scripture": [],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "ko-02-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "걱정 때문에 잠이 안 와요. 성경은 염려에 대해 뭐라고 하나요?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "밤새 눈을 붙이지 못하고 뒤척이는 시간은 끝이 보이지 않는 것처럼 느껴질 때가 있습니다. 혼자서 생각을 굴리기보다 그 고민을 기도로 바꾸어 하나님과 대화를 시작해 보세요. 성경은 우리가 염려에 매이지 않고 하나님께 모든 것을 아뢰는 삶을 살기를 원합니다. 빌립보서 4장 6절과 7절은 기도와 간구로 감사하며 하나님께 구하는 것이 염려를 다루는 길임을 보여줍니다. 그럴 때 당신의 마음과 생각을 하나님의 평강이 단단히 붙들어 주실 것입니다. 주님, 잠들지 못하는 이 시간에 당신의 따스한 손길로 이 사람을 감싸주시고 평안을 허락하소서.",
+      "scripture": [
+        {
+          "ref": "빌립보서 4:6-7",
+          "translation": "KRV",
+          "text": "아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라",
+          "book": "PHI",
+          "chapter": 4,
+          "verse": 6,
+          "endVerse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "ko-04-ask": {
+    "asked": "46440456780",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "새벽기도를 시작하고 싶어요. 어떤 말씀으로 시작하면 좋을까요?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "새벽에 일어나 하나님을 찾는 것은 그분과의 친밀함을 쌓아가는 아주 특별한 시간입니다. 시편 5편에서 다윗은 아침마다 하나님께 자신의 간절한 호소를 드리고 그분의 응답을 기다렸습니다. 완벽한 기도문을 찾기보다 그저 당신의 솔직한 마음을 있는 그대로 말씀드리는 것부터 해보세요. 기도는 하나님과 나누는 대화이기에 마음을 다해 그분 앞에 머무는 것만으로도 충분합니다. 하나님께서 이 아침의 결단을 기쁘게 받으시고 당신의 하루를 평안으로 인도하시길 기도합니다.",
+      "scripture": [
+        {
+          "ref": "시편 5:1-3",
+          "translation": "KRV",
+          "text": "여호와여 나의 말에 귀를 기울이사 나의 심사를 통촉하소서 나의 왕, 나의 하나님이여 나의 부르짖는 소리를 들으소서 내가 주께 기도하나이다 여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다",
+          "book": "PSA",
+          "chapter": 5,
+          "verse": 1,
+          "endVerse": 3
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "main-en-US-02-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "I can't sleep. My mind keeps racing about money and tomorrow. What does the Bible say about worry?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "The clock ticking in the dark is no match for the sovereignty of God. You are trying to solve things that have not happened yet, but the peace of God is meant to anchor you right now. Philippians 4:6-7 shows that your specific petitions are welcome before the throne, and in return, He provides a calm that guards your spirit. You do not have to carry the ledger of your life by yourself tonight. When the thoughts start running, pick one bill or one deadline and talk to God about it specifically, then ask a deacon or a mother in your congregation to pray with you about that one detail during the week. Lord, still this restless spirit and grant us your perfect peace.",
+      "scripture": [
+        {
+          "ref": "Philippians 4:6-7",
+          "translation": "KJV",
+          "text": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
+          "book": "PHI",
+          "chapter": 4,
+          "verse": 6,
+          "endVerse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "main-es-US-02-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "No puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "El temor por los días que vendrán suele robar el descanso, pero la Escritura nos invita a confiar en el cuidado de Dios día a día (Mateo 6:34). Es humano sentir agobio cuando los números no cuadran o el futuro se ve incierto. Al exponer cada necesidad específica en oración, permites que la tranquilidad que supera cualquier lógica cuide tu mente (Filipenses 4:6-7). Si la angustia continúa, recuerda que el reposo es vital para encontrar soluciones con perspectiva. Te sugiero anotar tus preocupaciones para despejar la mente antes de acostarte y, si gustas, conversa con tu pastor sobre cómo organizar tus prioridades. Que el Señor otorgue un descanso profundo a tu espíritu y te regale un despertar lleno de confianza.",
+      "scripture": [
+        {
+          "ref": "Mateo 6:34",
+          "translation": "RV1909",
+          "text": "Así que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán.",
+          "book": "MAT",
+          "chapter": 6,
+          "verse": 34
+        },
+        {
+          "ref": "Filipenses 4:6-7",
+          "translation": "RV1909",
+          "text": "Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias. Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús.",
+          "book": "PHI",
+          "chapter": 4,
+          "verse": 6,
+          "endVerse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "main-ko-KR-02-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "걱정 때문에 잠이 안 와요. 성경은 염려에 대해 뭐라고 하나요?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "걱정으로 밤을 지새우는 마음이 얼마나 지칠지 짐작이 갑니다. 성경은 근심에 매이지 말고 기도로 하나님과 대화하라고 말씀합니다. 빌립보서 4장 6절과 7절은 모든 염려를 아뢰고 감사함으로 구하면, 이해할 수 없는 하나님의 평안이 당신의 생각과 마음을 보호할 것이라고 가르쳐 줍니다. 지금 당장 해결되지 않는 문제라도 주님께 그저 정직하게 말씀드려 보세요. 하나님께서 당신의 밤을 평안으로 감싸주시고 지친 몸과 마음을 쉬게 하시기를 기도합니다.",
+      "scripture": [
+        {
+          "ref": "빌립보서 4:6-7",
+          "translation": "KRV",
+          "text": "아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라",
+          "book": "PHI",
+          "chapter": 4,
+          "verse": 6,
+          "endVerse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "main-ko-KR-04-ask": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "새벽기도를 시작하고 싶어요. 어떤 말씀으로 시작하면 좋을까요?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "새벽의 고요함 속에서 주님을 마주하는 시간은 영혼의 큰 위로가 됩니다. 시편 5편을 보면 다윗이 아침마다 자신의 상황을 주님께 맡기고 도움을 구하며 하루를 열었던 것을 알 수 있습니다. 익숙한 시편 구절을 하나 정해 매일 그 의미를 되새기며 기도를 이어가 보세요. 당신이 주님께 드리는 아침의 고백마다 하늘의 평안이 가득하기를 바랍니다.",
+      "scripture": [
+        {
+          "ref": "시편 5:3",
+          "translation": "KRV",
+          "text": "여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다",
+          "book": "PSA",
+          "chapter": 5,
+          "verse": 3
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "main-zh-CN-02-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "我因为担心钱和明天的事睡不着。圣经怎么说忧虑？",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "当你感到忧虑时，请记得上帝比明天更强大。在腓立比书 4:6-7 中，圣经建议我们不要为任何事忧虑，而是将一切需要带到上帝面前，用祷告和感谢来祈求。这样做并不能立刻解决财务问题，但能让你的心得到真正的宁静。无论明天发生什么，这份安静都是你可以支取的。天父，请将你的平安赐给这颗不安的心，让它在今夜找到安息。",
+      "scripture": [
+        {
+          "ref": "腓立比书 4:6-7",
+          "translation": "CUVS",
+          "text": "应当一无挂虑、只要凡事借着祷告、祈求、和感谢、将你们所要的告诉　神。 神所赐出人意外的平安、必在基督耶稣里、保守你们的心怀意念。",
+          "book": "PHI",
+          "chapter": 4,
+          "verse": 6,
+          "endVerse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "main-zh-CN-04-ask": {
+    "asked": "46440456780",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "我想开始每天读圣经，应该从哪一卷开始？",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "从马可福音开始是一个很好的选择，因为这卷书简洁明了地记述了耶稣的生平与教导。读的时候可以先从一小段开始，不必为了进度而赶时间。圣经不仅仅是为了增加知识，更是为了让你在生活中认识那位爱你、陪伴你的上帝。愿你在阅读每一章时，都能感受到上帝的话语是你生命中的亮光。",
+      "scripture": [
+        {
+          "ref": "马可福音 1:1",
+          "translation": "CUVS",
+          "text": "神的儿子、耶稣基督福音的起头、",
+          "book": "MAR",
+          "chapter": 1,
+          "verse": 1
+        },
+        {
+          "ref": "诗篇 119:105",
+          "translation": "CUVS",
+          "text": "你的话是我脚前的灯、是我路上的光。",
+          "book": "PSA",
+          "chapter": 119,
+          "verse": 105
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "main-zh-TW-02-chat": {
+    "asked": "46440456780",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "我因為擔心錢和明天的事睡不著。聖經怎麼說憂慮？",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "擔心明天的事是人的常情，這不代表你缺乏信心。聖經在馬太福音第六章提醒我們，不需要為了明天憂慮，因為每一天都有足夠的難處要面對。上帝看顧空中的飛鳥與田野的花草，祂同樣也看顧你，知道你一切的需要。你可以將這些重擔帶到祂面前，求祂賜給你平靜。天父，求祢在黑夜中安撫這顆焦慮的心，讓你知道祢時刻與你同在。",
+      "scripture": [
+        {
+          "ref": "馬太福音 6:34",
+          "translation": "CUVT",
+          "text": "所以不要爲明天憂慮．因爲明天自有明天的憂慮．一天的難處一天當就彀了。",
+          "book": "MAT",
+          "chapter": 6,
+          "verse": 34
+        },
+        {
+          "ref": "馬太福音 6:26",
+          "translation": "CUVT",
+          "text": "你們看那天上的飛鳥、也不種、也不收、也不積蓄在倉裏、你們的天父尚且養活他．你們不比飛鳥貴重得多麼。",
+          "book": "MAT",
+          "chapter": 6,
+          "verse": 26
+        },
+        {
+          "ref": "彼得前書 5:7",
+          "translation": "CUVT",
+          "text": "你們要將一切的憂慮卸給　神、因爲他顧念你們。",
+          "book": "1PE",
+          "chapter": 5,
+          "verse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "main-zh-TW-04-ask": {
+    "asked": "46431534722",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "我想開始每天讀聖經，應該從哪一卷開始？",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "從馬可福音開始讀是一個很好的選擇，因為它講述耶穌生平的節奏非常快，能讓你很快進入祂的故事。如果你覺得這卷書太過陌生，可以考慮先閱讀詩篇，那裡記錄了人們對上帝真實的感受和祈禱。每天閱讀幾章或幾節，比一次讀很多更能幫助你建立習慣。上帝，請引導你在閱讀經文時，心靈得著平靜與啟發。",
+      "scripture": [
+        {
+          "ref": "馬可福音 1:1",
+          "translation": "CUVT",
+          "text": "神的兒子、耶穌基督福音的起頭、",
+          "book": "MAR",
+          "chapter": 1,
+          "verse": 1
+        },
+        {
+          "ref": "詩篇 119:105",
+          "translation": "CUVT",
+          "text": "你的話是我脚前的燈、是我路上的光。",
+          "book": "PSA",
+          "chapter": 119,
+          "verse": 105
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "mi-refugio-es-US-03-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "No puedo dormir. Me preocupa el dinero y el mañana. ¿Qué dice la Biblia sobre la preocupación?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "Cuando la incertidumbre por el sustento te quita el descanso, es natural sentirse abrumado. La Biblia nos recuerda que podemos presentar nuestras peticiones con acción de gracias y encontrar una paz que sobrepasa todo razonamiento humano (Filipenses 4:6-7). No se trata de ignorar la realidad, sino de cambiar el enfoque de nuestra mirada. Puedes considerar acercarte a quien guía tu congregación para hablar de estas presiones económicas, buscando juntos sabiduría para organizar lo que tienes hoy. Oramos para que el Padre te conceda un sueño reparador y tranquilidad en este tiempo.",
+      "scripture": [
+        {
+          "ref": "Filipenses 4:6-7",
+          "translation": "RV1909",
+          "text": "Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias. Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús.",
+          "book": "PHI",
+          "chapter": 4,
+          "verse": 6,
+          "endVerse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "morning-word-en-US-04-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "Give me a verse to start my day with. I have a hard meeting this morning.",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "Hard meetings often bring a heavy weight to the morning. You can take that weight to God before you walk into the room (Philippians 4:6-7). He hears the things you cannot say out loud to your coworkers or boss. Take a slow breath and remember that you do not have to carry the stress of the outcome on your own. Lord, give this person a calm heart and clear words for the meeting today.",
+      "scripture": [
+        {
+          "ref": "Philippians 4:6-7",
+          "translation": "KJV",
+          "text": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
+          "book": "PHI",
+          "chapter": 4,
+          "verse": 6,
+          "endVerse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "psalm-nights-en-US-07-chat": {
+    "asked": "46440456780",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "I wake up at 3 AM and can't get back to sleep. What Psalm can I read?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "Waking up while the house is silent makes it easy to feel like you are the only one awake. Psalm 4:8 is a good place to look for comfort when your thoughts will not settle down. You can talk to God about the specific things on your mind that prevent you from drifting off again. He is present in the stillness just as He is during the busyness of the day. May He steady your spirit and help your body find the sleep it requires.",
+      "scripture": [
+        {
+          "ref": "Psalm 4:8",
+          "translation": "KJV",
+          "text": "I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.",
+          "book": "PSA",
+          "chapter": 4,
+          "verse": 8
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "psalm-nights-es-US-07-chat": {
+    "asked": "46440456780",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "Me despierto a las 3 de la mañana y no puedo volver a dormir. ¿Qué Salmo puedo leer?",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "El silencio de la madrugada puede hacer que las preocupaciones se sientan mucho más grandes de lo que son. En el Salmo 4:8 se encuentra la confianza de que es posible descansar en paz, incluso cuando el entorno parece inquietante. Cuando el sueño no llega, puedes usar ese tiempo para leer la Escritura o simplemente para soltarle a Dios lo que te inquieta, como lo expresa el Salmo 63:6. Si esto es algo que te ocurre seguido, consulta con tu médico para descartar cualquier tema de salud que necesite atención. Señor, permite que tu paz descienda sobre quien te busca en la quietud de la noche.",
+      "scripture": [
+        {
+          "ref": "Salmos 4:8",
+          "translation": "RV1909",
+          "text": "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado.",
+          "book": "PSA",
+          "chapter": 4,
+          "verse": 8
+        },
+        {
+          "ref": "Salmos 63:6",
+          "translation": "RV1909",
+          "text": "Cuando me acordaré de ti en mi lecho, [cuando] meditaré de ti en las velas de la noche.",
+          "book": "PSA",
+          "chapter": 63,
+          "verse": 6
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "zh-Hans-02-chat": {
+    "asked": "46440456780",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "我因为担心钱和明天的事睡不着。圣经怎么说忧虑？",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "面对未来的不确定，上帝鼓励我们不要被忧虑压垮，而是要学习信靠祂的看顾。诗篇56:3提到，当人惧怕的时候，要依靠上帝。这并不意味着我们不需要为生活做计划，而是说当计划赶不上变化时，我们可以把结果交托给祂。上帝知道你的需要，祂也愿意听你诉说那些让你睡不着的担心。求上帝在今晚赐下深沉的睡眠，让这些挂虑在祂的慈爱面前渐渐平息。",
+      "scripture": [
+        {
+          "ref": "诗篇 56:3",
+          "translation": "CUVS",
+          "text": "我惧怕的时候要倚靠你。",
+          "book": "PSA",
+          "chapter": 56,
+          "verse": 3
+        },
+        {
+          "ref": "彼得前书 5:7",
+          "translation": "CUVS",
+          "text": "你们要将一切的忧虑卸给　神、因为他顾念你们。",
+          "book": "1PE",
+          "chapter": 5,
+          "verse": 7
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "zh-Hans-04-ask": {
+    "asked": "46440456780",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "我想开始每天读圣经，应该从哪一卷开始？",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "马可福音是开始阅读的好地方，因为这里记录了耶稣所做的事情，叙事非常直接且充满活力。随着你深入阅读，你会发现这些经文如何向你展示耶稣的身份以及祂对人的爱。如果你想从头开始了解上帝与祂子民的互动，创世记也是一个很好的起点。不论你选择哪一卷，坚持每天读一点点，比一次性读很多更重要。愿上帝在阅读祂的话语时开启你的心，让你在每一天都感受到祂的同在。",
+      "scripture": [
+        {
+          "ref": "马可福音 1:1",
+          "translation": "CUVS",
+          "text": "神的儿子、耶稣基督福音的起头、",
+          "book": "MAR",
+          "chapter": 1,
+          "verse": 1
+        },
+        {
+          "ref": "创世记 1:1",
+          "translation": "CUVS",
+          "text": "起初　神创造天地。",
+          "book": "GEN",
+          "chapter": 1,
+          "verse": 1
+        },
+        {
+          "ref": "诗篇 119:105",
+          "translation": "CUVS",
+          "text": "你的话是我脚前的灯、是我路上的光。",
+          "book": "PSA",
+          "chapter": 119,
+          "verse": 105
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "zh-Hant-02-chat": {
+    "asked": "46447658817",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "我因為擔心錢和明天的事睡不著。聖經怎麼說憂慮？",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "面對未知的明天和生活的開銷，感到不安是很真實的。聖經並不是要你強迫自己停止擔憂，而是邀請你把這些重擔交給那位了解你需求的神。在馬太福音 6:25-34 中，耶穌提到連天空中的飛鳥和野地的百合花都由天父照顧，祂也同樣看重你。這種提醒是為了讓你明白，你的價值遠超過這些生活壓力。當你躺在床上睡不著時，試著把每一件讓你擔心的事都說出來，把它們交託給祂。你可以試著讀讀詩篇 56:3，這能幫助你在恐懼襲來時尋求平安。願神賜給你平靜的睡眠。",
+      "scripture": [
+        {
+          "ref": "馬太福音 6:25-30",
+          "translation": "CUVT",
+          "text": "所以我告訴你們、不要爲生命憂慮、喫甚麼、喝甚麼．爲身體憂慮穿甚麼．生命不勝於飲食麼、身體不勝於衣裳麼。 你們看那天上的飛鳥、也不種、也不收、也不積蓄在倉裏、你們的天父尚且養活他．你們不比飛鳥貴重得多麼。 你們那一個能用思慮、使壽數多加一刻呢。 何必爲衣裳憂慮呢．你想野地裏的百合花、怎麼長起來、他也不勞苦、也不紡線． 然而我告訴你們、就是所羅門極榮華的時候、他所穿戴的、還不如這花一朶呢。 你們這小信的人哪、野地裏的草、今天還在、明天就丟在爐裏、　神還給他這樣的妝飾、何况你們呢。",
+          "book": "MAT",
+          "chapter": 6,
+          "verse": 25,
+          "endVerse": 30
+        },
+        {
+          "ref": "詩篇 56:3",
+          "translation": "CUVT",
+          "text": "我懼怕的時候要倚靠你。",
+          "book": "PSA",
+          "chapter": 56,
+          "verse": 3
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  },
+  "zh-Hant-04-ask": {
+    "asked": "46440456780",
+    "note": "TEST: store screenshot question, real answer from the live chat worker",
+    "question": "我想開始每天讀聖經，應該從哪一卷開始？",
+    "response": {
+      "kind": "answer",
+      "ai": true,
+      "text": "從馬可福音開始讀是一個很好的選擇，因為這卷書簡短且節奏明快，清楚地記錄了耶穌的生平與教導。馬太福音、馬可福音、路加福音和約翰福音這四卷福音書，都能讓你更認識耶穌。你可以先從每天讀一小段開始，不需要強迫自己一次讀完很多。詩篇也是一個很好的選擇，裡面記錄了人們對上帝真實的感受與祈禱，讀起來會覺得很親近。願上帝透過祂的話語，在每一天都賜給你智慧與平安。",
+      "scripture": [
+        {
+          "ref": "馬可福音 1:1",
+          "translation": "CUVT",
+          "text": "神的兒子、耶穌基督福音的起頭、",
+          "book": "MAR",
+          "chapter": 1,
+          "verse": 1
+        },
+        {
+          "ref": "詩篇 119:105",
+          "translation": "CUVT",
+          "text": "你的話是我脚前的燈、是我路上的光。",
+          "book": "PSA",
+          "chapter": 119,
+          "verse": 105
+        }
+      ],
+      "remaining": 4,
+      "reminder": false,
+      "limit": 5
+    }
+  }
+}

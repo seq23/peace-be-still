@@ -159,8 +159,12 @@ const PLAY_TITLE_BAD = /\p{Extended_Pictographic}|\bfree\b|\bgratis\b|\bsale\b|\
 const PLAY_LOCALES = ['en-US', 'es-US', 'ko-KR', 'zh-CN', 'zh-TW'];
 /** The language a Play slot is written in: its own locale, or the listing's one language in the en-US default slot. */
 const tongueOf = (l: PlayCustom, locale: string) => locale === 'en-US' && l.lang ? l.lang : locale;
-type PlayShot = { id: string; play: string; locale: string; url: string; caption: string; onScreen: string };
+type PlayShot = { id: string; play: string; locale: string; url: string; caption: string; sub?: string; onScreen: string; answer?: { kind: string; ai: boolean } };
 const playShots = JSON.parse(read(`${PLAY_CUSTOM_DIR}/shots.json`)) as { log: PlayShot[]; art: { id: string }[]; bad: unknown[] };
+// The Play main listing's pictures (store/google-play/main/<locale>/), from the same capture script.
+const PLAY_MAIN_DIR = 'store/google-play/main';
+const playMainShots = JSON.parse(read(`${PLAY_MAIN_DIR}/shots.json`)) as { log: PlayShot[]; art: { id: string }[]; bad: unknown[] };
+const appleShots = JSON.parse(read('store/app-store/shots.json')) as { log: { id: string; caption: string; sub?: string; text: string; answer?: { kind: string; ai: boolean } }[] };
 function playCustomIssues(l: PlayCustom): string[] {
   const out: string[] = [];
   if (!/^(?:God's Word|Mindset)$/.test(l.door)) out.push('door');
@@ -266,7 +270,9 @@ function visibleItems(): Item[] {
     const kind: Kind = l.door === 'Mindset' ? 'mindset' : 'faith';
     items.push({ where: `Play custom ${l.slug} ${sec.locale} title`, text: sec.title, kind }, { where: `Play custom ${l.slug} ${sec.locale} short description`, text: sec.short, kind }, { where: `Play custom ${l.slug} ${sec.locale} full description`, text: sec.full, kind });
   }
-  for (const shot of playShots.log) items.push({ where: `Play shot ${shot.id} caption`, text: shot.caption, kind: playCustom.find(l => l.slug === shot.play)?.door === 'Mindset' ? 'mindset' : 'faith' });
+  for (const shot of playShots.log) for (const [part, text] of [['caption', shot.caption], ['sub line', shot.sub]]) if (text) items.push({ where: `Play shot ${shot.id} ${part}`, text, kind: playCustom.find(l => l.slug === shot.play)?.door === 'Mindset' ? 'mindset' : 'faith' });
+  // Every App Store and Play main-listing headline and sub line: the default pages are the God's Word door's too.
+  for (const shot of [...appleShots.log, ...playMainShots.log]) for (const [part, text] of [['caption', shot.caption], ['sub line', shot.sub]]) if (text) items.push({ where: `store shot ${shot.id} ${part}`, text, kind: shot.id.startsWith('imagination-nights-') ? 'mindset' : 'faith' });
   for (const [locale, text] of Object.entries(whatsNew)) items.push({ where: `what's new ${locale}`, text, kind: 'body' });
   for (const l of legal) items.push({ where: `legal/${l.name}.md`, text: l.text, kind: 'legal' });
   items.push({ where: 'store/privacy-label.md', text: read('store/privacy-label.md'), kind: 'legal' });
@@ -413,10 +419,15 @@ test('every free chat count in a store, review or legal file, in every language,
   assert.ok(seenKoZh >= 6, `only ${seenKoZh} Korean and Chinese free counts read`);
 });
 
-test('what\'s new: every store language, within Play\'s 500 characters, and never Write your own night where phones do not show it', () => {
+test('what\'s new: every store language, within Play\'s 500 characters, names Home, For when… and the Mindset door as the app shows them, and never Write your own night where phones do not show it', () => {
   assert.deepEqual(Object.keys(whatsNew).sort(), ['en-US', 'es-MX', 'ko', 'play-en-US', 'play-es-MX', 'zh-Hans', 'zh-Hant']);
   const ownNight = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
-  assert.ok(ownNight.every(Boolean) && whatsNew['en-US'].includes(ownNight[0]) && whatsNew['es-MX'].includes(ownNight[1]) && whatsNew['play-en-US'].includes(ownNight[0]) && whatsNew['play-es-MX'].includes(ownNight[1]), 'the en/es notes name the new feature by its screen title');
+  // 1.0.2: every note names the new Home link and the "For when…" list by the words the app shows in that language.
+  const langOf: Record<string, string> = { 'en-US': 'en', 'es-MX': 'es', ko: 'ko', 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant', 'play-en-US': 'en', 'play-es-MX': 'es' };
+  for (const [locale, text] of Object.entries(whatsNew)) {
+    const t = JSON.parse(read(`app/src/i18n/${langOf[locale]}.json`)) as Record<string, string>;
+    for (const key of ['home.label', 'moment.list.label', 'door.mindset.title']) assert.ok(t[key] && text.includes(t[key]), `${locale}: the note does not name ${key} ("${t[key]}") as the app shows it`);
+  }
   for (const [locale, text] of Object.entries(whatsNew)) {
     assert.ok([...text].length >= 40 && [...text].length <= 500, `${locale}: ${[...text].length} characters`);
     if (/^(?:ko|zh)/.test(locale)) for (const title of ownNight) assert.ok(!text.includes(title), `${locale} names ${title}, which Korean and Chinese phones never show`);
@@ -560,7 +571,8 @@ test('screenshots: both iPhone sizes in every store language, exact pixels, no a
   for (const locale of Object.keys(listings)) {
     const names = Object.keys(APPLE_SIZES).map(type => readdirSync(join(ROOT, shotsDir, locale, type)).filter(f => f.endsWith('.png')).sort());
     assert.deepEqual(names[0], names[1], `${locale}: the two sizes hold different shots`);
-    assert.ok(names[0].length >= 3 && names[0].length <= 10, `${locale}: ${names[0].length} shots`);
+    // Every slot filled (her rule 29 Nov 2026: "fill it up to max"): Apple takes 10 per size.
+    assert.equal(names[0].length, 10, `${locale}: ${names[0].length} shots, not the 10 Apple takes`);
     for (const [type, [w, h]] of Object.entries(APPLE_SIZES)) for (const f of names[0]) {
       const p = png(`${shotsDir}/${locale}/${type}/${f}`);
       assert.deepEqual([p.w, p.h, p.alpha], [w, h, false], `${locale}/${type}/${f}`);
@@ -568,8 +580,16 @@ test('screenshots: both iPhone sizes in every store language, exact pixels, no a
     sets.push(names[0]);
   }
   assert.equal(sets.length, 5);
-  const record = JSON.parse(read(`${shotsDir}/shots.json`)) as { bad: unknown[]; log: { id: string; text: string; caption: string }[] };
+  const record = JSON.parse(read(`${shotsDir}/shots.json`)) as { bad: unknown[]; added?: { pages: string[] }[]; log: { id: string; text: string; caption: string; url?: string; answer?: { kind: string; ai: boolean } }[] };
   assert.deepEqual(record.bad, [], 'the capture run named a bad screen');
+  // Pages merged in by an earlier run (`added`, the Korean and Chinese pages of 28 Nov 2026) were recorded before the
+  // capture kept the answer itself: their chat shot must still show an answer under the on-screen AI mark.
+  const merged = (record.added ?? []).flatMap(a => a.pages);
+  const isAnswer = (l: (typeof record.log)[number]) => l.answer ? l.answer.kind === 'answer' && l.answer.ai
+    : merged.some(p => l.id.startsWith(`${p}-`)) && /^AI · .+\n(?!\s*$).{40,}/mu.test(l.text);
+  // The paywall is never a default-page shot, and every chat shot is a real AI answer, marked AI.
+  assert.ok(record.log.every(l => !/\/paid/.test(l.url ?? '')), 'a price screen is in the default set');
+  for (const l of record.log.filter(x => /-(?:chat|ask)$/.test(x.id))) assert.ok(isAnswer(l), `${l.id}: the chat shot is not a real AI answer`);
   const titles = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
   // A custom page's entries start with its slug; every other entry is a default-page shot.
   const defaults = record.log.filter(l => !pages.some(p => l.id.startsWith(`${p.slug}-`)));
@@ -588,11 +608,11 @@ test('a sleep session is 助眠音频 / 音频 in every Chinese store file and s
   const record = JSON.parse(read('store/app-store/shots.json')) as { log: { id: string; text: string; caption: string }[] };
   const zh = record.log.filter(l => /zh-Han[st]/.test(l.id));
   const custom = zh.filter(l => l.id.startsWith('chinese-bible-'));
-  assert.equal(zh.length - custom.length, 8, 'shots.json has the 8 Chinese default-page screens');
+  assert.equal(zh.length - custom.length, 20, 'shots.json has the 20 Chinese default-page screens (10 Simplified, 10 Traditional)');
   assert.equal(custom.length, 10, 'shots.json has the 10 Chinese community-page screens (5 Simplified, 5 Traditional)');
   for (const l of zh) assert.doesNotMatch(`${l.caption}\n${l.text}`, /[时時]段/, l.id);
   const play = playShots.log.filter(l => /-zh-(?:CN|TW)-/.test(l.id));
-  assert.equal(play.length, 10, 'the Play record has the 10 Chinese community-listing screens');
+  assert.equal(play.length, 16, 'the Play record has the 16 Chinese community-listing screens');
   for (const l of play) assert.doesNotMatch(`${l.caption}\n${l.onScreen}`, /[时時]段/, l.id);
   for (const f of files.slice(0, 4)) assert.match(read(f), /助眠音[频訊頻]/, `${f} names the sleep audio`);
 });
@@ -632,7 +652,7 @@ test('Google Play custom listing pictures: 2-8 phone shots at 1080x1920, a featu
   for (const l of playCustom) for (const sec of l.sections.filter(s => !l.pictures.length || l.pictures.includes(s.locale))) {
     const dir = `${PLAY_CUSTOM_DIR}/${l.slug}/${sec.locale}`;
     const names = readdirSync(join(ROOT, dir, 'phone')).filter(f => f.endsWith('.png')).sort();
-    assert.ok(names.length >= 2 && names.length <= 8, `${dir}: ${names.length} phone shots (Play takes 2 to 8)`);
+    assert.equal(names.length, 8, `${dir}: ${names.length} phone shots, not the 8 Play takes`);
     for (const f of names) {
       assert.deepEqual(Object.values(png(`${dir}/phone/${f}`)), [1080, 1920, false], `${dir}/phone/${f}`);
       assert.ok(statSync(join(ROOT, dir, 'phone', f)).size <= 8 * MB, `${dir}/phone/${f} over 8 MB`);
@@ -652,6 +672,31 @@ test('Google Play custom listing pictures: 2-8 phone shots at 1080x1920, a featu
     assert.doesNotMatch(new URL(s.url).pathname, /^\/paid/, `${s.id}: the price screen prints Apple's billing words in the web preview`);
     assert.doesNotMatch(`${s.caption}\n${s.onScreen}`, APPLE_ONLY, `${s.id}: Apple-only words`);
     assert.doesNotMatch(`${s.caption}\n${s.onScreen}`, /My voice|Mi voz/, `${s.id}: recording is iPhone only`);
+  }
+});
+
+test('Google Play main listing pictures: 8 phone shots at 1080x1920 and a feature graphic in every Play language; no price screen, no iPhone-only word', () => {
+  const MB = 1024 * 1024;
+  let shots = 0;
+  for (const locale of Object.keys(playListings)) {
+    const dir = `${PLAY_MAIN_DIR}/${locale}`;
+    const names = readdirSync(join(ROOT, dir, 'phone')).filter(f => f.endsWith('.png')).sort();
+    assert.equal(names.length, 8, `${dir}: ${names.length} phone shots, not the 8 Play takes`);
+    for (const f of names) {
+      assert.deepEqual(Object.values(png(`${dir}/phone/${f}`)), [1080, 1920, false], `${dir}/phone/${f}`);
+      assert.ok(statSync(join(ROOT, dir, 'phone', f)).size <= 8 * MB, `${dir}/phone/${f} over 8 MB`);
+      assert.ok(playMainShots.log.some(s => s.id === `main-${locale}-${f.replace(/\.png$/, '')}`), `${dir}/phone/${f} has no capture record`);
+    }
+    assert.deepEqual(Object.values(png(`${dir}/feature-graphic.png`)), [1024, 500, false], `${dir}/feature-graphic.png`);
+    shots += names.length;
+  }
+  assert.deepEqual(playMainShots.bad, [], 'the capture run named a bad screen');
+  assert.equal(playMainShots.log.length, shots, 'shots.json covers every Play main shot');
+  for (const s of playMainShots.log) {
+    assert.ok(s.onScreen?.trim(), `${s.id}: no screen text recorded`);
+    assert.doesNotMatch(new URL(s.url).pathname, /^\/(paid|own-night)/, `${s.id}: a price screen or an 18+ screen on the main listing`);
+    assert.doesNotMatch(`${s.caption}\n${s.sub ?? ''}\n${s.onScreen}`, APPLE_ONLY, `${s.id}: Apple-only words`);
+    if (/-(?:chat|ask)$/.test(s.id)) assert.ok(s.answer?.kind === 'answer' && s.answer.ai, `${s.id}: the chat shot is not a real AI answer`);
   }
 });
 

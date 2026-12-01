@@ -13,6 +13,7 @@ const deploy = readFileSync(new URL('scripts/worker-deploy.sh', root), 'utf8');
 const BY_HAND = {
   CHAT_TOKEN_SECRET_PREVIOUS: 'only during a token-secret rotation (docs/OPERATIONS.md)',
   CHAT_ADMIN_TOKEN: 'optional operator token; its routes refuse without it',
+  CHAT_TEST_KEY: 'optional; our own test runs only (vault PBS_CHAT_TEST_KEY, docs/OPERATIONS.md); unset, every request counts as a normal user',
 };
 
 export const keysIn = src => [...src.matchAll(/^\s*([A-Z][A-Z0-9_]*(?:_KEY|_TOKEN|_SECRET|_KEY_ID))\??:\s*string/gm)].map(m => m[1]);
