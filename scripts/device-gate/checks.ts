@@ -10,8 +10,9 @@
 //               that buys, fails or cancels a purchase, restores, or uses what paid unlocks in the app.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { AppFail, NetworkError, run, TestError, type Sim } from './sim';
-import { center, find, type El, type Target, type Ui } from './ui';
+import { AppFail, NetworkError, PROCESS, run, Sim, TestError } from './sim';
+import { center, find, Ui, type El, type Target } from './ui';
+import type { Check as SharedCheck, Ctx as SharedCtx } from '../../app/node_modules/@seq23/device-gate/src/types';
 
 const here = import.meta.dirname;
 const APP = join(here, '..', '..', 'app');
@@ -334,7 +335,7 @@ function openOwnNight(c: Ctx) {
   tap(c, starts(t('ownNight.title')), 'Write your own night');
 }
 
-export const CHECKS: Record<string, Check> = {
+const RAW_CHECKS: Record<string, Check> = {
   // tap-through.json first-open + today: the door, the age, Morning Word, and Today's verse with its reference.
   'first-open-morning-word': { build: 'store', minSteps: 12, run: c => {
     onboard(c, { door: 'faith', band: 'adult', journey: t('journey.morningWord.name') });
@@ -572,3 +573,51 @@ export const CHECKS: Record<string, Check> = {
   } },
 };
 function past3amIn(c: Ctx, lang: Lang) { const els = c.ui.tree(); const s = starts(tr(lang, 'hush.showAll')); if (has(els, s)) tap(c, s, 'Show everything'); }
+
+/** Shared-harness adapter: wraps each Peace Be Still check for @seq23/device-gate v1.1.0 while keeping build & minSteps metadata. */
+export const CHECKS: Record<string, SharedCheck & { build: 'store' | 'gate'; minSteps: number }> = Object.fromEntries(
+  Object.entries(RAW_CHECKS).map(([name, ch]) => [
+    name,
+    {
+      min: ch.minSteps,
+      build: ch.build,
+      minSteps: ch.minSteps,
+      run: (shared: SharedCtx) => {
+        const pbsSim = new Sim(shared.sim.udid, shared.log);
+        const pbsUi = new Ui(pbsSim, join(shared.work, 'flows'), shared.log);
+        const pbsCtx: Ctx = {
+          sim: pbsSim,
+          ui: pbsUi,
+          app: ch.build === 'gate' ? shared.gateApp : shared.storeApp,
+          build: ch.build,
+          work: shared.work,
+          log: shared.log,
+          steps: 0,
+          misses: shared.misses,
+        };
+        const out = ch.run(pbsCtx);
+        shared.ui.steps = Math.max(shared.ui.steps, pbsCtx.steps);
+        return out;
+      },
+    },
+  ]),
+);
+
+export const APP_NET_ERROR = new RegExp(`\\b${PROCESS}\\[\\d+:[0-9a-f]+\\][^\\n]*NSURLErrorDomain Code=-\\d+`);
+export function heldToLog(a: { result: 'pass' | 'fail' | 'not-run'; why: string; network?: boolean }, deviceLog: string | null) {
+  if (!a.network || a.result !== 'not-run' || (deviceLog !== null && APP_NET_ERROR.test(deviceLog))) return a;
+  if (deviceLog === null) return { ...a, why: `${a.why} (device.log missing: the network could not be checked)` };
+  return { result: 'fail' as const, why: `the check blamed the phone's network, but device.log has no network error from the app: ${a.why.replace(/^test error: /, '')}` };
+}
+export function networkReady(probe: () => { ok: boolean; out: string }, log: (s: string) => void,
+  { waitMs = 300_000, gapMs = 15_000, now = Date.now, wait = (ms: number): void => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); } }:
+  { waitMs?: number; gapMs?: number; now?: () => number; wait?: (ms: number) => void } = {}) {
+  const start = now();
+  let p = probe(), n = 1;
+  while (!p.ok && now() - start < waitMs) {
+    log(`the phone cannot reach the app's servers yet (probe ${n}): ${p.out}`);
+    wait(gapMs); p = probe(); n++;
+  }
+  if (!p.ok) throw new TestError(`the phone could not reach the app's servers for ${Math.round((now() - start) / 1000)} s (${n} probes): ${p.out}`);
+  if (n > 1) log(`the phone reaches the app's servers again after ${Math.round((now() - start) / 1000)} s (${n} probes)`);
+}
