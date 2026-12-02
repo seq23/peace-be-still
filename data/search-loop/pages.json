@@ -1010,6 +1010,92 @@
         "a claim this site never makes: \"heal\"",
         "health: outcome or treatment claim \"cure\""
       ]
+    },
+    {
+      "query": "free audible bible sleep stories",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "off-audience: Peace Be Still is a scripture and bedtime app, not an audiobook platform for general titles."
+      ]
+    },
+    {
+      "query": "bible chat app reviews and complaints",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov/news-events/news/press-releases/2021/10/ftc-to-crack-down-on-illegal-dark-patterns-that-trick-trap-consumers-into-subscriptions (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "invented: unsourced price \"If you choose to go further, the paid plan costs $7.99 a month or $39.99 a year.\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"insomnia\"",
+        "a claim this site never makes: \"heal\""
+      ]
+    },
+    {
+      "query": "bible stories audio free for sleep",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 18 words (aim 40-60): \"Are the Bible stories in the app free to listen to\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.nhlbi.nih.gov/health/sleep/stages (HTTP 404)",
+        "invented: unsourced price \"If you want every night unlocked at once, the paid plan costs seven dollars and ninety-nine cents a \" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"heal\""
+      ]
+    },
+    {
+      "query": "prayer for sleep and healing",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.cdc.gov/sleep/about/about-sleep.html (HTTP 404)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"heal\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
+    },
+    {
+      "query": "bible stories for adults audio",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "off-audience: This search does not fit the audience or the site."
+      ]
+    },
+    {
+      "query": "bible stories for adults for sleep",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 23 words (aim 40-60): \"Are there pictures in the bedtime stories?\"",
+        "b5 FAQ answer is 28 words (aim 40-60): \"What Bible translations are included?\"",
+        "b5 FAQ answer is 27 words (aim 40-60): \"Can I use the app on an Android phone?\"",
+        "b5 FAQ answer is 23 words (aim 40-60): \"Is there a free trial for the paid plan?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.nhlbi.nih.gov/health/sleep/why-sleep-matters (HTTP 404)"
+      ]
+    },
+    {
+      "query": "african american bible verses",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 28 words (aim 40-60): \"Does Peace Be Still work on Android phones?\"",
+        "b5 FAQ answer is 28 words (aim 40-60): \"Are the Bible verses in the app paraphrased?\"",
+        "a claim this site never makes: \"manifest\"",
+        "a claim this site never makes: \"law of attraction\""
+      ]
+    },
+    {
+      "query": "bible sleep stories free",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 28 words (aim 40-60): \"What Bible translation does the app use for Englis\"",
+        "b5 FAQ answer is 26 words (aim 40-60): \"Will I get charged automatically after a trial?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.nhlbi.nih.gov/health/sleep/good-sleep-habits (HTTP 404)",
+        "invented: unsourced price \"If you ever want more sleep nights or deeper chat beyond the free lane, the paid plan costs $7.99 a \" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\""
+      ]
     }
   ],
   "redirected": [
@@ -1771,6 +1857,36 @@
       "kind": "sitemap",
       "matched_by": "high token overlap (0.75 >= 0.6)",
       "matched_text": "black bible app",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for women with no ads",
+      "at": "2026-12-02",
+      "url": "https://peacebestillapp.com/bible-app-for-women/",
+      "route": "/bible-app-for-women/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "bible app for women",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for women without ads",
+      "at": "2026-12-02",
+      "url": "https://peacebestillapp.com/zh/questions/bible-app-without-ads/",
+      "route": "/zh/questions/bible-app-without-ads/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.80 >= 0.6)",
+      "matched_text": "bible app without ads",
+      "stage": "search"
+    },
+    {
+      "query": "black history in the bible verses",
+      "at": "2026-12-02",
+      "url": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
+      "route": "/questions/black-people-in-the-bible/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "Black people in the Bible, with the verses · Peace Be Still",
       "stage": "search"
     }
   ]

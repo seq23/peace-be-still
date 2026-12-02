@@ -2393,6 +2393,33 @@
   ],
   "strengthen": [
     {
+      "query": "black history in the bible verses",
+      "page": "/questions/black-people-in-the-bible/",
+      "url": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-02"
+    },
+    {
+      "query": "bible app for women without ads",
+      "page": "/zh/questions/bible-app-without-ads/",
+      "url": "https://peacebestillapp.com/zh/questions/bible-app-without-ads/",
+      "score": 43.2,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.80 >= 0.6)",
+      "at": "2026-12-02"
+    },
+    {
+      "query": "bible app for women with no ads",
+      "page": "/bible-app-for-women/",
+      "url": "https://peacebestillapp.com/bible-app-for-women/",
+      "score": 43.2,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-02"
+    },
+    {
       "query": "bible app for black christians",
       "page": "/black-bible-app/",
       "url": "https://peacebestillapp.com/black-bible-app/",

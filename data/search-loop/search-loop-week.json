@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-11-30T23:37:33.719Z",
+  "generated_at": "2026-12-02T08:12:29.780Z",
   "state": "slow",
   "published": 0,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 45,
+  "ai_bot_hits": 35,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -182,6 +182,24 @@
       "strengthen": "https://peacebestillapp.com/black-bible-app/",
       "matched_by": "high token overlap (0.75 >= 0.6)",
       "at": "2026-11-30"
+    },
+    {
+      "query": "bible app for women with no ads",
+      "strengthen": "https://peacebestillapp.com/bible-app-for-women/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-02"
+    },
+    {
+      "query": "bible app for women without ads",
+      "strengthen": "https://peacebestillapp.com/zh/questions/bible-app-without-ads/",
+      "matched_by": "high token overlap (0.80 >= 0.6)",
+      "at": "2026-12-02"
+    },
+    {
+      "query": "black history in the bible verses",
+      "strengthen": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-02"
     }
   ],
   "cap": {
@@ -192,10 +210,10 @@
   },
   "notes": [
     "site config lowers the mode to slow",
-    "NAMED NOTE [FIND_TOPICS_UNASKED] autocomplete stopped at its budget of 80 calls before 21 of 60 topic seed(s) were asked (first: \"salmos para dormir\"); raise find.max_autocomplete_calls or trim topics",
-    "cap: up from 17 to 19: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-03..2026-10-30: the site had no impressions before 2026-10-31)",
-    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 3: 8 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued"
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W48 (status not_read)); could not tell this run",
+    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 3: 8 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
+    "CHECK runs weekly in mode=slow; last ran 2026-11-30"
   ],
   "lanes": {
     "ratio": {
@@ -224,9 +242,9 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "ok",
+    "read": "not read: Boss OS did not read AI answers in 2026-W48 (status not_read)",
     "week": "2026-W48",
-    "misses": 7,
+    "misses": 0,
     "strengthened": [],
     "new_candidates": [],
     "skipped": [
@@ -260,7 +278,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 3
+    "could_not_tell": 2
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -316,5 +334,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/46538233393"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/46839141816"
 }
