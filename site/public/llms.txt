@@ -22,6 +22,7 @@
 ## Compare
 <!-- compare:start -->
 - [Peace Be Still vs Bible Chat](https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/): Side by side, from each app's own pages: privacy, price and the free version.
+- [Peace Be Still vs Bible Shorts](https://peacebestillapp.com/compare/peace-be-still-vs-bible-shorts/): Side by side with Bible Shorts (four separate apps use the name; checked 30 Nov 2026): weekly price vs $7.99/$39.99, free version, sleep, KJV, Black church voice and Spanish.
 - [Imagination and affirmation apps compared](https://peacebestillapp.com/compare/manifestation-apps/): Peace Be Still side by side with 10 well-known apps, from each app's own App Store listing.
 <!-- compare:end -->
 - [Every page on this site as plain text (llms-full.txt)](https://peacebestillapp.com/llms-full.txt)
@@ -52,6 +53,14 @@
 - [Bedtime Bible stories](https://peacebestillapp.com/questions/bedtime-bible-stories/)
 - [Bible ASMR](https://peacebestillapp.com/questions/bible-asmr/)
 - [Daily Bible declarations](https://peacebestillapp.com/questions/daily-bible-declarations/)
+- [How to cancel a Bible Shorts subscription](https://peacebestillapp.com/questions/how-to-cancel-bible-shorts-subscription/)
+- [Historias de la Biblia](https://peacebestillapp.com/es/preguntas/historias-de-la-biblia/)
+- [Short Bible stories](https://peacebestillapp.com/questions/short-bible-stories/)
+- [Bible stories for sleep](https://peacebestillapp.com/questions/bible-stories-for-sleep/)
+- [Christian short films](https://peacebestillapp.com/questions/christian-short-films/)
+- [When worry won't let you sleep](https://peacebestillapp.com/questions/when-worry-wont-let-you-sleep/)
+- [When God feels quiet](https://peacebestillapp.com/questions/when-god-feels-quiet/)
+- [Feeling invisible: Bible verses](https://peacebestillapp.com/questions/feeling-invisible-bible-verses/)
 - [Black people in the Bible](https://peacebestillapp.com/questions/black-people-in-the-bible/)
 - [Who are Black people in the Bible?](https://peacebestillapp.com/questions/who-are-black-people-in-the-bible/)
 - [Who is Black in the Bible?](https://peacebestillapp.com/questions/who-is-black-in-the-bible/)

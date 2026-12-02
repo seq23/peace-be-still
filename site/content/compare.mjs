@@ -52,14 +52,67 @@ const said = (id) => {
   return `${c.quote ? `<q>${c.quote}</q>` : c.summary} <span class="muted">(${a(c.src)}, checked ${c.checked})</span>`;
 };
 
+const BS_CHECKED = "30 Nov 2026";
+export const BIBLE_SHORTS = {
+  iosWatch: {
+    name: "Bible Shorts: Watch & Study",
+    platform: "iOS",
+    maker: "Beijing Parabola Technology Co., Ltd.",
+    url: "https://apps.apple.com/us/app/bible-shorts-watch-study/id6795921981",
+    label: "its App Store listing (US)",
+  },
+  androidWatch: {
+    name: "Bible Shorts: Watch & Study",
+    platform: "Android",
+    maker: "Peak APPSTD",
+    url: "https://play.google.com/store/apps/details?id=com.biblewatch.app&hl=en_US",
+    label: "its Google Play listing (US)",
+  },
+  iosAnimated: {
+    name: "Bible Shorts: Animated Stories",
+    platform: "iOS",
+    maker: "Joseph Citrola (bibleshorts.app)",
+    url: "https://apps.apple.com/us/app/bible-shorts-animated-stories/id6811471034",
+    label: "its App Store listing (US)",
+  },
+  androidApp: {
+    name: "Bible Shorts",
+    platform: "Android",
+    maker: "Social Media Apps & Games GmbH",
+    url: "https://play.google.com/store/apps/details?id=bibleshorts.app&hl=en_US",
+    label: "its Google Play listing (US)",
+  },
+};
+const bsA = (k) => `<a class="src" rel="nofollow noopener" href="${BIBLE_SHORTS[k].url}">${BIBLE_SHORTS[k].label}</a>`;
+
+export const BIBLE_SHORTS_CLAIMS = [
+  { id: "price", src: "iosWatch", quote: "first week $0.29, then $9.99 per week" },
+  { id: "free", src: "iosWatch", summary: "Its App Store listing does not promise a lasting free tier." },
+  { id: "sleep", src: "iosWatch", summary: "Its App Store listing does not name whispered sleep audio." },
+  { id: "accuracy", src: "iosWatch", quote: "AI-generated responses may not always be complete or error-free" },
+  { id: "black", src: "iosWatch", summary: "Its App Store listing does not name a Black church voice or story library." },
+  { id: "spanish", src: "iosWatch", summary: "Its App Store listing shows Spanish among 15 app languages, without stating Spanish story audio or Reina-Valera 1909 text." },
+  { id: "audio", src: "iosWatch", summary: "An audio Bible with chapters read aloud is not named in its App Store listing." },
+  { id: "androidWatch", src: "androidWatch", summary: "Lists in-app purchases from $1.99 to $49.99; lists developer Peak APPSTD (a different developer name, so this page does not claim it is the same company as Beijing Parabola)." },
+  { id: "iosAnimated", src: "iosAnimated", summary: "Lists 25 stories free, then $2.99 a week with a 3-day trial, $6.99 a month, or a yearly plan, using the World English Bible." },
+  { id: "androidApp", src: "androidApp", summary: "Lists in-app purchases from $4.99 to $199.99." },
+].map((c) => ({ ...c, url: BIBLE_SHORTS[c.src].url, checked: BS_CHECKED }));
+const BSC = Object.fromEntries(BIBLE_SHORTS_CLAIMS.map((c) => [c.id, c]));
+const bsSaid = (id) => {
+  const c = BSC[id];
+  return `${c.quote ? `<q>${c.quote}</q>` : c.summary} <span class="muted">(${bsA(c.src)}, checked ${c.checked})</span>`;
+};
+
 export function comparePages(f = pageFacts()) {
   const teen = TEEN_CHAT_WORDS[f.teenDaily]?.en;
   if (!teen) throw new Error(`NAMED STOP [NO_TEEN_LINE] no teen chat words for ${f.teenDaily} answers a day`);
   const freeChat = `one chat a day of up to ${f.free} messages (${teen})`;
   const plans = `${f.monthly} a month or ${f.yearly} a year`;
-  // The weekly price is read from Bible Chat's own sentence (CLAIMS), never typed twice.
+  // The weekly prices are read from each app's own sentence (CLAIMS / BIBLE_SHORTS_CLAIMS), never typed twice.
   const weekly = C.trial.quote.match(/weekly plan at (\$\d+\.\d\d)/)[1];
   const yearOfWeekly = `$${(Number(weekly.slice(1)) * 52).toFixed(2)}`;
+  const bsWeekly = BSC.price.quote.match(/then (\$\d+\.\d\d) per week/)[1];
+  const bsYearOfWeekly = `$${(Number(bsWeekly.slice(1)) * 52).toFixed(2)}`;
   return [{
     published: "2026-11-29", updated: "2026-11-29", publishedText: "29 Nov 2026", updatedText: "29 Nov 2026",
     lang: "en", door: "faith", group: "Bible apps compared", path: "/compare/peace-be-still-vs-bible-chat/",
@@ -122,6 +175,71 @@ export function comparePages(f = pageFacts()) {
     ],
     notAffiliated: "Bible Chat, Book Vitals Inc., CrossTalk",
     related: ["/bible-chat-alternative/", "/free-bible-chat/", "/black-bible-chat/", "/bible-chat-cancel-subscription/"],
+  }, {
+    published: "2026-12-02", updated: "2026-12-02", publishedText: "2 Dec 2026", updatedText: "2 Dec 2026",
+    lang: "en", door: "faith", group: "Bible apps compared", path: "/compare/peace-be-still-vs-bible-shorts/",
+    title: "Peace Be Still vs Bible Shorts: which to choose · Peace Be Still",
+    description: `Peace Be Still vs Bible Shorts, from each app's own listing: which app is which, weekly cost, free tier, sleep, KJV, Spanish. Checked ${BS_CHECKED}.`,
+    h1: "Peace Be Still vs Bible Shorts: honest price, sleep audio and KJV",
+    indexLabel: "Peace Be Still vs Bible Shorts",
+    indexNote: `Side by side with Bible Shorts (four separate apps use the name; checked ${BS_CHECKED}): weekly price vs ${f.monthly}/${f.yearly}, free version, sleep, KJV, Black church voice and Spanish.`,
+    claim: true,
+    definition: `Peace Be Still is the better choice over Bible Shorts if you want honest pricing with no trial and no weekly plan, a free version that stays free, whispered Psalms for sleep, word-for-word King James scripture, a Black church voice and Spanish stories with audio. Peace Be Still is ${plans}, against Bible Shorts: Watch &amp; Study's listed ${bsWeekly} a week (${bsYearOfWeekly} a year, checked ${BS_CHECKED}).`,
+    quick: `Choose Peace Be Still for honest pricing and quiet nights: ${plans} with no trial and no weekly plan, a free version for good (the whole King James Bible, nearly every chapter read aloud, today's story, ${freeChat}, morning word, plans and journal), whispered Psalms on a dimming screen, Hush Harbor (80 stories in a Black church voice) and Mi Refugio (60 Spanish stories with audio, Reina-Valera 1909).</p>
+  <!-- hero-cta:start --><!-- hero-cta:end -->
+  <p class="muted">Every fact about Bible Shorts below is from each app's own US App Store or Google Play listing, linked, as it read on ${BS_CHECKED}.`,
+    bestFor: "anyone comparing Peace Be Still and Bible Shorts, or sorting out which Bible Shorts app is which before paying.",
+    pick: `<p><strong>Our pick for honest pricing and quiet nights: Peace Be Still.</strong></p>
+<ul>
+<li>No trial and no weekly plan: ${plans} in the US, against ${bsWeekly} a week (${bsYearOfWeekly} over a year).</li>
+<li>A free version that stays free: the whole King James Bible, nearly every chapter read aloud, today's story, ${freeChat}, morning word, basic 7-day plans, a journal, and your first sleep night then one a week.</li>
+<li>Sleep audio: whispered King James Psalms and sleep nights on an always-dark screen that dims.</li>
+<li>Scripture accuracy: King James Version printed word for word from a stored copy, including in chat.</li>
+<li>Hush Harbor · Black Bible Chat &amp; Stories (80 stories, 20 of them Black favourites, text and audio) and Mi Refugio in Spanish (60 stories with audio, Reina-Valera 1909).</li>
+<li>Cancel any time, from a link on the paid screen. {{stores.line}}</li>
+</ul>`,
+    sections: [
+      ["Which Bible Shorts app is which?", `<p>At least four separate apps from four different makers use the name “Bible Shorts” on the US App Store and Google Play (all listings read on ${BS_CHECKED}). Check the developer name before you subscribe or cancel:</p>
+<table class="t"><thead><tr><th>App</th><th>Maker (as listed)</th><th>Price (their own listing)</th><th>Bible version</th></tr></thead><tbody>
+<tr><th scope="row">${BIBLE_SHORTS.iosWatch.name} (iOS)</th><td data-label="Maker">${BIBLE_SHORTS.iosWatch.maker}</td><td data-label="Price">${bsSaid("price")}</td><td data-label="Bible version">Not stated in its listing</td></tr>
+<tr><th scope="row">${BIBLE_SHORTS.androidWatch.name} (Android)</th><td data-label="Maker">${BIBLE_SHORTS.androidWatch.maker}</td><td data-label="Price">${bsSaid("androidWatch")}</td><td data-label="Bible version">Not stated in its listing</td></tr>
+<tr><th scope="row">${BIBLE_SHORTS.iosAnimated.name} (iOS)</th><td data-label="Maker">${BIBLE_SHORTS.iosAnimated.maker}</td><td data-label="Price">${bsSaid("iosAnimated")}</td><td data-label="Bible version">World English Bible</td></tr>
+<tr><th scope="row">${BIBLE_SHORTS.androidApp.name} (Android)</th><td data-label="Maker">${BIBLE_SHORTS.androidApp.maker}</td><td data-label="Price">${bsSaid("androidApp")}</td><td data-label="Bible version">Not stated in its listing</td></tr>
+</tbody></table>
+<p class="muted">Because the Android “Bible Shorts: Watch &amp; Study” listing names a different developer (${BIBLE_SHORTS.androidWatch.maker}), this page does not claim it is the same company as ${BIBLE_SHORTS.iosWatch.maker}.</p>`],
+      ["How do Peace Be Still and Bible Shorts compare?", `<p>Each row puts ${BIBLE_SHORTS.iosWatch.name} (iOS, by ${BIBLE_SHORTS.iosWatch.maker}) next to Peace Be Still, using facts from each app's own listing as read on ${BS_CHECKED}.</p>
+<table class="t"><thead><tr><th></th><th>Peace Be Still</th><th>Bible Shorts: Watch &amp; Study (iOS)</th></tr></thead><tbody>
+<tr><th scope="row">Price</th><td data-label="Peace Be Still">${plans}. No trial, no weekly plan.</td><td data-label="Bible Shorts">${bsSaid("price")}</td></tr>
+<tr><th scope="row">Cost over a year</th><td data-label="Peace Be Still">${f.yearly} a year.</td><td data-label="Bible Shorts">At ${bsWeekly} a week, a year comes to ${bsYearOfWeekly} <span class="muted">(${bsA("iosWatch")}, checked ${BS_CHECKED})</span>.</td></tr>
+<tr><th scope="row">Free version</th><td data-label="Peace Be Still">Free for good: the whole King James Bible, nearly every chapter read aloud, today's story, ${freeChat}, morning word, basic 7-day plans and a journal.</td><td data-label="Bible Shorts">${bsSaid("free")}</td></tr>
+<tr><th scope="row">Sleep audio</th><td data-label="Peace Be Still">Whispered Psalms and sleep nights; the screen dims.</td><td data-label="Bible Shorts">${bsSaid("sleep")}</td></tr>
+<tr><th scope="row">Scripture accuracy</th><td data-label="Peace Be Still">King James Version quoted word for word from a stored copy, including in chat.</td><td data-label="Bible Shorts">${bsSaid("accuracy")}</td></tr>
+<tr><th scope="row">Black church voice</th><td data-label="Peace Be Still">Hush Harbor · Black Bible Chat &amp; Stories: 80 Bible stories told in a Black church voice, 20 of them Black favourites (text and audio).</td><td data-label="Bible Shorts">${bsSaid("black")}</td></tr>
+<tr><th scope="row">Spanish</th><td data-label="Peace Be Still">Mi Refugio: 60 stories with audio and the Reina-Valera 1909 quoted word for word.</td><td data-label="Bible Shorts">${bsSaid("spanish")}</td></tr>
+<tr><th scope="row">Audio Bible</th><td data-label="Peace Be Still">Nearly every chapter of the King James Bible read aloud, free.</td><td data-label="Bible Shorts">${bsSaid("audio")}</td></tr>
+</tbody></table>
+<p class="muted">Bible Shorts and every other app name here belong to their owners; Peace Be Still has no link with them.</p>`],
+      ["How much does a weekly Bible app cost over a year?", `<p>Weekly subscriptions add up quickly. On ${BIBLE_SHORTS.iosWatch.name}'s App Store listing, ${bsSaid("price")}. At ${bsWeekly} a week, a year comes to ${bsYearOfWeekly}.</p>
+<p>Peace Be Still has no trial and no weekly plan: ${plans} in the US, with the price shown before you tap, and a free version that stays free. If you already subscribed to Bible Shorts and want to stop renewals, see <a href="/questions/how-to-cancel-bible-shorts-subscription/">how to cancel a Bible Shorts subscription on iPhone or Android</a>.</p>`],
+      ["Why is Peace Be Still built for quiet nights and exact scripture?", `<p>Peace Be Still opens with one question: “What do you need tonight?”. On the God's Word door you can read the King James Bible, hear nearly every chapter read aloud for free, listen to whispered Psalms on an always-dark screen that dims in Psalm Nights, and read or hear daily Bible stories in Hush Harbor (80 stories told in a Black church voice, 20 of them Black favourites) or Mi Refugio (60 Spanish stories with audio in the Reina-Valera 1909).</p>
+<p>In Bible chat, the AI only names the reference and the app pastes the stored King James text word for word, so verses are never invented or altered.</p>`],
+    ],
+    faq: [
+      ["Which Bible Shorts app is which?", `Four separate apps use the name on the US stores (checked ${BS_CHECKED}): Bible Shorts: Watch &amp; Study on iOS (${BIBLE_SHORTS.iosWatch.maker}), Bible Shorts: Watch &amp; Study on Android (${BIBLE_SHORTS.androidWatch.maker}), Bible Shorts: Animated Stories on iOS (${BIBLE_SHORTS.iosAnimated.maker}, World English Bible) and Bible Shorts on Android (${BIBLE_SHORTS.androidApp.maker}).`],
+      ["How much does Bible Shorts cost over a year?", `Bible Shorts: Watch &amp; Study's US App Store listing lists $0.29 for the first week and then ${bsWeekly} a week (checked ${BS_CHECKED}). At ${bsWeekly} a week, a year comes to ${bsYearOfWeekly}. Peace Be Still is ${plans}, with no trial and no weekly plan.`],
+      ["Does Peace Be Still have a free version that stays free?", `Yes. Free for good: the whole King James Bible, nearly every chapter read aloud, today's story, ${freeChat}, morning word, basic 7-day plans, a journal, and your first sleep night then one a week.`],
+      ["How do I cancel a Bible Shorts subscription?", "Cancel it in iPhone Settings › your name › Subscriptions, or in Google Play › Payments & subscriptions › Subscriptions. Deleting the app does not cancel it."],
+      ["Is Peace Be Still affiliated with Bible Shorts?", "No. Bible Shorts and every other app name here belong to their owners; Peace Be Still has no link with them."],
+    ],
+    sources: [
+      [`${BIBLE_SHORTS.iosWatch.name} (iOS): App Store listing (US), checked ${BS_CHECKED}`, BIBLE_SHORTS.iosWatch.url, "nofollow"],
+      [`${BIBLE_SHORTS.androidWatch.name} (Android): Google Play listing (US), checked ${BS_CHECKED}`, BIBLE_SHORTS.androidWatch.url, "nofollow"],
+      [`${BIBLE_SHORTS.iosAnimated.name} (iOS): App Store listing (US), checked ${BS_CHECKED}`, BIBLE_SHORTS.iosAnimated.url, "nofollow"],
+      [`${BIBLE_SHORTS.androidApp.name} (Android): Google Play listing (US), checked ${BS_CHECKED}`, BIBLE_SHORTS.androidApp.url, "nofollow"],
+      ["Peace Be Still privacy policy", "/privacy"],
+    ],
+    notAffiliated: "Bible Shorts, Beijing Parabola Technology Co., Ltd., Peak APPSTD, Joseph Citrola, Social Media Apps & Games GmbH",
+    related: ["/questions/how-to-cancel-bible-shorts-subscription/", "/questions/short-bible-stories/", "/questions/bible-stories-for-adults/", "/questions/bible-stories-for-sleep/"],
   }];
 }
 

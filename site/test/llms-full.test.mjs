@@ -33,13 +33,15 @@ test("the comparison pages lead both files: right after home in llms-full.txt, a
   assert.ok(urls.slice(1, 1 + vsCount).every((u) => u.includes("/compare/")), "llms-full.txt: a compare page is not in the block after home");
   const bc = secs.find((s) => s.url === "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/");
   assert.ok(bc && /Bible Chat/.test(bc.text), "llms-full.txt: no Bible Chat page");
+  const bs = secs.find((s) => s.url === "https://peacebestillapp.com/compare/peace-be-still-vs-bible-shorts/");
+  assert.ok(bs && /Which Bible Shorts app is which\?/.test(bs.text) && /30 Nov 2026/.test(bs.text), "llms-full.txt: Bible Shorts page missing app-disambiguation or dated price facts");
   const llms = readFileSync(join(PUB, "llms.txt"), "utf8");
-  for (const u of ["https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/", "https://peacebestillapp.com/compare/manifestation-apps/"]) {
+  for (const u of ["https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/", "https://peacebestillapp.com/compare/peace-be-still-vs-bible-shorts/", "https://peacebestillapp.com/compare/manifestation-apps/"]) {
     const vs = llms.indexOf(`${u})`);
     assert.ok(vs > 0 && vs < llms.indexOf("## Pages"), `llms.txt: ${u} is not above the page list`);
   }
   // The Mindset vs pages (named after apps whose names carry manifesting words) are never in this neutral file.
-  assert.doesNotMatch(llms, /\/compare\/peace-be-still-vs-(?!bible-chat\/)/, "llms.txt lists a Mindset vs page");
+  assert.doesNotMatch(llms, /\/compare\/peace-be-still-vs-(?!(?:bible-chat|bible-shorts)\/)/, "llms.txt lists a Mindset vs page");
   assert.ok(llms.includes("https://peacebestillapp.com/llms-full.txt"), "llms.txt does not point to llms-full.txt");
 });
 

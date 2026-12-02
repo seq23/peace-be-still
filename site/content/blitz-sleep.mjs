@@ -287,7 +287,7 @@ ${V("1KI 19:5")}`],
       ["Are the Bible stories in Peace Be Still word for word?", "The stories are retold in plain words, and the King James text for that passage sits beside each one, pasted from a stored copy. Any verse quoted in a story is exact."],
     ],
     sources: [bg("1 Kings 19:1-15", "1 Kings 19:1-15 (KJV), Bible Gateway"), bg("Luke 15:11-32", "Luke 15:11-32 (KJV), Bible Gateway")],
-    related: ["/questions/bedtime-bible-stories/", "/questions/whispered-bible-for-sleep/", "/questions/bible-asmr/", "/black-bible-chat/"],
+    related: ["/questions/bedtime-bible-stories/", "/questions/short-bible-stories/", "/questions/bible-stories-for-sleep/", "/questions/whispered-bible-for-sleep/", "/black-bible-chat/"],
   },
   {
     ...D, lang: "en", door: "faith", group: "Bible stories", path: "/questions/bedtime-bible-stories/",

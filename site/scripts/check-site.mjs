@@ -93,6 +93,8 @@ export function check(files, storeState = storeConfig()) {
     const listings = [storeState.app_store_url, storeState.play_url].filter(Boolean);
     const outside = text.replace(/<!-- (cta|hero-cta|stores):start -->[\s\S]*?<!-- \1:end -->/g, "")
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (ld) => listings.reduce((t, u) => t.split(JSON.stringify(u).slice(1, -1)).join(""), ld)).replace(/<a class="src" rel="nofollow noopener" href="https:\/\/apps\.apple\.com\/[^"]+">/g, "")
+      // Sourced fact links to another app's Google Play listing (never our own app id) are allowed, like App Store sourced links.
+      .replace(/<a class="src" rel="nofollow noopener" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=(?!com\.peacebestillapp\.mobile\b)[^"]+">/g, "")
       // The legal pages' cancel link to Google Play's own subscription settings is not a store listing.
       .replace(/<a class="src" rel="nofollow noopener" href="https:\/\/play\.google\.com\/store\/account\/subscriptions">/g, "");
     const store = outside.match(/apps\.apple\.com|play\.google\.com\/store|download on the app store|get it on google play|\/brand\/stores\/|\/api\/go\/(?:app-store|google-play)\b/i);
@@ -189,7 +191,7 @@ if (isMain && process.argv.includes("--self-test")) {
   const missing = want.filter((w) => !bad.some((f) => f.includes(w)));
   if (missing.length) { console.error(`check-site --self-test: did not catch: ${missing.join("; ")}`); process.exit(1); }
   if (bad.some((f) => f.startsWith("b.html"))) { console.error("check-site --self-test: flagged a clean mindset page"); process.exit(1); }
-  const cleanFiles = [["es/index.html", "<p>La Biblia o la manifestación: una gran calma, cada noche.</p>"], ["f.html", "<p>Listening does not guarantee sleep. Write to info@peacebestillapp.com.</p>"], ["i.xml", "<loc>https://peacebestillapp.com/questions/how-to-manifest/</loc>"], ["j.html", '<link rel="manifest" href="/site.webmanifest">'], ["k.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/account/subscriptions">cancel</a>']];
+  const cleanFiles = [["es/index.html", "<p>La Biblia o la manifestación: una gran calma, cada noche.</p>"], ["f.html", "<p>Listening does not guarantee sleep. Write to info@peacebestillapp.com.</p>"], ["i.xml", "<loc>https://peacebestillapp.com/questions/how-to-manifest/</loc>"], ["j.html", '<link rel="manifest" href="/site.webmanifest">'], ["k.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/account/subscriptions">cancel</a>'], ["r.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/apps/details?id=com.biblewatch.app&amp;hl=en_US">listing</a>']];
   const clean = [SOON, IOS, PLAY].flatMap((st) => check(cleanFiles, st));
   if (clean.length) { console.error(`check-site --self-test: flagged the legal contact or a negated guarantee: ${clean.join("; ")}`); process.exit(1); }
   const full = check([["llms-full.txt", "# All\n\n<!-- page: https://peacebestillapp.com/a/ door=faith -->\nManifest your blessing.\n<!-- page: https://peacebestillapp.com/b/ door=mindset -->\nHow to manifest, gently.\n"]], SOON);
