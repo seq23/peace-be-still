@@ -649,5 +649,17 @@
   "paid.offer.price": "월 %{monthly} 또는 연 %{yearly}.",
   "paid.offer.notNow": "나중에",
   "paid.yours": "내 플랜",
-  "paid.yours.value": "사용 중"
+  "paid.yours.value": "사용 중",
+  "shorts.label": "짧은 이야기",
+  "shorts.duration": "%{seconds}초",
+  "shorts.close": "닫기",
+  "shorts.readFull": "전체 이야기 읽기",
+  "shorts.mute": "음소거",
+  "shorts.unmute": "소리 켜기",
+  "shorts.pause": "일시정지",
+  "shorts.play": "재생",
+  "shorts.lockedLabel": "구독 전용",
+  "shorts.upgradeTitle": "모든 짧은 이야기 보기",
+  "shorts.upgradeBody": "오늘의 짧은 이야기와 처음 열 편은 무료예요. Peace Be Still을 구독하면 전체 보관함과 매일 밤의 오디오, 지난 이야기를 모두 볼 수 있어요.",
+  "shorts.upgradeCta": "요금제 보기"
 }

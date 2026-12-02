@@ -649,5 +649,17 @@
   "paid.offer.price": "%{monthly} a month or %{yearly} a year.",
   "paid.offer.notNow": "Not now",
   "paid.yours": "Your plan",
-  "paid.yours.value": "Active"
+  "paid.yours.value": "Active",
+  "shorts.label": "Story Shorts",
+  "shorts.duration": "%{seconds}s",
+  "shorts.close": "Close",
+  "shorts.readFull": "Read full story",
+  "shorts.mute": "Mute",
+  "shorts.unmute": "Unmute",
+  "shorts.pause": "Pause",
+  "shorts.play": "Play",
+  "shorts.lockedLabel": "Members",
+  "shorts.upgradeTitle": "Watch every Story Short",
+  "shorts.upgradeBody": "Today's Short and the first ten are free. Join Peace Be Still to watch the full archive, listen to every night, and read past stories.",
+  "shorts.upgradeCta": "See plans"
 }

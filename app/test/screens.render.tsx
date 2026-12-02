@@ -481,7 +481,7 @@ test('Mindset Today with the switch on shows the day\'s line plus its stored KJV
   const word = declarationFor({ ...person, scripture: true }, 'en', new Date());
   assert.ok(word.passage, 'no verse picked for the Mindset line');
   const ref = parseReference(word.passage!)!;
-  const stored = storedVerse(ref.book, ref.chapter, ref.verse!).replace(/[[\]]/g, '').replace(/\s+/g, ' ').trim();
+  const stored = storedVerse(ref.book, ref.chapter, ref.verse!).replace(/^¶\s*/, '').replace(/[[\]]/g, '').replace(/\s+/g, ' ').trim();
   const on = await mount('today', { ...person, scripture: true });
   // The verse comes from the Bible database, which loads asynchronously (slower on CI's runners than here: main
   // d97b1d1e saw 0 verses after two fixed ticks). Wait for it, up to 5 s, instead of a fixed number of ticks.

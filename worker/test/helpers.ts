@@ -45,9 +45,9 @@ export function deps(over: Partial<Deps> & { rungList?: LadderRung[]; riskVerdic
 let ipCounter = 0;
 export const freshIp = () => `203.0.113.${(++ipCounter % 250) + 1}`;
 
-export async function call(d: Deps, path: string, init: { method?: string; body?: unknown; token?: string; ip?: string; country?: string } = {}) {
+export async function call(d: Deps, path: string, init: { method?: string; body?: unknown; token?: string; ip?: string; country?: string; headers?: Record<string, string> } = {}) {
   const app = createApp(d);
-  const headers: Record<string, string> = { 'content-type': 'application/json', 'cf-connecting-ip': init.ip ?? '198.51.100.7' };
+  const headers: Record<string, string> = { 'content-type': 'application/json', 'cf-connecting-ip': init.ip ?? '198.51.100.7', ...init.headers };
   if (init.token) headers.authorization = `Bearer ${init.token}`;
   const request = new Request(`https://peacebestillapp.com${path}`, {
     method: init.method ?? 'POST', headers, body: init.body === undefined ? undefined : JSON.stringify(init.body),
