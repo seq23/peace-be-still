@@ -16,6 +16,9 @@ const pub = process.env.PBS_SITE_OUT || new URL("../public/", import.meta.url).p
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
 const SAME_AS = orgSameAs();
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const brandTitle = (title) => /Peace Be Still/i.test(title) ? title : `${title} · Peace Be Still`;
+const LANGUAGE_NAME = { en: "English", es: "Español", ko: "한국어", "zh-Hans": "简体中文" };
+const LANGUAGE_LABEL = { en: "Read in another language", es: "Leer en otro idioma", ko: "다른 언어로 읽기", "zh-Hans": "阅读其他语言版本" };
 const text = (html) => html.replace(/<q\b[^>]*>/g, "“").replace(/<\/q>/g, "”").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
 // Words the page frame uses, per page language. `faq` heads the FAQ block on every page, so it is
@@ -69,6 +72,8 @@ function render(p) {
   const sources = p.sources?.length ? `  <section class="qa"><h2>${t.sources}</h2><ul>${p.sources.map(([n, u, rel]) => `<li>${srcLink(n, u, rel)}</li>`).join("")}</ul></section>` : "";
   const related = (p.related || []).map((r) => BY_PATH.get(r));
   const relatedHtml = related.length ? `  <section class="qa related"><h2>${p.relatedTitle || t.more}</h2><ul>${related.map((r) => `<li><a href="${r.path}"${r.lang !== p.lang ? ` hreflang="${r.lang}"` : ""}>${r.indexLabel || r.h1}</a></li>`).join("")}</ul></section>` : "";
+  const translations = (p.alts ?? []).filter(([lang, path]) => path !== p.path && LANGUAGE_NAME[lang]);
+  const translationNav = translations.length ? `  <nav class="crumbs" aria-label="${LANGUAGE_LABEL[p.lang]}">${translations.map(([lang, path]) => `<a href="${path}" lang="${lang}" hreflang="${lang}">${LANGUAGE_NAME[lang]}</a>`).join(" · ")}</nav>\n` : "";
   const pick = p.pick ? `  <aside class="pick" aria-label="${t.pick}"><span class="lab">${t.pick}</span>${p.pick}</aside>\n  <p class="muted disclosure">${es ? "Nosotros hacemos Peace Be Still, así que toma nuestra recomendación con eso en mente; cada dato sobre otras apps enlaza a su propia ficha." : "We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing."}</p>\n` : "";
   const naNames = typeof p.notAffiliated === "string" ? p.notAffiliated : "Bible Chat";
   return `<!doctype html>
@@ -76,7 +81,7 @@ function render(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(p.title)}</title>
+<title>${esc(brandTitle(p.title))}</title>
 <meta name="description" content="${esc(p.description)}">
 <meta name="pbs:door" content="${p.door}">
 <link rel="canonical" href="${url}">${hreflangs(p, url)}
@@ -113,7 +118,7 @@ ${faq}
     </div>
   </section>
 ${relatedHtml}
-${sources}
+${translationNav}${sources}
 ${p.notAffiliated ? `  <p class="muted not-affiliated">${es ? `Peace Be Still no está afiliada con ${naNames} ni con ninguna app nombrada aquí.` : `Peace Be Still is not affiliated with ${naNames} or any app named here.`} ${es ? "Los nombres se usan solo para identificar las apps." : "Names are used only to identify the apps."}</p>\n` : ""}  <p class="byline">${t.by ? `${t.by} ` : ""}Peace Be Still · ${t.maker} · ${t.pub} ${p.publishedText} · ${t.upd} ${p.updatedText}</p>
 </main>
 ${storeCtaHtml(p.lang)}
@@ -192,7 +197,7 @@ if (PAGES.length === 0) { console.error("NAMED STOP [NO_SEED_PAGES] content/ques
 {
   const bad = [];
   for (const [state, store] of Object.entries(STORE_STATES)) {
-    for (const p of PAGES) bad.push(...snippetFindings(`${p.path} [${state}]`, fillStores(p.title, p.lang, store), fillStores(p.description, p.lang, store)));
+    for (const p of PAGES) bad.push(...snippetFindings(`${p.path} [${state}]`, fillStores(brandTitle(p.title), p.lang, store), fillStores(p.description, p.lang, store)));
     for (const [lang, w] of Object.entries(INDEX_WORDS)) bad.push(...snippetFindings(`${lang} index [${state}]`, fillStores(w.title, lang, store), fillStores(w.description, lang, store)));
   }
   if (bad.length) { console.error(`NAMED STOP [SNIPPET_LENGTH]\n${[...new Set(bad.map((b) => b.replace(/ \[\w+\]:/, ":")))].join("\n")}`); process.exit(1); }

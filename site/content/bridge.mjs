@@ -97,7 +97,7 @@ ${HONEST}`],
   }),
   page("law-of-attraction-in-the-bible", {
     indexLabel: "Is the law of attraction in the Bible?", indexNote: "The verses people quote, read in context.",
-    title: "Is the law of attraction in the Bible? An honest answer",
+    title: "Is the law of attraction in the Bible?",
     description: "Is the law of attraction in the Bible? Not by name. Here are the verses people quote (Proverbs 23:7, Mark 11:24, Galatians 6:7) in the KJV, read in context.",
     h1: "Is the law of attraction in the Bible?",
     definition: "The law of attraction is not in the Bible. It is a 19th and 20th century idea that like attracts like, so your thoughts draw matching events. People point to verses about faith, the heart and sowing and reaping, but in context those verses put the outcome with God and with what you do, not with thoughts alone.",
