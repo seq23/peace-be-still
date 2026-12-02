@@ -2,7 +2,7 @@
 // Kept free of React Native imports so unit tests run directly under node/tsx.
 const ID = /^[a-z0-9][a-z0-9-]{0,79}$/;
 
-export const FREE_SHORTS_LIMIT = 10;
+export const FREE_SHORTS_LIMIT = 3;
 
 export type StoryShortItem = {
   id: string;
@@ -61,17 +61,16 @@ export function parseShortsManifest(raw: unknown): StoryShortsManifest {
 /**
  * Free/paid gate for Story Shorts:
  * - Today's Short is always free.
- * - The first 10 Shorts (indices 0..9) are free.
+ * - The first 3 Shorts (indices 0..2) are free.
  * - Paid members unlock all Shorts.
- * - Teens are never shown paywall upsells.
- * - Past Shorts beyond index 9 require a paid plan for adults.
+ * - Past Shorts beyond index 2 require a paid plan (no teen unlimited-free bypass).
  */
-export function isShortFree(index: number, isToday: boolean, isPaid: boolean, isTeen: boolean): boolean {
-  if (isPaid || isToday || isTeen) return true;
+export function isShortFree(index: number, isToday: boolean, isPaid: boolean, _isTeen = false): boolean {
+  if (isPaid || isToday) return true;
   return index >= 0 && index < FREE_SHORTS_LIMIT;
 }
 
-/** Whether to render the upgrade card on a Short (never shown to teens or in crisis). */
+/** Whether to render the upgrade card on a Short (never shown in crisis). */
 export function shouldShowShortPaywall(
   index: number,
   isToday: boolean,
@@ -79,6 +78,6 @@ export function shouldShowShortPaywall(
   isTeen: boolean,
   inCrisis = false,
 ): boolean {
-  if (isTeen || inCrisis) return false;
+  if (inCrisis) return false;
   return !isShortFree(index, isToday, isPaid, isTeen);
 }

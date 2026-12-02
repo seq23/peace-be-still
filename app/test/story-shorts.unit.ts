@@ -7,34 +7,34 @@ import {
   shouldShowShortPaywall,
 } from '../src/shorts/logic';
 
-test('isShortFree: today is always free, first 10 are free, 11th is locked unpaid and unlocked paid', () => {
-  assert.equal(FREE_SHORTS_LIMIT, 10);
-  // First 10 Shorts (indices 0..9) are free for unpaid adults
-  for (let i = 0; i < 10; i++) {
+test('isShortFree: today is always free, first 3 are free, 4th is locked unpaid and unlocked paid', () => {
+  assert.equal(FREE_SHORTS_LIMIT, 3);
+  // First 3 Shorts (indices 0..2) are free for unpaid users (adults and teens)
+  for (let i = 0; i < 3; i++) {
     assert.equal(isShortFree(i, false, false, false), true, `index ${i} should be free`);
+    assert.equal(isShortFree(i, false, false, true), true, `index ${i} should be free for teens`);
   }
-  // 11th Short (index 10) is locked for unpaid adults when not today's short
-  assert.equal(isShortFree(10, false, false, false), false);
+  // 4th Short (index 3) is locked unpaid when not today's short (no teen unlimited-free bypass)
+  assert.equal(isShortFree(3, false, false, false), false);
+  assert.equal(isShortFree(3, false, false, true), false);
   assert.equal(isShortFree(25, false, false, false), false);
-  // Today's Short is always free, even past index 9
-  assert.equal(isShortFree(10, true, false, false), true);
-  assert.equal(isShortFree(42, true, false, false), true);
+  // Today's Short is always free, even past index 2
+  assert.equal(isShortFree(3, true, false, false), true);
+  assert.equal(isShortFree(42, true, false, true), true);
   // Paid members unlock all Shorts
-  assert.equal(isShortFree(10, false, true, false), true);
-  assert.equal(isShortFree(99, false, true, false), true);
+  assert.equal(isShortFree(3, false, true, false), true);
+  assert.equal(isShortFree(99, false, true, true), true);
 });
 
-test('teens and crisis sessions are never shown a paywall upsell on Story Shorts', () => {
-  // Teen: isShortFree returns true and shouldShowShortPaywall returns false even past index 9
-  assert.equal(isShortFree(10, false, false, true), true);
-  assert.equal(shouldShowShortPaywall(10, false, false, true, false), false);
-  assert.equal(shouldShowShortPaywall(25, false, false, true, false), false);
-  // Crisis: never show paywall upsell even for an unpaid adult past index 9
-  assert.equal(shouldShowShortPaywall(10, false, false, false, true), false);
-  // Unpaid adult, not today, not teen, not in crisis, index >= 10 -> paywall shown
-  assert.equal(shouldShowShortPaywall(10, false, false, false, false), true);
-  // Paid adult -> no paywall
-  assert.equal(shouldShowShortPaywall(10, false, true, false, false), false);
+test('crisis sessions are never shown a paywall on Story Shorts; unpaid past index 2 locks for adults and teens', () => {
+  // Crisis: never show paywall even past index 2
+  assert.equal(shouldShowShortPaywall(3, false, false, false, true), false);
+  assert.equal(shouldShowShortPaywall(3, false, false, true, true), false);
+  // Unpaid, not today, not in crisis, index >= 3 -> paywall shown for both adults and teens
+  assert.equal(shouldShowShortPaywall(3, false, false, false, false), true);
+  assert.equal(shouldShowShortPaywall(3, false, false, true, false), true);
+  // Paid -> no paywall
+  assert.equal(shouldShowShortPaywall(3, false, true, false, false), false);
 });
 
 test('parseShortsManifest: filters malformed entries and handles null/empty gracefully', () => {
