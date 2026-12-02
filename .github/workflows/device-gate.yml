@@ -1,24 +1,12 @@
-# Copied from: keepmyproof .github/workflows/device-gate.yml @ 50a866b
-# THE DEVICE GATE (docs/device-gate.md, scripts/device-gate/gate.ts): Peace Be Still's real iPhone app on an iOS
-# Simulator on a free GitHub macOS runner (public repo), and a robot (AXe) taps through every journey a person uses.
-# Two Release builds of this commit for the Simulator, no store key, OTA updates off (the bundle tested is this commit's):
-#   store  what ships, minus RevenueCat's key: the free lane (chat, nights, audio, languages, settings);
-#   gate   the same app sources with RevenueCat's Test Store key (repo secret REVENUECAT_TEST_STORE_KEY, through the
-#          app's own REVENUECAT_PBS_TEST_STORE path in app.config.ts) and RevenueCat's pod compiled with its
-#          BYPASS_SIMULATED_STORE_RELEASE_CHECK flag (a Release app would otherwise crash on a test_ key on purpose):
-#          every check that buys, restores or uses what paid unlocks on the server. Neither app is ever sent to a store.
-#          The apps are kept only encrypted (cache and artifact; the test key is the passphrase), so the public repo's
-#          artifacts never hand out a key that can make test purchases.
-# Mutation proof (scripts/device-gate/mutations/*.patch): each patch breaks the app for one check. A manual run with
-# mutate=<name|all>, or a push to a device-gate/mutate* branch, builds one broken app per patch and passes only if every
-# broken app makes its check FAIL.
+# THE DEVICE GATE (docs/device-gate.md, scripts/device-gate/checks.ts): Peace Be Still's real iPhone app
+# walked on free GitHub macOS runners via seq23/device-gate v1.1.0. Two Release builds:
+#   store (c.storeApp): clean env (no RevenueCat key); free lane.
+#   gate  (c.gateApp):  REVENUECAT_PBS_TEST_STORE=1 + secrets.REVENUECAT_TEST_STORE_KEY + BYPASS_SIMULATED_STORE_RELEASE_CHECK;
+#                       encrypted in cache/artifacts and redacted from evidence.
 name: Device gate (Simulator)
 on:
-  # Nightly on main and by hand before each store build, never on every PR (her words 30 Nov 2026: "no u need to
-  # change it now , no reviewer just land it"): on each PR a one-line fix waited 20-40 min for a Mac plus a 45-90 min
-  # run; fixes land on the fast checks (ci.yml), and a red nightly holds the next store build.
   schedule:
-    - cron: '0 8 * * *'   # 02:00 CST / 03:00 CDT, before her 07:00 Mac day starts (runs on GitHub, not the Mac)
+    - cron: '0 8 * * *'   # 02:00 CST / 03:00 CDT
   workflow_dispatch:
     inputs:
       group:
@@ -34,275 +22,51 @@ on:
     branches: ['device-gate/mutate**']
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: device-gate-${{ github.head_ref || github.ref }}
+  group: device-gate-${{ github.ref }}
   cancel-in-progress: true
-env:
-  MUTATE: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
 jobs:
-  build:
-    runs-on: macos-26
-    timeout-minutes: 150
-    outputs:
-      mutations: ${{ steps.mut.outputs.list }}
-    defaults:
-      run:
-        working-directory: app
-    env:
-      EXPO_NO_TELEMETRY: '1'
-      CI: '1'
-    steps:
-      - uses: actions/checkout@v4
-        with: { persist-credentials: false }
-      - name: Select newest Xcode
-        run: |
-          XC=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
-          sudo xcode-select -s "$XC/Contents/Developer"
-          xcodebuild -version
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: app/package-lock.json
-      - name: Which mutations
-        id: mut
-        run: |
-          if [ "$MUTATE" = none ]; then echo 'list=[]' >> "$GITHUB_OUTPUT"; exit 0; fi
-          d=../scripts/device-gate/mutations
-          if [ "$MUTATE" = all ]; then names=$(ls $d/*.patch | xargs -n1 basename | sed 's/\.patch$//'); else names="$MUTATE"; fi
-          for n in $names; do test -f "$d/$n.patch" || { echo "NAMED STOP [GATE_NO_SUCH_MUTATION] $n"; exit 2; }; done
-          echo "list=$(printf '%s\n' $names | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
-      # The apps are a pure function of the app's sources and the patches: a run on the same sources reuses them.
-      - name: Cache key
-        id: key
-        run: echo "key=device-gate-apps-v2-${MUTATE}-${{ hashFiles('app/**', 'scripts/device-gate/mutations/**', '.github/workflows/device-gate.yml') }}" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache/restore@v4
-        id: apps
-        with:
-          path: app/packed
-          key: ${{ steps.key.outputs.key }}
-      - name: The test store key is here
-        if: steps.apps.outputs.cache-hit != 'true'
-        env:
-          K: ${{ secrets.REVENUECAT_TEST_STORE_KEY }}
-        run: '[[ "$K" =~ ^test_[A-Za-z0-9]{8,}$ ]] || { echo "NAMED STOP [GATE_TEST_STORE_KEY_MISSING] repo secret REVENUECAT_TEST_STORE_KEY (test_...) is not set or not a Test Store key"; exit 2; }'
-      - run: npm ci --no-audit --no-fund
-        if: steps.apps.outputs.cache-hit != 'true'
-      - run: npm run -s library
-        if: steps.apps.outputs.cache-hit != 'true'
-      - name: Generate the iOS project
-        if: steps.apps.outputs.cache-hit != 'true'
-        run: npx expo prebuild --platform ios --no-install > prebuild.log 2>&1 || { tail -40 prebuild.log; exit 1; }
-      - name: Build the store app, then the gate app (and one broken app per mutation)
-        if: steps.apps.outputs.cache-hit != 'true'
-        env:
-          GATE_TEST_KEY: ${{ secrets.REVENUECAT_TEST_STORE_KEY }}
-        run: |
-          set -e
-          WS=$(ls -d ios/*.xcworkspace 2>/dev/null | head -1); [ -n "$WS" ] || WS=$(ls -d ios/*.xcodeproj | head -1 | sed 's/xcodeproj$/xcworkspace/')
-          NAME=$(basename "$WS" .xcworkspace); echo "app: $NAME"
-          # Over-the-air updates off: the app runs the bundle built from this commit, never a published update.
-          /usr/libexec/PlistBuddy -c 'Set :EXUpdatesEnabled false' "ios/$NAME/Supporting/Expo.plist" 2>/dev/null \
-            || /usr/libexec/PlistBuddy -c 'Add :EXUpdatesEnabled bool false' "ios/$NAME/Supporting/Expo.plist"
-          pods() { (cd ios && pod install > ../pods.log 2>&1) || { tail -60 pods.log; exit 1; }; }
-          build() { # build <dest dir>: Release for the Simulator, from a clean Metro cache so no switch leaks between builds
-            rm -rf "${TMPDIR:-/tmp}"/metro-* "${TMPDIR:-/tmp}"/haste-map-* node_modules/.cache
-            log="xcodebuild-$(basename "$1").log"
-            xcodebuild -workspace "ios/$NAME.xcworkspace" -scheme "$NAME" -configuration Release \
-              -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-              ARCHS=arm64 ONLY_ACTIVE_ARCH=NO COMPILER_INDEX_STORE_ENABLE=NO \
-              CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > "$log" 2>&1 \
-              || { grep -E 'error:|BUILD FAILED' "$log" | head -40; tail -40 "$log"; exit 1; }
-            mkdir -p "$1" && rm -rf "$1/PeaceBeStill.app" && cp -R "build/Build/Products/Release-iphonesimulator/$NAME.app" "$1/PeaceBeStill.app"
-          }
-          # The gate build only: RevenueCat's own pod compiled with BYPASS_SIMULATED_STORE_RELEASE_CHECK (RevenueCat's flag
-          # for SDKs built in Release; Configuration.swift checkForSimulatedStoreAPIKeyInRelease), so the Test Store key runs.
-          bypass_release_check() {
-            ruby -rxcodeproj -e 'p = Xcodeproj::Project.open("ios/Pods/Pods.xcodeproj")
-              t = p.targets.find { |x| x.name == "RevenueCat" } or abort("NAMED STOP [GATE_NO_REVENUECAT_POD]")
-              t.build_configurations.each { |c| c.build_settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] = "$(inherited) BYPASS_SIMULATED_STORE_RELEASE_CHECK" }
-              p.save' || exit 2
-          }
-          muts=$(echo '${{ steps.mut.outputs.list }}' | jq -r '.[]')
-          kind() { sed -n 's/^# build: //p' "../scripts/device-gate/mutations/$1.patch"; }
-          mutate() { # mutate <name> <dest>: the patch on the current sources, one build, the patch taken off again
-            p="../scripts/device-gate/mutations/$1.patch"
-            (cd .. && git apply "scripts/device-gate/mutations/$1.patch") || { echo "NAMED STOP [GATE_MUTATION_STALE] $p no longer applies"; exit 2; }
-            build "$2"; (cd .. && git apply -R "scripts/device-gate/mutations/$1.patch")
-          }
-          unset REVENUECAT_PBS_TEST_STORE REVENUECAT_PBS_TEST_PUBLIC_KEY REVENUECAT_PBS_IOS_PUBLIC_KEY
-          pods
-          if [ "$MUTATE" = none ]; then build apps/store; fi
-          for n in $muts; do [ "$(kind "$n")" = store ] && mutate "$n" "apps/mut-$n"; done
-          # The gate app: RevenueCat's Test Store key in the app's config (expo-constants embeds app.config.ts at build time),
-          # RevenueCat's crash-on-test-key guard compiled out.
-          export REVENUECAT_PBS_TEST_STORE=1 REVENUECAT_PBS_TEST_PUBLIC_KEY="$GATE_TEST_KEY"
-          bypass_release_check
-          if [ "$MUTATE" = none ]; then build apps/gate; fi
-          for n in $muts; do [ "$(kind "$n")" = gate ] && mutate "$n" "apps/mut-$n"; done
-          ls apps
-      # The store app carries no test key and keeps RevenueCat's crash-on-test-key guard (its message is compiled in);
-      # every gate app carries the test key and has the guard compiled out. Nothing of the key is printed.
-      - name: The store app has no test store; every gate app has it
-        if: steps.apps.outputs.cache-hit != 'true'
-        env:
-          K: ${{ secrets.REVENUECAT_TEST_STORE_KEY }}
-        run: |
-          guard='Test Store API key used in Release build'
-          for a in apps/*/PeaceBeStill.app; do
-            key=$(grep -r -a -l -F "$K" "$a" | wc -l | tr -d ' ')
-            # any other Test Store key: test_ and the same number of letters and digits as ours, standing alone
-            shape="(^|[^A-Za-z0-9_])test_[A-Za-z0-9]{$(( ${#K} - 5 ))}([^A-Za-z0-9_]|\$)"
-            anytest=$(grep -r -a -l -E "$shape" "$a" | wc -l | tr -d ' ')
-            [ "$anytest" = 0 ] || grep -r -a -l -E "$shape" "$a" | head -5   # file names only, never the string
-            g=$(grep -r -a -l -F "$guard" "$a" | wc -l | tr -d ' ')
-            case "$a" in
-              apps/store/*) kind=store ;;
-              apps/gate/*) kind=gate ;;
-              *) kind=$(sed -n 's/^# build: //p' "../scripts/device-gate/mutations/$(basename "$(dirname "$a")" | sed 's/^mut-//').patch") ;;
-            esac
-            if [ "$kind" = store ]; then
-              [ "$key" = 0 ] && [ "$anytest" = 0 ] && [ "$g" -gt 0 ] || { echo "NAMED STOP [GATE_TEST_STORE_IN_STORE_APP] $a (key files $key, test_ files $anytest, guard files $g)"; exit 1; }
-            else
-              [ "$key" -gt 0 ] && [ "$g" = 0 ] || { echo "NAMED STOP [GATE_TEST_STORE_MISSING] $a (key files $key, guard files $g)"; exit 1; }
-            fi
-            echo "$a ($kind): key files $key, release guard files $g"
-          done
-      - name: Pack the apps (encrypted with the test key)
-        if: steps.apps.outputs.cache-hit != 'true'
-        env:
-          K: ${{ secrets.REVENUECAT_TEST_STORE_KEY }}
-        run: |
-          mkdir -p packed && for d in apps/*/; do n=$(basename "$d")
-            ditto -c -k --keepParent "$d/PeaceBeStill.app" "$n.zip" && openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:K -in "$n.zip" -out "packed/$n.zip.enc" && rm "$n.zip"
-          done; ls -la packed
-      - uses: actions/cache/save@v4
-        if: steps.apps.outputs.cache-hit != 'true'
-        with:
-          path: app/packed
-          key: ${{ steps.key.outputs.key }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: device-gate-apps
-          path: app/packed/
-          retention-days: 3
-
-  checks:
-    needs: build
-    if: needs.build.outputs.mutations == '[]'
-    runs-on: macos-26
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      max-parallel: 5
-      matrix:
-        group: [A, B, C, D, E]
-    env:
-      CI: '1'
-      GATE_PACK_KEY: ${{ secrets.REVENUECAT_TEST_STORE_KEY }}
-    steps:
-      - name: Only the asked group
-        id: want
-        run: |
-          w='${{ github.event.inputs.group }}'
-          if [ -z "$w" ] || [ "$w" = all ] || [ "$w" = '${{ matrix.group }}' ]; then echo run=1 >> "$GITHUB_OUTPUT"; else echo run=0 >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/checkout@v4
-        if: steps.want.outputs.run == '1'
-        with: { persist-credentials: false }
-      - uses: ./.github/actions/device-gate-setup
-        if: steps.want.outputs.run == '1'
-        id: sim
-      - name: Group ${{ matrix.group }} checks
-        if: steps.want.outputs.run == '1'
-        env:
-          GATE_DEVICE: ${{ steps.sim.outputs.device }}
-        run: |
-          set +e
-          app/node_modules/.bin/tsx scripts/device-gate/gate.ts --group ${{ matrix.group }} --udid "${{ steps.sim.outputs.udid }}" \
-            --gate-app "$PWD/apps/gate/PeaceBeStill.app" --store-app "$PWD/apps/store/PeaceBeStill.app" --out "$PWD/gate-out" | tee gate.log
-          echo "$GATE_DEVICE" > gate-out/device.txt
-          node scripts/device-gate/result.mjs gate-out/result.json "${{ matrix.group }}=gate-out/checks.tsv" | tee result.log; s=${PIPESTATUS[0]}
-          { echo "## Device gate, group ${{ matrix.group }}"; echo; echo "Device: $GATE_DEVICE · commit ${GITHUB_SHA::7}"; echo; echo '```'; cat result.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          exit $s
-      - name: No evidence file carries the test key
-        if: always()
-        run: grep -r -l -F "$GATE_PACK_KEY" gate-out 2>/dev/null | while read -r f; do sed -i '' "s/$GATE_PACK_KEY/[test-store-key]/g" "$f"; echo "redacted $f"; done; true
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.want.outputs.run == '1'
-        with:
-          name: device-gate-${{ matrix.group }}
-          path: |
-            gate-out/checks.tsv
-            gate-out/device.txt
-            gate-out/result.json
-            gate-out/gate.log
-            gate-out/evidence/**
-          retention-days: 30
-
-  mutations:
-    needs: build
-    if: needs.build.outputs.mutations != '[]'
-    runs-on: macos-26
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      max-parallel: 5
-      matrix:
-        mutation: ${{ fromJSON(needs.build.outputs.mutations) }}
-    env:
-      CI: '1'
-      GATE_PACK_KEY: ${{ secrets.REVENUECAT_TEST_STORE_KEY }}
-    steps:
-      - uses: actions/checkout@v4
-        with: { persist-credentials: false }
-      - uses: ./.github/actions/device-gate-setup
-        id: sim
-      - name: The broken app makes ${{ matrix.mutation }} fail
-        run: |
-          p="scripts/device-gate/mutations/${{ matrix.mutation }}.patch"
-          check=$(sed -n 's/^# check: //p' "$p"); echo "breaks: $(sed -n 's/^# breaks: //p' "$p")"
-          app="$PWD/apps/mut-${{ matrix.mutation }}/PeaceBeStill.app"
-          app/node_modules/.bin/tsx scripts/device-gate/gate.ts --checks "$check" --udid "${{ steps.sim.outputs.udid }}" --gate-app "$app" --store-app "$app" --out "$PWD/gate-out" --expect-fail | tee gate.log
-          s=${PIPESTATUS[0]}
-          { echo "## Mutation ${{ matrix.mutation }}"; echo; echo '```'; tail -3 gate.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          exit $s
-      - name: No evidence file carries the test key
-        if: always()
-        run: grep -r -l -F "$GATE_PACK_KEY" gate-out 2>/dev/null | while read -r f; do sed -i '' "s/$GATE_PACK_KEY/[test-store-key]/g" "$f"; echo "redacted $f"; done; true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: device-gate-mutation-${{ matrix.mutation }}
-          path: |
-            gate-out/checks.tsv
-            gate-out/gate.log
-            gate-out/evidence/**
-          retention-days: 30
-
-  merge:
-    needs: checks
-    if: always() && needs.checks.result != 'skipped' && (github.event.inputs.group == '' || github.event.inputs.group == 'all' || github.event_name == 'schedule')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: device-gate-[A-E]
-          path: groups
-      - name: One result for every check
-        run: |
-          export GATE_DEVICE="$(cat groups/device-gate-*/device.txt 2>/dev/null | sort -u | paste -sd';' -)"
-          mkdir -p gate-out
-          set +e; node scripts/device-gate/result.mjs gate-out/result.json $(for g in A B C D E; do echo "$g=groups/device-gate-$g/checks.tsv"; done) | tee merge.log; s=${PIPESTATUS[0]}; set -e
-          { echo '## Device gate (all groups)'; echo; echo "Device: $GATE_DEVICE · commit ${GITHUB_SHA::7}"; echo; echo '```'; cat merge.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          exit $s
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: device-gate-result
-          path: gate-out/result.json
-          retention-days: 30
+  gate:
+    uses: seq23/device-gate/.github/workflows/gate.yml@fc27b091ed067249bd5b33ff67e18423f4cff006   # v1.1.0
+    with:
+      app-name: PeaceBeStill
+      app-dir: app
+      gate-dir: ../scripts/device-gate
+      build-paths: app
+      before-prebuild: npm run -s library
+      before-build: |
+        WS=$(ls -d ios/*.xcworkspace 2>/dev/null | head -1); NAME=$(basename "$WS" .xcworkspace)
+        /usr/libexec/PlistBuddy -c 'Set :EXUpdatesEnabled false' "ios/$NAME/Supporting/Expo.plist" 2>/dev/null \
+          || /usr/libexec/PlistBuddy -c 'Add :EXUpdatesEnabled bool false' "ios/$NAME/Supporting/Expo.plist"
+        unset REVENUECAT_PBS_TEST_STORE REVENUECAT_PBS_TEST_PUBLIC_KEY REVENUECAT_PBS_IOS_PUBLIC_KEY
+      before-gate-build: |
+        ruby -rxcodeproj -e 'p = Xcodeproj::Project.open("ios/Pods/Pods.xcodeproj")
+          t = p.targets.find { |x| x.name == "RevenueCat" } or abort("NAMED STOP [GATE_NO_REVENUECAT_POD]")
+          t.build_configurations.each { |c| c.build_settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] = "$(inherited) BYPASS_SIMULATED_STORE_RELEASE_CHECK" }
+          p.save' || exit 2
+      gate-build-env: export REVENUECAT_PBS_TEST_STORE=1 REVENUECAT_PBS_TEST_PUBLIC_KEY="$GATE_TEST_KEY"
+      verify-builds: |
+        guard='Test Store API key used in Release build'
+        for a in apps/*/PeaceBeStill.app; do
+          key=$(grep -r -a -l -F "$GATE_TEST_KEY" "$a" | wc -l | tr -d ' ')
+          shape="(^|[^A-Za-z0-9_])test_[A-Za-z0-9]{$(( ${#GATE_TEST_KEY} - 5 ))}([^A-Za-z0-9_]|\$)"
+          anytest=$(grep -r -a -l -E "$shape" "$a" | wc -l | tr -d ' ')
+          g=$(grep -r -a -l -F "$guard" "$a" | wc -l | tr -d ' ')
+          case "$a" in
+            apps/app/*|apps/mut-*-store/*) kind=store ;;
+            *) kind=gate ;;
+          esac
+          if [ "$kind" = store ]; then
+            [ "$key" = 0 ] && [ "$anytest" = 0 ] && [ "$g" -gt 0 ] || { echo "NAMED STOP [GATE_TEST_STORE_IN_STORE_APP] $a"; exit 1; }
+          else
+            [ "$key" -gt 0 ] && [ "$g" = 0 ] || { echo "NAMED STOP [GATE_TEST_STORE_MISSING] $a"; exit 1; }
+          fi
+          echo "$a ($kind): key files $key, release guard files $g"
+        done
+      encrypt-artifacts: true
+      node-version: '24'
+      mutate: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
+      group: ${{ github.event.inputs.group || 'all' }}
+    secrets:
+      gate-test-key: ${{ secrets.REVENUECAT_TEST_STORE_KEY }}

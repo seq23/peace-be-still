@@ -2,12 +2,12 @@
 # build: store
 # breaks: a Korean or Chinese phone's Nights tab no longer says the audio is English
 diff --git a/app/app/(tabs)/nights.tsx b/app/app/(tabs)/nights.tsx
-index f11a55e3..d61b5316 100644
+index e0796949..9847a890 100644
 --- a/app/app/(tabs)/nights.tsx
 +++ b/app/app/(tabs)/nights.tsx
-@@ -61,7 +61,7 @@ export default function Nights() {
-   return (
+@@ -63,7 +63,7 @@ export default function Nights() {
      <Screen edges={['top']}>
+       <HomeLink />
        <Title>{t('tabs.nights')}</Title>
 -      {isCjk(t.locale) && <Body>{t('content.audioInEnglish')}</Body>}
 +      {false && isCjk(t.locale) && <Body>{t('content.audioInEnglish')}</Body>}

@@ -9,10 +9,15 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { tmpdir } from 'node:os';
 import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
-import { allWords, CHECKS, joinAnswer, playFailed, psalmShelfStuck, replyKind, tr, type Ctx } from '../checks';
+import { allWords, CHECKS, heldToLog, joinAnswer, networkReady, playFailed, psalmShelfStuck, replyKind, tr, type Ctx } from '../checks';
 import { AppFail, NetworkError, TestError, type Sim } from '../sim';
-import { decide, heldToLog, networkReady, settle } from '../gate';
-import { GROUPS, join, lines, passed } from '../result.mjs';
+import { attempt, decide } from '../../../app/node_modules/@seq23/device-gate/src/gate';
+// @ts-ignore plain JavaScript module
+import { groupsOf, join, lines, passed } from '../../../app/node_modules/@seq23/device-gate/src/result.mjs';
+const GROUPS = JSON.parse(readFileSync(pathJoin(import.meta.dirname, '..', 'groups.json'), 'utf8')) as Record<string, string[]>;
+const G = groupsOf(GROUPS);
+const settle = (a: { result: 'pass' | 'fail' | 'not-run'; why: string }, misses: string[]) =>
+  attempt(() => { if (a.result === 'pass') return a.why; throw a.result === 'fail' ? new AppFail(a.why) : new TestError(a.why.replace(/^test error: /, '')); }, misses);
 
 const root = pathJoin(import.meta.dirname, '..', '..', '..');
 const f = (x: number, y: number, w: number, h: number) => ({ x, y, width: w, height: h });
@@ -143,12 +148,12 @@ test('kept misses: any one miss fails the try, every miss is named, and what sto
   const pass = { result: 'pass' as const, why: 'all seen' };
   assert.deepEqual(settle(pass, []), pass);
   assert.deepEqual(settle({ result: 'not-run', why: 'test error: sim' }, []), { result: 'not-run', why: 'test error: sim' });
-  assert.deepEqual(settle(pass, ['no tab']), { result: 'fail', why: 'no tab' });
+  assert.deepEqual(settle(pass, ['no tab']), { result: 'fail', why: '1 miss: no tab' });
   const two = settle(pass, ['Settings has no "Chat memory"', 'Settings has no "Birth year"']);
   assert.equal(two.result, 'fail');
-  assert.match(two.why, /^2 misses: \(1\) Settings has no "Chat memory"; \(2\) Settings has no "Birth year"$/);
-  assert.deepEqual(settle({ result: 'not-run', why: 'test error: tap missed' }, ['no 988 line']), { result: 'fail', why: 'no 988 line; then test error: tap missed' });
-  assert.equal(settle({ result: 'fail', why: 'wrong screen' }, ['a', 'b']).why, '2 misses: (1) a; (2) b; then wrong screen');
+  assert.match(two.why, /^2 misses: Settings has no "Chat memory" · Settings has no "Birth year"$/);
+  assert.deepEqual(settle({ result: 'not-run', why: 'test error: tap missed' }, ['no 988 line']), { result: 'fail', why: '1 miss: no 988 line; then test error: tap missed' });
+  assert.equal(settle({ result: 'fail', why: 'wrong screen' }, ['a', 'b']).why, '2 misses: a · b; then wrong screen');
 });
 
 test('every check is in exactly one group, has code, a build and a step floor; the workflow runs every group', () => {
@@ -159,7 +164,10 @@ test('every check is in exactly one group, has code, a build and a step floor; t
   assert.ok(groups.length <= 5, 'the free plan runs 5 macOS jobs at once');
   for (const [n, c] of Object.entries(CHECKS)) { assert.ok(['store', 'gate'].includes(c.build), n); assert.ok(c.minSteps >= 8, n); }
   const wf = readFileSync(pathJoin(root, '.github/workflows/device-gate.yml'), 'utf8');
-  for (const [g] of groups) assert.match(wf, new RegExp(`group: \\[[^\\]]*\\b${g}\\b`), `the matrix does not run group ${g}`);
+  assert.match(wf, /seq23\/device-gate\/\.github\/workflows\/gate\.yml@[0-9a-f]{40}/);
+  assert.match(wf, /# v1\.1\.0/);
+  assert.match(wf, /encrypt-artifacts: true/);
+  assert.doesNotMatch(wf, /pull_request:/);
 });
 
 test('every mutation names a real check and a build, and every check has a mutation', () => {
@@ -183,15 +191,15 @@ const allPass = Object.fromEntries(groups.map(([g, l]) => [g, tsv(l.map(c => [c,
 const files = (skip?: string) => Object.fromEntries(groups.map(([g]) => [g, g === skip ? null : g]));
 
 test('five passing groups pass; a group that uploaded nothing, an empty file or a not-run check fails', () => {
-  assert.equal(passed(join(files(), g => allPass[g]!), files()), true);
-  assert.equal(passed(join(files('C'), g => allPass[g]!), files('C')), false);
-  assert.equal(passed(join(files(), g => g === 'B' ? '' : allPass[g]!), files()), false);
+  assert.equal(passed(join(G, files(), (g: string) => allPass[g]!), files()), true);
+  assert.equal(passed(join(G, files('C'), (g: string) => allPass[g]!), files('C')), false);
+  assert.equal(passed(join(G, files(), (g: string) => g === 'B' ? '' : allPass[g]!), files()), false);
   const one = groups[0]!;
   const notRun = (g: string) => g === one[0] ? tsv(one[1].map((c, i) => [c, i ? 'pass' : 'not-run'])) : allPass[g]!;
-  assert.equal(passed(join(files(), notRun), files()), false);
-  assert.equal(passed(join({}, () => ''), {}), false, 'nothing judged is never a pass');
+  assert.equal(passed(join(G, files(), notRun), files()), false);
+  assert.equal(passed(join(G, {}, () => ''), {}), false, 'nothing judged is never a pass');
   // One group's job shows only its own checks.
-  const solo = { A: 'A' }; assert.ok(lines(join(solo, g => allPass[g]!), solo).every(l => (GROUPS.A as string[]).some(c => l.includes(c))));
+  const solo = { A: 'A' }; assert.ok(lines(join(G, solo, (g: string) => allPass[g]!), solo).every((l: string) => (G.A as string[]).some(c => l.includes(c))));
 });
 
 
