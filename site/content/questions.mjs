@@ -6,6 +6,7 @@
 const D = { published: "2026-11-18", updated: "2026-11-18", publishedText: "18 Nov 2026", updatedText: "18 Nov 2026" };
 const DES = { published: "2026-11-18", updated: "2026-11-18", publishedText: "18 nov 2026", updatedText: "18 nov 2026" };
 import { SLEEP } from "./blitz-sleep.mjs";
+import { BIBLE_SHORTS_PAGES } from "./blitz-bible-shorts.mjs";
 import { BLACK } from "./blitz-black.mjs";
 import { APPS } from "./blitz-apps.mjs";
 import { ES } from "./blitz-es.mjs";
@@ -372,6 +373,7 @@ ${V("PSA 91:2", "es")}`],
     alt: "/free-bible-chat/",
   },
   ...SLEEP,
+  ...BIBLE_SHORTS_PAGES,
   ...BLACK,
   ...APPS,
   ...ES,

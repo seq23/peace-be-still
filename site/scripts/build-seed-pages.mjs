@@ -68,7 +68,7 @@ function render(p) {
   const faq = p.faq.map(([q, a]) => `      <div><h3>${q}</h3><p>${a}</p></div>`).join("\n");
   // Another app's own store listing is linked as a sourced fact (check-site allows exactly this shape).
   // A third item "nofollow" (a competitor's own page, cited on a comparison) passes it no ranking.
-  const srcLink = (n, u, rel) => /^https:\/\/apps\.apple\.com\//.test(u) ? `<a class="src" rel="nofollow noopener" href="${u}">${n}</a>` : rel === "nofollow" ? `<a rel="nofollow noopener" href="${u}">${n}</a>` : `<a href="${u}">${n}</a>`;
+  const srcLink = (n, u, rel) => /^https:\/\/(?:apps\.apple\.com\/|play\.google\.com\/store\/apps\/details\?)/.test(u) ? `<a class="src" rel="nofollow noopener" href="${u}">${n}</a>` : rel === "nofollow" ? `<a rel="nofollow noopener" href="${u}">${n}</a>` : `<a href="${u}">${n}</a>`;
   const sources = p.sources?.length ? `  <section class="qa"><h2>${t.sources}</h2><ul>${p.sources.map(([n, u, rel]) => `<li>${srcLink(n, u, rel)}</li>`).join("")}</ul></section>` : "";
   const related = (p.related || []).map((r) => BY_PATH.get(r));
   const relatedHtml = related.length ? `  <section class="qa related"><h2>${p.relatedTitle || t.more}</h2><ul>${related.map((r) => `<li><a href="${r.path}"${r.lang !== p.lang ? ` hreflang="${r.lang}"` : ""}>${r.indexLabel || r.h1}</a></li>`).join("")}</ul></section>` : "";
