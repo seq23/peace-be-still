@@ -41,7 +41,7 @@ export const pages = {
   "what-is-the-law-of-assumption": {
     indexLabel: "What is the law of assumption?",
     indexNote: "Neville Goddard's idea in plain words, and how to practise it.",
-    title: "What is the law of assumption? Meaning and how to practise",
+    title: "What is the law of assumption?",
     description: "The law of assumption, taught by Neville Goddard: assume the feeling of your wish fulfilled and live from it. What it means, how it differs, how to start.",
     h1: "What is the law of assumption? The meaning, in plain words",
     definition: "The law of assumption is the idea, taught by the lecturer Neville Goddard (1905-1972), that what you assume to be true about yourself and your life, and keep assuming, shapes what you experience. The practice is to imagine a scene that would follow your wish being fulfilled, feel it as real now, and keep living from that feeling.",
@@ -78,7 +78,7 @@ export const pages = {
   "sats-method": {
     indexLabel: "The SATS method",
     indexNote: "Neville Goddard's state akin to sleep, step by step.",
-    title: "SATS method: the state akin to sleep, step by step",
+    title: "SATS method: the state akin to sleep",
     description: "SATS, the state akin to sleep, is Neville Goddard's method of replaying one short scene of your wish fulfilled as you drift off. How to do it, step by step.",
     h1: "The SATS method: the state akin to sleep, step by step",
     definition: "SATS stands for the state akin to sleep, the drowsy, relaxed state just before you fall asleep. Neville Goddard taught that this is when an assumption sinks in most easily, so the SATS method is to relax into that state and loop one short scene that implies your wish is already fulfilled.",
@@ -136,7 +136,7 @@ export const pages = {
   "ladder-method": {
     indexLabel: "The ladder method",
     indexNote: "Neville Goddard's ladder experiment, explained.",
-    title: "The ladder method: Neville Goddard's ladder experiment",
+    title: "Neville Goddard's ladder experiment",
     description: "The ladder method, from Neville Goddard: picture climbing a ladder while telling yourself you are not. What it shows about imagination, and how people use it.",
     h1: "The ladder method: what Neville Goddard's ladder experiment shows",
     definition: "The ladder method comes from an experiment Neville Goddard described: you sit quietly and vividly imagine climbing a ladder, while telling yourself \"I am not climbing a ladder\". People use it to show themselves that a vivid image can stick more than words, and then point the same imagination at a scene they hope for.",
@@ -163,7 +163,7 @@ export const pages = {
   "neville-goddard-techniques": {
     indexLabel: "Neville Goddard techniques",
     indexNote: "Every Neville method in one place: SATS, revision, ladder and more.",
-    title: "Neville Goddard techniques: every method, explained",
+    title: "Neville Goddard techniques explained",
     description: "Neville Goddard's techniques in one place: living in the end, SATS, revision, the ladder, the friend who congratulates you, thank you already. How each works.",
     h1: "Neville Goddard's techniques: every method in one place",
     definition: "Neville Goddard taught a handful of simple imagination techniques, all built on one idea: assume your wish is already fulfilled and feel it. The best known are living in the end, SATS (the state akin to sleep), revision, the ladder experiment, imagining a friend congratulating you, and saying thank you as if it is done.",
@@ -223,7 +223,7 @@ export const pages = {
   "abraham-hicks-meditation": {
     indexLabel: "Abraham-Hicks meditation",
     indexNote: "The 15-minute daily practice, morning and night.",
-    title: "Abraham-Hicks meditation: the 15-minute daily practice",
+    title: "Abraham-Hicks meditation: 15 minutes a day",
     description: "Abraham-Hicks meditation: about 15 minutes a day of quiet to slow thought and feel better. How to do it in the morning or at night, and how to keep it up.",
     h1: "Abraham-Hicks meditation: how the daily practice works",
     definition: "The meditation Abraham-Hicks teaches is simple: sit quietly for about 15 minutes a day and let your thoughts slow, often by following your breath or a soft sound. The aim is not to think about what you want, but to stop resisting, feel better, and let good feeling build. Many people also look for their guided meditations on general well-being.",
@@ -252,7 +252,7 @@ export const pages = {
   "emotional-guidance-scale": {
     indexLabel: "The emotional guidance scale",
     indexNote: "How to move up one feeling at a time.",
-    title: "Emotional guidance scale: how to move up one step at a time",
+    title: "How to use the emotional guidance scale",
     description: "The emotional guidance scale from Abraham-Hicks runs from joy and appreciation down to fear and powerlessness. How to use it: reach for the next better feeling.",
     h1: "The emotional guidance scale: how to use it, one step at a time",
     definition: "The emotional guidance scale is a list of 22 feelings in the Abraham-Hicks book Ask and It Is Given, from joy, appreciation and freedom at the top, through hope, boredom and frustration in the middle, to fear, grief and powerlessness at the bottom. The idea is not to leap to joy, but to reach for a feeling one step better than the one you have.",
@@ -279,7 +279,7 @@ export const pages = {
   "rampage-of-appreciation": {
     indexLabel: "The rampage of appreciation",
     indexNote: "The morning list that builds good feeling.",
-    title: "Rampage of appreciation: how to do a morning rampage",
+    title: "How to do a rampage of appreciation",
     description: "A rampage of appreciation is an Abraham-Hicks practice: list things you appreciate, one after another, until the good feeling builds. How to do a morning one.",
     h1: "The rampage of appreciation: how to do a morning rampage",
     definition: "A rampage of appreciation is a practice from Abraham-Hicks: you name one thing you appreciate, then another, then another, quickly and out loud or on paper, until the good feeling builds on itself. Many people do it first thing in the morning, which is why it is often called a morning rampage.",
@@ -335,7 +335,7 @@ export const pages = {
   "369-method": {
     indexLabel: "The 369 method",
     indexNote: "Write it 3, 6 and 9 times a day; where it comes from.",
-    title: "369 method: how to do it, and where it comes from",
+    title: "369 method: steps and origins",
     description: "The 369 method: write what you want 3 times in the morning, 6 in the afternoon and 9 at night. How to do it, examples, and the truth about the Tesla link.",
     h1: "The 369 method: how to do it, with examples",
     definition: "The 369 method is a manifesting practice that spread on TikTok around 2020: you write one line about what you want 3 times in the morning, 6 times in the afternoon and 9 times at night, for a set number of days. It is often linked to the inventor Nikola Tesla, but there is no reliable record that Tesla taught it.",
@@ -366,7 +366,7 @@ export const pages = {
   "whisper-method": {
     indexLabel: "The whisper method",
     indexNote: "Picturing a calm message to someone, and where the line is.",
-    title: "Whisper method: how it works and how to do it kindly",
+    title: "Whisper method: how it works",
     description: "The whisper method: relax, picture someone and imagine whispering a kind message to them. How people do it, and the honest line: their choices stay theirs.",
     h1: "The whisper method: how it works",
     definition: "The whisper method is a manifesting trend from TikTok: you relax, picture a person (or a goal) and imagine whispering a short message into their ear, usually three times, then let it go. Most people use it for a specific person. It is a practice for your own feelings: it cannot make anyone think or do anything.",
@@ -392,7 +392,7 @@ export const pages = {
   "manifest-a-specific-person": {
     indexLabel: "How to manifest a specific person",
     indexNote: "Picturing a relationship, honestly: their choices are theirs.",
-    title: "How to manifest a specific person: an honest guide",
+    title: "How to manifest a specific person, honestly",
     description: "How people manifest a specific person: SATS, scripting, the whisper method and living in the end, and the honest line that their choices stay their own.",
     h1: "How to manifest a specific person, honestly",
     definition: "Manifesting a specific person (often called SP) means using manifesting practices, like SATS, scripting or the whisper method, to picture a relationship with one person going well. These practices work on your own feelings and choices. No method can make another person feel or do anything; their choices are their own.",
@@ -422,7 +422,7 @@ export const pages = {
   "sock-method": {
     indexLabel: "The sock method",
     indexNote: "The social-media trend, and the part that works for any method.",
-    title: "Sock method manifestation: what it is and how to do it",
+    title: "Sock method manifestation: how it works",
     description: "The sock method is a manifesting trend from social media. Versions differ; most write one wish, keep it close and feel it as done. Here is a simple way.",
     h1: "The sock method: what it is and how to do it",
     definition: "The sock method is a manifesting trend shared on social media. Versions differ, but most come down to writing one wish on a slip of paper, keeping it close to you (in a sock) so it stays on your mind, and feeling it as already done until you let it go.",
@@ -448,7 +448,7 @@ export const pages = {
   "lotus-method": {
     indexLabel: "The lotus method",
     indexNote: "The calm, open-hands manifesting trend.",
-    title: "Lotus method manifestation: what it is and how to do it",
+    title: "Lotus method manifestation: how it works",
     description: "The lotus method is a manifesting trend from social media built on calm and letting go. Versions differ; here is a simple version you can do in minutes.",
     h1: "The lotus method: what it is and how to do it",
     definition: "The lotus method is a manifesting trend shared on social media. Versions differ, but most are built on the picture of a lotus opening: you sit calmly, picture your wish opening like a flower, feel it as already done, and then let it go instead of gripping it.",
@@ -551,7 +551,7 @@ export const pages = {
   "bible-affirmations": {
     indexLabel: "Bible affirmations",
     indexNote: "Affirmations taken straight from King James verses.",
-    title: "Bible affirmations: 12 to say out loud, from the KJV",
+    title: "12 Bible affirmations to say out loud",
     description: "Bible affirmations: 12 short lines to say out loud, each taken from a King James verse word for word, and how to make your own from scripture.",
     h1: "Bible affirmations: 12 to say out loud, each from a verse",
     definition: "A Bible affirmation is a short, first-person sentence that says what a verse already says, with the verse beside it. It is not a wish you invent; it agrees with God's Word. For example, from Philippians 4:13: \"I can do all things through Christ which strengtheneth me.\"",
@@ -585,7 +585,7 @@ export const pages = {
   "christian-affirmations": {
     indexLabel: "Christian affirmations",
     indexNote: "Daily affirmations for Christians, each tied to a verse.",
-    title: "Christian affirmations for every day, with the verse",
+    title: "Christian affirmations for every day",
     description: "Christian affirmations for daily life: identity, fear, work and rest, each tied to a King James verse, and the difference from ordinary positive thinking.",
     h1: "Christian affirmations for every day",
     definition: "Christian affirmations are short sentences you say about yourself and your day that agree with what the Bible says, rather than what you hope is true. The difference from ordinary positive thinking is the source: each one rests on a verse.",
@@ -609,7 +609,7 @@ export const pages = {
   "faith-declarations": {
     indexLabel: "Faith declarations",
     indexNote: "Declarations to speak in faith, each tied to a verse.",
-    title: "Faith declarations to speak over your day, from the KJV",
+    title: "Faith declarations to speak over your day",
     description: "Faith declarations to say out loud over your day, your family and your work, each tied to a King James verse, and how to speak them without inventing promises.",
     h1: "Faith declarations to speak over your day",
     definition: "A faith declaration is a sentence you speak out loud that agrees with a promise or truth in scripture, said in faith that God keeps his Word. The line to keep is that you declare what the Bible says, not what you want it to say.",

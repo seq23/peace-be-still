@@ -5,6 +5,7 @@
 // store CTA are filled by apply-cta.mjs between their markers. site/test/mindset.test.mjs checks the doors.
 import { readFileSync } from "node:fs";
 import { BASE, facts, fillStores, footerHtml, headerHtml, orgSameAs, privacyClaim, storeConfig } from "./parts.mjs";
+import { SPEC as COUNTRIES } from "./countries.mjs";
 import { Q, cite } from "./scripture.mjs";
 
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
@@ -151,6 +152,9 @@ export function homeHtml(lang, store = storeConfig()) {
   const listings = [store.app_store_url, store.play_url].filter(Boolean);
   const es = lang === "es";
   const path = es ? "/es/" : "/";
+  const countryNames = es
+    ? { kr: "Corea del Sur", tw: "Taiwán", hk: "Hong Kong", sg: "Singapur" }
+    : { kr: "South Korea", tw: "Taiwan", hk: "Hong Kong", sg: "Singapore" };
   const url = `${BASE}${path}`;
   const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "Organization", "@id": `${BASE}/#org`, name: "Peace Be Still", url: `${BASE}/`, logo: `${BASE}/icon-512.png`, sameAs: orgSameAs(store), parentOrganization: ENTITY.parentOrganization },
@@ -330,6 +334,12 @@ ${t.faq.map(([q, a]) => `      <div><h3>${q}</h3><p>${a}</p></div>`).join("\n")}
     <h2>${t.closingH}</h2>
     <p class="muted">${t.closingP}</p>
     <p class="byline">${t.byline}</p>
+  </section>
+  <section class="wrap" aria-labelledby="country-downloads">
+    <h2 id="country-downloads">${es ? "Descargas por país o región" : "Downloads by country or region"}</h2>
+    <ul>
+${COUNTRIES.filter((country) => country.lang === "en").map((country) => `      <li><a href="${country.path}" hreflang="${country.tag}">${countryNames[country.cc]}</a></li>`).join("\n")}
+    </ul>
   </section>
 </main>
 <!-- footer:start -->${footerHtml(lang, UPDATED)}<!-- footer:end -->
