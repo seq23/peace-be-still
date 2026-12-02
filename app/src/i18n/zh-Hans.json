@@ -649,5 +649,17 @@
   "paid.offer.price": "每月 %{monthly}，或每年 %{yearly}。",
   "paid.offer.notNow": "以后再说",
   "paid.yours": "我的方案",
-  "paid.yours.value": "已开通"
+  "paid.yours.value": "已开通",
+  "shorts.label": "故事短片",
+  "shorts.duration": "%{seconds}秒",
+  "shorts.close": "关闭",
+  "shorts.readFull": "阅读完整故事",
+  "shorts.mute": "静音",
+  "shorts.unmute": "取消静音",
+  "shorts.pause": "暂停",
+  "shorts.play": "播放",
+  "shorts.lockedLabel": "会员专享",
+  "shorts.upgradeTitle": "观看全部故事短片",
+  "shorts.upgradeBody": "今日短片与前十集免费观看。加入 Peace Be Still 即可观看全部短片、收听每晚音频并阅读往期故事。",
+  "shorts.upgradeCta": "查看方案"
 }

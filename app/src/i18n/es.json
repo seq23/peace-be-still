@@ -649,5 +649,17 @@
   "paid.offer.price": "%{monthly} al mes o %{yearly} al año.",
   "paid.offer.notNow": "Ahora no",
   "paid.yours": "Tu plan",
-  "paid.yours.value": "Activo"
+  "paid.yours.value": "Activo",
+  "shorts.label": "Historias breves",
+  "shorts.duration": "%{seconds}s",
+  "shorts.close": "Cerrar",
+  "shorts.readFull": "Leer historia completa",
+  "shorts.mute": "Silenciar",
+  "shorts.unmute": "Activar sonido",
+  "shorts.pause": "Pausar",
+  "shorts.play": "Reproducir",
+  "shorts.lockedLabel": "Miembros",
+  "shorts.upgradeTitle": "Mira todas las historias breves",
+  "shorts.upgradeBody": "La historia breve de hoy y las primeras diez son gratis. Únete a Peace Be Still para ver el archivo completo, escuchar cada noche y leer historias pasadas.",
+  "shorts.upgradeCta": "Ver planes"
 }

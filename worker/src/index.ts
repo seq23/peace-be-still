@@ -18,6 +18,7 @@ import { centralDay, pacificDay, utcDay } from './day';
 import { paidStatus, recheckMemory, type Paid } from './entitlement';
 import { reviewOpen, reviewStatus, reviewUnlock } from './review';
 import { storyArt } from './storyart';
+import { storyShorts } from './storyshorts';
 import { appleDeviceCheck, countFirstMessage, decideFirst, endFirst, firstActive, firstRow, type DeviceBit } from './firstprivate';
 import { madeForYou } from './madeForYou.mount';
 import { ownNightScene } from './ownNight';
@@ -953,6 +954,7 @@ export function createApp(deps: Deps = realDeps) {
         if (pathname === '/api/chat' && request.method === 'POST') return await chat(request, env, ctx, deps);
         if (pathname === '/api/report' && request.method === 'POST') return await report(request, env, deps);
         if (pathname.startsWith('/api/story-art/') && request.method === 'GET') return await storyArt(pathname, env.STORY_ART);
+        if (pathname.startsWith('/api/story-shorts/') && (request.method === 'GET' || request.method === 'HEAD')) return await storyShorts(request, pathname, env.STORY_ART);
         if (pathname === '/api/chat/first' && request.method === 'POST') return await first(request, env, deps);
         if (pathname === '/api/own-night/scene' && request.method === 'POST') return await ownNightScene(request, env, ctx, deps, install);
         if (pathname.startsWith('/api/made-for-you')) {

@@ -24,6 +24,7 @@ import { OwnNightEntry } from '../../src/ownNight/Entry';
 import { PaidCard } from '../../src/purchases/PaidOffer';
 import { MOMENTS } from '../../src/moments';
 import { momentKey } from '../../src/screens/moments/Moment';
+import { ShortsRow } from '../../src/shorts/ShortsRow';
 
 
 export default function Today() {
@@ -77,6 +78,7 @@ export default function Today() {
         {isCjk(t.locale) && <Body size={14}>{t('content.storyInEnglish')}</Body>}
         <TextLink onPress={() => open('story')}>{t('daily.openStory')}</TextLink>
       </>)}
+      {faith && canUse(pages.story.feature) && <ShortsRow todayStoryId={story?.id} />}
       {!faith && canUse(pages.journal.feature) && item(t('today.scene.label'), t('today.scene.text'), <TextLink onPress={() => open('journal')}>{t('daily.title.journal')}</TextLink>)}
       {settings.journey === 'living-in-the-end' && <OwnNightEntry />}
       <Card style={{ paddingVertical: 12 }}>
