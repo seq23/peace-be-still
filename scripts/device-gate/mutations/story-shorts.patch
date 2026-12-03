@@ -1,0 +1,15 @@
+# check: story-shorts
+# build: store
+# breaks: the 3-free Story Shorts cutoff is disabled so every short is unlocked with no upgrade card
+diff --git a/app/src/shorts/logic.ts b/app/src/shorts/logic.ts
+--- a/app/src/shorts/logic.ts
++++ b/app/src/shorts/logic.ts
+@@ -67,7 +67,7 @@ export function parseShortsManifest(raw: unknown): StoryShortsManifest {
+  */
+ export function isShortFree(index: number, isToday: boolean, isPaid: boolean, _isTeen = false): boolean {
+   if (isPaid || isToday) return true;
+-  return index >= 0 && index < FREE_SHORTS_LIMIT;
++  return true;
+ }
+ 
+ /** Whether to render the upgrade card on a Short (never shown in crisis). */

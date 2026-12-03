@@ -14,7 +14,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { startRoute } from '../../src/model';
 import { usePlanPrices } from '../../src/purchases/prices';
 import { usePurchases } from '../../src/purchases/provider';
@@ -69,6 +69,8 @@ function LockedSlide({
   version,
   width,
   height,
+  topInset,
+  bottomInset,
   onClose,
   onUpgrade,
 }: {
@@ -76,6 +78,8 @@ function LockedSlide({
   version: number;
   width: number;
   height: number;
+  topInset: number;
+  bottomInset: number;
   onClose: () => void;
   onUpgrade: () => void;
 }) {
@@ -90,7 +94,7 @@ function LockedSlide({
         contentFit="cover"
         style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.22 }}
       />
-      <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1, justifyContent: 'space-between', padding: 20 }}>
+      <View style={{ flex: 1, justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: topInset + 20, paddingBottom: bottomInset + 20 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
           <Pressable
             testID="shorts-close"
@@ -142,7 +146,7 @@ function LockedSlide({
           )}
         </View>
         <View />
-      </SafeAreaView>
+      </View>
     </View>
   );
 }
@@ -152,6 +156,8 @@ function ShortSlide({
   version,
   width,
   height,
+  topInset,
+  bottomInset,
   active,
   muted,
   onToggleMute,
@@ -162,6 +168,8 @@ function ShortSlide({
   version: number;
   width: number;
   height: number;
+  topInset: number;
+  bottomInset: number;
   active: boolean;
   muted: boolean;
   onToggleMute: () => void;
@@ -195,10 +203,9 @@ function ShortSlide({
         onPress={() => setPaused(p => !p)}
         style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}
       />
-      <SafeAreaView
-        edges={['top', 'bottom']}
+      <View
         pointerEvents="box-none"
-        style={{ flex: 1, justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 12 }}
+        style={{ flex: 1, justifyContent: 'space-between', paddingHorizontal: 18, paddingTop: topInset + 12, paddingBottom: bottomInset + 12 }}
       >
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <Pressable
@@ -281,7 +288,7 @@ function ShortSlide({
             {t('shorts.readFull')}
           </PillButton>
         </View>
-      </SafeAreaView>
+      </View>
     </View>
   );
 }
@@ -294,6 +301,7 @@ export default function ShortsFeedScreen() {
   const { manifest, items, loading } = useStoryShorts();
   const router = useRouter();
   const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
 
   const initialIndex = useMemo(() => {
     if (!id || !items.length) return 0;
@@ -361,6 +369,8 @@ export default function ShortsFeedScreen() {
                 version={manifest.version}
                 width={width}
                 height={height}
+                topInset={insets.top}
+                bottomInset={insets.bottom}
                 onClose={close}
                 onUpgrade={upgrade}
               />
@@ -372,6 +382,8 @@ export default function ShortsFeedScreen() {
               version={manifest.version}
               width={width}
               height={height}
+              topInset={insets.top}
+              bottomInset={insets.bottom}
               active={index === activeIndex}
               muted={muted}
               onToggleMute={() => setMuted(m => !m)}
