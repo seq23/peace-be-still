@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { tmpdir } from 'node:os';
 import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
-import { allWords, checkShortsCutoff, CHECKS, heldToLog, joinAnswer, networkReady, playFailed, psalmShelfStuck, replyKind, tr, visibleOnScreen, type Ctx } from '../checks';
+import { allWords, checkShortsCutoff, CHECKS, heldToLog, joinAnswer, networkReady, playFailed, psalmShelfStuck, replyKind, shortCardTitle, tr, visibleOnScreen, type Ctx } from '../checks';
 import { AppFail, NetworkError, TestError, type Sim } from '../sim';
 import { attempt, decide } from '../../../app/node_modules/@seq23/device-gate/src/gate';
 // @ts-ignore plain JavaScript module
@@ -340,6 +340,8 @@ test('story-shorts: checkShortsCutoff enforces 3-free + at most Today rotating f
   ]));
   assert.equal(visibleOnScreen(feed, { text: 'Watch every Story Short' }), undefined);
   assert.equal(visibleOnScreen(feed, 'shorts-close')?.box.y1, 60);
+  assert.equal(shortCardTitle('Peace, Be Still, 55s'), 'Peace, Be Still');
+  assert.equal(shortCardTitle('Jonah Ran, and God Called Again, 52s, Members'), 'Jonah Ran, and God Called Again');
   // Small hours guard: story-shorts opens "Show everything" before looking for cards
   const src = readFileSync(pathJoin(root, 'scripts/device-gate/checks.ts'), 'utf8');
   const body = src.slice(src.indexOf("'story-shorts': {"));

@@ -11,7 +11,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { AppFail, NetworkError, PROCESS, run, Sim, TestError } from './sim';
-import { center, clear, find, Ui, type El, type Target } from './ui';
+import { center, find, Ui, type El, type Target } from './ui';
 import { FREE_SHORTS_LIMIT } from '../../app/src/shorts/logic';
 import type { Check as SharedCheck, Ctx as SharedCtx } from '../../app/node_modules/@seq23/device-gate/src/types';
 
@@ -353,6 +353,9 @@ export function visibleOnScreen(els: El[], tgt: Target): El | undefined {
   });
 }
 
+/** Extracts the Short title from a ShortsRow card label ("Title, 55s" or "Title, 52s, Members"), preserving commas in the title. */
+export const shortCardTitle = (text: string) => text.replace(/,\s*\d+s(?:,\s*.*)?$/, '').trim();
+
 /** Validates the 3-free + Today's rotating short cutoff on the Story Shorts row cards.
  *  Returns the first free card and first locked card, or throws AppFail if the cutoff is broken. */
 export function checkShortsCutoff(
@@ -370,7 +373,7 @@ export function checkShortsCutoff(
   const firstBatch = unique.slice(0, freeLimit);
   for (let i = 0; i < firstBatch.length; i++) {
     const card = firstBatch[i]!;
-    const title = card.text.split(',')[0]!.trim();
+    const title = shortCardTitle(card.text);
     if (title.length < 2) throw new AppFail(`Story Short #${i + 1} has no title ("${card.text}")`);
     if (isLocked(card)) throw new AppFail(`Story Short #${i + 1} ("${title}") is locked, but the first ${freeLimit} must be free`);
   }
@@ -640,18 +643,20 @@ const RAW_CHECKS: Record<string, Check> = {
     look(c, label(t('shorts.label')), 15_000, `"${t('shorts.label')}" heading on Today`);
     const cutoff = checkShortsCutoff(cards, t('shorts.lockedLabel'));
     step(c, `Story Shorts row loaded (${cutoff.freeCount} free, ${cutoff.lockedCount} locked; limit ${FREE_SHORTS_LIMIT})`);
-    // Scroll the vertical Today screen until the first free card (inside the horizontal ShortsRow ScrollView) is clear.
+    // Scroll the vertical Today screen until the first free card (inside the horizontal ShortsRow ScrollView) lies
+    // fully inside Today's own scroll viewport (above the tab bar).
     for (let k = 0; k < 6; k++) {
       const els = c.ui.tree();
-      if (clear(els, cutoff.firstFree.id, c.ui.tabs).ok) break;
       const main = c.ui.mainView(els);
-      if (!main) break;
-      c.ui.swipe(main, (main.y2 - main.y1) * 0.5);
+      const card = find(els, cutoff.firstFree.id);
+      if (!main || !card) break;
+      if (card.box.y1 >= main.y1 + 20 && card.box.y2 <= main.y2 - 20) break;
+      c.ui.swipe(main, Math.round(center(card.box).y - (main.y1 + main.y2) / 2));
     }
     const firstId = cutoff.firstFree.id.slice('story-short-card-'.length);
-    const firstTitle = cutoff.firstFree.text.split(',')[0]!.trim();
+    const firstTitle = shortCardTitle(cutoff.firstFree.text);
     tap(c, cutoff.firstFree.id, `the first free short "${firstTitle}"`);
-    expect(c, `short-slide-${firstId}`, 30_000, `the open free short "${firstTitle}"`);
+    expect(c, `short-toggle-${firstId}`, 30_000, `the open free short "${firstTitle}"`);
     look(c, { text: firstTitle }, 15_000, `the short's title "${firstTitle}"`);
     look(c, button(t('shorts.readFull')), 15_000, `"${t('shorts.readFull')}" button`);
     if (visibleOnScreen(c.ui.tree(), { text: t('shorts.upgradeTitle') })) {
