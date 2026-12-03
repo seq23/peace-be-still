@@ -1096,6 +1096,96 @@
         "invented: unsourced price \"If you ever want more sleep nights or deeper chat beyond the free lane, the paid plan costs $7.99 a \" (drop the amount, or move it into \"facts\" with a dated source that states it)",
         "a claim this site never makes: \"cure\""
       ]
+    },
+    {
+      "query": "christian app for falling asleep to scripture",
+      "at": "2026-12-03",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 27 words (aim 40-60): \"Is Peace Be Still available on Android?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.cambridge.org/bibles/about/rights-and-permissions (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "invented: unsourced price \"If you decide to upgrade, the paid plan costs seven dollars and ninety-nine cents a month or thirty-\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"insomnia\""
+      ]
+    },
+    {
+      "query": "free app with bedtime bible stories for adults",
+      "at": "2026-12-03",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 29 words (aim 40-60): \"Is Peace Be Still available on Android devices?\"",
+        "b5 FAQ answer is 27 words (aim 40-60): \"Are there pictures or human faces in the app?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov/news-events/news/press-releases/2024/10/ftc-announces-final-click-to-cancel-rule-making-it-easier-consumers-stop-recurring-subscriptions (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "invented: unsourced price \"For those who want more, the paid plan costs $7.99 a month or $39.99 a year.\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "rivals: nothing the page says about \"Is the Creed Bible app free?\" is a verified fact; put it in \"facts\" with a source that states it, or leave Is the Creed Bible app free? out"
+      ]
+    },
+    {
+      "query": "bible sleep stories no ads",
+      "at": "2026-12-03",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 27 words (aim 40-60): \"Are there any ads in the app?\"",
+        "b5 FAQ answer is 27 words (aim 40-60): \"Is there a free trial for the paid version?\"",
+        "b5 FAQ answer is 23 words (aim 40-60): \"Can I use this app on my Android device?\"",
+        "b5 FAQ answer is 28 words (aim 40-60): \"What Bible translations are included?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov (HTTP 403: this site refuses automated checks, so cite a different publisher)"
+      ]
+    },
+    {
+      "query": "psalms for restful sleep",
+      "at": "2026-12-03",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 26 words (aim 40-60): \"What Bible translation is used for the sleep psalm\"",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"insomnia\"",
+        "a claim this site never makes: \"heal\"",
+        "a claim this site never makes: \"guarantee\""
+      ]
+    },
+    {
+      "query": "bedtime bible stories for adults to read",
+      "at": "2026-12-03",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 28 words (aim 40-60): \"Is Peace Be Still available on Android phones?\"",
+        "b5 FAQ answer is 29 words (aim 40-60): \"Can Peace Be Still help treat chronic insomnia or \"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1)",
+        "invented: unsourced price \"The paid plan costs $7.99 a month or $39.99 a year.\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\""
+      ]
+    },
+    {
+      "query": "hallow app 3 months free",
+      "at": "2026-12-03",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 27 words (aim 40-60): \"Can I use Peace Be Still on an Android phone?\"",
+        "b5 FAQ answer is 25 words (aim 40-60): \"Are there ads in the free version of Peace Be Stil\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.ftc.gov/legal-library/browse/rules/negative-option-rule (HTTP 403: this site refuses automated checks, so cite a different publisher); https://www.bbb.org/all/subscription-services (HTTP 404)",
+        "a claim this site never makes: \"heal\"",
+        "health: outcome or treatment claim \"heal\""
+      ]
+    },
+    {
+      "query": "how many locks of hair did samson have",
+      "at": "2026-12-03",
+      "gate": 2,
+      "reason": [
+        "off-audience: This search is about a Biblical trivia question rather than bedtime or morning scripture reading, sleep Psalms, or daily"
+      ]
+    },
+    {
+      "query": "do you have to pay for the hallow app",
+      "at": "2026-12-03",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.consumer.ftc.gov/articles/free-trials-auto-renewals-and-negative-option-marketing (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "invented: unsourced price \"When you want more than the free lane provides, the paid plan costs seven dollars and ninety-nine ce\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"Manifest\""
+      ]
     }
   ],
   "redirected": [
@@ -1887,6 +1977,56 @@
       "kind": "page",
       "matched_by": "high token overlap (0.60 >= 0.6)",
       "matched_text": "Black people in the Bible, with the verses · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "ai bible",
+      "at": "2026-12-03",
+      "url": "https://peacebestillapp.com/ai-bible/",
+      "route": "/ai-bible/",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "ai bible",
+      "stage": "search"
+    },
+    {
+      "query": "ai bible verse",
+      "at": "2026-12-03",
+      "url": "https://peacebestillapp.com/ai-bible-verse/",
+      "route": "/ai-bible-verse/",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "ai bible verse",
+      "stage": "search"
+    },
+    {
+      "query": "ai bible app",
+      "at": "2026-12-03",
+      "url": "https://peacebestillapp.com/ai-bible/",
+      "route": "/ai-bible/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "ai bible",
+      "stage": "search"
+    },
+    {
+      "query": "sleep bible stories",
+      "at": "2026-12-03",
+      "url": "https://peacebestillapp.com/questions/bible-stories-for-sleep/",
+      "route": "/questions/bible-stories-for-sleep/",
+      "kind": "page",
+      "matched_by": "same 3 intent words plus modifiers",
+      "matched_text": "Bible stories for sleep: calm KJV nights · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "bible chat app",
+      "at": "2026-12-03",
+      "url": "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/",
+      "route": "/compare/peace-be-still-vs-bible-chat/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "peace be still vs bible chat",
       "stage": "search"
     }
   ]

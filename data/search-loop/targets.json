@@ -2393,6 +2393,51 @@
   ],
   "strengthen": [
     {
+      "query": "bible chat app",
+      "page": "/compare/peace-be-still-vs-bible-chat/",
+      "url": "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "sleep bible stories",
+      "page": "/questions/bible-stories-for-sleep/",
+      "url": "https://peacebestillapp.com/questions/bible-stories-for-sleep/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "same 3 intent words plus modifiers",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "ai bible app",
+      "page": "/ai-bible/",
+      "url": "https://peacebestillapp.com/ai-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "ai bible verse",
+      "page": "/ai-bible-verse/",
+      "url": "https://peacebestillapp.com/ai-bible-verse/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "ai bible",
+      "page": "/ai-bible/",
+      "url": "https://peacebestillapp.com/ai-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-03"
+    },
+    {
       "query": "black history in the bible verses",
       "page": "/questions/black-people-in-the-bible/",
       "url": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
