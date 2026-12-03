@@ -1,6 +1,6 @@
 # Privacy policy
 
-Effective: November 27, 2026
+Effective: December 2, 2026
 
 This policy covers the Peace Be Still app and the website peacebestillapp.com. Peace Be Still is made by Spry Labs, the trade name of Redwood Reserve Holdings LLC, a Wyoming limited liability company. Write to info@peacebestillapp.com with any privacy question or request.
 
@@ -16,7 +16,7 @@ Chat is optional, and it comes free or paid. Before your first free chat, the ap
 
 Free chat: each message travels through our service to an AI provider, which writes the answer. The providers, tried in this order, are Cloudflare Workers AI, Google Gemini (free tier) and free models reached through OpenRouter. These providers may retain and use what you type to improve their services, and people at those companies may read it. Please leave out names and anything that identifies you or someone else. For ages 13 to 17, free chat goes only to Cloudflare Workers AI, which does not use what you type to train AI models; when it is busy, chat says it is resting and tries no other provider.
 
-Paid chat: each message goes through our service to a paid AI service under terms that do not let it use what you type to train or improve its AI (today DeepSeek V4.1 Flash through OpenRouter, served only by DeepInfra, Together or Fireworks in the United States with zero data retention, never by DeepSeek itself; if those are unavailable, Google Gemini on a paid plan. If we change them, it will be another paid service with the same promise, named here). Paid chat never falls back to a free provider unless you choose free chat after your private messages, or while the paid service is down; the app always asks first. For ages 13 to 17, paid chat never uses Google Gemini: when the paid service is unavailable, chat says it is resting, and free chat on Cloudflare Workers AI is offered instead.
+Paid chat: each message goes through our service to a paid AI service under terms that do not let it use what you type to train or improve its AI (today DeepSeek V4.1 Flash through OpenRouter, served only by DeepInfra, Together or Fireworks in the United States with zero data retention, never by DeepSeek itself; if those are unavailable, Google Gemini on a paid plan. If we change them, it will be another paid service with the same promise, named here). If both paid AI providers are unavailable, paid chat is answered by Cloudflare Workers AI, which runs on Cloudflare, does not retain your inputs or outputs after answering, and does not use them to train AI models. Paid chat never uses any other free provider unless you choose free chat after your private messages, or while the paid service is down; the app always asks first. For ages 13 to 17, paid chat never uses Google Gemini: when the paid service is unavailable, chat says it is resting, and free chat on Cloudflare Workers AI is offered instead.
 
 Each chat message is sent with your age group (teen or adult), the door you chose, the chat voice and the language (and whether you turned on Bible verses for your sessions), so the answer fits; none of these is linked to your name, because the app never asks for it. Your birth year itself never leaves your phone.
 
