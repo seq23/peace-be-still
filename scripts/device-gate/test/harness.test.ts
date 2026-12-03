@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { tmpdir } from 'node:os';
 import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
-import { allWords, CHECKS, heldToLog, joinAnswer, networkReady, playFailed, psalmShelfStuck, replyKind, tr, type Ctx } from '../checks';
+import { allWords, checkShortsCutoff, CHECKS, heldToLog, joinAnswer, networkReady, playFailed, psalmShelfStuck, replyKind, tr, visibleOnScreen, type Ctx } from '../checks';
 import { AppFail, NetworkError, TestError, type Sim } from '../sim';
 import { attempt, decide } from '../../../app/node_modules/@seq23/device-gate/src/gate';
 // @ts-ignore plain JavaScript module
@@ -288,4 +288,61 @@ test('Settings is judged once its list is drawn, not on the first read after the
   const body = src.slice(src.indexOf("'settings': {"), src.indexOf("'korean': {"));
   const wait = body.search(/^\s*c\.ui\.waitFor\(els => els\.some\(e => e\.text === t\('settings\.language'\)/m), read = body.indexOf('const words = allWords(c);');
   assert.ok(wait > 0 && read > wait, 'the Settings list is waited for before its words are read');
+});
+
+test('story-shorts: checkShortsCutoff enforces 3-free + at most Today rotating free, and visibleOnScreen ignores off-screen FlatList slides', () => {
+  const card = (id: string, title: string, locked: boolean, x: number): AxNode => ({
+    type: 'Button',
+    AXUniqueId: `story-short-card-${id}`,
+    AXLabel: `${title}, 55s${locked ? ', Members' : ''}`,
+    frame: f(x, 300, 124, 220),
+  });
+  // 3 free + 2 locked -> pass
+  const ok = checkShortsCutoff(elements(phone([
+    card('s1', 'Peace, Be Still', false, 16),
+    card('s2', 'Stand Still', false, 152),
+    card('s3', 'Lions Den', false, 288),
+    card('s4', 'Jonah', true, 424),
+    card('s5', 'David', true, 560),
+  ])), 'Members', 3);
+  assert.equal(ok.freeCount, 3);
+  assert.equal(ok.lockedCount, 2);
+  // 3 free + Today rotating unlocked at index 3 + index 4 locked -> pass
+  const rotating = checkShortsCutoff(elements(phone([
+    card('s1', 'Peace, Be Still', false, 16),
+    card('s2', 'Stand Still', false, 152),
+    card('s3', 'Lions Den', false, 288),
+    card('s4', 'Jonah', false, 424),
+    card('s5', 'David', true, 560),
+  ])), 'Members', 3);
+  assert.equal(rotating.freeCount, 4);
+  assert.equal(rotating.lockedCount, 1);
+  // Mutation: cutoff disabled (all unlocked) -> AppFail
+  assert.throws(() => checkShortsCutoff(elements(phone([
+    card('s1', 'Peace, Be Still', false, 16),
+    card('s2', 'Stand Still', false, 152),
+    card('s3', 'Lions Den', false, 288),
+    card('s4', 'Jonah', false, 424),
+    card('s5', 'David', false, 560),
+  ])), 'Members', 3), (e: unknown) => e instanceof AppFail && /cutoff broken/.test(e.message));
+  // Too few free shorts (index 2 locked) -> AppFail
+  assert.throws(() => checkShortsCutoff(elements(phone([
+    card('s1', 'Peace, Be Still', false, 16),
+    card('s2', 'Stand Still', false, 152),
+    card('s3', 'Lions Den', true, 288),
+    card('s4', 'Jonah', true, 424),
+  ])), 'Members', 3), (e: unknown) => e instanceof AppFail && /must be free/.test(e.message));
+  // Off-screen FlatList locked slide (y=2622) is ignored while on slide 0 (y=0..874)
+  const feed = elements(phone([
+    { type: 'Button', AXUniqueId: 'shorts-close', AXLabel: 'Close', frame: f(18, 60, 70, 44) },
+    { type: 'StaticText', AXLabel: 'Watch every Story Short', frame: f(20, 2900, 360, 40) },
+    { type: 'Button', AXUniqueId: 'shorts-close', AXLabel: 'Close', frame: f(18, 2682, 70, 44) },
+  ]));
+  assert.equal(visibleOnScreen(feed, { text: 'Watch every Story Short' }), undefined);
+  assert.equal(visibleOnScreen(feed, 'shorts-close')?.box.y1, 60);
+  // Small hours guard: story-shorts opens "Show everything" before looking for cards
+  const src = readFileSync(pathJoin(root, 'scripts/device-gate/checks.ts'), 'utf8');
+  const body = src.slice(src.indexOf("'story-shorts': {"));
+  const night = body.search(/^\s*past3am\(c\);/m), cardsWait = body.indexOf('story-short-card-');
+  assert.ok(night > 0 && cardsWait > night, 'past3am(c) runs before Story Shorts cards are looked for');
 });

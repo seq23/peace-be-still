@@ -11,7 +11,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { AppFail, NetworkError, PROCESS, run, Sim, TestError } from './sim';
-import { center, find, Ui, type El, type Target } from './ui';
+import { center, clear, find, Ui, type El, type Target } from './ui';
+import { FREE_SHORTS_LIMIT } from '../../app/src/shorts/logic';
 import type { Check as SharedCheck, Ctx as SharedCtx } from '../../app/node_modules/@seq23/device-gate/src/types';
 
 const here = import.meta.dirname;
@@ -335,6 +336,60 @@ function openOwnNight(c: Ctx) {
   tap(c, starts(t('ownNight.title')), 'Write your own night');
 }
 
+// ── story shorts ───────────────────────────────────────────────────────────────────────────────────────────────────
+/** Elements matching `tgt` whose centre lies inside the visible screen viewport (FlatList mounts off-screen slides too). */
+export function visibleOnScreen(els: El[], tgt: Target): El | undefined {
+  const app = els.find(e => e.type === 'Application')?.box ?? { x1: 0, y1: 0, x2: 1000, y2: 1000 };
+  const matches = typeof tgt === 'string'
+    ? els.filter(e => e.id === tgt)
+    : els.filter(e => {
+        const type = tgt.type === undefined ? null : typeof tgt.type === 'string' ? new RegExp(`^${tgt.type}$`) : tgt.type;
+        const textOk = typeof tgt.text === 'string' ? e.text.trim() === tgt.text.trim() : tgt.text.test(e.text);
+        return textOk && (!type || type.test(e.type));
+      });
+  return matches.find(e => {
+    const p = center(e.box);
+    return p.x >= app.x1 && p.x <= app.x2 && p.y >= app.y1 && p.y <= app.y2;
+  });
+}
+
+/** Validates the 3-free + Today's rotating short cutoff on the Story Shorts row cards.
+ *  Returns the first free card and first locked card, or throws AppFail if the cutoff is broken. */
+export function checkShortsCutoff(
+  cards: El[],
+  lockedLabel: string,
+  freeLimit = FREE_SHORTS_LIMIT,
+): { firstFree: El; firstLocked: El; freeCount: number; lockedCount: number } {
+  const seen = new Set<string>();
+  const unique = cards.filter(e => /^story-short-card-/.test(e.id) && !seen.has(e.id) && (seen.add(e.id), true));
+  if (unique.length <= freeLimit) {
+    throw new AppFail(`Story Shorts row has ${unique.length} cards, expected more than ${freeLimit}`);
+  }
+  const suffix = `, ${lockedLabel}`;
+  const isLocked = (e: El) => e.text.trim().endsWith(suffix);
+  const firstBatch = unique.slice(0, freeLimit);
+  for (let i = 0; i < firstBatch.length; i++) {
+    const card = firstBatch[i]!;
+    const title = card.text.split(',')[0]!.trim();
+    if (title.length < 2) throw new AppFail(`Story Short #${i + 1} has no title ("${card.text}")`);
+    if (isLocked(card)) throw new AppFail(`Story Short #${i + 1} ("${title}") is locked, but the first ${freeLimit} must be free`);
+  }
+  const rest = unique.slice(freeLimit);
+  const lockedRest = rest.filter(isLocked);
+  const unlockedRest = rest.filter(e => !isLocked(e));
+  // Past the first FREE_SHORTS_LIMIT shorts, only Today's rotating short may be free (at most 2 cards if the same
+  // storyId appears in both English and Spanish lanes).
+  if (unlockedRest.length > 2 || lockedRest.length === 0) {
+    throw new AppFail(`Story Shorts cutoff broken: past the first ${freeLimit} shorts, ${unlockedRest.length} are unlocked and ${lockedRest.length} are locked (expected at most Today's rotating short unlocked)`);
+  }
+  return {
+    firstFree: firstBatch[0]!,
+    firstLocked: lockedRest[0]!,
+    freeCount: firstBatch.length + unlockedRest.length,
+    lockedCount: lockedRest.length,
+  };
+}
+
 const RAW_CHECKS: Record<string, Check> = {
   // tap-through.json first-open + today: the door, the age, Morning Word, and Today's verse with its reference.
   'first-open-morning-word': { build: 'store', minSteps: 12, run: c => {
@@ -570,6 +625,90 @@ const RAW_CHECKS: Record<string, Check> = {
     if (w.some(x => x.startsWith(t('ownNight.new')) || x.startsWith(t('ownNight.wish')))) miss(c, 'the own-night link opens the editor for a teen');
     else step(c, 'the link does not open the editor');
     return 'teen with a paid plan: no Write your own night on the price screen, Today, Nights or by link';
+  } },
+  // Story Shorts (PRs #202/#204): on a clean install as an unpaid user, Today shows the Story Shorts row with real
+  // titles, the 3-free + Today's rotating short cutoff holds, tapping a free short opens and plays without error or
+  // blank screen, and swiping past the free allowance shows the calm upgrade card.
+  'story-shorts': { build: 'store', minSteps: 14, run: c => {
+    onboard(c, { door: 'faith', band: 'adult', journey: t('journey.hushHarbor.name') });
+    past3am(c);
+    const cards = c.ui.waitFor(els => {
+      const found = els.filter(e => /^story-short-card-/.test(e.id));
+      return found.length ? found : null;
+    }, 60_000, 'the Story Shorts row on Today', false);
+    if (!cards) throw new NetworkError('the Story Shorts row never loaded on Today in 60 s (manifest did not load or row hidden)');
+    look(c, label(t('shorts.label')), 15_000, `"${t('shorts.label')}" heading on Today`);
+    const cutoff = checkShortsCutoff(cards, t('shorts.lockedLabel'));
+    step(c, `Story Shorts row loaded (${cutoff.freeCount} free, ${cutoff.lockedCount} locked; limit ${FREE_SHORTS_LIMIT})`);
+    // Scroll the vertical Today screen until the first free card (inside the horizontal ShortsRow ScrollView) is clear.
+    for (let k = 0; k < 6; k++) {
+      const els = c.ui.tree();
+      if (clear(els, cutoff.firstFree.id, c.ui.tabs).ok) break;
+      const main = c.ui.mainView(els);
+      if (!main) break;
+      c.ui.swipe(main, (main.y2 - main.y1) * 0.5);
+    }
+    const firstId = cutoff.firstFree.id.slice('story-short-card-'.length);
+    const firstTitle = cutoff.firstFree.text.split(',')[0]!.trim();
+    tap(c, cutoff.firstFree.id, `the first free short "${firstTitle}"`);
+    expect(c, `short-slide-${firstId}`, 30_000, `the open free short "${firstTitle}"`);
+    look(c, { text: firstTitle }, 15_000, `the short's title "${firstTitle}"`);
+    look(c, button(t('shorts.readFull')), 15_000, `"${t('shorts.readFull')}" button`);
+    if (visibleOnScreen(c.ui.tree(), { text: t('shorts.upgradeTitle') })) {
+      miss(c, `free short #1 "${firstTitle}" showed the upgrade card`);
+    }
+    const muteBtn = c.ui.waitFor(els => visibleOnScreen(els, 'shorts-mute'), 15_000, 'the visible Mute button', false);
+    if (!muteBtn) {
+      miss(c, 'the open free short has no visible Mute button');
+    } else {
+      const p = center(muteBtn.box);
+      c.ui.tapPoint(p.x, p.y, 'Mute');
+      step(c, 'tapped Mute');
+      const unmute = c.ui.waitFor(els => visibleOnScreen(els, { text: t('shorts.unmute') }), 15_000, `"${t('shorts.unmute')}" after tapping Mute`, false);
+      if (!unmute) miss(c, `tapping Mute never showed "${t('shorts.unmute')}"`);
+      else step(c, `saw "${t('shorts.unmute')}"`);
+    }
+    // Swipe vertically through the Shorts feed past FREE_SHORTS_LIMIT (up to +1 extra swipe in case index FREE_SHORTS_LIMIT
+    // is Today's rotating free short) and verify the locked slide shows the upgrade card.
+    let sawLocked = false;
+    for (let k = 1; k <= FREE_SHORTS_LIMIT + 1; k++) {
+      const els = c.ui.tree();
+      const view = c.ui.mainView(els);
+      if (!view) throw new TestError(`Story Shorts feed has no scroll view on swipe ${k}`);
+      c.ui.swipe(view, (view.y2 - view.y1) * 0.75);
+      step(c, `swiped to Story Short #${k + 1}`);
+      const now = c.ui.tree();
+      const locked = !!visibleOnScreen(now, { text: t('shorts.upgradeTitle') });
+      if (k < FREE_SHORTS_LIMIT && locked) {
+        miss(c, `Story Short #${k + 1} was locked, before the ${FREE_SHORTS_LIMIT}-free cutoff`);
+      }
+      if (k >= FREE_SHORTS_LIMIT && locked) {
+        sawLocked = true;
+        step(c, `saw the upgrade card on Story Short #${k + 1}`);
+        break;
+      }
+    }
+    if (!sawLocked) {
+      throw new AppFail(`swiping past the first ${FREE_SHORTS_LIMIT} Story Shorts never showed "${t('shorts.upgradeTitle')}"`);
+    }
+    const lockedTree = c.ui.tree();
+    if (!visibleOnScreen(lockedTree, label(t('shorts.lockedLabel')))) {
+      miss(c, `the locked short has no visible "${t('shorts.lockedLabel')}" badge`);
+    } else {
+      step(c, `saw "${t('shorts.lockedLabel')}" badge on the locked short`);
+    }
+    if (!visibleOnScreen(lockedTree, button(t('shorts.upgradeCta')))) {
+      miss(c, `the locked short has no visible "${t('shorts.upgradeCta')}" button`);
+    } else {
+      step(c, `saw "${t('shorts.upgradeCta')}" button on the locked short`);
+    }
+    const closeBtn = visibleOnScreen(lockedTree, 'shorts-close');
+    if (!closeBtn) throw new AppFail('the locked short has no visible Close button');
+    const cp = center(closeBtn.box);
+    c.ui.tapPoint(cp.x, cp.y, 'Close Story Shorts');
+    step(c, 'tapped Close Story Shorts');
+    expect(c, tab('en', 'today'), 30_000, 'the tab bar after closing Story Shorts');
+    return `Story Shorts: ${cutoff.freeCount} free, ${cutoff.lockedCount} locked (limit ${FREE_SHORTS_LIMIT}); "${firstTitle}" opened and toggled mute; locked short showed "${t('shorts.upgradeTitle')}"`;
   } },
 };
 function past3amIn(c: Ctx, lang: Lang) { const els = c.ui.tree(); const s = starts(tr(lang, 'hush.showAll')); if (has(els, s)) tap(c, s, 'Show everything'); }
