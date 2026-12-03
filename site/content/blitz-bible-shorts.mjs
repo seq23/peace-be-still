@@ -67,6 +67,11 @@ export const BIBLE_SHORTS_PAGES = [
   },
   {
     ...DES, lang: es, door: "faith", group: "Historias de la Biblia", path: "/es/preguntas/historias-de-la-biblia/",
+    videos: [
+      { id: "mr-core-001-peace-be-still", posterId: "mr-core-001-peace-be-still", title: "Calla, enmudece", passageRef: "Marcos 4:35–41 · RV1909", durationIso: "PT54S", description: "Historia bíblica animada de Jesús calmando la tempestad con Marcos 4:39 (Reina-Valera 1909)." },
+      { id: "mr-core-002-red-sea", posterId: "mr-core-002-red-sea", title: "Moisés y el mar Rojo", passageRef: "Éxodo 14:5–31 · RV1909", durationIso: "PT53S", description: "Historia bíblica animada de Moisés y el mar Rojo con Éxodo 14 (Reina-Valera 1909)." },
+      { id: "mr-core-005-david-goliath", posterId: "mr-core-005-david-goliath", title: "David y Goliath", passageRef: "1 Samuel 17:4–50 · RV1909", durationIso: "PT54S", description: "Historia bíblica animada de David y Goliath con 1 Samuel 17 (Reina-Valera 1909)." },
+    ],
     title: "Historias de la Biblia: 10 relatos cortos · Peace Be Still",
     description: "Diez historias de la Biblia cortas para leer o escuchar hoy, con sus capítulos y versículos de la Reina-Valera 1909 palabra por palabra.",
     h1: "Historias de la Biblia: 10 relatos cortos para leer o escuchar hoy",
@@ -108,6 +113,11 @@ ${vEs("MAT 11:28")}`],
   },
   {
     ...D, lang: "en", door: "faith", group: "Bible stories", path: "/questions/short-bible-stories/",
+    videos: [
+      { id: "hh-core-001-peace-be-still", posterId: "hh-core-001-peace-be-still", title: "Peace, Be Still", passageRef: "Mark 4:35–41 · KJV", durationIso: "PT55S", description: "Animated 1-minute Bible Story Short of Jesus calming the storm with Mark 4:39 (KJV)." },
+      { id: "hh-core-002-red-sea", posterId: "hh-core-002-red-sea", title: "Stand Still and See", passageRef: "Exodus 14:5–31 · KJV", durationIso: "PT54S", description: "Animated 1-minute Bible Story Short of Moses and the parting of the Red Sea (Exodus 14, KJV)." },
+      { id: "hh-core-005-david-goliath", posterId: "hh-core-005-david-goliath", title: "David and the Giant", passageRef: "1 Samuel 17:4–50 · KJV", durationIso: "PT50S", description: "Animated 1-minute Bible Story Short of David and Goliath with 1 Samuel 17 (KJV)." },
+    ],
     title: "Short Bible stories: 10 in 5 minutes · Peace Be Still",
     description: "Ten short Bible stories you can read or hear in two to five minutes, with exact KJV chapters and verses, plus how to listen free.",
     h1: "Short Bible stories: 10 you can read or hear in five minutes",

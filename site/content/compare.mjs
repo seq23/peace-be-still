@@ -178,6 +178,11 @@ export function comparePages(f = pageFacts()) {
   }, {
     published: "2026-12-02", updated: "2026-12-02", publishedText: "2 Dec 2026", updatedText: "2 Dec 2026",
     lang: "en", door: "faith", group: "Bible apps compared", path: "/compare/peace-be-still-vs-bible-shorts/",
+    videos: [
+      { id: "hh-core-001-peace-be-still", posterId: "hh-core-001-peace-be-still", title: "Peace, Be Still", passageRef: "Mark 4:35–41 · KJV", durationIso: "PT55S", description: "Animated 1-minute Bible Story Short of Jesus calming the storm with Mark 4:39 (KJV)." },
+      { id: "hh-core-002-red-sea", posterId: "hh-core-002-red-sea", title: "Stand Still and See", passageRef: "Exodus 14:5–31 · KJV", durationIso: "PT54S", description: "Animated 1-minute Bible Story Short of Moses and the parting of the Red Sea (Exodus 14, KJV)." },
+      { id: "hh-core-005-david-goliath", posterId: "hh-core-005-david-goliath", title: "David and the Giant", passageRef: "1 Samuel 17:4–50 · KJV", durationIso: "PT50S", description: "Animated 1-minute Bible Story Short of David and Goliath with 1 Samuel 17 (KJV)." },
+    ],
     title: "Peace Be Still vs Bible Shorts: which to choose · Peace Be Still",
     description: `Peace Be Still vs Bible Shorts, from each app's own listing: which app is which, weekly cost, free tier, sleep, KJV, Spanish. Checked ${BS_CHECKED}.`,
     h1: "Peace Be Still vs Bible Shorts: honest price, sleep audio and KJV",

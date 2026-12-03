@@ -62,8 +62,31 @@ function render(p) {
         speakable: { "@type": "SpeakableSpecification", cssSelector: ["#what", "#faq"] } },
       { "@type": "BreadcrumbList", itemListElement: [...crumbs, [p.h1, p.path]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${BASE}${path}` })) },
       { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: text(a) } })) },
+      ...(p.videos?.length ? p.videos.map((v) => ({
+        "@type": "VideoObject",
+        "@id": `${url}#video-${v.id}`,
+        name: v.title,
+        description: v.description,
+        inLanguage: p.lang,
+        thumbnailUrl: `${BASE}/api/story-art/${v.posterId || v.id}.webp`,
+        contentUrl: `${BASE}/api/story-shorts/${v.id}.mp4`,
+        uploadDate: `${p.updated}T00:00:00Z`,
+        duration: v.durationIso || "PT55S",
+        publisher: { "@id": `${BASE}/#org` },
+      })) : []),
     ],
   };
+  const videosHtml = p.videos?.length ? `  <section class="qa shorts-preview" id="watch-shorts"><h2>${es ? "Mira historias bíblicas animadas en 1 minuto" : "Watch 1-minute animated Bible Story Shorts"}</h2>
+    <p class="muted">${es ? "Escucha el relato en español con la Reina-Valera 1909 palabra por palabra." : "Animated Bible stories narrated with word-for-word King James scripture — watch free below, or hear the full stories in Peace Be Still."}</p>
+    <div class="shorts-grid">
+${p.videos.map((v) => `      <figure class="short-card">
+        <video controls preload="none" playsinline poster="/api/story-art/${esc(v.posterId || v.id)}.webp" aria-label="${esc(v.title)}">
+          <source src="/api/story-shorts/${esc(v.id)}.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>${esc(v.title)}</strong><span>${esc(v.passageRef)}</span></figcaption>
+      </figure>`).join("\n")}
+    </div>
+  </section>\n` : "";
   const sections = p.sections.map(([h, body]) => `  <section class="qa"><h2>${h}</h2>\n${body}\n  </section>`).join("\n");
   const faq = p.faq.map(([q, a]) => `      <div><h3>${q}</h3><p>${a}</p></div>`).join("\n");
   // Another app's own store listing is linked as a sourced fact (check-site allows exactly this shape).
@@ -112,7 +135,7 @@ ${headerHtml(p.lang, isLocal(p.lang) ? "/" : null, p.door)}
 ${p.claim ? "  <!-- claim:start --><!-- claim:end -->\n" : ""}  <p class="lead" id="what">${p.definition}</p>
   <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>
 ${pick}${sections}
-  <section class="qa" id="faq"><h2>${t.faq}</h2>
+${videosHtml}  <section class="qa" id="faq"><h2>${t.faq}</h2>
     <div class="faq">
 ${faq}
     </div>
