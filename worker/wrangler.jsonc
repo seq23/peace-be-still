@@ -62,7 +62,8 @@
     //   The judge falls back to Gemini when its 250 are used.
     //   Answers (her ruling 30 Nov 2026, "yes 220 cloudflare catching everything ---worst case $9"):
     //   WORKERS_AI_ANSWER_CALLS_DAILY = CHAT_GLOBAL_MESSAGES_DAILY, so Workers AI catches every free message the
-    //   free Gemini and OpenRouter rungs drop (one counter, calls:workers-ai, shared with a teen's answer and crisis lane).
+    //   free Gemini and OpenRouter rungs drop AND backs up paid chat if both paid models are down (one counter,
+    //   calls:workers-ai, shared across free, teens, crisis teen lane, and paid backup).
     //   220 x 109 = ~24,000 neurons past the free 10,000 at $0.011 per 1,000 = ~$0.26 a day at worst, ~$8-9 a month.
     // - Gemini free (PBS_GEMINI_API_KEY project), one rung per model, each with its own daily quota
     //   (resets midnight Pacific). The per-model RPD is shown only in AI Studio (aistudio.google.com/rate-limit):
@@ -96,8 +97,9 @@
     // Two lanes (21 Nov 2026). Free: GEMINI_MODELS on the free-tier key, then the free fallbacks.
     // Paid (her ruling 21 Nov 2026): DeepSeek V4.1 Flash over OpenRouter, served only by the named US
     // zero-retention hosts in this order (DeepInfra is the cheapest; Together, Fireworks if it is down),
-    // never a free model and never DeepSeek's own API; then Gemini (PAID_BACKUP_MODEL) on the billed
-    // key. The ledger records what OpenRouter billed for each call; these prices (the dearest named
+    // never DeepSeek's own API; then Gemini (PAID_BACKUP_MODEL) on the billed key; then Cloudflare Workers AI
+    // (WORKERS_AI_ANSWER_MODEL, sharing the 220/day WORKERS_AI_ANSWER_CALLS_DAILY cap, zero retention, no training).
+    // The ledger records what OpenRouter billed for each call; these prices (the dearest named
     // host, per million tokens, from OpenRouter's endpoint list 21 Nov 2026) are only its fallback.
     "PAID_PROVIDER": "openrouter-zdr",
     "PAID_MODEL": "deepseek/deepseek-v4.1-flash",

@@ -34,7 +34,7 @@ const links = (t, map) => [...t.matchAll(/\]\(([^)]+)\)/g)].map((m) => (map ? to
 const SPANISH = {
   AI: /\bIA\b/, SDKs: /\bSDK\b/, "Apple-branded": /marca Apple/, Bible: /Biblia|bíblic[oa]/, God: /Dios/, Settings: /Configuración/, Payments: /Pagos/, Terms: /Condiciones/, Service: /Servicio/,
   United: /Estados Unidos|Reino Unido/, States: /Estados/, Kingdom: /Reino/, European: /Europeo/, Economic: /Económico/,
-  Area: /Espacio/, Switzerland: /Suiza/, State: /Estado/, November: /noviembre/, Spanish: /español/,
+  Area: /Espacio/, Switzerland: /Suiza/, State: /Estado/, November: /noviembre/, December: /diciembre/, Spanish: /español/,
   Scripture: /Escrituras/, Government: /Gobierno/,
   Mexico: /México/, Spain: /España/, South: /del Sur/, Korea: /Corea/, Taiwan: /Taiwán/, Hong: /Hong Kong/, Kong: /Hong Kong/, China: /China/,
 };

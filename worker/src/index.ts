@@ -147,9 +147,9 @@ const geminiModels = (env: Env) => env.GEMINI_MODELS.split(',').map(s => s.trim(
 const geminiRung = (env: Env, model: string, now: number): LadderRung => ({ id: `gemini-free:${model}`, google: true, call: gemini(env.PBS_FREE_GEMINI_API_KEY, model, { missing: 'PBS_FREE_GEMINI_API_KEY_MISSING', thinkingLevel: env.GEMINI_THINKING_LEVEL }), cap: int(env.GEMINI_CALLS_DAILY, 200), day: pacificDay(now) });
 const usd = (value: string | undefined, fallback: number) => { const n = Number(value); return Number.isFinite(n) && n >= 0 ? n : fallback; };
 /**
- * The paid lane's one rung: private, priced, with no free fallback after it. PAID_PROVIDER picks the
- * route (gemini: the billed key; workers-ai: this account; openrouter-zdr: the US zero-retention hosts
- * in PAID_HOSTS), PAID_MODEL the model, so a switch is a config change.
+ * The paid lane's primary rung: private, priced. PAID_PROVIDER picks the route (gemini: the billed key;
+ * workers-ai: this account; openrouter-zdr: the US zero-retention hosts in PAID_HOSTS), PAID_MODEL the model,
+ * so a switch is a config change.
  */
 const paidRung = (env: Env, now: number): LadderRung => {
   const provider: string = env.PAID_PROVIDER || 'gemini';
@@ -204,6 +204,14 @@ async function check<T>(env: Env, now: number, chain: LadderRung | LadderRung[],
   return 'data' in out ? read(out.data) : down;
 }
 
+/** Workers AI answer rung, shared by free chat, teens, and as the last paid-lane backup under one daily cap (calls:workers-ai). */
+const workersAiAnswerRung = (env: Env, now: number): LadderRung => ({
+  id: 'workers-ai',
+  call: workersAi(env.AI, env.WORKERS_AI_ANSWER_MODEL, { thinking: false }),
+  cap: int(env.WORKERS_AI_ANSWER_CALLS_DAILY, 10),
+  day: utcDay(now),
+});
+
 export const realDeps: Deps = {
   now: () => Date.now(),
   risk(env, turns) {
@@ -234,8 +242,14 @@ export const realDeps: Deps = {
     // crisis lane are the rungs that never train (Workers AI). When those give nothing, the teen is told chat is
     // resting, and on the crisis lane gets the card and her region's lines (chat's lane_down).
     if (teen) return offGoogle(lane === 'paid' ? [paidRung(env, now)] : teenProviders.flatMap(p => freeRungs(env, now)[p.id] ?? []));
-    // The private model, then (when it is not Gemini already) Gemini on the billed key: both private, both paid.
-    if (lane === 'paid') return (env.PAID_PROVIDER as string) !== 'gemini' && env.PAID_BACKUP_MODEL ? [paidRung(env, now), paidBackupRung(env, now)] : [paidRung(env, now)];
+    // The private model, then (when it is not Gemini already) Gemini on the billed key, then Cloudflare Workers AI
+    // (zero data retention, no training, sharing the 220/day WORKERS_AI_ANSWER_CALLS_DAILY cap) before paidDownText.
+    if (lane === 'paid') {
+      const paid: LadderRung[] = (env.PAID_PROVIDER as string) !== 'gemini' && env.PAID_BACKUP_MODEL
+        ? [paidRung(env, now), paidBackupRung(env, now)]
+        : [paidRung(env, now)];
+      return (env.PAID_PROVIDER as string) === 'workers-ai' ? paid : [...paid, workersAiAnswerRung(env, now)];
+    }
     if (lane === 'crisis') return [crisisRung(env, now)];
     return providers.flatMap(p => freeRungs(env, now)[p.id] ?? []);
   },
@@ -245,7 +259,7 @@ export const realDeps: Deps = {
 /** The free rungs by provider id (providers.mjs names the order). */
 function freeRungs(env: Env, now: number): Record<string, LadderRung[]> {
   return {
-    'workers-ai': [{ id: 'workers-ai', call: workersAi(env.AI, env.WORKERS_AI_ANSWER_MODEL, { thinking: false }), cap: int(env.WORKERS_AI_ANSWER_CALLS_DAILY, 10), day: utcDay(now) }],
+    'workers-ai': [workersAiAnswerRung(env, now)],
     'gemini-free': geminiModels(env).map(model => geminiRung(env, model, now)),
     'openrouter-free': [{ id: 'openrouter-free', call: openRouter(env.OPENROUTER_API_KEY, env.OPENROUTER_MODELS.split(',')), cap: int(env.OPENROUTER_CALLS_DAILY, 900), day: utcDay(now) }],
   };

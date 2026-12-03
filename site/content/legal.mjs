@@ -58,7 +58,12 @@ export function inline(text) {
   return parts.join("").replace(/info@peacebestillapp\.com/g, '<a href="mailto:info@peacebestillapp.com">info@peacebestillapp.com</a>');
 }
 
-const ISO = { November: "11", noviembre: "11" };
+const ISO = {
+  January: "01", February: "02", March: "03", April: "04", May: "05", June: "06",
+  July: "07", August: "08", September: "09", October: "10", November: "11", December: "12",
+  enero: "01", febrero: "02", marzo: "03", abril: "04", mayo: "05", junio: "06",
+  julio: "07", agosto: "08", septiembre: "09", octubre: "10", noviembre: "11", diciembre: "12",
+};
 function isoDate(effective) {
   const en = effective.match(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/);
   const es = effective.match(/(\d{1,2}) de ([a-z]+) de (\d{4})/);
@@ -66,7 +71,7 @@ function isoDate(effective) {
   if (!ISO[mon]) throw new Error(`legal markdown: cannot read the date in "${effective}"`);
   return `${year}-${ISO[mon]}-${day.padStart(2, "0")}`;
 }
-const SHORT = { "11": "Nov" };
+const SHORT = { "01": "Jan", "02": "Feb", "03": "Mar", "04": "Apr", "05": "May", "06": "Jun", "07": "Jul", "08": "Aug", "09": "Sep", "10": "Oct", "11": "Nov", "12": "Dec" };
 
 export function renderLegal(entry, lang) {
   const es = lang === "es";
