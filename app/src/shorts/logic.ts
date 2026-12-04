@@ -81,3 +81,19 @@ export function shouldShowShortPaywall(
   if (inCrisis) return false;
   return !isShortFree(index, isToday, isPaid, isTeen);
 }
+
+/** The Shorts language of a locale tag: 'es-MX' → 'es', 'zh-Hans' → 'zh', none → 'en' (a short with no lang is English). */
+export function shortsLanguage(tag: string | null | undefined): string {
+  return (tag ?? '').trim().toLowerCase().split(/[-_]/)[0] || 'en';
+}
+
+/**
+ * The feed one phone sees: only shorts in its app language; a language with no shorts gets the English ones.
+ * Never a mix of languages, and never empty while English shorts exist. The free count (FREE_SHORTS_LIMIT) and
+ * Today's short are read from this list, so both stay inside the phone's language.
+ */
+export function shortsForLanguage(items: StoryShortItem[], language: string | null | undefined): StoryShortItem[] {
+  const want = shortsLanguage(language);
+  const mine = items.filter(item => shortsLanguage(item.lang) === want);
+  return mine.length ? mine : items.filter(item => shortsLanguage(item.lang) === 'en');
+}
