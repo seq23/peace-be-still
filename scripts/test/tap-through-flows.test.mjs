@@ -11,6 +11,16 @@ const MAX_STEPS = 40; // boss-os scripts/ops/tap-through.mjs MAX_STEPS
 const root = new URL('../../', import.meta.url);
 const files = readdirSync(root).filter(f => /^tap-through(?:-[a-z0-9-]+)?\.json$/.test(f)).sort();
 const workflow = readFileSync(new URL('.github/workflows/mobile-preview.yml', root), 'utf8');
+// expo-router screens under app/app whose path takes a value, as routes ("app/app/shorts/[id].tsx" → "/shorts/[id]").
+const appDir = new URL('app/app/', root);
+const valueRoutes = readdirSync(appDir, { recursive: true })
+  .filter(p => /\.tsx$/.test(p) && !/(^|\/)_layout\.tsx$/.test(p) && /\[[^\]]+\]/.test(p))
+  .map(p => '/' + p.replace(/\.tsx$/, '').split('/').filter(s => !/^\(.+\)$/.test(s)).join('/'))
+  .sort();
+
+test('the app has screens whose path takes a value (the routes check below sees them)', () => {
+  assert.ok(valueRoutes.includes('/shorts/[id]'), `value routes found: ${valueRoutes.join(', ') || 'none'}`);
+});
 
 test('there is at least the main flow file', () => {
   assert.ok(files.includes('tap-through.json'), `flow files found: ${files.join(', ') || 'none'}`);
@@ -50,6 +60,17 @@ for (const file of files) {
       assert.ok(ids.has(p.on), `"${p.text}": its price screen ${p.on} is not in ${file}`);
       if (p.native_only) assert.ok(features.has(p.native_only), `"${p.text}": native_only "${p.native_only}" is not in ${file}`);
       else assert.ok(!p.built || ids.has(p.built), `"${p.text}": ${p.built} is not in ${file}`);
+    }
+  });
+  // A changed screen whose path takes a value (app/app/shorts/[id].tsx) is opened only by its "routes" URL or by a
+  // journey that happens to tap into it; with neither, the runner fails UNMAPPED_SCREEN, and only on main
+  // (3 Dec 2026, run 47140475020: own-night and moments never reached /shorts/[id]). Every flow maps every one.
+  test(`${file}: every screen whose path takes a value has a test URL in "routes"`, () => {
+    for (const route of valueRoutes) {
+      const url = flow.routes?.[route];
+      assert.ok(url, `${file}: no "routes": { "${route}": "<a test URL>" }; a change to that screen fails UNMAPPED_SCREEN on main`);
+      const re = new RegExp(`^${route.split('/').map(s => (/^\[.+\]$/.test(s) ? '[^/]+' : escape(s))).join('/')}$`);
+      assert.match(url.split('?')[0], re, `${file}: "routes" URL for ${route} is ${url}, not that screen`);
     }
   });
   test(`${file} is run by the preview workflow with its own label`, () => {

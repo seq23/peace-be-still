@@ -127,3 +127,13 @@ test('both Shorts screens read the one filtered hook, from the app language sett
     assert.doesNotMatch(src, /manifest\.items/, `${screen} reads the unfiltered list`);
   }
 });
+
+test('startsMuted: the web with no touch yet starts muted (autoplay policy); a phone or a touched page starts with sound', async () => {
+  const { startsMuted } = await import('../src/shorts/logic');
+  assert.equal(startsMuted('web', { userActivation: { hasBeenActive: false } }), true);
+  assert.equal(startsMuted('web', { userActivation: { hasBeenActive: true } }), false);
+  assert.equal(startsMuted('ios', { userActivation: { hasBeenActive: false } }), false);
+  assert.equal(startsMuted('android', undefined), false);
+  // A browser that cannot say (no userActivation) keeps sound on, as before.
+  assert.equal(startsMuted('web', {}), false);
+});

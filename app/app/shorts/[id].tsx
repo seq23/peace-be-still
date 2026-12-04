@@ -9,6 +9,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ActivityIndicator,
   FlatList,
+  Platform,
   Pressable,
   Text,
   View,
@@ -25,6 +26,7 @@ import {
   shouldShowShortPaywall,
   shortPosterUrl,
   shortVideoUrl,
+  startsMuted,
   useStoryShorts,
   type StoryShortItem,
 } from '../../src/shorts/catalog';
@@ -311,7 +313,7 @@ export default function ShortsFeedScreen() {
   }, [id, items]);
 
   const [activeIndex, setActiveIndex] = useState(initialIndex);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(() => startsMuted(Platform.OS, typeof navigator === 'undefined' ? undefined : (navigator as never)));
 
   useEffect(() => {
     setActiveIndex(initialIndex);

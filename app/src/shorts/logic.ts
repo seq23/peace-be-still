@@ -97,3 +97,14 @@ export function shortsForLanguage(items: StoryShortItem[], language: string | nu
   const mine = items.filter(item => shortsLanguage(item.lang) === want);
   return mine.length ? mine : items.filter(item => shortsLanguage(item.lang) === 'en');
 }
+
+/**
+ * Whether the Shorts feed starts muted. A web browser refuses to start a video with sound before the person
+ * has touched the page (autoplay policy), and expo-video's web player leaves that refusal uncaught: a Short
+ * opened straight from a link then threw "play() failed because the user didn't interact with the document
+ * first" (tap-through, 4 Dec 2026). With no touch yet on the web, the feed starts muted and plays; the
+ * Unmute button turns sound on. On a phone, or once the page has been touched, it starts with sound.
+ */
+export function startsMuted(platform: string, nav?: { userActivation?: { hasBeenActive?: boolean } }): boolean {
+  return platform === 'web' && nav?.userActivation?.hasBeenActive === false;
+}
