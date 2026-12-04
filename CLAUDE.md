@@ -9,3 +9,7 @@ Read first: `README.md` (how the site is built and deployed) and `DESIGN.md` (th
 - The waitlist never sends email; its only use is one launch email, then the list is deleted.
 - **Encrypted files** (public repo): the chat prompts, crisis lists, test question sets and the worker tests are git-crypt ciphertext (`.gitattributes`). Unlock a clone once (covers every worktree): `cd ~/GitHub/boss-os && npm run -s vault:run -- bash <repo>/scripts/git-crypt-unlock.sh`; never `git-crypt unlock` itself. Any new file with prompt or crisis text goes under an encrypted path (`scripts/check-encrypted.mjs` fails on a plain copy).
 - Work in your own worktree; run `node site/scripts/check-site.mjs && node --test site/test/*.test.mjs` before pushing.
+
+## Company brain
+
+Read `~/Brains/peace-be-still.md` (this app's facts, priorities, voice and settled decisions) and `~/Brains/spry.md` (what every Spry Labs app shares) before any work. New business facts go to the brain via Boss OS, not into this repo or memory. Repo how-tos stay in `docs/`.
