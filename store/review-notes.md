@@ -1,30 +1,30 @@
-# Review notes, 1.0.2
+# Review notes, 1.0.3
 
 Two parts: the App Store Connect "Notes" field (App Review Information, at most 4,000 characters; app/test/releaseGate.unit.ts
-counts it) and Google Play's "App access" instructions. Every step is reachable in the 1.0.2 build. The Play review code
+counts it) and Google Play's "App access" instructions. Every step is reachable in the 1.0.3 build. The Play review code
 is never written here (public repo): it is the vault's PBS_PLAY_REVIEW_CODE, pasted into Play Console by hand.
 
 ## App Store notes
 
-No accounts and no sign-in, so no demo account is needed.
+No accounts or sign-in, so no demo account.
 
 HOW TO REACH EACH PART
 1. On "What do you need tonight?" tap "With God's Word". Enter birth year 1990, pick any start, continue. The app opens on Today.
 2. Chat tab: before the first free chat, a screen says the free AI service may keep what is typed, and offers "Continue with free chat" or "Make chat private" (paid). Nothing is sent without that tap.
-3. Bible tab: the whole Bible, free. King James Version; Reina-Valera 1909 in Spanish; 개역한글 (1961) in Korean; the 1919 Chinese Union Version in Chinese.
+3. Bible tab: the whole Bible, free. KJV; Reina-Valera 1909 (Spanish); 개역한글 1961 (Korean); Chinese Union Version 1919 (Chinese).
 4. Nights tab: Psalm Nights and other whispered audio (English and Spanish). The first night is free, then one a week.
-5. Today: "For when…" lists nine moments, e.g. "For when you've lost someone": verses, quiet words, "Talk it through" (fills the Bible chat box; nothing is sent) and, where it fits, the region's crisis line. Between midnight and 5 AM, Nights and Today show one "Go back to sleep" button (Psalm 4, free).
+5. Today: "For when…" lists nine moments, e.g. "For when you've lost someone": verses, quiet words, "Talk it through" (fills the Bible chat box; nothing is sent) and, where it fits, the region's crisis line. From midnight to 5 AM, Nights and Today show one "Go back to sleep" button (Psalm 4, free).
 
 PAID FEATURES
 6. More > Settings > "Get unlimited Bible chat" opens the price screen. Buy Monthly ($7.99) or Yearly ($39.99) with a sandbox Apple ID. Restore Purchases, Terms, Privacy and Manage are there.
 7. Paid chat: unlimited, private for the first 50 messages a day; after that the app asks before any message goes to free chat.
 8. Made for you: Nights > Made for you. Write a short note, tap "Make my session". The audio is made overnight.
-9. Every past story, longer reading plans and declaration topics (Today). Without a purchase each opens the price screen.
+9. Today: every past story, longer reading plans, declaration topics, and "Story Shorts" after the first three. Unpaid, each opens the price screen or a "See plans" card.
 
 WRITE YOUR OWN NIGHT (paid, 18 and over, English and Spanish)
 10. Tap Home at the top of any tab to change the door (or delete and reinstall). Tap "With meditation & creating your reality", enter birth year 1990, pick any start.
 11. Nights tab > "Write your own night" (marked Paid plan). Its screen explains it; "See plans" opens the price screen. Buy with the sandbox Apple ID.
-12. Type a hope (for example "a quiet morning in a new apartment"), tap "Write my moment". The first time, a screen names every service that reads it (Cloudflare Workers AI safety model, then DeepSeek V4.1 Flash via OpenRouter, Google Gemini as fallback; none trains on it); tap "Agree and write my moment". Change any word, then "Start the night" with the phone voice, or record your own voice (kept on the phone only, not in iCloud backup).
+12. Type a hope (for example "a quiet morning in a new apartment"), tap "Write my moment". The first time, a screen names every service that reads it (Cloudflare Workers AI safety model, then DeepSeek V4.1 Flash via OpenRouter, Google Gemini as fallback; none trains on it); tap "Agree and write my moment". Change any word, then "Start the night" with the phone voice, or record your own voice (kept on the phone, not in iCloud backup).
 13. Under 18, or on a Korean or Chinese phone, it is never shown.
 
 KOREAN AND CHINESE

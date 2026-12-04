@@ -30,7 +30,7 @@ None. Tracking: No for every row below.
 | User Content: Emails or Text Messages, Photos or Videos, Gameplay Content, Customer Support | Not collected. |
 | User Content: Audio Data | Not collected. |
 | Browsing History, Search History | Not collected. Bible searches run on the phone. |
-| Usage Data: Advertising Data, Other Usage Data | Not collected. |
+| Usage Data: Advertising Data | Not collected. |
 | Diagnostics (crash, performance, other) | Not collected. There is no crash or analytics SDK, and RevenueCat diagnostics are off. |
 | Surroundings, Body | Not collected. |
 | Other Data | Not collected. Journal, saved verses, highlights, streak and birth year stay on the phone. |

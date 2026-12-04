@@ -419,14 +419,14 @@ test('every free chat count in a store, review or legal file, in every language,
   assert.ok(seenKoZh >= 6, `only ${seenKoZh} Korean and Chinese free counts read`);
 });
 
-test('what\'s new: every store language, within Play\'s 500 characters, names Home, For when… and the Mindset door as the app shows them, and never Write your own night where phones do not show it', () => {
+test('what\'s new: every store language, within Play\'s 500 characters, names the God\'s Word door and Story Shorts as the app shows them, and never Write your own night where phones do not show it', () => {
   assert.deepEqual(Object.keys(whatsNew).sort(), ['en-US', 'es-MX', 'ko', 'play-en-US', 'play-es-MX', 'zh-Hans', 'zh-Hant']);
   const ownNight = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
-  // 1.0.2: every note names the new Home link and the "For when…" list by the words the app shows in that language.
+  // 1.0.3: every note names Story Shorts and the door it lives in by the words the app shows in that language.
   const langOf: Record<string, string> = { 'en-US': 'en', 'es-MX': 'es', ko: 'ko', 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant', 'play-en-US': 'en', 'play-es-MX': 'es' };
   for (const [locale, text] of Object.entries(whatsNew)) {
     const t = JSON.parse(read(`app/src/i18n/${langOf[locale]}.json`)) as Record<string, string>;
-    for (const key of ['home.label', 'moment.list.label', 'door.mindset.title']) assert.ok(t[key] && text.includes(t[key]), `${locale}: the note does not name ${key} ("${t[key]}") as the app shows it`);
+    for (const key of ['shorts.label', 'door.faith.title']) assert.ok(t[key] && text.includes(t[key]), `${locale}: the note does not name ${key} ("${t[key]}") as the app shows it`);
   }
   for (const [locale, text] of Object.entries(whatsNew)) {
     assert.ok([...text].length >= 40 && [...text].length <= 500, `${locale}: ${[...text].length} characters`);
