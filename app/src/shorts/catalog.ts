@@ -13,6 +13,7 @@ import {
   parseShortsManifest,
   shortsForLanguage,
   shouldShowShortPaywall,
+  startsMuted,
   type StoryShortItem,
   type StoryShortsManifest,
 } from './logic';
@@ -23,6 +24,7 @@ export {
   isShortFree,
   parseShortsManifest,
   shouldShowShortPaywall,
+  startsMuted,
   type StoryShortItem,
   type StoryShortsManifest,
 };

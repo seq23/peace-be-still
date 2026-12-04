@@ -13,6 +13,13 @@
     },
     "pbs-preview-hour": "21"
   },
+  "routes": {
+    "/bible/[page]": "/bible/saved",
+    "/listen/[track]": "/listen/preview-psalm-night-en",
+    "/moment/[id]": "/moment/anxious",
+    "/shorts/[id]": "/shorts/hh-core-001-peace-be-still",
+    "/today/[page]": "/today/stories"
+  },
   "route_storage_for": {
     "/own-night": {
       "peace-be-still-settings": {
