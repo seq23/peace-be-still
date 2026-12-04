@@ -2,14 +2,16 @@
 // Fails gracefully to an empty list offline or before any shorts are uploaded, so Today never breaks
 // or shows an empty box.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CHAT_API } from '../chat/api';
+import { useSettings } from '../settings';
 import { ART_BASE } from '../story/art';
 import {
   EMPTY_SHORTS_MANIFEST,
   FREE_SHORTS_LIMIT,
   isShortFree,
   parseShortsManifest,
+  shortsForLanguage,
   shouldShowShortPaywall,
   type StoryShortItem,
   type StoryShortsManifest,
@@ -72,5 +74,8 @@ export function useStoryShorts(): { manifest: StoryShortsManifest; items: StoryS
     );
     return () => { live = false; };
   }, []);
-  return { manifest, items: manifest.items, loading };
+  // The app language (Settings, from the phone at first launch) picks the feed; the cached manifest stays whole.
+  const { settings } = useSettings();
+  const items = useMemo(() => shortsForLanguage(manifest.items, settings.language), [manifest.items, settings.language]);
+  return { manifest, items, loading };
 }
