@@ -1186,6 +1186,85 @@
         "invented: unsourced price \"When you want more than the free lane provides, the paid plan costs seven dollars and ninety-nine ce\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
         "a claim this site never makes: \"Manifest\""
       ]
+    },
+    {
+      "query": "does the haven app cost money",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-proposes-rule-make-it-easier-consumers-cancel-subscriptions-memberships (HTTP 403: this site refuses automated checks, so cite a different publisher)"
+      ]
+    },
+    {
+      "query": "is this conversation private",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 25 words (aim 40-60): \"Does Bible chat save my personal name?\"",
+        "b5 FAQ answer is 22 words (aim 40-60): \"Can other users see what I type?\"",
+        "b5 FAQ answer is 22 words (aim 40-60): \"Is my reading history tracked for ads?\"",
+        "b5 FAQ answer is 25 words (aim 40-60): \"Where can I read more about data safety?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov/legal-library/browse/rules-statutes (HTTP 403: this site refuses automated checks, so cite a different publisher)"
+      ]
+    },
+    {
+      "query": "do you have to pay for the creed app",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "off-audience: this search asks about a different app named the creed app, which is not part of Peace Be Still."
+      ]
+    },
+    {
+      "query": "cuanto cuesta hallow app",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "off-audience: This search is about another app and does not fit the focus of Peace Be Still."
+      ]
+    },
+    {
+      "query": "how much does hallow cost per month",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 11 words (aim 40-60): \"Is Peace Be Still available on Android devices?\"",
+        "b5 FAQ answer is 28 words (aim 40-60): \"Does Peace Be Still provide medical advice or trea\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov/business-guidance/resources/subscriptions-negative-options-automatic-renewals (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "invented: unsourced price \"For a simple nightly option without surprise charges, Peace Be Still is an iPhone app for the end of\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\""
+      ]
+    },
+    {
+      "query": "how much is creed app",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 26 words (aim 40-60): \"Is Peace Be Still free to use?\"",
+        "b5 FAQ answer is 24 words (aim 40-60): \"Does the app offer a free trial?\"",
+        "b5 FAQ answer is 21 words (aim 40-60): \"Are there ads in the app?\"",
+        "b5 FAQ answer is 21 words (aim 40-60): \"Can I cancel my subscription easily?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.ftc.gov/news-events/news/press-releases/2024/10/ftc-announces-rule-making-habitual-subscriptions-negatively-impact-consumers (HTTP 403: this site refuses automated checks, so cite a different publisher); https://www.consumerfinance.gov/about-us/newsroom/cfpb-issues-guidance-to-protect-consumers-from-illegal-credit-card-swipes-and-junk-fees/ (HTTP 404)"
+      ]
+    },
+    {
+      "query": "salmo 4 vers culo 8",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.cdc.gov/sleep/about/about-sleep.html (HTTP 404)"
+      ]
+    },
+    {
+      "query": "haven chat app",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov/legal-library/browse/rules/negative-option-rule (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"heal\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
     }
   ],
   "redirected": [

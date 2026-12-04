@@ -2,43 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-03T12:50:03.590Z",
+  "generated_at": "2026-12-04T19:23:53.443Z",
   "state": "slow",
   "published": 0,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 287,
+  "ai_bot_hits": 268,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "creed bible app cost",
-      "strengthen": "https://peacebestillapp.com/questions/is-creed-bible-app-free/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-27"
-    },
-    {
-      "query": "how much is the creed bible app",
-      "strengthen": "https://peacebestillapp.com/questions/is-creed-bible-app-free/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-27"
-    },
-    {
-      "query": "how to pray for peaceful sleep",
-      "strengthen": "https://peacebestillapp.com/questions/prayer-for-sleep/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-27"
-    },
-    {
-      "query": "prayer for sleep and peace",
-      "strengthen": "https://peacebestillapp.com/questions/prayer-for-sleep/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-27"
-    },
     {
       "query": "bedtime prayer for protection",
       "strengthen": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
@@ -240,7 +216,6 @@
   },
   "notes": [
     "site config lowers the mode to slow",
-    "BUILD distinct gate: 5 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
     "BUILD published 0 of quota 3: 8 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
     "CHECK runs weekly in mode=slow; last ran 2026-11-30"
   ],
@@ -273,7 +248,7 @@
   "ai_misses": {
     "read": "ok",
     "week": "2026-W49",
-    "misses": 6,
+    "misses": 8,
     "strengthened": [],
     "new_candidates": [],
     "skipped": [
@@ -304,6 +279,10 @@
       {
         "id": "f3d7e985d2949ac18d87baa81203f8f35fd53113",
         "reason": "not an engine page"
+      },
+      {
+        "id": "7e29450928c19321b8d9215f3b9c98ef34fe399c",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
       }
     ],
     "rejected": [],
@@ -363,5 +342,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/47109444900"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/47407830702"
 }
