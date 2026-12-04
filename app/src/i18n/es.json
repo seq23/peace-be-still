@@ -660,6 +660,6 @@
   "shorts.play": "Reproducir",
   "shorts.lockedLabel": "Miembros",
   "shorts.upgradeTitle": "Mira todas las historias breves",
-  "shorts.upgradeBody": "La historia breve de hoy y las primeras diez son gratis. Únete a Peace Be Still para ver el archivo completo, escuchar cada noche y leer historias pasadas.",
+  "shorts.upgradeBody": "La historia breve de hoy y las primeras %{count} son gratis. Únete a Peace Be Still para ver el archivo completo, escuchar cada noche y leer historias pasadas.",
   "shorts.upgradeCta": "Ver planes"
 }

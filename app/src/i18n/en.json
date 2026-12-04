@@ -660,6 +660,6 @@
   "shorts.play": "Play",
   "shorts.lockedLabel": "Members",
   "shorts.upgradeTitle": "Watch every Story Short",
-  "shorts.upgradeBody": "Today's Short and the first ten are free. Join Peace Be Still to watch the full archive, listen to every night, and read past stories.",
+  "shorts.upgradeBody": "Today's Short and the first %{count} are free. Join Peace Be Still to watch the full archive, listen to every night, and read past stories.",
   "shorts.upgradeCta": "See plans"
 }

@@ -1,28 +1,28 @@
-# What's new in 1.0.2
+# What's new in 1.0.3
 
 App Store "What's New in This Version" per locale (## en-US … ## zh-Hant), and Google Play release notes (## play-en-US,
 ## play-es-MX; Play's ko, zh-CN and zh-TW notes are the ko, zh-Hans and zh-Hant words). Play allows 500 characters each.
-app/test/releaseGate.unit.ts checks each one with the listing rules and that each names the app's own "Home" and
-"For when…" words in its language. Write your own night is never named on Korean or Chinese pages: those phones do
-not show it.
+app/test/releaseGate.unit.ts checks each one with the listing rules and that each names the app's own "With God's Word"
+and "Story Shorts" words in its language. Write your own night is never named on Korean or Chinese pages: those phones
+do not show it. The shorts are English and Spanish videos today, so the Korean and Chinese notes say so.
 
 ## en-US
-Tap "Home" at the top of any tab to go back to the two doors. The second door is now called "With meditation & creating your reality". New with God's Word: "For when…" on Today, with verses and quiet words for when you're anxious, can't sleep, feel alone, have lost someone, and more.
+New on Today in "With God's Word": Story Shorts. Each one tells a Bible story in about a minute, with pictures and a quiet voice, and "Read full story" opens the whole story. The first three are free, and so is today's story when it has a short. Members can watch them all.
 
 ## es-MX
-Toca «Inicio», arriba en cualquier pestaña, para volver a las dos puertas. La segunda puerta ahora se llama «Con meditación y creando tu realidad». Nuevo con la Palabra de Dios: «Para cuando…» en Hoy, con versículos y palabras serenas para cuando la preocupación no te suelta, no puedes dormir, sientes soledad, has perdido a alguien y más.
+Nuevo en Hoy, en «Con la Palabra de Dios»: Historias breves. Cada una cuenta una historia de la Biblia en más o menos un minuto, con imágenes y una voz serena, y «Leer historia completa» abre la historia entera. Las primeras tres son gratis, igual que la historia de hoy cuando tiene una. Los miembros pueden verlas todas.
 
 ## ko
-어느 탭에서든 맨 위의 "홈"을 누르면 두 개의 문으로 돌아가요. 두 번째 문의 이름이 "명상과 나의 현실 창조와 함께"로 바뀌었어요. 하나님의 말씀과 함께: 오늘 화면에 "이럴 때"가 생겼어요. 불안할 때, 잠이 오지 않을 때, 외로울 때, 사랑하는 사람을 잃었을 때 붙잡을 말씀이 있어요.
+하나님의 말씀과 함께: 오늘 화면에 "짧은 이야기"가 생겼어요. 성경 이야기 하나를 1분 남짓한 영상으로, 그림과 차분한 목소리로 들려줘요. 지금은 영어와 스페인어 영상이에요. 처음 세 편과 오늘의 이야기는 무료이고, 구독하면 모두 볼 수 있어요.
 
 ## zh-Hans
-在任何页面顶部点“首页”，就能回到两扇门。第二扇门现在叫“借着冥想与创造自己的现实”。借着神的话语：“今天”页面新增“这些时候”，在焦虑、睡不着、孤单或失去亲人的时候，都有经文陪伴你。
+借着神的话语：“今天”页面新增“故事短片”。每一集用大约一分钟，配着图画和安静的声音讲一个圣经故事，目前是英语和西班牙语。前三集免费，今天的故事有短片时也免费；会员可以观看全部。
 
 ## zh-Hant
-在任何頁面頂部點「首頁」，就能回到兩扇門。第二扇門現在叫「藉著冥想與創造自己的現實」。藉著神的話語：「今天」頁面新增「這些時候」，在焦慮、睡不著、孤單或失去親人的時候，都有經文陪伴你。
+藉著神的話語：「今天」頁面新增「故事短片」。每一集用大約一分鐘，配著圖畫和安靜的聲音講一個聖經故事，目前是英語和西班牙語。前三集免費，今天的故事有短片時也免費；會員可以觀看全部。
 
 ## play-en-US
-Tap "Home" at the top of any tab to go back to the two doors. The second door is now called "With meditation & creating your reality". New with God's Word: "For when…" on Today, with verses and quiet words for when you're anxious, can't sleep, feel alone, have lost someone, and more.
+New on Today in "With God's Word": Story Shorts. Each one tells a Bible story in about a minute, with pictures and a quiet voice, and "Read full story" opens the whole story. The first three are free, and so is today's story when it has a short. Members can watch them all.
 
 ## play-es-MX
-Toca «Inicio», arriba en cualquier pestaña, para volver a las dos puertas. La segunda puerta ahora se llama «Con meditación y creando tu realidad». Nuevo con la Palabra de Dios: «Para cuando…» en Hoy, con versículos y palabras serenas para cuando la preocupación no te suelta, no puedes dormir, sientes soledad, has perdido a alguien y más.
+Nuevo en Hoy, en «Con la Palabra de Dios»: Historias breves. Cada una cuenta una historia de la Biblia en más o menos un minuto, con imágenes y una voz serena, y «Leer historia completa» abre la historia entera. Las primeras tres son gratis, igual que la historia de hoy cuando tiene una. Los miembros pueden verlas todas.

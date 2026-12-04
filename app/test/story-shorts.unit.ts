@@ -76,3 +76,18 @@ test('parseShortsManifest: filters malformed entries and handles null/empty grac
     lang: 'en',
   });
 });
+
+test('the upgrade card states the free count the gate really uses, in every language', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { t } = await import('../src/i18n');
+  // The screen fills the number from the gate itself, so the copy cannot drift from FREE_SHORTS_LIMIT again
+  // (#204 cut the free Shorts from 10 to 3 and every language still said ten).
+  const screen = readFileSync(join(__dirname, '../app/shorts/[id].tsx'), 'utf8');
+  assert.match(screen, /t\('shorts\.upgradeBody', \{ count: FREE_SHORTS_LIMIT \}\)/);
+  for (const locale of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant']) {
+    const body = t('shorts.upgradeBody', { count: FREE_SHORTS_LIMIT, locale });
+    assert.ok(body.includes(String(FREE_SHORTS_LIMIT)), `${locale}: "${body}" does not state ${FREE_SHORTS_LIMIT}`);
+    assert.doesNotMatch(body, /%\{|missing|\b10\b|\bten\b|\bdiez\b|열 편|十/, `${locale}: "${body}"`);
+  }
+});

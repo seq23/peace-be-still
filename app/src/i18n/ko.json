@@ -660,6 +660,6 @@
   "shorts.play": "재생",
   "shorts.lockedLabel": "구독 전용",
   "shorts.upgradeTitle": "모든 짧은 이야기 보기",
-  "shorts.upgradeBody": "오늘의 짧은 이야기와 처음 열 편은 무료예요. Peace Be Still을 구독하면 전체 보관함과 매일 밤의 오디오, 지난 이야기를 모두 볼 수 있어요.",
+  "shorts.upgradeBody": "오늘의 짧은 이야기와 처음 %{count}편은 무료예요. Peace Be Still을 구독하면 전체 보관함과 매일 밤의 오디오, 지난 이야기를 모두 볼 수 있어요.",
   "shorts.upgradeCta": "요금제 보기"
 }

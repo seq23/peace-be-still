@@ -660,6 +660,6 @@
   "shorts.play": "播放",
   "shorts.lockedLabel": "會員專享",
   "shorts.upgradeTitle": "觀看全部故事短片",
-  "shorts.upgradeBody": "今日短片與前十集免費觀看。加入 Peace Be Still 即可觀看全部短片、收聽每晚音訊並閱讀往期故事。",
+  "shorts.upgradeBody": "今日短片與前 %{count} 集免費觀看。加入 Peace Be Still 即可觀看全部短片、收聽每晚音訊並閱讀往期故事。",
   "shorts.upgradeCta": "查看方案"
 }

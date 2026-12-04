@@ -1,7 +1,7 @@
 // Full-screen vertical 9:16 Story Shorts feed (expo-video).
 // Auto-plays the active visible Short, pauses off-screen items, supports tap to pause and a mute toggle,
-// links to the full story screen, and shows a calm Peace Be Still upgrade card for unpaid adults beyond
-// the first 10 Shorts (never shown to teens or in crisis).
+// links to the full story screen, and shows a calm Peace Be Still upgrade card to anyone unpaid beyond
+// the first FREE_SHORTS_LIMIT Shorts and today's (never in crisis). The card states that same number.
 import { Image } from 'expo-image';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { VideoView, useVideoPlayer } from 'expo-video';
@@ -21,6 +21,7 @@ import { usePurchases } from '../../src/purchases/provider';
 import { useStories } from '../../src/screens/daily/Daily';
 import { useSettings, useT } from '../../src/settings';
 import {
+  FREE_SHORTS_LIMIT,
   shouldShowShortPaywall,
   shortPosterUrl,
   shortVideoUrl,
@@ -129,7 +130,7 @@ function LockedSlide({
             {t('shorts.upgradeTitle')}
           </Text>
           <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 24, color: night.muted }}>
-            {t('shorts.upgradeBody')}
+            {t('shorts.upgradeBody', { count: FREE_SHORTS_LIMIT })}
           </Text>
           <PillButton onPress={onUpgrade}>
             {t('shorts.upgradeCta')}
