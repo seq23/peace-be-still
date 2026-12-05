@@ -18,15 +18,27 @@ const pages = [];
   }
 })(pub);
 
+// Every <link> and <meta> tag in the page, with its attributes by name (double- or single-quoted).
+function tagsOf(html) {
+  return [...html.matchAll(/<(link|meta)\b([^>]*)>/gi)].map((m) => ({
+    tag: m[1].toLowerCase(),
+    a: Object.fromEntries([...m[2].matchAll(/([a-zA-Z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map((x) => [x[1].toLowerCase(), x[2] ?? x[3]])),
+  }));
+}
+
 const urls = [];
 for (const p of pages) {
   const html = readFileSync(p, "utf8");
-  if (/<meta name="robots" content="[^"]*noindex/i.test(html)) continue;
-  const canon = html.match(/<link rel="canonical" href="([^"]+)"/);
-  if (!canon || !canon[1].startsWith(BASE)) continue;
+  // Tags are read by their attributes in any order: the Search Loop's question pages are written
+  // `<link href=… rel="canonical"/>` and `<meta content=… name="robots"/>`, and a rel-first match
+  // left all 10 of them out of the sitemap (5 Dec 2026) while they answered 200, index,follow.
+  const tags = tagsOf(html);
+  if (tags.some((t) => t.tag === "meta" && /^robots$/i.test(t.a.name || "") && /noindex/i.test(t.a.content || ""))) continue;
+  const canon = tags.find((t) => t.tag === "link" && /^canonical$/i.test(t.a.rel || ""))?.a.href;
+  if (!canon || !canon.startsWith(BASE)) continue;
   const mod = html.match(/"dateModified":"(\d{4}-\d\d-\d\d)"/)?.[1] || html.match(/(\d{4}-\d\d-\d\d)/)?.[1];
-  const alts = [...html.matchAll(/<link rel="alternate" hreflang="([A-Za-z-]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]);
-  urls.push({ loc: canon[1], mod, alts });
+  const alts = tags.filter((t) => t.tag === "link" && /^alternate$/i.test(t.a.rel || "") && /^[A-Za-z-]+$/.test(t.a.hreflang || "") && t.a.href).map((t) => [t.a.hreflang, t.a.href]);
+  urls.push({ loc: canon, mod, alts });
 }
 if (urls.length < 5) { console.error(`NAMED STOP [SITEMAP_TOO_SMALL] only ${urls.length} indexable pages found`); process.exit(1); }
 urls.sort((a, b) => a.loc.localeCompare(b.loc));
