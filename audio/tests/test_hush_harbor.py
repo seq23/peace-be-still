@@ -128,7 +128,8 @@ class Units(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             m = Path(d) / "m.jsonl"
             for n in range(1, fill.MAX_TRIES + 1):
-                row = fill.upsert_row({"file": H.row_file(b), "status": "FAILED", "checks": {"problems": ["A01 x"]}}, m)
+                row = fill.upsert_row({"file": H.row_file(b), "status": "FAILED", "words": fill.words_key(b),
+                                       "checks": {"problems": ["A01 x"]}}, m)   # both story lanes write `words`
                 rows = fill.read_manifest(m)
                 if n < fill.MAX_TRIES:
                     self.assertEqual((row["status"], H.todo([a, b], rows)), ("FAILED", [b, a]))   # tried again first

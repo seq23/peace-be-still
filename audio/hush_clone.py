@@ -118,6 +118,15 @@ def is_scripture(sentence: str, verses: dict) -> bool:
     return any(tuple(w[i:i + 3]) in verses["grams"] for i in range(len(w) - 2))
 
 
+def sentence_hint(sentence: str, story_names: dict) -> str:
+    """The names the judge is told for one sentence: the sentence's own (qa.hint) and every name of the story
+    it says. A name that opens a sentence is a name in the story but not in the sentence alone (5 Dec 2026:
+    "Lo-debar." said right on every seed was written "low D-bar" untold, and held Mephibosheth). Pure."""
+    said = {"".join(T.score_words(m.group(), "en")) for m in T._WORD.finditer(sentence)}
+    told = [*T.names(sentence, "en").values(), *(v for k, v in story_names.items() if k in said)]
+    return " ".join(list(dict.fromkeys(told))[:qa.HINT_NAMES])
+
+
 def similarity_floor(role: str) -> float:
     """The hard floor for a role's voice match: the measured floor less 25% of the distance to a
     perfect match (0.888 -> 0.860). Between the two, the turn ships with a note."""
@@ -251,6 +260,7 @@ def make_story(story: dict, work: Path, deadline: float | None = None) -> dict |
            "ref": f"content/stories/hush-harbor/{story['id']}.json", "text": "script", "voice": VOICE_ID,
            "engine": "clone", "models": ["chatterbox"], "voices": {r: Path(n).stem for r, n in CLONE["ref"].items()},
            "attempts": 1, "at": dt.datetime.now(fill.CT).isoformat(timespec="seconds")}
+    row["words"] = fill.words_key(story)   # what the clone is given: a respelling fix re-queues a held story
     key = story_key(story)
     # A held copy (a story that failed its file checks before) is re-checked under today's rules first.
     held = fill.held_copy("clone", H.row_file(story), key)
@@ -272,6 +282,7 @@ def make_story(story: dict, work: Path, deadline: float | None = None) -> dict |
     problems: list[str] = []
     notes: list[str] = []
     verses = scripture_words(story)
+    story_names = T.names(H.spoken(story), "en")
     sims: dict = {}
     unmeasured: dict = {}
     seeds = work / "seeds.json"   # a re-render gets a new seed, across runs too (a story can span runs)
@@ -311,7 +322,7 @@ def make_story(story: dict, work: Path, deadline: float | None = None) -> dict |
                 if ok.exists():
                     continue
                 holy = is_scripture(s, verses)
-                verdict = sentence_verdict(s, qa.transcribe(f, "en", qa.hint(s, "en")), holy)
+                verdict = sentence_verdict(s, qa.transcribe(f, "en", sentence_hint(s, story_names)), holy)
                 if verdict == "bad":
                     bad.append(f"t{ti}: \"{s[:40]}\" misheard{' (scripture)' if holy else ''}")
                     again([f])

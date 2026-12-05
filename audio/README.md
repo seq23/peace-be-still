@@ -40,7 +40,7 @@ checks, shelved, status, voice).
   (one row per file). Only a speech problem (A01, A07, length) is re-rendered (once, speed 0.82); a
   mastering problem (A06) never costs a render. A `FAILED` row is tried again on later runs before any
   new file, by the next route (whole verses, then sentences); when every route has failed it is `held` with
-  its reason (the app never lists it; a note in the census line), and tried again when its words or the judge change.
+  its reason (the app never lists it; a note in the census line), and tried again when its words or the judge change. A Hush Harbor story's words are what the clone is given, `clone` respellings included, so a respelling fix re-queues it on the normal lane (5 Dec 2026); each clone sentence's judge is told the story's names it says.
 - **Spoken text**: stored text word for word; `[ ]`/`( )` marks dropped, ALL-CAPS said as words,
   names respelled from `pronunciations.json` (`engine` for Kokoro, checked with `espeak-ng --ipa`; `clone` for
   Chatterbox).
