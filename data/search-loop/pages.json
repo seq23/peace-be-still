@@ -437,6 +437,112 @@
         "b2 meta description is 117 chars (aim 120-160)"
       ],
       "indexnow_at": "2026-11-22"
+    },
+    {
+      "slug": "bible-stories-for-adults-for-sleep",
+      "query": "bible stories for adults for sleep",
+      "lane": "striking",
+      "priority": "bedtime bible stories",
+      "score": 40,
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "priority topic \"bedtime bible stories\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/bible-stories-for-adults-for-sleep/index.html",
+      "route": "/questions/bible-stories-for-adults-for-sleep/",
+      "url": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
+      "published_at": "2026-12-05",
+      "status": "live",
+      "hash": "c999181da3b7079713ac6a1c00dea003832615566a43f01cbb1b6f8ae0efb167",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/free-bible-chat/"
+      ],
+      "linked_from": [],
+      "checks": {}
+    },
+    {
+      "slug": "kjv-audio-bible-psalm-91",
+      "query": "kjv audio bible psalm 91",
+      "lane": "striking",
+      "score": 40,
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/kjv-audio-bible-psalm-91/index.html",
+      "route": "/questions/kjv-audio-bible-psalm-91/",
+      "url": "https://peacebestillapp.com/questions/kjv-audio-bible-psalm-91/",
+      "published_at": "2026-12-05",
+      "status": "live",
+      "hash": "5c854752a69ba4d211dad0a37fa7f45894f699a3f3a19d0c8f849e0fff184ef5",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/"
+      ],
+      "linked_from": [],
+      "checks": {},
+      "gate_notes": [
+        "b1 title does not put the search first",
+        "b5 FAQ answer is 37 words (aim 40-60): \"Can I listen to Psalm 91 in the app?\""
+      ]
+    },
+    {
+      "slug": "african-american-vernacular-bible",
+      "query": "african american vernacular bible",
+      "lane": "striking",
+      "score": 36.7,
+      "scores": {
+        "striking": 36.7,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "already ranks 19.7 in Search Console (3 impressions)"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 19.7,
+        "gsc_impressions": 3,
+        "gsc_page": "https://peacebestillapp.com/questions/african-american-bible/",
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/african-american-vernacular-bible/index.html",
+      "route": "/questions/african-american-vernacular-bible/",
+      "url": "https://peacebestillapp.com/questions/african-american-vernacular-bible/",
+      "published_at": "2026-12-05",
+      "status": "live",
+      "hash": "38c99b58217b863178554cd2e30a0b2263673598aad0bc0afd83772e591a5854",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/"
+      ],
+      "linked_from": [],
+      "checks": {}
     }
   ],
   "dropped": [
@@ -1261,6 +1367,17 @@
       "gate": 2,
       "reason": [
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov/legal-library/browse/rules/negative-option-rule (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"heal\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
+    },
+    {
+      "query": "kjv audio bible psalms",
+      "at": "2026-12-05",
+      "gate": 2,
+      "reason": [
+        "a claim this site never makes: \"manifest\"",
         "a claim this site never makes: \"cure\"",
         "a claim this site never makes: \"heal\"",
         "health: outcome or treatment claim \"cure\""

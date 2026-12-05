@@ -2,139 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-04T19:23:53.443Z",
+  "generated_at": "2026-12-05T18:53:18.151Z",
   "state": "slow",
-  "published": 0,
+  "published": 3,
   "indexed": "not read: no page old enough to inspect yet (14 days)",
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 268,
+  "ai_bot_hits": 272,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "bedtime prayer for protection",
-      "strengthen": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "short bible verses for sleep and anxiety",
-      "strengthen": "https://peacebestillapp.com/questions/bible-verses-for-sleep-and-anxiety/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "bible app for women",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-women/",
-      "matched_by": "same wording",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "bible app for women free",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-women/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "bible study app for women",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-women/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "daily bible app for women",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-women/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "ai bible verse finder",
-      "strengthen": "https://peacebestillapp.com/ai-bible-verse/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "ai bible verse generator",
-      "strengthen": "https://peacebestillapp.com/ai-bible-verse/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "ai bible verse of the day",
-      "strengthen": "https://peacebestillapp.com/ai-bible-verse/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "ai bible verse app",
-      "strengthen": "https://peacebestillapp.com/ai-bible-verse/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "bible app for teens",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-teens/",
-      "matched_by": "same wording",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "bible app for teens free",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-teens/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "bible app for teen girls",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-teens/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "bible app for teen boys",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-teens/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "bible study app for teens",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-teens/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "bible app for pre teens",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-teens/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "black girl bible app",
-      "strengthen": "https://peacebestillapp.com/black-bible-app/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "black owned bible app",
-      "strengthen": "https://peacebestillapp.com/black-bible-app/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "black people bible app",
-      "strengthen": "https://peacebestillapp.com/black-bible-app/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "black bible study apps",
-      "strengthen": "https://peacebestillapp.com/black-bible-app/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-28"
-    },
     {
       "query": "bible verses for anxiety and overthinking kjv",
       "strengthen": "https://peacebestillapp.com/questions/bible-verses-for-anxiety/",
@@ -210,14 +90,15 @@
   ],
   "cap": {
     "max_live_pages": 19,
-    "live": 10,
-    "room": 9,
+    "live": 13,
+    "room": 6,
     "why": "up from 17 to 19: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-03..2026-10-30: the site had no impressions before 2026-10-31)"
   },
   "notes": [
     "site config lowers the mode to slow",
-    "BUILD published 0 of quota 3: 8 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-11-30"
+    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "CHECK runs weekly in mode=slow; last ran 2026-11-30",
+    "IndexNow: 3 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -231,7 +112,7 @@
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
     },
     "striking": {
-      "pages": 10,
+      "pages": 13,
       "measured": 0,
       "top3": 0,
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
@@ -342,5 +223,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/47407830702"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/47556314788"
 }
