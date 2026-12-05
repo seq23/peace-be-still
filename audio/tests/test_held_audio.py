@@ -229,7 +229,11 @@ class TheHeldFilesComeFirst(unittest.TestCase):
         queue = [i["file"] for i in fill.todo(fill.plan(_BIBLES or {l: T.load_bible(l) for l in ("en", "es")}), rows)]
         self.assertEqual(sorted(queue[:len(bible_held)]), sorted(bible_held))
         stories = [H.row_file(s) for s in C.lane_order(H.todo(H.load_stories(), rows), rows)]
-        self.assertEqual(sorted(stories[:len(story_held)]), sorted(story_held))
+        # Every held story is queued again, ahead of any story never voiced. A FAILED story with tries left may
+        # come before them (fill.todo retries FAILED first): the 28 Nov batch left core-039 FAILED (4 Dec 2026).
+        self.assertEqual(sorted(f for f in stories if f in story_held), sorted(story_held))
+        first_new = next((n for n, f in enumerate(stories) if f not in last), len(stories))
+        self.assertTrue(all(stories.index(f) < first_new for f in story_held), stories[:first_new + 1])
         for f in held:                                     # every route open again, the try count from zero
             self.assertEqual((fill.tries(last[f]), fill.next_route(last[f])), (0, "verses"))
 
