@@ -422,6 +422,11 @@ def is_held(row: dict | None, item: dict | None = None) -> bool:
     """A held file stays held while its words and the judge are what failed. Pure."""
     if not row or row.get("status") != "held" or row.get("judge") != judge_now():
         return False
+    if item is not None and "blocks" in item:
+        # A Hush Harbor story: held while the clone is given the same words. A respelling fix in
+        # pronunciations.json "clone" changes them, so the story is voiced again by the normal lane. A story
+        # held before its row carried `words` (5 Dec 2026) is tried once more and its new row carries them.
+        return row.get("words") == words_key(item)
     return item is None or "verses" not in item or not row.get("words") or row["words"] == words_key(item)
 
 
@@ -519,7 +524,12 @@ def _file(item: dict) -> str:
 
 
 def words_key(item: dict) -> str:
-    """What is said, without the quiet: a script change that only adds quiet keeps it, a word change does not."""
+    """What is said, without the quiet: a script change that only adds quiet keeps it, a word change does not.
+    A Hush Harbor story: every word the clone voice is given, its "clone" respellings included."""
+    if "blocks" in item:
+        import hush_harbor as H
+        said = T.speech_text(H.spoken(item), "en", T.load_pronunciations(), "clone")
+        return hashlib.sha256(said.encode()).hexdigest()[:12]
     return hashlib.sha256(json.dumps([item.get("heading", ""), item.get("verses", [])], ensure_ascii=False).encode()).hexdigest()[:12]
 
 

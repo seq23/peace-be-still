@@ -655,7 +655,8 @@ def make_story(story: dict, work: Path) -> dict:
     row = {"file": row_file(story), "kind": "stories", "lang": "en",
            "ref": f"content/stories/hush-harbor/{story['id']}.json", "text": "script", "voice": VOICE_ID,
            "voices": {r: v["voice"] for r, v in VOICES["roles"].items()}, "models": sorted(set(models)),
-           "calls": ncalls, "attempts": 1, "at": dt.datetime.now(fill.CT).isoformat(timespec="seconds")}
+           "calls": ncalls, "attempts": 1, "at": dt.datetime.now(fill.CT).isoformat(timespec="seconds"),
+           "words": fill.words_key(story)}   # a held story waits for these words to change (fill.is_held)
     if problems:
         return {**row, "status": "FAILED", "seconds": 0, "sha256": None, "shelved": None,
                 "checks": {"problems": problems}, "work_s": round(time.monotonic() - t0, 1)}

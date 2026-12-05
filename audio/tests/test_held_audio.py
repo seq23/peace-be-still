@@ -180,6 +180,44 @@ class NamesTheJudgeIsTold(unittest.TestCase):
         self.assertEqual(" ".join(w for _, _, w in seen["parts"]), fill.script_of(item))
 
 
+class TheSentenceJudgeIsToldTheStorysNames(unittest.TestCase):
+    """5 Dec 2026, Mephibosheth held on t10 "Lo-debar.": a name that opens a sentence was never told to the judge,
+    so the clone's right read ("LOW DIBAR" by a no-language-model ear) was written "low D-bar" on every seed."""
+
+    def story(self):
+        return next(s for s in H.load_stories() if s["id"] == "fav-17-mephibosheth")
+
+    def test_a_name_that_opens_a_sentence_is_told(self):
+        names = T.names(H.spoken(self.story()), "en")
+        self.assertEqual(qa.hint("Lo-debar.", "en"), "")                     # the sentence alone cannot tell
+        self.assertEqual(C.sentence_hint("Lo-debar.", names), "Lo-debar")
+        self.assertIn("Machir", C.sentence_hint("Behold, he is in the house of Machir, the son of Ammiel, in Lo-debar.", names))
+        self.assertEqual(C.sentence_hint("And it came to pass.", names), "")   # no name said: nothing told
+
+    def test_told_is_never_passed_a_wrong_read(self):
+        # The cloud's held take dropped the L: told the name, the judge still wrote "Oh! D-bar" (heard 5 Dec 2026).
+        self.assertEqual(C.sentence_verdict("Lo-debar.", "Oh! D-bar", True), "bad")
+        self.assertEqual(C.sentence_verdict("Lo-debar.", "Lo-debar", True), "ok")
+
+    def test_make_story_tells_the_judge_each_sentences_names(self):
+        story, heard = self.story(), []
+
+        def transcribe(f, lang, hint=""):
+            heard.append(hint)
+            return "x"
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(C.fill, "HOME", Path(d)), \
+                mock.patch.object(C, "refs", return_value={r: Path(d) / f"{r}.wav" for r in C.CLONE["ref"]}), \
+                mock.patch.object(C, "render", side_effect=lambda items, deadline=None: [Path(i["out"]).write_bytes(b"") for i in items] and True), \
+                mock.patch.object(C, "push_work"), mock.patch.object(C.memguard, "wait", return_value="go"), \
+                mock.patch.object(C.qa, "transcribe", side_effect=transcribe), mock.patch("builtins.print"):
+            row = C.make_story(story, Path(d) / "work")
+        self.assertEqual(row["status"], "FAILED")                       # every take "x": nothing shelved
+        self.assertEqual(row["words"], fill.words_key(story))           # held, it waits for these words to change
+        steps = C.plan(story)
+        said = [s for st in steps for s in st.get("sentences", [])]
+        self.assertEqual(heard[said.index("Lo-debar.")], "Lo-debar")
+
+
 class NamesTheVoicesAreGiven(unittest.TestCase):
     def test_kokoro_says_the_genesis_36_names_from_the_lexicon(self):
         item = real_items()["en/bible/kjv-gen-036.m4a"]
@@ -208,6 +246,32 @@ class NamesTheVoicesAreGiven(unittest.TestCase):
         self.assertNotIn("Machir", text)
 
 
+class TheCloneSaysTheVerseAsWritten(unittest.TestCase):
+    """5 Dec 2026: Bartimaeus (Mark 10:49 "And they call the blind man") and Mephibosheth (2 Samuel 9:9 "all that
+    pertained to Saul") were held because the clone ran the words together into "called the" / "pertain to"
+    (18-24 seeds each; a no-language-model ear heard the same). Given a breath, 5 of 6 test takes were heard
+    exactly as written. The stored scripture never changes; only what the clone is given."""
+
+    def given(self, sid: str) -> str:
+        story = next(s for s in H.load_stories() if s["id"] == sid)
+        return " ".join(T.speech_text(s, "en", T.load_pronunciations(), "clone") for st in C.plan(story) for s in st.get("sentences", []))
+
+    def test_the_two_lines_are_given_with_a_breath_and_the_script_is_untouched(self):
+        self.assertIn("And they call, the blind man, saying unto him,", self.given("core-039-bartimaeus"))
+        self.assertIn("all that pertained, to Saul and to all his house.", self.given("fav-17-mephibosheth"))
+        for sid, verse in (("core-039-bartimaeus", "And they call the blind man"), ("fav-17-mephibosheth", "pertained to Saul")):
+            story = next(s for s in H.load_stories() if s["id"] == sid)
+            self.assertIn(verse, H.spoken(story))                            # what the file is scored against
+
+    def test_the_judge_still_fails_the_wrong_tense(self):
+        self.assertEqual(C.sentence_verdict("And they call the blind man, saying unto him,",
+                                            "And they called the blind man, saying unto him,", True), "bad")
+        self.assertEqual(C.sentence_verdict("I have given unto thy master\u2019s son all that pertained to Saul and to all his house.",
+                                            "I have given unto thy master's son all that pertain to Saul and to all his house.", True), "bad")
+        self.assertEqual(C.sentence_verdict("And they call the blind man, saying unto him,",
+                                            "And they call the blind man, saying unto him,", True), "ok")
+
+
 class TheHeldFilesComeFirst(unittest.TestCase):
     """Rule 0: the run after this lands re-voices the 32, first, by the real manifest and the real plan."""
 
@@ -234,8 +298,13 @@ class TheHeldFilesComeFirst(unittest.TestCase):
         self.assertEqual(sorted(f for f in stories if f in story_held), sorted(story_held))
         first_new = next((n for n, f in enumerate(stories) if f not in last), len(stories))
         self.assertTrue(all(stories.index(f) < first_new for f in story_held), stories[:first_new + 1])
-        for f in held:                                     # every route open again, the try count from zero
+        for f in bible_held:                               # every route open again, the try count from zero
             self.assertEqual((fill.tries(last[f]), fill.next_route(last[f])), (0, "verses"))
+        # A story held under r2 is queued again because the clone is now given other words (5 Dec 2026: the
+        # three held on a scripture line; see test_a_held_story_is_voiced_again_when_the_clone_is_given_new_words).
+        by_file = {H.row_file(s): s for s in H.load_stories()}
+        for f in story_held:
+            self.assertNotEqual(last[f].get("words"), fill.words_key(by_file[f]), f)
 
     def test_a_file_that_fails_again_is_held_again_with_its_reason_and_never_queued(self):
         item = real_items()["en/bible/kjv-gen-036.m4a"]
@@ -253,6 +322,28 @@ class TheHeldFilesComeFirst(unittest.TestCase):
         self.assertEqual(row["checks"]["problems"], ["A01 word accuracy 0.93 < 0.95"])
         self.assertEqual(fill.todo([item], [row]), [])                  # held under r2: not voiced again by itself
         self.assertNotIn("sha256", {k for k, v in row.items() if v})     # never shelved, never published
+
+    def test_a_held_story_is_voiced_again_when_the_clone_is_given_new_words(self):
+        """5 Dec 2026: three stories held on a scripture line the clone said wrong ("call" as "called"). A respelling
+        in pronunciations.json "clone" changes what the clone is given, so the normal lane voices the story again;
+        with nothing changed it stays held, and a row held before stories carried `words` is tried once more."""
+        story = next(s for s in H.load_stories() if s["id"] == "core-039-bartimaeus")
+        f = H.row_file(story)
+        held = {"file": f, "status": "held", "judge": fill.judge_now(), "tries": 3, "failed_routes": [],
+                "words": fill.words_key(story), "checks": {"problems": ['t8: "And they call the blind man" misheard (scripture)']}}
+        self.assertTrue(fill.is_held(held, story))
+        self.assertEqual(H.todo([story], [held]), [])                      # unchanged: held, never voiced again
+        self.assertEqual(fill.held_files([story], [held], key=H.row_file), [f])
+        pron = T.load_pronunciations()
+        pron["en"]["clone"] = {**pron["en"]["clone"], "Jericho": "Jerr-ih-co"}
+        with mock.patch.object(T, "load_pronunciations", return_value=pron):
+            self.assertNotEqual(fill.words_key(story), held["words"])
+            self.assertFalse(fill.is_held(held, story))
+            self.assertEqual([H.row_file(s) for s in H.todo([story], [held])], [f])   # queued again, first
+        old = {k: v for k, v in held.items() if k != "words"}
+        self.assertEqual([H.row_file(s) for s in H.todo([story], [old])], [f])
+        bible = real_items()["en/bible/kjv-gen-036.m4a"]                        # a chapter keeps its own words key
+        self.assertTrue(fill.is_held({"file": bible["file"], "status": "held", "judge": fill.judge_now()}, bible))
 
     def test_a_voice_route_down_is_never_a_passed_story(self):
         """Outage: Chatterbox fails to run (a missing model, a crash). The lane stops without a row: nothing

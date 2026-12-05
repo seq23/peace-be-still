@@ -1,5 +1,5 @@
 {
-  "about": "QUALITY.md A03/A04. 'guide' is the respelling a person checks against (from QUALITY.md). 'engine' is what Kokoro is actually given (espeak-ng reads it as the guide says; checked with espeak-ng --ipa on 18 Nov 2026). LORD and other ALL-CAPS words are said as ordinary words in code (lib/text.py speech_text). A name the engine already says right needs no engine entry. 'clone' is what Chatterbox (the Hush Harbor clone lane) is given: it reads English spelling, so its respellings are plain letters.",
+  "about": "QUALITY.md A03/A04. 'guide' is the respelling a person checks against (from QUALITY.md). 'engine' is what Kokoro is actually given (espeak-ng reads it as the guide says; checked with espeak-ng --ipa on 18 Nov 2026). LORD and other ALL-CAPS words are said as ordinary words in code (lib/text.py speech_text). A name the engine already says right needs no engine entry. 'clone' is what Chatterbox (the Hush Harbor clone lane) is given: it reads English spelling, so its respellings are plain letters. A clone phrase with a comma (5 Dec 2026) gives the voice a breath so a past-tense -ed or a present tense is said as written: unbroken, it ran 'call the' into 'called the' and 'pertained to' into 'pertain to' on 18-24 seeds, heard so by a no-language-model ear too.",
   "en": {
     "guide": {
       "Melchizedek": "mel-KIZ-uh-dek", "Nebuchadnezzar": "neb-yoo-kud-NEZ-er", "Habakkuk": "huh-BAK-uk",
@@ -25,7 +25,8 @@
       "Onam": "Ohnum", "Aran": "Eighran", "Beor": "Beeore", "Husham": "Hooshum", "Pau": "Payoo", "Elah": "Eeluh",
       "Pinon": "Pie-non", "Kenaz": "Keenaz", "Iram": "Eyeram", "Seir": "Seeer", "Dishon": "Dyeshon", "Dishan": "Dyeshan"
     },
-    "clone": {"Machir": "May-keer", "Lo-debar": "Lo-deebar"}
+    "clone": {"Machir": "May-keer", "Lo-debar": "Lo-deebar",
+              "they call the blind man": "they call, the blind man", "that pertained to Saul": "that pertained, to Saul"}
   },
   "es": {
     "guide": {"Jehová": "je-o-VÁ", "Jesús": "je-SÚS", "Moisés": "moi-SÉS", "Sión": "SIÓN", "Getsemaní": "get-se-ma-NÍ",
