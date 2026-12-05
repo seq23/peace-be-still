@@ -35,7 +35,8 @@ for (const p of pages) {
   const tags = tagsOf(html);
   if (tags.some((t) => t.tag === "meta" && /^robots$/i.test(t.a.name || "") && /noindex/i.test(t.a.content || ""))) continue;
   const canon = tags.find((t) => t.tag === "link" && /^canonical$/i.test(t.a.rel || ""))?.a.href;
-  if (!canon || !canon.startsWith(BASE)) continue;
+  // The exact host, then a path: a bare startsWith(BASE) also let in peacebestillapp.com.<any host> (CodeQL, #213).
+  if (!canon || !(canon === BASE || canon.startsWith(`${BASE}/`))) continue;
   const mod = html.match(/"dateModified":"(\d{4}-\d\d-\d\d)"/)?.[1] || html.match(/(\d{4}-\d\d-\d\d)/)?.[1];
   const alts = tags.filter((t) => t.tag === "link" && /^alternate$/i.test(t.a.rel || "") && /^[A-Za-z-]+$/.test(t.a.hreflang || "") && t.a.href).map((t) => [t.a.hreflang, t.a.href]);
   urls.push({ loc: canon, mod, alts });
