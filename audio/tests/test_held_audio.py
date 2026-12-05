@@ -263,6 +263,13 @@ class TheCloneSaysTheVerseAsWritten(unittest.TestCase):
             story = next(s for s in H.load_stories() if s["id"] == sid)
             self.assertIn(verse, H.spoken(story))                            # what the file is scored against
 
+    def test_wont_is_said_like_wont_never_want(self):
+        # Balaam, Numbers 22:30: spelled "wont" the clone said "want" on 21 seeds; "want" stays a miss (no SAME_WORD).
+        self.assertIn("was I ever won't to do so unto thee?", self.given("core-052-balaam"))
+        self.assertEqual(C.sentence_verdict("was I ever wont to do so unto thee?", "Was I ever want to do so unto thee?", True), "bad")
+        self.assertEqual(C.sentence_verdict("was I ever wont to do so unto thee?", "was I ever wont to do so unto thee?", True), "ok")
+        self.assertNotIn("want", {T.SAME_WORD.get("wont"), T.SAME_WORD.get("want")})
+
     def test_the_judge_still_fails_the_wrong_tense(self):
         self.assertEqual(C.sentence_verdict("And they call the blind man, saying unto him,",
                                             "And they called the blind man, saying unto him,", True), "bad")
@@ -344,6 +351,15 @@ class TheHeldFilesComeFirst(unittest.TestCase):
         self.assertEqual([H.row_file(s) for s in H.todo([story], [old])], [f])
         bible = real_items()["en/bible/kjv-gen-036.m4a"]                        # a chapter keeps its own words key
         self.assertTrue(fill.is_held({"file": bible["file"], "status": "held", "judge": fill.judge_now()}, bible))
+
+    def test_the_gemini_lane_row_carries_its_words_too(self):
+        """A story row with no `words` is tried again (rows held before 5 Dec 2026): a lane that wrote none would
+        retry its held story every run, so the retired Gemini lane writes them as the clone lane does."""
+        story = next(s for s in H.load_stories() if s["id"] == "core-013-job")
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(H, "render_story_parts", return_value=([], ["call B could not be rendered"], [], 0)):
+            row = H.make_story(story, Path(d) / "work")
+        self.assertEqual((row["status"], row["words"]), ("FAILED", fill.words_key(story)))
 
     def test_a_voice_route_down_is_never_a_passed_story(self):
         """Outage: Chatterbox fails to run (a missing model, a crash). The lane stops without a row: nothing
