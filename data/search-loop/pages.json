@@ -679,7 +679,7 @@
       "at": "2026-11-19",
       "gate": 2,
       "reason": [
-        "invented: unsourced price \"If you choose the paid lane, the cost is seven dollars and ninety-nine cents a month or thirty-nine \" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "invented: unsourced price \"If you choose the paid plan, the cost is seven dollars and ninety-nine cents a month or thirty-nine \" (drop the amount, or move it into \"facts\" with a dated source that states it)",
         "banned word for this site: \"cure\"",
         "health: outcome or treatment claim \"cure\""
       ]
@@ -701,7 +701,7 @@
         "b5 FAQ answer is 20 words (aim 40-60): \"Can I use the app in Spanish?\"",
         "b5 FAQ answer is 22 words (aim 40-60): \"How does the sleep timer work?\"",
         "b5 FAQ answer is 20 words (aim 40-60): \"Is there a free version available?\"",
-        "invented: unsourced price \"If you prefer extra features, the paid lane costs seven dollars and ninety-nine cents a month or thi\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+        "invented: unsourced price \"If you prefer extra features, the paid plan costs seven dollars and ninety-nine cents a month or thi\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
     },
     {
@@ -713,7 +713,7 @@
         "b5 FAQ answer is 27 words (aim 40-60): \"Are there Spanish language options for morning dev\"",
         "b5 FAQ answer is 21 words (aim 40-60): \"How do I download the Peace Be Still app?\"",
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.loc.gov/exhibits/bible/the-king-james-bible.html (HTTP 404); https://www.biblesociety.org/ (no answer)",
-        "invented: unsourced price \"You can choose a free lane forever, or access the paid lane for seven dollars and ninety-nine cents \" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+        "invented: unsourced price \"You can choose a free plan forever, or access the paid plan for seven dollars and ninety-nine cents \" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
     },
     {
@@ -743,7 +743,7 @@
       "gate": 2,
       "reason": [
         "b5 FAQ answer is 28 words (aim 40-60): \"Can I read the Bible in Spanish within the app?\"",
-        "invented: unsourced price \"For those who wish to support the ongoing work and unlock extra features, a paid lane is available a\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "invented: unsourced price \"For those who wish to support the ongoing work and unlock extra features, a paid plan is available a\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
         "banned word: \"unlock\" (reads as machine-written; say it plainly)"
       ]
     },
@@ -785,7 +785,7 @@
       "reason": [
         "b5 FAQ answer is 29 words (aim 40-60): \"Can I read the Bible in Spanish?\"",
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.loc.gov/exhibits/books-that-changed-the-world/king-james-bible.html (HTTP 404); https://www.gutenberg.org/about/ (HTTP 503)",
-        "invented: unsourced price \"The paid lane is seven dollars and ninety-nine cents a month or thirty-nine dollars and ninety-nine \" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+        "invented: unsourced price \"The paid plan is seven dollars and ninety-nine cents a month or thirty-nine dollars and ninety-nine \" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
     },
     {
@@ -1199,7 +1199,7 @@
         "b5 FAQ answer is 28 words (aim 40-60): \"What Bible translation does the app use for Englis\"",
         "b5 FAQ answer is 26 words (aim 40-60): \"Will I get charged automatically after a trial?\"",
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.nhlbi.nih.gov/health/sleep/good-sleep-habits (HTTP 404)",
-        "invented: unsourced price \"If you ever want more sleep nights or deeper chat beyond the free lane, the paid plan costs $7.99 a \" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "invented: unsourced price \"If you ever want more sleep nights or deeper chat beyond the free plan, the paid plan costs $7.99 a \" (drop the amount, or move it into \"facts\" with a dated source that states it)",
         "a claim this site never makes: \"cure\""
       ]
     },
@@ -1289,7 +1289,7 @@
       "gate": 2,
       "reason": [
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.consumer.ftc.gov/articles/free-trials-auto-renewals-and-negative-option-marketing (HTTP 403: this site refuses automated checks, so cite a different publisher)",
-        "invented: unsourced price \"When you want more than the free lane provides, the paid plan costs seven dollars and ninety-nine ce\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "invented: unsourced price \"When you want more than the free plan provides, the paid plan costs seven dollars and ninety-nine ce\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
         "a claim this site never makes: \"Manifest\""
       ]
     },
