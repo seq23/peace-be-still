@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Install (or refresh) the library-fill and made-for-you launchd jobs. Makes the runner clone if missing.
+# Install (or refresh) the library-fill, made-for-you and fill-pace launchd jobs. Makes the runner clone if missing.
 # Every reload goes through seq-bin launchd-reload (21 Nov 2026): a paused job keeps its pause, a running
 # fill is not killed (its new file is applied after it ends), and a reload that fails puts the last good
 # file back. A fill whose plist is HELD (~/.peace-be-still/held/, moved in by its own one-shot) is never
@@ -14,7 +14,7 @@ HELD="$HOME/.peace-be-still/held"
 git -C "$RUNNER" pull --rebase -q
 mkdir -p "$HOME/.peace-be-still/logs"
 rc=0
-for JOB in com.seq.pbs-library-fill com.seq.pbs-made-for-you; do
+for JOB in com.seq.pbs-library-fill com.seq.pbs-made-for-you com.seq.pbs-fill-pace; do
   if [ -e "$HELD/$JOB.plist" ]; then
     echo "HELD $JOB: its plist is held in $HELD; left alone (its one-shot moves it in)"
     continue
