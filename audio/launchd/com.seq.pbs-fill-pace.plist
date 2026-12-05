@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Peace Be Still library fill: the daily pace check (owner, 4 Dec 2026: done "no later than dec 31").
+     05:30 on her Mac's clock (Central), before the morning email. Writes one "PBS fill: X of Y left, on
+     pace for <date>" line to ~/Work/tasks/pbs-fill-dec.md and puts any NAMED STOP (workflow off, stalled,
+     held, behind pace, unread) in her morning Notices. Installed by audio/launchd/install.sh. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.seq.pbs-fill-pace</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>-c</string>
+    <string>git -C __RUNNER__ pull --rebase --autostash -q || echo "note: git pull failed; checking with the manifest already here"; echo "== $(date '+%F %T %Z')"; exec python3 __RUNNER__/audio/pace.py --sheet __HOME__/Work/tasks/pbs-fill-dec.md --notice</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>__HOME__/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>__HOME__/.peace-be-still/logs/fill-pace.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/.peace-be-still/logs/fill-pace.log</string>
+</dict>
+</plist>

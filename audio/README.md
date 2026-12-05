@@ -75,6 +75,13 @@ checks, shelved, status, voice).
   `~/.boss-os/morning-window.active` exists (`PBS_MORNING_FLAG` overrides), the clone lane waits
   (`MEMGUARD_MORNING_PAUSE` / `_RESUME`) and only the Bible lane runs; no flag file means no morning window; a flag older than 3 hours is ignored with `MEMGUARD_MORNING_STALE` (a crashed morning job left it). Boss OS creates and removes the flag (the Mac-schedule work). Between stories it frees the speech and voice models; finished stories' work folders
   are removed at the start of each run.
+- **Pace check** (owner, 4 Dec 2026: the fill done "no later than dec 31"): `pace.py`, launchd `com.seq.pbs-fill-pace`
+  daily 05:30 CT (`launchd/install.sh`). Counts what is left with `fill.todo` and `hush_harbor.todo` against the manifest,
+  writes `PBS fill: X of Y left, on pace for <date>` to `~/Work/tasks/pbs-fill-dec.md` (one `Pace:` line) and puts any stop
+  in the morning Notices: `FILL_WORKFLOW_OFF` (work left, fill-cloud.yml off or unread), `FILL_STALLED` (no row for 26 h),
+  `FILL_HELD` (held after every route: only a fix moves them), `FILL_BEHIND_PACE` (the day batch's rates finish after
+  31 Dec), `PACE_UNREAD`, `NOTICE_UNWRITTEN`. Why (4 Dec 2026): fill-cloud.yml sat off from 27 Nov with 11 Hush Harbor
+  stories left and nothing said so.
 - **Pause flag**: `~/.peace-be-still/library-fill.active` exists while priorities 1–2 are incomplete
   (How We Know / Whisper Almanac pause on it); the run that completes them removes it.
 - **Output**: `OUTPUT <n> files shelved` and `library fill: X of Y files, Z hours shelved, N failed`,
