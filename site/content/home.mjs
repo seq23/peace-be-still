@@ -13,7 +13,8 @@ const F = facts();
 const PUBLISHED = "2026-11-18";
 const UPDATED = "2026-11-21";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const plain = (html) => html.replace(/<q\b[^>]*>/g, "“").replace(/<\/q>/g, "”").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+import { decodeEntities, extractHtmlText } from "../../scripts/lib/html-text.mjs";
+const plain = (html) => decodeEntities(extractHtmlText(html, { skipElements: [], quoteTags: true }), { amp: "&" }).replace(/\s+/g, " ").trim();
 
 // The brand mark sits beside the words "Peace Be Still" wherever it appears: decorative, so it is hidden
 // from screen readers the same way MIND_TILE is (alt="" plus aria-hidden), never given duplicate alt words.

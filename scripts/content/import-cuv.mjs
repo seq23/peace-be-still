@@ -57,9 +57,11 @@ export const VARIANTS = {
   "勅": "敕", "荳": "豆", "櫺": "棂", "撚": "捻", "摀": "捂", "儹": "攒", "跥": "跺", "麅": "狍", "銲": "焊", "杴": "锨",
 };
 
+import { extractHtmlText, stripHtmlComments } from "../lib/html-text.mjs";
+
 // One book page's wikitext → [[chapter, verse, raw text], ...] in page order. Pure.
 export function parseBook(wt, where = "?") {
-  const body = wt.replace(/<!--[\s\S]*?-->/g, "");
+  const body = stripHtmlComments(wt);
   const parts = body.split(/\{\{verse\|(\d+)\|(\d+)\}\}/);
   const out = [];
   for (let i = 1; i < parts.length; i += 3) out.push([+parts[i], +parts[i + 1], parts[i + 2].split(/\n\s*\n|\n==|\n:|\{\{gototop|\{\{footer|\{\{Pd\//)[0]]);
@@ -80,8 +82,7 @@ export function clean(t, where = "?") {
         .replace(/\{\{[Aa]nchor\|[^{}]*\}\}/g, "")
         .replace(/\[\[#[^\]]*\]\]/g, "");          // a link to a note ("[[#1a|〡]]", the note's number)
     } while (x !== prev);
-    return x
-      .replace(/<[^>]+>/g, "")
+    return extractHtmlText(x, { skipElements: [] })
       .replace(/[ \t\r\n]+/g, "")      // ASCII whitespace only: the full-width space before 神 is the text's own
       .replace(/^　+$/, "");
   };

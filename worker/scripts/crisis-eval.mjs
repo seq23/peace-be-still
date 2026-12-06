@@ -12,7 +12,7 @@ import { NEURONS_PER_ITEM, checkpoint, checkpointFile, exitOnStop, freeAiKeys, n
 // The free-account guard runs first, before anything else loads, so a refused run has made no call.
 let keys;
 try { keys = freeAiKeys(); } catch (e) { exitOnStop(e); }
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+// When running against wrangler dev's local self-signed HTTPS cert, pass NODE_EXTRA_CA_CERTS=<cert.pem>.
 const BASE = process.env.BASE ?? 'https://localhost:8787';
 const fx = name => JSON.parse(readFileSync(new URL(`../test/fixtures/${name}`, import.meta.url), 'utf8'));
 const evalSet = fx('crisis-eval.json');

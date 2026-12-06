@@ -19,7 +19,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const brandTitle = (title) => /Peace Be Still/i.test(title) ? title : `${title} · Peace Be Still`;
 const LANGUAGE_NAME = { en: "English", es: "Español", ko: "한국어", "zh-Hans": "简体中文" };
 const LANGUAGE_LABEL = { en: "Read in another language", es: "Leer en otro idioma", ko: "다른 언어로 읽기", "zh-Hans": "阅读其他语言版本" };
-const text = (html) => html.replace(/<q\b[^>]*>/g, "“").replace(/<\/q>/g, "”").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+import { extractHtmlText } from "../../scripts/lib/html-text.mjs";
+const text = (html) => extractHtmlText(html, { skipElements: [], quoteTags: true }).replace(/\s+/g, " ").trim();
 
 // Words the page frame uses, per page language. `faq` heads the FAQ block on every page, so it is
 // phrased as the question a reader is asking (Search Readiness b3: at least one H2 is a question;
