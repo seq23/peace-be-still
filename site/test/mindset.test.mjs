@@ -20,8 +20,9 @@ const built = [];
 (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html")) built.push(p.slice(pub.length)); } })(pub);
 const doorOf = (html) => html.match(/<meta name="pbs:door" content="(\w+)"/)?.[1] || "neutral";
 const pagesOf = (door) => built.filter((rel) => doorOf(read(rel)) === door);
+import { decodeEntities, extractHtmlText } from "../../scripts/lib/html-text.mjs";
 // What a reader sees: tags and attribute values out, entities decoded.
-const words = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, " ");
+const words = (html) => decodeEntities(extractHtmlText(html, { skipElements: ["script"], tagJoiner: " ", skipJoiner: " ", commentJoiner: " " }), { amp: "&", "#39": "'", rsquo: "'" }).replace(/\s+/g, " ");
 const seen = (html) => `${words(html)} ${html.match(/<title>([^<]*)/)?.[1] || ""} ${html.match(/<meta name="description" content="([^"]*)"/)?.[1] || ""}`;
 
 const FAITH = /\b(bibles?|biblical|god|god's|gods|jesus|christ|christian|scriptures?|verses?|kjv|king james|church|pray|prays|prayed|prayers?|praying|faith|lord|psalms?|biblia|bíblic[oa]s?|dios|jesucristo|jesús|escrituras?|versículos?|iglesia|orar|oración|oraciones|señor|salmos?)\b|성경|하나님|하느님|기도|말씀|예수|그리스도|교회|주님|찬양|신앙|圣经|上帝|神|祷告|祈祷|耶稣|基督|教会|经文|诗篇|聖經|禱告|祈禱|耶穌|教會|經文|詩篇/i;

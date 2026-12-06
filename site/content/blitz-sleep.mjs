@@ -1,4 +1,5 @@
 // English sleep, prayer and verse pages (blitz-top50.json, cluster "Bible chat / AI / sleep").
+import { extractHtmlText } from "../../scripts/lib/html-text.mjs";
 import { D, V, Q, P, F, bg, KJV_SRC } from "./blitz-common.mjs";
 
 const G = "Sleep, prayer and Bible verses";
@@ -125,7 +126,7 @@ ${V("PSA 94:19")}`],
     faq: [
       ["Is anxiety a sin in the Bible?", `The Bible does not call feeling anxious a sin. It invites anxious people to bring their worry to God: ${Q("1PE 5:7")} (1 Peter 5:7). Feeling afraid and praying about it is what the Psalms are full of.`],
       ["Is there a verse for worry at night?", `Psalm 4:8: ${Q("PSA 4:8")} Psalm 94:19 also fits a racing mind: ${Q("PSA 94:19")}`],
-      [`What does “${F("PHI 4:6", "Be careful for nothing")}” mean?`.replace(/<[^>]+>/g, ""), "In the King James Version, “careful” means anxious or full of care. Philippians 4:6 is saying: do not be anxious about anything, but pray about everything, with thanksgiving."],
+      [extractHtmlText(`What does “${F("PHI 4:6", "Be careful for nothing")}” mean?`, { skipElements: [] }), "In the King James Version, “careful” means anxious or full of care. Philippians 4:6 is saying: do not be anxious about anything, but pray about everything, with thanksgiving."],
       ["Can a Bible verse take anxiety away?", "This page makes no promise like that. Many believers find comfort in holding one verse through a hard season. If anxiety is heavy or lasts, see a doctor or counselor too."],
     ],
     sources: [bg("Philippians 4:6-7", "Philippians 4:6-7 (KJV), Bible Gateway"), bg("1 Peter 5:7", "1 Peter 5:7 (KJV), Bible Gateway"), bg("Isaiah 41:10", "Isaiah 41:10 (KJV), Bible Gateway"), ["988 Suicide & Crisis Lifeline", "https://988lifeline.org/"]],

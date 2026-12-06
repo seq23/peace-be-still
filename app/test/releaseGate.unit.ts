@@ -459,7 +459,7 @@ test('review notes name the crisis line of every region the app has a line for, 
 test('the es-MX listing links the legal pages its one switch names (site/config/store.json)', () => {
   assert.equal(typeof storeConfig.es_listing_spanish_legal, 'boolean');
   const text = listings['es-MX'];
-  for (const key of ['Privacy policy URL', 'Terms of use (EULA) URL'] as const) assert.equal(field(text, key.replace(/[()]/g, '\\$&')), esLegal[key], key);
+  for (const key of ['Privacy policy URL', 'Terms of use (EULA) URL'] as const) assert.equal(field(text, key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), esLegal[key], key);
   assert.ok(text.split('\n').includes(esLegal.body), `es-MX: the legal line must read "${esLegal.body}"`);
   assert.equal(/\(en inglés\)/.test(text), !storeConfig.es_listing_spanish_legal, 'es-MX: "(en inglés)" only while the switch is off');
 });

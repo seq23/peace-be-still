@@ -49,7 +49,23 @@ for (const p of bank.posts) await check(p.id, () => {
   assert.deepEqual(contentProblems(p, storeText(p.text, LIVE), LIVE), [], 'content check (store live)');
   if (p.type === 'Chat') assert.ok(quotedVerses(p.text).length >= 1, 'a Chat with no verse');
   if (p.link) assert.ok(p.text.includes(LINK), 'no tagged link');
-  else assert.ok(!p.text.includes('peacebestillapp.com'), 'an unlinked post carries the link');
+  else {
+    const hasSiteHost = String(p.text).split(/\s+/).some((tok) => {
+      let start = 0;
+      let end = tok.length;
+      while (start < end && '([{"\''.includes(tok[start])) start += 1;
+      while (end > start && '.,;:!?)}\]"'.includes(tok[end - 1]) || (end > start && tok[end - 1] === "'")) end -= 1;
+      const cleaned = tok.slice(start, end);
+      if (!cleaned.includes('.')) return false;
+      try {
+        const host = new URL(cleaned.includes('://') ? cleaned : `https://${cleaned}`).hostname.toLowerCase();
+        return host === 'peacebestillapp.com' || host.endsWith('.peacebestillapp.com');
+      } catch {
+        return false;
+      }
+    });
+    assert.ok(!hasSiteHost, 'an unlinked post carries the link');
+  }
   if (!p.approved) assert.ok(!SENSITIVE.test(p.text), `sensitive subject: ${p.text.match(SENSITIVE)?.[0]}`);
   if (p.lang === 'es') assert.match(p.text, /^Yo: [\s\S]*\nMi Refugio: /, 'Spanish chat format');
   if (p.series === 'Young Faith') assert.ok(p.text.includes('No chat under 13.'), 'Young Faith without the age line');

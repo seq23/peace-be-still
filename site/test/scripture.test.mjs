@@ -5,12 +5,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { extractHtmlText } from "../../scripts/lib/html-text.mjs";
 import { verses, bible, joinVerses } from "../../scripts/content/lib.mjs";
 const bibleLines = (tr) => bible(tr).entries();
 
 const pub = new URL("../public/", import.meta.url).pathname;
 const stored = (ref, tr) => joinVerses(verses(ref, tr).map((x) => x.text), tr);
-const inner = (html) => html.replace(/<[^>]+>/g, "").replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, ""); // the 1919 和合本 keeps its　before 神
+const inner = (html) => extractHtmlText(html, { skipElements: [] }).replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, ""); // the 1919 和合本 keeps its　before 神
 
 export function checkPage(name, s) {
   const bad = [];
@@ -138,7 +139,7 @@ const FHL_FIXTURE = {
   // FHL also prints GEN 24:29-30 as one verse under 29 (its verse 30 is an empty marker).
   "GEN 24:29": "<u>利百加</u>有一個哥哥、名呌<u>拉班</u>、看見金環、又看見金鐲在他妹子的手上、並聽見他妹子<u>利百加</u>的話、說、那人對我如此如此說、<u>拉班</u>就跑出來往井旁去、到那人跟前、見他仍站在駱駝旁邊的井旁那裏．",
 };
-const wordsOnly = (t) => t.replace(/<h2>[\s\S]*?<\/h2>/g, "").replace(/<[^>]+>/g, "").replace(/上帝/g, "神").replace(/呌/g, "叫")
+const wordsOnly = (t) => extractHtmlText(t, { skipElements: ["h2"] }).replace(/上帝/g, "神").replace(/呌/g, "叫")
   .replace(/[\s　、．。，；：「」『』？！()（）]/g, "");
 
 test("the stored 和合本 has the 1919 words, checked against a second, independent 1919 copy", () => {

@@ -27,7 +27,7 @@ if (esLegal !== undefined) {
   const listing = new URL("../../store/listing-es.md", import.meta.url);
   const want = esListingLegal(store.es_listing_spanish_legal);
   let text = readFileSync(listing, "utf8");
-  for (const key of ["Privacy policy URL", "Terms of use (EULA) URL"]) text = text.replace(new RegExp(`^${key.replace(/[()]/g, "\\$&")}: .*$`, "m"), `${key}: ${want[key]}`);
+  for (const key of ["Privacy policy URL", "Terms of use (EULA) URL"]) text = text.replace(new RegExp(`^${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}: .*$`, "m"), `${key}: ${want[key]}`);
   text = text.replace(/^Términos( \(en inglés\))?: .*$/m, want.body);
   writeFileSync(listing, text);
 }

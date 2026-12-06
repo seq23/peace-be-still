@@ -129,7 +129,16 @@ export function postFrames(post) {
 /** What the lock records for a frame: the HTML without fonts, so a changed picture needs a re-render. */
 export const frameHash = (frame, lang, live) => crypto.createHash('sha256').update(frameHtml(frame, { lang, live }).html).digest('hex').slice(0, 16);
 
+import { decodeEntities, extractHtmlText } from '../lib/html-text.mjs';
+
 /** The visible words of a frame, for alt text and the content checks. */
 export function frameText(frame, lang = 'en', live = false) {
-  return frameHtml(frame, { lang, live }).html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<br>/g, ' ').replace(/<\/(p|li|span|div)>/g, '$& ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/\s+/g, ' ').trim();
+  return decodeEntities(
+    extractHtmlText(frameHtml(frame, { lang, live }).html, {
+      skipElements: ['style'],
+      brReplacement: ' ',
+      spaceAfterClose: ['p', 'li', 'span', 'div'],
+    }),
+    { amp: '&', lt: '<' },
+  ).replace(/\s+/g, ' ').trim();
 }

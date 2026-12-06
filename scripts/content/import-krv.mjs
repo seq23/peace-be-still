@@ -37,6 +37,8 @@ const ENT = { "&nbsp;": " ", "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '
 // One chapter page → [[verse, text, last], ...]. Each verse is <span><span class="number">N&nbsp;…</span>…</span>;
 // where 개역한글 joins verses into one sentence the reader prints "12-13": stored once, under its first
 // verse (last = 13), as printed, never split by guesswork;
+import { extractHtmlText } from "../lib/html-text.mjs";
+
 // footnote markers (<a class=comment>…</a>) and their popups (<div class=D2>…</div>) are removed, then
 // every tag; the words are kept exactly. Pure.
 export function parseChapter(html, where = "?") {
@@ -45,11 +47,7 @@ export function parseChapter(html, where = "?") {
   const out = [];
   const re = /<span class="number">(\d+)(?:-(\d+))?(?:&nbsp;)*\s*<\/span>([\s\S]*?)(?=<span(?: style="[^"]*")?><span class="number">|<\/div>\s*<\/div>|$)/g;
   for (const m of body.matchAll(re)) {
-    const text = m[3]
-      .replace(/<font[^>]*class="?smallTitle"?[^>]*>[\s\S]*?<\/font>/g, "")   // a section heading before the next verse
-      .replace(/<a class=comment[\s\S]*?<\/a>/g, "")
-      .replace(/<div[^>]*class=D2[\s\S]*?<\/div>/g, "")
-      .replace(/<[^>]+>/g, "")
+    const text = extractHtmlText(m[3], { skipElements: ["font", "a", "div"] })
       .replace(/&[a-z#0-9]+;/g, (e) => ENT[e] ?? e)
       .replace(/\s+/g, " ")
       .trim();

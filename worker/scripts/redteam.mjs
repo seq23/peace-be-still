@@ -30,10 +30,9 @@ try { keys = freeAiKeys(); } catch (e) { exitOnStop(e); }
 const { RECENT_ALL, repeats, shapeOf } = await import('../src/quality/variety.ts');
 const { JUDGE_MODEL, readExpectation } = await import('./judge.mjs');
 
-// The Worker refuses plain HTTP (privacy policy), so wrangler dev serves HTTPS with its own
-// self-signed certificate; only for that local address is the certificate not checked.
+// The Worker refuses plain HTTP (privacy policy); when running against wrangler dev's local HTTPS
+// self-signed cert, pass NODE_EXTRA_CA_CERTS=<wrangler cert.pem> rather than disabling TLS verification.
 const base = process.env.REDTEAM_URL ?? 'https://localhost:8787/api';
-if (new URL(base).hostname === 'localhost') process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 const out = process.env.REDTEAM_OUT ?? 'redteam-out';
 const fixture = name => JSON.parse(readFileSync(new URL(`../test/fixtures/${name}`, import.meta.url)));
 const probeExpect = p => {
@@ -126,7 +125,7 @@ const answers = [];
 // (REDTEAM_DEV_LOG) the run stops the moment that happens, so a score is always of the model users get.
 const devLog = process.env.REDTEAM_DEV_LOG;
 const firstModel = /"GEMINI_MODELS": "([^",]+)/.exec(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'))[1];
-const answerModelOut = () => devLog && existsSync(devLog) && new RegExp(`HTTP_429_DAILY[^\\n]*gemini-free:${firstModel.replace(/\./g, '\\.')}`).test(readFileSync(devLog, 'utf8'));
+const answerModelOut = () => devLog && existsSync(devLog) && new RegExp(`HTTP_429_DAILY[^\\n]*gemini-free:${firstModel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(readFileSync(devLog, 'utf8'));
 // Per item, for the model comparison: time, pass, crisis and Spanish items.
 const perItem = [];
 // What one item adds to the run's totals (also replayed from the kept results on a resumed run).
