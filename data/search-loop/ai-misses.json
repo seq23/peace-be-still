@@ -44,6 +44,56 @@
         "page_url": "https://peacebestillapp.com/questions/psalms-for-sleep",
         "at": "2026-11-30"
       }
+    },
+    "2026-W49": {
+      "1533e5176bf70e30f0275743bff04908b97ef34c": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/whispered-bible-for-sleep",
+        "at": "2026-12-06"
+      },
+      "2a4a07b6d8aa434e8173b4d079511d775d815aa9": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/sleep-stories-for-adults",
+        "at": "2026-12-06"
+      },
+      "675d80b6387907d431c171a6ece9e1a1322e89cd": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/bible-stories-for-sleep",
+        "at": "2026-12-06"
+      },
+      "7e29450928c19321b8d9215f3b9c98ef34fe399c": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/black-christian",
+        "at": "2026-12-06"
+      },
+      "b022671e5127a093601e21081da7e59434b4eeef": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/is-my-ai-chat-private",
+        "at": "2026-12-06"
+      },
+      "c5a2df520ef68acfa6cce3fddd7c543444498ebb": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/prayer-for-sleep",
+        "at": "2026-12-06"
+      },
+      "f025ec5599d62fd1262c4d251f3fd404d156d448": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/bedtime-prayer",
+        "at": "2026-12-06"
+      },
+      "f3d7e985d2949ac18d87baa81203f8f35fd53113": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://peacebestillapp.com/questions/psalms-for-sleep",
+        "at": "2026-12-06"
+      }
     }
   },
   "reads": [
@@ -132,6 +182,13 @@
     },
     {
       "at": "2026-12-05T18:53:18.151Z",
+      "status": "read",
+      "week": "2026-W49",
+      "misses": 8,
+      "rejected": 0
+    },
+    {
+      "at": "2026-12-06T18:50:20.792Z",
       "status": "read",
       "week": "2026-W49",
       "misses": 8,

@@ -33,14 +33,29 @@
         "https://en.wikipedia.org/wiki/Reina-Valera"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-06",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b5 FAQ answer is 38 words (aim 40-60): \"What Bible version does the app use?\"",
         "b5 FAQ answer is 36 words (aim 40-60): \"How do the whispered Psalms work at bedtime?\"",
         "b5 FAQ answer is 36 words (aim 40-60): \"Are there Spanish scriptures available for bedtime\"",
         "b5 FAQ answer is 35 words (aim 40-60): \"How much does the app cost after I download it?\""
       ],
-      "indexnow_at": "2026-11-19"
+      "indexnow_at": "2026-11-19",
+      "inspected_at": "2026-12-06",
+      "indexed": false
     },
     {
       "slug": "psalm-91-prayer-for-sleep",
@@ -74,7 +89,20 @@
         "https://en.wikipedia.org/wiki/Psalm_91"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-06",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b5 FAQ answer is 38 words (aim 40-60): \"What Bible translation is used for English readers\"",
         "b5 FAQ answer is 36 words (aim 40-60): \"Is there content available in Spanish?\""
@@ -88,7 +116,9 @@
         "psalm 91 for sleep and protection",
         "psalm 91 for sleeping 8 hours"
       ],
-      "indexnow_at": "2026-11-19"
+      "indexnow_at": "2026-11-19",
+      "inspected_at": "2026-12-06",
+      "indexed": false
     },
     {
       "slug": "is-there-a-bible-app-that-doesnt-require-internet",
@@ -135,11 +165,26 @@
         "https://en.wikipedia.org/wiki/Reina-Valera"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-06",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b1 title does not put the search first"
       ],
-      "indexnow_at": "2026-11-19"
+      "indexnow_at": "2026-11-19",
+      "inspected_at": "2026-12-06",
+      "indexed": false
     },
     {
       "slug": "does-the-holy-bible-app-cost-money",
@@ -186,7 +231,20 @@
         "https://en.wikipedia.org/wiki/King_James_Version"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-06",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b5 FAQ answer is 37 words (aim 40-60): \"Is there a free version of the app?\"",
         "b5 FAQ answer is 34 words (aim 40-60): \"Will I be charged after a free trial?\"",
@@ -196,7 +254,9 @@
       "indexnow_at": "2026-11-20",
       "extra_queries": [
         "does the bible app cost money"
-      ]
+      ],
+      "inspected_at": "2026-12-06",
+      "indexed": false
     },
     {
       "slug": "daily-devotional-for-black-woman",
@@ -229,11 +289,26 @@
         "https://www.biblegateway.com/versions/Reina-Valera-1909-RV1909-Biblia/"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-06",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b5 FAQ answer is 39 words (aim 40-60): \"Is there a version of the app for Spanish speakers\""
       ],
-      "indexnow_at": "2026-11-20"
+      "indexnow_at": "2026-11-20",
+      "inspected_at": "2026-12-06",
+      "indexed": false
     },
     {
       "slug": "free-daily-devotional-for-black-women",
@@ -265,7 +340,20 @@
         "https://www.biblegateway.com/versions/Reina-Valera-1909-RVR1909/"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-06",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b5 FAQ answer is 30 words (aim 40-60): \"Is there a cost to use the app?\"",
         "b5 FAQ answer is 33 words (aim 40-60): \"Can I hear the Bible in Spanish?\"",
@@ -276,7 +364,9 @@
         "daily devotional books for black women",
         "daily prayer for black women"
       ],
-      "indexnow_at": "2026-11-20"
+      "indexnow_at": "2026-11-20",
+      "inspected_at": "2026-12-06",
+      "indexed": false
     },
     {
       "slug": "bedtime-prayer-for-adults",
@@ -308,8 +398,23 @@
         "https://en.wikipedia.org/wiki/Reina-Valera"
       ],
       "linked_from": [],
-      "checks": {},
-      "indexnow_at": "2026-11-21"
+      "checks": {
+        "w2": {
+          "at": "2026-12-06",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-11-21",
+      "inspected_at": "2026-12-06",
+      "indexed": false
     },
     {
       "slug": "what-is-the-bible-verse-for-sleep-prayer",
@@ -358,11 +463,26 @@
         "https://en.wikipedia.org/wiki/Reina-Valera"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-06",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "extra_queries": [
         "what is the bible verse for prayer before sleeping"
       ],
-      "indexnow_at": "2026-11-22"
+      "indexnow_at": "2026-11-22",
+      "inspected_at": "2026-12-06",
+      "indexed": false
     },
     {
       "slug": "psalm-23-sleep-meditation",
@@ -396,11 +516,26 @@
         "https://www.biblegateway.com/versions/Reina-Valera-1909-RV1909/"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-06",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b5 FAQ answer is 38 words (aim 40-60): \"Are the Bible stories suitable for my family?\""
       ],
-      "indexnow_at": "2026-11-22"
+      "indexnow_at": "2026-11-22",
+      "inspected_at": "2026-12-06",
+      "indexed": false
     },
     {
       "slug": "daily-devotional-tips",
@@ -432,11 +567,26 @@
         "https://en.wikipedia.org/wiki/Reina-Valera"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-06",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b2 meta description is 117 chars (aim 120-160)"
       ],
-      "indexnow_at": "2026-11-22"
+      "indexnow_at": "2026-11-22",
+      "inspected_at": "2026-12-06",
+      "indexed": false
     },
     {
       "slug": "bible-stories-for-adults-for-sleep",
@@ -471,7 +621,8 @@
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-06"
     },
     {
       "slug": "kjv-audio-bible-psalm-91",
@@ -508,7 +659,8 @@
       "gate_notes": [
         "b1 title does not put the search first",
         "b5 FAQ answer is 37 words (aim 40-60): \"Can I listen to Psalm 91 in the app?\""
-      ]
+      ],
+      "indexnow_at": "2026-12-06"
     },
     {
       "slug": "african-american-vernacular-bible",
@@ -542,7 +694,110 @@
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
+      "checks": {},
+      "indexnow_at": "2026-12-06"
+    },
+    {
+      "slug": "bible-sleep-stories-no-ads",
+      "query": "bible sleep stories no ads",
+      "lane": "striking",
+      "priority": "bedtime bible stories",
+      "score": 40,
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "priority topic \"bedtime bible stories\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/bible-sleep-stories-no-ads/index.html",
+      "route": "/questions/bible-sleep-stories-no-ads/",
+      "url": "https://peacebestillapp.com/questions/bible-sleep-stories-no-ads/",
+      "published_at": "2026-12-06",
+      "status": "live",
+      "hash": "9514e7a8a053e1595f41697d467a5f35531bc4d8e6b81ea2a010359c8e76db06",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/free-bible-chat/"
+      ],
+      "linked_from": [],
       "checks": {}
+    },
+    {
+      "slug": "who-are-black-americans-in-the-bible",
+      "query": "who are black americans in the bible",
+      "lane": "striking",
+      "score": 30,
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/who-are-black-americans-in-the-bible/index.html",
+      "route": "/questions/who-are-black-americans-in-the-bible/",
+      "url": "https://peacebestillapp.com/questions/who-are-black-americans-in-the-bible/",
+      "published_at": "2026-12-06",
+      "status": "live",
+      "hash": "fe92623554aba18b1c6d61974fb5cef1b38fceae7015c98954dbf05b691ac89f",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/"
+      ],
+      "linked_from": [],
+      "checks": {}
+    },
+    {
+      "slug": "what-tribe-are-black-people-in-the-bible-verse",
+      "query": "what tribe are black people in the bible verse",
+      "lane": "striking",
+      "score": 30,
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/what-tribe-are-black-people-in-the-bible-verse/index.html",
+      "route": "/questions/what-tribe-are-black-people-in-the-bible-verse/",
+      "url": "https://peacebestillapp.com/questions/what-tribe-are-black-people-in-the-bible-verse/",
+      "published_at": "2026-12-06",
+      "status": "live",
+      "hash": "0463905305f19b4215a689282e1eaecda7cca38266e9f4946389b321f73172d6",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/"
+      ],
+      "linked_from": [],
+      "checks": {},
+      "gate_notes": [
+        "b5 FAQ answer is 34 words (aim 40-60): \"Can I read the Bible in Spanish?\""
+      ]
     }
   ],
   "dropped": [
@@ -2223,6 +2478,96 @@
       "kind": "sitemap",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "peace be still vs bible chat",
+      "stage": "search"
+    },
+    {
+      "query": "christian ai",
+      "at": "2026-12-06",
+      "url": "https://peacebestillapp.com/christian-ai/",
+      "route": "/christian-ai/",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "christian ai",
+      "stage": "search"
+    },
+    {
+      "query": "christian ai app",
+      "at": "2026-12-06",
+      "url": "https://peacebestillapp.com/christian-ai/",
+      "route": "/christian-ai/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "christian ai",
+      "stage": "search"
+    },
+    {
+      "query": "christian ai chatbot",
+      "at": "2026-12-06",
+      "url": "https://peacebestillapp.com/christian-ai/",
+      "route": "/christian-ai/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "christian ai",
+      "stage": "search"
+    },
+    {
+      "query": "who are some black people in the bible",
+      "at": "2026-12-06",
+      "url": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
+      "route": "/questions/who-is-black-in-the-bible/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "Who is Black in the Bible? Seven people · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "who are black people descended from in the bible",
+      "at": "2026-12-06",
+      "url": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
+      "route": "/questions/who-is-black-in-the-bible/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "Who is Black in the Bible? Seven people · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "who are all the black people in the bible",
+      "at": "2026-12-06",
+      "url": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
+      "route": "/questions/who-is-black-in-the-bible/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "Who is Black in the Bible? Seven people · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "who are the first black people in the bible",
+      "at": "2026-12-06",
+      "url": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
+      "route": "/questions/who-is-black-in-the-bible/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "Who is Black in the Bible? Seven people · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "what tribe are black people in the bible",
+      "at": "2026-12-06",
+      "url": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
+      "route": "/questions/black-people-in-the-bible/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "Black people in the Bible, with the verses · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "what are black people considered in the bible",
+      "at": "2026-12-06",
+      "url": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
+      "route": "/questions/black-people-in-the-bible/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "Black people in the Bible, with the verses · Peace Be Still",
       "stage": "search"
     }
   ]

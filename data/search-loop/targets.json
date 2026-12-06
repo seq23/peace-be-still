@@ -2393,6 +2393,87 @@
   ],
   "strengthen": [
     {
+      "query": "what are black people considered in the bible",
+      "page": "/questions/black-people-in-the-bible/",
+      "url": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-06"
+    },
+    {
+      "query": "what tribe are black people in the bible",
+      "page": "/questions/black-people-in-the-bible/",
+      "url": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-06"
+    },
+    {
+      "query": "who are the first black people in the bible",
+      "page": "/questions/who-is-black-in-the-bible/",
+      "url": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-06"
+    },
+    {
+      "query": "who are all the black people in the bible",
+      "page": "/questions/who-is-black-in-the-bible/",
+      "url": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-06"
+    },
+    {
+      "query": "who are black people descended from in the bible",
+      "page": "/questions/who-is-black-in-the-bible/",
+      "url": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-06"
+    },
+    {
+      "query": "who are some black people in the bible",
+      "page": "/questions/who-is-black-in-the-bible/",
+      "url": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-06"
+    },
+    {
+      "query": "christian ai chatbot",
+      "page": "/christian-ai/",
+      "url": "https://peacebestillapp.com/christian-ai/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-06"
+    },
+    {
+      "query": "christian ai app",
+      "page": "/christian-ai/",
+      "url": "https://peacebestillapp.com/christian-ai/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-06"
+    },
+    {
+      "query": "christian ai",
+      "page": "/christian-ai/",
+      "url": "https://peacebestillapp.com/christian-ai/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-06"
+    },
+    {
       "query": "bible chat app",
       "page": "/compare/peace-be-still-vs-bible-chat/",
       "url": "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/",
