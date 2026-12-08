@@ -27,7 +27,7 @@ WHAT YOU GET FREE, AND IT STAYS FREE
 WHAT A PAID PLAN ADDS (MONTHLY OR YEARLY)
 • A whispered sleep session every night, plus sessions made for you
 • A night you write yourself to fall asleep to (ages 18 and over)
-• Unlimited Bible chat that remembers what you are carrying. Private for your first 50 messages each day; after that, chat continues on standard providers. Your private chats are never used to train AI.
+• Unlimited Bible chat that remembers what you are carrying. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
 • Every past story, longer plans, declaration topics, and offline listening
 
 SCRIPTURE & LANGUAGES
