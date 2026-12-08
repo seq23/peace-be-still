@@ -1637,6 +1637,50 @@
         "a claim this site never makes: \"heal\"",
         "health: outcome or treatment claim \"cure\""
       ]
+    },
+    {
+      "query": "kjv psalms audio with gentle voice and sleep timer",
+      "at": "2026-12-07",
+      "gate": 2,
+      "reason": [
+        "the answer was not the JSON object asked for, with every key filled"
+      ]
+    },
+    {
+      "query": "calming bible stories for adults to fall asleep to",
+      "at": "2026-12-07",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 21 words (aim 40-60): \"Does Peace Be Still have Spanish Bible stories and\""
+      ]
+    },
+    {
+      "query": "short prayer and scripture for panic attacks at night",
+      "at": "2026-12-07",
+      "gate": 2,
+      "reason": [
+        "off-audience: The search for panic attack relief requires medical or psychiatric care and clinical intervention, which is outside the "
+      ]
+    },
+    {
+      "query": "free bedtime scripture audio no credit card or trial",
+      "at": "2026-12-07",
+      "gate": 2,
+      "reason": [
+        "the answer was not the JSON object asked for, with every key filled"
+      ]
+    },
+    {
+      "query": "christian guided breathing with bible verses for overthinking",
+      "at": "2026-12-07",
+      "gate": 2,
+      "reason": [
+        "b4 direct answer under the H1 is 28 words (aim 40-60)",
+        "b5 FAQ answer is 23 words (aim 40-60): \"Does Peace Be Still have guided breathing exercise\"",
+        "b5 FAQ answer is 14 words (aim 40-60): \"Can I use Peace Be Still on Android?\"",
+        "b5 FAQ answer is 17 words (aim 40-60): \"What Bible translations are in Peace Be Still?\"",
+        "b5 FAQ answer is 25 words (aim 40-60): \"Is there a free trial for the paid plan?\""
+      ]
     }
   ],
   "redirected": [

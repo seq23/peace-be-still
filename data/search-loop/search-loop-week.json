@@ -1,32 +1,20 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W49",
+  "week": "2026-W50",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-06T18:50:20.792Z",
+  "generated_at": "2026-12-07T23:59:04.540Z",
   "state": "slow",
   "published": 6,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 272,
+  "ai_bot_hits": 274,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "free bible app to fall asleep to with the kjv read softly",
-      "strengthen": "https://peacebestillapp.com/kjv-bible-app/",
-      "matched_by": "same 3 intent words plus modifiers",
-      "at": "2026-11-30"
-    },
-    {
-      "query": "bible app for black christians",
-      "strengthen": "https://peacebestillapp.com/black-bible-app/",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-11-30"
-    },
     {
       "query": "bible app for women with no ads",
       "strengthen": "https://peacebestillapp.com/bible-app-for-women/",
@@ -131,15 +119,20 @@
     }
   ],
   "cap": {
-    "max_live_pages": 19,
+    "max_live_pages": 21,
     "live": 16,
-    "room": 3,
-    "why": "up from 17 to 19: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-03..2026-10-30: the site had no impressions before 2026-10-31)"
+    "room": 5,
+    "why": "up from 19 to 21: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-10..2026-11-06: the site had no impressions before 2026-11-07)"
   },
   "notes": [
     "site config lowers the mode to slow",
-    "BUILD distinct gate: 9 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json"
+    "NAMED NOTE [FIND_TOPICS_UNASKED] autocomplete stopped at its budget of 80 calls before 21 of 60 topic seed(s) were asked (first: \"salmos para dormir\"); raise find.max_autocomplete_calls or trim topics",
+    "cap: up from 19 to 21: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-10..2026-11-06: the site had no impressions before 2026-11-07)",
+    "BUILD stopped early: the free model route failed twice in a row",
+    "BUILD published 0 of quota 3: 5 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-06",
+    "IndexNow: 3 new page(s) not live yet; submitted when they answer 200",
+    "NAMED NOTE [NO_FREE_MODEL] every free model lane is out; 0 of 3 page(s) published, the searches stay queued for the next run (run 1 in a row since 2026-12-07T23:59:04.540Z) — every $0 lane of kind 4 is out — gemini_free:gemini-3.1-flash-lite: timed out after 90s (skipped this run); gemini_free:gemini-3.8-flash: request refused (HTTP 400) (skipped this run); openrouter_free:nvidia/nemotron-3-ultra-550b-a55b:free: timed out after 90s (skipped this run) (openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried"
   ],
   "lanes": {
     "ratio": {
@@ -187,34 +180,6 @@
         "reason": "not an engine page"
       },
       {
-        "id": "b022671e5127a093601e21081da7e59434b4eeef",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "c5a2df520ef68acfa6cce3fddd7c543444498ebb",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "f025ec5599d62fd1262c4d251f3fd404d156d448",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "f3d7e985d2949ac18d87baa81203f8f35fd53113",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "1533e5176bf70e30f0275743bff04908b97ef34c",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "2a4a07b6d8aa434e8173b4d079511d775d815aa9",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "675d80b6387907d431c171a6ece9e1a1322e89cd",
-        "reason": "not an engine page"
-      },
-      {
         "id": "7e29450928c19321b8d9215f3b9c98ef34fe399c",
         "reason": "not an engine page"
       },
@@ -244,8 +209,28 @@
     "confirmed": 0,
     "queued": []
   },
+  "zero_published": {
+    "runs": 1,
+    "since": "2026-12-07T23:59:04.540Z",
+    "quota": 3,
+    "reasons": [
+      {
+        "reason": "b5 FAQ answer is N words",
+        "count": 5
+      },
+      {
+        "reason": "the answer was not the JSON object asked for, with every key filled",
+        "count": 2
+      },
+      {
+        "reason": "a claim this site never makes: \"…\"",
+        "count": 1
+      }
+    ],
+    "red": false
+  },
   "seeds": {
-    "configured": 9,
+    "configured": 14,
     "built": [],
     "strengthened": [],
     "answered_by": [
@@ -264,33 +249,53 @@
     "queued": [
       {
         "query": "christian app for falling asleep to scripture",
-        "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 27 words (aim 40-60): \"Is Peace Be Still available on Android?\""
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "free app with bedtime bible stories for adults",
-        "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 29 words (aim 40-60): \"Is Peace Be Still available on Android devices?\""
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "christian alternative to the calm app for sleep",
-        "reason": "dropped by the page gate, tried again later: off-audience: This page is not ready yet."
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "sleep app that reads king james bible in soft calm voice",
-        "reason": "dropped by the page gate, tried again later: off-audience: this search asks for a sleep app with a soft voice for the King James Bible, but Peace Be Still is an iPhone app by Spry"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "bedtime bible stories for adults to fall asleep",
-        "reason": "dropped by the page gate, tried again later: off-audience: This page is not built for general secular bedtime stories."
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "short prayers and bible verses for anxiety at 3am",
-        "reason": "dropped by the page gate, tried again later: off-audience: This search for a specific time and symptom does not map to the primary bedtime and morning scripture reading focus of t"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "free christian sleep and prayer app no free trial",
-        "reason": "dropped by the page gate, tried again later: off-audience: Search focuses on generic free sleep apps and free trials, not on the specific King James Bible and Spanish Reina-Valera"
+        "reason": "on this week's list for BUILD"
+      },
+      {
+        "query": "kjv psalms audio with gentle voice and sleep timer",
+        "reason": "dropped by the page gate, tried again later: the answer was not the JSON object asked for, with every key filled"
+      },
+      {
+        "query": "calming bible stories for adults to fall asleep to",
+        "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 21 words (aim 40-60): \"Does Peace Be Still have Spanish Bible stories and\""
+      },
+      {
+        "query": "short prayer and scripture for panic attacks at night",
+        "reason": "dropped by the page gate, tried again later: off-audience: The search for panic attack relief requires medical or psychiatric care and clinical intervention, which is outside the "
+      },
+      {
+        "query": "free bedtime scripture audio no credit card or trial",
+        "reason": "dropped by the page gate, tried again later: the answer was not the JSON object asked for, with every key filled"
+      },
+      {
+        "query": "christian guided breathing with bible verses for overthinking",
+        "reason": "dropped by the page gate, tried again later: b4 direct answer under the H1 is 28 words (aim 40-60)"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/47687671983"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/47949483576"
 }

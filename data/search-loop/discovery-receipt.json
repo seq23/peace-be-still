@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "peacebestillapp.com",
-  "week": "2026-W49",
-  "generated_at": "2026-11-30T23:37:33.719Z",
+  "week": "2026-W50",
+  "generated_at": "2026-12-07T23:59:04.540Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -44,7 +44,7 @@
     "easy_wins": "ok: 2 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 88 of 150 (free model)",
+    "relevance_screen": "ok: kept 113 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
@@ -53,7 +53,7 @@
     "topics": 60,
     "topics_asked": 39,
     "priority_topics": 8,
-    "priority_targets": 53
+    "priority_targets": 67
   },
   "notes": [
     "NAMED NOTE [FIND_TOPICS_UNASKED] autocomplete stopped at its budget of 80 calls before 21 of 60 topic seed(s) were asked (first: \"salmos para dormir\"); raise find.max_autocomplete_calls or trim topics",
@@ -71,8 +71,8 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 11,
-    "striking": 77,
+    "can_be_one": 9,
+    "striking": 104,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -81,13 +81,13 @@
     }
   },
   "counts": {
-    "candidates": 649,
-    "targets": 88,
-    "strengthen_candidates": 56,
+    "candidates": 650,
+    "targets": 113,
+    "strengthen_candidates": 60,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
-    "configured": 9,
-    "queued": 9
+    "configured": 14,
+    "queued": 12
   }
 }
