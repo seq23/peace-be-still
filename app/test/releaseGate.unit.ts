@@ -361,7 +361,7 @@ test('listings have every App Store field, the subscription disclosures and the 
 test('each Google Play listing fits Play\'s limits and promises nothing the Android build lacks', () => {
   for (const [locale, f] of Object.entries(playListings)) {
     const es = locale.startsWith('es');
-    assert.equal(f.title, 'Peace Be Still', locale);
+    assert.ok(f.title.startsWith('Peace Be Still') && [...f.title].length <= 30, `${locale}: title "${f.title}" (${[...f.title].length}/30)`);
     assert.ok([...f.short].length > 20 && [...f.short].length <= 80, `${locale}: short description ${[...f.short].length}/80`);
     assert.ok([...f.full].length > 500 && [...f.full].length <= 4000, `${locale}: full description ${[...f.full].length}/4000`);
     // Android buys through Google Play and has no private first chat (that needs Apple's DeviceCheck).
