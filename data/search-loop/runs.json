@@ -1,40 +1,4 @@
 {
   "last_check": "2026-12-06",
-  "history": [],
-  "no_free_model": {
-    "since": "2026-12-07T23:59:04.540Z",
-    "runs": 1,
-    "last_at": "2026-12-07T23:59:04.540Z"
-  },
-  "zero_published": {
-    "since": "2026-12-07T23:59:04.540Z",
-    "runs": 1,
-    "last_at": "2026-12-07T23:59:04.540Z",
-    "quota": 3,
-    "drop_reasons": {
-      "off-audience: The search for panic attack relief requires medical or psychiatric care and clinical i": 1,
-      "the answer was not the JSON object asked for, with every key filled": 2,
-      "b4 direct answer under the H1 is 28 words": 1,
-      "b5 FAQ answer is N words": 5,
-      "invented: unsourced price \"…\"": 1,
-      "rivals: nothing the page says about \"…\" is a verified fact; put it in \"…\" with a source that states": 1,
-      "a claim this site never makes: \"…\"": 1,
-      "health: outcome or treatment claim \"…\"": 1,
-      "no answer from the free model": 1
-    },
-    "reasons": [
-      {
-        "reason": "b5 FAQ answer is N words",
-        "count": 5
-      },
-      {
-        "reason": "the answer was not the JSON object asked for, with every key filled",
-        "count": 2
-      },
-      {
-        "reason": "a claim this site never makes: \"…\"",
-        "count": 1
-      }
-    ]
-  }
+  "history": []
 }

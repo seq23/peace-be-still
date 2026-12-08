@@ -2940,6 +2940,60 @@
   ],
   "strengthen": [
     {
+      "query": "ai bible chat",
+      "page": "/ai-bible/",
+      "url": "https://peacebestillapp.com/ai-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "ai bible study",
+      "page": "/ai-bible/",
+      "url": "https://peacebestillapp.com/ai-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "ai bible stories",
+      "page": "/ai-bible/",
+      "url": "https://peacebestillapp.com/ai-bible/",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "african american bible stories",
+      "page": "/questions/african-american-vernacular-bible/",
+      "url": "https://peacebestillapp.com/questions/african-american-vernacular-bible/",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "bible app for women download",
+      "page": "/bible-app-for-women/",
+      "url": "https://peacebestillapp.com/bible-app-for-women/",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "bedtime bible stories for adults",
+      "page": "/questions/bible-stories-for-adults-for-sleep/",
+      "url": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
       "query": "the african american bible",
       "variants": [
         "african american bible"

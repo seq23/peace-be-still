@@ -622,7 +622,10 @@
       ],
       "linked_from": [],
       "checks": {},
-      "indexnow_at": "2026-12-06"
+      "indexnow_at": "2026-12-06",
+      "extra_queries": [
+        "bedtime bible stories for adults"
+      ]
     },
     {
       "slug": "kjv-audio-bible-psalm-91",
@@ -695,7 +698,10 @@
       ],
       "linked_from": [],
       "checks": {},
-      "indexnow_at": "2026-12-06"
+      "indexnow_at": "2026-12-06",
+      "extra_queries": [
+        "african american bible stories"
+      ]
     },
     {
       "slug": "bible-sleep-stories-no-ads",
@@ -730,7 +736,8 @@
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-08"
     },
     {
       "slug": "who-are-black-americans-in-the-bible",
@@ -762,7 +769,8 @@
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-08"
     },
     {
       "slug": "what-tribe-are-black-people-in-the-bible-verse",
@@ -797,7 +805,155 @@
       "checks": {},
       "gate_notes": [
         "b5 FAQ answer is 34 words (aim 40-60): \"Can I read the Bible in Spanish?\""
-      ]
+      ],
+      "indexnow_at": "2026-12-08"
+    },
+    {
+      "slug": "prayer-for-sleep-and-healing-abide-8-hr",
+      "query": "prayer for sleep and healing abide 8 hr",
+      "lane": "can_be_one",
+      "priority": "prayer for sleep",
+      "score": 52.4,
+      "scores": {
+        "striking": 20,
+        "can_be_one": 52.4
+      },
+      "reasons": [
+        "priority topic \"prayer for sleep\" (find.priority_topics): built before other searches",
+        "no site page answers this 6-word question, and the site holds its parts at position 8.3",
+        "weak top 10 (0.31): 0 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 8,
+        "question": false,
+        "bing_suggest": true,
+        "unanswered": {
+          "words": 6,
+          "covered": 0.33,
+          "parts_best_position": 8.3,
+          "parts_rows": 1
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.31,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 3,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "rel": "site/public/questions/prayer-for-sleep-and-healing-abide-8-hr/index.html",
+      "route": "/questions/prayer-for-sleep-and-healing-abide-8-hr/",
+      "url": "https://peacebestillapp.com/questions/prayer-for-sleep-and-healing-abide-8-hr/",
+      "published_at": "2026-12-08",
+      "status": "live",
+      "hash": "9807a8aa399c26d435c31842f25eef3f90e7a6e09ceb2ba4da8a010a01324766",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/"
+      ],
+      "linked_from": [],
+      "checks": {}
+    },
+    {
+      "slug": "bible-chat-app-customer-service",
+      "query": "bible chat app customer service",
+      "lane": "can_be_one",
+      "priority": "bible app for women",
+      "score": 43.2,
+      "scores": {
+        "striking": 25,
+        "can_be_one": 43.2
+      },
+      "reasons": [
+        "priority topic \"bible app for women\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 5",
+        "weak top 10 (0.08): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 5,
+          "parts_rows": 7
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "rel": "site/public/questions/bible-chat-app-customer-service/index.html",
+      "route": "/questions/bible-chat-app-customer-service/",
+      "url": "https://peacebestillapp.com/questions/bible-chat-app-customer-service/",
+      "published_at": "2026-12-08",
+      "status": "live",
+      "hash": "395f211e713e5062ff75cccbcfc5438c754973c571f75625b1c6f7171ed40e7f",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/free-bible-chat/"
+      ],
+      "linked_from": [],
+      "checks": {}
+    },
+    {
+      "slug": "bible-asmr-app",
+      "query": "bible asmr app",
+      "lane": "striking",
+      "priority": "bible app for women",
+      "score": 30,
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "priority topic \"bible app for women\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/bible-asmr-app/index.html",
+      "route": "/questions/bible-asmr-app/",
+      "url": "https://peacebestillapp.com/questions/bible-asmr-app/",
+      "published_at": "2026-12-08",
+      "status": "live",
+      "hash": "12d02224bad9d640e7a4a28efc1708b785aac054fee0ec2be22c258ea04a08f4",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/kjv-bible-app/"
+      ],
+      "linked_from": [],
+      "checks": {}
     }
   ],
   "dropped": [
@@ -2612,6 +2768,66 @@
       "kind": "page",
       "matched_by": "high token overlap (0.60 >= 0.6)",
       "matched_text": "Black people in the Bible, with the verses · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "bedtime bible stories for adults",
+      "at": "2026-12-08",
+      "url": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
+      "route": "/questions/bible-stories-for-adults-for-sleep/",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "bible stories for adults for sleep",
+      "stage": "search"
+    },
+    {
+      "query": "bible app for women download",
+      "at": "2026-12-08",
+      "url": "https://peacebestillapp.com/bible-app-for-women/",
+      "route": "/bible-app-for-women/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "bible app for women",
+      "stage": "search"
+    },
+    {
+      "query": "african american bible stories",
+      "at": "2026-12-08",
+      "url": "https://peacebestillapp.com/questions/african-american-vernacular-bible/",
+      "route": "/questions/african-american-vernacular-bible/",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "african american vernacular bible",
+      "stage": "search"
+    },
+    {
+      "query": "ai bible stories",
+      "at": "2026-12-08",
+      "url": "https://peacebestillapp.com/ai-bible/",
+      "route": "/ai-bible/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "ai bible",
+      "stage": "search"
+    },
+    {
+      "query": "ai bible study",
+      "at": "2026-12-08",
+      "url": "https://peacebestillapp.com/ai-bible/",
+      "route": "/ai-bible/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "ai bible",
+      "stage": "search"
+    },
+    {
+      "query": "ai bible chat",
+      "at": "2026-12-08",
+      "url": "https://peacebestillapp.com/ai-bible/",
+      "route": "/ai-bible/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "ai bible",
       "stage": "search"
     }
   ]

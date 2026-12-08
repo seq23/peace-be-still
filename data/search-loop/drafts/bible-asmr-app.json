@@ -1,0 +1,81 @@
+{
+  "h1": "Is there a Bible ASMR app for quiet reflection?",
+  "title_lead": "Bible ASMR and quiet scripture reading",
+  "meta_description": "Find a nightly practice with whispered scripture and Bible stories. Peace Be Still offers whispered Psalms and KJV readings for your quiet time.",
+  "direct_answer": "Peace Be Still is an iPhone app for the end of the day. It provides a nightly practice through whispered scripture readings and Bible stories. You can listen to the King James Bible read aloud or hear whispered Psalms for sleep. It is a space for quiet reflection and reading.",
+  "sections": [
+    {
+      "heading": "What does a whispered Bible practice look like?",
+      "paragraphs": [
+        "Many people find that the end of the day is the best time to settle the spirit. A whispered Bible practice involves listening to the cadence of scripture as you prepare for rest. Peace Be Still provides this through the Psalm Nights journey. These are whispered readings of the Psalms, meant to accompany you as you wind down. You will hear the words of the King James Bible, read in a gentle, unhurried tone. There is no music or distraction, only the text itself.",
+        "The app opens with a simple question: What do you need tonight? From there, you choose between God's Word and Mindset. The God's Word door holds the resources for your nightly practice. You can read the full King James Bible or listen to chapters read aloud. This is a space to sit with the text without the noise of the world. It is a quiet way to end your day in the presence of scripture."
+      ],
+      "bullets": [
+        "Whispered Psalms for sleep",
+        "Full King James Bible text",
+        "Chapters read aloud",
+        "Daily Bible stories",
+        "Bible chat with AI"
+      ]
+    },
+    {
+      "heading": "Finding comfort in the Word",
+      "paragraphs": [
+        "The Bible contains many stories that speak to the heart. In Hush Harbor, you will find Bible stories told in a Black church voice. These stories are text and audio, meant to be read or heard during your quiet time. They offer a way to engage with the narrative of scripture in a familiar and comforting tone. There are no pictures or faces, just the strength of the story itself.",
+        "For those who prefer to read or listen in Spanish, Mi Refugio provides the Reina-Valera 1909. This section includes both the Bible text and a chat feature. It is a way to keep your practice rooted in the language of your home. Whether you are reading in English or Spanish, the goal is the same: to provide a steady, quiet place for your nightly routine. It is a simple, plain way to keep the Word close."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How to use the Bible chat",
+      "paragraphs": [
+        "The Bible chat feature is an AI tool designed to help you find specific verses. It is clearly labelled as AI and quotes the King James Bible word for word. You might ask a question about a specific verse or a theme you are thinking about. The chat will provide the scripture directly from the text. It does not offer advice or personal opinions. It simply serves as a bridge to the Word.",
+        "This tool is available within the God's Word door. It is meant to be a helpful companion during your study or reflection. Because it uses the stored King James text, you can be sure of the words you are reading. It is a straightforward way to look up verses without needing to flip through pages. You can use it as part of your morning or evening routine to focus your thoughts."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "A practice for every day",
+      "paragraphs": [
+        "Consistency is the heart of any practice. Peace Be Still includes features like Morning Word, which offers daily declarations to start your day. These are short, simple reminders of truth. For younger members of the family, Young Faith provides a Bible experience tailored for teens. These journeys are designed to fit into the rhythm of your life, whether you have five minutes or an hour.",
+        "The app is built to be a quiet companion. It does not use ads, and it does not try to change your mindset with modern trends. It stays focused on the text of the Bible. By keeping the interface plain and the content centered on scripture, it allows you to focus on what matters. It is a tool for those who want to read the Bible, hear it read aloud, or simply sit in silence with the Word."
+      ],
+      "bullets": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is this app available on Android?",
+      "a": "Peace Be Still is designed specifically for iPhone users and is found exclusively on the App Store. Because it is not currently developed for Google Play or Android devices, you cannot download it on those platforms. We focus our resources on the iOS experience to ensure the best possible app performance."
+    },
+    {
+      "q": "Does the app have a free trial?",
+      "a": "We do not offer a trial period for our paid subscription plan. However, you are welcome to use the free version of the app for as long as you like. This version provides access to the complete King James Bible and a selection of other helpful features at no cost."
+    },
+    {
+      "q": "Can I cancel my subscription easily?",
+      "a": "You have the freedom to cancel your subscription whenever you choose. To do this, simply navigate to the paid screen located inside the app. There, you will find a direct link that allows you to manage your account settings and complete the cancellation process whenever you are ready to stop."
+    },
+    {
+      "q": "Does the app use pictures or faces?",
+      "a": "Our app contains no illustrations, photos, or depictions of human faces. We intentionally limit the interface to text and audio content only. This design choice is intended to remove visual distractions, allowing you to direct your full attention and focus entirely on the scripture while you use the app daily."
+    }
+  ],
+  "facts_heading": "Before you begin your nightly practice",
+  "facts": [
+    {
+      "claim": "The paid plan costs $7.99 a month or $39.99 a year with no free trial and no ads.",
+      "source_url": "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+      "source_name": "Prices and how to cancel",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "Peace Be Still is an iPhone app available on the App Store that includes the whole King James Bible to read and most chapters read aloud.",
+      "source_url": "https://peacebestillapp.com/kjv-bible-app/",
+      "source_name": "King James Bible app",
+      "verified": true,
+      "checked_status": 200
+    }
+  ]
+}
