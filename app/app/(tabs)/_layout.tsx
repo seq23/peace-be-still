@@ -2,7 +2,9 @@
 // the Mindset door. Inside the tabs the journey's language applies (Mi Refugio is Spanish).
 import { Redirect, Tabs } from 'expo-router';
 import React, { useEffect } from 'react';
+import { AppState, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { askForRatingOnOpen } from '../../src/askForRating';
 import { markOpened, onboarded, startRoute, tabsFor, type Tab } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { TabIcon } from '../../src/ui/art';
@@ -29,6 +31,15 @@ export default function TabsLayout() {
     const next = ready ? markOpened(settings) : null;
     if (next) save(next);
   }, [ready, settings, save]);
+  // Native in-app review prompt: asked on a calm daytime open after a completed whispered sleep session.
+  useEffect(() => {
+    if (!ready || Platform.OS === 'web') return;
+    void askForRatingOnOpen(settings.age);
+    const sub = AppState.addEventListener('change', next => {
+      if (next === 'active') void askForRatingOnOpen(settings.age);
+    });
+    return () => sub.remove();
+  }, [ready, settings.age]);
   // The tabs exist only once onboarding is done; a deep link before that goes to the first unfinished step.
   if (!ready) return <Redirect href={startRoute(settings)} />;
   return (
