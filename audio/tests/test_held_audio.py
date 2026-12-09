@@ -300,6 +300,15 @@ class TheHeldFilesComeFirst(unittest.TestCase):
         queue = [i["file"] for i in fill.todo(fill.plan(_BIBLES or {l: T.load_bible(l) for l in ("en", "es")}), rows)]
         self.assertEqual(sorted(queue[:len(bible_held)]), sorted(bible_held))
         stories = [H.row_file(s) for s in C.lane_order(H.todo(H.load_stories(), rows), rows)]
+        # A story re-voiced under TODAY's judge on today's words and held again is held for good (core-052, 5 Dec
+        # 2026: "wont" misheard): it is not queued by itself, and must stay out. Only the others come back first.
+        by_file = {H.row_file(s): s for s in H.load_stories()}
+        held_again = [f for f in story_held if last[f].get("judge") == fill.judge_now()
+                      and last[f].get("words") == fill.words_key(by_file[f])]
+        self.assertEqual([f for f in stories if f in held_again], [])
+        story_held = [f for f in story_held if f not in held_again]
+        if not (bible_held or story_held):
+            self.skipTest("every held file is held again under the current judge: none is queued by design")
         # Every held story is queued again, ahead of any story never voiced. A FAILED story with tries left may
         # come before them (fill.todo retries FAILED first): the 28 Nov batch left core-039 FAILED (4 Dec 2026).
         self.assertEqual(sorted(f for f in stories if f in story_held), sorted(story_held))
@@ -309,7 +318,6 @@ class TheHeldFilesComeFirst(unittest.TestCase):
             self.assertEqual((fill.tries(last[f]), fill.next_route(last[f])), (0, "verses"))
         # A story held under r2 is queued again because the clone is now given other words (5 Dec 2026: the
         # three held on a scripture line; see test_a_held_story_is_voiced_again_when_the_clone_is_given_new_words).
-        by_file = {H.row_file(s): s for s in H.load_stories()}
         for f in story_held:
             self.assertNotEqual(last[f].get("words"), fill.words_key(by_file[f]), f)
 
