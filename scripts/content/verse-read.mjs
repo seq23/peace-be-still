@@ -12,7 +12,7 @@
 //
 //   npm run -s vault:run -- node scripts/content/verse-read.mjs read    # read every night whose text has no verdict
 //   npm run -s vault:run -- node scripts/content/verse-read.mjs probe   # run the probe on the current route
-// Route: draft.mjs gemini() (the app's own free Gemini project, PBS_GEMINI_API_KEY; content is not private).
+// Route: draft.mjs planRead(), the one model plan's kind 3 (reading), $0 lanes (content is public scripture, not private).
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -148,8 +148,8 @@ export async function probe(ask) {
 
 async function main() {
   const cmd = process.argv[2];
-  const { gemini } = await import("./draft.mjs");
-  const ask = (p) => gemini(p, 0);
+  const { planRead, READ_KIND } = await import("./draft.mjs");
+  const ask = (p) => planRead(p, { kind: READ_KIND, temperature: 0 });
   if (cmd === "probe") {
     const r = await probe(ask);
     const p = existsSync(PROBE) ? JSON.parse(readFileSync(PROBE, "utf8")) : { cases: {}, models: {} };

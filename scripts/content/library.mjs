@@ -89,7 +89,7 @@ const DRAFT_LOG = Object.fromEntries(read(join(SRC, "drafts", "log.tsv")).split(
   const key = `${telling}/${id}`; // ids repeat across tellings (core-031 plain vs hush-harbor), so key by telling too
   // Since 18 Nov the free drafts were dropped (85% of sentences changed); route "claude" = written by Claude in the landing session.
   if (model === "claude") return [key, { route: "claude", model, drafted_at: at, changed_share: null, note: note || "Written by Claude in the landing session, then Claude's pastor and cultural read." }];
-  return [key, { route: "gemini-free", model, drafted_at: at, changed_share: share === "" ? null : +share, note: note || "First draft by the free model; Claude did the pastor and cultural read and edited it." }];
+  return [key, { route: /^gemini-/.test(model) ? "gemini-free" : "free-plan", model, drafted_at: at, changed_share: share === "" ? null : +share, note: note || "First draft by the free model; Claude did the pastor and cultural read and edited it." }];
 }));
 function finalize(item, checks, review, telling = item.telling || item.lang) {
   const failed = Object.entries(checks).filter(([, v]) => isFail(v));

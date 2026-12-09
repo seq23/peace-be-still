@@ -1,0 +1,18 @@
+{
+  "allow": [
+    { "glob": "worker/src/providers/gemini.ts", "group": "B", "reason": "chat Worker's Gemini lane: free lane and billed paid fallback, teens never on Gemini (her rulings 21-23 Nov 2026); customer product runtime pending her ruling" },
+    { "glob": "worker/src/providers/openrouter.ts", "group": "B", "reason": "chat Worker's OpenRouter lane: paid chat on DeepSeek v4.1 Flash zero-retention (her ruling 21 Nov 2026); customer product runtime pending her ruling" },
+    { "glob": "worker/wrangler.jsonc", "group": "B", "reason": "the chat Worker's model ladder (free, paid, crisis and teen lanes) set by her rulings; customer product runtime pending her ruling" },
+    { "glob": "worker/src/madeForYou.config.json", "group": "B", "reason": "made-for-you drafting ladder: free first, DeepSeek zero-retention last rung under the paid cap (her ruling 21 Nov 2026); private notes, pending her ruling" },
+    { "glob": "worker/src/controls.ts", "group": "D", "reason": "reads the OpenRouter key's spend for the paid cap; asks no model" },
+    { "glob": "worker/worker-configuration.d.ts", "group": "D", "reason": "generated Worker types from wrangler.jsonc vars; not a caller" },
+    { "glob": "worker/test/*.test.ts", "group": "D", "reason": "Worker tests: fake providers and env name models to prove the chat lanes" },
+    { "glob": "worker/test/madeForYou.unit.mjs", "group": "D", "reason": "made-for-you unit tests: fake ladder rungs name models" },
+    { "glob": "app/test/ownNight.unit.ts", "group": "D", "reason": "app unit test: a recorded night's model field in a fixture" },
+    { "glob": "content/stories/**/*.json", "group": "D", "reason": "built stories record which model drafted them; data, not a caller" },
+    { "glob": "content/src/reviews/verse-read-probe.json", "group": "D", "reason": "recorded verse-read probe results per model; data, not a caller" },
+    { "glob": "audio/hush_harbor.py", "group": "B", "reason": "Hush Harbor narration through Gemini text-to-speech: the plan has no speech kind; pending her ruling" },
+    { "glob": "audio/hush-harbor/voices.json", "group": "B", "reason": "Hush Harbor narration voice and speech model list used by hush_harbor.py: the plan has no speech kind; pending her ruling" },
+    { "glob": "audio/hush-harbor/model-vetting.json", "group": "C", "reason": "recorded listening tests of speech models: the model is what is measured" }
+  ]
+}

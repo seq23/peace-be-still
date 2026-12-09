@@ -7,43 +7,8 @@
   "policy": {
     "max_cost_usd": 0,
     "fallback_to_paid": false,
-    "on_reported_cost": "NAMED STOP [PAID_MODEL]: a response with a non-zero usage.cost stops the run",
-    "read_by": "the search-loop engine (seq23/search-loop) via search-loop.config.json llm.routing_file; this repository makes no other model call"
+    "on_reported_cost": "search-loop/free-reader throws PaidCostError on a reported cost or an off-plan model, and the run stops",
+    "read_by": "nothing reads a model list here: every model comes from the one model plan (boss-os src/shared/models/chains.json) through search-loop's free reader (scripts/content/draft.mjs kind 4, verse-read.mjs kind 3; the search-loop engine kind 4). The app's chat lanes are the Worker's own, set by her rulings (model-plan.allow.json, group B)."
   },
-  "pricing_snapshot": {
-    "date": "2026-11-06",
-    "source": "https://openrouter.ai/api/v1/models (no key)",
-    "filter": "pricing.prompt == \"0\" && pricing.completion == \"0\""
-  },
-  "search_loop": "The weekly search-loop engine (seq23/search-loop) runs its own $0 lanes; see its config/free-models.json.",
-  "free_models": [
-    {
-      "id": "google/gemma-4-31b-it:free",
-      "pricing": {
-        "prompt": "0",
-        "completion": "0"
-      }
-    },
-    {
-      "id": "google/gemma-4-26b-a4b-it:free",
-      "pricing": {
-        "prompt": "0",
-        "completion": "0"
-      }
-    },
-    {
-      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "pricing": {
-        "prompt": "0",
-        "completion": "0"
-      }
-    },
-    {
-      "id": "nvidia/nemotron-3.5-lightning:free",
-      "pricing": {
-        "prompt": "0",
-        "completion": "0"
-      }
-    }
-  ]
+  "search_loop": "The search-loop engine reads the same model plan (kind 4, $0 lanes)."
 }
