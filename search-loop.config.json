@@ -129,13 +129,14 @@
         "Bible chat that is AI, labelled as AI, quoting KJV verses word for word",
         "a daily Bible story; in Hush Harbor, Bible stories told in a Black church voice",
         "Mi Refugio: Biblia y chat en español con la Reina-Valera 1909",
-        "a free lane forever; paid lane $7.99 a month or $39.99 a year; no trial; no ads"
+        "a free plan forever; paid plan $7.99 a month or $39.99 a year; no trial; no ads"
       ],
       "hours": null
     }
   },
   "gate": {
     "banned_patterns": [
+      "\\blanes?\\b",
       "black\\s+bible\\s+stories",
       "speak\\s+life",
       "\\bmanifest",
