@@ -6,20 +6,19 @@
 //   node scripts/content/draft.mjs story plain 31 40     # draft core stories 31-40, plain telling
 //   node scripts/content/draft.mjs share story plain     # log how much of each draft Claude changed
 //
-// Routes, in order (GEMINI_TEXT_MODELS): the strongest Gemini text models the free key can call
-// (probed 18 Nov 2026: every pro-class model has limit 0; gemini-4-hydrogen answers; then the newest
-// full flash models; never a lite model). A per-day 429 moves to the next model. Every Gemini model
-// out = NAMED STOP [NO_FREE_GEMINI] (OpenRouter/Workers AI come after it, not wired here yet).
+// Route: the one model plan (boss-os src/shared/models/chains.json, her yes 4 Dec 2026) through
+// search-loop's free reader, $0 lanes only: kind 4 (public writing in bulk) for drafts; verse-read.mjs
+// asks kind 3 (reading). This file names no model. Every $0 lane out = NAMED STOP [NO_FREE_MODEL].
 // Raw drafts land in content/src/drafts/<kind>-<telling>/<id>.txt; the log is content/src/drafts/log.tsv
 // (id, kind, telling, model, drafted_at, changed_share). A model whose drafts of one kind of piece
-// Claude changes by more than 30% of sentences, or that fails a hard check twice, is dropped for it
-// (DROPPED below). Run inside the Boss OS vault: npm run -s vault:run -- node <this> ...
+// Claude changes by more than 30% of sentences, or that fails a hard check twice, is dropped for it:
+// a draft from a dropped model is not kept (NAMED STOP [ROUTE_DROPPED]; Claude drafts that piece). Run inside the Boss OS vault: npm run -s vault:run -- node <this> ...
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CONTENT, verses, label, sentences } from "./lib.mjs";
 
-export const GEMINI_TEXT_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash"];
-export const DROPPED = {}; // { "story-plain": ["model-id"] } — filled from the log by dropped()
+export const DRAFT_KIND = 4;  // public writing in bulk
+export const READ_KIND = 3;   // reading and sorting
 const DRAFTS = join(CONTENT, "src", "drafts");
 const LOG = join(DRAFTS, "log.tsv");
 const SHARE_BAR = 0.3;
@@ -70,30 +69,14 @@ ${vv}
 `;
 }
 
-export async function gemini(prompt, temperature = 0.7) {
-  const key = process.env.PBS_GEMINI_API_KEY; // the app's own free AI Studio project, never the shared key
-  if (!key) throw new Error("NAMED STOP [KEY_MISSING] PBS_GEMINI_API_KEY not set; run through npm run -s vault:run -- in ~/GitHub/boss-os");
-  for (const model of GEMINI_TEXT_MODELS) {
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature } }),
-        signal: AbortSignal.timeout(300_000),
-      }).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));
-      if (r.ok) {
-        const d = await r.json();
-        const text = (d.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
-        if (text) return { model, text };
-      }
-      const body = r.ok ? "" : await r.text();
-      if (r.status === 429 && /quotaId/.test(body) && !/FreeTier/.test(body)) throw new Error(`NAMED STOP [NOT_FREE_TIER] ${model}'s 429 names no FreeTier quota: PBS_GEMINI_API_KEY looks billed`);
-      if (r.status === 429 && /PerDay/.test(body)) break;           // this model is out today: next
-      if (r.status === 429) { await new Promise((s) => setTimeout(s, 40_000)); continue; }
-      if (r.status === 404 || r.status === 400 || r.status === 403) break;
-      await new Promise((s) => setTimeout(s, 15_000 * (attempt + 1)));
-    }
-  }
-  throw new Error("NAMED STOP [NO_FREE_GEMINI] every free Gemini text model is out or failing today; the next run retries");
+// One read through the plan. Returns { model, text }; any stop throws NAMED STOP [<stop>] (nothing made).
+// A reported cost or an off-plan model throws the reader's PaidCostError. `read` is for the self-test.
+export async function planRead(prompt, { kind = DRAFT_KIND, temperature = 0.7, maxTokens = 8192, read } = {}) {
+  read ??= (await import("search-loop/free-reader")).freeRead;
+  const r = await read({ kind, prompt, temperature, maxTokens });
+  if (!r.ok) throw new Error(`NAMED STOP [${r.stop}] ${r.reason}`);
+  if (!String(r.text || "").trim()) throw new Error(`NAMED STOP [EMPTY_ANSWER] ${r.model} answered nothing`);
+  return { model: r.model, text: r.text.trim() };
 }
 
 function readLog() {
@@ -131,7 +114,7 @@ export function itemOf(src, id) {
   return src.slice(i, j < 0 ? undefined : j).trim();
 }
 
-function selfTest() {
+async function selfTest() {
   const bad = [];
   const draft = "N: One two three. Four five six.\nS: MAR 4:39\nN: Seven eight.";
   if (changedShare(draft, draft) !== 0) bad.push("unchanged draft scored as changed");
@@ -141,10 +124,17 @@ function selfTest() {
                 { kind: "story", telling: "plain", model: "m3", share: 0.1, note: "hard check failed" }];
   const d = dropped(rows, "story", "plain").sort().join(",");
   if (d !== "m1,m3") bad.push(`dropped ${d}, expected m1 (35% changed) and m3 (two hard-check fails)`);
-  if (GEMINI_TEXT_MODELS.some((m) => /lite/.test(m))) bad.push("a lite model is on the drafting ladder");
+  const fake = (answer) => async (o) => { fake.last = o; return answer; };
+  const got = await planRead("TEST", { read: fake({ ok: true, text: " story ", model: "plan-model" }) });
+  if (got.text !== "story" || got.model !== "plan-model" || fake.last.kind !== DRAFT_KIND) bad.push("a plan answer is not returned, or drafts are not asked as kind 4");
+  for (const stop of ["NO_FREE_MODEL", "MODEL_PLAN_UNREADABLE"]) {
+    const err = await planRead("TEST", { read: fake({ ok: false, stop, reason: "TEST" }) }).then(() => null, (e) => e.message);
+    if (!err?.includes(`NAMED STOP [${stop}]`)) bad.push(`${stop} did not stop the read`);
+  }
+  if (!(await planRead("TEST", { read: fake({ ok: true, text: "  ", model: "m" }) }).then(() => false, () => true))) bad.push("an empty answer counted as a draft");
   if (storyRows("| 31 | core-031-david-jonathan | David and Jonathan | 1SA 18:1-4; 1SA 20:35-42 | x |")[0]?.refs.length !== 2) bad.push("story row refs not parsed");
   if (bad.length) { console.error("NAMED STOP [SELF_TEST_BLIND] " + bad.join("; ")); process.exit(1); }
-  console.log("OUTPUT draft self-test: 5 cases caught");
+  console.log("OUTPUT draft self-test: 8 cases caught");
 }
 
 async function main() {
@@ -163,10 +153,8 @@ async function main() {
     for (const row of rows) {
       const f = join(out, `${row.id}.txt`);
       if (existsSync(f)) continue;
-      const models = GEMINI_TEXT_MODELS.filter((m) => !drop.has(m));
-      if (!models.length) { console.error(`NAMED STOP [ROUTES_DROPPED] every model is dropped for story-${telling}; Claude drafts these`); break; }
-      GEMINI_TEXT_MODELS.splice(0, GEMINI_TEXT_MODELS.length, ...models);
-      const { model, text } = await gemini(storyPrompt(row, telling, example));
+      const { model, text } = await planRead(storyPrompt(row, telling, example));
+      if (drop.has(model)) { console.error(`NAMED STOP [ROUTE_DROPPED] ${model} answered ${row.id} but is dropped for story-${telling}; draft not kept, Claude drafts it`); continue; }
       writeFileSync(f, text.replace(/^```\w*\n?|```$/gm, "").trim() + "\n");
       log.push({ id: row.id, kind: "story", telling, model, at: new Date().toISOString().slice(0, 19), share: null, note: "" });
       writeLog(log);

@@ -14,5 +14,8 @@
     "worker:dev": "bash scripts/worker-dev.sh",
     "risk:measure": "node worker/scripts/risk-measure.mjs",
     "og:render": "node site/scripts/og-render.mjs"
+  },
+  "devDependencies": {
+    "search-loop": "github:seq23/search-loop#v1.22.0"
   }
 }
