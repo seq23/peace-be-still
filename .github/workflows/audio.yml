@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths: ["audio/**", "!audio/manifest.jsonl", ".github/workflows/audio.yml"]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest

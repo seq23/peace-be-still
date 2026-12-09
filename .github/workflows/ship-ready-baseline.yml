@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths: ["site/**", "ship-ready.json", ".github/workflows/ship-ready-baseline.yml"]
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   ship-ready-baseline:
     uses: seq23/seq-bin/.github/workflows/ship-ready-baseline.yml@v1
