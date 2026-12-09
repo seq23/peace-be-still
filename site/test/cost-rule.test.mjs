@@ -1,7 +1,7 @@
 // The cost rule (Search Readiness i10): the rule lives where the next agent works, and code reads it.
 // CLAUDE.md says "nothing paid" and points at docs/cost/zero-paid-llm.md; the search-loop engine's
-// routing file (the only model call outside the app) holds max_cost_usd 0, no paid fallback and only
-// models priced "0"; the website itself calls no model.
+// routing file holds max_cost_usd 0 and no paid fallback, and lists no models (the one model plan,
+// boss-os chains.json, read by search-loop's free reader, picks them); the website itself calls no model.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -19,17 +19,14 @@ test("CLAUDE.md says nothing paid and links the cost doc, which exists", () => {
   assert.match(read(DOC), /search-loop drafting are \$0/);
 });
 
-test("search-loop drafting can only reach $0 models", () => {
+test("search-loop drafting keeps the $0 policy and no model list of its own (the model plan is the one list)", () => {
   const cfg = JSON.parse(read("search-loop.config.json"));
   const routing = JSON.parse(read(cfg.llm.routing_file));
   assert.equal(routing.owner_policy.doc, DOC);
   assert.equal(routing.policy.max_cost_usd, 0);
   assert.equal(routing.policy.fallback_to_paid, false);
-  assert.ok(routing.free_models.length > 0, "no free models listed");
-  for (const m of routing.free_models) {
-    assert.equal(m.pricing.prompt, "0", `${m.id} prompt price`);
-    assert.equal(m.pricing.completion, "0", `${m.id} completion price`);
-  }
+  for (const k of ["free_models", "models"]) assert.ok(!(k in routing), `${cfg.llm.routing_file} lists ${k}: models come only from boss-os chains.json`);
+  assert.ok(existsSync(join(repo, "model-plan.allow.json")), "model-plan.allow.json is missing (model-call-check's allowlist)");
 });
 
 test("the website calls no model: no model API host in the worker or the built pages", () => {
