@@ -5,8 +5,6 @@
 #                       encrypted in cache/artifacts and redacted from evidence.
 name: Device gate (Simulator)
 on:
-  schedule:
-    - cron: '0 8 * * *'   # 02:00 CST / 03:00 CDT
   workflow_dispatch:
     inputs:
       group:
@@ -18,8 +16,20 @@ on:
         description: 'Mutation proof: a patch name in scripts/device-gate/mutations/, all, or none (the real gate)'
         default: none
         type: string
+  # Runs when the app changes, never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
+  # a pull request or a merge to main that touches the app or this gate, a push to device-gate/mutate*, or by
+  # hand before each store build. paths = build-paths below + the gate's own folder + this file.
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'scripts/device-gate/**'
+      - '.github/workflows/device-gate.yml'
   push:
-    branches: ['device-gate/mutate**']
+    branches: [main, 'device-gate/mutate**']
+    paths:
+      - 'app/**'
+      - 'scripts/device-gate/**'
+      - '.github/workflows/device-gate.yml'
 permissions:
   contents: read
   actions: read
