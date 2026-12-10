@@ -6,7 +6,7 @@
     "types": "wrangler types --config wrangler.jsonc",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "redteam": "node scripts/redteam.mjs"
+    "redteam": "NODE_EXTRA_CA_CERTS=.dev-cert/cert.pem node scripts/redteam.mjs"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "1.8.5",

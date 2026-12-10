@@ -52,5 +52,14 @@ n=$(count)
 [ "$n" -ge 155000 ] || { echo "NAMED STOP BIBLE_NOT_LOADED: local D1 has $n verses"; exit 3; }
 echo "worker:dev: D1 ready ($n verses); starting wrangler dev on https://localhost:8787 at nice 15"
 unset CI # wrangler dev itself stays interactive-safe without it
-# HTTPS: the Worker refuses plain HTTP (privacy policy), so the red team talks to it over TLS.
+# HTTPS: the Worker refuses plain HTTP (privacy policy), so the red team talks to it over TLS, on one
+# self-signed localhost cert kept in worker/.dev-cert (git-ignored, made here, remade a day before it expires).
+# `npm run redteam` and `npm run crisis-eval` trust that file by name (NODE_EXTRA_CA_CERTS); TLS checks stay on.
+CERT_DIR="$ROOT/worker/.dev-cert"
+if ! openssl x509 -checkend 86400 -noout -in "$CERT_DIR/cert.pem" >/dev/null 2>&1 || [ ! -s "$CERT_DIR/key.pem" ]; then
+  mkdir -p "$CERT_DIR"
+  openssl req -x509 -newkey rsa:2048 -nodes -days 825 -subj /CN=localhost -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" \
+    -keyout "$CERT_DIR/key.pem" -out "$CERT_DIR/cert.pem" >/dev/null 2>&1 || { echo "NAMED STOP DEV_CERT_FAILED: openssl could not make worker/.dev-cert"; exit 3; }
+fi
+export WRANGLER_HTTPS_KEY_PATH="$CERT_DIR/key.pem" WRANGLER_HTTPS_CERT_PATH="$CERT_DIR/cert.pem"
 exec nice -n 15 $W dev worker/scripts/dev-entry.ts $CFG --local --port 8787 --local-protocol https </dev/null

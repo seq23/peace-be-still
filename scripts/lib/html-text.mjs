@@ -1,6 +1,8 @@
 /**
- * Linear-time HTML plain-text and comment helpers (zero regex HTML-tag stripping).
+ * HTML plain-text and comment helpers on htmlparser2, a maintained tokenizer (engfix #216 replaced the
+ * hand-written one; keepmyproof #145 did the same for its copy). Entities are left as written: callers decode.
  */
+import { Parser } from 'htmlparser2';
 
 const BASIC_ENTITIES = {
   amp: '&',
@@ -14,7 +16,11 @@ const BASIC_ENTITIES = {
   nbsp: ' ',
 };
 
-/** Single-pass entity decoder so &amp;lt; never double-unescapes to <. */
+/**
+ * Decode only the entities in `map` (callers pick which), in one pass so &amp;lt; never double-unescapes
+ * to <. A whitelist on purpose: a full decoder (entities.decodeHTML) would turn &lt; into a tag-like < in
+ * text a caller checks, so this stays a lookup, not an HTML parser.
+ */
 export function decodeEntities(text, map = BASIC_ENTITIES) {
   return String(text ?? '').replace(/&([a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);/g, (full, key) => {
     const k = key.toLowerCase();
@@ -22,28 +28,28 @@ export function decodeEntities(text, map = BASIC_ENTITIES) {
   });
 }
 
-/** Remove HTML comments <!-- ... --> linearly without regex backtracking. */
+/** Remove HTML comments <!-- ... --> (an unclosed one runs to the end), keeping every other byte as written. */
 export function stripHtmlComments(input, replacement = '') {
   const s = String(input ?? '');
   const out = [];
-  let i = 0;
-  while (i < s.length) {
-    const start = s.indexOf('<!--', i);
-    if (start < 0) {
-      out.push(s.slice(i));
-      break;
-    }
-    out.push(s.slice(i, start));
-    if (replacement) out.push(replacement);
-    const end = s.indexOf('-->', start + 4);
-    if (end < 0) break;
-    i = end + 3;
-  }
+  let from = 0;
+  const parser = new Parser({
+    oncomment() {
+      out.push(s.slice(from, parser.startIndex));
+      if (replacement) out.push(replacement);
+      from = parser.endIndex + 1;
+    },
+  }, { decodeEntities: false });
+  parser.end(s);
+  out.push(s.slice(from));
   return out.join('');
 }
 
 /**
- * Extract plain text from HTML in linear time.
+ * Plain text of an HTML fragment. Comments and the whole of each `skipElements` element are dropped; every
+ * tag written in the source becomes `tagJoiner`, except: `<q>` becomes curly quotes (`quoteTags`), `<br>`
+ * becomes `brReplacement` when set, and a closing tag named in `spaceAfterClose` becomes a space. A tag the
+ * parser only implies (an unclosed <p>, a void tag's end) adds nothing.
  *
  * @param {string} html
  * @param {{
@@ -69,71 +75,34 @@ export function extractHtmlText(
     brReplacement = null,
   } = {},
 ) {
-  const input = String(html ?? '');
   const skipSet = new Set(skipElements.map((t) => t.toLowerCase()));
   const closeSpaceSet = new Set(spaceAfterClose.map((t) => t.toLowerCase()));
   const out = [];
-  let i = 0;
-  const n = input.length;
-  while (i < n) {
-    if (input.startsWith('<!--', i)) {
-      const end = input.indexOf('-->', i + 4);
-      if (commentJoiner) out.push(commentJoiner);
-      if (end < 0) break;
-      i = end + 3;
-      continue;
-    }
-    if (input[i] === '<') {
-      const gt = input.indexOf('>', i + 1);
-      if (gt < 0) break;
-      const raw = input.slice(i + 1, gt).trim();
-      const isClose = raw.startsWith('/');
-      const nameBody = isClose ? raw.slice(1).trim() : raw;
-      let j = 0;
-      while (j < nameBody.length && /[A-Za-z0-9:-]/.test(nameBody[j])) j += 1;
-      const tagName = nameBody.slice(0, j).toLowerCase();
-      if (!isClose && tagName && skipSet.has(tagName)) {
-        const lower = input.toLowerCase();
-        let pos = gt + 1;
-        let closed = false;
-        while (pos < n) {
-          const closeIdx = lower.indexOf(`</${tagName}`, pos);
-          if (closeIdx < 0) break;
-          const afterName = closeIdx + 2 + tagName.length;
-          const ch = lower[afterName];
-          if (ch === '>' || ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r' || ch === '/') {
-            const closeGt = input.indexOf('>', afterName);
-            if (closeGt >= 0) {
-              i = closeGt + 1;
-              closed = true;
-              break;
-            }
-          }
-          pos = closeIdx + 2;
-        }
-        if (skipJoiner) out.push(skipJoiner);
-        if (!closed) break;
-        continue;
+  let skipping = 0;
+  const push = (s) => { if (s) out.push(s); };
+  const parser = new Parser({
+    onopentag(name) {
+      if (skipSet.has(name)) { skipping += 1; return; }
+      if (skipping) return;
+      if (quoteTags && name === 'q') push('“');
+      else if (brReplacement !== null && name === 'br') push(brReplacement);
+      else push(tagJoiner);
+    },
+    onclosetag(name, implied) {
+      if (skipSet.has(name) && skipping) {
+        skipping -= 1;
+        if (!skipping) push(skipJoiner);
+        return;
       }
-      if (quoteTags && tagName === 'q') {
-        out.push(isClose ? '”' : '“');
-      } else if (brReplacement !== null && !isClose && tagName === 'br') {
-        out.push(brReplacement);
-      } else if (isClose && tagName && closeSpaceSet.has(tagName)) {
-        out.push(' ');
-      } else if (tagJoiner) {
-        out.push(tagJoiner);
-      }
-      i = gt + 1;
-      continue;
-    }
-    const nextLt = input.indexOf('<', i);
-    if (nextLt < 0) {
-      out.push(input.slice(i));
-      break;
-    }
-    out.push(input.slice(i, nextLt));
-    i = nextLt;
-  }
+      if (skipping || implied) return;
+      if (quoteTags && name === 'q') push('”');
+      else if (closeSpaceSet.has(name)) push(' ');
+      else push(tagJoiner);
+    },
+    onprocessinginstruction() { if (!skipping) push(tagJoiner); },
+    ontext(text) { if (!skipping) out.push(text); },
+    oncomment() { if (!skipping) push(commentJoiner); },
+  }, { decodeEntities: false, lowerCaseTags: true });
+  parser.end(String(html ?? ''));
   return out.join('');
 }

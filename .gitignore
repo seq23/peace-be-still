@@ -21,6 +21,8 @@ redteam-out/
 # results kept across a daily Workers AI stop (worker/scripts/free-ai.mjs checkpoint)
 .free-ai-runs/
 worker/.dev.vars
+# the local HTTPS cert for wrangler dev (scripts/worker-dev.sh)
+worker/.dev-cert/
 
 # Android store builds: the Play upload key file (written by android-store-build.yml, deleted after) and the bundles
 play-sa.json

@@ -4,6 +4,8 @@ on:
     paths:
       - .github/workflows/drama-render-test.yml
       - scripts/instagram/**
+      - scripts/lib/html-text.mjs
+      - package-lock.json
       - data/instagram/fixtures/drama-preview.json
       - site/public/fonts/**
 permissions:
@@ -19,6 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: npm ci --omit=dev --no-audit --no-fund # htmlparser2 only, for scripts/lib/html-text.mjs
       - name: Render the six-frame drama fixture
         run: npm run ig:render -- --bank data/instagram/fixtures/drama-preview.json --out "$RUNNER_TEMP/drama"
       - name: Verify the rendered carousel files

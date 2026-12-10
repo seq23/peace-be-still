@@ -10,12 +10,16 @@
     "validate:instagram-loop": "node scripts/instagram/validate.mjs",
     "worker:deploy": "bash scripts/worker-deploy.sh",
     "worker:bible-load": "node scripts/worker-bible-load.mjs",
-    "redteam": "node worker/scripts/redteam.mjs",
+    "redteam": "NODE_EXTRA_CA_CERTS=worker/.dev-cert/cert.pem node worker/scripts/redteam.mjs",
     "worker:dev": "bash scripts/worker-dev.sh",
     "risk:measure": "node worker/scripts/risk-measure.mjs",
-    "og:render": "node site/scripts/og-render.mjs"
+    "og:render": "node site/scripts/og-render.mjs",
+    "crisis-eval": "NODE_EXTRA_CA_CERTS=worker/.dev-cert/cert.pem node worker/scripts/crisis-eval.mjs"
   },
   "devDependencies": {
     "search-loop": "github:seq23/search-loop#v1.23.0"
+  },
+  "dependencies": {
+    "htmlparser2": "^12.0.0"
   }
 }
