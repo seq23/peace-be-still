@@ -46,6 +46,7 @@ jobs:
       - run: node --test scripts/test/leave-out-locked.test.mjs
       # A store-shot chat retry is a new install, never a walled second conversation (scripts/store-shots/chatRetry.mjs).
       - run: node --test scripts/test/store-shots-chat-retry.test.mjs
+      - run: node --test scripts/test/krv-parse.test.mjs
   # Every store picture is byte for byte one green Store screenshots run's output (scripts/store-shots/proof.mjs; PR #191
   # review 30 Nov 2026). The bytes are checked on every run; on a PR that changes store pictures, the proof or the
   # capture's inputs, the run itself is checked too (green, on the proof's commit, its own proof artifact, inputs unchanged).

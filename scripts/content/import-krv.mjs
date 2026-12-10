@@ -47,7 +47,13 @@ export function parseChapter(html, where = "?") {
   const out = [];
   const re = /<span class="number">(\d+)(?:-(\d+))?(?:&nbsp;)*\s*<\/span>([\s\S]*?)(?=<span(?: style="[^"]*")?><span class="number">|<\/div>\s*<\/div>|$)/g;
   for (const m of body.matchAll(re)) {
-    const text = extractHtmlText(m[3], { skipElements: ["font", "a", "div"] })
+    // Only these three marked elements are dropped (#216 dropped EVERY font/a/div and lost words,
+    // e.g. John 3:1 lost "니고데모"); the rest of the tags go, their words stay.
+    const kept = m[3]
+      .replace(/<font[^>]*class="?smallTitle"?[^>]*>[\s\S]*?<\/font>/g, "")
+      .replace(/<a class=comment[\s\S]*?<\/a>/g, "")
+      .replace(/<div[^>]*class=D2[\s\S]*?<\/div>/g, "");
+    const text = extractHtmlText(kept)
       .replace(/&[a-z#0-9]+;/g, (e) => ENT[e] ?? e)
       .replace(/\s+/g, " ")
       .trim();
