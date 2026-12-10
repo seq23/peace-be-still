@@ -167,7 +167,27 @@ test('every check is in exactly one group, has code, a build and a step floor; t
   assert.match(wf, /seq23\/device-gate\/\.github\/workflows\/gate\.yml@[0-9a-f]{40}/);
   assert.match(wf, /# v1\.1\.0/);
   assert.match(wf, /encrypt-artifacts: true/);
-  assert.doesNotMatch(wf, /pull_request:/);
+});
+
+// Her ruling 10 Dec 2026: the gate runs when the app changes (a pull request or a merge to main touching it) and by
+// hand, never on a timer over unchanged code; each trigger's paths must cover every build path, or an app change goes unproven.
+test('the device gate runs on app changes and by hand, never on a timer', () => {
+  const wf = readFileSync(pathJoin(root, '.github/workflows/device-gate.yml'), 'utf8');
+  const on = wf.slice(wf.indexOf('\non:'), wf.search(/\n(permissions|concurrency|jobs):/));
+  assert.doesNotMatch(on, /^\s*schedule:/m, 'no daily run of unchanged code');
+  assert.match(on, /^  workflow_dispatch:/m, 'a manual run before each store build');
+  const pathsOf = (trigger: string) => {
+    const block = on.split(new RegExp(`^  ${trigger}:\\n`, 'm'))[1]?.split(/^  \S/m)[0] ?? '';
+    return { block, paths: [...block.matchAll(/^\s+- '([^']+)'/gm)].map(m => m[1]) };
+  };
+  const buildPaths = wf.match(/^\s+build-paths: (.+)$/m)![1].split(/\s+/);
+  const covers = (paths: string[], p: string) => paths.includes(p) || paths.includes(`${p}/**`);
+  for (const trigger of ['pull_request', 'push']) {
+    const { paths } = pathsOf(trigger);
+    for (const p of [...buildPaths, 'scripts/device-gate', '.github/workflows/device-gate.yml'])
+      assert.ok(covers(paths, p), `${trigger} paths miss ${p}`);
+  }
+  assert.match(pathsOf('push').block, /branches: \[main, 'device-gate\/mutate\*\*'\]/);
 });
 
 test('every mutation names a real check and a build, and every check has a mutation', () => {
