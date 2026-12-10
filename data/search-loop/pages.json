@@ -624,7 +624,8 @@
       "checks": {},
       "indexnow_at": "2026-12-06",
       "extra_queries": [
-        "bedtime bible stories for adults"
+        "bedtime bible stories for adults",
+        "bedtime bible stories audio"
       ]
     },
     {
@@ -862,7 +863,8 @@
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-09"
     },
     {
       "slug": "bible-chat-app-customer-service",
@@ -918,7 +920,8 @@
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-09"
     },
     {
       "slug": "bible-asmr-app",
@@ -951,6 +954,90 @@
       "facts": [
         "https://peacebestillapp.com/bible-chat-cancel-subscription/",
         "https://peacebestillapp.com/kjv-bible-app/"
+      ],
+      "linked_from": [],
+      "checks": {},
+      "indexnow_at": "2026-12-09"
+    },
+    {
+      "slug": "does-the-haven-app-cost-money",
+      "query": "does the haven app cost money",
+      "lane": "striking",
+      "score": 61.2,
+      "scores": {
+        "striking": 61.2,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "already ranks 9 in Search Console (3 impressions)",
+        "can-be-#1 evidence too thin (0 < 15)"
+      ],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "gsc_position": 9,
+        "gsc_impressions": 3,
+        "gsc_page": "https://peacebestillapp.com/questions/is-the-haven-bible-app-free/",
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "rel": "site/public/questions/does-the-haven-app-cost-money/index.html",
+      "route": "/questions/does-the-haven-app-cost-money/",
+      "url": "https://peacebestillapp.com/questions/does-the-haven-app-cost-money/",
+      "published_at": "2026-12-09",
+      "status": "live",
+      "hash": "9486a3b760f1459c3dcfd7dca269b79187b85bac875fc0bcf90bd1713080149b",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/free-bible-chat/"
+      ],
+      "linked_from": [],
+      "checks": {}
+    },
+    {
+      "slug": "is-this-conversation-private",
+      "query": "is this conversation private",
+      "lane": "striking",
+      "score": 57.2,
+      "scores": {
+        "striking": 57.2,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "already ranks 9 in Search Console (1 impressions)"
+      ],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://peacebestillapp.com/questions/is-my-ai-chat-private/",
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/is-this-conversation-private/index.html",
+      "route": "/questions/is-this-conversation-private/",
+      "url": "https://peacebestillapp.com/questions/is-this-conversation-private/",
+      "published_at": "2026-12-09",
+      "status": "live",
+      "hash": "28bcd171f2898a7cc1a697ed7fe988cfb2b4caa361894e50a61c7ef9d94ac1e2",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
       "checks": {}
@@ -1836,6 +1923,15 @@
         "b5 FAQ answer is 14 words (aim 40-60): \"Can I use Peace Be Still on Android?\"",
         "b5 FAQ answer is 17 words (aim 40-60): \"What Bible translations are in Peace Be Still?\"",
         "b5 FAQ answer is 25 words (aim 40-60): \"Is there a free trial for the paid plan?\""
+      ]
+    },
+    {
+      "query": "prayer for sleeping well",
+      "at": "2026-12-09",
+      "gate": 2,
+      "reason": [
+        "a claim this site never makes: \"cure\"",
+        "health: outcome or treatment claim \"cure\""
       ]
     }
   ],
@@ -2828,6 +2924,26 @@
       "kind": "sitemap",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "ai bible",
+      "stage": "search"
+    },
+    {
+      "query": "bedtime bible stories audio",
+      "at": "2026-12-09",
+      "url": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
+      "route": "/questions/bible-stories-for-adults-for-sleep/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.71 >= 0.6)",
+      "matched_text": "Finding Bible Stories for Adults to Listen to at Night",
+      "stage": "draft"
+    },
+    {
+      "query": "bedtime prayer for family",
+      "at": "2026-12-09",
+      "url": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
+      "route": "/zh/questions/bedtime-prayer/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "bedtime prayer",
       "stage": "search"
     }
   ]

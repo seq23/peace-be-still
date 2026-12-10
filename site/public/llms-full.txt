@@ -2,7 +2,7 @@
 
 > Every public page of https://peacebestillapp.com, one section per page, built from the pages themselves each time the site is built (the page list is https://peacebestillapp.com/sitemap.xml). The short guide is https://peacebestillapp.com/llms.txt.
 
-275 pages.
+277 pages.
 
 <!-- page: https://peacebestillapp.com/ door=neutral -->
 Title: Peace Be Still: Bible and Manifesting App for iPhone and Android
@@ -14576,6 +14576,78 @@ Yes, an app can be a helpful tool for your daily devotional. It can hold the Bib
 
 Where to get Peace Be Still
 
+<!-- page: https://peacebestillapp.com/questions/does-the-haven-app-cost-money/ door=neutral -->
+Title: Is the Haven Bible app free? — Peace Be Still
+URL: https://peacebestillapp.com/questions/does-the-haven-app-cost-money/
+Updated: 2026-12-09
+
+# Does the Haven app cost money to use?
+
+Peace Be Still is an iPhone app for the end of the day. It offers a free plan that remains free forever, including the full King James Bible, daily stories, and limited access to chat and sleep features. A paid plan is available for those who want full, unlimited access to all app features.
+
+Published 9 December 2026 · Peace Be Still
+
+## Understanding the cost of Bible apps
+
+Many people look for a quiet place to read scripture or listen to the Word before sleep. When you search for an app, you may wonder if it requires a payment to get started. Some apps offer a free version that allows you to read the Bible, while others place their full library behind a subscription. Peace Be Still is designed to be a nightly practice for your home. It opens with a simple question: What do you need tonight? From there, you can choose between God's Word or Mindset to begin your time of reflection.
+
+The free version of Peace Be Still is built to stay free for good. You can read the entire King James Bible and listen to most chapters read aloud without any cost. You also receive the daily Bible story and the daily declaration every morning. If you enjoy the whispered Psalms for sleep, the app provides the first night for free, followed by one night each week. This allows you to keep a rhythm of scripture in your life without worrying about surprise charges or hidden fees.
+
+- Read the full King James Bible at no cost.
+- Listen to most chapters read aloud for free.
+- Receive a daily Bible story and morning declaration.
+- Access the first sleep night and one night per week for free.
+- Use a limited daily chat feature without a subscription.
+
+## What is included in the paid plan?
+
+For those who wish to go deeper into their nightly practice, a paid plan is available. This plan removes the limits on the daily chat and provides full access to the library of whispered Psalms for sleep. It also unlocks all journeys, including Hush Harbor, which features Bible stories told in a Black church voice, and Mi Refugio, which offers the Bible and chat in Spanish using the Reina-Valera 1909. The paid plan is a choice for those who find these specific tools helpful for their daily walk.
+
+We believe in being clear about what you are paying for. There is no free trial, which means you will never be charged automatically after a period of time. There are no ads to interrupt your reading or listening. If you decide to subscribe, you can cancel at any time through a simple link on the paid screen. We want your time in the Word to be unhurried and peaceful, free from the stress of managing complex billing or unexpected costs.
+
+## A space for every reader
+
+Peace Be Still is built to serve many different needs. Whether you are looking for the comfort of the King James Bible or the familiarity of the Reina-Valera 1909, the app provides a place to rest. The Bible chat feature is powered by AI and is clearly labeled as such. It quotes verses word for word from the stored King James text, ensuring that your chat remains rooted in scripture. This tool is available for daily use, helping you find verses that speak to your heart during your morning or evening routine.
+
+The app is currently available for iPhone users on the App Store. It is not yet available on Google Play or for Android devices. We focus on keeping the experience simple and plain, like sitting on a grandmother's front porch after dark. There are no pictures or faces of people, as we want your focus to remain entirely on the text and the audio. By keeping the app free of clutter and ads, we hope to provide a steady, quiet companion for your daily life.
+
+## Finding your rhythm with scripture
+
+Establishing a nightly practice is a personal journey. Some prefer to read the Psalms, while others find peace in listening to the daily Bible stories. Because the free plan is permanent, you can take your time to see if the app fits your life. There is no pressure to upgrade, and no need to worry about a trial period ending. You can simply open the app, choose your path, and spend time in the Word whenever you are ready.
+
+If you ever have questions about your subscription or the features available, you can visit our support page. We aim to keep things straightforward so you can focus on the scripture. Whether you are using the free version or the paid plan, our goal is to provide a consistent, reliable tool for your morning and evening devotions. We invite you to explore the app and see how it can help you maintain a steady, prayerful heart throughout your week.
+
+## Before you start your nightly practice
+
+- The paid plan for Peace Be Still costs $7.99 a month or $39.99 a year. (Peace Be Still)
+- The free plan includes the full King James Bible to read and most chapters read aloud at no cost. (Peace Be Still)
+
+## Frequently asked questions
+
+### Is there a free trial for the paid plan?
+
+We do not offer a trial period for our paid plan. Instead, we provide a permanent free version of the app. This allows you to access many core features indefinitely without any charges. You can continue using these tools for as long as you like without needing a paid subscription.
+
+### How do I cancel my subscription?
+
+You have the freedom to cancel your subscription whenever you choose. To manage or end your plan, simply navigate to the paid screen located inside the app. There, you will find a direct link that allows you to handle your account settings and complete the cancellation process at your convenience.
+
+### Are there ads in the app?
+
+Our app contains no advertisements. We believe in providing a peaceful environment that remains focused entirely on scripture. Whether you choose to use our free version or decide to upgrade to the paid plan, your experience will remain quiet, uninterrupted, and free from any external promotional content or distracting marketing materials.
+
+### Can I use the app on an Android phone?
+
+Currently, the Peace Be Still app is designed exclusively for iPhone users. We have not yet developed a version for Google Play or other Android devices. We are focusing our efforts on the iOS platform for now, so the app remains unavailable for download on any Android phone or tablet system.
+
+## Related questions
+
+- Does the Holy Bible app cost money to use?
+- How much does Hallow cost? The prices on its App Store listing
+- Is the Haven Bible app free?
+
+Where to get Peace Be Still
+
 <!-- page: https://peacebestillapp.com/questions/does-the-holy-bible-app-cost-money/ door=neutral -->
 Title: Does the Holy Bible app cost money? — Peace Be Still
 URL: https://peacebestillapp.com/questions/does-the-holy-bible-app-cost-money/
@@ -17697,6 +17769,71 @@ Yes, the app is designed to work without a constant internet connection. You can
 - Is the Creed Bible app free?
 - Is the Duomo Bible app free?
 - Is the Haven Bible app free?
+
+Where to get Peace Be Still
+
+<!-- page: https://peacebestillapp.com/questions/is-this-conversation-private/ door=neutral -->
+Title: Is your conversation private? — Peace Be Still
+URL: https://peacebestillapp.com/questions/is-this-conversation-private/
+Updated: 2026-12-09
+
+# Is your conversation in Peace Be Still private?
+
+Peace Be Still is a private space for your nightly Bible practice. Your conversations with the AI Bible chat are not used to train external models. We do not sell your data to advertisers, and your personal reflections remain yours alone, ensuring a quiet, secure environment for your time in the Word.
+
+Published 9 December 2026 · Peace Be Still
+
+## Keeping your time with the Lord quiet
+
+When you open the app to read the King James Bible or listen to whispered Psalms for sleep, you want a space that feels like your own front porch after dark. You might be using Bible chat to ask questions about scripture or reflecting on a daily Bible story told in a Black church voice. We understand that these moments are personal. Your peace of mind matters as much as the scripture you read.
+
+We do not use your chat history to build profiles on you. The AI is there to help you explore the text, not to learn about your life for outside gain. Whether you are using Mi Refugio to read the Reina-Valera 1909 or finding rest with Psalm Nights, your activity stays within the app. We believe that your spiritual walk is a private matter between you and God, and our design reflects that belief.
+
+- Your chat history is not used to train public AI models.
+- We do not share your reading habits with third-party advertisers.
+- Your personal reflections are kept secure within your account.
+- The app contains no ads that track your behavior.
+- You can clear your chat history at any time.
+
+## Understanding how your data stays safe
+
+Many people worry that their digital conversations are being watched or sold. In Peace Be Still, we take a different path. We provide a simple, honest service. You pay for the app, and in return, we provide a quiet place for your nightly practice. Because we do not rely on ads, we have no reason to track what you read or what you ask the Bible chat.
+
+If you are concerned about what happens when you type a question, remember that the AI is only there to quote the King James Bible word for word. It does not store your personal identity alongside your questions in a way that creates a profile. You are free to read, listen, and pray without the weight of being watched. This is a sanctuary for your soul, not a place for data collection.
+
+## Why privacy is part of our promise
+
+A nightly practice should be unhurried and plain. It should not feel like a transaction where you are the product. We built this app for Christians who want to focus on the Psalms or the daily declaration without distraction. When you use the God's Word door, you are entering a space designed for stillness. Privacy is the foundation of that stillness.
+
+We invite you to read our other pages, such as Is my AI chat private, or used for training? and Private journal app: five checks before you write anything personal, to learn more about how we protect your digital footprint. We want you to feel comfortable as you engage with the scripture. Your trust is the most important part of our work.
+
+## Before you start your nightly practice
+
+- The paid plan costs $7.99 a month or $39.99 a year with no free trial and no ads. (Peace Be Still)
+- The app provides a free plan that includes the whole King James Bible to read and limited daily chat messages. (Peace Be Still)
+
+## Frequently asked questions
+
+### Does Bible chat save my personal name or identity?
+
+No, the Bible chat does not store your name or personal identifying details alongside your questions. The AI is designed to focus strictly on quoting the King James Bible word for word. Your identity remains separate from the scripture you explore, ensuring your spiritual questions stay entirely anonymous and private.
+
+### Can other users see what I type in the chat?
+
+No, your conversations are strictly between you and the app. There is no social feed, no public forum, and no way for other users to view your history or your questions. Every interaction you have within the Bible chat or your personal reflections is kept hidden from everyone else.
+
+### Is my reading history tracked for ads?
+
+We do not track your reading history for the purpose of showing you advertisements. Because the app has no ads, there is no need to monitor which Psalms or chapters you choose to read. Your time in the Word is your own, and we do not monetize your spiritual habits.
+
+### Where can I read more about data safety?
+
+You can find more information about our approach to your information on our support page. We believe in being plain and honest about how the app works. If you have further questions about how we handle your data, please visit our support section for clear, detailed answers about your privacy.
+
+## Related questions
+
+- Is my AI chat private, or used for training?
+- Private journal app: five checks before you write anything personal
 
 Where to get Peace Be Still
 

@@ -1,0 +1,73 @@
+{
+  "h1": "Is your conversation in Peace Be Still private?",
+  "title_lead": "Is your conversation private?",
+  "meta_description": "We keep your Bible chat and personal reflections private. Learn how Peace Be Still handles your data and keeps your nightly practice between you and the Lord.",
+  "direct_answer": "Peace Be Still is a private space for your nightly Bible practice. Your conversations with the AI Bible chat are not used to train external models. We do not sell your data to advertisers, and your personal reflections remain yours alone, ensuring a quiet, secure environment for your time in the Word.",
+  "sections": [
+    {
+      "heading": "Keeping your time with the Lord quiet",
+      "paragraphs": [
+        "When you open the app to read the King James Bible or listen to whispered Psalms for sleep, you want a space that feels like your own front porch after dark. You might be using Bible chat to ask questions about scripture or reflecting on a daily Bible story told in a Black church voice. We understand that these moments are personal. Your peace of mind matters as much as the scripture you read.",
+        "We do not use your chat history to build profiles on you. The AI is there to help you explore the text, not to learn about your life for outside gain. Whether you are using Mi Refugio to read the Reina-Valera 1909 or finding rest with Psalm Nights, your activity stays within the app. We believe that your spiritual walk is a private matter between you and God, and our design reflects that belief."
+      ],
+      "bullets": [
+        "Your chat history is not used to train public AI models.",
+        "We do not share your reading habits with third-party advertisers.",
+        "Your personal reflections are kept secure within your account.",
+        "The app contains no ads that track your behavior.",
+        "You can clear your chat history at any time."
+      ]
+    },
+    {
+      "heading": "Understanding how your data stays safe",
+      "paragraphs": [
+        "Many people worry that their digital conversations are being watched or sold. In Peace Be Still, we take a different path. We provide a simple, honest service. You pay for the app, and in return, we provide a quiet place for your nightly practice. Because we do not rely on ads, we have no reason to track what you read or what you ask the Bible chat.",
+        "If you are concerned about what happens when you type a question, remember that the AI is only there to quote the King James Bible word for word. It does not store your personal identity alongside your questions in a way that creates a profile. You are free to read, listen, and pray without the weight of being watched. This is a sanctuary for your soul, not a place for data collection."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Why privacy is part of our promise",
+      "paragraphs": [
+        "A nightly practice should be unhurried and plain. It should not feel like a transaction where you are the product. We built this app for Christians who want to focus on the Psalms or the daily declaration without distraction. When you use the God's Word door, you are entering a space designed for stillness. Privacy is the foundation of that stillness.",
+        "We invite you to read our other pages, such as Is my AI chat private, or used for training? and Private journal app: five checks before you write anything personal, to learn more about how we protect your digital footprint. We want you to feel comfortable as you engage with the scripture. Your trust is the most important part of our work."
+      ],
+      "bullets": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Bible chat save my personal name or identity?",
+      "a": "No, the Bible chat does not store your name or personal identifying details alongside your questions. The AI is designed to focus strictly on quoting the King James Bible word for word. Your identity remains separate from the scripture you explore, ensuring your spiritual questions stay entirely anonymous and private."
+    },
+    {
+      "q": "Can other users see what I type in the chat?",
+      "a": "No, your conversations are strictly between you and the app. There is no social feed, no public forum, and no way for other users to view your history or your questions. Every interaction you have within the Bible chat or your personal reflections is kept hidden from everyone else."
+    },
+    {
+      "q": "Is my reading history tracked for ads?",
+      "a": "We do not track your reading history for the purpose of showing you advertisements. Because the app has no ads, there is no need to monitor which Psalms or chapters you choose to read. Your time in the Word is your own, and we do not monetize your spiritual habits."
+    },
+    {
+      "q": "Where can I read more about data safety?",
+      "a": "You can find more information about our approach to your information on our support page. We believe in being plain and honest about how the app works. If you have further questions about how we handle your data, please visit our support section for clear, detailed answers about your privacy."
+    }
+  ],
+  "facts_heading": "Before you start your nightly practice",
+  "facts": [
+    {
+      "claim": "The paid plan costs $7.99 a month or $39.99 a year with no free trial and no ads.",
+      "source_url": "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+      "source_name": "Peace Be Still",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "The app provides a free plan that includes the whole King James Bible to read and limited daily chat messages.",
+      "source_url": "https://peacebestillapp.com/free-bible-chat/",
+      "source_name": "Peace Be Still",
+      "verified": true,
+      "checked_status": 200
+    }
+  ]
+}

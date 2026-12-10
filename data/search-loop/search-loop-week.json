@@ -2,37 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-08T22:04:38.246Z",
+  "generated_at": "2026-12-10T01:04:13.645Z",
   "state": "slow",
-  "published": 9,
+  "published": 11,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 437,
+  "ai_bot_hits": 441,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 0,
+  "held_by_cap": 1,
   "redirected": [
-    {
-      "query": "bible app for women with no ads",
-      "strengthen": "https://peacebestillapp.com/bible-app-for-women/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-02"
-    },
-    {
-      "query": "bible app for women without ads",
-      "strengthen": "https://peacebestillapp.com/zh/questions/bible-app-without-ads/",
-      "matched_by": "high token overlap (0.80 >= 0.6)",
-      "at": "2026-12-02"
-    },
-    {
-      "query": "black history in the bible verses",
-      "strengthen": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-02"
-    },
     {
       "query": "ai bible",
       "strengthen": "https://peacebestillapp.com/ai-bible/",
@@ -152,17 +134,31 @@
       "strengthen": "https://peacebestillapp.com/ai-bible/",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-12-08"
+    },
+    {
+      "query": "bedtime bible stories audio",
+      "strengthen": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
+      "matched_by": "high token overlap (0.71 >= 0.6)",
+      "at": "2026-12-09"
+    },
+    {
+      "query": "bedtime prayer for family",
+      "strengthen": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-09"
     }
   ],
   "cap": {
     "max_live_pages": 21,
-    "live": 19,
-    "room": 2,
+    "live": 21,
+    "room": 0,
     "why": "up from 19 to 21: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-10..2026-11-06: the site had no impressions before 2026-11-07)"
   },
   "notes": [
     "site config lowers the mode to slow",
-    "BUILD distinct gate: 6 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
+    "BUILD held by the cap: 21 live engine page(s), cap 21 (up from 19 to 21: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-10..2026-11-06: the site had no impressions before 2026-11-07)); 1 more page(s) today would have gone over it, those searches stay queued",
+    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
     "CHECK runs weekly in mode=slow; last ran 2026-12-06"
   ],
   "lanes": {
@@ -177,7 +173,7 @@
       "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
     },
     "striking": {
-      "pages": 17,
+      "pages": 19,
       "measured": 10,
       "top3": 0,
       "hit_rate": 0
@@ -192,9 +188,9 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "ok",
+    "read": "not read: Boss OS did not read AI answers in 2026-W49 (status not_read)",
     "week": "2026-W49",
-    "misses": 8,
+    "misses": 0,
     "strengthened": [],
     "new_candidates": [],
     "skipped": [
@@ -308,5 +304,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/48171846297"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/48445224916"
 }

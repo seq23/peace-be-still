@@ -2940,6 +2940,24 @@
   ],
   "strengthen": [
     {
+      "query": "bedtime prayer for family",
+      "page": "/zh/questions/bedtime-prayer/",
+      "url": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-09"
+    },
+    {
+      "query": "bedtime bible stories audio",
+      "page": "/questions/bible-stories-for-adults-for-sleep/",
+      "url": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.71 >= 0.6)",
+      "at": "2026-12-09"
+    },
+    {
       "query": "ai bible chat",
       "page": "/ai-bible/",
       "url": "https://peacebestillapp.com/ai-bible/",
