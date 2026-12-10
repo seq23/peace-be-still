@@ -178,9 +178,9 @@ test('the device gate runs on app changes and by hand, never on a timer', () => 
   assert.match(on, /^  workflow_dispatch:/m, 'a manual run before each store build');
   const pathsOf = (trigger: string) => {
     const block = on.split(new RegExp(`^  ${trigger}:\\n`, 'm'))[1]?.split(/^  \S/m)[0] ?? '';
-    return { block, paths: [...block.matchAll(/^\s+- '([^']+)'/gm)].map(m => m[1]) };
+    return { block, paths: [...block.matchAll(/^\s+- '([^']+)'/gm)].map(m => m[1]!) };
   };
-  const buildPaths = wf.match(/^\s+build-paths: (.+)$/m)![1].split(/\s+/);
+  const buildPaths = wf.match(/^\s+build-paths: (.+)$/m)![1]!.split(/\s+/);
   const covers = (paths: string[], p: string) => paths.includes(p) || paths.includes(`${p}/**`);
   for (const trigger of ['pull_request', 'push']) {
     const { paths } = pathsOf(trigger);
