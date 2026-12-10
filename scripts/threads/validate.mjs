@@ -19,7 +19,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { LINK, SPLIT, TAG, contentProblems, main, planRun, quotedVerses, slotsAhead, slotUtc, storeText } from './threads_loop.mjs';
+import { LINK, SPLIT, TAG, carriesSiteLink, contentProblems, main, planRun, quotedVerses, slotsAhead, slotUtc, storeText } from './threads_loop.mjs';
 
 const bank = JSON.parse(fs.readFileSync('data/threads/posts.json', 'utf8'));
 const LIVE = { app_store_url: 'https://apps.apple.com/app/id0000000000' };
@@ -49,26 +49,20 @@ for (const p of bank.posts) await check(p.id, () => {
   assert.deepEqual(contentProblems(p, storeText(p.text, LIVE), LIVE), [], 'content check (store live)');
   if (p.type === 'Chat') assert.ok(quotedVerses(p.text).length >= 1, 'a Chat with no verse');
   if (p.link) assert.ok(p.text.includes(LINK), 'no tagged link');
-  else {
-    const hasSiteHost = String(p.text).split(/\s+/).some((tok) => {
-      let start = 0;
-      let end = tok.length;
-      while (start < end && '([{"\''.includes(tok[start])) start += 1;
-      while (end > start && '.,;:!?)}\]"'.includes(tok[end - 1]) || (end > start && tok[end - 1] === "'")) end -= 1;
-      const cleaned = tok.slice(start, end);
-      if (!cleaned.includes('.')) return false;
-      try {
-        const host = new URL(cleaned.includes('://') ? cleaned : `https://${cleaned}`).hostname.toLowerCase();
-        return host === 'peacebestillapp.com' || host.endsWith('.peacebestillapp.com');
-      } catch {
-        return false;
-      }
-    });
-    assert.ok(!hasSiteHost, 'an unlinked post carries the link');
-  }
+  else assert.ok(!carriesSiteLink(p.text), 'an unlinked post carries the link');
   if (!p.approved) assert.ok(!SENSITIVE.test(p.text), `sensitive subject: ${p.text.match(SENSITIVE)?.[0]}`);
   if (p.lang === 'es') assert.match(p.text, /^Yo: [\s\S]*\nMi Refugio: /, 'Spanish chat format');
   if (p.series === 'Young Faith') assert.ok(p.text.includes('No chat under 13.'), 'Young Faith without the age line');
+});
+await check('the unlinked-post link check sees the site however it is written, and only the site', () => {
+  for (const t of ['请访问peacebestillapp.com', 'link:peacebestillapp.com', 'peacebestillapp.com에서 만나요', 'Go to PeaceBeStillApp.COM.',
+    'https://www.peacebestillapp.com/es?x=1', '(peacebestillapp.com)', 'peacebestillapp。com', 'es.peacebestillapp.com', LINK]) {
+    assert.ok(carriesSiteLink(t), `missed: ${t}`);
+  }
+  for (const t of ['notpeacebestillapp.com', 'my-peacebestillapp.com', 'peacebestillapp.company', 'peacebestillapp.com.evil.example',
+    'Follow @peacebestillapp', 'Peace Be Still app', '']) {
+    assert.ok(!carriesSiteLink(t), `caught a lookalike: ${t}`);
+  }
 });
 const chat = bank.posts.find((p) => p.type === 'Chat' && p.lang === 'en');
 const es = bank.posts.find((p) => p.lang === 'es');

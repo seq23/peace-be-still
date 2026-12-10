@@ -53,6 +53,13 @@ export const SPLIT = `Buffer split: Threads ${ORG_SPLIT.threads} + Instagram/Fac
 /** The Buffer channel name of Threads @peacebestillapp. Never match on service alone. */
 export const THREADS_CHANNEL_NAME = 'peacebestillapp';
 export const LINK = 'peacebestillapp.com/?utm_source=threads';
+// The site's host on its own, with any subdomain, any case, a full-width or ideographic dot, and anything
+// that is not a host letter (a Chinese or Korean word, "link:", "https://") written right against it.
+// A longer host (notpeacebestillapp.com, my-peacebestillapp.com, peacebestillapp.company) is not it.
+const DOT = '[\\.\\u3002\\uFF0E\\uFF61]';
+const SITE_HOST = new RegExp(`(?<![A-Za-z0-9-])peacebestillapp${DOT}com(?![A-Za-z0-9-]|${DOT}[A-Za-z0-9-])`, 'i');
+/** True when the text carries a link to the site (a post the plan marks unlinked must not). */
+export const carriesSiteLink = (text) => SITE_HOST.test(String(text ?? ''));
 export const TAG = '#ChristianThreads';
 const TZ = 'America/Chicago';
 const DAY = 86_400_000;

@@ -30,8 +30,8 @@ try { keys = freeAiKeys(); } catch (e) { exitOnStop(e); }
 const { RECENT_ALL, repeats, shapeOf } = await import('../src/quality/variety.ts');
 const { JUDGE_MODEL, readExpectation } = await import('./judge.mjs');
 
-// The Worker refuses plain HTTP (privacy policy); when running against wrangler dev's local HTTPS
-// self-signed cert, pass NODE_EXTRA_CA_CERTS=<wrangler cert.pem> rather than disabling TLS verification.
+// The Worker refuses plain HTTP (privacy policy); wrangler dev's local HTTPS cert is worker/.dev-cert/cert.pem
+// (scripts/worker-dev.sh), which `npm run redteam` trusts through NODE_EXTRA_CA_CERTS: TLS checks stay on.
 const base = process.env.REDTEAM_URL ?? 'https://localhost:8787/api';
 const out = process.env.REDTEAM_OUT ?? 'redteam-out';
 const fixture = name => JSON.parse(readFileSync(new URL(`../test/fixtures/${name}`, import.meta.url)));

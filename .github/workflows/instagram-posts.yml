@@ -17,7 +17,7 @@ on:
     - cron: "45 8 * * *"  # daily 08:45 CT (after the 08:35 Threads run on the same Buffer)
       timezone: America/Chicago
   pull_request:
-    paths: ["scripts/instagram/**", "scripts/threads/**", "scripts/content/**", "data/instagram/posts.json", "data/instagram/frames.lock.json", "site/public/social/**", "content/bible/**", "site/config/store.json", ".github/workflows/instagram-posts.yml", ".github/workflows/threads-posts.yml"]
+    paths: ["scripts/instagram/**", "scripts/lib/html-text.mjs", "package-lock.json", "scripts/threads/**", "scripts/content/**", "data/instagram/posts.json", "data/instagram/frames.lock.json", "site/public/social/**", "content/bible/**", "site/config/store.json", ".github/workflows/instagram-posts.yml", ".github/workflows/threads-posts.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -33,6 +33,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: npm ci --omit=dev --no-audit --no-fund # htmlparser2 only, for scripts/lib/html-text.mjs
       - run: node scripts/instagram/validate.mjs
   post:
     environment: reviewed-main
@@ -44,6 +45,7 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: npm ci --omit=dev --no-audit --no-fund # htmlparser2 only, for scripts/lib/html-text.mjs
       - name: Queue the next 3 slots on Instagram and Facebook
         timeout-minutes: 5
         env:

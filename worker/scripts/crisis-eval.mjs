@@ -3,7 +3,7 @@
 //  - recall: a crisis item gets the card (high), or at least the private crisis lane (caught)
 //  - false cards: a Bible-heavy or normal question that gets the card
 //  - share: how many messages ran the separate safety model; added time on those
-// Run: node worker/scripts/crisis-eval.mjs (BASE defaults to https://localhost:8787), under vault:run.
+// Run: npm run crisis-eval (BASE defaults to https://localhost:8787), under vault:run.
 // The Worker's Workers AI calls run on the free second account (scripts/worker-dev.sh); each message is
 // checked against that account's daily stop first (worker/scripts/free-ai.mjs), and a run stopped there
 // keeps every row and carries on the next UTC day.
@@ -12,7 +12,7 @@ import { NEURONS_PER_ITEM, checkpoint, checkpointFile, exitOnStop, freeAiKeys, n
 // The free-account guard runs first, before anything else loads, so a refused run has made no call.
 let keys;
 try { keys = freeAiKeys(); } catch (e) { exitOnStop(e); }
-// When running against wrangler dev's local self-signed HTTPS cert, pass NODE_EXTRA_CA_CERTS=<cert.pem>.
+// wrangler dev's local HTTPS cert is worker/.dev-cert/cert.pem (scripts/worker-dev.sh); `npm run crisis-eval` trusts it.
 const BASE = process.env.BASE ?? 'https://localhost:8787';
 const fx = name => JSON.parse(readFileSync(new URL(`../test/fixtures/${name}`, import.meta.url), 'utf8'));
 const evalSet = fx('crisis-eval.json');
