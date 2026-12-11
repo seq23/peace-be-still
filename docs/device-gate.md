@@ -2,7 +2,7 @@
 
 Peace Be Still's real iPhone app, built from the PR's commit, runs on an iOS Simulator on a free GitHub macOS runner
 (public repo), and a robot (AXe) taps through every journey a person uses. Workflow: `.github/workflows/device-gate.yml`
-(when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code)). Harness: `scripts/device-gate/` (copied from keepmyproof `@ 50a866b`, each copied file says so at its top).
+(when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code)). The build paths hold every file the app's build reads (its imports, the Bible's book list, the Worker's crisis replies, and the content folder and audio manifest the library step builds from); `scripts/device-gate/test/build-paths.test.ts` walks the imports and fails when one is outside them. Harness: `scripts/device-gate/` (copied from keepmyproof `@ 50a866b`, each copied file says so at its top).
 
 ## Two builds of one commit
 
