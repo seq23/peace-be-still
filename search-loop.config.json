@@ -200,7 +200,7 @@
       "height": 630
     },
     "header_html": "<a class=\"skip\" href=\"#main\">Skip to the page</a><header class=\"wrap site-head\"><a class=\"brand\" href=\"/\" aria-label=\"Peace Be Still, home\"><picture><source srcset=\"/brand/pbs-wordmark-dark.svg\" media=\"(prefers-color-scheme: dark)\"><img src=\"/brand/pbs-wordmark-light.svg\" alt=\"Peace Be Still\" width=\"225\" height=\"36\"></picture></a><a class=\"lang\" href=\"/es/\" hreflang=\"es\" lang=\"es\">Español ›</a></header>",
-    "footer_html": "<footer class=\"site-foot\"><div class=\"wrap\"><span>Peace Be Still · a Spry Labs app</span><nav aria-label=\"Footer\"><a href=\"/questions/\">Questions</a><a href=\"/about\">About</a><a href=\"/privacy\">Privacy</a><a href=\"/terms\">Terms</a><a href=\"/es/\" hreflang=\"es\" lang=\"es\">Español</a></nav></div></footer>"
+    "footer_html": "<footer class=\"site-foot\"><div class=\"wrap\"><span>Peace Be Still · a Spry Labs app</span><nav aria-label=\"Footer\"><a href=\"/questions/\">Questions</a><a href=\"/about\">About</a><a href=\"/privacy\">Privacy</a><a href=\"/terms\">Terms</a><a href=\"/es/\" hreflang=\"es\" lang=\"es\">Español</a></nav><p class=\"care\">Chat answers are AI, not a pastor, therapist or doctor. In a crisis in the US, call or text 988.</p></div></footer>"
   },
   "related": {
     "max_pages_per_new_page": 0,

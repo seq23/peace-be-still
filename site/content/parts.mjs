@@ -314,6 +314,21 @@ export function updatedText(updated, lang) {
 // updated: the page's own updated date (default: the static pages' 18 Nov 2026).
 // door "mindset": the two faith landing links are left out; door "faith": the Mindset hub link is left
 // out (the doors never link each other). Every other page links the Mindset hub.
+// Legal safety text (disclose-sweep, 11 Dec 2026, Constance): every page's footer says chat is AI and not a professional,
+// with the US crisis line. The Mindset door never names a pastor. Pinned word for word in site/test/footer-care.test.mjs.
+export const CARE_LINE = {
+  en: { faith: "Chat answers are AI, not a pastor, therapist or doctor. In a crisis in the US, call or text 988.", mindset: "Chat answers are AI, not a therapist or doctor. In a crisis in the US, call or text 988." },
+  es: { faith: "Las respuestas del chat son de IA, no de un pastor, terapeuta o médico. En una crisis en EE. UU., llama o escribe al 988.", mindset: "Las respuestas del chat son de IA, no de un terapeuta o médico. En una crisis en EE. UU., llama o escribe al 988." },
+  ko: { faith: "채팅 답은 AI가 써요. 목사님이나 치료사, 의사가 아니에요. 미국에서 위기 상황이면 988에 전화하거나 문자하세요.", mindset: "채팅 답은 AI가 써요. 치료사나 의사가 아니에요. 미국에서 위기 상황이면 988에 전화하거나 문자하세요." },
+  "zh-Hans": { faith: "聊天回答由 AI 撰写，不是牧师、心理治疗师或医生。在美国如遇危机，请拨打或发短信至 988。", mindset: "聊天回答由 AI 撰写，不是心理治疗师或医生。在美国如遇危机，请拨打或发短信至 988。" },
+  "zh-Hant": { faith: "聊天回答由 AI 撰寫，不是牧師、心理治療師或醫生。在美國如遇危機，請撥打或發簡訊至 988。", mindset: "聊天回答由 AI 撰寫，不是心理治療師或醫生。在美國如遇危機，請撥打或發簡訊至 988。" },
+};
+export function careLineHtml(lang, door = "neutral") {
+  const set = CARE_LINE[lang] || CARE_LINE.en;
+  return `    <p class="care">${set[door === "mindset" ? "mindset" : "faith"]}</p>
+`;
+}
+
 export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral") {
   const loc = LOCAL[lang];
   if (loc) return `<footer class="site-foot">
@@ -324,7 +339,7 @@ ${door === "mindset" || !loc.home ? "" : `      <a href="${loc.home}">${loc.home
 `}${loc.legal.map(([h, n]) => `      <a href="${h}" hreflang="en">${n}</a>`).join("\n")}
       <a href="/" hreflang="en" lang="en">English</a>
     </nav>
-  </div>
+${careLineHtml(lang, door)}  </div>
 </footer>`;
   const es = lang === "es";
   const upd = es ? ` · Actualizado el ${updatedText(updated, "es")}` : ` · Updated ${updatedText(updated, "en")}`;
@@ -344,7 +359,7 @@ ${door === "mindset" ? "" : `      <a href="/ko/" hreflang="ko" lang="ko">한국
       <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
 `}      <a href="/" hreflang="en" lang="en">English</a>
     </nav>
-  </div>
+${careLineHtml(lang, door)}  </div>
 </footer>`
     : `<footer class="site-foot">
   <div class="wrap">
@@ -362,6 +377,6 @@ ${door === "mindset" ? "" : `      <a href="/prayer-points/">Prayer points &amp;
       <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文 · 睡前祷告</a>
 `}      <a href="/es/" hreflang="es" lang="es">Español</a>
     </nav>
-  </div>
+${careLineHtml(lang, door)}  </div>
 </footer>`;
 }
