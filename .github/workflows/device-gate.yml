@@ -22,12 +22,22 @@ on:
   pull_request:
     paths:
       - 'app/**'
+      - 'content/**'
+      - 'audio/manifest.jsonl'
+      - 'worker/src/replies.ko.json'
+      - 'worker/src/replies.zh-Hans.json'
+      - 'worker/src/replies.zh-Hant.json'
       - 'scripts/device-gate/**'
       - '.github/workflows/device-gate.yml'
   push:
     branches: [main, 'device-gate/mutate**']
     paths:
       - 'app/**'
+      - 'content/**'
+      - 'audio/manifest.jsonl'
+      - 'worker/src/replies.ko.json'
+      - 'worker/src/replies.zh-Hans.json'
+      - 'worker/src/replies.zh-Hant.json'
       - 'scripts/device-gate/**'
       - '.github/workflows/device-gate.yml'
 permissions:
@@ -43,7 +53,7 @@ jobs:
       app-name: PeaceBeStill
       app-dir: app
       gate-dir: ../scripts/device-gate
-      build-paths: app
+      build-paths: app content audio/manifest.jsonl worker/src/replies.ko.json worker/src/replies.zh-Hans.json worker/src/replies.zh-Hant.json
       before-prebuild: npm run -s library
       before-build: |
         WS=$(ls -d ios/*.xcworkspace 2>/dev/null | head -1); NAME=$(basename "$WS" .xcworkspace)
