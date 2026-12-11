@@ -2,49 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-10T01:04:13.645Z",
+  "generated_at": "2026-12-11T03:46:19.906Z",
   "state": "slow",
   "published": 11,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 441,
+  "ai_bot_hits": 198,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 1,
+  "held_by_cap": 4,
   "redirected": [
-    {
-      "query": "ai bible",
-      "strengthen": "https://peacebestillapp.com/ai-bible/",
-      "matched_by": "same wording",
-      "at": "2026-12-03"
-    },
-    {
-      "query": "ai bible verse",
-      "strengthen": "https://peacebestillapp.com/ai-bible-verse/",
-      "matched_by": "same wording",
-      "at": "2026-12-03"
-    },
-    {
-      "query": "ai bible app",
-      "strengthen": "https://peacebestillapp.com/ai-bible/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-03"
-    },
-    {
-      "query": "sleep bible stories",
-      "strengthen": "https://peacebestillapp.com/questions/bible-stories-for-sleep/",
-      "matched_by": "same 3 intent words plus modifiers",
-      "at": "2026-12-03"
-    },
-    {
-      "query": "bible chat app",
-      "strengthen": "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-03"
-    },
     {
       "query": "christian ai",
       "strengthen": "https://peacebestillapp.com/christian-ai/",
@@ -157,8 +127,7 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD held by the cap: 21 live engine page(s), cap 21 (up from 19 to 21: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-10..2026-11-06: the site had no impressions before 2026-11-07)); 1 more page(s) today would have gone over it, those searches stay queued",
-    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD held by the cap: 21 live engine page(s), cap 21 (up from 19 to 21: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-10..2026-11-06: the site had no impressions before 2026-11-07)); 3 more page(s) today would have gone over it, those searches stay queued",
     "CHECK runs weekly in mode=slow; last ran 2026-12-06"
   ],
   "lanes": {
@@ -228,7 +197,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 1
+    "could_not_tell": 2
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -304,5 +273,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/48445224916"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/48708254630"
 }

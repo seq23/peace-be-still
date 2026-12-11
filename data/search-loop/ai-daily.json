@@ -292,6 +292,21 @@
           "GPTBot (OpenAI training)": 1
         }
       }
+    },
+    "2026-12-10": {
+      "ai_visitors": {
+        "total": 0,
+        "by_engine": {},
+        "by_path": {},
+        "source": "web-analytics"
+      },
+      "ai_bot_hits": {
+        "total": 9,
+        "by_bot": {
+          "OAI-SearchBot (ChatGPT search)": 8,
+          "GPTBot (OpenAI training)": 1
+        }
+      }
     }
   }
 }
