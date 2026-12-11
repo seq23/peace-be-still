@@ -22,7 +22,7 @@ Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas
 
 Las Escrituras se citan palabra por palabra de la Reina-Valera 1909; en inglés, de la King James; en coreano, de la 개역한글 (1961); y en chino, de la Versión de la Unión China de 1919. Las pantallas y el chat también están en coreano y en chino; el audio susurrado y las historias están en español y en inglés.
 
-Las respuestas del chat las escribe una IA y van marcadas como IA; lo que escribes va a proveedores gratuitos de IA que pueden aprender de ello.
+Las respuestas del chat las escribe una IA y van marcadas como IA; lo que escribes va a proveedores gratuitos de IA que pueden aprender de ello. No es un pastor, terapeuta ni médico. En una crisis en EE. UU., llama o escribe al 988.
 
 Sin prueba gratuita. Un plan de pago se renueva cada mes o cada año hasta que lo canceles. Los precios y las condiciones de renovación aparecen antes de comprar. Cancela cuando quieras en Ajustes (o Configuración) del iPhone: toca tu nombre y luego Suscripciones.
 

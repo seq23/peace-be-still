@@ -138,6 +138,7 @@ section{padding-top:56px;padding-bottom:56px}
 .site-foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
 .site-foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}
 .site-foot nav a{min-height:44px;display:inline-flex;align-items:center}
+.site-foot .care{flex-basis:100%;margin:0;font-size:14px;line-height:1.5}
 
 /* plain pages (privacy, terms) */
 .doc{max-width:42em;padding-top:24px;padding-bottom:56px;display:flex;flex-direction:column;gap:18px}

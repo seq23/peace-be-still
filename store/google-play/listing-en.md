@@ -35,6 +35,7 @@ Scripture is quoted word for word from the King James Version; in Spanish from t
 TRANSPARENCY & SUBSCRIPTIONS
 • Chat answers are written by AI and marked AI; free chat and messages beyond your 50 daily private messages go to free AI providers that may learn from it.
 • Peace Be Still is for spiritual reflection and rest, not medical or mental health treatment.
+• Chat is AI, not a pastor, therapist or doctor. In a crisis in the US, call or text 988.
 • No trial. Paid plans renew monthly or yearly until canceled. Prices and renewal terms appear before purchase. Cancel any time in Google Play Subscriptions.
 
 Terms: https://peacebestillapp.com/terms · Privacy: https://peacebestillapp.com/privacy
