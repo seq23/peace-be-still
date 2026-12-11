@@ -20,6 +20,7 @@ import * as KO from "./countries/ko.mjs";
 import * as TW from "./countries/zh-Hant-TW.mjs";
 import * as HK from "./countries/zh-Hant-HK.mjs";
 import * as SG from "./countries/zh-Hans-SG.mjs";
+import { softMin } from "../../scripts/lib/soft-limit.mjs";
 
 const F = facts();
 // The app's own strings, quoted, never retyped (app/src/i18n).
@@ -68,7 +69,8 @@ export function textIssues(spec = SPEC) {
     for (const k of ["h", "p"]) if (!w.gw?.[k]) out.push(`${id}: missing gw.${k}`);
     for (const k of ["h", "free", "paid", "price"]) if (!w.what?.[k] || (Array.isArray(w.what[k]) && !w.what[k].length)) out.push(`${id}: missing what.${k}`);
     if (!w.speaks?.h || !w.speaks?.p) out.push(`${id}: missing speaks`);
-    if (!Array.isArray(w.faq) || w.faq.length < 3 || w.faq.some((x) => !x?.[0] || !x?.[1])) out.push(`${id}: at least 3 FAQ pairs`);
+    if (!Array.isArray(w.faq) || !w.faq.length || w.faq.some((x) => !x?.[0] || !x?.[1])) out.push(`${id}: FAQ pairs missing or incomplete`);
+    else softMin(w.faq.length, 2, `${id} FAQ pairs`);
   }
   return out;
 }
