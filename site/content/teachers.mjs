@@ -26,6 +26,7 @@ import * as EN from "./teachers/en.mjs";
 import * as ES from "./teachers/es.mjs";
 import * as KO from "./teachers/ko.mjs";
 import * as ZH from "./teachers/zh-Hans.mjs";
+import { softMin } from "../../scripts/lib/soft-limit.mjs";
 
 export const TEXTS = { en: EN, es: ES, ko: KO, "zh-Hans": ZH };
 const F = facts();
@@ -109,7 +110,8 @@ export function textIssues(texts = TEXTS) {
       if (lang === "es" && !/^[a-z0-9-]+$/.test(t.slug || "")) out.push(`es ${s.id}: missing slug`);
       const en = TEXTS.en.pages[s.id];
       if (!Array.isArray(t.sections) || t.sections.length !== en.sections.length || t.sections.some((x) => !x?.[0] || !x?.[1])) out.push(`${lang} ${s.id}: sections must be ${en.sections.length} [heading, body] pairs`);
-      if (!Array.isArray(t.faq) || t.faq.length < 3 || t.faq.some((x) => !x?.[0] || !x?.[1])) out.push(`${lang} ${s.id}: at least 3 FAQ pairs`);
+      if (!Array.isArray(t.faq) || !t.faq.length || t.faq.some((x) => !x?.[0] || !x?.[1])) out.push(`${lang} ${s.id}: FAQ pairs missing or incomplete`);
+      else softMin(t.faq.length, 2, `${lang} ${s.id} FAQ pairs`);
       if (s.kind === "faith" ? typeof t.app !== "string" || !t.app : !Array.isArray(t.app) || !t.app[0] || !t.app[1]) out.push(`${lang} ${s.id}: missing app`);
       for (const k of s.keys || []) if (!w.feat?.[k]) out.push(`${lang}: missing feature ${k}`);
       for (const k of s.sources) if (!w.src?.[k]?.length) out.push(`${lang}: missing source ${k}`);

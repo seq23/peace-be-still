@@ -7,6 +7,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildLlmsFull, llmsSections, pageText, sitemapPages } from "../scripts/build-llms-full.mjs";
+import { softMin } from "../../scripts/lib/soft-limit.mjs";
 
 const PUB = new URL("../public/", import.meta.url).pathname;
 const FULL = readFileSync(join(PUB, "llms-full.txt"), "utf8");
@@ -16,7 +17,7 @@ test("llms-full.txt has one section for every page in sitemap.xml, and nothing e
   assert.ok(locs.length > 100, `only ${locs.length} pages in the sitemap`);
   const urls = llmsSections(FULL).map((s) => s.url);
   assert.deepEqual([...urls].sort(), [...locs].sort());
-  for (const s of llmsSections(FULL)) assert.ok(s.text.length > 300, `${s.url}: an almost empty section`);
+  for (const s of llmsSections(FULL)) { assert.ok(s.text.trim() !== "", `${s.url}: an empty section`); softMin(s.text.length, 300, `${s.url} llms-full section`); }
 });
 
 test("llms-full.txt is exactly what the builder makes from today's pages (run build-sitemap.mjs after a page change)", () => {

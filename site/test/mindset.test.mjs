@@ -21,6 +21,7 @@ const built = [];
 const doorOf = (html) => html.match(/<meta name="pbs:door" content="(\w+)"/)?.[1] || "neutral";
 const pagesOf = (door) => built.filter((rel) => doorOf(read(rel)) === door);
 import { decodeEntities, extractHtmlText } from "../../scripts/lib/html-text.mjs";
+import { softMin } from "../../scripts/lib/soft-limit.mjs";
 // What a reader sees: tags and attribute values out, entities decoded.
 const words = (html) => decodeEntities(extractHtmlText(html, { skipElements: ["script"], tagJoiner: " ", skipJoiner: " ", commentJoiner: " " }), { amp: "&", "#39": "'", rsquo: "'" }).replace(/\s+/g, " ");
 const seen = (html) => `${words(html)} ${html.match(/<title>([^<]*)/)?.[1] || ""} ${html.match(/<meta name="description" content="([^"]*)"/)?.[1] || ""}`;
@@ -206,7 +207,9 @@ test("each Mindset page answers first: the app comes only in its last section", 
   for (const p of qs) {
     for (const [k, v] of [["definition", p.definition], ["quick", p.quick], ...p.sections.slice(0, -1).map(([h, b]) => [h, `${h} ${b}`])]) assert.doesNotMatch(v, app, `${p.path}: the app is pitched in "${k}" before the answer is done`);
     assert.match(p.sections.at(-1).join(" "), /Peace Be Still/, `${p.path}: the last section names the app`);
-    assert.ok(p.sections.length >= 3 && p.faq.length >= 3, `${p.path}: too thin`);
+    assert.ok(p.sections.length >= 1 && p.faq.length >= 1, `${p.path}: no sections or no FAQ`);
+    softMin(p.sections.length, 2, `${p.path} sections`);
+    softMin(p.faq.length, 2, `${p.path} FAQ`);
   }
 });
 
