@@ -2,7 +2,7 @@
 // Loads bible_runs (migration 0010): every 7-word run of every verse of the app's own Bible files
 // (app/src/bible/data/{kjv,rv1909}.db, the same source as scripts/worker-bible-load.mjs), hashed by the lane's own
 // runHash, so Made for you can refuse Scripture written word for word into a script (madeForYou.ts verbatimScripture).
-// scripts/worker-deploy.sh runs it after the verse load on every deploy; it rebuilds
+// scripts/deploy/release.mjs runs it after the verse load on every deploy (staging, then production); it rebuilds
 // only when the Bible version or the row count is off. Usage: node worker/scripts/made-for-you-bible-runs.mjs --local | --remote
 import { DatabaseSync } from 'node:sqlite';
 import { execFileSync } from 'node:child_process';
@@ -12,10 +12,12 @@ import { join } from 'node:path';
 import { build } from '../../app/node_modules/esbuild/lib/main.js';
 
 const where = process.argv.includes('--remote') ? '--remote' : process.argv.includes('--local') ? '--local' : null;
-if (!where) { console.error('usage: made-for-you-bible-runs.mjs --local | --remote'); process.exit(2); }
+if (!where) { console.error('usage: made-for-you-bible-runs.mjs --local | --remote [--staging]'); process.exit(2); }
 const bundle = await build({ entryPoints: ['worker/src/madeForYou.ts'], bundle: true, format: 'esm', platform: 'node', write: false, logLevel: 'error' });
 const { bibleRunRows } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
-const wrangler = (...args) => execFileSync('npx', ['--prefix', 'worker', 'wrangler', 'd1', 'execute', 'peace-be-still-chat', '--config', 'worker/wrangler.jsonc', where, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+// --staging: the staging copy's own D1 (wrangler.jsonc env.staging, docs/STAGING.md); production otherwise.
+const database = process.argv.includes('--staging') ? ['peace-be-still-chat-staging', '--env', 'staging'] : ['peace-be-still-chat'];
+const wrangler = (...args) => execFileSync('npx', ['--prefix', 'worker', 'wrangler', 'd1', 'execute', ...database, '--config', 'worker/wrangler.jsonc', where, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
 const q = s => `'${String(s).replace(/'/g, "''")}'`;
 const one = sql => JSON.parse(wrangler('--json', '--command', sql))[0]?.results?.[0];
 let total = 0;

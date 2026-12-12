@@ -287,6 +287,8 @@ export default {
     const out = new Response(res.body, res);
     for (const [k, v] of Object.entries(HEADERS)) out.headers.set(k, v);
     if (new URL(request.url).pathname.startsWith("/fonts/")) out.headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    // The staging copy (wrangler.jsonc env.staging, workers.dev only) is never indexed beside the real site.
+    if (env?.APP_ENV === "staging") out.headers.set("X-Robots-Tag", "noindex, nofollow");
     return out;
   },
 };

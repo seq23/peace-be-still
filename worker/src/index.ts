@@ -17,6 +17,7 @@ import { aboutScripture, CRISIS_THINKING_HEADROOM, confirmRisk, crisisLevel, cri
 import { centralDay, pacificDay, utcDay } from './day';
 import { paidStatus, recheckMemory, type Paid } from './entitlement';
 import { reviewOpen, reviewStatus, reviewUnlock } from './review';
+import { stagingLiveKeys } from './staging.mjs';
 import { storyArt } from './storyart';
 import { storyShorts } from './storyshorts';
 import { appleDeviceCheck, countFirstMessage, decideFirst, endFirst, firstActive, firstRow, type DeviceBit } from './firstprivate';
@@ -958,6 +959,12 @@ export function createApp(deps: Deps = realDeps) {
   return {
     async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
       const { pathname, protocol } = new URL(request.url);
+      // The staging copy (wrangler.jsonc env.staging) answers nothing while a production or paid key, or the
+      // billed Workers AI binding, is on it (staging.mjs); production has no APP_ENV and never reaches this.
+      if (env.APP_ENV === 'staging') {
+        const live = stagingLiveKeys(env as unknown as Record<string, unknown>);
+        if (live.length) { logCode('STAGING_LIVE_KEY', { names: live.join(',') }); return json({ error: 'STAGING_LIVE_KEY', names: live }, 503); }
+      }
       // Privacy policy: "Everything between the app and our service travels over HTTPS."
       if (protocol !== 'https:') return json({ error: 'HTTPS_REQUIRED' }, 403);
       const country = (request.cf as { country?: string } | undefined)?.country;

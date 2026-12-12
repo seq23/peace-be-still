@@ -1,6 +1,8 @@
 // Secrets are not in wrangler.jsonc (they are put with `wrangler secret put`), so `wrangler types`
 // cannot see them. They are declared here as optional: a missing one is a named stop in code.
 type Secrets = {
+  // "staging" only on the staging copy (wrangler.jsonc env.staging vars); production has none (staging.mjs).
+  APP_ENV?: string;
   CHAT_TOKEN_SECRET?: string;
   CHAT_TOKEN_SECRET_PREVIOUS?: string;
   IP_HASH_SECRET?: string;

@@ -1,0 +1,51 @@
+name: Chat Worker release (staging, then production)
+# The ONLY deployer of the chat Worker (docs/STAGING.md; scripts/worker-secrets.sh puts secrets, never deploys).
+# On main only: the Worker's typecheck and tests, then scripts/deploy/release.mjs: staging D1 migrations and
+# Bible rows, the staging copy (workers.dev), the TEST smoke, and only when all of that is green the same
+# commit to production, with a read-only live check. Any failure is a named stop before production.
+# The Cloudflare token lives only in the reviewed-main environment's secrets (CF_RELEASE_API_TOKEN,
+# CF_RELEASE_ACCOUNT_ID, set from the vault by name); it is never put in a Worker variable or secret.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - "app/src/**" # the Worker imports the chat contract, Bible and gates from app/src
+      - "scripts/worker-bible-load.mjs"
+      - "scripts/deploy/**"
+      - ".github/actions/unlock/**"
+      - ".github/workflows/chat-release.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: chat-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    environment: reviewed-main
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # The prompts and crisis lists are git-crypt ciphertext in git; the release refuses to deploy them locked.
+      - uses: ./.github/actions/unlock
+        with: { key: "${{ secrets.PBS_GIT_CRYPT_KEY }}" }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            worker/package-lock.json
+            app/package-lock.json
+      - run: npm ci --prefix worker --no-audit --no-fund
+      - run: npm ci --prefix app --no-audit --no-fund --ignore-scripts
+      - name: Worker typecheck and tests, before anything deploys
+        working-directory: worker
+        run: npm run typecheck && npm test
+      - name: Staging, TEST smoke, then production
+        run: node scripts/deploy/release.mjs chat --production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_RELEASE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_RELEASE_ACCOUNT_ID }}
