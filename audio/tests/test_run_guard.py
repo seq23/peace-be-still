@@ -41,7 +41,7 @@ INSTALL = pathlib.Path(__file__).resolve().parents[1] / "launchd" / "install.sh"
 
 @unittest.skipUnless(os.path.exists("/bin/zsh") and shutil.which("git"), "install.sh is a Mac zsh script")
 class Install(unittest.TestCase):
-    def run_install(self, td, held=False, reload=True, fail=""):
+    def run_install(self, td, held=False, reload=True, fail="", central=True):
         home = pathlib.Path(td) / "home"
         (home / "Library" / "LaunchAgents").mkdir(parents=True, exist_ok=True)
         runner = pathlib.Path(td) / "runner"
@@ -54,7 +54,12 @@ class Install(unittest.TestCase):
         fake = pathlib.Path(td) / "launchd-reload"
         fake.write_text(f'#!/bin/bash\necho "$*" >> {calls}\n[ -n "{fail}" ] && [[ "$1" == *{fail or "@none@"}* ]] && exit 1\nexit 0\n')
         fake.chmod(0o755)
-        env = {**os.environ, "HOME": str(home), "PBS_RUNNER": str(runner),
+        boss = pathlib.Path(td) / "boss"
+        if central:
+            (boss / "scripts" / "ops").mkdir(parents=True, exist_ok=True)
+            (boss / "scripts" / "ops" / "plist-central.mjs").write_text(
+                f'import fs from "node:fs"; fs.appendFileSync({str(calls)!r}, "guard " + process.argv[2] + "\\n");\n')
+        env = {**os.environ, "HOME": str(home), "PBS_RUNNER": str(runner), "BOSS_RUNTIME": str(boss),
                "LAUNCHD_RELOAD": str(fake if reload else pathlib.Path(td) / "missing")}
         r = subprocess.run(["/bin/zsh", str(INSTALL)], env=env, capture_output=True, text=True, timeout=60)
         return r, (calls.read_text() if calls.exists() else ""), home
@@ -80,6 +85,24 @@ class Install(unittest.TestCase):
             r, calls, home = self.run_install(td, reload=False)
             self.assertEqual(r.returncode, 4)
             self.assertIn("NO_LAUNCHD_RELOAD", r.stderr)
+            self.assertEqual(list((home / "Library" / "LaunchAgents").iterdir()), [])
+
+    def test_every_job_is_guarded_before_it_is_loaded(self):
+        # 12 Dec 2026: pbs-fill-pace ran outside mac-window because this installer skipped plist-central.
+        with tempfile.TemporaryDirectory() as td:
+            r, calls, home = self.run_install(td)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            lines = calls.splitlines()
+            for job in ("com.seq.pbs-library-fill", "com.seq.pbs-made-for-you", "com.seq.pbs-fill-pace"):
+                g = next(i for i, l in enumerate(lines) if l.startswith("guard ") and l.endswith(job + ".plist"))
+                loaded = next(i for i, l in enumerate(lines) if not l.startswith("guard ") and l.endswith(job + ".plist"))
+                self.assertLess(g, loaded, calls)
+
+    def test_no_plist_central_is_a_named_stop_and_nothing_is_written(self):
+        with tempfile.TemporaryDirectory() as td:
+            r, calls, home = self.run_install(td, central=False)
+            self.assertEqual(r.returncode, 4)
+            self.assertIn("NO_PLIST_CENTRAL", r.stderr)
             self.assertEqual(list((home / "Library" / "LaunchAgents").iterdir()), [])
 
     def test_a_failed_reload_exits_1(self):
