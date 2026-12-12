@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-11T03:46:19.906Z",
+  "generated_at": "2026-12-12T03:40:01.637Z",
   "state": "slow",
   "published": 11,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 198,
+  "ai_bot_hits": 668,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 4,
+  "held_by_cap": 7,
   "redirected": [
     {
       "query": "christian ai",
@@ -197,7 +197,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 2
+    "could_not_tell": 3
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -273,5 +273,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/48708254630"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/48926367261"
 }
