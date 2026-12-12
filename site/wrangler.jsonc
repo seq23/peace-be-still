@@ -22,5 +22,25 @@
     { "name": "WAITLIST_RL", "namespace_id": "1101", "simple": { "limit": 5, "period": 60 } },
     { "name": "VISIT_RL", "namespace_id": "4127", "simple": { "limit": 20, "period": 60 } }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // STAGING (docs/STAGING.md): every site release deploys here first and runs the TEST smoke before
+  // production (scripts/deploy/release.mjs, run by .github/workflows/site.yml). Nothing above is changed by it.
+  // workers.dev only (no custom domain), its own D1, its own rate-limit counters; APP_ENV makes every
+  // answer noindex (src/app.js), so the copy is never indexed beside peacebestillapp.com.
+  "env": {
+    "staging": {
+      "name": "peace-be-still-site-staging",
+      "workers_dev": true,
+      "preview_urls": false,
+      "routes": [],
+      "d1_databases": [
+        { "binding": "DB", "database_name": "peace-be-still-staging", "database_id": "ae88b20e-68cf-467a-87b6-f4a801523769", "migrations_dir": "migrations" }
+      ],
+      "ratelimits": [
+        { "name": "WAITLIST_RL", "namespace_id": "1201", "simple": { "limit": 5, "period": 60 } },
+        { "name": "VISIT_RL", "namespace_id": "4227", "simple": { "limit": 20, "period": 60 } }
+      ],
+      "vars": { "APP_ENV": "staging" }
+    }
+  }
 }

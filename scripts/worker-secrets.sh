@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# The ONLY way the chat Worker is deployed (never a bare `wrangler deploy`). Claude runs it after land,
-# under the Boss OS vault: cd ~/GitHub/boss-os && npm run -s vault:run -- bash <repo>/scripts/worker-deploy.sh
-# Order: config check -> secrets check -> DeviceCheck key check and sync -> D1 migrations -> Bible rows -> deploy.
+# Puts the PRODUCTION chat Worker's secrets from the Boss OS vault (it never deploys: docs/STAGING.md).
+#   cd ~/GitHub/boss-os && npm run -s vault:run -- bash <repo>/scripts/worker-secrets.sh
+# Run it when a key is new or rotated. Deploys go only through .github/workflows/chat-release.yml (staging,
+# TEST smoke, then production; it refuses to deploy while CHAT_TOKEN_SECRET, IP_HASH_SECRET or
+# PBS_FREE_GEMINI_API_KEY is missing). To redeploy main by hand: gh workflow run chat-release.yml --ref main
+# Order: secrets check -> free-lane key -> DeviceCheck key check and sync -> review code -> R2 bucket.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-# The prompts and crisis lists are encrypted in git: unlock first, or NAMED STOP and nothing deployed (never empty prompts).
-bash scripts/git-crypt-unlock.sh
 W="npx --prefix worker wrangler"
 CFG="--config worker/wrangler.jsonc"
 if grep -q '"database_id": "00000000-0000-0000-0000-000000000000"' worker/wrangler.jsonc; then
@@ -20,12 +21,13 @@ for name in PBS_GEMINI_API_KEY OPENROUTER_API_KEY REVENUECAT_SECRET_KEY; do
 done
 # The free lane's Gemini (worker/src/index.ts geminiRung): the unbilled "PBS free chat" project's key, put from the
 # vault on every deploy. Without it free chat has only Workers AI's few answers a day, then tells everyone it is
-# resting (28-29 Nov 2026: #150 moved the free lane to this name and no deploy ever put it). So no key, no deploy.
-[ -n "${PBS_FREE_GEMINI_API_KEY:-}" ] || { echo "NAMED STOP PBS_FREE_GEMINI_API_KEY_MISSING: the vault has no PBS_FREE_GEMINI_API_KEY; free chat would rest for everyone. Nothing deployed."; exit 3; }
+# resting (28-29 Nov 2026: #150 moved the free lane to this name and no deploy ever put it). The release refuses
+# to deploy production without it (worker/src/staging.mjs PRODUCTION_REQUIRED_SECRETS).
+[ -n "${PBS_FREE_GEMINI_API_KEY:-}" ] || { echo "NAMED STOP PBS_FREE_GEMINI_API_KEY_MISSING: the vault has no PBS_FREE_GEMINI_API_KEY; free chat would rest for everyone. Nothing put."; exit 3; }
 printf %s "$PBS_FREE_GEMINI_API_KEY" | $W secret put PBS_FREE_GEMINI_API_KEY $CFG >/dev/null
 echo "OUTPUT free-lane: PBS_FREE_GEMINI_API_KEY put from the vault"
 # The private first chat's Apple DeviceCheck key (worker/src/firstprivate.ts): checked with Apple first
-# (401 = NAMED STOP DEVICECHECK_KEY_REJECTED, nothing deployed), then put from the vault through a pipe.
+# (401 = NAMED STOP DEVICECHECK_KEY_REJECTED, nothing put), then put from the vault through a pipe.
 node scripts/devicecheck-probe.mjs
 printf %s "$APPLE_DEVICECHECK_KEY" | $W secret put APPLE_DEVICECHECK_KEY $CFG >/dev/null
 printf %s "$APPLE_DEVICECHECK_KEY_ID" | $W secret put APPLE_DEVICECHECK_KEY_ID $CFG >/dev/null
@@ -39,10 +41,5 @@ else echo "NOTE PBS_PLAY_REVIEW_CODE_MISSING: review code not refreshed (the Wor
 if [ -n "${BOSS_OPEN_LOOPS_TOKEN:-}" ]; then printf %s "$BOSS_OPEN_LOOPS_TOKEN" | $W secret put BOSS_OPEN_LOOPS_TOKEN $CFG >/dev/null
 else echo "NOTE BOSS_OPEN_LOOPS_TOKEN_MISSING: a used-up review code is logged (REVIEW_DEVICE_CAP) but files no Open Loops row"; fi
 # Story artwork (worker/src/storyart.ts): the R2 bucket, made once.
-$W r2 bucket list $CFG 2>/dev/null | grep -q "pbs-story-art" || $W r2 bucket create pbs-story-art $CFG
-$W d1 migrations apply peace-be-still-chat --remote $CFG
-node scripts/worker-bible-load.mjs --remote
-# Made for you's Scripture index over the same Bible (idempotent, keyed to the Bible version; zero rows stops the deploy).
-node worker/scripts/made-for-you-bible-runs.mjs --remote
-$W deploy $CFG
-echo "OUTPUT worker: deployed peace-be-still-chat"
+$W r2 bucket list $CFG 2>/dev/null | grep -qE "(^|[ :])pbs-story-art$" || $W r2 bucket create pbs-story-art $CFG
+echo "OUTPUT worker: production secrets checked and put; deploy with: gh workflow run chat-release.yml --ref main"

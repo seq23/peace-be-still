@@ -7,7 +7,7 @@
 import { webcrypto as crypto } from 'node:crypto';
 
 const { APPLE_DEVICECHECK_KEY: pemKey, APPLE_DEVICECHECK_KEY_ID: kid, APPLE_TEAM_ID_PBS: team } = process.env;
-if (!pemKey || !kid || !team) { console.log('NAMED STOP DEVICECHECK_KEY_MISSING: run the deploy under the vault (cd ~/GitHub/boss-os && npm run -s vault:run -- bash <repo>/scripts/worker-deploy.sh)'); process.exit(3); }
+if (!pemKey || !kid || !team) { console.log('NAMED STOP DEVICECHECK_KEY_MISSING: run the secrets script under the vault (cd ~/GitHub/boss-os && npm run -s vault:run -- bash <repo>/scripts/worker-secrets.sh)'); process.exit(3); }
 const b64url = bytes => Buffer.from(bytes).toString('base64url');
 const der = Buffer.from(pemKey.replace(/-----[^-]+-----/g, '').replace(/\s+/g, ''), 'base64');
 const key = await crypto.subtle.importKey('pkcs8', der, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);

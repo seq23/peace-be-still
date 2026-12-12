@@ -1,10 +1,10 @@
 name: Site
 on:
   pull_request:
-    paths: ["site/**", "scripts/lib/pages-publish.mjs", "scripts/lib/html-text.mjs", "package-lock.json", "scripts/review-capture/**", ".github/workflows/site.yml"]
+    paths: ["site/**", "scripts/deploy/**", "scripts/lib/pages-publish.mjs", "scripts/lib/html-text.mjs", "package-lock.json", "scripts/review-capture/**", ".github/workflows/site.yml"]
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/site.yml"]
+    paths: ["site/**", "scripts/deploy/**", ".github/workflows/site.yml"]
   workflow_dispatch:
 concurrency:
   group: site-${{ github.ref }}
@@ -67,22 +67,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Apply database migrations (additive only)
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: site
-          wranglerVersion: "4.76.0"
-          command: d1 migrations apply peace-be-still --remote
-      - name: Deploy to Cloudflare (peacebestillapp.com)
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: site
-          wranglerVersion: "4.76.0"
-          command: deploy
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci --prefix worker --no-audit --no-fund # wrangler: one pinned copy for both Workers
+      # docs/STAGING.md: staging D1 migrations, the staging copy (workers.dev), the TEST smoke, and only when that
+      # is green the production migrations and deploy. The token is the reviewed-main environment's secret only.
+      - name: Staging, TEST smoke, then production (peacebestillapp.com)
+        run: node scripts/deploy/release.mjs site --production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_RELEASE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_RELEASE_ACCOUNT_ID }}
       - name: Smoke test the live site
         run: |
           sleep 10

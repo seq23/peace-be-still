@@ -36,7 +36,11 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci --no-audit --no-fund
+      # The preview's server address is the staging chat Worker (docs/STAGING.md), never production. On this
+      # step only, never job-wide (Dream Wedding #326: a job-wide staging flag reached a production step).
       - run: npm run preview:web
+        env:
+          EXPO_PUBLIC_CHAT_API: https://peace-be-still-chat-staging.seq-taylor.workers.dev/api
       - uses: actions/upload-artifact@v4
         id: preview
         with:

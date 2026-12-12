@@ -11,8 +11,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const where = process.argv.includes('--remote') ? '--remote' : process.argv.includes('--local') ? '--local' : null;
-if (!where) { console.error('usage: worker-bible-load.mjs --local | --remote'); process.exit(2); }
-const wrangler = (...args) => execFileSync('npx', ['--prefix', 'worker', 'wrangler', 'd1', 'execute', 'peace-be-still-chat', '--config', 'worker/wrangler.jsonc', where, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+if (!where) { console.error('usage: worker-bible-load.mjs --local | --remote [--staging]'); process.exit(2); }
+// --staging: the staging copy's own D1 (wrangler.jsonc env.staging, docs/STAGING.md); production otherwise.
+const database = process.argv.includes('--staging') ? ['peace-be-still-chat-staging', '--env', 'staging'] : ['peace-be-still-chat'];
+const wrangler = (...args) => execFileSync('npx', ['--prefix', 'worker', 'wrangler', 'd1', 'execute', ...database, '--config', 'worker/wrangler.jsonc', where, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
 const q = s => `'${String(s).replace(/'/g, "''")}'`;
 let loaded = 0;
 for (const [translation, file] of [['KJV', 'kjv'], ['RV1909', 'rv1909'], ['KRV', 'krv'], ['CUVS', 'cuvs'], ['CUVT', 'cuvt']]) {

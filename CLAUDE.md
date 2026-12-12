@@ -8,6 +8,7 @@ Read first: `README.md` (how the site is built and deployed) and `DESIGN.md` (th
 - The God's Word door and the Mindset door never link each other (`site/scripts/check-site.mjs` enforces it). Mindset pages live in `site/content/mindset.mjs`; the home pages in `site/content/home.mjs` (two equal door cards; counts and prices from `facts()` in `parts.mjs`).
 - The waitlist never sends email; its only use is one launch email, then the list is deleted.
 - **Encrypted files** (public repo): the chat prompts, crisis lists, test question sets and the worker tests are git-crypt ciphertext (`.gitattributes`). Unlock a clone once (covers every worktree): `cd ~/GitHub/boss-os && npm run -s vault:run -- bash <repo>/scripts/git-crypt-unlock.sh`; never `git-crypt unlock` itself. Any new file with prompt or crisis text goes under an encrypted path (`scripts/check-encrypted.mjs` fails on a plain copy).
+- **Staging before production** (`docs/STAGING.md`): both Workers deploy only through `scripts/deploy/release.mjs` from GitHub Actions (site: `site.yml`; chat: `chat-release.yml`): staging copy, TEST smoke, then production. Never a bare `wrangler deploy`, never production from a Mac (`npm run deploy:staging -- site|chat` is staging only). The Cloudflare token lives only in the `reviewed-main` environment's secrets, never in a Worker variable or secret; staging never gets a production or paid key (`worker/src/staging.mjs`).
 - Work in your own worktree; run `node site/scripts/check-site.mjs && node --test site/test/*.test.mjs` before pushing.
 
 ## Company brain
