@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-12T03:40:01.637Z",
+  "generated_at": "2026-12-13T02:13:57.139Z",
   "state": "slow",
-  "published": 11,
+  "published": 8,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 668,
+  "ai_bot_hits": 671,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 7,
+  "held_by_cap": 10,
   "redirected": [
     {
       "query": "christian ai",
@@ -127,8 +127,7 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD held by the cap: 21 live engine page(s), cap 21 (up from 19 to 21: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-10..2026-11-06: the site had no impressions before 2026-11-07)); 3 more page(s) today would have gone over it, those searches stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-06"
+    "BUILD held by the cap: 21 live engine page(s), cap 21 (up from 19 to 21: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-10..2026-11-06: the site had no impressions before 2026-11-07)); 3 more page(s) today would have gone over it, those searches stay queued"
   ],
   "lanes": {
     "ratio": {
@@ -197,7 +196,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 3
+    "could_not_tell": 4
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -273,5 +272,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/48926367261"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/49055193406"
 }
