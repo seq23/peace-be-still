@@ -69,6 +69,7 @@ def speech_text(text: str, lang: str, pron: dict, engine: str = "engine") -> str
         # as "a acentuada" (Salmo 23, 18 Nov 2026).
         s = re.sub(r"(?<!\w)([áéóúÁÉÓÚ])(?!\w)", lambda m: _PLAIN[m.group(1)], s)
     for word, said in (pron.get(lang, {}).get(engine) or {}).items():
+        said = said[0] if isinstance(said, list) else said   # several ways to write it: the first (hush_clone.clone_text tries the rest)
         s = re.sub(rf"\b{re.escape(word)}\b", said, s)
     return re.sub(r"\s+", " ", s).strip()
 

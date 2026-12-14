@@ -264,9 +264,17 @@ class TheCloneSaysTheVerseAsWritten(unittest.TestCase):
             self.assertIn(verse, H.spoken(story))                            # what the file is scored against
 
     def test_wont_is_said_like_wont_never_want(self):
-        # Balaam, Numbers 22:30: spelled "wont" the clone said "want" on 21 seeds, and "won't" was still held on
-        # 5 Dec 2026; given by sound instead. "want" stays a miss (no SAME_WORD).
-        self.assertIn("was I ever wohnt to do so unto thee?", self.given("core-052-balaam"))
+        # Balaam, Numbers 22:30: spelled "wont" the clone said "want" on 21 seeds, and one respelling at a time was
+        # held twice. Every failed take now moves to the next spelling. "want" stays a miss (no SAME_WORD).
+        line = "was I ever wont to do so unto thee?"
+        ways = [C.clone_text(line, n) for n in range(7)]
+        self.assertEqual(len(set(ways)), 7, "a failed take is never given the same words again")
+        for w in ways:
+            self.assertNotIn("wont", w.split())
+        self.assertEqual(C.clone_text("Stand still.", 4), "Stand still.")
+        steps = C.plan(next(s for s in H.load_stories() if s["id"] == "core-052-balaam"))
+        self.assertGreaterEqual(C.tries_for(steps), 7, "one run tries them all")
+        self.assertEqual(C.tries_for([{"sentences": ["Stand still."]}]), C.MAX_TRIES)
         story = next(s for s in H.load_stories() if s["id"] == "core-052-balaam")
         self.assertIn("was I ever wont to do so unto thee?", H.spoken(story))    # what the file is scored against
         self.assertEqual(C.sentence_verdict("was I ever wont to do so unto thee?", "Was I ever want to do so unto thee?", True), "bad")
