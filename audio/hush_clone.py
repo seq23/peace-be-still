@@ -59,6 +59,21 @@ PRON = T.load_pronunciations()
 
 
 # ------------------------------------------------------------------ pure
+def clone_text(sentence: str, taken: int = 0) -> str:
+    """What the clone is given for this sentence on its next take. A word the voice says wrong can carry several ways
+    of writing it (pronunciations.json "clone": a list); each failed take moves to the next one, so one run tries them
+    all instead of three seeds of the same miss (14 Dec 2026, Balaam's "wont"). Pure."""
+    said = {w: (v[taken % len(v)] if isinstance(v, list) else v) for w, v in PRON["en"]["clone"].items()}
+    return T.speech_text(sentence, "en", {"en": {"clone": said}}, "clone")
+
+
+def tries_for(steps: list[dict]) -> int:
+    """MAX_TRIES, or enough for every way a listed word in this story can be written. Pure."""
+    text = " ".join(s for st in steps for s in st.get("sentences", []))
+    ways = [len(v) for w, v in PRON["en"]["clone"].items() if isinstance(v, list) and re.search(rf"\b{re.escape(w)}\b", text)]
+    return max([MAX_TRIES, *ways])
+
+
 def sentences(text: str) -> list[str]:
     """Chatterbox drifts on long inputs: one sentence at a time (as in the clone test)."""
     return [s for s in re.split(r"(?<=[.?!])\s+", text.strip()) if s]
@@ -287,12 +302,12 @@ def make_story(story: dict, work: Path, deadline: float | None = None) -> dict |
     unmeasured: dict = {}
     seeds = work / "seeds.json"   # a re-render gets a new seed, across runs too (a story can span runs)
     seed = json.loads(seeds.read_text()) if seeds.exists() else {}
-    for attempt in range(MAX_TRIES):
+    for attempt in range(tries_for(steps)):
         items = []
         for ti, st in enumerate(steps):
             for si, s in enumerate(st.get("sentences", [])):
                 out = work / f"t{ti:03d}-s{si:03d}.wav"
-                items.append({"ref": str(ref[st["role"]]), "text": T.speech_text(s, "en", PRON, "clone"), "out": str(out),
+                items.append({"ref": str(ref[st["role"]]), "text": clone_text(s, seed.get(out.name, 0)), "out": str(out),
                               "seed": 7 + seed.get(out.name, 0)})
         # In batches of BATCH sentences, with the memory guard between (never mid-sentence: every
         # sentence is saved as it is made, so a pause or a stop loses nothing).
@@ -322,9 +337,11 @@ def make_story(story: dict, work: Path, deadline: float | None = None) -> dict |
                 if ok.exists():
                     continue
                 holy = is_scripture(s, verses)
-                verdict = sentence_verdict(s, qa.transcribe(f, "en", sentence_hint(s, story_names)), holy)
+                heard = qa.transcribe(f, "en", sentence_hint(s, story_names))
+                verdict = sentence_verdict(s, heard, holy)
                 if verdict == "bad":
-                    bad.append(f"t{ti}: \"{s[:40]}\" misheard{' (scripture)' if holy else ''}")
+                    given = clone_text(s, seed.get(f.name, 0))
+                    bad.append(f"t{ti}: \"{s[:40]}\" misheard{' (scripture)' if holy else ''}, given \"{given[:60]}\", heard \"{heard.strip()[:60]}\"")
                     again([f])
                 else:
                     if verdict == "near":
