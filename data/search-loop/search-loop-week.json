@@ -2,73 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-13T02:13:57.139Z",
+  "generated_at": "2026-12-14T02:08:45.376Z",
   "state": "slow",
-  "published": 8,
+  "published": 5,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 671,
+  "ai_bot_hits": 670,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 10,
+  "held_by_cap": 13,
   "redirected": [
-    {
-      "query": "christian ai",
-      "strengthen": "https://peacebestillapp.com/christian-ai/",
-      "matched_by": "same wording",
-      "at": "2026-12-06"
-    },
-    {
-      "query": "christian ai app",
-      "strengthen": "https://peacebestillapp.com/christian-ai/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-06"
-    },
-    {
-      "query": "christian ai chatbot",
-      "strengthen": "https://peacebestillapp.com/christian-ai/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-06"
-    },
-    {
-      "query": "who are some black people in the bible",
-      "strengthen": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-06"
-    },
-    {
-      "query": "who are black people descended from in the bible",
-      "strengthen": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-06"
-    },
-    {
-      "query": "who are all the black people in the bible",
-      "strengthen": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-06"
-    },
-    {
-      "query": "who are the first black people in the bible",
-      "strengthen": "https://peacebestillapp.com/questions/who-is-black-in-the-bible/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-06"
-    },
-    {
-      "query": "what tribe are black people in the bible",
-      "strengthen": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-06"
-    },
-    {
-      "query": "what are black people considered in the bible",
-      "strengthen": "https://peacebestillapp.com/questions/black-people-in-the-bible/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-06"
-    },
     {
       "query": "bedtime bible stories for adults",
       "strengthen": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
@@ -127,7 +73,8 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD held by the cap: 21 live engine page(s), cap 21 (up from 19 to 21: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-10..2026-11-06: the site had no impressions before 2026-11-07)); 3 more page(s) today would have gone over it, those searches stay queued"
+    "BUILD held by the cap: 21 live engine page(s), cap 21 (up from 19 to 21: Google impressions 863 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-10..2026-11-06: the site had no impressions before 2026-11-07)); 3 more page(s) today would have gone over it, those searches stay queued",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-12"
   ],
   "lanes": {
     "ratio": {
@@ -161,42 +108,9 @@
     "misses": 0,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [
-      {
-        "id": "1533e5176bf70e30f0275743bff04908b97ef34c",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "2a4a07b6d8aa434e8173b4d079511d775d815aa9",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "675d80b6387907d431c171a6ece9e1a1322e89cd",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "7e29450928c19321b8d9215f3b9c98ef34fe399c",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "b022671e5127a093601e21081da7e59434b4eeef",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "c5a2df520ef68acfa6cce3fddd7c543444498ebb",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "f025ec5599d62fd1262c4d251f3fd404d156d448",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "f3d7e985d2949ac18d87baa81203f8f35fd53113",
-        "reason": "not an engine page"
-      }
-    ],
+    "skipped": [],
     "rejected": [],
-    "could_not_tell": 4
+    "could_not_tell": 5
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -272,5 +186,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/49055193406"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/49196367916"
 }
