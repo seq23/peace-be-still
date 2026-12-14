@@ -264,8 +264,11 @@ class TheCloneSaysTheVerseAsWritten(unittest.TestCase):
             self.assertIn(verse, H.spoken(story))                            # what the file is scored against
 
     def test_wont_is_said_like_wont_never_want(self):
-        # Balaam, Numbers 22:30: spelled "wont" the clone said "want" on 21 seeds; "want" stays a miss (no SAME_WORD).
-        self.assertIn("was I ever won't to do so unto thee?", self.given("core-052-balaam"))
+        # Balaam, Numbers 22:30: spelled "wont" the clone said "want" on 21 seeds, and "won't" was still held on
+        # 5 Dec 2026; given by sound instead. "want" stays a miss (no SAME_WORD).
+        self.assertIn("was I ever wohnt to do so unto thee?", self.given("core-052-balaam"))
+        story = next(s for s in H.load_stories() if s["id"] == "core-052-balaam")
+        self.assertIn("was I ever wont to do so unto thee?", H.spoken(story))    # what the file is scored against
         self.assertEqual(C.sentence_verdict("was I ever wont to do so unto thee?", "Was I ever want to do so unto thee?", True), "bad")
         self.assertEqual(C.sentence_verdict("was I ever wont to do so unto thee?", "was I ever wont to do so unto thee?", True), "ok")
         self.assertNotIn("want", {T.SAME_WORD.get("wont"), T.SAME_WORD.get("want")})
