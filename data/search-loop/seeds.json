@@ -13,31 +13,31 @@
       "query": "sleep app that reads king james bible in soft calm voice",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "app christian free free no pray sleep trial": {
       "query": "free christian sleep and prayer app no free trial",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "app asleep christian fall scripture": {
       "query": "christian app for falling asleep to scripture",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "adult app bedtime bible free stori": {
       "query": "free app with bedtime bible stories for adults",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "alternative app calm christian sleep": {
       "query": "christian alternative to the calm app for sleep",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "app bible black christian": {
       "query": "bible app for black christians",
@@ -51,43 +51,47 @@
       "query": "bedtime bible stories for adults to fall asleep",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "3am anxiety bible pray short vers": {
       "query": "short prayers and bible verses for anxiety at 3am",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "audio gentle kjv psalm sleep tim voice": {
       "query": "kjv psalms audio with gentle voice and sleep timer",
       "status": "queued",
-      "reason": "dropped by the page gate, tried again later: the answer was not the JSON object asked for, with every key filled",
-      "at": "2026-12-07"
+      "reason": "dropped by the page gate, tried again later: product claim: \"You can set a sleep timer to help manage your audio playback as you settle into your evening.\" is not in the site's product facts (The provided facts do not mention a sleep timer featu",
+      "at": "2026-12-15"
     },
     "adult asleep bible calm fall stori": {
       "query": "calming bible stories for adults to fall asleep to",
       "status": "queued",
-      "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 21 words (aim 40-60): \"Does Peace Be Still have Spanish Bible stories and\"",
-      "at": "2026-12-07"
+      "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 28 words (aim 40-60): \"Are the Bible stories told with pictures or faces?\"",
+      "at": "2026-12-15"
     },
     "attack night panic pray scripture short": {
       "query": "short prayer and scripture for panic attacks at night",
       "status": "queued",
-      "reason": "dropped by the page gate, tried again later: off-audience: The search for panic attack relief requires medical or psychiatric care and clinical intervention, which is outside the ",
-      "at": "2026-12-07"
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-15"
     },
     "audio bedtime card credit free no scripture trial": {
       "query": "free bedtime scripture audio no credit card or trial",
-      "status": "queued",
-      "reason": "dropped by the page gate, tried again later: the answer was not the JSON object asked for, with every key filled",
-      "at": "2026-12-07"
+      "status": "built",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-15",
+      "url": "https://peacebestillapp.com/questions/free-bedtime-scripture-audio-no-credit-card-or-trial/",
+      "route": "/questions/free-bedtime-scripture-audio-no-credit-card-or-trial/"
     },
     "bible breath christian guid overthink vers": {
       "query": "christian guided breathing with bible verses for overthinking",
-      "status": "queued",
-      "reason": "dropped by the page gate, tried again later: b4 direct answer under the H1 is 28 words (aim 40-60)",
-      "at": "2026-12-07"
+      "status": "built",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-15",
+      "url": "https://peacebestillapp.com/questions/christian-guided-breathing-with-bible-verses-for-overthinking/",
+      "route": "/questions/christian-guided-breathing-with-bible-verses-for-overthinking/"
     }
   }
 }

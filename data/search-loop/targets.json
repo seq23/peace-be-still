@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-targets-v1",
   "site": "peacebestillapp.com",
-  "week": "2026-W50",
-  "generated_at": "2026-12-07T23:59:04.540Z",
+  "week": "2026-W51",
+  "generated_at": "2026-12-15T07:54:39.795Z",
   "sources": {
     "search_console": "ok: 135 rows",
     "comparison_pull": "ok: 0 row(s)",
@@ -10,7 +10,7 @@
     "easy_wins": "ok: 2 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 113 of 150 (free model)",
+    "relevance_screen": "ok: kept 112 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "targets": [
@@ -437,93 +437,6 @@
       ]
     },
     {
-      "query": "prayer for sleep and healing abide 8 hr",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": false,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 6,
-          "covered": 0.33,
-          "parts_best_position": 8.3,
-          "parts_rows": 1
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.31,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 3,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "priority": "prayer for sleep",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 52.4
-      },
-      "score": 52.4,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"prayer for sleep\" (find.priority_topics): built before other searches",
-        "no site page answers this 6-word question, and the site holds its parts at position 8.3",
-        "weak top 10 (0.31): 0 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "free bible stories for adults",
-      "variants": [
-        "bible stories for adults free"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 15.5,
-        "gsc_impressions": 2,
-        "gsc_page": "https://peacebestillapp.com/questions/bible-stories-for-adults/",
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "priority": "bedtime bible stories",
-      "scores": {
-        "striking": 72.7,
-        "can_be_one": 0
-      },
-      "score": 72.7,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"bedtime bible stories\" (find.priority_topics): built before other searches",
-        "already ranks 15.5 in Search Console (2 impressions)",
-        "can-be-#1 evidence too thin (0 < 15)"
-      ]
-    },
-    {
       "query": "bible app for women without ads",
       "variants": [],
       "signals": {
@@ -568,47 +481,46 @@
       ]
     },
     {
-      "query": "bible chat app customer service",
-      "variants": [],
+      "query": "free bible stories for adults",
+      "variants": [
+        "bible stories for adults free"
+      ],
       "signals": {
         "words": 5,
         "question": false,
+        "gsc_position": 15.5,
+        "gsc_impressions": 2,
+        "gsc_page": "https://peacebestillapp.com/questions/bible-stories-for-adults/",
         "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 5,
-          "parts_rows": 7
-        },
+        "bing_suggest": true,
         "top10": {
           "provider": "brave",
-          "weakness": 0.08,
+          "weakness": 0,
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 1,
+            "forums": 0,
             "off_target_national": 0,
             "thin_or_old": 0,
             "exact_answer": 0
           },
           "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
           ]
         }
       },
-      "priority": "bible app for women",
+      "priority": "bedtime bible stories",
       "scores": {
-        "striking": 25,
-        "can_be_one": 43.2
+        "striking": 72.7,
+        "can_be_one": 0
       },
-      "score": 43.2,
+      "score": 72.7,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "priority topic \"bible app for women\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 5",
-        "weak top 10 (0.08): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
+        "priority topic \"bedtime bible stories\" (find.priority_topics): built before other searches",
+        "already ranks 15.5 in Search Console (2 impressions)",
+        "can-be-#1 evidence too thin (0 < 15)"
       ]
     },
     {
@@ -664,7 +576,21 @@
         "gsc_position": 8,
         "gsc_impressions": 1,
         "gsc_page": "https://peacebestillapp.com/questions/is-creed-bible-app-free/",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
       },
       "priority": "bible app for women",
       "scores": {
@@ -676,7 +602,8 @@
       "lane": "striking",
       "reasons": [
         "priority topic \"bible app for women\" (find.priority_topics): built before other searches",
-        "already ranks 8 in Search Console (1 impressions)"
+        "already ranks 8 in Search Console (1 impressions)",
+        "can-be-#1 evidence too thin (0 < 15)"
       ]
     },
     {
@@ -688,19 +615,34 @@
         "gsc_position": 10.3,
         "gsc_impressions": 3,
         "gsc_page": "https://peacebestillapp.com/questions/is-creed-bible-app-free/",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
       },
       "priority": "bible app for women",
       "scores": {
         "striking": 58.8,
-        "can_be_one": 0
+        "can_be_one": 13.2
       },
       "score": 58.8,
       "kind": "new",
       "lane": "striking",
       "reasons": [
         "priority topic \"bible app for women\" (find.priority_topics): built before other searches",
-        "already ranks 10.3 in Search Console (3 impressions)"
+        "already ranks 10.3 in Search Console (3 impressions)",
+        "can-be-#1 evidence too thin (13.2 < 15)"
       ]
     },
     {
@@ -729,29 +671,6 @@
     },
     {
       "query": "prayer for sleep and peace",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "prayer for sleep",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"prayer for sleep\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "prayer for sleep and healing",
       "variants": [],
       "signals": {
         "words": 5,
@@ -822,8 +741,10 @@
       ]
     },
     {
-      "query": "psalms for sleep with rain",
-      "variants": [],
+      "query": "psalms for sleep and peace",
+      "variants": [
+        "psalms sleep in peace"
+      ],
       "signals": {
         "words": 5,
         "question": false,
@@ -845,10 +766,8 @@
       ]
     },
     {
-      "query": "psalms for sleep and peace",
-      "variants": [
-        "psalms sleep in peace"
-      ],
+      "query": "psalms for sleep with rain",
+      "variants": [],
       "signals": {
         "words": 5,
         "question": false,
@@ -1302,6 +1221,31 @@
       ]
     },
     {
+      "query": "bible chat app review",
+      "variants": [
+        "bible chat app reviews"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "bing_suggest": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "bible app for women",
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"bible app for women\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
       "query": "psalm 91 audio for sleep",
       "variants": [
         "audio psalm 91 for sleeping"
@@ -1373,6 +1317,29 @@
       "lane": "striking",
       "reasons": [
         "priority topic \"psalms for sleep\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "bible chat app download",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "bible app for women",
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"bible app for women\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
       ]
     },
@@ -1511,51 +1478,6 @@
       "lane": "striking",
       "reasons": [
         "priority topic \"ai bible\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "bible asmr app",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "bible app for women",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"bible app for women\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "is the holy bible app free",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "bible app for women",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"bible app for women\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
       ]
     },
@@ -1869,6 +1791,28 @@
       ]
     },
     {
+      "query": "ai bible study app",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "ai bible",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"ai bible\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
       "query": "bedtime prayer for protection",
       "variants": [],
       "signals": {
@@ -1909,6 +1853,50 @@
       "lane": "striking",
       "reasons": [
         "priority topic \"bedtime prayer\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "bedtime prayer for couples",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "bedtime prayer",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"bedtime prayer\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "short bible verses for sleep and anxiety",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "bible verses for sleep",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"bible verses for sleep\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
       ]
     },
@@ -2051,30 +2039,30 @@
         "google_suggest": true,
         "top10": {
           "provider": "brave",
-          "weakness": 0.15,
+          "weakness": 0.31,
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 0,
+            "forums": 1,
             "off_target_national": 0,
             "thin_or_old": 4,
             "exact_answer": 2
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 4 thin or old, 2 answer the exact question"
+            "top 10: 0 directories, 1 forums, 0 off-target national, 4 thin or old, 2 answer the exact question"
           ]
         }
       },
       "scores": {
         "striking": 67.2,
-        "can_be_one": 16
+        "can_be_one": 22.4
       },
       "score": 67.2,
       "kind": "new",
       "lane": "striking",
       "reasons": [
         "already ranks 9 in Search Console (1 impressions)",
-        "can-be-#1 score 16 too (taken by the striking lane's turn)"
+        "can-be-#1 score 22.4 too (taken by the striking lane's turn)"
       ]
     },
     {
@@ -2107,12 +2095,12 @@
         "striking": 66.8,
         "can_be_one": 25.2
       },
-      "score": 66.8,
+      "score": 25.2,
       "kind": "new",
-      "lane": "striking",
+      "lane": "can_be_one",
       "reasons": [
-        "already ranks 10.5 in Search Console (2 impressions)",
-        "can-be-#1 score 25.2 too (taken by the striking lane's turn)"
+        "weak top 10 (0.38): 0 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -2126,29 +2114,66 @@
         "gsc_page": "https://peacebestillapp.com/bible-chat-cancel-subscription/",
         "top10": {
           "provider": "brave",
-          "weakness": 0.15,
+          "weakness": 0.08,
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 1,
+            "forums": 0,
             "off_target_national": 0,
             "thin_or_old": 1,
             "exact_answer": 0
           },
           "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
           ]
         }
       },
       "scores": {
         "striking": 62,
-        "can_be_one": 16
+        "can_be_one": 13.2
       },
-      "score": 16,
+      "score": 62,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 8.4 in Search Console (8 impressions)",
+        "can-be-#1 evidence too thin (13.2 < 15)"
+      ]
+    },
+    {
+      "query": "what ethnicity was samson",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://peacebestillapp.com/questions/was-samson-black-in-the-bible/",
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.38,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 4,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 4 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 57.2,
+        "can_be_one": 25.2
+      },
+      "score": 25.2,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
+        "weak top 10 (0.38): 0 directories, 1 forums, 0 off-target national, 4 thin or old, 0 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -2163,111 +2188,30 @@
         "gsc_page": "https://peacebestillapp.com/questions/is-hallow-app-free/",
         "top10": {
           "provider": "brave",
-          "weakness": 0.15,
+          "weakness": 0.31,
           "counts": {
             "results": 10,
             "directories": 0,
             "forums": 2,
             "off_target_national": 0,
-            "thin_or_old": 1,
+            "thin_or_old": 3,
             "exact_answer": 0
           },
           "reasons": [
-            "top 10: 0 directories, 2 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+            "top 10: 0 directories, 2 forums, 0 off-target national, 3 thin or old, 0 answer the exact question"
           ]
         }
       },
       "scores": {
         "striking": 61.3,
-        "can_be_one": 16
+        "can_be_one": 22.4
       },
-      "score": 61.3,
+      "score": 22.4,
       "kind": "new",
-      "lane": "striking",
+      "lane": "can_be_one",
       "reasons": [
-        "already ranks 8 in Search Console (2 impressions)",
-        "can-be-#1 score 16 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "does the haven app cost money",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 3,
-        "gsc_page": "https://peacebestillapp.com/questions/is-the-haven-bible-app-free/",
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 61.2,
-        "can_be_one": 0
-      },
-      "score": 61.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (3 impressions)",
-        "can-be-#1 evidence too thin (0 < 15)"
-      ]
-    },
-    {
-      "query": "is this conversation private",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://peacebestillapp.com/questions/is-my-ai-chat-private/",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "what ethnicity was samson",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://peacebestillapp.com/questions/was-samson-black-in-the-bible/",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
+        "weak top 10 (0.31): 0 directories, 2 forums, 0 off-target national, 3 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -2446,31 +2390,12 @@
       ]
     },
     {
-      "query": "african american bible study lessons",
-      "variants": [],
+      "query": "was samson in the bible",
+      "variants": [
+        "what was samson in the bible"
+      ],
       "signals": {
         "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "african american bible study",
-      "variants": [],
-      "signals": {
-        "words": 4,
         "question": false,
         "google_suggest": true,
         "bing_suggest": true,
@@ -2936,80 +2861,57 @@
       "reasons": [
         "autocomplete demand (google/bing)"
       ]
+    },
+    {
+      "query": "who is the black prophet in the bible",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "who is the black woman in the bible",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
     }
   ],
   "strengthen": [
     {
-      "query": "bedtime prayer for family",
-      "page": "/zh/questions/bedtime-prayer/",
-      "url": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
-      "score": 25,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "bedtime bible stories audio",
-      "page": "/questions/bible-stories-for-adults-for-sleep/",
-      "url": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
-      "score": 25,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.71 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "ai bible chat",
-      "page": "/ai-bible/",
-      "url": "https://peacebestillapp.com/ai-bible/",
-      "score": 30,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-08"
-    },
-    {
-      "query": "ai bible study",
-      "page": "/ai-bible/",
-      "url": "https://peacebestillapp.com/ai-bible/",
-      "score": 30,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-08"
-    },
-    {
-      "query": "ai bible stories",
-      "page": "/ai-bible/",
-      "url": "https://peacebestillapp.com/ai-bible/",
-      "score": 30,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-08"
-    },
-    {
-      "query": "african american bible stories",
-      "page": "/questions/african-american-vernacular-bible/",
-      "url": "https://peacebestillapp.com/questions/african-american-vernacular-bible/",
+      "query": "bible chat app review",
+      "page": "/compare/peace-be-still-vs-bible-chat/",
+      "url": "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/",
       "score": 40,
       "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-08"
-    },
-    {
-      "query": "bible app for women download",
-      "page": "/bible-app-for-women/",
-      "url": "https://peacebestillapp.com/bible-app-for-women/",
-      "score": 40,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-08"
-    },
-    {
-      "query": "bedtime bible stories for adults",
-      "page": "/questions/bible-stories-for-adults-for-sleep/",
-      "url": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
-      "score": 40,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-08"
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-15"
     },
     {
       "query": "the african american bible",
@@ -3052,7 +2954,7 @@
         "can_be_one": 0
       },
       "score": 77.5,
-      "page": "/questions/prayer-for-sleep/"
+      "page": "/questions/prayer-for-sleep-and-healing-abide-8-hr/"
     },
     {
       "query": "bible verses for sleep and anxiety",
@@ -3092,7 +2994,7 @@
         "can_be_one": 0
       },
       "score": 64.2,
-      "page": "/questions/is-the-haven-bible-app-free/"
+      "page": "/questions/does-the-haven-app-cost-money/"
     },
     {
       "query": "black history in the bible",
@@ -3164,7 +3066,7 @@
         "can_be_one": 0
       },
       "score": 58.6,
-      "page": "/questions/is-the-haven-bible-app-free/"
+      "page": "/questions/does-the-haven-app-cost-money/"
     },
     {
       "query": "black people in the bible",
@@ -3254,7 +3156,7 @@
         "can_be_one": 0
       },
       "score": 45,
-      "page": "/questions/is-creed-bible-app-free/"
+      "page": "/questions/does-the-haven-app-cost-money/"
     },
     {
       "query": "was samson black",
@@ -3313,6 +3215,23 @@
       },
       "score": 40,
       "page": "/questions/psalm-91-prayer-for-sleep/"
+    },
+    {
+      "query": "prayer for sleep and healing",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true
+      },
+      "priority": "prayer for sleep",
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "page": "/questions/prayer-for-sleep-and-healing-abide-8-hr/"
     },
     {
       "query": "bible verses for sleep",
@@ -3515,7 +3434,7 @@
         "can_be_one": 0
       },
       "score": 30,
-      "page": "/questions/bible-asmr/"
+      "page": "/questions/bible-asmr-app/"
     },
     {
       "query": "hush harbor",
@@ -3866,23 +3785,6 @@
       },
       "score": 20,
       "page": "/questions/black-bible-verses/"
-    },
-    {
-      "query": "black history bible scripture",
-      "variants": [
-        "black history in the bible scripture"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "page": "/questions/black-history-in-the-bible/"
     }
   ]
 }

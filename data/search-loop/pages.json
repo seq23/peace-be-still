@@ -1043,6 +1043,111 @@
       "linked_from": [],
       "checks": {},
       "indexnow_at": "2026-12-10"
+    },
+    {
+      "slug": "free-bedtime-scripture-audio-no-credit-card-or-trial",
+      "query": "free bedtime scripture audio no credit card or trial",
+      "lane": "striking",
+      "seed": true,
+      "score": 10,
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 9,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/free-bedtime-scripture-audio-no-credit-card-or-trial/index.html",
+      "route": "/questions/free-bedtime-scripture-audio-no-credit-card-or-trial/",
+      "url": "https://peacebestillapp.com/questions/free-bedtime-scripture-audio-no-credit-card-or-trial/",
+      "published_at": "2026-12-15",
+      "status": "live",
+      "hash": "5f256f80d723e2d4312ff5a18dd9f4e46702f89c7a4bbcb0f5bfd5c33cb7d68d",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/"
+      ],
+      "linked_from": [],
+      "checks": {}
+    },
+    {
+      "slug": "christian-guided-breathing-with-bible-verses-for-overthinking",
+      "query": "christian guided breathing with bible verses for overthinking",
+      "lane": "striking",
+      "priority": "bible verses for sleep",
+      "seed": true,
+      "score": 10,
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"bible verses for sleep\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 8,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/christian-guided-breathing-with-bible-verses-for-overthinking/index.html",
+      "route": "/questions/christian-guided-breathing-with-bible-verses-for-overthinking/",
+      "url": "https://peacebestillapp.com/questions/christian-guided-breathing-with-bible-verses-for-overthinking/",
+      "published_at": "2026-12-15",
+      "status": "live",
+      "hash": "3fdb0f5dc43c9e08e815620149f9144692b784fb7ae350cb9f1b317fdbd2e84c",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/"
+      ],
+      "linked_from": [],
+      "checks": {}
+    },
+    {
+      "slug": "bible-chat-app-download",
+      "query": "bible chat app download",
+      "lane": "striking",
+      "priority": "bible app for women",
+      "score": 40,
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "priority topic \"bible app for women\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/bible-chat-app-download/index.html",
+      "route": "/questions/bible-chat-app-download/",
+      "url": "https://peacebestillapp.com/questions/bible-chat-app-download/",
+      "published_at": "2026-12-15",
+      "status": "live",
+      "hash": "b20f385bbf52ad7cd472cab70040135f0323323827d4dbab97dca7ce4a78287c",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/"
+      ],
+      "linked_from": [],
+      "checks": {}
     }
   ],
   "dropped": [
@@ -1932,6 +2037,26 @@
       "at": "2026-12-09",
       "gate": 2,
       "reason": [
+        "a claim this site never makes: \"cure\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
+    },
+    {
+      "query": "kjv psalms audio with gentle voice and sleep timer",
+      "at": "2026-12-15",
+      "gate": 2,
+      "reason": [
+        "product claim: \"You can set a sleep timer to help manage your audio playback as you settle into your evening.\" is not in the site's product facts (The provided facts do not mention a sleep timer feature.); say only what product.facts says about Peace Be Still",
+        "product claim: \"Use the sleep timer for whispered Psalms.\" is not in the site's product facts (The provided facts do not mention a sleep timer feature.); say only what product.facts says about Peace Be Still"
+      ]
+    },
+    {
+      "query": "calming bible stories for adults to fall asleep to",
+      "at": "2026-12-15",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 28 words (aim 40-60): \"Are the Bible stories told with pictures or faces?\"",
+        "invented: unsourced price \"If you choose the paid plan, you get full access for $7.99 a month or $39.99 a year.\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
         "a claim this site never makes: \"cure\"",
         "health: outcome or treatment claim \"cure\""
       ]
@@ -2947,6 +3072,16 @@
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "bedtime prayer",
       "stage": "search"
+    },
+    {
+      "query": "bible chat app review",
+      "at": "2026-12-15",
+      "url": "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/",
+      "route": "/compare/peace-be-still-vs-bible-chat/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "peace be still vs bible chat",
+      "stage": "draft"
     }
   ]
 }

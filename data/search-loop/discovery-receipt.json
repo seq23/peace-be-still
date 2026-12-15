@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "peacebestillapp.com",
-  "week": "2026-W50",
-  "generated_at": "2026-12-07T23:59:04.540Z",
+  "week": "2026-W51",
+  "generated_at": "2026-12-15T07:54:39.795Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -44,7 +44,7 @@
     "easy_wins": "ok: 2 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 113 of 150 (free model)",
+    "relevance_screen": "ok: kept 112 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
@@ -72,7 +72,7 @@
       "striking": 1
     },
     "can_be_one": 9,
-    "striking": 104,
+    "striking": 103,
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
@@ -81,9 +81,9 @@
     }
   },
   "counts": {
-    "candidates": 650,
-    "targets": 113,
-    "strengthen_candidates": 60,
+    "candidates": 647,
+    "targets": 112,
+    "strengthen_candidates": 62,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
