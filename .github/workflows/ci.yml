@@ -49,6 +49,8 @@ jobs:
       - run: node --test scripts/test/leave-out-locked.test.mjs
       # A store-shot chat retry is a new install, never a walled second conversation (scripts/store-shots/chatRetry.mjs).
       - run: node --test scripts/test/store-shots-chat-retry.test.mjs
+      # The Search Loop's pages reach the live site: its push starts no Site run, so the loop starts it (scripts/deploy/site-gap.mjs).
+      - run: node --test scripts/test/site-gap.test.mjs
   # The HTML text helper on htmlparser2 and the KRV importer that keeps every word of a verse (engfix #216, #225).
   html-text:
     runs-on: ubuntu-latest
