@@ -3,8 +3,10 @@ name: Search Loop
 # The shared search growth engine (seq23/search-loop) on peacebestillapp.com: finds easy
 # faith and sleep searches, publishes one gated page per search under /questions/
 # (site/public/questions/), checks each page at 2/4/8 weeks, and uploads the weekly report
-# artifact "search-loop-week". Every page ends in the store call to action (site/config/store.json). Pages land on main,
-# and the push runs the Site workflow (safety check, deploy).
+# artifact "search-loop-week". Every page ends in the store call to action (site/config/store.json). Pages land on main.
+# That push uses the workflow's own token, and GitHub starts no other workflow for such a push, so the
+# `deploy` job below starts the Site workflow itself when the newest site change has no deploy
+# (scripts/deploy/site-gap.mjs; pages sat on main and 404 live until 15 Dec 2026).
 on:
   schedule:
     - cron: "37 10 * * *"  # 10:37 UTC: its own minute (no other caller uses :37)
@@ -53,3 +55,23 @@ jobs:
       CLOUDFLARE_WORKERS_AI_TOKEN: ${{ secrets.SEARCH_LOOP_CF_WORKERS_AI_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.SEARCH_LOOP_GEMINI_API_KEY }}
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+
+  # Pages the loop just committed reach the live site: ask whether the newest change under site/ has a
+  # deploy (scripts/deploy/site-gap.mjs; a failed read says "deploy"), and if not start the Site workflow.
+  deploy:
+    needs: search-loop
+    if: github.event_name != 'pull_request' && !cancelled() && needs.search-loop.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Start the Site deploy when the newest site change has none
+        run: |
+          verdict=$(node scripts/deploy/site-gap.mjs)
+          echo "site deploy: $verdict"
+          if [ "$verdict" = deploy ]; then gh workflow run site.yml -R "$GITHUB_REPOSITORY" --ref main; fi
