@@ -2,31 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-16T04:50:35.528Z",
+  "generated_at": "2026-12-16T20:00:29.358Z",
   "state": "slow",
-  "published": 5,
+  "published": 3,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 507,
+  "ai_bot_hits": 504,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 13,
+  "held_by_cap": 15,
   "redirected": [
-    {
-      "query": "bedtime bible stories audio",
-      "strengthen": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
-      "matched_by": "high token overlap (0.71 >= 0.6)",
-      "at": "2026-12-09"
-    },
-    {
-      "query": "bedtime prayer for family",
-      "strengthen": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-09"
-    },
     {
       "query": "bible chat app review",
       "strengthen": "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/",
@@ -43,7 +31,7 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD: today's limit (3) already published",
+    "BUILD held by the cap: 24 live engine page(s), cap 24 (up from 21 to 24: Google impressions 871 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)); 3 more page(s) today would have gone over it, those searches stay queued",
     "CHECK runs weekly in mode=slow; last ran 2026-12-12"
   ],
   "lanes": {
@@ -159,5 +147,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/49721451524"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/49891384766"
 }
