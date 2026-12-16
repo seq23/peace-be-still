@@ -2,7 +2,7 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-15T07:54:39.795Z",
+  "generated_at": "2026-12-16T04:50:35.528Z",
   "state": "slow",
   "published": 5,
   "indexed": 0,
@@ -43,12 +43,8 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "NAMED NOTE [FIND_TOPICS_UNASKED] autocomplete stopped at its budget of 80 calls before 21 of 60 topic seed(s) were asked (first: \"salmos para dormir\"); raise find.max_autocomplete_calls or trim topics",
-    "cap: up from 21 to 24: Google impressions 871 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)",
-    "BUILD held by the cap: 24 live engine page(s), cap 24 (up from 21 to 24: Google impressions 871 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)); 0 more page(s) today would have gone over it, those searches stay queued",
-    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-12",
-    "IndexNow: 3 new page(s) not live yet; submitted when they answer 200"
+    "BUILD: today's limit (3) already published",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-12"
   ],
   "lanes": {
     "ratio": {
@@ -84,7 +80,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 6
+    "could_not_tell": 7
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -163,5 +159,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/49492230226"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/49721451524"
 }
