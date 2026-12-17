@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-16T20:00:29.358Z",
+  "generated_at": "2026-12-17T16:51:46.730Z",
   "state": "slow",
   "published": 3,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 504,
+  "ai_bot_hits": 499,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -147,5 +147,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/49891384766"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/50106230716"
 }
