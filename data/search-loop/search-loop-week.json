@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "peacebestillapp.com",
-  "generated_at": "2026-12-17T16:51:46.730Z",
+  "generated_at": "2026-12-18T16:28:20.034Z",
   "state": "slow",
   "published": 3,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 499,
+  "ai_bot_hits": 164,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -32,7 +32,8 @@
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
     "BUILD held by the cap: 24 live engine page(s), cap 24 (up from 21 to 24: Google impressions 871 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)); 3 more page(s) today would have gone over it, those searches stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-12"
+    "REFRESH: /questions/bible-verses-for-sleepless-nights/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 3 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -147,5 +148,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/50106230716"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/50338177549"
 }
