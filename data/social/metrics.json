@@ -1,6 +1,6 @@
 {
   "_comment": "Written by scripts/instagram/ig_loop.mjs every run; read by the Boss OS scorecard row pbs-social. \"not read\" always comes with a _why.",
-  "updatedAt": "2026-12-18T19:17:14.776Z",
+  "updatedAt": "2026-12-19T18:52:03.142Z",
   "first_post_at": "2026-11-18",
   "social_visits_28d": 21,
   "social_visits_counting_since": "2026-11-22",
@@ -12,7 +12,7 @@
       "followers": "not read",
       "followers_why": "Buffer's API has no follower count; read by hand in the app",
       "posts_sent": 13,
-      "views_28d": 28,
+      "views_28d": 29,
       "visits_28d": 3
     },
     "facebook": {
@@ -28,8 +28,8 @@
       "name": "threads peacebestillapp",
       "followers": "not read",
       "followers_why": "Buffer's API has no follower count; read by hand in the app",
-      "posts_sent": 31,
-      "views_28d": 70,
+      "posts_sent": 32,
+      "views_28d": 60,
       "visits_28d": 0
     }
   }
