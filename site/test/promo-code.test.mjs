@@ -39,20 +39,45 @@ const ours = (b) => /free (version|for good|bible chat|bible app)|no code needed
 test("the page is built, neutral door, in the sitemap and the page list", () => {
   assert.ok(PAGES.some((p) => p.path === "/bible-chat-promo-code/"), "not in PAGES");
   assert.match(promo, /<meta name="pbs:door" content="neutral"/);
-  assert.match(plain(promo.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), /^Bible Chat promo code\?$/);
+  assert.match(plain(promo.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), /^Bible Chat promo code\? Skip the \$4\.99-a-week plan: Peace Be Still has a free version with no trial$/, "the H1 must lead with our offer, not repeat the rival's query alone");
   assert.match(readFileSync(join(pub, "sitemap.xml"), "utf8"), /<loc>https:\/\/peacebestillapp\.com\/bible-chat-promo-code\/<\/loc>/);
 });
 
-test("the first screen: not-affiliated, no code, free with both limits, both store buttons, before any section", () => {
+test("the first screen: offer-led H1, free with both limits, one small disclosure line, both store buttons, before any section", () => {
   const first = promo.slice(promo.indexOf("<h1"), promo.indexOf('<section class="qa">'));
   const text = plain(first);
-  assert.match(text, /We don't sell Bible Chat/);
-  assert.match(text, /no public promo code/);
-  assert.match(text, /Free version: no trial, no code needed/);
-  assert.ok(text.includes(LIMIT_PLAIN), "free version without its 5-message and teen limit on the first screen");
-  assert.match(text, /not affiliated with Bible Chat or Book Vitals Inc\./);
+  // 1. offer first: the H1 sells the free, no-trial point; the lead right under it carries free + both limits
+  assert.match(plain(first.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), /\$4\.99-a-week plan: Peace Be Still has a free version with no trial/);
+  assert.match(plain(promo), /then choose our weekly plan at \$4\.99/, "the $4.99 in the H1 must be the figure Bible Chat's dated listing states");
+  const lead = plain(first.match(/<p class="lead"[^>]*>([\s\S]*?)<\/p>/)[1]).trim();
+  assert.match(lead, /^The free version stays free, with no trial and no weekly plan/);
+  assert.ok(lead.includes(LIMIT_PLAIN), "lead: free without its 5-message and teen limit");
+  assert.ok(first.indexOf('class="lead"') < first.indexOf("hero-cta:start") && first.indexOf("hero-cta:start") < first.indexOf("not-affiliated"), "order must be H1, lead, store buttons, small print");
+  // 2. ONE small-print line: no code sold, none found, not affiliated; small class, not the faint muted-only style
+  const small = [...first.matchAll(/<p class="([^"]*)">([^<]*)<\/p>/g)].filter((m) => /not-affiliated/.test(m[1]));
+  assert.equal(small.length, 1, "exactly one small disclosure line on the first screen");
+  assert.match(small[0][1], /\bfine\b/, "disclosure line is not the small class");
+  assert.match(plain(small[0][2]), /We don't sell Bible Chat codes and found no public one/);
+  assert.match(plain(small[0][2]), /not affiliated with Bible Chat or Book Vitals Inc\./);
+  assert.ok(plain(small[0][2]).length < 260, "the disclosure should stay one short line");
+  assert.match(text, /no weekly plan/);
+  assert.doesNotMatch(plain(first.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), /code is|no code found|we found no/i, "the disclosure belongs in small print, not the H1");
+  // 3. store buttons above the fold
   assert.match(first, /href="\/api\/go\/app-store\?ct=bible-chat-promo-code"/, "App Store button below the fold");
   assert.match(first, /href="\/api\/go\/google-play\?ct=bible-chat-promo-code"/, "Google Play button below the fold");
+  // 4. title and description search-matched, offer-led, never the word free (no room for the limits)
+  assert.match(promo.match(/<title>([^<]*)/)[1], /^Bible Chat promo code\? Skip the \$4\.99\/week plan · Peace Be Still$/);
+});
+
+test("the Hallow and Glorify sections lead with the offer, carry one small disclosure line, and no cheaper-than-Bible-Chat claim", () => {
+  for (const [h, title, rival] of [[hallow, "Hallow promo code?", "Hallow"], [glorify, "Glorify promo code?", "Glorify"]]) {
+    const s = section(h, title);
+    assert.match(plain(s).trim(), /^Hallow promo code\? Skip the code: Peace Be Still's free version stays free, with no trial to cancel|^Glorify promo code\? Skip the code: Peace Be Still's free version stays free, with no trial to cancel/, `${title}: does not open with the offer`);
+    const small = [...s.matchAll(/<p class="muted fine">([\s\S]*?)<\/p>/g)];
+    assert.equal(small.length, 1, `${title}: one small line`);
+    assert.match(plain(small[0][1]), new RegExp(`We don't sell ${rival} codes and found none in its listing`));
+    assert.match(plain(small[0][1]), new RegExp(`not affiliated with ${rival}`));
+  }
 });
 
 test("wherever our free version is named it carries the 5-message limit AND the teen limit", () => {
@@ -111,8 +136,8 @@ test("every rival price is dated and linked to its own listing", () => {
   for (const [h, title, host] of [[hallow, "Hallow promo code?", "id1405323394"], [glorify, "Glorify promo code?", "id1490587079"]]) {
     const s = section(h, title);
     assert.ok(s.includes(`apps.apple.com/us/app/`) && s.includes(host), `${title}: listing link missing`);
-    assert.match(plain(s), /From \w+'s App Store listing\s*, read 19 Dec 2026\s*\. Prices change/, `${title}: the dated source line is missing`);
-    assert.match(plain(s), /we have none to give you/);
+    assert.match(plain(s), /read 19 Dec 2026/, `${title}: the date is missing`);
+    assert.match(plain(s), /App Store listing\s*\)\. Peace Be Still is not affiliated with \w+\. Prices change/, `${title}: the dated source line is missing`);
     assert.match(plain(h), /Updated 19 Dec 2026/, `${title}: byline not refreshed`);
     assert.match(h, /"dateModified":"2026-12-19"/);
   }
