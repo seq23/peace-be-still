@@ -26,9 +26,9 @@ export const PROMO_PAGES = [
   {
     published: "2026-12-19", updated: "2026-12-19", publishedText: PROMO_READ, updatedText: PROMO_READ,
     lang: "en", door: "neutral", group: "Bible apps compared", path: "/bible-chat-promo-code/",
-    title: "Bible Chat promo code? Skip it: no trial · Peace Be Still",
+    title: "Bible Chat promo code? Skip the $4.99/week plan · Peace Be Still",
     description: `Looking for a Bible Chat promo code? Peace Be Still has no trial to cancel and no weekly plan. Bible Chat's own trial and prices, dated (read ${PROMO_READ}).`,
-    h1: "Bible Chat promo code? Skip it: Peace Be Still stays free, with no trial to cancel",
+    h1: "Bible Chat promo code? Skip the $4.99-a-week plan: Peace Be Still has a free version with no trial",
     indexLabel: "Bible Chat promo code?",
     indexNote: "No trial to cancel and no weekly plan; Bible Chat's own trial and prices, dated.",
     definition: `<strong>The free version stays free, with no trial and no weekly plan:</strong> the whole King James Bible to read, most chapters read aloud, today's story and ${FREE_LIMIT}.`,

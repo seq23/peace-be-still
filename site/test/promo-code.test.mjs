@@ -39,7 +39,7 @@ const ours = (b) => /free (version|for good|bible chat|bible app)|no code needed
 test("the page is built, neutral door, in the sitemap and the page list", () => {
   assert.ok(PAGES.some((p) => p.path === "/bible-chat-promo-code/"), "not in PAGES");
   assert.match(promo, /<meta name="pbs:door" content="neutral"/);
-  assert.match(plain(promo.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), /^Bible Chat promo code\? Skip it: Peace Be Still stays free, with no trial to cancel$/, "the H1 must lead with our offer, not repeat the rival's query alone");
+  assert.match(plain(promo.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), /^Bible Chat promo code\? Skip the \$4\.99-a-week plan: Peace Be Still has a free version with no trial$/, "the H1 must lead with our offer, not repeat the rival's query alone");
   assert.match(readFileSync(join(pub, "sitemap.xml"), "utf8"), /<loc>https:\/\/peacebestillapp\.com\/bible-chat-promo-code\/<\/loc>/);
 });
 
@@ -47,7 +47,8 @@ test("the first screen: offer-led H1, free with both limits, one small disclosur
   const first = promo.slice(promo.indexOf("<h1"), promo.indexOf('<section class="qa">'));
   const text = plain(first);
   // 1. offer first: the H1 sells the free, no-trial point; the lead right under it carries free + both limits
-  assert.match(plain(first.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), /stays free, with no trial/);
+  assert.match(plain(first.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), /\$4\.99-a-week plan: Peace Be Still has a free version with no trial/);
+  assert.match(plain(promo), /then choose our weekly plan at \$4\.99/, "the $4.99 in the H1 must be the figure Bible Chat's dated listing states");
   const lead = plain(first.match(/<p class="lead"[^>]*>([\s\S]*?)<\/p>/)[1]).trim();
   assert.match(lead, /^The free version stays free, with no trial and no weekly plan/);
   assert.ok(lead.includes(LIMIT_PLAIN), "lead: free without its 5-message and teen limit");
@@ -65,7 +66,7 @@ test("the first screen: offer-led H1, free with both limits, one small disclosur
   assert.match(first, /href="\/api\/go\/app-store\?ct=bible-chat-promo-code"/, "App Store button below the fold");
   assert.match(first, /href="\/api\/go\/google-play\?ct=bible-chat-promo-code"/, "Google Play button below the fold");
   // 4. title and description search-matched, offer-led, never the word free (no room for the limits)
-  assert.match(promo.match(/<title>([^<]*)/)[1], /^Bible Chat promo code\? Skip it: no trial · Peace Be Still$/);
+  assert.match(promo.match(/<title>([^<]*)/)[1], /^Bible Chat promo code\? Skip the \$4\.99\/week plan · Peace Be Still$/);
 });
 
 test("the Hallow and Glorify sections lead with the offer, carry one small disclosure line, and no cheaper-than-Bible-Chat claim", () => {
