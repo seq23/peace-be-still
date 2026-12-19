@@ -22,6 +22,7 @@ import { comparePages, mindsetComparePages } from "./compare.mjs";
 import { BRIDGE } from "./bridge.mjs";
 import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS, TEACHER_I18N, TEACHER_PATHS_ES } from "./teachers.mjs";
 import { claimText } from "./parts.mjs";
+import { PROMO_PAGES } from "./promo-code.mjs";
 
 export const PAGES = [
   {
@@ -254,9 +255,9 @@ ${V("PRO 30:5-6")}`],
     alt: "/es/chat-biblico-gratis/",
   },
   {
-    ...D, updated: "2026-11-21", updatedText: "21 Nov 2026", lang: "en", door: "neutral", group: "Bible apps compared", path: "/bible-chat-alternative/",
+    ...D, updated: "2026-12-19", updatedText: "19 Dec 2026", lang: "en", door: "neutral", group: "Bible apps compared", path: "/bible-chat-alternative/",
     title: "Bible chat alternative: what to compare first · Peace Be Still",
-    description: "What to check in any Bible chat app (price, trial, weekly plans, ads, renewal, verse accuracy) and a sourced comparison of four apps, checked 18 Nov 2026.",
+    description: "What to check in any Bible chat app (price, trial, weekly plans, ads, renewal, verse accuracy) and a sourced comparison of four apps, checked 19 Dec 2026.",
     h1: "Looking for a Bible chat alternative? What to compare first",
     definition: "A Bible chat alternative is another app you can switch to when the one you use costs too much, starts with a trial you did not want, or gets scripture wrong. Before switching, compare five things: the price in dollars, whether there is a trial, whether there is a weekly plan, whether there are ads, and whether the verses come from a real stored Bible.",
     quick: "Check the In-App Purchases list on the App Store page (it shows every price), read the description for the words “free trial” and “weekly”, and ask the chat for a verse you know by heart to see if it quotes it exactly.",
@@ -270,12 +271,12 @@ ${V("PRO 30:5-6")}`],
 <li><strong>Ads.</strong> Check the description and the app's privacy label.</li>
 <li><strong>Scripture accuracy.</strong> Ask for a verse you know. A good app quotes it word for word from a named translation.</li>
 </ol>`],
-      ["How do Bible chat apps compare?", `<p>Facts below come only from each app's own App Store page (United States) as it read on 18 Nov 2026. Prices change; check the listing before you pay. “Not listed” means the listing does not say.</p>
+      ["How do Bible chat apps compare?", `<p>Facts below come only from each app's own App Store page (United States) as it read on 19 Dec 2026. Prices change; check the listing before you pay. “Not listed” means the listing does not say.</p>
 <table class="t"><thead><tr><th>App</th><th>Prices listed</th><th>Free trial</th><th>Weekly plan</th><th>Source</th></tr></thead><tbody>
-<tr><td>Peace Be Still</td><td>$7.99 a month or $39.99 a year</td><td>No trial</td><td>No</td><td>This site, checked 18 Nov 2026</td></tr>
-<tr><td>Bible Chat: Daily Devotional (Book Vitals Inc.)</td><td>Weekly $2.99 to $6.99; monthly $4.99 and $12.99; yearly $39.99 and $59.99</td><td>The description says “Start with a FREE 7-day trial” (re-checked 21 Nov 2026)</td><td>Yes: “our weekly plan at $4.99” (description, 21 Nov 2026)</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666">App Store listing</a>, checked 18 Nov 2026</td></tr>
-<tr><td>Haven - Bible Chat (E12 Holdings LLC)</td><td>“Unlimited” purchases from $4.99 to $19.99; billing periods not listed. The description says “Access to Haven requires a paid subscription” (21 Nov 2026)</td><td>Not listed</td><td>Not listed</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/haven-bible-chat/id6503387382">App Store listing</a>, checked 18 Nov 2026</td></tr>
-<tr><td>Creed: Bible Chat &amp; Companion (Lemon Tree Labs, Inc.)</td><td>From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99</td><td>Not listed</td><td>Not listed</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/creed-bible-chat-companion/id6747326744">App Store listing</a>, checked 18 Nov 2026</td></tr>
+<tr><td>Peace Be Still</td><td>$7.99 a month or $39.99 a year</td><td>No trial</td><td>No</td><td>This site, checked 19 Dec 2026</td></tr>
+<tr><td>Bible Chat: Daily Devotional (Book Vitals Inc.)</td><td>Weekly $2.99 to $6.99; monthly $4.99 and $12.99; yearly $39.99 and $59.99</td><td>The description says “Start with a FREE 7-day trial” (re-checked 19 Dec 2026)</td><td>Yes: “our weekly plan at $4.99” (description, 19 Dec 2026)</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666">App Store listing</a>, checked 19 Dec 2026</td></tr>
+<tr><td>Haven - Bible Chat (E12 Holdings LLC)</td><td>“Unlimited” purchases from $4.99 to $19.99; billing periods not listed. The description says “Access to Haven requires a paid subscription” (19 Dec 2026)</td><td>Not listed</td><td>Not listed</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/haven-bible-chat/id6503387382">App Store listing</a>, checked 19 Dec 2026</td></tr>
+<tr><td>Creed: Bible Chat &amp; Companion (Lemon Tree Labs, Inc.)</td><td>From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99</td><td>Not listed</td><td>Not listed</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/creed-bible-chat-companion/id6747326744">App Store listing</a>, checked 19 Dec 2026</td></tr>
 </tbody></table>
 <p class="muted">Peace Be Still is not affiliated with Bible Chat, Haven, Creed or any app named here. Names are used only to identify the apps.</p>`],
       ["What do App Store reviewers report? (Nov 2026)", `<ul>
@@ -376,6 +377,7 @@ ${V("PSA 91:2", "es")}`],
   ...BIBLE_SHORTS_PAGES,
   ...BLACK,
   ...APPS,
+  ...PROMO_PAGES,
   ...ES,
   ...KO,
   ...ZH,

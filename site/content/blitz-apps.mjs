@@ -4,6 +4,8 @@
 // the disclosure line; no ratings, user counts or testimonials for Peace Be Still (it is new; none are quoted).
 import { D, V, Q, F, bg, PICK_EN, CHECKED } from "./blitz-common.mjs";
 import { claimText } from "./parts.mjs";
+import { HALLOW_PROMO, GLORIFY_PROMO } from "./promo-code.mjs";
+const D1219 = { updated: "2026-12-19", updatedText: "19 Dec 2026" };
 
 const G = "Bible apps compared";
 const L = {
@@ -36,7 +38,7 @@ const HALLOW_REVIEWS = ["What App Store reviewers report (Nov 2026)", `<p>Among 
 
 export const APPS = [
   {
-    ...D, ...D21, lang: "en", door: "neutral", group: G, path: "/questions/hallow-app-cost/",
+    ...D, ...D21, ...D1219, lang: "en", door: "neutral", group: G, path: "/questions/hallow-app-cost/",
     title: "Hallow app cost: monthly and yearly prices · Peace Be Still",
     description: "How much Hallow costs on the US App Store: $9.99 a month or $69.99 a year per its listing, what is free, and lower-cost options. Checked 18 Nov 2026.",
     h1: "How much does Hallow cost? The prices on its App Store listing",
@@ -60,6 +62,7 @@ ${PBS_ROW}
       ["Is there a Bible app with no free trial?", `<p>Peace Be Still has no trial at all, so nothing turns into a charge by surprise. Its paid plan starts only when you choose it, with the price shown before you tap.</p>`],
       ["Which Bible apps are free with no ads?", `<p>Peace Be Still has no ads, free or paid. Its free version holds the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), the first sleep night and then one a week, and a daily declaration. Nothing free is ever taken back.</p>`],
       ["How do I cancel a subscription on iPhone?", CANCEL_STEPS],
+      HALLOW_PROMO,
       HALLOW_REVIEWS,
       ["Is it worth paying for a prayer app?", `<p>It is worth it if you use it most days and the free part does not cover what you need. Use the free part for two weeks first. Then ask: did I open it daily, and would I pay for a book or a class that did the same? Hallow is a Catholic app with thousands of guided sessions; if that fits your church, its free prayers are a good test.</p>`],
     ],
@@ -243,7 +246,7 @@ ${V("PSA 119:105")}`],
     related: ["/questions/is-the-haven-bible-app-free/", "/questions/how-to-cancel-haven-subscription/", "/bible-chat-alternative/", "/black-bible-chat/"],
   },
   {
-    ...D, ...D21, lang: "en", door: "neutral", group: G, path: "/questions/glorify-app-reviews/",
+    ...D, ...D21, ...D1219, lang: "en", door: "neutral", group: G, path: "/questions/glorify-app-reviews/",
     title: "Glorify app reviews: rating, prices, features · Peace Be Still",
     description: "Glorify: Devotional & Prayer per its App Store listing: its rating, Glorify Plus prices ($6.99 to $9.99 monthly, $41.99 to $69.99 yearly) and features.",
     h1: "Glorify app reviews: what its listing shows, and what it costs",
@@ -269,6 +272,7 @@ ${PBS_ROW}
       ["What App Store reviewers report (Nov 2026)", `<p>Among Glorify's 500 most recent US App Store reviews (15 Nov 2025 to 18 Nov 2026), 440 gave 4 or 5 stars and 41 gave 1 or 2. The most common theme in those 41 is audio: reviewers say listening to the devotionals and passages used to be free and now needs Glorify Plus, and several who listen because of dyslexia or ADHD describe it as an access problem. Four mention the Glorify Ring advertisement shown in the app in July 2026.</p>
 <p>Glorify's help page says to cancel through the App Store or Google Play, and that deleting your Glorify account does not cancel: <a href="/questions/how-to-cancel-bible-app-subscription/">the steps are here</a>.</p>
 <p class="muted">${METHOD}</p>`],
+      GLORIFY_PROMO,
       ["Is there a Bible app with no free trial?", `<p>Peace Be Still has no trial, no intro offer and no weekly plan. The price you see is the price, and it never rises while you stay.</p>`],
       ["Is it worth paying for a prayer app?", `<p>A high rating tells you many people liked it. Whether it is worth it for you depends on whether you open it most days. Try the free part first, then decide.</p>`],
       ["How do I cancel a subscription on iPhone?", CANCEL_STEPS],
