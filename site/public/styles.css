@@ -47,6 +47,7 @@ p{margin:0}
 .claim small{display:block;font-size:14px;color:var(--ink-muted);margin-top:4px}
 .cta-privacy{font-size:15px;color:var(--ink-muted)}
 .muted{color:var(--ink-muted)}
+.fine{font-size:13px;line-height:1.45}
 section{padding-top:56px;padding-bottom:56px}
 .section-head{display:flex;flex-direction:column;gap:12px;max-width:40em;margin-bottom:28px}
 

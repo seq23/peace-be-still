@@ -26,13 +26,13 @@ export const PROMO_PAGES = [
   {
     published: "2026-12-19", updated: "2026-12-19", publishedText: PROMO_READ, updatedText: PROMO_READ,
     lang: "en", door: "neutral", group: "Bible apps compared", path: "/bible-chat-promo-code/",
-    title: "Bible Chat promo code: what we found · Peace Be Still",
-    description: `No public Bible Chat promo code on its App Store listing (read ${PROMO_READ}). Its 7-day trial, its prices, and what Peace Be Still gives without a code.`,
-    h1: "Bible Chat promo code?",
+    title: "Bible Chat promo code? Skip it: no trial · Peace Be Still",
+    description: `Looking for a Bible Chat promo code? Peace Be Still has no trial to cancel and no weekly plan. Bible Chat's own trial and prices, dated (read ${PROMO_READ}).`,
+    h1: "Bible Chat promo code? Skip it: Peace Be Still stays free, with no trial to cancel",
     indexLabel: "Bible Chat promo code?",
-    indexNote: "No public code found; its trial and prices, dated; and what Peace Be Still gives without a code.",
-    definition: `We don't sell Bible Chat (Book Vitals Inc.), and we found no public promo code for it. Here's how to pay less for it, and a free Bible app with no trial: Peace Be Still's free version has ${FREE_LIMIT}.`,
-    heroNote: `<p><strong>Free version: no trial, no code needed.</strong> The whole King James Bible to read, most chapters read aloud, today's story and ${FREE_LIMIT}.</p>\n  <p class="muted not-affiliated">Peace Be Still is not affiliated with Bible Chat or Book Vitals Inc. Names are used only to identify the apps.</p>`,
+    indexNote: "No trial to cancel and no weekly plan; Bible Chat's own trial and prices, dated.",
+    definition: `<strong>The free version stays free, with no trial and no weekly plan:</strong> the whole King James Bible to read, most chapters read aloud, today's story and ${FREE_LIMIT}.`,
+    heroNote: `<p class="muted not-affiliated fine">We don't sell Bible Chat codes and found no public one (its App Store listing, read ${PROMO_READ}). Peace Be Still is not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps.</p>`,
     freeOffer: FREE_SENTENCE,
     quick: `Bible Chat's own offer is a free 7-day trial, then $4.99 a week; its In-App Purchases list also shows monthly and yearly plans, the lowest yearly one at $39.99 (${link(BIBLE_CHAT)}, read ${PROMO_READ}). We found no promo code on it. Peace Be Still's free version needs no code and has no trial: ${FREE_LIMIT}.`,
     bestFor: "anyone who searched “bible chat promo code” hoping to pay less for a Bible chat app.",
@@ -67,10 +67,10 @@ export const PROMO_PAGES = [
 
 // A short section for a rival's cost page: its listing (dated), no code found, and what we give. Appended to
 // the live /questions/ pages (blitz-apps.mjs), so no new URL until a measured volume of 30 a month asks for one.
-export const HALLOW_PROMO = ["Hallow promo code?", `<p>We found no promo or redeem code in Hallow's App Store description (United States, read ${PROMO_READ}), and we have none to give you. The description states $9.99 a month or $69.99 a year, and says its daily prayers (including the rosary) and the 9-day Intro Prayer Challenge are free. If Hallow runs a seasonal offer outside its listing, we cannot see it: check Hallow's own app before you pay.</p>
-<p>For comparison, Peace Be Still's yearly plan is $39.99, which is $30.00 less than Hallow's listed $69.99; it is a different kind of app, a King James Bible and Bible chat, not a Catholic guided-prayer library. Its free version needs no code and has no trial: ${FREE_LIMIT}.</p>
-<p class="muted">From Hallow's ${link(HALLOW)}, read ${PROMO_READ}. Prices change; check the listing.</p>`];
+export const HALLOW_PROMO = ["Hallow promo code?", `<p><strong>Skip the code: Peace Be Still's free version stays free, with no trial to cancel</strong> (${FREE_LIMIT}). It is a King James Bible and Bible chat, not a Catholic guided-prayer library.</p>
+<p>Hallow's App Store description (United States, read ${PROMO_READ}) states $9.99 a month or $69.99 a year, and says its daily prayers (including the rosary) and the 9-day Intro Prayer Challenge are free. Peace Be Still's yearly plan is $39.99, which is $30.00 less than Hallow's listed $69.99. If Hallow runs a seasonal offer outside its listing, check Hallow's own app before you pay.</p>
+<p class="muted fine">We don't sell Hallow codes and found none in its listing (${link(HALLOW)}). Peace Be Still is not affiliated with Hallow. Prices change; check the listing.</p>`];
 
-export const GLORIFY_PROMO = ["Glorify promo code?", `<p>We found no promo or redeem code in Glorify's App Store description (United States, read ${PROMO_READ}), and we have none to give you. Its In-App Purchases list shows Glorify Plus monthly at $6.99 and $9.99 and annual at $41.99 and $69.99, and an item named “Glorify Monthly Intro Offer” at $9.99; the listing does not say what the intro offer is, so read the price on Glorify's own subscribe screen before you pay.</p>
-<p>For comparison, Peace Be Still's yearly plan is $39.99 against Glorify's lowest listed annual $41.99, and its monthly plan is $7.99 against Glorify's lowest listed monthly $6.99. Its free version needs no code and has no trial: ${FREE_LIMIT}.</p>
-<p class="muted">From Glorify's ${link(GLORIFY)}, read ${PROMO_READ}. Prices change; check the listing.</p>`];
+export const GLORIFY_PROMO = ["Glorify promo code?", `<p><strong>Skip the code: Peace Be Still's free version stays free, with no trial to cancel</strong> (${FREE_LIMIT}).</p>
+<p>Glorify's In-App Purchases list (United States, read ${PROMO_READ}) shows Glorify Plus monthly at $6.99 and $9.99 and annual at $41.99 and $69.99, and an item named “Glorify Monthly Intro Offer” at $9.99; the listing does not say what the intro offer is, so read the price on Glorify's own subscribe screen before you pay. Peace Be Still's yearly plan is $39.99 against Glorify's lowest listed annual $41.99, and its monthly plan is $7.99 against Glorify's lowest listed monthly $6.99.</p>
+<p class="muted fine">We don't sell Glorify codes and found none in its listing (${link(GLORIFY)}). Peace Be Still is not affiliated with Glorify. Prices change; check the listing.</p>`];
