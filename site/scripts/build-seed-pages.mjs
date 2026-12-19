@@ -63,6 +63,8 @@ function render(p) {
         speakable: { "@type": "SpeakableSpecification", cssSelector: ["#what", "#faq"] } },
       { "@type": "BreadcrumbList", itemListElement: [...crumbs, [p.h1, p.path]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${BASE}${path}` })) },
       { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: text(a) } })) },
+      // A promo-code page (site/content/promo-code.mjs) names its free offer: an Offer at price 0, never a Coupon.
+      ...(p.freeOffer ? [{ "@type": "Offer", "@id": `${url}#offer`, name: "Peace Be Still free version", price: "0", priceCurrency: "USD", description: text(p.freeOffer), url: `${BASE}/`, seller: { "@id": `${BASE}/#org` }, itemOffered: { "@type": "MobileApplication", name: "Peace Be Still" } }] : []),
       ...(p.videos?.length ? p.videos.map((v) => ({
         "@type": "VideoObject",
         "@id": `${url}#video-${v.id}`,
@@ -134,7 +136,7 @@ ${headerHtml(p.lang, isLocal(p.lang) ? "/" : null, p.door)}
   <nav class="crumbs" aria-label="${t.crumbs}">${crumbs.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" › ")}</nav>
   <h1>${p.h1}</h1>
 ${p.claim ? "  <!-- claim:start --><!-- claim:end -->\n" : ""}  <p class="lead" id="what">${p.definition}</p>
-  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>
+${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : ""}  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>
 ${pick}${sections}
 ${videosHtml}  <section class="qa" id="faq"><h2>${t.faq}</h2>
     <div class="faq">

@@ -2,7 +2,7 @@
 
 > Every public page of https://peacebestillapp.com, one section per page, built from the pages themselves each time the site is built (the page list is https://peacebestillapp.com/sitemap.xml). The short guide is https://peacebestillapp.com/llms.txt.
 
-280 pages.
+281 pages.
 
 <!-- page: https://peacebestillapp.com/ door=neutral -->
 Title: Peace Be Still: Bible and Manifesting App for iPhone and Android
@@ -2147,7 +2147,7 @@ By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 
 <!-- page: https://peacebestillapp.com/bible-chat-alternative/ door=neutral -->
 Title: Bible chat alternative: what to compare first · Peace Be Still
 URL: https://peacebestillapp.com/bible-chat-alternative/
-Updated: 2026-11-21
+Updated: 2026-12-19
 
 # Looking for a Bible chat alternative? What to compare first
 
@@ -2173,17 +2173,17 @@ What this page is best for: people comparing Bible chat apps on price, trial and
 
 ## How do Bible chat apps compare?
 
-Facts below come only from each app's own App Store page (United States) as it read on 18 Nov 2026. Prices change; check the listing before you pay. “Not listed” means the listing does not say.
+Facts below come only from each app's own App Store page (United States) as it read on 19 Dec 2026. Prices change; check the listing before you pay. “Not listed” means the listing does not say.
 
 App | Prices listed | Free trial | Weekly plan | Source
 
-Peace Be Still | $7.99 a month or $39.99 a year | No trial | No | This site, checked 18 Nov 2026
+Peace Be Still | $7.99 a month or $39.99 a year | No trial | No | This site, checked 19 Dec 2026
 
-Bible Chat: Daily Devotional (Book Vitals Inc.) | Weekly $2.99 to $6.99; monthly $4.99 and $12.99; yearly $39.99 and $59.99 | The description says “Start with a FREE 7-day trial” (re-checked 21 Nov 2026) | Yes: “our weekly plan at $4.99” (description, 21 Nov 2026) | App Store listing, checked 18 Nov 2026
+Bible Chat: Daily Devotional (Book Vitals Inc.) | Weekly $2.99 to $6.99; monthly $4.99 and $12.99; yearly $39.99 and $59.99 | The description says “Start with a FREE 7-day trial” (re-checked 19 Dec 2026) | Yes: “our weekly plan at $4.99” (description, 19 Dec 2026) | App Store listing, checked 19 Dec 2026
 
-Haven - Bible Chat (E12 Holdings LLC) | “Unlimited” purchases from $4.99 to $19.99; billing periods not listed. The description says “Access to Haven requires a paid subscription” (21 Nov 2026) | Not listed | Not listed | App Store listing, checked 18 Nov 2026
+Haven - Bible Chat (E12 Holdings LLC) | “Unlimited” purchases from $4.99 to $19.99; billing periods not listed. The description says “Access to Haven requires a paid subscription” (19 Dec 2026) | Not listed | Not listed | App Store listing, checked 19 Dec 2026
 
-Creed: Bible Chat & Companion (Lemon Tree Labs, Inc.) | From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99 | Not listed | Not listed | App Store listing, checked 18 Nov 2026
+Creed: Bible Chat & Companion (Lemon Tree Labs, Inc.) | From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99 | Not listed | Not listed | App Store listing, checked 19 Dec 2026
 
 Peace Be Still is not affiliated with Bible Chat, Haven, Creed or any app named here. Names are used only to identify the apps.
 
@@ -2239,7 +2239,7 @@ No. Peace Be Still is not affiliated with Bible Chat or any app named on this pa
 
 Peace Be Still is not affiliated with Bible Chat or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 21 Nov 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 19 Dec 2026
 
 <!-- page: https://peacebestillapp.com/bible-chat-cancel-subscription/ door=neutral -->
 Title: Bible chat cancel subscription: iPhone, Android · Peace Be Still
@@ -2333,6 +2333,96 @@ No. Peace Be Still is not affiliated with Bible Chat or any app named here.
 Peace Be Still is not affiliated with Bible Chat or any app named here. Names are used only to identify the apps.
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 21 Nov 2026
+
+<!-- page: https://peacebestillapp.com/bible-chat-promo-code/ door=neutral -->
+Title: Bible Chat promo code: what we found · Peace Be Still
+URL: https://peacebestillapp.com/bible-chat-promo-code/
+Updated: 2026-12-19
+
+# Bible Chat promo code?
+
+We don't sell Bible Chat (Book Vitals Inc.), and we found no public promo code for it. Here's how to pay less for it, and a free Bible app with no trial: Peace Be Still's free version has one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
+
+Free version: no trial, no code needed. The whole King James Bible to read, most chapters read aloud, today's story and one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
+
+Peace Be Still is not affiliated with Bible Chat or Book Vitals Inc. Names are used only to identify the apps.
+
+## Quick answer
+
+Bible Chat's own offer is a free 7-day trial, then $4.99 a week; its In-App Purchases list also shows monthly and yearly plans, the lowest yearly one at $39.99 (App Store listing, read 19 Dec 2026). We found no promo code on it. Peace Be Still's free version needs no code and has no trial: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
+
+What this page is best for: anyone who searched “bible chat promo code” hoping to pay less for a Bible chat app.
+
+## Is there a Bible Chat promo code?
+
+We found none. The Bible Chat: Daily Devotional App Store description (United States, read 19 Dec 2026) mentions no promo, redeem or discount code. The only offer it states is: “Start with a FREE 7-day trial, then choose our weekly plan at $4.99 or opt for extended plans for greater savings”.
+
+We do not list codes. We have none to give and we never make one up. If Bible Chat offers a code somewhere we cannot see, it will be in Bible Chat's own app or on its own site.
+
+## How can I pay less for Bible Chat?
+
+- Use its free 7-day trial, then decide. Per the listing, the trial comes first and the weekly plan follows. A free trial usually becomes a paid plan unless you cancel at least 24 hours before it ends, so set a reminder the day you start.
+
+- Compare the plans before you tap. The In-App Purchases list shows weekly plans from $2.99 to $6.99, monthly plans at $4.99 and $12.99, and yearly plans at $39.99 and $59.99. A weekly plan at $4.99 comes to about $259 a year; the $39.99 yearly plan is the lowest yearly cost on the list.
+
+- Cancel what you stop using. Deleting the app does not cancel it: the iPhone and Android steps are here.
+
+From Bible Chat's App Store listing, United States, read 19 Dec 2026. Prices change; check the listing before you pay.
+
+## What does Peace Be Still give without a code?
+
+The free version is free for good: the whole King James Bible to read, most chapters read aloud, today's story, and one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
+
+There is no trial and no code to find, so there is nothing to cancel and nothing that starts charging by surprise. Free chat goes to a free AI service that may keep and use what you type, so leave out names; the app says so before your first free chat.
+
+## What if I want more chat?
+
+The paid plan is $7.99 a month or $39.99 a year, with no weekly plan and no trial; the price is shown before you tap, and you can cancel from a link on the paid screen. With a paid plan: unlimited Bible chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
+
+Bible Chat sells a $39.99 yearly plan too, so Peace Be Still is not the lower price per year. What differs is that Peace Be Still has no trial and no weekly plan, and its free version, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), needs no code.
+
+## What else do people ask?
+
+### Is there a Bible Chat promo code?
+
+We found none. Bible Chat's App Store description (United States, read 19 Dec 2026) mentions no code; the offer it states is a free 7-day trial, then a weekly plan at $4.99.
+
+### Does Bible Chat have a free trial?
+
+Yes. Its App Store description says “Start with a FREE 7-day trial, then choose our weekly plan at $4.99” (read 19 Dec 2026). Cancel at least 24 hours before it ends if you do not want the plan.
+
+### How much is Bible Chat a year?
+
+Its In-App Purchases list shows yearly plans at $39.99 and $59.99, and weekly plans from $2.99 to $6.99 (read 19 Dec 2026). A $4.99 weekly plan comes to about $259 a year. Peace Be Still's yearly plan is $39.99 too.
+
+### Is there a free Bible chat with no trial?
+
+Peace Be Still, on the App Store and Google Play, has a free version with no trial and no code: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
+
+### Does Peace Be Still have a promo code?
+
+No. We sell no discount code. The free version needs none (one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day)), and the paid plan is $7.99 a month or $39.99 a year at the price shown before you tap.
+
+### Is Peace Be Still part of Bible Chat?
+
+No. Peace Be Still is not affiliated with Bible Chat, Book Vitals Inc. or any app named on this page.
+
+## Keep reading
+
+- Peace Be Still vs Bible Chat
+- Black Bible chat: a Bible chat in a Black church voice
+- Looking for a Bible chat alternative? What to compare first
+- How to cancel a Bible chat subscription, and ask for a refund
+
+## Sources
+
+- Bible Chat: Daily Devotional: App Store listing (US), read 19 Dec 2026
+- Apple Support: Cancel a subscription from Apple
+- Google Play Help: Cancel, pause, or change a subscription
+
+Peace Be Still is not affiliated with Bible Chat (Book Vitals Inc.) or any app named here. Names are used only to identify the apps.
+
+By Peace Be Still · a Spry Labs app · Published 19 Dec 2026 · Updated 19 Dec 2026
 
 <!-- page: https://peacebestillapp.com/black-bible-app/ door=faith -->
 Title: Black Bible app with a Black church voice · Peace Be Still
@@ -3109,7 +3199,7 @@ Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualiza
 <!-- page: https://peacebestillapp.com/es/preguntas/ door=neutral -->
 Title: Preguntas sobre la Biblia y el sueño · Peace Be Still
 URL: https://peacebestillapp.com/es/preguntas/
-Updated: 2026-12-02
+Updated: 2026-12-19
 
 # Preguntas
 
@@ -10887,7 +10977,7 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/ door=neutral -->
 Title: Bible, sleep and app questions · Peace Be Still
 URL: https://peacebestillapp.com/questions/
-Updated: 2026-12-02
+Updated: 2026-12-19
 
 # Questions
 
@@ -10974,6 +11064,8 @@ Plain answers, with every verse quoted word for word.
 - For everyoneGlorify app reviewsRating, Glorify Plus prices and features, from its listing.
 
 - For everyoneIs the Duomo Bible app free?A paid-access app with a free trial, per its listing.
+
+- For everyoneBible Chat promo code?No public code found; its trial and prices, dated; and what Peace Be Still gives without a code.
 
 - For everyoneIs Hallow only for Catholics?Hallow's own answer, what is inside, and what it means for Protestants.
 
@@ -15401,7 +15493,7 @@ Where to get Peace Be Still
 <!-- page: https://peacebestillapp.com/questions/glorify-app-reviews/ door=neutral -->
 Title: Glorify app reviews: rating, prices, features · Peace Be Still
 URL: https://peacebestillapp.com/questions/glorify-app-reviews/
-Updated: 2026-11-21
+Updated: 2026-12-19
 
 # Glorify app reviews: what its listing shows, and what it costs
 
@@ -15461,6 +15553,14 @@ Glorify's help page says to cancel through the App Store or Google Play, and tha
 
 Method: Apple's public review feed, the 500 most recent US reviews, read 21 Nov 2026; a review counts toward a theme when its words mention it. These are reviewers' reports, not findings about the app.
 
+## Glorify promo code?
+
+We found no promo or redeem code in Glorify's App Store description (United States, read 19 Dec 2026), and we have none to give you. Its In-App Purchases list shows Glorify Plus monthly at $6.99 and $9.99 and annual at $41.99 and $69.99, and an item named “Glorify Monthly Intro Offer” at $9.99; the listing does not say what the intro offer is, so read the price on Glorify's own subscribe screen before you pay.
+
+For comparison, Peace Be Still's yearly plan is $39.99 against Glorify's lowest listed annual $41.99, and its monthly plan is $7.99 against Glorify's lowest listed monthly $6.99. Its free version needs no code and has no trial: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
+
+From Glorify's App Store listing, read 19 Dec 2026. Prices change; check the listing.
+
 ## Is there a Bible app with no free trial?
 
 Peace Be Still has no trial, no intro offer and no weekly plan. The price you see is the price, and it never rises while you stay.
@@ -15505,7 +15605,7 @@ Its listing says it offers multiple Bible translations including the King James 
 
 Peace Be Still is not affiliated with Glorify or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 21 Nov 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 19 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/gratitude-affirmations/ door=mindset -->
 Title: Gratitude affirmations for real days · Peace Be Still
@@ -15760,7 +15860,7 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/hallow-app-cost/ door=neutral -->
 Title: Hallow app cost: monthly and yearly prices · Peace Be Still
 URL: https://peacebestillapp.com/questions/hallow-app-cost/
-Updated: 2026-11-21
+Updated: 2026-12-19
 
 # How much does Hallow cost? The prices on its App Store listing
 
@@ -15826,6 +15926,14 @@ Peace Be Still has no ads, free or paid. Its free version holds the whole King J
 
 - Deleting the app does not cancel it. See the full steps and refunds, or cancel steps for seven Bible and prayer apps.
 
+## Hallow promo code?
+
+We found no promo or redeem code in Hallow's App Store description (United States, read 19 Dec 2026), and we have none to give you. The description states $9.99 a month or $69.99 a year, and says its daily prayers (including the rosary) and the 9-day Intro Prayer Challenge are free. If Hallow runs a seasonal offer outside its listing, we cannot see it: check Hallow's own app before you pay.
+
+For comparison, Peace Be Still's yearly plan is $39.99, which is $30.00 less than Hallow's listed $69.99; it is a different kind of app, a King James Bible and Bible chat, not a Catholic guided-prayer library. Its free version needs no code and has no trial: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
+
+From Hallow's App Store listing, read 19 Dec 2026. Prices change; check the listing.
+
 ## What App Store reviewers report (Nov 2026)
 
 Among Hallow's 500 most recent US App Store reviews (24 Mar to 18 Nov 2026), 370 gave 4 or 5 stars and 103 gave 1 or 2. About half of those 103 (51) mention cancelling, refunds or being charged, most often a charge after a trial, or after the reviewer believed they had cancelled. Some low ratings object to paying for prayer at all.
@@ -15870,7 +15978,7 @@ No. Peace Be Still is not affiliated with Hallow or any app named here.
 
 Peace Be Still is not affiliated with Hallow or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 21 Nov 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 19 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/hallow-app-review/ door=neutral -->
 Title: Hallow app review: who it is for · Peace Be Still
