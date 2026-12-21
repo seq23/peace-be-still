@@ -1098,7 +1098,10 @@
       ],
       "linked_from": [],
       "checks": {},
-      "indexnow_at": "2026-12-10"
+      "indexnow_at": "2026-12-10",
+      "extra_queries": [
+        "is the holy bible app free"
+      ]
     },
     {
       "slug": "is-this-conversation-private",
@@ -2154,6 +2157,53 @@
         "a claim this site never makes: \"cure\"",
         "health: outcome or treatment claim \"cure\""
       ]
+    },
+    {
+      "query": "psalms for sleep and protection",
+      "at": "2026-12-21",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"If you want more access, the paid plan costs $7.99 a month or $39.99 a year.\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"heal\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
+    },
+    {
+      "query": "psalms for sleep and peace",
+      "at": "2026-12-21",
+      "gate": 2,
+      "reason": [
+        "off-audience: This page is not about psalms for sleep or the app Peace Be Still."
+      ]
+    },
+    {
+      "query": "psalms for sleep with rain",
+      "at": "2026-12-21",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"It costs $7.99 a month or $39.99 a year.\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"heals\"",
+        "health: outcome or treatment claim \"cure\""
+      ]
+    },
+    {
+      "query": "psalms to help me sleep",
+      "at": "2026-12-21",
+      "gate": 2,
+      "reason": [
+        "off-audience: not a match for the site content"
+      ]
+    },
+    {
+      "query": "psalms for sleep with music",
+      "at": "2026-12-21",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 28 words (aim 40-60): \"Can I use the app on an Android phone?\"",
+        "invented: unsourced price \"If you want complete access without limits, the paid plan costs $7.99 a month or $39.99 a year.\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
     }
   ],
   "redirected": [
@@ -3176,6 +3226,56 @@
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "peace be still vs bible chat",
       "stage": "draft"
+    },
+    {
+      "query": "free bible chat app",
+      "at": "2026-12-21",
+      "url": "https://peacebestillapp.com/free-bible-chat/",
+      "route": "/free-bible-chat/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "free bible chat",
+      "stage": "search"
+    },
+    {
+      "query": "psalm 91 audio for sleep",
+      "at": "2026-12-21",
+      "url": "https://peacebestillapp.com/questions/psalm-91-prayer-for-sleep/",
+      "route": "/questions/psalm-91-prayer-for-sleep/",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "psalm 91 prayer for sleep",
+      "stage": "search"
+    },
+    {
+      "query": "is the holy bible app free",
+      "at": "2026-12-21",
+      "url": "https://peacebestillapp.com/questions/does-the-haven-app-cost-money/",
+      "route": "/questions/does-the-haven-app-cost-money/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "Is the Haven Bible app free? — Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "is there a free bible chat app",
+      "at": "2026-12-21",
+      "url": "https://peacebestillapp.com/free-bible-chat/",
+      "route": "/free-bible-chat/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "free bible chat",
+      "stage": "search"
+    },
+    {
+      "query": "what are some free bible chat apps",
+      "at": "2026-12-21",
+      "url": "https://peacebestillapp.com/free-bible-chat/",
+      "route": "/free-bible-chat/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "free bible chat",
+      "stage": "search"
     }
   ]
 }

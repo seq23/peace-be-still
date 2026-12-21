@@ -1,15 +1,15 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W51",
+  "week": "2026-W52",
   "site": "peacebestillapp.com",
   "tier": "own",
-  "generated_at": "2026-12-20T15:47:21.454Z",
+  "generated_at": "2026-12-21T19:54:58.362Z",
   "state": "slow",
   "published": 3,
   "indexed": 0,
   "pace": 3,
   "ai_visitors": 0,
-  "ai_bot_hits": 172,
+  "ai_bot_hits": 184,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -21,18 +21,53 @@
       "strengthen": "https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-12-15"
+    },
+    {
+      "query": "free bible chat app",
+      "strengthen": "https://peacebestillapp.com/free-bible-chat/",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-21"
+    },
+    {
+      "query": "psalm 91 audio for sleep",
+      "strengthen": "https://peacebestillapp.com/questions/psalm-91-prayer-for-sleep/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-21"
+    },
+    {
+      "query": "is the holy bible app free",
+      "strengthen": "https://peacebestillapp.com/questions/does-the-haven-app-cost-money/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-21"
+    },
+    {
+      "query": "is there a free bible chat app",
+      "strengthen": "https://peacebestillapp.com/free-bible-chat/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-21"
+    },
+    {
+      "query": "what are some free bible chat apps",
+      "strengthen": "https://peacebestillapp.com/free-bible-chat/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-21"
     }
   ],
   "cap": {
-    "max_live_pages": 24,
+    "max_live_pages": 27,
     "live": 24,
-    "room": 0,
-    "why": "up from 21 to 24: Google impressions 871 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)"
+    "room": 3,
+    "why": "up from 24 to 27: Google impressions 701 in the last 28 days beat 170 in the 28 before"
   },
   "notes": [
     "site config lowers the mode to slow",
-    "BUILD held by the cap: 24 live engine page(s), cap 24 (up from 21 to 24: Google impressions 871 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)); 3 more page(s) today would have gone over it, those searches stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-18"
+    "NAMED NOTE [FIND_TOPICS_UNASKED] autocomplete stopped at its budget of 80 calls before 21 of 60 topic seed(s) were asked (first: \"salmos para dormir\"); raise find.max_autocomplete_calls or trim topics",
+    "cap: up from 24 to 27: Google impressions 701 in the last 28 days beat 170 in the 28 before",
+    "BUILD stopped early: the free model route failed twice in a row",
+    "BUILD distinct gate: 5 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 3: 5 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-18",
+    "NAMED NOTE [NO_FREE_MODEL] every free model lane is out; 0 of 3 page(s) published, the searches stay queued for the next run (run 1 in a row since 2026-12-21T19:54:58.362Z) — every $0 lane of kind 4 is out — workers_ai_cf2: not read: CF2_ACCOUNT_ID or CF2_WORKERS_AI_TOKEN is not set; gemini_free:gemini-3.1-flash-lite: timed out after 90s (skipped this run); gemini_free:gemini-3.8-flash: request refused (HTTP 400) (skipped this run); openrouter_free:nvidia/nemotron-3.5-super-vl:free: timed out after 90s (skipped this run) (openrouter_free:nemotron-3-ultra-550b-a55b:free"
   ],
   "lanes": {
     "ratio": {
@@ -105,6 +140,26 @@
     "confirmed": 0,
     "queued": []
   },
+  "zero_published": {
+    "runs": 1,
+    "since": "2026-12-21T19:54:58.362Z",
+    "quota": 3,
+    "reasons": [
+      {
+        "reason": "invented: unsourced price \"…\"",
+        "count": 3
+      },
+      {
+        "reason": "a claim this site never makes: \"…\"",
+        "count": 2
+      },
+      {
+        "reason": "health: outcome or treatment claim \"…\"",
+        "count": 2
+      }
+    ],
+    "red": false
+  },
   "seeds": {
     "configured": 14,
     "built": [
@@ -164,11 +219,11 @@
       },
       {
         "query": "kjv psalms audio with gentle voice and sleep timer",
-        "reason": "dropped by the page gate, tried again later: product claim: \"You can set a sleep timer to help manage your audio playback as you settle into your evening.\" is not in the site's product facts (The provided facts do not mention a sleep timer featu"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "calming bible stories for adults to fall asleep to",
-        "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 28 words (aim 40-60): \"Are the Bible stories told with pictures or faces?\""
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "short prayer and scripture for panic attacks at night",
@@ -176,5 +231,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/50645942481"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/50885568774"
 }
