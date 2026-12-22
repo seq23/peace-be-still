@@ -2659,6 +2659,60 @@
   ],
   "strengthen": [
     {
+      "query": "calming bible verses for sleep",
+      "page": "/questions/bible-verses-for-sleep-8-hours/",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-22"
+    },
+    {
+      "query": "bible verses to relax and sleep",
+      "page": "/questions/bible-verses-for-sleep-8-hours/",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-22"
+    },
+    {
+      "query": "bedtime prayer for couples",
+      "page": "/zh/questions/bedtime-prayer/",
+      "url": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-22"
+    },
+    {
+      "query": "bible verses for sleeping at night",
+      "page": "/questions/bible-verses-for-sleepless-nights/",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleepless-nights/",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-22"
+    },
+    {
+      "query": "bible verses for sleep and rest",
+      "page": "/questions/bible-verses-for-sleep-8-hours/",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-22"
+    },
+    {
+      "query": "bible verses for sleep and peace",
+      "page": "/questions/bible-verses-for-sleep-and-anxiety/",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-and-anxiety/",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-22"
+    },
+    {
       "query": "what are some free bible chat apps",
       "page": "/free-bible-chat/",
       "url": "https://peacebestillapp.com/free-bible-chat/",

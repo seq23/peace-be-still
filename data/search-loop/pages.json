@@ -74,7 +74,10 @@
         "left": [
           "the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"peace be still brings these quiet readings directly to your phone it i...\", the page does not)"
         ]
-      }
+      },
+      "extra_queries": [
+        "bible verses for sleeping at night"
+      ]
     },
     {
       "slug": "psalm-91-prayer-for-sleep",
@@ -1245,6 +1248,119 @@
       "linked_from": [],
       "checks": {},
       "indexnow_at": "2026-12-15"
+    },
+    {
+      "slug": "psalms-for-sleep-and-comfort",
+      "query": "psalms for sleep and comfort",
+      "lane": "striking",
+      "priority": "psalms for sleep",
+      "score": 25,
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "priority topic \"psalms for sleep\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/psalms-for-sleep-and-comfort/index.html",
+      "route": "/questions/psalms-for-sleep-and-comfort/",
+      "url": "https://peacebestillapp.com/questions/psalms-for-sleep-and-comfort/",
+      "published_at": "2026-12-22",
+      "status": "live",
+      "hash": "1c2c42defe7a316da46c37bc0f572f652f0fbaab9a077ee22de96f98070e9b10",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/",
+        "https://peacebestillapp.com/free-bible-chat/",
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/"
+      ],
+      "linked_from": [],
+      "checks": {}
+    },
+    {
+      "slug": "bible-verses-for-sleep-8-hours",
+      "query": "bible verses for sleep 8 hours",
+      "lane": "striking",
+      "priority": "bible verses for sleep",
+      "score": 25,
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "priority topic \"bible verses for sleep\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/bible-verses-for-sleep-8-hours/index.html",
+      "route": "/questions/bible-verses-for-sleep-8-hours/",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
+      "published_at": "2026-12-22",
+      "status": "live",
+      "hash": "8aed5f0588efaca57271702df212028b76d65078a52598d3f99d928efdddaa04",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/",
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/about"
+      ],
+      "linked_from": [],
+      "checks": {},
+      "extra_queries": [
+        "bible verses for sleep and rest",
+        "bible verses to relax and sleep",
+        "calming bible verses for sleep"
+      ]
+    },
+    {
+      "slug": "salmo-4-vers-culo-8",
+      "query": "salmo 4 vers culo 8",
+      "lane": "striking",
+      "score": 43.1,
+      "scores": {
+        "striking": 43.1,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "already ranks 14 in Search Console (1 impressions)"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 14,
+        "gsc_impressions": 1,
+        "gsc_page": "https://peacebestillapp.com/es/preguntas/salmo-4-8/",
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/public/questions/salmo-4-vers-culo-8/index.html",
+      "route": "/questions/salmo-4-vers-culo-8/",
+      "url": "https://peacebestillapp.com/questions/salmo-4-vers-culo-8/",
+      "published_at": "2026-12-22",
+      "status": "live",
+      "hash": "a234a5107c0d3239c837455b5ca2dbc5b0af85a799ac0b677a3578ed1253c6d2",
+      "model": "free-route",
+      "facts": [
+        "https://peacebestillapp.com/",
+        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/free-bible-chat/"
+      ],
+      "linked_from": [],
+      "checks": {},
+      "gate_notes": [
+        "b4 direct answer does not define: \"X is ...\""
+      ]
     }
   ],
   "dropped": [
@@ -2203,6 +2319,26 @@
       "reason": [
         "b5 FAQ answer is 28 words (aim 40-60): \"Can I use the app on an Android phone?\"",
         "invented: unsourced price \"If you want complete access without limits, the paid plan costs $7.99 a month or $39.99 a year.\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "psalms for sleep audio",
+      "at": "2026-12-22",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"If you want every sleep night without waiting, the paid plan costs $7.99 a month or $39.99 a year, w\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "psalms for sleep and anxiety",
+      "at": "2026-12-22",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 27 words (aim 40-60): \"Can I use the app on an Android phone?\"",
+        "invented: unsourced price \"For those who want uninterrupted access to every feature, the paid plan costs $7.99 a month or $39.9\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"cure\"",
+        "a claim this site never makes: \"insomnia\"",
+        "a claim this site never makes: \"heal\""
       ]
     }
   ],
@@ -3275,6 +3411,66 @@
       "kind": "sitemap",
       "matched_by": "high token overlap (0.60 >= 0.6)",
       "matched_text": "free bible chat",
+      "stage": "search"
+    },
+    {
+      "query": "bible verses for sleep and peace",
+      "at": "2026-12-22",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-and-anxiety/",
+      "route": "/questions/bible-verses-for-sleep-and-anxiety/",
+      "kind": "page",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "Bible verses for sleep and anxiety (KJV) · Peace Be Still",
+      "stage": "search"
+    },
+    {
+      "query": "bible verses for sleep and rest",
+      "at": "2026-12-22",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
+      "route": "/questions/bible-verses-for-sleep-8-hours/",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "bible verses for sleep 8 hours",
+      "stage": "search"
+    },
+    {
+      "query": "bible verses for sleeping at night",
+      "at": "2026-12-22",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleepless-nights/",
+      "route": "/questions/bible-verses-for-sleepless-nights/",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "bible verses for sleepless nights",
+      "stage": "search"
+    },
+    {
+      "query": "bedtime prayer for couples",
+      "at": "2026-12-22",
+      "url": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
+      "route": "/zh/questions/bedtime-prayer/",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "bedtime prayer",
+      "stage": "search"
+    },
+    {
+      "query": "bible verses to relax and sleep",
+      "at": "2026-12-22",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
+      "route": "/questions/bible-verses-for-sleep-8-hours/",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "bible verses for sleep 8 hours",
+      "stage": "search"
+    },
+    {
+      "query": "calming bible verses for sleep",
+      "at": "2026-12-22",
+      "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
+      "route": "/questions/bible-verses-for-sleep-8-hours/",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "bible verses for sleep 8 hours",
       "stage": "search"
     }
   ]

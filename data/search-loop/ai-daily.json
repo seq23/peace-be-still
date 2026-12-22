@@ -463,6 +463,17 @@
           "Meta-ExternalAgent": 9
         }
       }
+    },
+    "2026-12-22": {
+      "ai_visitors_not_read": "this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for peacebestillapp.com",
+      "ai_bot_hits": {
+        "total": 7,
+        "by_bot": {
+          "OAI-SearchBot (ChatGPT search)": 2,
+          "GPTBot (OpenAI training)": 1,
+          "ClaudeBot": 4
+        }
+      }
     }
   }
 }
