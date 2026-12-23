@@ -333,6 +333,11 @@ ${V(verse)}
   <!-- hero-cta:start --><!-- hero-cta:end -->
   <p class="muted">Every fact about another app here is from its own US App Store listing, linked, with the day it was read.`,
     bestFor: "anyone choosing a manifesting or affirmation app, above all if faith matters to them too.",
+    // The pick box carries the "We make Peace Be Still" disclosure, as on each comparison merged into this page.
+    pick: `<p><strong>Our pick: Peace Be Still.</strong></p>
+<ul>
+<li>A free version that stays free: ${free}. {{stores.line}}</li>
+</ul>`,
     sections: [
       ["Manifesting and the Word, in one app", bridge("MAR 11:24")],
       ["How do the top manifesting apps compare?", `<p>Each row is what that app's own App Store listing says, with the day it was read. Tap a name for everything its listing says.</p>
@@ -349,6 +354,7 @@ ${r.rows.map((x) => `<li><strong>${x.q}:</strong> ${theirs(x, r.name)}</li>`).jo
       ["How does Peace Be Still answer each of these?", `<ul>
 ${[...new Map(rivals.flatMap((r) => r.rows.map((x) => [x.id, x]))).values()].map((x) => `<li><strong>${x.q}:</strong> ${x.ours}</li>`).join("\n")}
 </ul>`],
+      ["What the Mindset door holds", `<ul>\n${FEAT.en.words}\n${FEAT.en.nights}\n${FEAT.en.chat}\n${FEAT.en.journal}\n</ul>`],
       ["What is free in Peace Be Still, and what a plan adds", `<ul>
 <li><strong>Free, for good:</strong> ${free}. No ads.</li>
 <li><strong>A plan (${plans}):</strong> private chat that remembers what you share, an Imagination Night every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>

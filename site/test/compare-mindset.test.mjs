@@ -4,7 +4,7 @@
 // fact, zero rivals passing, our own label drifting from the "we" rows, and a vs page on a neutral list.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { MOVED } from "../src/app.js";
 import { mindsetComparePages, rivalRows, selfFindings, pageFacts, MINDSET_DATA, MINDSET_INDEX } from "../content/compare.mjs";
 import { refresh, parsePage } from "../scripts/read-mindset-listings.mjs";
@@ -32,6 +32,18 @@ test("one comparison page for every compared app, on the Mindset door and built;
     assert.match(html, /<meta name="pbs:door" content="mindset">/, p.path);
     assert.match(html, /<h1>(Peace Be Still vs |The manifesting app with the Word beside it)/, p.path);
   }
+});
+
+test("the merged page and every other kept comparison page say we make the app they pick", () => {
+  const kept = readdirSync(`${PUB}compare`).map((d) => `/compare/${d}/`).filter((path) => !MOVED[path]);
+  assert.ok(kept.includes(MINDSET_INDEX) && kept.length >= 3, `kept comparison pages: ${kept}`);
+  for (const path of kept) assert.ok(built({ path }).includes("We make Peace Be Still, so weigh our pick accordingly"), path);
+});
+
+test("the merged page keeps what the Mindset door holds, with the free chat privacy note", () => {
+  const html = built({ path: MINDSET_INDEX });
+  assert.ok(html.includes("What the Mindset door holds"), "no section");
+  assert.ok(html.includes("uses a free AI service that may keep what you type"), "no free chat note");
 });
 
 test("zero apps, or an app whose read listing backs no row, stops the build by name (Rule 0)", () => {
