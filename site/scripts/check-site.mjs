@@ -77,12 +77,34 @@ const withoutUrls = (t) => t.replace(/<link rel="manifest"[^>]*>/g, "").replace(
 // (8) Claims the privacy policy and the app contradict (PR 256 review, 23 Dec 2026): free chat goes to
 // providers that may keep and learn from it, paid chat is private for the first 50 messages a day, and
 // not every chapter has audio. Legal pages are the source these are held to, so they are not checked.
+// This is the word-level backstop; search-loop's product check reads meaning against product.facts.
 const LEGAL_PAGE = /(?:^|\/)(?:privacy|privacidad|terms|terminos)(?:\.html)?\/?$/;
+const either = (...parts) => new RegExp(parts.map((p) => p.source).join("|"), "i");
+const CHAT = "(?:chats?(?: history)?|conversations?|reflections?|messages|what you (?:type|write|share|say))";
+const SURE = "(?:completely |totally |entirely |fully |strictly |always |100% )?";
 const CLAIMS = [
   [/(?<!identificador (?:de instalación )?)(?:\banonym(?:ous|ously|ity)\b(?! install id| app user id)|\banónim[oa]s?\b|익명|匿名)/i, null, "says something is anonymous"],
-  [/\byour (?:chats?(?: history)?|conversations?(?: with [^.!?]{0,30})?) (?:is|are) (?:not|never) used (?:to train|for training)\b|\btus? (?:chats?|conversaci[oó]n(?:es)?) (?:no|nunca) se usan? para entrenar/i, /\bpaid\b|de pago/i, "says your chats are not used for training without saying paid"],
-  [/\bpaid (?:plan|chat) is private\b|\bwith a paid plan,? (?:it|the chat) is private\b|\bprivate with a paid plan\b|\bprivado con un plan de pago\b|\bcon un plan de pago es privado\b/i, /\b50\b/, "says paid chat is private without the 50 a day limit"],
-  [/\b(?:hear|listen(?:ing)? to|read (?:and|or) (?:hear|listen to)) (?:the )?(?:whole|entire) (?:King James |KJV )?Bible\b/i, null, "says the whole Bible can be heard"],
+  [either(
+    /\b(?:chats?(?: history)?|conversations?(?: with [^.!?]{0,30})?|messages|reflections) (?:is |are |will )?(?:not|never) (?:be )?(?:used (?:to train|for training)|train)/,
+    /\b(?:we|it|they) (?:never|do not|does not|don't|doesn't|will not|won't) (?:use (?:your |the )?(?:chats?|conversations?|messages?|reflections?|words|what you (?:type|write|share|say))[^.!?]{0,20}\b(?:to train|for training)|train[^.!?]{0,30}\b(?:on|with) (?:your |the )?(?:chats?|conversations?|messages?|reflections?|words|what you))/,
+    /\btus? (?:chats?|conversaci[oó]n(?:es)?) (?:no|nunca) se usan? para entrenar|\b(?:nunca|no) (?:usamos|utilizamos) (?:tus? )?(?:chats?|conversaci[oó]n(?:es)?|mensajes) para entrenar/,
+  ), /\bpaid\b|de pago|\bprivate (?:chats?|messages?)\b|\bchats? privados?\b|Cloudflare|\b13 (?:to|a) 17\b/i, "says your chats are not used for training without saying paid"],
+  [either(
+    new RegExp(`\\b${CHAT}(?: [\\w']+){0,5}? (?:is|are|stays?|remains?|(?:is |are )?kept) ${SURE}(?:private|confidential|secure)\\b`),
+    new RegExp(`\\bkeeps? (?:[\\w']+ ){0,8}?${CHAT}(?: [\\w']+){0,5}? ${SURE}(?:private|confidential|secure)\\b`),
+    /\b(?:completely|totally|entirely|fully|always|100%) (?:private|confidential)\b/,
+    /\bbetween you and (?:the app|Peace Be Still)\b/,
+    /\bpaid (?:plan|chat) is private\b|\bwith a paid plan,? (?:it|the chat) is private\b|\bprivate with a paid plan\b/,
+    /\b(?:chats?|conversaci[oó]n(?:es)?|mensajes|reflexiones)(?: [\wáéíóúñü]+){0,5}? (?:son|es|est[aá]n?|se mantienen?|se quedan?|siguen?) (?:completamente |totalmente |siempre |estrictamente )?(?:privad[oa]s?|confidencial(?:es)?)\b/,
+    /\b(?:completamente|totalmente|siempre) (?:privad[oa]s?|confidencial(?:es)?)\b|\bprivado con un plan de pago\b|\bcon un plan de pago es privado\b/,
+  ), /\b50\b|\bfirst chat\b|\bprimer chat\b|\bwhether\b|\bonly (?:if|when)\b|\?["”]?\s*$|(?:\bnot|n't) (?:completely |entirely |fully |always )?(?:private|confidential|secure)\b|\bno (?:es|son|est[aá]n?) (?:\S+ )?(?:privad|confidencial)/i, "says chat is private without the 50 a day limit"],
+  [either(
+    /\b(?:hear|listen(?:ing)? to|read (?:and|or) (?:hear|listen to)) (?:the )?(?:whole|entire) (?:King James |KJV )?Bible\b/,
+    /\b(?:whole|entire) (?:King James |KJV )?Bible[^.!?;,]{0,20}\b(?:to|and|or) (?:hear|listen)\b(?! (?:to )?(?:most|many|nearly|some)\b)/,
+    /(?<!\bnearly |\balmost |\bnot )\b(?:hear|listen to) (?:every|each|all(?: the)?) chapters?\b/,
+    /(?<!\bnearly |\balmost |\bnot )\bevery chapter (?:is )?(?:read aloud|with audio|narrated)\b/,
+    /(?:\bescuch\w*|\bo[ií]r) (?:toda la Biblia|la Biblia (?:completa|entera))|(?:toda la Biblia|la Biblia (?:completa|entera))[^.!?;,]{0,20}\b(?:y|o|para) (?:escuchar|o[ií]r)\b/,
+  ), null, "says the whole Bible can be heard"],
 ];
 // A page's words (JSON-LD included), one line per block element.
 const BLOCKS = new Set("p li h1 h2 h3 h4 h5 h6 div td th tr br title script ul ol table section header footer main nav".split(" "));
