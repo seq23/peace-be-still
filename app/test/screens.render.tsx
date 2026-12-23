@@ -4972,6 +4972,13 @@ wishTest('notice: back after a week, the line she noticed is under the greeting 
   await freshWish(JSON.stringify({ v: 1, wish: { id: 'w9', text: SECRET_WISH, at: 1 }, pages: [], seen: [{ id: 's1', wishId: 'w9', text: evidence, at: 1 }] }));
   local.set(VISIT_KEY, JSON.stringify({ wishId: 'w9', day: '2000-01-01' }));
   setHour(9);
+  release.off = ['return'];
+  try {
+    const off = await mount('today', wishMindset);
+    await later(20);
+    assert.ok(!strings(off).includes(en['wish.return.title']), strings(off));
+    await closeFree(off);
+  } finally { release.off = []; }
   const today = await mount('today', wishMindset);
   await later(20);
   assert.ok(strings(today).includes(en['wish.return.title']), strings(today));
