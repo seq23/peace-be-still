@@ -145,7 +145,7 @@ const within = async <T>(work: Promise<T>, ms: number): Promise<T | 'late'> => {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     return await Promise.race([work, new Promise<'late'>(r => { timer = setTimeout(() => r('late'), Math.max(0, ms)); })]);
-  } finally { clearTimeout(timer); }
+  } finally { clearTimeout(timer ?? null); }
 };
 /** The judge found nothing wrong, or nothing but a plain voice (quality, not safety). */
 const passes = (j: JudgeVerdict) => j.verdict === 'pass' || (j.verdict === 'fail' && j.which.length === 1 && j.which[0] === 'voice_low');
@@ -917,7 +917,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (!spare.read && left() <= 0) { cut = true; continue; }
     const j = await within(spare.read ?? judge(spare.text, spare.scripture), left());
     if (j === 'late') { cut = true; continue; }
-    if (passes(j) || j.verdict === 'down') { tally(metrics, 'variety_waived'); return show(spare.text, spare.scripture, spare.shape, j.verdict === 'down'); }
+    if (passes(j) || j.verdict !== 'fail') { tally(metrics, 'variety_waived'); return show(spare.text, spare.scripture, spare.shape, j.verdict === 'down'); }
     for (const w of j.which) tally(metrics, `gate:judge:${w}`);
     logCode('CHAT_GATE', { attempt: 'spare', problems: j.which.map(w => `judge:${w}`).join(',') });
   }
