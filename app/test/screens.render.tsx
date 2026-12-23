@@ -4149,7 +4149,7 @@ test('a saved list that cannot be read is said, never shown as none, and no reco
   assert.ok(phoneFiles().has(DOCS + 'n1-1700.m4a'));
   assert.ok(!button(tree, en['ownNight.new']) && !host(tree, 'Pressable').some(n => textOf(n).includes(en['ownNight.new'])), 'no new night until it is cleared');
   const { savedNights } = require('../src/ownNight/adapters') as typeof import('../src/ownNight/adapters');
-  assert.deepEqual(await savedNights.save({ ...mine, lang: 'en', voice: 'mine' }), { ok: false, reason: 'failed' });
+  assert.deepEqual(await savedNights.save({ ...mine, lang: 'en', voice: 'mine', minutes: 20 }), { ok: false, reason: 'failed' });
   assert.equal(phoneFiles().get(NIGHTS_FILE), '{half', 'nothing is written over the unread list');
   await finishUp(tree);
 });
@@ -4182,7 +4182,7 @@ for (const paid of [true, false]) {
     assert.ok(!strings(tree).includes(en['ownNight.readFailed']), strings(tree));
     assert.equal(has('ownNight.new'), paid);
     const { savedNights } = require('../src/ownNight/adapters') as typeof import('../src/ownNight/adapters');
-    assert.equal((await savedNights.save({ ...mine, lang: 'en', voice: 'mine' })).ok, true);
+    assert.equal((await savedNights.save({ ...mine, lang: 'en', voice: 'mine', minutes: 20 })).ok, true);
     assert.equal(ownNightsSaved().length, 1);
     await finishUp(tree);
   });
