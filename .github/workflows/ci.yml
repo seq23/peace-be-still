@@ -51,6 +51,8 @@ jobs:
       - run: node --test scripts/test/store-shots-chat-retry.test.mjs
       # The Search Loop's pages reach the live site: its push starts no Site run, so the loop starts it (scripts/deploy/site-gap.mjs).
       - run: node --test scripts/test/site-gap.test.mjs
+      # A site change runs the app tests: they read the built pages (main red, 22 Dec 2026).
+      - run: node --test scripts/test/app-check-area.test.mjs
   # The HTML text helper on htmlparser2 and the KRV importer that keeps every word of a verse (engfix #216, #225).
   html-text:
     runs-on: ubuntu-latest
@@ -118,7 +120,7 @@ jobs:
         with: { persist-credentials: false, fetch-depth: 2 }
       - id: area
         run: |
-          if git diff --name-only HEAD^1 HEAD | grep -qE '^(app/|worker/src/|worker/wrangler\.jsonc|content/bible/|store/|legal/|scripts/content/rules\.mjs|\.github/workflows/ci\.yml)'; then echo "changed=yes" >> "$GITHUB_OUTPUT"; else echo "changed=no" >> "$GITHUB_OUTPUT"; echo "no app or shared Worker file changed: nothing to test here"; fi
+          if git diff --name-only HEAD^1 HEAD | grep -qE '^(app/|site/|worker/src/|worker/wrangler\.jsonc|content/bible/|store/|legal/|scripts/content/rules\.mjs|\.github/workflows/ci\.yml)'; then echo "changed=yes" >> "$GITHUB_OUTPUT"; else echo "changed=no" >> "$GITHUB_OUTPUT"; echo "no app or shared Worker file changed: nothing to test here"; fi
       - if: steps.area.outputs.changed == 'yes'
         uses: actions/setup-node@v4
         with:
