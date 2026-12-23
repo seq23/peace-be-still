@@ -8,6 +8,7 @@ const DES = { published: "2026-11-18", updated: "2026-11-18", publishedText: "18
 import { SLEEP } from "./blitz-sleep.mjs";
 import { BIBLE_SHORTS_PAGES } from "./blitz-bible-shorts.mjs";
 import { BLACK } from "./blitz-black.mjs";
+import { MOVED } from "../src/app.js";
 import { APPS } from "./blitz-apps.mjs";
 import { ES } from "./blitz-es.mjs";
 import { KO } from "./diaspora-ko.mjs";
@@ -24,7 +25,8 @@ import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS, TEACHER_I18N, TEACHER_PATHS_
 import { claimText } from "./parts.mjs";
 import { PROMO_PAGES } from "./promo-code.mjs";
 
-export const PAGES = [
+// A page with a MOVED line (site/src/app.js) is retired: its source stays, it is not built.
+const ALL = [
   {
     ...D, lang: "en", door: "faith", group: "Sleep, prayer and Bible verses", path: "/questions/whispered-bible-for-sleep/",
     title: "Whispered Bible for sleep: how it works · Peace Be Still",
@@ -392,6 +394,7 @@ ${V("PSA 91:2", "es")}`],
   ...SEASON,
   ...TEACHER_I18N,
 ];
+export const PAGES = ALL.filter((p) => !MOVED[p.path]);
 
 // The teacher and method pages are listed: false (off the shared index), so the Mindset hub links them.
 MINDSET.find((p) => p.path === "/mindset/").related.push(...TEACHER_PATHS);

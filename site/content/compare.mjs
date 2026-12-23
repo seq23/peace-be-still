@@ -335,12 +335,20 @@ ${V(verse)}
     bestFor: "anyone choosing a manifesting or affirmation app, above all if faith matters to them too.",
     sections: [
       ["Manifesting and the Word, in one app", bridge("MAR 11:24")],
-      ["How do the top manifesting apps compare?", `<p>Each row is what that app's own App Store listing says, with the day it was read. Tap a name for the full side by side.</p>
+      ["How do the top manifesting apps compare?", `<p>Each row is what that app's own App Store listing says, with the day it was read. Tap a name for everything its listing says.</p>
 <table class="t"><thead><tr><th>App</th><th>The Bible in the app</th><th>Data used to track you</th><th>Billed by the week</th></tr></thead><tbody>
 <tr><th scope="row">Peace Be Still</th><td data-label="The Bible in the app">Yes: the whole King James Bible, behind the God's Word door</td><td data-label="Data used to track you">None</td><td data-label="Billed by the week">Never: ${plans}</td></tr>
-${rivals.map((r) => { const l = r.listing; const wk = r.rows.find((x) => x.id === "weekly"); return `<tr><th scope="row"><a href="${r.path}">${r.name}</a> <span class="muted">(<a class="src" rel="nofollow noopener" href="${l.url}">listing</a>, checked ${r.checked})</span></th><td data-label="The Bible in the app">${l.mentions.bible ? "Mentioned in its listing" : "Not mentioned in its listing"}</td><td data-label="Data used to track you">${l.tracks.length ? list(l.tracks) : "None listed"}</td><td data-label="Billed by the week">${wk ? "Weekly items in its purchases list" : "None in its purchases list"}</td></tr>`; }).join("\n")}
+${rivals.map((r) => { const l = r.listing; const wk = r.rows.find((x) => x.id === "weekly"); return `<tr><th scope="row"><a href="#app-${r.slug}">${r.name}</a> <span class="muted">(<a class="src" rel="nofollow noopener" href="${l.url}">listing</a>, checked ${r.checked})</span></th><td data-label="The Bible in the app">${l.mentions.bible ? "Mentioned in its listing" : "Not mentioned in its listing"}</td><td data-label="Data used to track you">${l.tracks.length ? list(l.tracks) : "None listed"}</td><td data-label="Billed by the week">${wk ? "Weekly items in its purchases list" : "None in its purchases list"}</td></tr>`; }).join("\n")}
 </tbody></table>
 <p class="muted">${rivals.map((r) => r.name).join(", ")} and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.</p>`],
+      ["What does each app's listing say?", `${rivals.map((r) => `<h3 id="app-${r.slug}">Peace Be Still vs ${r.name}</h3>
+<p class="muted">${r.listing.app}, by ${r.listing.owner}.</p>
+<ul>
+${r.rows.map((x) => `<li><strong>${x.q}:</strong> ${theirs(x, r.name)}</li>`).join("\n")}
+</ul>`).join("\n")}`],
+      ["How does Peace Be Still answer each of these?", `<ul>
+${[...new Map(rivals.flatMap((r) => r.rows.map((x) => [x.id, x]))).values()].map((x) => `<li><strong>${x.q}:</strong> ${x.ours}</li>`).join("\n")}
+</ul>`],
       ["What is free in Peace Be Still, and what a plan adds", `<ul>
 <li><strong>Free, for good:</strong> ${free}. No ads.</li>
 <li><strong>A plan (${plans}):</strong> private chat that remembers what you share, an Imagination Night every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
@@ -355,8 +363,7 @@ ${rivals.map((r) => { const l = r.listing; const wk = r.rows.find((x) => x.id ==
     ],
     sources: [...rivals.map((r) => [`${r.listing.app}: App Store listing (US), checked ${r.checked}`, r.listing.url]), ["Peace Be Still privacy policy", "/privacy"]],
     notAffiliated: rivals.map((r) => r.name).join(", "),
-    relatedTitle: "Side by side",
-    related: [...rivals.map((r) => r.path), ...BRIDGE_PATHS, "/mindset/", "/questions/manifestation-app/"],
+    related: [...BRIDGE_PATHS, "/mindset/", "/questions/manifestation-app/"],
   };
   const pages = rivals.map((r) => {
     const n = r.name;

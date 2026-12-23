@@ -25,7 +25,22 @@ import { storeTarget } from "../content/store-links.mjs";
 export const APEX = "peacebestillapp.com";
 const MAX_BODY = 2048;
 // 18 Nov 2026: the Black Bible app question page became the /black-bible-app/ landing page.
-export const MOVED = { "/questions/black-bible-app/": "/black-bible-app/" };
+export const MOVED = {
+  "/questions/black-bible-app/": "/black-bible-app/",
+  // 22 Dec 2026: merged pages (Google stopped holding them). The source content stays; delete a line to bring a page back.
+  "/compare/peace-be-still-vs-aya/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-i-am/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-innertune/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-law-of-attraction-toolbox/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-manifest-affirmations/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-manifest/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-mantra/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-soul/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-stella/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-thinkup/": "/compare/manifestation-apps/",
+  "/questions/black-people-in-the-bible/": "/questions/who-are-black-people-in-the-bible/",
+  "/questions/who-is-black-in-the-bible/": "/questions/who-are-black-people-in-the-bible/",
+};
 
 const HEADERS = {
   "Content-Security-Policy":

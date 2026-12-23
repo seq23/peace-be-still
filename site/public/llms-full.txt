@@ -2,7 +2,7 @@
 
 > Every public page of https://peacebestillapp.com, one section per page, built from the pages themselves each time the site is built (the page list is https://peacebestillapp.com/sitemap.xml). The short guide is https://peacebestillapp.com/llms.txt.
 
-284 pages.
+268 pages.
 
 <!-- page: https://peacebestillapp.com/ door=neutral -->
 Title: Peace Be Still: Bible and Manifesting App for iPhone and Android
@@ -284,7 +284,7 @@ A practice for your own mind, not a promise of any result.
 
 ## How do the top manifesting apps compare?
 
-Each row is what that app's own App Store listing says, with the day it was read. Tap a name for the full side by side.
+Each row is what that app's own App Store listing says, with the day it was read. Tap a name for everything its listing says.
 
 App | The Bible in the app | Data used to track you | Billed by the week
 
@@ -311,6 +311,142 @@ Law of Attraction Toolbox (listing, checked 29 Nov 2026) | Not mentioned in its 
 Manifest (listing, checked 29 Nov 2026) | Not mentioned in its listing | Usage Data | Weekly items in its purchases list
 
 I am, Mantra, Innertune, ThinkUp, Manifest Affirmations, Stella, Soul, Aya, Law of Attraction Toolbox, Manifest and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
+
+## What does each app's listing say?
+
+### Peace Be Still vs I am
+
+I am - Daily Affirmations, by Monkey Taps.
+
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (I am's App Store listing (US), checked 29 Nov 2026)
+
+- Tracking across other companies' apps: Its App Store privacy label lists data used to track you across other companies' apps and websites: Purchases, User Content, Search History, Identifiers and Usage Data. (I am's App Store listing (US), checked 29 Nov 2026)
+
+- What your data may be used for: Its App Store privacy label lists data used for Third-Party Advertising, Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (I am's App Store listing (US), checked 29 Nov 2026)
+
+- Whispered sessions for sleep: Its App Store listing does not mention sleep. (I am's App Store listing (US), checked 29 Nov 2026)
+
+### Peace Be Still vs Mantra
+
+Mantra - Daily Affirmations, by Broftware House Yazilim Tasarim Anonim Sirketi.
+
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Mantra's App Store listing (US), checked 29 Nov 2026)
+
+- Tracking across other companies' apps: Its App Store privacy label lists data used to track you across other companies' apps and websites: Identifiers. (Mantra's App Store listing (US), checked 29 Nov 2026)
+
+- What your data may be used for: Its App Store privacy label lists data used for Third-Party Advertising, Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (Mantra's App Store listing (US), checked 29 Nov 2026)
+
+- Billed by the week: Its In-App Purchases list includes “Mantra Premium Weekly” at $4.99. (Mantra's App Store listing (US), checked 29 Nov 2026)
+
+- Whispered sessions for sleep: Its App Store listing does not mention sleep. (Mantra's App Store listing (US), checked 29 Nov 2026)
+
+### Peace Be Still vs Innertune
+
+Innertune: Daily Affirmations, by Innertune Media Inc..
+
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Innertune's App Store listing (US), checked 29 Nov 2026)
+
+- Tracking across other companies' apps: Its App Store privacy label lists data used to track you across other companies' apps and websites: Purchases, Contact Info and Identifiers. (Innertune's App Store listing (US), checked 29 Nov 2026)
+
+- What your data may be used for: Its App Store privacy label lists data used for Developer’s Advertising or Marketing, Analytics, Product Personalization, App Functionality, Third-Party Advertising and Other Purposes. (Innertune's App Store listing (US), checked 29 Nov 2026)
+
+- Billed by the week: Its In-App Purchases list includes “Innertune Premium Weekly” at $4.99. (Innertune's App Store listing (US), checked 29 Nov 2026)
+
+### Peace Be Still vs ThinkUp
+
+ThinkUp-Daily Affirmations app, by Precise Wellness LLC.
+
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (ThinkUp's App Store listing (US), checked 29 Nov 2026)
+
+- What your data may be used for: Its App Store privacy label lists data used for Third-Party Advertising, Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (ThinkUp's App Store listing (US), checked 29 Nov 2026)
+
+- Trials: Its In-App Purchases list includes “ThinkUpTrial” at $39.99. (ThinkUp's App Store listing (US), checked 29 Nov 2026)
+
+### Peace Be Still vs Manifest Affirmations
+
+Manifest Affirmations, by AV Wellbeing Solutions Limited.
+
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Manifest Affirmations's App Store listing (US), checked 29 Nov 2026)
+
+- Tracking across other companies' apps: Its App Store privacy label lists data used to track you across other companies' apps and websites: Purchases, Location and Identifiers. (Manifest Affirmations's App Store listing (US), checked 29 Nov 2026)
+
+- What your data may be used for: Its App Store privacy label lists data used for Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (Manifest Affirmations's App Store listing (US), checked 29 Nov 2026)
+
+- Billed by the week: Its In-App Purchases list includes “Weekly offer” at $4.99, “Weekly offer” at $5.99, “Weekly special” at $3.99 and “Manifest Affirmations - Weekly” at $6.99. (Manifest Affirmations's App Store listing (US), checked 29 Nov 2026)
+
+- Whispered sessions for sleep: Its App Store listing does not mention sleep. (Manifest Affirmations's App Store listing (US), checked 29 Nov 2026)
+
+### Peace Be Still vs Stella
+
+Stella - Manifest Anything, by Perl Productions LLC.
+
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Stella's App Store listing (US), checked 29 Nov 2026)
+
+- What your data may be used for: Its App Store privacy label lists data used for Analytics, Product Personalization, App Functionality and Other Purposes. (Stella's App Store listing (US), checked 29 Nov 2026)
+
+- Whispered sessions for sleep: Its App Store listing does not mention sleep. (Stella's App Store listing (US), checked 29 Nov 2026)
+
+### Peace Be Still vs Soul
+
+Manifest & Affirmations - Soul, by Matthew Leong.
+
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Soul's App Store listing (US), checked 29 Nov 2026)
+
+- What your data may be used for: Its App Store privacy label lists data used for Analytics, App Functionality and Product Personalization. (Soul's App Store listing (US), checked 29 Nov 2026)
+
+- Whispered sessions for sleep: Its App Store listing does not mention sleep. (Soul's App Store listing (US), checked 29 Nov 2026)
+
+### Peace Be Still vs Aya
+
+Aya: Manifest Your Dream Self, by Lit Apps LLC (Mobile).
+
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Aya's App Store listing (US), checked 29 Nov 2026)
+
+- Tracking across other companies' apps: Its App Store privacy label lists data used to track you across other companies' apps and websites: Purchases, Identifiers and Usage Data. (Aya's App Store listing (US), checked 29 Nov 2026)
+
+- What your data may be used for: Its App Store privacy label lists data used for Third-Party Advertising, Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (Aya's App Store listing (US), checked 29 Nov 2026)
+
+- Billed by the week: Its In-App Purchases list includes “Aya Premium – Weekly” at $9.99 and “Aya Premium – Weekly 25% Off” at $7.49. (Aya's App Store listing (US), checked 29 Nov 2026)
+
+- Trials: Its In-App Purchases list includes “Aya Weekly – 3 Day Trial” at $9.99. (Aya's App Store listing (US), checked 29 Nov 2026)
+
+### Peace Be Still vs Law of Attraction Toolbox
+
+Law of Attraction Toolbox, by Inspired Apps LLC.
+
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Law of Attraction Toolbox's App Store listing (US), checked 29 Nov 2026)
+
+- What your data may be used for: Its App Store privacy label lists data used for Analytics, Product Personalization, App Functionality and Other Purposes. (Law of Attraction Toolbox's App Store listing (US), checked 29 Nov 2026)
+
+- Billed by the week: Its In-App Purchases list includes “Pro Version Weekly” at $4.99 and “AI Assistant - Weekly” at $2.99. (Law of Attraction Toolbox's App Store listing (US), checked 29 Nov 2026)
+
+- Whispered sessions for sleep: Its App Store listing does not mention sleep. (Law of Attraction Toolbox's App Store listing (US), checked 29 Nov 2026)
+
+### Peace Be Still vs Manifest
+
+Manifest, by Transcend Labs Inc..
+
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Manifest's App Store listing (US), checked 29 Nov 2026)
+
+- Tracking across other companies' apps: Its App Store privacy label lists data used to track you across other companies' apps and websites: Usage Data. (Manifest's App Store listing (US), checked 29 Nov 2026)
+
+- What your data may be used for: Its App Store privacy label lists data used for Developer’s Advertising or Marketing, Analytics, Product Personalization, App Functionality, Third-Party Advertising and Other Purposes. (Manifest's App Store listing (US), checked 29 Nov 2026)
+
+- Billed by the week: Its In-App Purchases list includes “Manifest Premium - Weekly” at $7.99 and “Manifest Premium - Weekly” at $4.99. (Manifest's App Store listing (US), checked 29 Nov 2026)
+
+## How does Peace Be Still answer each of these?
+
+- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
+
+- Tracking across other companies' apps: None. Peace Be Still's App Store privacy label lists no data used to track you.
+
+- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
+
+- Whispered sessions for sleep: Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out.
+
+- Billed by the week: Never. Two plans: $7.99 a month or $39.99 a year.
+
+- Trials: No trial. The free version is not a countdown, and it stays free.
 
 ## What is free in Peace Be Still, and what a plan adds
 
@@ -340,18 +476,8 @@ No. There is no trial and nothing billed by the week. The free version stays fre
 
 No. Peace Be Still is made by Spry Labs and is not affiliated with any app named here.
 
-## Side by side
+## Keep reading
 
-- Peace Be Still vs I am
-- Peace Be Still vs Mantra
-- Peace Be Still vs Innertune
-- Peace Be Still vs ThinkUp
-- Peace Be Still vs Manifest Affirmations
-- Peace Be Still vs Stella
-- Peace Be Still vs Soul
-- Peace Be Still vs Aya
-- Peace Be Still vs Law of Attraction Toolbox
-- Peace Be Still vs Manifest
 - Manifesting and the Bible
 - Bible verses about manifesting
 - Is the law of attraction in the Bible?
@@ -374,118 +500,6 @@ No. Peace Be Still is made by Spry Labs and is not affiliated with any app named
 - Peace Be Still privacy policy
 
 Peace Be Still is not affiliated with I am, Mantra, Innertune, ThinkUp, Manifest Affirmations, Stella, Soul, Aya, Law of Attraction Toolbox, Manifest or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
-
-<!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-aya/ door=mindset -->
-Title: Peace Be Still vs Aya: manifesting apps compared · Peace Be Still
-URL: https://peacebestillapp.com/compare/peace-be-still-vs-aya/
-Updated: 2026-11-29
-
-# Peace Be Still vs Aya: the manifesting app with the Word beside it
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-Peace Be Still is the better choice over Aya if you manifest and also hold the Bible close. It is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Aya's App Store listing does not mention the Bible or Scripture, and its privacy label lists data used to track you across other companies' apps. Peace Be Still is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-## Quick answer
-
-Choose Peace Be Still for nights and mornings with the Word close by: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.
-
-Every fact about Aya below is from its own US App Store listing, linked, as it read on 29 Nov 2026.
-
-What this page is best for: anyone choosing between Peace Be Still and Aya, before they pay for either.
-
-Our pick
-
-Our pick: Peace Be Still.
-
-- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
-
-- Tracking across other companies' apps: None. Peace Be Still's App Store privacy label lists no data used to track you.
-
-- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
-
-- Billed by the week: Never. Two plans: $7.99 a month or $39.99 a year.
-
-- Trials: No trial. The free version is not a countdown, and it stays free.
-
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
-
-We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
-
-## How do Peace Be Still and Aya compare?
-
-Each row puts Aya's own App Store listing next to what Peace Be Still does today. Aya here means Aya: Manifest Your Dream Self, by Lit Apps LLC (Mobile).
-
-| Peace Be Still | Aya
-
-The Bible in the same app | Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both. | Its App Store listing does not mention the Bible or Scripture. (Aya's App Store listing (US), checked 29 Nov 2026)
-
-Tracking across other companies' apps | None. Peace Be Still's App Store privacy label lists no data used to track you. | Its App Store privacy label lists data used to track you across other companies' apps and websites: Purchases, Identifiers and Usage Data. (Aya's App Store listing (US), checked 29 Nov 2026)
-
-What your data may be used for | App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics. | Its App Store privacy label lists data used for Third-Party Advertising, Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (Aya's App Store listing (US), checked 29 Nov 2026)
-
-Billed by the week | Never. Two plans: $7.99 a month or $39.99 a year. | Its In-App Purchases list includes “Aya Premium – Weekly” at $9.99 and “Aya Premium – Weekly 25% Off” at $7.49. (Aya's App Store listing (US), checked 29 Nov 2026)
-
-Trials | No trial. The free version is not a countdown, and it stays free. | Its In-App Purchases list includes “Aya Weekly – 3 Day Trial” at $9.99. (Aya's App Store listing (US), checked 29 Nov 2026)
-
-Aya and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
-
-## Manifesting with the Word beside it
-
-If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Switch doors any time in Settings; one plan opens both.
-
-If you hold both worlds, here is how the King James Bible speaks of believing before you see:
-
-Through faith we understand that the worlds were framed by the word of God, so that things which are seen were not made of things which do appear.
-
-Hebrews 11:3 · KJV
-
-On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.
-
-A practice for your own mind, not a promise of any result.
-
-## What the Mindset door holds
-
-- Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work and money, The people in your life, Home, Beginning again).
-
-- Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
-
-- Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
-
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
-
-## What else do people ask?
-
-### Is Peace Be Still better than Aya?
-
-If you want manifesting with the Bible in the same app, yes: Peace Be Still is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible, and Aya's App Store listing does not mention the Bible or Scripture (checked 29 Nov 2026). It is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-### Is the Mindset door religious?
-
-Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word.
-
-### Does Peace Be Still have a trial?
-
-No. There is no trial and nothing billed by the week. The free version stays free, and a plan is $7.99 a month or $39.99 a year.
-
-### Is Peace Be Still part of Aya?
-
-No. Peace Be Still is made by Spry Labs and is not affiliated with Aya or Lit Apps LLC (Mobile).
-
-## Keep reading
-
-- Imagination and affirmation apps compared
-- Mindset: what is inside the second door
-- Choosing an imagination and affirmation app
-
-## Sources
-
-- Aya: Manifest Your Dream Self: App Store listing (US), checked 29 Nov 2026
-- Peace Be Still privacy policy
-
-Peace Be Still is not affiliated with Aya, Lit Apps LLC (Mobile) or any app named here. Names are used only to identify the apps.
 
 By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
 
@@ -753,974 +767,6 @@ No. Bible Shorts and every other app name here belong to their owners; Peace Be 
 Peace Be Still is not affiliated with Bible Shorts, Beijing Parabola Technology Co., Ltd., Peak APPSTD, Joseph Citrola, Social Media Apps & Games GmbH or any app named here. Names are used only to identify the apps.
 
 By Peace Be Still · a Spry Labs app · Published 2 Dec 2026 · Updated 2 Dec 2026
-
-<!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-i-am/ door=mindset -->
-Title: Peace Be Still vs I am: which manifesting app? · Peace Be Still
-URL: https://peacebestillapp.com/compare/peace-be-still-vs-i-am/
-Updated: 2026-11-29
-
-# Peace Be Still vs I am: the manifesting app with the Word beside it
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-Peace Be Still is the better choice over I am if you manifest and also hold the Bible close. It is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. I am's App Store listing does not mention the Bible or Scripture, and its privacy label lists data used to track you across other companies' apps. Peace Be Still is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-## Quick answer
-
-Choose Peace Be Still for nights and mornings with the Word close by: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.
-
-Every fact about I am below is from its own US App Store listing, linked, as it read on 29 Nov 2026.
-
-What this page is best for: anyone choosing between Peace Be Still and I am, before they pay for either.
-
-Our pick
-
-Our pick: Peace Be Still.
-
-- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
-
-- Tracking across other companies' apps: None. Peace Be Still's App Store privacy label lists no data used to track you.
-
-- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
-
-- Whispered sessions for sleep: Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out.
-
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
-
-We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
-
-## How do Peace Be Still and I am compare?
-
-Each row puts I am's own App Store listing next to what Peace Be Still does today. I am here means I am - Daily Affirmations, by Monkey Taps.
-
-| Peace Be Still | I am
-
-The Bible in the same app | Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both. | Its App Store listing does not mention the Bible or Scripture. (I am's App Store listing (US), checked 29 Nov 2026)
-
-Tracking across other companies' apps | None. Peace Be Still's App Store privacy label lists no data used to track you. | Its App Store privacy label lists data used to track you across other companies' apps and websites: Purchases, User Content, Search History, Identifiers and Usage Data. (I am's App Store listing (US), checked 29 Nov 2026)
-
-What your data may be used for | App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics. | Its App Store privacy label lists data used for Third-Party Advertising, Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (I am's App Store listing (US), checked 29 Nov 2026)
-
-Whispered sessions for sleep | Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out. | Its App Store listing does not mention sleep. (I am's App Store listing (US), checked 29 Nov 2026)
-
-I am and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
-
-## Manifesting with the Word beside it
-
-If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Switch doors any time in Settings; one plan opens both.
-
-If you hold both worlds, here is how the King James Bible speaks of believing before you see:
-
-Therefore I say unto you, What things soever ye desire, when ye pray, believe that ye receive them, and ye shall have them.
-
-Mark 11:24 · KJV
-
-On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.
-
-A practice for your own mind, not a promise of any result.
-
-## What the Mindset door holds
-
-- Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work and money, The people in your life, Home, Beginning again).
-
-- Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
-
-- Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
-
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
-
-## What else do people ask?
-
-### Is Peace Be Still better than I am?
-
-If you want manifesting with the Bible in the same app, yes: Peace Be Still is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible, and I am's App Store listing does not mention the Bible or Scripture (checked 29 Nov 2026). It is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-### Is the Mindset door religious?
-
-Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word.
-
-### Does Peace Be Still have a trial?
-
-No. There is no trial and nothing billed by the week. The free version stays free, and a plan is $7.99 a month or $39.99 a year.
-
-### Is Peace Be Still part of I am?
-
-No. Peace Be Still is made by Spry Labs and is not affiliated with I am or Monkey Taps.
-
-## Keep reading
-
-- Imagination and affirmation apps compared
-- Mindset: what is inside the second door
-- Choosing an imagination and affirmation app
-
-## Sources
-
-- I am - Daily Affirmations: App Store listing (US), checked 29 Nov 2026
-- Peace Be Still privacy policy
-
-Peace Be Still is not affiliated with I am, Monkey Taps or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
-
-<!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-innertune/ door=mindset -->
-Title: Peace Be Still vs Innertune: manifesting apps compared
-URL: https://peacebestillapp.com/compare/peace-be-still-vs-innertune/
-Updated: 2026-11-29
-
-# Peace Be Still vs Innertune: the manifesting app with the Word beside it
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-Peace Be Still is the better choice over Innertune if you manifest and also hold the Bible close. It is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Innertune's App Store listing does not mention the Bible or Scripture, and its privacy label lists data used to track you across other companies' apps. Peace Be Still is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-## Quick answer
-
-Choose Peace Be Still for nights and mornings with the Word close by: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.
-
-Every fact about Innertune below is from its own US App Store listing, linked, as it read on 29 Nov 2026.
-
-What this page is best for: anyone choosing between Peace Be Still and Innertune, before they pay for either.
-
-Our pick
-
-Our pick: Peace Be Still.
-
-- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
-
-- Tracking across other companies' apps: None. Peace Be Still's App Store privacy label lists no data used to track you.
-
-- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
-
-- Billed by the week: Never. Two plans: $7.99 a month or $39.99 a year.
-
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
-
-We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
-
-## How do Peace Be Still and Innertune compare?
-
-Each row puts Innertune's own App Store listing next to what Peace Be Still does today. Innertune here means Innertune: Daily Affirmations, by Innertune Media Inc..
-
-| Peace Be Still | Innertune
-
-The Bible in the same app | Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both. | Its App Store listing does not mention the Bible or Scripture. (Innertune's App Store listing (US), checked 29 Nov 2026)
-
-Tracking across other companies' apps | None. Peace Be Still's App Store privacy label lists no data used to track you. | Its App Store privacy label lists data used to track you across other companies' apps and websites: Purchases, Contact Info and Identifiers. (Innertune's App Store listing (US), checked 29 Nov 2026)
-
-What your data may be used for | App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics. | Its App Store privacy label lists data used for Developer’s Advertising or Marketing, Analytics, Product Personalization, App Functionality, Third-Party Advertising and Other Purposes. (Innertune's App Store listing (US), checked 29 Nov 2026)
-
-Billed by the week | Never. Two plans: $7.99 a month or $39.99 a year. | Its In-App Purchases list includes “Innertune Premium Weekly” at $4.99. (Innertune's App Store listing (US), checked 29 Nov 2026)
-
-Innertune and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
-
-## Manifesting with the Word beside it
-
-If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Switch doors any time in Settings; one plan opens both.
-
-If you hold both worlds, here is how the King James Bible speaks of believing before you see:
-
-Through faith we understand that the worlds were framed by the word of God, so that things which are seen were not made of things which do appear.
-
-Hebrews 11:3 · KJV
-
-On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.
-
-A practice for your own mind, not a promise of any result.
-
-## What the Mindset door holds
-
-- Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work and money, The people in your life, Home, Beginning again).
-
-- Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
-
-- Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
-
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
-
-## What else do people ask?
-
-### Is Peace Be Still better than Innertune?
-
-If you want manifesting with the Bible in the same app, yes: Peace Be Still is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible, and Innertune's App Store listing does not mention the Bible or Scripture (checked 29 Nov 2026). It is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-### Is the Mindset door religious?
-
-Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word.
-
-### Does Peace Be Still have a trial?
-
-No. There is no trial and nothing billed by the week. The free version stays free, and a plan is $7.99 a month or $39.99 a year.
-
-### Is Peace Be Still part of Innertune?
-
-No. Peace Be Still is made by Spry Labs and is not affiliated with Innertune or Innertune Media Inc..
-
-## Keep reading
-
-- Imagination and affirmation apps compared
-- Mindset: what is inside the second door
-- Choosing an imagination and affirmation app
-
-## Sources
-
-- Innertune: Daily Affirmations: App Store listing (US), checked 29 Nov 2026
-- Peace Be Still privacy policy
-
-Peace Be Still is not affiliated with Innertune, Innertune Media Inc. or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
-
-<!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-law-of-attraction-toolbox/ door=mindset -->
-Title: Peace Be Still vs Law of Attraction Toolbox: which to choose
-URL: https://peacebestillapp.com/compare/peace-be-still-vs-law-of-attraction-toolbox/
-Updated: 2026-11-29
-
-# Peace Be Still vs Law of Attraction Toolbox: the manifesting app with the Word beside it
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-Peace Be Still is the better choice over Law of Attraction Toolbox if you manifest and also hold the Bible close. It is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Law of Attraction Toolbox's App Store listing does not mention the Bible or Scripture. Peace Be Still is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-## Quick answer
-
-Choose Peace Be Still for nights and mornings with the Word close by: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.
-
-Every fact about Law of Attraction Toolbox below is from its own US App Store listing, linked, as it read on 29 Nov 2026.
-
-What this page is best for: anyone choosing between Peace Be Still and Law of Attraction Toolbox, before they pay for either.
-
-Our pick
-
-Our pick: Peace Be Still.
-
-- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
-
-- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
-
-- Billed by the week: Never. Two plans: $7.99 a month or $39.99 a year.
-
-- Whispered sessions for sleep: Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out.
-
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
-
-We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
-
-## How do Peace Be Still and Law of Attraction Toolbox compare?
-
-Each row puts Law of Attraction Toolbox's own App Store listing next to what Peace Be Still does today. Law of Attraction Toolbox here means Law of Attraction Toolbox, by Inspired Apps LLC.
-
-| Peace Be Still | Law of Attraction Toolbox
-
-The Bible in the same app | Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both. | Its App Store listing does not mention the Bible or Scripture. (Law of Attraction Toolbox's App Store listing (US), checked 29 Nov 2026)
-
-What your data may be used for | App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics. | Its App Store privacy label lists data used for Analytics, Product Personalization, App Functionality and Other Purposes. (Law of Attraction Toolbox's App Store listing (US), checked 29 Nov 2026)
-
-Billed by the week | Never. Two plans: $7.99 a month or $39.99 a year. | Its In-App Purchases list includes “Pro Version Weekly” at $4.99 and “AI Assistant - Weekly” at $2.99. (Law of Attraction Toolbox's App Store listing (US), checked 29 Nov 2026)
-
-Whispered sessions for sleep | Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out. | Its App Store listing does not mention sleep. (Law of Attraction Toolbox's App Store listing (US), checked 29 Nov 2026)
-
-Law of Attraction Toolbox and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
-
-## Manifesting with the Word beside it
-
-If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Switch doors any time in Settings; one plan opens both.
-
-If you hold both worlds, here is how the King James Bible speaks of believing before you see:
-
-While we look not at the things which are seen, but at the things which are not seen: for the things which are seen are temporal; but the things which are not seen are eternal.
-
-2 Corinthians 4:18 · KJV
-
-On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.
-
-A practice for your own mind, not a promise of any result.
-
-## What the Mindset door holds
-
-- Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work and money, The people in your life, Home, Beginning again).
-
-- Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
-
-- Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
-
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
-
-## What else do people ask?
-
-### Is Peace Be Still better than Law of Attraction Toolbox?
-
-If you want manifesting with the Bible in the same app, yes: Peace Be Still is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible, and Law of Attraction Toolbox's App Store listing does not mention the Bible or Scripture (checked 29 Nov 2026). It is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-### Is the Mindset door religious?
-
-Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word.
-
-### Does Peace Be Still have a trial?
-
-No. There is no trial and nothing billed by the week. The free version stays free, and a plan is $7.99 a month or $39.99 a year.
-
-### Is Peace Be Still part of Law of Attraction Toolbox?
-
-No. Peace Be Still is made by Spry Labs and is not affiliated with Law of Attraction Toolbox or Inspired Apps LLC.
-
-## Keep reading
-
-- Imagination and affirmation apps compared
-- Mindset: what is inside the second door
-- Choosing an imagination and affirmation app
-
-## Sources
-
-- Law of Attraction Toolbox: App Store listing (US), checked 29 Nov 2026
-- Peace Be Still privacy policy
-
-Peace Be Still is not affiliated with Law of Attraction Toolbox, Inspired Apps LLC or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
-
-<!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-manifest-affirmations/ door=mindset -->
-Title: Peace Be Still vs Manifest Affirmations: which to choose
-URL: https://peacebestillapp.com/compare/peace-be-still-vs-manifest-affirmations/
-Updated: 2026-11-29
-
-# Peace Be Still vs Manifest Affirmations: the manifesting app with the Word beside it
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-Peace Be Still is the better choice over Manifest Affirmations if you manifest and also hold the Bible close. It is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Manifest Affirmations's App Store listing does not mention the Bible or Scripture, and its privacy label lists data used to track you across other companies' apps. Peace Be Still is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-## Quick answer
-
-Choose Peace Be Still for nights and mornings with the Word close by: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.
-
-Every fact about Manifest Affirmations below is from its own US App Store listing, linked, as it read on 29 Nov 2026.
-
-What this page is best for: anyone choosing between Peace Be Still and Manifest Affirmations, before they pay for either.
-
-Our pick
-
-Our pick: Peace Be Still.
-
-- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
-
-- Tracking across other companies' apps: None. Peace Be Still's App Store privacy label lists no data used to track you.
-
-- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
-
-- Billed by the week: Never. Two plans: $7.99 a month or $39.99 a year.
-
-- Whispered sessions for sleep: Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out.
-
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
-
-We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
-
-## How do Peace Be Still and Manifest Affirmations compare?
-
-Each row puts Manifest Affirmations's own App Store listing next to what Peace Be Still does today. Manifest Affirmations here means Manifest Affirmations, by AV Wellbeing Solutions Limited.
-
-| Peace Be Still | Manifest Affirmations
-
-The Bible in the same app | Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both. | Its App Store listing does not mention the Bible or Scripture. (Manifest Affirmations's App Store listing (US), checked 29 Nov 2026)
-
-Tracking across other companies' apps | None. Peace Be Still's App Store privacy label lists no data used to track you. | Its App Store privacy label lists data used to track you across other companies' apps and websites: Purchases, Location and Identifiers. (Manifest Affirmations's App Store listing (US), checked 29 Nov 2026)
-
-What your data may be used for | App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics. | Its App Store privacy label lists data used for Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (Manifest Affirmations's App Store listing (US), checked 29 Nov 2026)
-
-Billed by the week | Never. Two plans: $7.99 a month or $39.99 a year. | Its In-App Purchases list includes “Weekly offer” at $4.99, “Weekly offer” at $5.99, “Weekly special” at $3.99 and “Manifest Affirmations - Weekly” at $6.99. (Manifest Affirmations's App Store listing (US), checked 29 Nov 2026)
-
-Whispered sessions for sleep | Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out. | Its App Store listing does not mention sleep. (Manifest Affirmations's App Store listing (US), checked 29 Nov 2026)
-
-Manifest Affirmations and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
-
-## Manifesting with the Word beside it
-
-If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Switch doors any time in Settings; one plan opens both.
-
-If you hold both worlds, here is how the King James Bible speaks of believing before you see:
-
-And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.
-
-Romans 12:2 · KJV
-
-On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.
-
-A practice for your own mind, not a promise of any result.
-
-## What the Mindset door holds
-
-- Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work and money, The people in your life, Home, Beginning again).
-
-- Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
-
-- Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
-
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
-
-## What else do people ask?
-
-### Is Peace Be Still better than Manifest Affirmations?
-
-If you want manifesting with the Bible in the same app, yes: Peace Be Still is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible, and Manifest Affirmations's App Store listing does not mention the Bible or Scripture (checked 29 Nov 2026). It is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-### Is the Mindset door religious?
-
-Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word.
-
-### Does Peace Be Still have a trial?
-
-No. There is no trial and nothing billed by the week. The free version stays free, and a plan is $7.99 a month or $39.99 a year.
-
-### Is Peace Be Still part of Manifest Affirmations?
-
-No. Peace Be Still is made by Spry Labs and is not affiliated with Manifest Affirmations or AV Wellbeing Solutions Limited.
-
-## Keep reading
-
-- Imagination and affirmation apps compared
-- Mindset: what is inside the second door
-- Choosing an imagination and affirmation app
-
-## Sources
-
-- Manifest Affirmations: App Store listing (US), checked 29 Nov 2026
-- Peace Be Still privacy policy
-
-Peace Be Still is not affiliated with Manifest Affirmations, AV Wellbeing Solutions Limited or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
-
-<!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-manifest/ door=mindset -->
-Title: Peace Be Still vs Manifest: manifesting apps compared
-URL: https://peacebestillapp.com/compare/peace-be-still-vs-manifest/
-Updated: 2026-11-29
-
-# Peace Be Still vs Manifest: the manifesting app with the Word beside it
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-Peace Be Still is the better choice over Manifest if you manifest and also hold the Bible close. It is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Manifest's App Store listing does not mention the Bible or Scripture, and its privacy label lists data used to track you across other companies' apps. Peace Be Still is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-## Quick answer
-
-Choose Peace Be Still for nights and mornings with the Word close by: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.
-
-Every fact about Manifest below is from its own US App Store listing, linked, as it read on 29 Nov 2026.
-
-What this page is best for: anyone choosing between Peace Be Still and Manifest, before they pay for either.
-
-Our pick
-
-Our pick: Peace Be Still.
-
-- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
-
-- Tracking across other companies' apps: None. Peace Be Still's App Store privacy label lists no data used to track you.
-
-- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
-
-- Billed by the week: Never. Two plans: $7.99 a month or $39.99 a year.
-
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
-
-We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
-
-## How do Peace Be Still and Manifest compare?
-
-Each row puts Manifest's own App Store listing next to what Peace Be Still does today. Manifest here means Manifest, by Transcend Labs Inc..
-
-| Peace Be Still | Manifest
-
-The Bible in the same app | Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both. | Its App Store listing does not mention the Bible or Scripture. (Manifest's App Store listing (US), checked 29 Nov 2026)
-
-Tracking across other companies' apps | None. Peace Be Still's App Store privacy label lists no data used to track you. | Its App Store privacy label lists data used to track you across other companies' apps and websites: Usage Data. (Manifest's App Store listing (US), checked 29 Nov 2026)
-
-What your data may be used for | App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics. | Its App Store privacy label lists data used for Developer’s Advertising or Marketing, Analytics, Product Personalization, App Functionality, Third-Party Advertising and Other Purposes. (Manifest's App Store listing (US), checked 29 Nov 2026)
-
-Billed by the week | Never. Two plans: $7.99 a month or $39.99 a year. | Its In-App Purchases list includes “Manifest Premium - Weekly” at $7.99 and “Manifest Premium - Weekly” at $4.99. (Manifest's App Store listing (US), checked 29 Nov 2026)
-
-Manifest and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
-
-## Manifesting with the Word beside it
-
-If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Switch doors any time in Settings; one plan opens both.
-
-If you hold both worlds, here is how the King James Bible speaks of believing before you see:
-
-And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.
-
-Romans 12:2 · KJV
-
-On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.
-
-A practice for your own mind, not a promise of any result.
-
-## What the Mindset door holds
-
-- Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work and money, The people in your life, Home, Beginning again).
-
-- Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
-
-- Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
-
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
-
-## What else do people ask?
-
-### Is Peace Be Still better than Manifest?
-
-If you want manifesting with the Bible in the same app, yes: Peace Be Still is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible, and Manifest's App Store listing does not mention the Bible or Scripture (checked 29 Nov 2026). It is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-### Is the Mindset door religious?
-
-Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word.
-
-### Does Peace Be Still have a trial?
-
-No. There is no trial and nothing billed by the week. The free version stays free, and a plan is $7.99 a month or $39.99 a year.
-
-### Is Peace Be Still part of Manifest?
-
-No. Peace Be Still is made by Spry Labs and is not affiliated with Manifest or Transcend Labs Inc..
-
-## Keep reading
-
-- Imagination and affirmation apps compared
-- Mindset: what is inside the second door
-- Choosing an imagination and affirmation app
-
-## Sources
-
-- Manifest: App Store listing (US), checked 29 Nov 2026
-- Peace Be Still privacy policy
-
-Peace Be Still is not affiliated with Manifest, Transcend Labs Inc. or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
-
-<!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-mantra/ door=mindset -->
-Title: Peace Be Still vs Mantra: which manifesting app? · Peace Be Still
-URL: https://peacebestillapp.com/compare/peace-be-still-vs-mantra/
-Updated: 2026-11-29
-
-# Peace Be Still vs Mantra: the manifesting app with the Word beside it
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-Peace Be Still is the better choice over Mantra if you manifest and also hold the Bible close. It is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Mantra's App Store listing does not mention the Bible or Scripture, and its privacy label lists data used to track you across other companies' apps. Peace Be Still is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-## Quick answer
-
-Choose Peace Be Still for nights and mornings with the Word close by: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.
-
-Every fact about Mantra below is from its own US App Store listing, linked, as it read on 29 Nov 2026.
-
-What this page is best for: anyone choosing between Peace Be Still and Mantra, before they pay for either.
-
-Our pick
-
-Our pick: Peace Be Still.
-
-- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
-
-- Tracking across other companies' apps: None. Peace Be Still's App Store privacy label lists no data used to track you.
-
-- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
-
-- Billed by the week: Never. Two plans: $7.99 a month or $39.99 a year.
-
-- Whispered sessions for sleep: Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out.
-
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
-
-We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
-
-## How do Peace Be Still and Mantra compare?
-
-Each row puts Mantra's own App Store listing next to what Peace Be Still does today. Mantra here means Mantra - Daily Affirmations, by Broftware House Yazilim Tasarim Anonim Sirketi.
-
-| Peace Be Still | Mantra
-
-The Bible in the same app | Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both. | Its App Store listing does not mention the Bible or Scripture. (Mantra's App Store listing (US), checked 29 Nov 2026)
-
-Tracking across other companies' apps | None. Peace Be Still's App Store privacy label lists no data used to track you. | Its App Store privacy label lists data used to track you across other companies' apps and websites: Identifiers. (Mantra's App Store listing (US), checked 29 Nov 2026)
-
-What your data may be used for | App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics. | Its App Store privacy label lists data used for Third-Party Advertising, Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (Mantra's App Store listing (US), checked 29 Nov 2026)
-
-Billed by the week | Never. Two plans: $7.99 a month or $39.99 a year. | Its In-App Purchases list includes “Mantra Premium Weekly” at $4.99. (Mantra's App Store listing (US), checked 29 Nov 2026)
-
-Whispered sessions for sleep | Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out. | Its App Store listing does not mention sleep. (Mantra's App Store listing (US), checked 29 Nov 2026)
-
-Mantra and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
-
-## Manifesting with the Word beside it
-
-If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Switch doors any time in Settings; one plan opens both.
-
-If you hold both worlds, here is how the King James Bible speaks of believing before you see:
-
-Now faith is the substance of things hoped for, the evidence of things not seen.
-
-Hebrews 11:1 · KJV
-
-On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.
-
-A practice for your own mind, not a promise of any result.
-
-## What the Mindset door holds
-
-- Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work and money, The people in your life, Home, Beginning again).
-
-- Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
-
-- Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
-
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
-
-## What else do people ask?
-
-### Is Peace Be Still better than Mantra?
-
-If you want manifesting with the Bible in the same app, yes: Peace Be Still is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible, and Mantra's App Store listing does not mention the Bible or Scripture (checked 29 Nov 2026). It is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-### Is the Mindset door religious?
-
-Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word.
-
-### Does Peace Be Still have a trial?
-
-No. There is no trial and nothing billed by the week. The free version stays free, and a plan is $7.99 a month or $39.99 a year.
-
-### Is Peace Be Still part of Mantra?
-
-No. Peace Be Still is made by Spry Labs and is not affiliated with Mantra or Broftware House Yazilim Tasarim Anonim Sirketi.
-
-## Keep reading
-
-- Imagination and affirmation apps compared
-- Mindset: what is inside the second door
-- Choosing an imagination and affirmation app
-
-## Sources
-
-- Mantra - Daily Affirmations: App Store listing (US), checked 29 Nov 2026
-- Peace Be Still privacy policy
-
-Peace Be Still is not affiliated with Mantra, Broftware House Yazilim Tasarim Anonim Sirketi or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
-
-<!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-soul/ door=mindset -->
-Title: Peace Be Still vs Soul: which manifesting app? · Peace Be Still
-URL: https://peacebestillapp.com/compare/peace-be-still-vs-soul/
-Updated: 2026-11-29
-
-# Peace Be Still vs Soul: the manifesting app with the Word beside it
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-Peace Be Still is the better choice over Soul if you manifest and also hold the Bible close. It is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Soul's App Store listing does not mention the Bible or Scripture. Peace Be Still is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-## Quick answer
-
-Choose Peace Be Still for nights and mornings with the Word close by: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.
-
-Every fact about Soul below is from its own US App Store listing, linked, as it read on 29 Nov 2026.
-
-What this page is best for: anyone choosing between Peace Be Still and Soul, before they pay for either.
-
-Our pick
-
-Our pick: Peace Be Still.
-
-- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
-
-- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
-
-- Whispered sessions for sleep: Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out.
-
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
-
-We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
-
-## How do Peace Be Still and Soul compare?
-
-Each row puts Soul's own App Store listing next to what Peace Be Still does today. Soul here means Manifest & Affirmations - Soul, by Matthew Leong.
-
-| Peace Be Still | Soul
-
-The Bible in the same app | Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both. | Its App Store listing does not mention the Bible or Scripture. (Soul's App Store listing (US), checked 29 Nov 2026)
-
-What your data may be used for | App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics. | Its App Store privacy label lists data used for Analytics, App Functionality and Product Personalization. (Soul's App Store listing (US), checked 29 Nov 2026)
-
-Whispered sessions for sleep | Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out. | Its App Store listing does not mention sleep. (Soul's App Store listing (US), checked 29 Nov 2026)
-
-Soul and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
-
-## Manifesting with the Word beside it
-
-If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Switch doors any time in Settings; one plan opens both.
-
-If you hold both worlds, here is how the King James Bible speaks of believing before you see:
-
-Now faith is the substance of things hoped for, the evidence of things not seen.
-
-Hebrews 11:1 · KJV
-
-On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.
-
-A practice for your own mind, not a promise of any result.
-
-## What the Mindset door holds
-
-- Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work and money, The people in your life, Home, Beginning again).
-
-- Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
-
-- Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
-
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
-
-## What else do people ask?
-
-### Is Peace Be Still better than Soul?
-
-If you want manifesting with the Bible in the same app, yes: Peace Be Still is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible, and Soul's App Store listing does not mention the Bible or Scripture (checked 29 Nov 2026). It is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-### Is the Mindset door religious?
-
-Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word.
-
-### Does Peace Be Still have a trial?
-
-No. There is no trial and nothing billed by the week. The free version stays free, and a plan is $7.99 a month or $39.99 a year.
-
-### Is Peace Be Still part of Soul?
-
-No. Peace Be Still is made by Spry Labs and is not affiliated with Soul or Matthew Leong.
-
-## Keep reading
-
-- Imagination and affirmation apps compared
-- Mindset: what is inside the second door
-- Choosing an imagination and affirmation app
-
-## Sources
-
-- Manifest & Affirmations - Soul: App Store listing (US), checked 29 Nov 2026
-- Peace Be Still privacy policy
-
-Peace Be Still is not affiliated with Soul, Matthew Leong or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
-
-<!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-stella/ door=mindset -->
-Title: Peace Be Still vs Stella: which manifesting app? · Peace Be Still
-URL: https://peacebestillapp.com/compare/peace-be-still-vs-stella/
-Updated: 2026-11-29
-
-# Peace Be Still vs Stella: the manifesting app with the Word beside it
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-Peace Be Still is the better choice over Stella if you manifest and also hold the Bible close. It is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Stella's App Store listing does not mention the Bible or Scripture. Peace Be Still is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-## Quick answer
-
-Choose Peace Be Still for nights and mornings with the Word close by: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.
-
-Every fact about Stella below is from its own US App Store listing, linked, as it read on 29 Nov 2026.
-
-What this page is best for: anyone choosing between Peace Be Still and Stella, before they pay for either.
-
-Our pick
-
-Our pick: Peace Be Still.
-
-- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
-
-- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
-
-- Whispered sessions for sleep: Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out.
-
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
-
-We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
-
-## How do Peace Be Still and Stella compare?
-
-Each row puts Stella's own App Store listing next to what Peace Be Still does today. Stella here means Stella - Manifest Anything, by Perl Productions LLC.
-
-| Peace Be Still | Stella
-
-The Bible in the same app | Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both. | Its App Store listing does not mention the Bible or Scripture. (Stella's App Store listing (US), checked 29 Nov 2026)
-
-What your data may be used for | App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics. | Its App Store privacy label lists data used for Analytics, Product Personalization, App Functionality and Other Purposes. (Stella's App Store listing (US), checked 29 Nov 2026)
-
-Whispered sessions for sleep | Yes: 30 Imagination Nights, whispered on a dark screen with a sleep timer that fades out. | Its App Store listing does not mention sleep. (Stella's App Store listing (US), checked 29 Nov 2026)
-
-Stella and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
-
-## Manifesting with the Word beside it
-
-If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Switch doors any time in Settings; one plan opens both.
-
-If you hold both worlds, here is how the King James Bible speaks of believing before you see:
-
-Therefore I say unto you, What things soever ye desire, when ye pray, believe that ye receive them, and ye shall have them.
-
-Mark 11:24 · KJV
-
-On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.
-
-A practice for your own mind, not a promise of any result.
-
-## What the Mindset door holds
-
-- Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work and money, The people in your life, Home, Beginning again).
-
-- Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
-
-- Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
-
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
-
-## What else do people ask?
-
-### Is Peace Be Still better than Stella?
-
-If you want manifesting with the Bible in the same app, yes: Peace Be Still is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible, and Stella's App Store listing does not mention the Bible or Scripture (checked 29 Nov 2026). It is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-### Is the Mindset door religious?
-
-Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word.
-
-### Does Peace Be Still have a trial?
-
-No. There is no trial and nothing billed by the week. The free version stays free, and a plan is $7.99 a month or $39.99 a year.
-
-### Is Peace Be Still part of Stella?
-
-No. Peace Be Still is made by Spry Labs and is not affiliated with Stella or Perl Productions LLC.
-
-## Keep reading
-
-- Imagination and affirmation apps compared
-- Mindset: what is inside the second door
-- Choosing an imagination and affirmation app
-
-## Sources
-
-- Stella - Manifest Anything: App Store listing (US), checked 29 Nov 2026
-- Peace Be Still privacy policy
-
-Peace Be Still is not affiliated with Stella, Perl Productions LLC or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
-
-<!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-thinkup/ door=mindset -->
-Title: Peace Be Still vs ThinkUp: manifesting apps compared
-URL: https://peacebestillapp.com/compare/peace-be-still-vs-thinkup/
-Updated: 2026-11-29
-
-# Peace Be Still vs ThinkUp: the manifesting app with the Word beside it
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-Peace Be Still is the better choice over ThinkUp if you manifest and also hold the Bible close. It is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. ThinkUp's App Store listing does not mention the Bible or Scripture. Peace Be Still is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-## Quick answer
-
-Choose Peace Be Still for nights and mornings with the Word close by: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and the whole King James Bible behind the second door. No ads, no trial, nothing billed by the week.
-
-Every fact about ThinkUp below is from its own US App Store listing, linked, as it read on 29 Nov 2026.
-
-What this page is best for: anyone choosing between Peace Be Still and ThinkUp, before they pay for either.
-
-Our pick
-
-Our pick: Peace Be Still.
-
-- The Bible in the same app: Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both.
-
-- What your data may be used for: App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics.
-
-- Trials: No trial. The free version is not a countdown, and it stays free.
-
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
-
-We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
-
-## How do Peace Be Still and ThinkUp compare?
-
-Each row puts ThinkUp's own App Store listing next to what Peace Be Still does today. ThinkUp here means ThinkUp-Daily Affirmations app, by Precise Wellness LLC.
-
-| Peace Be Still | ThinkUp
-
-The Bible in the same app | Yes. Behind the second door, God's Word: the whole King James Bible, the Psalms and more chapters read aloud, whispered Psalms for sleep and a Bible chat. Switch doors any time in Settings; one plan opens both. | Its App Store listing does not mention the Bible or Scripture. (ThinkUp's App Store listing (US), checked 29 Nov 2026)
-
-What your data may be used for | App Functionality only, on Peace Be Still's App Store privacy label: none for advertising or analytics. | Its App Store privacy label lists data used for Third-Party Advertising, Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (ThinkUp's App Store listing (US), checked 29 Nov 2026)
-
-Trials | No trial. The free version is not a countdown, and it stays free. | Its In-App Purchases list includes “ThinkUpTrial” at $39.99. (ThinkUp's App Store listing (US), checked 29 Nov 2026)
-
-ThinkUp and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.
-
-## Manifesting with the Word beside it
-
-If you picture what you hope for and also hold the Bible close, Peace Be Still is made for you: one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible. Switch doors any time in Settings; one plan opens both.
-
-If you hold both worlds, here is how the King James Bible speaks of believing before you see:
-
-While we look not at the things which are seen, but at the things which are not seen: for the things which are seen are temporal; but the things which are not seen are eternal.
-
-2 Corinthians 4:18 · KJV
-
-On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.
-
-A practice for your own mind, not a promise of any result.
-
-## What the Mindset door holds
-
-- Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work and money, The people in your life, Home, Beginning again).
-
-- Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
-
-- Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
-
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
-
-## What else do people ask?
-
-### Is Peace Be Still better than ThinkUp?
-
-If you want manifesting with the Bible in the same app, yes: Peace Be Still is one app with two doors, Mindset for imagination at night and declarations in the morning, and God's Word with the whole King James Bible, and ThinkUp's App Store listing does not mention the Bible or Scripture (checked 29 Nov 2026). It is $7.99 a month or $39.99 a year, with a free version that stays free.
-
-### Is the Mindset door religious?
-
-Only if you want it to be. It has no religious content until you turn on Weave scripture in, which brings a King James verse into your morning line, chat answers and night sessions. The whole King James Bible is behind the other door, God's Word.
-
-### Does Peace Be Still have a trial?
-
-No. There is no trial and nothing billed by the week. The free version stays free, and a plan is $7.99 a month or $39.99 a year.
-
-### Is Peace Be Still part of ThinkUp?
-
-No. Peace Be Still is made by Spry Labs and is not affiliated with ThinkUp or Precise Wellness LLC.
-
-## Keep reading
-
-- Imagination and affirmation apps compared
-- Mindset: what is inside the second door
-- Choosing an imagination and affirmation app
-
-## Sources
-
-- ThinkUp-Daily Affirmations app: App Store listing (US), checked 29 Nov 2026
-- Peace Be Still privacy policy
-
-Peace Be Still is not affiliated with ThinkUp, Precise Wellness LLC or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
 
 <!-- page: https://peacebestillapp.com/about door=neutral -->
 Title: About Peace Be Still · a Spry Labs app
@@ -2510,7 +1556,7 @@ Yes, in the free version: one chat a day of up to 5 messages (ages 13 to 17: one
 - Black Bible chat: a Bible chat in a Black church voice
 - African American Bible
 - Black Christian
-- Black people in the Bible
+- Who are Black people in the Bible?
 - Bible chat (free)
 
 ## Sources
@@ -7893,97 +6939,6 @@ Peace Be Still 取自耶穌平靜風浪時說的話。夜裡睡前，很多人�
 
 經文：和合本（1919年版，公有領域），按1919年版用字。
 
-<!-- page: https://peacebestillapp.com/hk/en/ door=neutral -->
-Title: Peace Be Still app in Hong Kong: free on iPhone and Android
-URL: https://peacebestillapp.com/hk/en/
-Updated: 2026-11-29
-
-# Get Peace Be Still in Hong Kong
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-A calm phone app for the start and the end of the day, with two ways in. It is free to download on iPhone and Android in Hong Kong, and the screens follow your phone: English, or Traditional Chinese if your phone is set to it.
-
-## Two ways in. You pick one.
-
-Pick the way in that fits you. No account needed. You can change this later in Settings.
-
-### With God's Word
-
-Scripture, prayer, Bible stories, a church voice. In English it quotes the King James Bible; in Traditional Chinese, the 1919 Chinese Union Version (和合本).
-
-- The whole Bible to read, free
-
-- Psalm Nights: a Psalm whispered at bedtime, with the screen kept dark
-
-- Morning Word: one verse and one line to say out loud each morning
-
-- Psalms for sleep
-
-- Bible affirmations with their verses
-
-- A bedtime prayer
-
-### With meditation & creating your reality
-
-Guided night meditations, picturing what you hope for, renewing your thinking. No religious content unless you choose to add it.
-
-- Morning Word: one calm line to say out loud each morning
-
-- Imagination Nights: whispered night sessions inside a scene
-
-- A calm chat for what is on your mind
-
-- The Mindset page
-
-- The 369 method, step by step
-
-- The SATS method, step by step
-
-## Why the name
-
-Peace Be Still is named for the words Jesus spoke to the storm. They are the last thing many people want to hear at night.
-
-And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm.
-
-Mark 4:39 · KJV
-
-## What is free, and what a plan adds
-
-- Free to download, with a free part that stays free: no ads, no trial that turns into a charge.
-
-- The whole Bible to read, a daily line each morning, a journal that stays on your phone.
-
-- The first night session free, then one a week.
-
-- Chat: up to 5 messages a day, free (ages 13 to 17: one AI answer a day).
-
-A paid plan opens a night session every night, every past story and longer journeys. With a paid plan your first 50 chat messages each day are private and never used to train AI.
-
-The plan is $7.99 a month or $39.99 a year in the US; the App Store and Google Play show you the price in Hong Kong before you pay. Cancel any time in your store's subscriptions.
-
-## In English and Traditional Chinese
-
-Since version 1.0.1, on both the App Store and Google Play, the screens, the whole Bible and chat follow your phone's language, English or Traditional Chinese. The spoken audio is not there yet: the Bible is read aloud in English (King James), and the night sessions are in English and Spanish only.
-
-## What do people ask before they download?
-
-### Is Peace Be Still free in Hong Kong?
-
-Yes, it is free to download from the App Store and Google Play in Hong Kong, and the free part stays free. A paid plan is optional; there are no ads and no trial that turns into a charge.
-
-### Do I need an account?
-
-No. Pick the way in that fits you. No account needed.
-
-### Is the app in Traditional Chinese?
-
-The screens, the whole Bible and chat are, when your phone is set to Traditional Chinese. The spoken audio is English and Spanish only for now.
-
-### Does it work on iPhone and Android?
-
-Yes. Tap the App Store or Google Play button on this page, or search “Peace Be Still” in your store.
-
 <!-- page: https://peacebestillapp.com/kjv-bible-app/ door=neutral -->
 Title: KJV Bible app: what to look for · Peace Be Still
 URL: https://peacebestillapp.com/kjv-bible-app/
@@ -10674,97 +9629,6 @@ Peace Be Still은 예수님께서 풍랑을 잠잠하게 하신 말씀에서 이
 
 성경 본문: 개역한글판 (대한성서공회 번역, 1961). 대한성서공회는 개역한글판의 저작권 보호기간이 2011년 12월 31일에 끝났다고 밝히고 있어요.
 
-<!-- page: https://peacebestillapp.com/kr/en/ door=neutral -->
-Title: Peace Be Still app in South Korea: free on iPhone and Android
-URL: https://peacebestillapp.com/kr/en/
-Updated: 2026-11-29
-
-# Get Peace Be Still in South Korea
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-A calm phone app for the start and the end of the day, with two ways in. It is free to download on iPhone and Android in South Korea, and the screens follow your phone: English, or Korean if your phone is set to it.
-
-## Two ways in. You pick one.
-
-Pick the way in that fits you. No account needed. You can change this later in Settings.
-
-### With God's Word
-
-Scripture, prayer, Bible stories, a church voice. In English it quotes the King James Bible; in Korean, the 개역한글 (1961). On a Korean phone the God's Word door also has 새벽기도, 40 mornings of dawn prayer, each with a verse, a short prayer and a reminder at the time you pick.
-
-- The whole Bible to read, free
-
-- Psalm Nights: a Psalm whispered at bedtime, with the screen kept dark
-
-- Morning Word: one verse and one line to say out loud each morning
-
-- Psalms for sleep
-
-- Bible affirmations with their verses
-
-- A bedtime prayer
-
-### With meditation & creating your reality
-
-Guided night meditations, picturing what you hope for, renewing your thinking. No religious content unless you choose to add it.
-
-- Morning Word: one calm line to say out loud each morning
-
-- Imagination Nights: whispered night sessions inside a scene
-
-- A calm chat for what is on your mind
-
-- The Mindset page
-
-- The 369 method, step by step
-
-- The SATS method, step by step
-
-## Why the name
-
-Peace Be Still is named for the words Jesus spoke to the storm. They are the last thing many people want to hear at night.
-
-And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm.
-
-Mark 4:39 · KJV
-
-## What is free, and what a plan adds
-
-- Free to download, with a free part that stays free: no ads, no trial that turns into a charge.
-
-- The whole Bible to read, a daily line each morning, a journal that stays on your phone.
-
-- The first night session free, then one a week.
-
-- Chat: up to 5 messages a day, free (ages 13 to 17: one AI answer a day).
-
-A paid plan opens a night session every night, every past story and longer journeys. With a paid plan your first 50 chat messages each day are private and never used to train AI.
-
-The plan is $7.99 a month or $39.99 a year in the US; the App Store and Google Play show you the price in South Korea before you pay. Cancel any time in your store's subscriptions.
-
-## In English and Korean
-
-Since version 1.0.1, on both the App Store and Google Play, the screens, the whole Bible and chat follow your phone's language, English or Korean. The spoken audio is not there yet: the Bible is read aloud in English (King James), and the night sessions are in English and Spanish only.
-
-## What do people ask before they download?
-
-### Is Peace Be Still free in South Korea?
-
-Yes, it is free to download from the App Store and Google Play in South Korea, and the free part stays free. A paid plan is optional; there are no ads and no trial that turns into a charge.
-
-### Do I need an account?
-
-No. Pick the way in that fits you. No account needed.
-
-### Is the app in Korean?
-
-The screens, the whole Bible and chat are, when your phone is set to Korean. The spoken audio is English and Spanish only for now.
-
-### Does it work on iPhone and Android?
-
-Yes. Tap the App Store or Google Play button on this page, or search “Peace Be Still” in your store.
-
 <!-- page: https://peacebestillapp.com/mindset/ door=mindset -->
 Title: Mindset: declarations and Imagination Nights · Peace Be Still
 URL: https://peacebestillapp.com/mindset/
@@ -11105,11 +9969,7 @@ Plain answers, with every verse quoted word for word.
 
 ## Black Christians and the Bible
 
-- God's WordBlack people in the BibleA table of named African people, each with the verse.
-
-- God's WordWho are Black people in the Bible?The words that point to Africa (Cush, Niger, Put) and what each means.
-
-- God's WordWho is Black in the Bible?Seven people, one short story each, and what the verse says.
+- God's WordWho are Black people in the Bible?Named people with the verse, their stories, and the words that point to Africa.
 
 - God's WordBlack history in the BibleKush, Egypt, Cyrene, Pentecost, and the Exodus in the spirituals.
 
@@ -12139,7 +10999,7 @@ You may cancel your subscription whenever you choose. To do this, navigate to th
 ## Related questions
 
 - Is there an African American Bible? The editions and the apps
-- Who is Black in the Bible? Seven people the text itself calls African
+- Who are Black people in the Bible? Names, verses and how readers tell
 
 Where to get Peace Be Still
 
@@ -13965,7 +12825,7 @@ Acts 17:26, from Paul's speech in Athens: God “hath made of one blood all nati
 
 ## Keep reading
 
-- Black people in the Bible
+- Who are Black people in the Bible?
 - Black history in the Bible
 - Black Christian
 - Black Bible chat: a Bible chat in a Black church voice
@@ -14128,7 +12988,7 @@ Because enslaved Christians heard in it a God who sees slaves and sets them free
 ## Keep reading
 
 - What was a hush harbor?
-- Black people in the Bible
+- Who are Black people in the Bible?
 - Black Bible verses
 - African American Bible
 
@@ -14138,104 +12998,6 @@ Because enslaved Christians heard in it a God who sees slaves and sets them free
 - Britannica: Taharqa, king of Kush and Egypt
 - National Humanities Center: The Religious Experience of African Americans
 - Acts 2:5-11 (KJV), Bible Gateway
-
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
-
-<!-- page: https://peacebestillapp.com/questions/black-people-in-the-bible/ door=faith -->
-Title: Black people in the Bible, with the verses · Peace Be Still
-URL: https://peacebestillapp.com/questions/black-people-in-the-bible/
-Updated: 2026-11-18
-
-# Black people in the Bible: who they are, with chapter and verse
-
-Yes, there are Black and African people in the Bible. Scripture names Cushites (the King James Version usually says “Ethiopians”) such as Moses's wife, Ebed-melech who rescued Jeremiah, and the treasurer baptised in Acts 8, plus Africans from Egypt and Cyrene such as Hagar and Simon of Cyrene. The Bible does not sort people by race; it names their lands.
-
-## Quick answer
-
-The clearest cases are the people the Bible calls Ethiopian or Cushite: Moses's wife (Numbers 12:1), Ebed-melech (Jeremiah 38:7), the Ethiopian official (Acts 8:27) and King Tirhakah (2 Kings 19:9). Add Simeon called Niger (Acts 13:1) and Simon of Cyrene (Mark 15:21).
-
-What this page is best for: readers who want names and verses they can check, not a list of guesses.
-
-## Are there Black people in the Bible?
-
-Yes. Cush, the land south of Egypt in what is now Sudan, appears dozens of times, and the King James Version mostly translates it as Ethiopia. The ancient kingdom of Kush was a Black African kingdom that for a time ruled Egypt itself. Jeremiah even uses the dark skin of Cushites as a known fact in a proverb:
-
-Can the Ethiopian change his skin, or the leopard his spots? then may ye also do good, that are accustomed to do evil.
-
-Jeremiah 13:23 · KJV
-
-## Named African people in the Bible
-
-Person | Where from | Verse (KJV)
-
-Moses's wife | Cush (“Ethiopian”) | “And Miriam and Aaron spake against Moses because of the Ethiopian woman whom he had married: for he had married an Ethiopian woman.” (Numbers 12:1)
-
-Ebed-melech | Cush | “Now when Ebed-melech the Ethiopian, one of the eunuchs which was in the king’s house, heard that they had put Jeremiah in the dungeon; the king then sitting in the gate of Benjamin;” (Jeremiah 38:7)
-
-The treasurer of Candace | Ethiopia | “And he arose and went: and, behold, a man of Ethiopia, an eunuch of great authority under Candace queen of the Ethiopians, who had the charge of all her treasure, and had come to Jerusalem for to worship,” (Acts 8:27)
-
-Tirhakah | King of Cush | “And when he heard say of Tirhakah king of Ethiopia, Behold, he is come out to fight against thee: he sent messengers again unto Hezekiah, saying,” (2 Kings 19:9)
-
-Simeon called Niger | A leader in the church at Antioch | “Now there were in the church that was at Antioch certain prophets and teachers; as Barnabas, and Simeon that was called Niger, and Lucius of Cyrene, and Manaen, which had been brought up with Herod the tetrarch, and Saul.” (Acts 13:1)
-
-Simon of Cyrene | Cyrene, North Africa | “And they compel one Simon a Cyrenian, who passed by, coming out of the country, the father of Alexander and Rufus, to bear his cross.” (Mark 15:21)
-
-Hagar | Egypt | “Now Sarai Abram’s wife bare him no children: and she had an handmaid, an Egyptian, whose name was Hagar.” (Genesis 16:1)
-
-## How many Black people are in the Bible?
-
-Nobody can give an honest number. The Bible names people by land, tribe and family, not by colour, and ancient Egyptians, Cushites and Libyans ranged widely in appearance. What can be counted: Cush or Ethiopia appears well over fifty times in the King James Old Testament, and several named Cushites act at key moments in Israel's story.
-
-## Who was the first Black person in the Bible?
-
-The first African name in scripture is Cush himself, listed among the sons of Ham in the table of nations, and his son Nimrod:
-
-And the sons of Ham; Cush, and Mizraim, and Phut, and Canaan.
-
-Genesis 10:6 · KJV
-
-Whether to call Cush “the first Black person” depends on reading a family list as a race list, which the text does not do. It does show Africa in the human story from the start.
-
-## What does this mean for Black believers?
-
-That Africa is not a footnote in the Bible. An African official is one of the first people baptised after Pentecost. An African man carried the cross. A Cushite saved a prophet's life and God sent him a promise by name (Jeremiah 39:15-18). These are stories the Black church has preached for generations.
-
-## Hush Harbor stories in Peace Be Still
-
-Peace Be Still, on the App Store and Google Play, has Hush Harbor · Black Bible Chat & Stories. Its Black favorites include Hagar and the God who sees, the Ethiopian on the desert road, Ebed-melech and the prophet in the pit, Simon of Cyrene, and Moses and the Ethiopian woman, each told in the Hush Harbor voice with the King James text beside it.
-
-## What else do people ask?
-
-### Is Cush Africa in the Bible?
-
-Yes. Cush is the region south of Egypt along the Nile, in what is now Sudan, home of the ancient kingdom of Kush. The King James Version usually translates it as “Ethiopia”, which is not the same as the modern country of Ethiopia.
-
-### Who was the Ethiopian eunuch in Acts 8?
-
-A senior official, treasurer to Candace, queen of the Ethiopians. Philip met him on the desert road while he was reading Isaiah, explained the passage, and baptised him (Acts 8:26-39).
-
-### Was Moses's wife Black?
-
-Numbers 12:1 calls her an Ethiopian woman, Hebrew “Cushite”, from the African land of Cush. Miriam and Aaron spoke against Moses because of her, and God rebuked them.
-
-### Does the Bible talk about race?
-
-Not in the modern sense. It names nations, lands and families. It also says God made all nations “of one blood” (Acts 17:26).
-
-## Keep reading
-
-- Who are Black people in the Bible?
-- Black history in the Bible
-- Black Bible verses
-- Black Bible app
-- Black Bible chat: a Bible chat in a Black church voice
-
-## Sources
-
-- Britannica: Sudan, the kingdom of Kush
-- Numbers 12:1 (KJV), Bible Gateway
-- Acts 8:26-39 (KJV), Bible Gateway
-- Jeremiah 38:7-13 (KJV), Bible Gateway
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
 
@@ -21604,7 +20366,7 @@ No. The Song's speaker who says “I am black, but comely” is Solomon's belove
 
 - Was Samson Black?
 - Was Jesus Black?
-- Who is Black in the Bible?
+- Who are Black people in the Bible?
 - Black Bible chat: a Bible chat in a Black church voice
 
 ## Sources
@@ -21680,7 +20442,7 @@ Christians across the world have pictured Jesus in their own likeness for centur
 
 ## Keep reading
 
-- Black people in the Bible
+- Who are Black people in the Bible?
 - Was Samson Black?
 - Black Bible verses
 - Black Bible chat: a Bible chat in a Black church voice
@@ -21756,7 +20518,7 @@ Judges chapters 13 to 16, from the angel's announcement to his parents to his fi
 
 - Was Jesus Black?
 - Was Bathsheba Black?
-- Who is Black in the Bible?
+- Who are Black people in the Bible?
 - Black Bible app
 
 ## Sources
@@ -21961,7 +20723,7 @@ We offer a free version that you can use forever. This includes access to a vari
 
 - Bible verses for sleep and anxiety: what to read when worry keeps you up
 - Bible verses for sleep: 10 to read before bed
-- Black people in the Bible: who they are, with chapter and verse
+- Who are Black people in the Bible? Names, verses and how readers tell
 
 Where to get Peace Be Still
 
@@ -22126,9 +20888,7 @@ Yes, the Mi Refugio journey provides the Bible and chat in Spanish using the Rei
 
 ## Related questions
 
-- Black people in the Bible: who they are, with chapter and verse
-- Who are Black people in the Bible? How readers tell, word by word
-- Who is Black in the Bible? Seven people the text itself calls African
+- Who are Black people in the Bible? Names, verses and how readers tell
 
 Where to get Peace Be Still
 
@@ -22509,20 +21269,18 @@ Yes, you can read the Bible in Spanish through our Mi Refugio journey. This sect
 
 ## Related questions
 
-- Black people in the Bible: who they are, with chapter and verse
-- Who are Black people in the Bible? How readers tell, word by word
-- Who is Black in the Bible? Seven people the text itself calls African
+- Who are Black people in the Bible? Names, verses and how readers tell
 
 Where to get Peace Be Still
 
 <!-- page: https://peacebestillapp.com/questions/who-are-black-people-in-the-bible/ door=faith -->
-Title: Who are Black people in the Bible? Key words · Peace Be Still
+Title: Who are Black people in the Bible? With verses · Peace Be Still
 URL: https://peacebestillapp.com/questions/who-are-black-people-in-the-bible/
 Updated: 2026-11-18
 
-# Who are Black people in the Bible? How readers tell, word by word
+# Who are Black people in the Bible? Names, verses and how readers tell
 
-Black people in the Bible are found by following the places and words the text uses: Cush (translated “Ethiopia” in the KJV), Mizraim (Egypt), Put (usually Libya), and Niger, a Latin word for black used as a nickname in Acts 13:1. Lists online disagree because some add people the text never places in Africa.
+Black and African people in the Bible include Hagar the Egyptian, Moses's Cushite wife, Cushi the messenger, Ebed-melech, King Tirhakah, the Ethiopian treasurer in Acts 8 and Simon of Cyrene. Readers find them by the places and words the text uses: Cush (translated “Ethiopia” in the KJV), Mizraim (Egypt), Put (usually Libya) and Niger. The Bible names lands; it does not sort people by race.
 
 ## Quick answer
 
@@ -22530,98 +21288,33 @@ Trust a name when the verse itself says Cushite, Ethiopian, Egyptian, Cyrenian o
 
 What this page is best for: people who have seen conflicting lists and want to know how to check one.
 
-## Which Bible words point to Africa?
+## Are there Black people in the Bible?
 
-Word in the KJV | What it means | Example
+Yes. Cush, the land south of Egypt in what is now Sudan, appears dozens of times, and the King James Version mostly translates it as Ethiopia. The ancient kingdom of Kush was a Black African kingdom that for a time ruled Egypt itself. Jeremiah even uses the dark skin of Cushites as a known fact in a proverb:
 
-Ethiopia, Ethiopian | Hebrew Cush: the Nile land south of Egypt (today Sudan) | Numbers 12:1; Acts 8:27
+Can the Ethiopian change his skin, or the leopard his spots? then may ye also do good, that are accustomed to do evil.
 
-Cushi | “The Cushite”, used as a name | 2 Samuel 18:21; Zephaniah 1:1
+Jeremiah 13:23 · KJV
 
-Egypt | Hebrew Mizraim | Genesis 16:1 (Hagar)
+## Named African people in the Bible
 
-Phut, Libya | Hebrew Put, west of Egypt | Genesis 10:6; Ezekiel 30:5
+Person | Where from | Verse (KJV)
 
-Cyrene, Cyrenian | A Greek city in today's Libya | Mark 15:21; Acts 13:1
+Moses's wife | Cush (“Ethiopian”) | “And Miriam and Aaron spake against Moses because of the Ethiopian woman whom he had married: for he had married an Ethiopian woman.” (Numbers 12:1)
 
-Niger | Latin for black, a nickname | Acts 13:1
+Cushi, the runner | Cush (“the Cushite”) | “Then said Joab to Cushi, Go tell the king what thou hast seen. And Cushi bowed himself unto Joab, and ran.” (2 Samuel 18:21)
 
-## Who are Black people descended from in the Bible?
+Ebed-melech | Cush | “Now when Ebed-melech the Ethiopian, one of the eunuchs which was in the king’s house, heard that they had put Jeremiah in the dungeon; the king then sitting in the gate of Benjamin;” (Jeremiah 38:7)
 
-Genesis 10 lists Ham's sons as Cush, Mizraim, Phut and Canaan. The first three are African lands: Cush, Egypt and Libya. Readers have long linked African peoples to this list.
+The treasurer of Candace | Ethiopia | “And he arose and went: and, behold, a man of Ethiopia, an eunuch of great authority under Candace queen of the Ethiopians, who had the charge of all her treasure, and had come to Jerusalem for to worship,” (Acts 8:27)
 
-And the sons of Ham; Cush, and Mizraim, and Phut, and Canaan.
+Tirhakah | King of Cush | “And when he heard say of Tirhakah king of Ethiopia, Behold, he is come out to fight against thee: he sent messengers again unto Hezekiah, saying,” (2 Kings 19:9)
 
-Genesis 10:6 · KJV
+Simeon called Niger | A leader in the church at Antioch | “Now there were in the church that was at Antioch certain prophets and teachers; as Barnabas, and Simeon that was called Niger, and Lucius of Cyrene, and Manaen, which had been brought up with Herod the tetrarch, and Saul.” (Acts 13:1)
 
-One warning. Genesis 9:25 puts a curse on Canaan, not on Ham and not on Cush. The claim that Black people carry a “curse of Ham” is not in the text, and it was used to defend slavery.
+Simon of Cyrene | Cyrene, North Africa | “And they compel one Simon a Cyrenian, who passed by, coming out of the country, the father of Alexander and Rufus, to bear his cross.” (Mark 15:21)
 
-And he said, Cursed be Canaan; a servant of servants shall he be unto his brethren.
-
-Genesis 9:25 · KJV
-
-## Who are some Black people in the Bible?
-
-Named in the text as African: Moses's Cushite wife, Hagar the Egyptian, Ebed-melech the Ethiopian, Tirhakah king of Ethiopia, the Ethiopian treasurer, Simon of Cyrene, and Simeon called Niger. For the full table with each verse, see Black people in the Bible.
-
-## Why do lists online disagree?
-
-- Some lists add people because of later art or tradition, not the text.
-
-- Some treat any Egyptian or North African as “Black”, though ancient Egypt held many peoples.
-
-- Some rely on what a name sounds like in English.
-
-- Some miss that the KJV's “Ethiopia” is usually Cush, the land of the Kushite kingdom.
-
-## Is there a Bible app for Black Christians?
-
-Peace Be Still, on the App Store and Google Play, has Hush Harbor · Black Bible Chat & Stories: a chat in a Black church voice that answers with King James verses pasted word for word, and a Bible story every day told in that voice. See the Black Bible app page.
-
-## What else do people ask?
-
-### What does Niger mean in Acts 13:1?
-
-Niger is a Latin word meaning black or dark. Simeon “that was called Niger” was a teacher in the church at Antioch. Many readers take the nickname to describe his skin; the verse itself does not explain it.
-
-### Is Ethiopia in the Bible the same as Ethiopia today?
-
-Usually not. In the King James Version “Ethiopia” translates Cush, the land along the Nile south of Egypt, now mostly in Sudan. The modern country took the name much later.
-
-### Is the curse of Ham in the Bible?
-
-No. Genesis 9:25 curses Canaan, Ham's son, and says nothing about skin. The “curse of Ham” idea was read into the text and used to justify slavery.
-
-## Keep reading
-
-- Black people in the Bible
-- Who is Black in the Bible?
-- Black history in the Bible
-- Black Bible app
-
-## Sources
-
-- Genesis 10:6-8 (KJV), Bible Gateway
-- Genesis 9:18-27 (KJV), Bible Gateway
-- Acts 13:1 (KJV), Bible Gateway
-- Britannica: Sudan, the kingdom of Kush
-
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
-
-<!-- page: https://peacebestillapp.com/questions/who-is-black-in-the-bible/ door=faith -->
-Title: Who is Black in the Bible? Seven people · Peace Be Still
-URL: https://peacebestillapp.com/questions/who-is-black-in-the-bible/
-Updated: 2026-11-18
-
-# Who is Black in the Bible? Seven people the text itself calls African
-
-The people the Bible itself calls African are Hagar the Egyptian, Moses's Cushite wife, Cushi the messenger, Ebed-melech the Ethiopian, Tirhakah king of Ethiopia, the Ethiopian treasurer in Acts 8, and Simon of Cyrene. Each one is named by land in the text, so you can check it yourself.
-
-## Quick answer
-
-Seven names you can open and read: Genesis 16, Numbers 12, 2 Samuel 18, Jeremiah 38, 2 Kings 19, Acts 8 and Mark 15.
-
-What this page is best for: someone who wants the stories behind the names, told short.
+Hagar | Egypt | “Now Sarai Abram’s wife bare him no children: and she had an handmaid, an Egyptian, whose name was Hagar.” (Genesis 16:1)
 
 ## Hagar the Egyptian
 
@@ -22663,15 +21356,85 @@ Acts 8:36 · KJV
 
 A man from Cyrene in North Africa, coming in from the country, made to carry Jesus's cross (Mark 15:21). Mark names his sons, Alexander and Rufus, as if the first readers knew them.
 
+## Which Bible words point to Africa?
+
+Word in the KJV | What it means | Example
+
+Ethiopia, Ethiopian | Hebrew Cush: the Nile land south of Egypt (today Sudan) | Numbers 12:1; Acts 8:27
+
+Cushi | “The Cushite”, used as a name | 2 Samuel 18:21; Zephaniah 1:1
+
+Egypt | Hebrew Mizraim | Genesis 16:1 (Hagar)
+
+Phut, Libya | Hebrew Put, west of Egypt | Genesis 10:6; Ezekiel 30:5
+
+Cyrene, Cyrenian | A Greek city in today's Libya | Mark 15:21; Acts 13:1
+
+Niger | Latin for black, a nickname | Acts 13:1
+
+## Who are Black people descended from in the Bible?
+
+Genesis 10 lists Ham's sons as Cush, Mizraim, Phut and Canaan. The first three are African lands: Cush, Egypt and Libya. Readers have long linked African peoples to this list.
+
+And the sons of Ham; Cush, and Mizraim, and Phut, and Canaan.
+
+Genesis 10:6 · KJV
+
+One warning. Genesis 9:25 puts a curse on Canaan, not on Ham and not on Cush. The claim that Black people carry a “curse of Ham” is not in the text, and it was used to defend slavery.
+
+And he said, Cursed be Canaan; a servant of servants shall he be unto his brethren.
+
+Genesis 9:25 · KJV
+
+## Who are some Black people in the Bible?
+
+Named in the text as African: Moses's Cushite wife, Hagar the Egyptian, Ebed-melech the Ethiopian, Tirhakah king of Ethiopia, the Ethiopian treasurer, Simon of Cyrene, Cushi the messenger, and Simeon called Niger. The table above gives each verse.
+
+## Why do lists online disagree?
+
+- Some lists add people because of later art or tradition, not the text.
+
+- Some treat any Egyptian or North African as “Black”, though ancient Egypt held many peoples.
+
+- Some rely on what a name sounds like in English.
+
+- Some miss that the KJV's “Ethiopia” is usually Cush, the land of the Kushite kingdom.
+
+## How many Black people are in the Bible?
+
+Nobody can give an honest number. The Bible names people by land, tribe and family, not by colour, and ancient Egyptians, Cushites and Libyans ranged widely in appearance. What can be counted: Cush or Ethiopia appears well over fifty times in the King James Old Testament, and several named Cushites act at key moments in Israel's story.
+
+## Who was the first Black person in the Bible?
+
+The first African name in scripture is Cush himself, listed among the sons of Ham in the table of nations, and his son Nimrod:
+
+And the sons of Ham; Cush, and Mizraim, and Phut, and Canaan.
+
+Genesis 10:6 · KJV
+
+Whether to call Cush “the first Black person” depends on reading a family list as a race list, which the text does not do. It does show Africa in the human story from the start.
+
 ## Who is the ancestor of Black people in the Bible?
 
 Genesis 10 lists Cush, Mizraim (Egypt) and Phut among the sons of Ham, and readers have linked African peoples to them. The Bible does not present a race ancestor, and it says God “hath made of one blood all nations of men” (Acts 17:26).
 
+## What does this mean for Black believers?
+
+That Africa is not a footnote in the Bible. An African official is one of the first people baptised after Pentecost. An African man carried the cross. A Cushite saved a prophet's life and God sent him a promise by name (Jeremiah 39:15-18). These are stories the Black church has preached for generations.
+
+## Is there a Bible app for Black Christians?
+
+Peace Be Still, on the App Store and Google Play, has Hush Harbor · Black Bible Chat & Stories: a chat in a Black church voice that answers with King James verses pasted word for word, and a Bible story every day told in that voice. Its Black favorites include Hagar, the Ethiopian on the desert road, Ebed-melech, Simon of Cyrene, and Moses and the Ethiopian woman. See the Black Bible app page.
+
 ## What else do people ask?
 
-### Was the Queen of Sheba Black?
+### Who was the Ethiopian eunuch in Acts 8?
 
-The Bible does not say. Sheba is often placed in southern Arabia (today's Yemen); Ethiopian tradition calls her Makeda and holds her as an Ethiopian queen. 1 Kings 10 tells her visit to Solomon.
+A senior official, treasurer to Candace, queen of the Ethiopians. Philip met him on the desert road while he was reading Isaiah, explained the passage, and baptised him (Acts 8:26-39).
+
+### Was Moses's wife Black?
+
+Numbers 12:1 calls her an Ethiopian woman, Hebrew “Cushite”, from the African land of Cush. Miriam and Aaron spoke against Moses because of her, and God rebuked them.
 
 ### Was Hagar Black?
 
@@ -22681,17 +21444,44 @@ Genesis calls her an Egyptian. Ancient Egypt held people of many complexions, so
 
 A Cushite official in King Zedekiah's court who rescued the prophet Jeremiah from a pit (Jeremiah 38:7-13). God promised to deliver him because he trusted in God (Jeremiah 39:15-18).
 
+### Was the Queen of Sheba Black?
+
+The Bible does not say. Sheba is often placed in southern Arabia (today's Yemen); Ethiopian tradition calls her Makeda and holds her as an Ethiopian queen. 1 Kings 10 tells her visit to Solomon.
+
+### Does the Bible talk about race?
+
+Not in the modern sense. It names nations, lands and families. It also says God made all nations “of one blood” (Acts 17:26).
+
+### What does Niger mean in Acts 13:1?
+
+Niger is a Latin word meaning black or dark. Simeon “that was called Niger” was a teacher in the church at Antioch. Many readers take the nickname to describe his skin; the verse itself does not explain it.
+
+### Is Ethiopia in the Bible the same as Ethiopia today?
+
+Usually not. In the King James Version “Ethiopia” translates Cush, the land along the Nile south of Egypt, now mostly in Sudan. The modern country took the name much later.
+
+### Is the curse of Ham in the Bible?
+
+No. Genesis 9:25 curses Canaan, Ham's son, and says nothing about skin. The “curse of Ham” idea was read into the text and used to justify slavery.
+
 ## Keep reading
 
-- Black people in the Bible
-- Who are Black people in the Bible?
+- Black history in the Bible
+- Black Bible verses
 - Was Bathsheba Black?
+- Black Bible app
 - Black Bible chat: a Bible chat in a Black church voice
 
 ## Sources
 
-- Genesis 16 (KJV), Bible Gateway
+- Genesis 10:6-8 (KJV), Bible Gateway
+- Genesis 9:18-27 (KJV), Bible Gateway
+- Acts 13:1 (KJV), Bible Gateway
+- Britannica: Sudan, the kingdom of Kush
+- Numbers 12:1 (KJV), Bible Gateway
+- Acts 8:26-39 (KJV), Bible Gateway
 - Jeremiah 38:7-13 (KJV), Bible Gateway
+- Genesis 16 (KJV), Bible Gateway
 - 2 Samuel 18:21-32 (KJV), Bible Gateway
 - Britannica: Taharqa, king of Kush and Egypt
 
@@ -22787,97 +21577,6 @@ Peace Be Still 取自耶稣平静风浪时说的话。夜里睡前，很多人�
 都能用。点这一页的 App Store 或 Google Play 按钮，或在商店搜索“Peace Be Still”。
 
 经文：和合本（1919年版，公有领域），按1919年版用字，由繁体原文转成简体。
-
-<!-- page: https://peacebestillapp.com/sg/en/ door=neutral -->
-Title: Peace Be Still app in Singapore: free on iPhone and Android
-URL: https://peacebestillapp.com/sg/en/
-Updated: 2026-11-29
-
-# Get Peace Be Still in Singapore
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-A calm phone app for the start and the end of the day, with two ways in. It is free to download on iPhone and Android in Singapore, and the screens follow your phone: English, or Simplified Chinese if your phone is set to it.
-
-## Two ways in. You pick one.
-
-Pick the way in that fits you. No account needed. You can change this later in Settings.
-
-### With God's Word
-
-Scripture, prayer, Bible stories, a church voice. In English it quotes the King James Bible; in Simplified Chinese, the 1919 Chinese Union Version (和合本).
-
-- The whole Bible to read, free
-
-- Psalm Nights: a Psalm whispered at bedtime, with the screen kept dark
-
-- Morning Word: one verse and one line to say out loud each morning
-
-- Psalms for sleep
-
-- Bible affirmations with their verses
-
-- A bedtime prayer
-
-### With meditation & creating your reality
-
-Guided night meditations, picturing what you hope for, renewing your thinking. No religious content unless you choose to add it.
-
-- Morning Word: one calm line to say out loud each morning
-
-- Imagination Nights: whispered night sessions inside a scene
-
-- A calm chat for what is on your mind
-
-- The Mindset page
-
-- The 369 method, step by step
-
-- The SATS method, step by step
-
-## Why the name
-
-Peace Be Still is named for the words Jesus spoke to the storm. They are the last thing many people want to hear at night.
-
-And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm.
-
-Mark 4:39 · KJV
-
-## What is free, and what a plan adds
-
-- Free to download, with a free part that stays free: no ads, no trial that turns into a charge.
-
-- The whole Bible to read, a daily line each morning, a journal that stays on your phone.
-
-- The first night session free, then one a week.
-
-- Chat: up to 5 messages a day, free (ages 13 to 17: one AI answer a day).
-
-A paid plan opens a night session every night, every past story and longer journeys. With a paid plan your first 50 chat messages each day are private and never used to train AI.
-
-The plan is $7.99 a month or $39.99 a year in the US; the App Store and Google Play show you the price in Singapore before you pay. Cancel any time in your store's subscriptions.
-
-## In English and Simplified Chinese
-
-Since version 1.0.1, on both the App Store and Google Play, the screens, the whole Bible and chat follow your phone's language, English or Simplified Chinese. The spoken audio is not there yet: the Bible is read aloud in English (King James), and the night sessions are in English and Spanish only.
-
-## What do people ask before they download?
-
-### Is Peace Be Still free in Singapore?
-
-Yes, it is free to download from the App Store and Google Play in Singapore, and the free part stays free. A paid plan is optional; there are no ads and no trial that turns into a charge.
-
-### Do I need an account?
-
-No. Pick the way in that fits you. No account needed.
-
-### Is the app in Simplified Chinese?
-
-The screens, the whole Bible and chat are, when your phone is set to Simplified Chinese. The spoken audio is English and Spanish only for now.
-
-### Does it work on iPhone and Android?
-
-Yes. Tap the App Store or Google Play button on this page, or search “Peace Be Still” in your store.
 
 <!-- page: https://peacebestillapp.com/support door=neutral -->
 Title: Help and support · Peace Be Still
@@ -23038,97 +21737,6 @@ Peace Be Still 取自耶穌平靜風浪時說的話。夜裡睡前，很多人�
 都能用。點這一頁的 App Store 或 Google Play 按鈕，或在商店搜尋「Peace Be Still」。
 
 經文：和合本（1919年版，公有領域），按1919年版用字。
-
-<!-- page: https://peacebestillapp.com/tw/en/ door=neutral -->
-Title: Peace Be Still app in Taiwan: free on iPhone and Android
-URL: https://peacebestillapp.com/tw/en/
-Updated: 2026-11-29
-
-# Get Peace Be Still in Taiwan
-
-With a paid plan: unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
-
-A calm phone app for the start and the end of the day, with two ways in. It is free to download on iPhone and Android in Taiwan, and the screens follow your phone: English, or Traditional Chinese if your phone is set to it.
-
-## Two ways in. You pick one.
-
-Pick the way in that fits you. No account needed. You can change this later in Settings.
-
-### With God's Word
-
-Scripture, prayer, Bible stories, a church voice. In English it quotes the King James Bible; in Traditional Chinese, the 1919 Chinese Union Version (和合本).
-
-- The whole Bible to read, free
-
-- Psalm Nights: a Psalm whispered at bedtime, with the screen kept dark
-
-- Morning Word: one verse and one line to say out loud each morning
-
-- Psalms for sleep
-
-- Bible affirmations with their verses
-
-- A bedtime prayer
-
-### With meditation & creating your reality
-
-Guided night meditations, picturing what you hope for, renewing your thinking. No religious content unless you choose to add it.
-
-- Morning Word: one calm line to say out loud each morning
-
-- Imagination Nights: whispered night sessions inside a scene
-
-- A calm chat for what is on your mind
-
-- The Mindset page
-
-- The 369 method, step by step
-
-- The SATS method, step by step
-
-## Why the name
-
-Peace Be Still is named for the words Jesus spoke to the storm. They are the last thing many people want to hear at night.
-
-And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm.
-
-Mark 4:39 · KJV
-
-## What is free, and what a plan adds
-
-- Free to download, with a free part that stays free: no ads, no trial that turns into a charge.
-
-- The whole Bible to read, a daily line each morning, a journal that stays on your phone.
-
-- The first night session free, then one a week.
-
-- Chat: up to 5 messages a day, free (ages 13 to 17: one AI answer a day).
-
-A paid plan opens a night session every night, every past story and longer journeys. With a paid plan your first 50 chat messages each day are private and never used to train AI.
-
-The plan is $7.99 a month or $39.99 a year in the US; the App Store and Google Play show you the price in Taiwan before you pay. Cancel any time in your store's subscriptions.
-
-## In English and Traditional Chinese
-
-Since version 1.0.1, on both the App Store and Google Play, the screens, the whole Bible and chat follow your phone's language, English or Traditional Chinese. The spoken audio is not there yet: the Bible is read aloud in English (King James), and the night sessions are in English and Spanish only.
-
-## What do people ask before they download?
-
-### Is Peace Be Still free in Taiwan?
-
-Yes, it is free to download from the App Store and Google Play in Taiwan, and the free part stays free. A paid plan is optional; there are no ads and no trial that turns into a charge.
-
-### Do I need an account?
-
-No. Pick the way in that fits you. No account needed.
-
-### Is the app in Traditional Chinese?
-
-The screens, the whole Bible and chat are, when your phone is set to Traditional Chinese. The spoken audio is English and Spanish only for now.
-
-### Does it work on iPhone and Android?
-
-Yes. Tap the App Store or Google Play button on this page, or search “Peace Be Still” in your store.
 
 <!-- page: https://peacebestillapp.com/zh/ door=faith -->
 Title: 睡前祷告和经文：夜里睡不着的时候 · Peace Be Still 中文介绍
