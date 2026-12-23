@@ -711,7 +711,7 @@
       "hash": "c999181da3b7079713ac6a1c00dea003832615566a43f01cbb1b6f8ae0efb167",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
@@ -749,7 +749,7 @@
       "hash": "5c854752a69ba4d211dad0a37fa7f45894f699a3f3a19d0c8f849e0fff184ef5",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
@@ -788,7 +788,7 @@
       "hash": "38c99b58217b863178554cd2e30a0b2263673598aad0bc0afd83772e591a5854",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
@@ -827,7 +827,7 @@
       "hash": "9514e7a8a053e1595f41697d467a5f35531bc4d8e6b81ea2a010359c8e76db06",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
@@ -860,7 +860,7 @@
       "hash": "fe92623554aba18b1c6d61974fb5cef1b38fceae7015c98954dbf05b691ac89f",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
@@ -893,7 +893,7 @@
       "hash": "0463905305f19b4215a689282e1eaecda7cca38266e9f4946389b321f73172d6",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
@@ -953,7 +953,7 @@
       "hash": "9807a8aa399c26d435c31842f25eef3f90e7a6e09ceb2ba4da8a010a01324766",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
@@ -1010,7 +1010,7 @@
       "hash": "395f211e713e5062ff75cccbcfc5438c754973c571f75625b1c6f7171ed40e7f",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
@@ -1046,7 +1046,7 @@
       "hash": "12d02224bad9d640e7a4a28efc1708b785aac054fee0ec2be22c258ea04a08f4",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/kjv-bible-app/"
       ],
       "linked_from": [],
@@ -1092,11 +1092,11 @@
       "route": "/questions/does-the-haven-app-cost-money/",
       "url": "https://peacebestillapp.com/questions/does-the-haven-app-cost-money/",
       "published_at": "2026-12-09",
-      "status": "live",
+      "status": "merged",
       "hash": "9486a3b760f1459c3dcfd7dca269b79187b85bac875fc0bcf90bd1713080149b",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
@@ -1104,7 +1104,12 @@
       "indexnow_at": "2026-12-10",
       "extra_queries": [
         "is the holy bible app free"
-      ]
+      ],
+      "merged": {
+        "at": "2026-12-22",
+        "into": "/questions/is-the-haven-bible-app-free/",
+        "reason": "same question as the Haven free page"
+      }
     },
     {
       "slug": "is-this-conversation-private",
@@ -1134,7 +1139,7 @@
       "hash": "28bcd171f2898a7cc1a697ed7fe988cfb2b4caa361894e50a61c7ef9d94ac1e2",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
@@ -1169,7 +1174,7 @@
       "hash": "5f256f80d723e2d4312ff5a18dd9f4e46702f89c7a4bbcb0f5bfd5c33cb7d68d",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
@@ -1206,7 +1211,7 @@
       "hash": "3fdb0f5dc43c9e08e815620149f9144692b784fb7ae350cb9f1b317fdbd2e84c",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
@@ -1242,7 +1247,7 @@
       "hash": "b20f385bbf52ad7cd472cab70040135f0323323827d4dbab97dca7ce4a78287c",
       "model": "free-route",
       "facts": [
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
@@ -1279,7 +1284,7 @@
       "facts": [
         "https://peacebestillapp.com/",
         "https://peacebestillapp.com/free-bible-chat/",
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/"
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/"
       ],
       "linked_from": [],
       "checks": {}
@@ -1313,7 +1318,7 @@
       "model": "free-route",
       "facts": [
         "https://peacebestillapp.com/",
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/about"
       ],
       "linked_from": [],
@@ -1353,7 +1358,7 @@
       "model": "free-route",
       "facts": [
         "https://peacebestillapp.com/",
-        "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],

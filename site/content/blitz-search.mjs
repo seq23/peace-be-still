@@ -269,7 +269,7 @@ ${PLAY_STEPS}`],
     ],
     sources: [[`Hallow Help: How do I cancel my subscription or free trial? (read ${READ})`, L.hallowCancel], [`Glorify Help: How do I cancel my subscription? (read ${READ})`, L.glorifyCancel], [`Abide Help: How Do I CANCEL My Premium Subscription? (read ${READ})`, L.abideCancel], [`Dwell Help: How do I cancel my Dwell subscription? (read ${READ})`, L.dwellCancel], [`Pray.com Help: How to Cancel Your Pray.com Subscription (read ${READ})`, L.prayCancel], [`Bible Chat: How to Cancel Your Bible Chat Subscription (read ${READ})`, L.bibleChatCancel], APPLE_CANCEL, PLAY_CANCEL, APPLE_REFUND, PLAY_REFUND],
     notAffiliated: "Hallow, Pray.com, Glorify, Abide, Dwell, Bible Chat, Haven",
-    related: ["/bible-chat-cancel-subscription/", "/questions/how-to-cancel-haven-subscription/", "/questions/how-to-cancel-bible-chat-subscription/", "/questions/hallow-app-cost/"],
+    related: ["/questions/how-to-cancel-haven-subscription/", "/questions/how-to-cancel-bible-chat-subscription/", "/questions/hallow-app-cost/"],
   },
   // ---- 5. Is Hallow only for Catholics? (~720 a month across the cluster)
   {

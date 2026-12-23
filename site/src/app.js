@@ -38,6 +38,9 @@ export const MOVED = {
   "/compare/peace-be-still-vs-soul/": "/compare/manifestation-apps/",
   "/compare/peace-be-still-vs-stella/": "/compare/manifestation-apps/",
   "/compare/peace-be-still-vs-thinkup/": "/compare/manifestation-apps/",
+  // 22 Dec 2026: one cancel page and one Haven cost page.
+  "/bible-chat-cancel-subscription/": "/questions/how-to-cancel-bible-chat-subscription/",
+  "/questions/does-the-haven-app-cost-money/": "/questions/is-the-haven-bible-app-free/",
   "/questions/black-people-in-the-bible/": "/questions/who-are-black-people-in-the-bible/",
   "/questions/who-is-black-in-the-bible/": "/questions/who-are-black-people-in-the-bible/",
 };

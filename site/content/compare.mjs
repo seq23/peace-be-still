@@ -174,7 +174,7 @@ export function comparePages(f = pageFacts()) {
       ["Peace Be Still privacy policy", "/privacy"],
     ],
     notAffiliated: "Bible Chat, Book Vitals Inc., CrossTalk",
-    related: ["/bible-chat-alternative/", "/free-bible-chat/", "/black-bible-chat/", "/bible-chat-cancel-subscription/"],
+    related: ["/bible-chat-alternative/", "/free-bible-chat/", "/black-bible-chat/", "/questions/how-to-cancel-bible-chat-subscription/"],
   }, {
     published: "2026-12-02", updated: "2026-12-02", publishedText: "2 Dec 2026", updatedText: "2 Dec 2026",
     lang: "en", door: "faith", group: "Bible apps compared", path: "/compare/peace-be-still-vs-bible-shorts/",

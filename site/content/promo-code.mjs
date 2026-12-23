@@ -7,6 +7,7 @@
 //  - never "cheaper per year" against Bible Chat (both sell $39.99 a year);
 //  - the 50 is small print, never a headline; no privacy promise beyond the approved paid-plan claim.
 import { claimText, facts } from "./parts.mjs";
+import { BC_READ, CANCEL_PATH, HAGAR, PRICE_LINE, SHOTS, VIDEO, VIDEO_H, legal, signup, videoBlock } from "./bible-chat.mjs";
 
 export const PROMO_READ = "19 Dec 2026";
 const BIBLE_CHAT = "https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666";
@@ -24,44 +25,51 @@ const PLAY_CANCEL = ["Google Play Help: Cancel, pause, or change a subscription"
 
 export const PROMO_PAGES = [
   {
-    published: "2026-12-19", updated: "2026-12-19", publishedText: PROMO_READ, updatedText: PROMO_READ,
+    published: "2026-12-19", updated: "2026-12-22", publishedText: PROMO_READ, updatedText: BC_READ,
     lang: "en", door: "neutral", group: "Bible apps compared", path: "/bible-chat-promo-code/",
-    title: "Bible Chat promo code? Skip the $4.99/week plan · Peace Be Still",
-    description: `Looking for a Bible Chat promo code? Peace Be Still has no trial to cancel and no weekly plan. Bible Chat's own trial and prices, dated (read ${PROMO_READ}).`,
-    h1: "Bible Chat promo code? Skip the $4.99-a-week plan: Peace Be Still has a free version with no trial",
-    indexLabel: "Bible Chat promo code?",
-    indexNote: "No trial to cancel and no weekly plan; Bible Chat's own trial and prices, dated.",
-    definition: `<strong>The free version stays free, with no trial and no weekly plan:</strong> the whole King James Bible to read, most chapters read aloud, today's story and ${FREE_LIMIT}.`,
-    heroNote: `<p class="muted not-affiliated fine">We don't sell Bible Chat codes and found no public one (its App Store listing, read ${PROMO_READ}). Peace Be Still is not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps.</p>`,
+    title: "Bible Chat Promo Code or Discount Code? Start Free Instead", plainTitle: true,
+    description: `We looked for a public Bible Chat promo code on ${BC_READ} and found none. Skip the code: get up to ${N} free Bible chat messages a day, no trial, no card.`,
+    h1: "Bible Chat promo code or discount code? We found none. Start free instead",
+    indexLabel: "Bible Chat promo code or discount code?",
+    indexNote: "No public code found; no trial and no weekly plan here. Bible Chat's own prices, dated.",
+    definition: `<strong>We looked on ${BC_READ} and found no public Bible Chat promo code. You don't need one to chat free here: up to ${N} messages every day, no trial.</strong> Ages 13 to 17: one AI answer a day.`,
+    videos: [VIDEO],
     freeOffer: FREE_SENTENCE,
-    quick: `Bible Chat's own offer is a free 7-day trial, then $4.99 a week; its In-App Purchases list also shows monthly and yearly plans, the lowest yearly one at $39.99 (${link(BIBLE_CHAT)}, read ${PROMO_READ}). We found no promo code on it. Peace Be Still's free version needs no code and has no trial: ${FREE_LIMIT}.`,
-    bestFor: "anyone who searched “bible chat promo code” hoping to pay less for a Bible chat app.",
     sections: [
-      ["Is there a Bible Chat promo code?", `<p>We found none. The Bible Chat: Daily Devotional App Store description (United States, read ${PROMO_READ}) mentions no promo, redeem or discount code. The only offer it states is: “Start with a FREE 7-day trial, then choose our weekly plan at $4.99 or opt for extended plans for greater savings”.</p>
-<p>We do not list codes. We have none to give and we never make one up. If Bible Chat offers a code somewhere we cannot see, it will be in Bible Chat's own app or on its own site.</p>`],
-      ["How can I pay less for Bible Chat?", `<ul>
-<li><strong>Use its free 7-day trial, then decide.</strong> Per the listing, the trial comes first and the weekly plan follows. A free trial usually becomes a paid plan unless you cancel at least 24 hours before it ends, so set a reminder the day you start.</li>
-<li><strong>Compare the plans before you tap.</strong> The In-App Purchases list shows weekly plans from $2.99 to $6.99, monthly plans at $4.99 and $12.99, and yearly plans at $39.99 and $59.99. A weekly plan at $4.99 comes to about $259 a year; the $39.99 yearly plan is the lowest yearly cost on the list.</li>
-<li><strong>Cancel what you stop using.</strong> Deleting the app does not cancel it: <a href="/bible-chat-cancel-subscription/">the iPhone and Android steps are here</a>.</li>
-</ul>
-<p class="muted">From Bible Chat's ${link(BIBLE_CHAT)}, United States, read ${PROMO_READ}. Prices change; check the listing before you pay.</p>`],
+      [null, `<section class="qa">${signup("nocode")}
+<p class="muted not-affiliated fine">We make Peace Be Still. We don't sell Bible Chat codes, and we are not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps.</p>
+${SHOTS.chat(true)}
+</section>`],
+      ["Is there a Bible Chat discount code?", `<p>We found none. The Bible Chat: Daily Devotional App Store description (United States, read ${BC_READ}) mentions no discount or promo code. The only offer it states is: “Start with a FREE 7-day trial, then choose our weekly plan at $4.99 or opt for extended plans for greater savings”.</p>
+<p>We do not list codes. We have none to give and we never make one up.</p>`],
+      ["Coupon and redeem codes", `<p>The same listing mentions no coupon and no redeem code. If Bible Chat offers one somewhere we cannot see, it will be in Bible Chat's own app or on its own site. A page that promises you a working code for it is guessing.</p>`],
+      [VIDEO_H, videoBlock()],
+      [null, `<section class="qa">${signup("middle")}
+${SHOTS.story()}
+</section>`],
+      ["The cheapest way to pay for Bible Chat", `<p>Of the plans Bible Chat lists, the $39.99 yearly plan costs the least over a year. Its weekly plans run from $2.99 to $6.99 and its monthly plans from $4.99 to $19.99; its other yearly plan is $59.99 (${link(BIBLE_CHAT)}, United States, read ${BC_READ}). Which price you are offered can differ, and prices change, so check the listing before you pay.</p>
+${PRICE_LINE}
+<p>Bible Chat sells a $39.99 yearly plan too, so Peace Be Still is not the lower price per year. What differs is that Peace Be Still has no trial and no weekly plan, and its free version, ${FREE_LIMIT}, needs no code.</p>
+<p>A free trial usually becomes a paid plan unless you cancel at least 24 hours before it ends. Deleting the app does not cancel it: <a href="${CANCEL_PATH}">the iPhone and Android steps are here</a>.</p>`],
       ["What does Peace Be Still give without a code?", `<p>${FREE_SENTENCE}</p>
-<p>There is no trial and no code to find, so there is nothing to cancel and nothing that starts charging by surprise. ${FREE_AI}</p>`],
-      ["What if I want more chat?", `<p>The paid plan is $7.99 a month or $39.99 a year, with no weekly plan and no trial; the price is shown before you tap, and you can cancel from a link on the paid screen. ${claimText("en")}</p>
-<p>Bible Chat sells a $39.99 yearly plan too, so Peace Be Still is not the lower price per year. What differs is that Peace Be Still has no trial and no weekly plan, and its free version, ${FREE_LIMIT}, needs no code.</p>`],
+<p>There is no trial and no code to find, so there is nothing to cancel and nothing that starts charging by surprise. ${FREE_AI}</p>
+${HAGAR()}`],
+      ["What if I want more chat?", `<p>The paid plan is $7.99 a month or $39.99 a year, with no weekly plan and no trial; the price is shown before you tap, and you can cancel from a link on the paid screen. ${claimText("en")}</p>`],
+      [null, `${signup("end")}
+${legal()}`],
     ],
     faq: [
-      ["Is there a Bible Chat promo code?", `We found none. Bible Chat's App Store description (United States, read ${PROMO_READ}) mentions no code; the offer it states is a free 7-day trial, then a weekly plan at $4.99.`],
-      ["Does Bible Chat have a free trial?", `Yes. Its App Store description says “Start with a FREE 7-day trial, then choose our weekly plan at $4.99” (read ${PROMO_READ}). Cancel at least 24 hours before it ends if you do not want the plan.`],
-      ["How much is Bible Chat a year?", `Its In-App Purchases list shows yearly plans at $39.99 and $59.99, and weekly plans from $2.99 to $6.99 (read ${PROMO_READ}). A $4.99 weekly plan comes to about $259 a year. Peace Be Still's yearly plan is $39.99 too.`],
+      ["Is there a Bible Chat promo code or discount code?", `We found none. Bible Chat's App Store description (United States, read ${BC_READ}) mentions no code; the offer it states is a free 7-day trial, then a weekly plan at $4.99.`],
+      ["Does Bible Chat have a free trial?", `Yes. Its App Store description says “Start with a FREE 7-day trial, then choose our weekly plan at $4.99” (read ${BC_READ}). Cancel at least 24 hours before it ends if you do not want the plan.`],
+      ["How much is Bible Chat a year?", `Its In-App Purchases list shows yearly plans at $39.99 and $59.99, and weekly plans from $2.99 to $6.99 (read ${BC_READ}). A $4.99 weekly plan comes to about $259 a year. Peace Be Still's yearly plan is $39.99 too.`],
       ["Is there a free Bible chat with no trial?", "Peace Be Still, {{stores.short}}, has a free version with no trial and no code: " + FREE_LIMIT + "."],
       ["Does Peace Be Still have a promo code?", "No. We sell no discount code. The free version needs none (" + FREE_LIMIT + "), and the paid plan is $7.99 a month or $39.99 a year at the price shown before you tap."],
       ["Is Peace Be Still part of Bible Chat?", "No. Peace Be Still is not affiliated with Bible Chat, Book Vitals Inc. or any app named on this page."],
     ],
-    sources: [[`Bible Chat: Daily Devotional: App Store listing (US), read ${PROMO_READ}`, BIBLE_CHAT], APPLE_CANCEL, PLAY_CANCEL],
+    sources: [[`Bible Chat: Daily Devotional: App Store listing (US), read ${BC_READ}`, BIBLE_CHAT], APPLE_CANCEL, PLAY_CANCEL],
     notAffiliated: "Bible Chat (Book Vitals Inc.)",
     relatedTitle: "Keep reading",
-    related: ["/compare/peace-be-still-vs-bible-chat/", "/black-bible-chat/", "/bible-chat-alternative/", "/bible-chat-cancel-subscription/"],
+    related: [CANCEL_PATH, "/free-bible-chat/", "/compare/peace-be-still-vs-bible-chat/", "/bible-chat-alternative/"],
   },
 ];
 

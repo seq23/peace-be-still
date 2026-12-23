@@ -2,7 +2,7 @@
 
 > Every public page of https://peacebestillapp.com, one section per page, built from the pages themselves each time the site is built (the page list is https://peacebestillapp.com/sitemap.xml). The short guide is https://peacebestillapp.com/llms.txt.
 
-268 pages.
+266 pages.
 
 <!-- page: https://peacebestillapp.com/ door=neutral -->
 Title: Peace Be Still: Bible and Manifesting App for iPhone and Android
@@ -111,7 +111,7 @@ Psalm 23:2 · KJV
 
 - Bible chat alternative: what to compare before you pay
 
-- How to cancel a Bible chat subscription
+- How to cancel Bible Chat
 
 With mindset & manifesting
 
@@ -633,7 +633,7 @@ No. Peace Be Still is made by Spry Labs and is not affiliated with Bible Chat, B
 - Looking for a Bible chat alternative? What to compare first
 - Bible chat (free)
 - Black Bible chat: a Bible chat in a Black church voice
-- How to cancel a Bible chat subscription, and ask for a refund
+- How to cancel Bible Chat
 
 ## Sources
 
@@ -1305,131 +1305,74 @@ Peace Be Still is not affiliated with Bible Chat or any app named here. Names ar
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 19 Dec 2026
 
-<!-- page: https://peacebestillapp.com/bible-chat-cancel-subscription/ door=neutral -->
-Title: Bible chat cancel subscription: iPhone, Android · Peace Be Still
-URL: https://peacebestillapp.com/bible-chat-cancel-subscription/
-Updated: 2026-11-21
-
-# How to cancel a Bible chat subscription, and ask for a refund
-
-To cancel a Bible chat subscription, cancel it with the store that bills you: in iPhone Settings if you paid through the App Store, or in the Google Play app if you paid on Android. Deleting the app does not cancel it. To ask for money back, Apple uses reportaproblem.apple.com and Google Play has its own refund request.
-
-## Quick answer
-
-iPhone: Settings › your name › Subscriptions › the app › Cancel Subscription. Android: Google Play › profile icon › Payments & subscriptions › Subscriptions › the app › Cancel subscription. Refunds: reportaproblem.apple.com (Apple) or Google Play's refund request.
-
-What this page is best for: anyone who wants to stop a Bible chat app from charging again, on any app.
-
-## How do I cancel a Bible chat subscription on iPhone?
-
-Apple's steps (Apple Support, “Cancel a subscription from Apple”):
-
-- Open the Settings app.
-
-- Tap your name.
-
-- Tap Subscriptions.
-
-- Tap the Bible chat app's subscription.
-
-- Tap Cancel Subscription. If there is no Cancel button, it is already cancelled.
-
-## How do I cancel on Android?
-
-Google's steps (Google Play Help, “Cancel, pause, or change a subscription”):
-
-- Open the Google Play Store app.
-
-- Tap your profile icon, then Payments & subscriptions, then Subscriptions.
-
-- Choose the Bible chat app's subscription.
-
-- Tap Cancel subscription and follow the steps.
-
-## Can I get a refund?
-
-On iPhone, go to reportaproblem.apple.com, sign in, choose “Request a refund”, pick the reason and the purchase. Apple decides each request. On Android, Google Play's refund policy explains when you can ask Google for a refund and when you need to ask the app's developer. If you paid on the app's own website, ask the developer.
-
-## What if I am still in a free trial?
-
-Cancel at least 24 hours before the trial ends, as Apple advises, so it does not turn into a paid plan. You can usually keep using it until the trial's end date.
-
-## What if I was charged after I cancelled?
-
-Some App Store reviewers in 2026 report a charge after they believed they had cancelled, across several Bible and prayer apps. The usual reasons are cancelling in the wrong place (deleting the app, or cancelling on a website when Apple bills you), a second Apple ID or Google account, or a trial cancelled under 24 hours before it ended. Check each place you could be billed, keep a screenshot of the red expiry date, then use the refund routes above. Each app's own steps, from its help page, are on how to cancel a Bible app subscription (7 apps).
-
-## Is there a Bible chat with no trial?
-
-Peace Be Still has no trial and a free version, so there is nothing to cancel to keep reading. The free version holds the whole King James Bible, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day) and today's story. The paid plan is $7.99 a month or $39.99 a year, chosen on purpose, and you can cancel any time from the paid screen. It is on the App Store and Google Play. See what stays free.
-
-## What else do people ask?
-
-### Does deleting a Bible chat app cancel the subscription?
-
-No. The App Store or Google Play bills it, so it keeps renewing until you cancel in iPhone Settings or Google Play.
-
-### Why can't I find the subscription?
-
-Check you are signed in with the Apple ID or Google account you used. If you paid on a website, cancel it there. On iPhone, no Cancel button means it is already cancelled.
-
-### Will I lose access straight away?
-
-Usually not. After you cancel, you can normally use the subscription until the end of the period you already paid for.
-
-### Is Peace Be Still the Bible Chat app?
-
-No. Peace Be Still is not affiliated with Bible Chat or any app named here.
-
-## Keep reading
-
-- How to cancel a Bible app subscription (7 apps)
-- How to cancel a Bible Chat subscription on iPhone or Android
-- How to cancel a Haven subscription on iPhone or Android
-- Looking for a Bible chat alternative? What to compare first
-
-## Sources
-
-- Apple Support: Cancel a subscription from Apple
-- Apple: Report a problem, request a refund
-- Google Play Help: Cancel, pause, or change a subscription
-- Google Play Help: Google Play refund policies
-
-Peace Be Still is not affiliated with Bible Chat or any app named here. Names are used only to identify the apps.
-
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 21 Nov 2026
-
 <!-- page: https://peacebestillapp.com/bible-chat-promo-code/ door=neutral -->
-Title: Bible Chat promo code? Skip the $4.99/week plan · Peace Be Still
+Title: Bible Chat Promo Code or Discount Code? Start Free Instead
 URL: https://peacebestillapp.com/bible-chat-promo-code/
-Updated: 2026-12-19
+Updated: 2026-12-22
 
-# Bible Chat promo code? Skip the $4.99-a-week plan: Peace Be Still has a free version with no trial
+# Bible Chat promo code or discount code? We found none. Start free instead
 
-The free version stays free, with no trial and no weekly plan: the whole King James Bible to read, most chapters read aloud, today's story and one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
+We looked on 22 Dec 2026 and found no public Bible Chat promo code. You don't need one to chat free here: up to 5 messages every day, no trial. Ages 13 to 17: one AI answer a day.
 
-We don't sell Bible Chat codes and found no public one (its App Store listing, read 19 Dec 2026). Peace Be Still is not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps.
+## No code. No trial. Just start.
 
-## Quick answer
+Up to 5 free messages every day. No trial, no weekly plan, no card to start.
 
-Bible Chat's own offer is a free 7-day trial, then $4.99 a week; its In-App Purchases list also shows monthly and yearly plans, the lowest yearly one at $39.99 (App Store listing, read 19 Dec 2026). We found no promo code on it. Peace Be Still's free version needs no code and has no trial: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
+Start chatting free
 
-What this page is best for: anyone who searched “bible chat promo code” hoping to pay less for a Bible chat app.
+-
 
-## Is there a Bible Chat promo code?
+-
 
-We found none. The Bible Chat: Daily Devotional App Store description (United States, read 19 Dec 2026) mentions no promo, redeem or discount code. The only offer it states is: “Start with a FREE 7-day trial, then choose our weekly plan at $4.99 or opt for extended plans for greater savings”.
+Ages 13 to 17: one AI answer a day.
 
-We do not list codes. We have none to give and we never make one up. If Bible Chat offers a code somewhere we cannot see, it will be in Bible Chat's own app or on its own site.
+We make Peace Be Still. We don't sell Bible Chat codes, and we are not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps.
 
-## How can I pay less for Bible Chat?
+Your free chat, with the verse shown and your messages counted.
 
-- Use its free 7-day trial, then decide. Per the listing, the trial comes first and the weekly plan follows. A free trial usually becomes a paid plan unless you cancel at least 24 hours before it ends, so set a reminder the day you start.
+## Is there a Bible Chat discount code?
 
-- Compare the plans before you tap. The In-App Purchases list shows weekly plans from $2.99 to $6.99, monthly plans at $4.99 and $12.99, and yearly plans at $39.99 and $59.99. A weekly plan at $4.99 comes to about $259 a year; the $39.99 yearly plan is the lowest yearly cost on the list.
+We found none. The Bible Chat: Daily Devotional App Store description (United States, read 22 Dec 2026) mentions no discount or promo code. The only offer it states is: “Start with a FREE 7-day trial, then choose our weekly plan at $4.99 or opt for extended plans for greater savings”.
 
-- Cancel what you stop using. Deleting the app does not cancel it: the iPhone and Android steps are here.
+We do not list codes. We have none to give and we never make one up.
 
-From Bible Chat's App Store listing, United States, read 19 Dec 2026. Prices change; check the listing before you pay.
+## Coupon and redeem codes
+
+The same listing mentions no coupon and no redeem code. If Bible Chat offers one somewhere we cannot see, it will be in Bible Chat's own app or on its own site. A page that promises you a working code for it is guessing.
+
+## Watch a Bible story with Black faces
+
+Watch Bible stories with Black faces. Your first three Hush Harbor videos are free: Peace, Be Still, Stand Still and See, and Didn&rsquo;t My Lord Deliver Daniel.
+
+Peace, Be Still · Mark 4:35-41, King James. A Hush Harbor video, made with AI. Your first three are free in the app.
+
+About a minute each. Today&rsquo;s story is free too when it has a video. A plan opens them all.
+
+## Hear the Bible in a Black church voice.
+
+Your first three Hush Harbor videos are free. So are today&rsquo;s story and the whole King James Bible.
+
+Watch the first three free
+
+-
+
+-
+
+Ages 13 to 17: one AI answer a day.
+
+Today&rsquo;s story, free, with Black faces in the paintings.
+
+## The cheapest way to pay for Bible Chat
+
+Of the plans Bible Chat lists, the $39.99 yearly plan costs the least over a year. Its weekly plans run from $2.99 to $6.99 and its monthly plans from $4.99 to $19.99; its other yearly plan is $59.99 (App Store listing, United States, read 22 Dec 2026). Which price you are offered can differ, and prices change, so check the listing before you pay.
+
+$4.99 a week is about $259 a year. Peace Be Still is $39.99 for the whole year.
+
+Bible Chat also lists yearly plans at $39.99 and $59.99. US App Store prices, read 22 Dec 2026 (Bible Chat&rsquo;s App Store listing).
+
+Bible Chat sells a $39.99 yearly plan too, so Peace Be Still is not the lower price per year. What differs is that Peace Be Still has no trial and no weekly plan, and its free version, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), needs no code.
+
+A free trial usually becomes a paid plan unless you cancel at least 24 hours before it ends. Deleting the app does not cancel it: the iPhone and Android steps are here.
 
 ## What does Peace Be Still give without a code?
 
@@ -1437,25 +1380,41 @@ The free version is free for good: the whole King James Bible to read, most chap
 
 There is no trial and no code to find, so there is nothing to cancel and nothing that starts charging by surprise. Free chat goes to a free AI service that may keep and use what you type, so leave out names; the app says so before your first free chat.
 
+Hagar, from the Hush Harbor stories. A painting made with AI.
+
 ## What if I want more chat?
 
 The paid plan is $7.99 a month or $39.99 a year, with no weekly plan and no trial; the price is shown before you tap, and you can cancel from a link on the paid screen. With a paid plan: unlimited Bible chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
 
-Bible Chat sells a $39.99 yearly plan too, so Peace Be Still is not the lower price per year. What differs is that Peace Be Still has no trial and no weekly plan, and its free version, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), needs no code.
+## Keep your $4.99 this week.
+
+Start free and stay free. Want unlimited Bible chat? $7.99 a month or $39.99 a year, price shown before you tap.
+
+Get Peace Be Still free
+
+-
+
+-
+
+Private for your first 50 messages each day; after that, chat keeps going, just not private.
+
+Ages 13 to 17: one AI answer a day.
+
+We make Peace Be Still, so weigh our pick accordingly. We are not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps. Chat answers are AI, not a pastor, therapist or doctor. If you are thinking about harming yourself, call or text 988 (US).
 
 ## What else do people ask?
 
-### Is there a Bible Chat promo code?
+### Is there a Bible Chat promo code or discount code?
 
-We found none. Bible Chat's App Store description (United States, read 19 Dec 2026) mentions no code; the offer it states is a free 7-day trial, then a weekly plan at $4.99.
+We found none. Bible Chat's App Store description (United States, read 22 Dec 2026) mentions no code; the offer it states is a free 7-day trial, then a weekly plan at $4.99.
 
 ### Does Bible Chat have a free trial?
 
-Yes. Its App Store description says “Start with a FREE 7-day trial, then choose our weekly plan at $4.99” (read 19 Dec 2026). Cancel at least 24 hours before it ends if you do not want the plan.
+Yes. Its App Store description says “Start with a FREE 7-day trial, then choose our weekly plan at $4.99” (read 22 Dec 2026). Cancel at least 24 hours before it ends if you do not want the plan.
 
 ### How much is Bible Chat a year?
 
-Its In-App Purchases list shows yearly plans at $39.99 and $59.99, and weekly plans from $2.99 to $6.99 (read 19 Dec 2026). A $4.99 weekly plan comes to about $259 a year. Peace Be Still's yearly plan is $39.99 too.
+Its In-App Purchases list shows yearly plans at $39.99 and $59.99, and weekly plans from $2.99 to $6.99 (read 22 Dec 2026). A $4.99 weekly plan comes to about $259 a year. Peace Be Still's yearly plan is $39.99 too.
 
 ### Is there a free Bible chat with no trial?
 
@@ -1471,20 +1430,20 @@ No. Peace Be Still is not affiliated with Bible Chat, Book Vitals Inc. or any ap
 
 ## Keep reading
 
+- How to cancel Bible Chat
+- Bible chat (free)
 - Peace Be Still vs Bible Chat
-- Black Bible chat: a Bible chat in a Black church voice
 - Looking for a Bible chat alternative? What to compare first
-- How to cancel a Bible chat subscription, and ask for a refund
 
 ## Sources
 
-- Bible Chat: Daily Devotional: App Store listing (US), read 19 Dec 2026
+- Bible Chat: Daily Devotional: App Store listing (US), read 22 Dec 2026
 - Apple Support: Cancel a subscription from Apple
 - Google Play Help: Cancel, pause, or change a subscription
 
 Peace Be Still is not affiliated with Bible Chat (Book Vitals Inc.) or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 19 Dec 2026 · Updated 19 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 19 Dec 2026 · Updated 22 Dec 2026
 
 <!-- page: https://peacebestillapp.com/black-bible-app/ door=faith -->
 Title: Black Bible app with a Black church voice · Peace Be Still
@@ -6765,21 +6724,91 @@ Tus versículos guardados, tu diario y tus ajustes se quedan en tu teléfono. Si
 - Términos de uso
 
 <!-- page: https://peacebestillapp.com/free-bible-chat/ door=neutral -->
-Title: Bible chat: a free Bible chat app with no trial · Peace Be Still
+Title: Free Bible Chat App: 5 Free Messages a Day, No Trial
 URL: https://peacebestillapp.com/free-bible-chat/
-Updated: 2026-11-21
+Updated: 2026-12-22
 
-# Bible chat: talk it through, with verses you can check
+# Free Bible chat: up to 5 messages a day, no trial
 
 With a paid plan: unlimited Bible chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
 
-A Bible chat is an app where you type what is on your heart or a question about faith, and an AI answers by pointing you to scripture. A good one shows each verse with its book, chapter and verse so you can check it, says plainly that it is AI, never speaks as God or Jesus, and does not lock the chat behind a trial.
+Yes, there is a free Bible chat with no trial: up to 5 messages every day, with the verse shown. A Bible chat is an app where you type what is on your heart or a question about faith, and an AI answers by pointing you to scripture. A good one shows each verse with its book, chapter and verse so you can check it, says plainly that it is AI, never speaks as God or Jesus, and does not lock the chat behind a trial.
 
-## Quick answer
+## Done paying by the week? Chat free tonight.
 
-Test any Bible chat with a verse you know by heart: if it gets the words wrong, do not trust it with the rest. Peace Be Still's chat is built to show each verse under the answer from a stored King James Version (Reina-Valera 1909 in Spanish), with the reference, so you can check it against your own Bible. Its free version, for good: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), the whole King James Bible and today's story, with no trial and no ads.
+Up to 5 free messages every day. No trial, no weekly plan, no card to start.
 
-What this page is best for: anyone choosing a Bible chat app, and anyone who wants one that is free without a trial and honest about being AI.
+Start chatting free
+
+-
+
+-
+
+Ages 13 to 17: one AI answer a day.
+
+Your free chat, with the verse shown and your messages counted.
+
+## How much Bible chat is free each day?
+
+Up to 5 free Bible chat messages every day. That is up to 150 in a 30-day month. No trial. No ads.
+
+One chat a day. Ages 13 to 17: one AI answer a day. Free chat is shared, so on a very busy day it can run out until tomorrow. It goes to a free AI service that may keep and use what you type, so leave out names.
+
+## Watch a Bible story with Black faces
+
+Watch Bible stories with Black faces. Your first three Hush Harbor videos are free: Peace, Be Still, Stand Still and See, and Didn&rsquo;t My Lord Deliver Daniel.
+
+Peace, Be Still · Mark 4:35-41, King James. A Hush Harbor video, made with AI. Your first three are free in the app.
+
+About a minute each. Today&rsquo;s story is free too when it has a video. A plan opens them all.
+
+## Hear the Bible in a Black church voice.
+
+Your first three Hush Harbor videos are free. So are today&rsquo;s story and the whole King James Bible.
+
+Watch the first three free
+
+-
+
+-
+
+Ages 13 to 17: one AI answer a day.
+
+Hush Harbor stories. Today&rsquo;s is free; a plan opens the rest.
+
+## See yourself in the story
+
+Hush Harbor · Black Bible Chat & Stories. King James scripture, told in a Black church voice, with Black faces in the paintings.
+
+“He could have let her slip away healed and nameless. But he called her daughter.”
+
+From the Hush Harbor story “If I May Touch But His Clothes”.
+
+“If I May Touch But His Clothes” (Mark 5:25-34). A Hush Harbor painting, made with AI.
+
+Today&rsquo;s story is free every day. A plan opens every past story. About Hush Harbor.
+
+## What you pay: Bible Chat and Peace Be Still
+
+$4.99 a week is about $259 a year. Peace Be Still is $39.99 for the whole year.
+
+Bible Chat also lists yearly plans at $39.99 and $59.99. US App Store prices, read 22 Dec 2026 (Bible Chat&rsquo;s App Store listing).
+
+| Bible Chat | Peace Be Still
+
+Weekly | $4.99 after its trial, about $259 over a year. Its list also shows $2.99 to $6.99. | None
+
+Monthly | Listed from $4.99 to $19.99 | $7.99
+
+Yearly | $39.99 and $59.99 | $39.99
+
+Free trial that turns into a plan | 7 days | None. Free stays free
+
+Free chat | “A limited number of AI conversations” (its site); we found no number there | Up to 5 messages a day (ages 13 to 17: one AI answer)
+
+Paid chat | See its listing | With a paid plan: unlimited Bible chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
+
+Black church voice, Black faces | Not mentioned in its App Store description | Hush Harbor: a story every day, 80 paintings, 10 videos (first three free)
 
 ## What is a Bible chat?
 
@@ -6831,6 +6860,22 @@ Yes, both at launch. Hush Harbor · Black Bible Chat & Stories answers in a Blac
 
 Yes. It is on the App Store and Google Play: tap a store button on this page, or search “Peace Be Still”. There is no waitlist.
 
+## Keep your $4.99 this week.
+
+Start free and stay free. Want unlimited Bible chat? $7.99 a month or $39.99 a year, price shown before you tap.
+
+Get Peace Be Still free
+
+-
+
+-
+
+Private for your first 50 messages each day; after that, chat keeps going, just not private.
+
+Ages 13 to 17: one AI answer a day.
+
+We make Peace Be Still, so weigh our pick accordingly. We are not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps. Chat answers are AI, not a pastor, therapist or doctor. If you are thinking about harming yourself, call or text 988 (US).
+
 ## What else do people ask?
 
 ### Is there a Bible chat app that is free without a subscription?
@@ -6858,13 +6903,15 @@ One conversation a day of up to 5 messages (ages 13 to 17: one AI answer a day).
 
 ## Sources
 
+- Bible Chat: Daily Devotional: App Store listing (US), read 22 Dec 2026
+- Bible Chat: its site, read 22 Dec 2026
 - Crosswalk: AI's Bible misquotes, according to YouVersion's CEO (18 Mar 2026)
 - Christian Post: AI's Bible misquotes range from 15% to 60%, YouVersion CEO
 - King James Version, eBible.org
 
-Peace Be Still is not affiliated with Bible Chat or any app named here. Names are used only to identify the apps.
+Peace Be Still is not affiliated with Bible Chat (Book Vitals Inc.) or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 21 Nov 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 22 Dec 2026
 
 <!-- page: https://peacebestillapp.com/hk/ door=neutral -->
 Title: Peace Be Still 應用程式免費下載 · 香港 App Store、Google Play
@@ -9893,11 +9940,9 @@ Plain answers, with every verse quoted word for word.
 
 ## Cancelling a subscription
 
-- For everyoneHow to cancel a Bible Chat subscription on iPhone or AndroidCancel a Bible Chat subscription bought in the App Store or Google Play, with Apple's and Google's own steps. Deleting the app does not cancel it.
+- For everyoneHow to cancel Bible ChatiPhone and Android steps, the free trial, refunds and charges after you cancelled.
 
 - For everyoneHow to cancel a Haven subscription on iPhone or AndroidCancel a Haven subscription bought in the App Store or Google Play, with Apple's and Google's own steps, and what happens after you cancel.
-
-- For everyoneHow to cancel a Bible chat subscription, and ask for a refundApple and Google steps for any Bible chat app, and the refund routes.
 
 - For everyoneHow to cancel a Bible Shorts subscriptionApple and Google Play steps to stop a Bible Shorts renewal, plus refunds.
 
@@ -9945,7 +9990,7 @@ Plain answers, with every verse quoted word for word.
 
 - For everyoneIs the Duomo Bible app free?A paid-access app with a free trial, per its listing.
 
-- For everyoneBible Chat promo code?No trial to cancel and no weekly plan; Bible Chat's own trial and prices, dated.
+- For everyoneBible Chat promo code or discount code?No public code found; no trial and no weekly plan here. Bible Chat's own prices, dated.
 
 - For everyoneIs Hallow only for Catholics?Hallow's own answer, what is inside, and what it means for Protestants.
 
@@ -13654,78 +13699,6 @@ Yes, an app can be a helpful tool for your daily devotional. It can hold the Bib
 
 Where to get Peace Be Still
 
-<!-- page: https://peacebestillapp.com/questions/does-the-haven-app-cost-money/ door=neutral -->
-Title: Is the Haven Bible app free? — Peace Be Still
-URL: https://peacebestillapp.com/questions/does-the-haven-app-cost-money/
-Updated: 2026-12-09
-
-# Does the Haven app cost money to use?
-
-Peace Be Still is an iPhone app for the end of the day. It offers a free plan that remains free forever, including the full King James Bible, daily stories, and limited access to chat and sleep features. A paid plan is available for those who want full, unlimited access to all app features.
-
-Published 9 December 2026 · Peace Be Still
-
-## Understanding the cost of Bible apps
-
-Many people look for a quiet place to read scripture or listen to the Word before sleep. When you search for an app, you may wonder if it requires a payment to get started. Some apps offer a free version that allows you to read the Bible, while others place their full library behind a subscription. Peace Be Still is designed to be a nightly practice for your home. It opens with a simple question: What do you need tonight? From there, you can choose between God's Word or Mindset to begin your time of reflection.
-
-The free version of Peace Be Still is built to stay free for good. You can read the entire King James Bible and listen to most chapters read aloud without any cost. You also receive the daily Bible story and the daily declaration every morning. If you enjoy the whispered Psalms for sleep, the app provides the first night for free, followed by one night each week. This allows you to keep a rhythm of scripture in your life without worrying about surprise charges or hidden fees.
-
-- Read the full King James Bible at no cost.
-- Listen to most chapters read aloud for free.
-- Receive a daily Bible story and morning declaration.
-- Access the first sleep night and one night per week for free.
-- Use a limited daily chat feature without a subscription.
-
-## What is included in the paid plan?
-
-For those who wish to go deeper into their nightly practice, a paid plan is available. This plan removes the limits on the daily chat and provides full access to the library of whispered Psalms for sleep. It also unlocks all journeys, including Hush Harbor, which features Bible stories told in a Black church voice, and Mi Refugio, which offers the Bible and chat in Spanish using the Reina-Valera 1909. The paid plan is a choice for those who find these specific tools helpful for their daily walk.
-
-We believe in being clear about what you are paying for. There is no free trial, which means you will never be charged automatically after a period of time. There are no ads to interrupt your reading or listening. If you decide to subscribe, you can cancel at any time through a simple link on the paid screen. We want your time in the Word to be unhurried and peaceful, free from the stress of managing complex billing or unexpected costs.
-
-## A space for every reader
-
-Peace Be Still is built to serve many different needs. Whether you are looking for the comfort of the King James Bible or the familiarity of the Reina-Valera 1909, the app provides a place to rest. The Bible chat feature is powered by AI and is clearly labeled as such. It quotes verses word for word from the stored King James text, ensuring that your chat remains rooted in scripture. This tool is available for daily use, helping you find verses that speak to your heart during your morning or evening routine.
-
-The app is currently available for iPhone users on the App Store. It is not yet available on Google Play or for Android devices. We focus on keeping the experience simple and plain, like sitting on a grandmother's front porch after dark. There are no pictures or faces of people, as we want your focus to remain entirely on the text and the audio. By keeping the app free of clutter and ads, we hope to provide a steady, quiet companion for your daily life.
-
-## Finding your rhythm with scripture
-
-Establishing a nightly practice is a personal journey. Some prefer to read the Psalms, while others find peace in listening to the daily Bible stories. Because the free plan is permanent, you can take your time to see if the app fits your life. There is no pressure to upgrade, and no need to worry about a trial period ending. You can simply open the app, choose your path, and spend time in the Word whenever you are ready.
-
-If you ever have questions about your subscription or the features available, you can visit our support page. We aim to keep things straightforward so you can focus on the scripture. Whether you are using the free version or the paid plan, our goal is to provide a consistent, reliable tool for your morning and evening devotions. We invite you to explore the app and see how it can help you maintain a steady, prayerful heart throughout your week.
-
-## Before you start your nightly practice
-
-- The paid plan for Peace Be Still costs $7.99 a month or $39.99 a year. (Peace Be Still)
-- The free plan includes the full King James Bible to read and most chapters read aloud at no cost. (Peace Be Still)
-
-## Frequently asked questions
-
-### Is there a free trial for the paid plan?
-
-We do not offer a trial period for our paid plan. Instead, we provide a permanent free version of the app. This allows you to access many core features indefinitely without any charges. You can continue using these tools for as long as you like without needing a paid subscription.
-
-### How do I cancel my subscription?
-
-You have the freedom to cancel your subscription whenever you choose. To manage or end your plan, simply navigate to the paid screen located inside the app. There, you will find a direct link that allows you to handle your account settings and complete the cancellation process at your convenience.
-
-### Are there ads in the app?
-
-Our app contains no advertisements. We believe in providing a peaceful environment that remains focused entirely on scripture. Whether you choose to use our free version or decide to upgrade to the paid plan, your experience will remain quiet, uninterrupted, and free from any external promotional content or distracting marketing materials.
-
-### Can I use the app on an Android phone?
-
-Currently, the Peace Be Still app is designed exclusively for iPhone users. We have not yet developed a version for Google Play or other Android devices. We are focusing our efforts on the iOS platform for now, so the app remains unavailable for download on any Android phone or tablet system.
-
-## Related questions
-
-- Does the Holy Bible app cost money to use?
-- How much does Hallow cost? The prices on its App Store listing
-- Is the Haven Bible app free?
-
-Where to get Peace Be Still
-
 <!-- page: https://peacebestillapp.com/questions/does-the-holy-bible-app-cost-money/ door=neutral -->
 Title: Does the Holy Bible app cost money? — Peace Be Still
 URL: https://peacebestillapp.com/questions/does-the-holy-bible-app-cost-money/
@@ -15219,9 +15192,8 @@ Usually not. Hallow, Glorify, Abide and Apple each say you keep what you paid fo
 
 ## Keep reading
 
-- How to cancel a Bible chat subscription, and ask for a refund
 - How to cancel a Haven subscription on iPhone or Android
-- How to cancel a Bible Chat subscription on iPhone or Android
+- How to cancel Bible Chat
 - Hallow app cost
 
 ## Sources
@@ -15242,81 +15214,211 @@ Peace Be Still is not affiliated with Hallow, Pray.com, Glorify, Abide, Dwell, B
 By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 2026
 
 <!-- page: https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/ door=neutral -->
-Title: How to cancel a Bible Chat subscription · Peace Be Still
+Title: How to Cancel Bible Chat (iPhone, Android) + Refund Steps
 URL: https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/
-Updated: 2026-11-18
+Updated: 2026-12-22
 
-# How to cancel a Bible Chat subscription on iPhone or Android
+# How to cancel Bible Chat on iPhone or Android
 
-To cancel a Bible Chat subscription, cancel it where you paid: in your iPhone's Settings if you subscribed through the App Store, or in the Google Play app if you subscribed on Android. Deleting the app does not cancel the subscription. After you cancel, you can normally keep using what you paid for until the end of the current period.
+Cancel where you paid. Deleting the app does not stop the charge.
 
-## Quick answer
+## Cancel Bible Chat on iPhone or iPad
 
-iPhone: Settings › your name › Subscriptions › Bible Chat › Cancel Subscription. Android: Google Play › Payments & subscriptions › Subscriptions › Bible Chat › Cancel subscription.
-
-What this page is best for: anyone who subscribed to Bible Chat and wants to stop the next charge.
-
-## How do I cancel on an iPhone or iPad?
-
-These are Apple's own steps (Apple Support, “Cancel a subscription from Apple”):
+Apple&rsquo;s own steps, read 22 Dec 2026:
 
 - In Settings, tap your name.
 
 - Tap Subscriptions.
 
-- Tap the subscription (Bible Chat).
+- Tap the Bible Chat subscription.
 
 - Tap Cancel Subscription. You might need to scroll down to find it.
 
-- If there is no Cancel button, or you see an expiration message in red text, the subscription is already cancelled.
+No Cancel button, or an expiration message in red text? It is already cancelled.
 
-## How do I cancel on Android?
+## Cancel Bible Chat on Android
 
-These are Google's own steps (Google Play Help, “Cancel, pause, or change a subscription on Google Play”):
+Google Play&rsquo;s own steps, read 22 Dec 2026:
 
 - On your Android device, go to subscriptions in Google Play.
 
-- Select the subscription you want to cancel.
+- Select the Bible Chat subscription.
 
 - Tap Cancel subscription.
 
 - Follow the instructions.
 
-Google notes that when you uninstall the app, your subscription won't cancel.
+## Paid by card on the web?
 
-## Does deleting the app cancel the subscription?
+Bible Chat&rsquo;s terms say that when you pay through Stripe, you cancel from its app. If that fails, write to support@thebiblechat.com.
 
-No. The subscription is billed by Apple or Google, not by the app on your phone, so it keeps renewing until you cancel it in Settings (iPhone) or Google Play (Android).
+Looking for a free Bible chat with no trial? Ours is below.
 
-## What if I am on a free trial?
+## Just charged? How to ask for a refund
 
-Cancel at least 24 hours before the trial ends, as Apple advises, so it does not turn into a paid plan. You can usually keep using the trial until its end date after cancelling.
+Cancelling stops the next charge. It does not refund the last one. Apple or Google decides.
 
-## Is there a Bible app with no trial?
+- Paid through Apple: sign in at reportaproblem.apple.com and ask for a refund for the charge.
 
-Peace Be Still, on the App Store and Google Play, has no trial and no weekly plan: a free version that stays free (the whole King James Bible to read, and most chapters read aloud, one chat a day, a daily story) and a paid plan at $7.99 a month or $39.99 a year, with the price shown before you tap and a cancel link on the paid screen.
+- Paid through Google Play: follow Google Play&rsquo;s refund policies.
+
+- Paid by card on the web: write to support@thebiblechat.com. Its terms say fees are otherwise non-refundable, unless the law says different.
+
+## Done paying by the week? Chat free tonight.
+
+Up to 5 free messages every day. No trial, no weekly plan, no card to start.
+
+Start chatting free
+
+-
+
+-
+
+Ages 13 to 17: one AI answer a day.
+
+Your free chat, with the verse shown and your messages counted.
+
+## Watch a Bible story with Black faces
+
+Watch Bible stories with Black faces. Your first three Hush Harbor videos are free: Peace, Be Still, Stand Still and See, and Didn&rsquo;t My Lord Deliver Daniel.
+
+Peace, Be Still · Mark 4:35-41, King James. A Hush Harbor video, made with AI. Your first three are free in the app.
+
+About a minute each. Today&rsquo;s story is free too when it has a video. A plan opens them all.
+
+## See yourself in the story
+
+Hush Harbor · Black Bible Chat & Stories. King James scripture, told in a Black church voice, with Black faces in the paintings.
+
+“He could have let her slip away healed and nameless. But he called her daughter.”
+
+From the Hush Harbor story “If I May Touch But His Clothes”.
+
+“If I May Touch But His Clothes” (Mark 5:25-34). A Hush Harbor painting, made with AI.
+
+Today&rsquo;s story is free every day. A plan opens every past story. About Hush Harbor.
+
+## A story for tonight
+
+Today&rsquo;s story, free, with Black faces in the paintings.
+
+## What you pay: Bible Chat and Peace Be Still
+
+$4.99 a week is about $259 a year. Peace Be Still is $39.99 for the whole year.
+
+Bible Chat also lists yearly plans at $39.99 and $59.99. US App Store prices, read 22 Dec 2026 (Bible Chat&rsquo;s App Store listing).
+
+| Bible Chat | Peace Be Still
+
+Weekly | $4.99 after its trial, about $259 over a year. Its list also shows $2.99 to $6.99. | None
+
+Monthly | Listed from $4.99 to $19.99 | $7.99
+
+Yearly | $39.99 and $59.99 | $39.99
+
+Free trial that turns into a plan | 7 days | None. Free stays free
+
+Free chat | “A limited number of AI conversations” (its site); we found no number there | Up to 5 messages a day (ages 13 to 17: one AI answer)
+
+Paid chat | See its listing | With a paid plan: unlimited Bible chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
+
+Black church voice, Black faces | Not mentioned in its App Store description | Hush Harbor: a story every day, 80 paintings, 10 videos (first three free)
+
+## Free Bible chat: up to 5 messages every day
+
+Up to 5 free Bible chat messages every day. That is up to 150 in a 30-day month. No trial. No ads.
+
+One chat a day. Ages 13 to 17: one AI answer a day. Free chat is shared, so on a very busy day it can run out until tomorrow. It goes to a free AI service that may keep and use what you type, so leave out names.
+
+## Hear the Bible in a Black church voice.
+
+Your first three Hush Harbor videos are free. So are today&rsquo;s story and the whole King James Bible.
+
+Watch the first three free
+
+-
+
+-
+
+Ages 13 to 17: one AI answer a day.
+
+Hush Harbor stories. Today&rsquo;s is free; a plan opens the rest.
+
+## Cancel a Bible Chat free trial
+
+Bible Chat&rsquo;s listing states a free 7-day trial, then a weekly plan at $4.99 (read 22 Dec 2026). Its terms say you are billed unless you cancel at least 24 hours before the trial ends. Use the iPhone or Android steps above.
+
+## Cancel Bible Chat Premium or membership
+
+Premium and membership are the same thing here: a subscription. Cancel it with the steps above, in the store where you paid. You can normally keep using what you paid for until that period ends.
+
+## Why is Bible Chat still charging me?
+
+- The app was deleted, not cancelled. Deleting it does not stop the subscription.
+
+- It is on another account. Check every Apple Account or Google account you use.
+
+- You paid on the web. That charge is not in your phone&rsquo;s subscription list.
+
+- It renewed before you cancelled. Its terms ask for at least 24 hours before the renewal.
+
+## Delete your Bible Chat account
+
+Cancel the subscription first: deleting an account or the app is not the same as cancelling. To have your data deleted, Bible Chat&rsquo;s privacy policy says you can ask it to delete your personal information. Write to support@thebiblechat.com.
+
+## Keep your $4.99 this week.
+
+Start free and stay free. Want unlimited Bible chat? $7.99 a month or $39.99 a year, price shown before you tap.
+
+Get Peace Be Still free
+
+-
+
+-
+
+Private for your first 50 messages each day; after that, chat keeps going, just not private.
+
+Ages 13 to 17: one AI answer a day.
+
+We make Peace Be Still, so weigh our pick accordingly. We are not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps. Chat answers are AI, not a pastor, therapist or doctor. If you are thinking about harming yourself, call or text 988 (US).
 
 ## What else do people ask?
 
-### Why can't I find Bible Chat in my subscriptions?
+### Does deleting Bible Chat cancel my subscription?
 
-Check that you are signed in with the same Apple ID or Google account you used to subscribe. If you subscribed on the app's website instead of in the store, you need to cancel it there. A missing Cancel button on iPhone means it is already cancelled.
+No. Deleting the app does not stop the charge. Cancel it in your iPhone&rsquo;s Settings or in Google Play, wherever you paid.
 
-### Will I get a refund if I cancel?
+### Can I get a refund from Bible Chat?
 
-Cancelling stops the next renewal; it does not refund the current period by itself. On iPhone you can ask Apple for a refund at reportaproblem.apple.com. On Android, Google Play's refund rules apply.
+You can ask, at the store that charged you. Cancelling does not refund the last charge. Apple or Google decides.
 
-### Does cancelling delete my account?
+### How do I cancel the Bible Chat free trial?
 
-No. Cancelling only stops future charges. Your account and anything saved in the app are separate; the app's own settings or support page explain how to delete an account.
+Cancel it in the store where you started it, at least 24 hours before it ends.
+
+### Is there a free Bible chat with no trial?
+
+Peace Be Still, on the App Store and Google Play, has one: up to 5 messages a day (ages 13 to 17: one AI answer a day), no trial and no ads.
+
+## Keep reading
+
+- Bible Chat promo code or discount code?
+- Bible chat (free)
+- Peace Be Still vs Bible Chat
+- Looking for a Bible chat alternative? What to compare first
 
 ## Sources
 
+- Bible Chat: Daily Devotional: App Store listing (US), read 22 Dec 2026
+- Bible Chat: its site, read 22 Dec 2026
+- Bible Chat: terms and conditions, read 22 Dec 2026
 - Apple Support: Cancel a subscription from Apple
 - Google Play Help: Cancel, pause, or change a subscription
-- Apple: Request a refund
+- Google Play Help: refund policies
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
+Peace Be Still is not affiliated with Bible Chat (Book Vitals Inc.) or any app named here. Names are used only to identify the apps.
+
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 22 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/how-to-cancel-bible-shorts-subscription/ door=neutral -->
 Title: How to cancel a Bible Shorts subscription · Peace Be Still
@@ -15575,7 +15677,7 @@ Apple advises cancelling at least 24 hours before a trial ends so it does not re
 
 - How to cancel a Bible app subscription (7 apps)
 - Is the Haven Bible app free?
-- How to cancel a Bible chat subscription, and ask for a refund
+- How to cancel Bible Chat
 - Looking for a Bible chat alternative? What to compare first
 
 ## Sources
@@ -16412,7 +16514,7 @@ At least 24 hours before it ends, as Apple advises, so it does not renew as a pa
 
 - Glorify app reviews
 - Is Hallow free?
-- How to cancel a Bible chat subscription, and ask for a refund
+- How to cancel Bible Chat
 - Bible chat (free)
 
 ## Sources
