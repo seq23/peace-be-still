@@ -12,6 +12,8 @@ import { useSettings, useT } from '../../src/settings';
 import { fonts } from '../../src/theme/tokens';
 import { Body, Card, PillButton, Screen, TextLink, Title, styles, usePalette } from '../../src/ui';
 import { showsOwnNight } from '../../src/ownNight/Entry';
+import { boardOffered } from '../../src/board/open';
+import { boardCanRun } from '../../src/board/phone';
 
 const planOrder = ['yearly', 'monthly'] as const;
 const planCopy = {
@@ -117,6 +119,7 @@ export default function PaidScreen() {
         {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].map(key => <Body key={key} size={15} muted={false}>{t(key)}</Body>)}
         {/* Write your own night: Mindset door, 18 and over, on a binary that has it (a teen is never sold what a teen never gets). */}
         {showsOwnNight(settings) && <Body size={15} muted={false}>{t('paid.ownNight')}</Body>}
+        {settings.door === 'mindset' && boardOffered(settings, boardCanRun()) && <Body size={15} muted={false}>{t('paid.board')}</Body>}
         {/* "Private" is the chat's promise, not Made for you's: its notes go to free models first (her ruling 21 Nov 2026). */}
         <Body size={13}>{t('paid.madeForYouNote')}</Body>
       </View>

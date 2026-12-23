@@ -2,6 +2,8 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
+import { boardShown } from '../board/open';
+import { boardCanRun, useBoard } from '../board/phone';
 import { clock, inSmallHours } from '../clock';
 import { dayKey } from '../model';
 import { useSettings } from '../settings';
@@ -17,6 +19,7 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
   const c = usePalette();
   const router = useRouter();
   const { book, failed, retry } = useWishBook();
+  const board = boardShown(settings, useBoard(), boardCanRun());
   const [letting, setLetting] = useState(false);
   const [notSaved, setNotSaved] = useState(false);
 
@@ -37,10 +40,12 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
   if (!book) return null;
   const write = (label: string) => <TextLink onPress={() => router.push('/pages')}>{`${label}  ›`}</TextLink>;
   const wish = book.wish;
+  const myBoard = board ? <TextLink onPress={() => router.push('/board')}>{`${t('board.title')}  ›`}</TextLink> : null;
   if (!wish) return card(<>
     {/* The question is never put to her in the small hours. */}
     {inSmallHours(clock.now()) ? null : <TextLink onPress={() => router.push({ pathname: '/wish', params: { mode: 'add' } })}>{`${t('wish.today.add')}  ›`}</TextLink>}
     {write(t('wish.today.write'))}
+    {myBoard}
   </>);
 
   const done = book.pages.some(page => dayKey(new Date(page.savedAt)) === dayKey(now));
@@ -57,6 +62,7 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
     <Text lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }, words.style]}>{wish.text}</Text>
     <Body muted={false} size={15}>{t(done ? doneLine : 'wish.pages.firstTitle')}</Body>
     {write(t(done ? 'wish.today.write' : 'wish.today.begin'))}
+    {myBoard}
     {letting ? <View style={{ gap: 4 }}>
       <Body size={14}>{t('wish.today.letGoNote')}</Body>
       <View style={[styles.row, { flexWrap: 'wrap' }]}>

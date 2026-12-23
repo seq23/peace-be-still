@@ -6,6 +6,7 @@ import { Directory, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
 export const WISH_FILE = 'my-wish.json';
+export const BOARD_FOLDER = 'board';
 export const keptFolder = () => new Directory(Paths.document, 'own-nights');
 /** The iPhone's backup mark for the folder; a binary without it has none. */
 export const backupExclude = () => requireOptionalNativeModule<{ exclude(uri: string): boolean }>('PBSBackupExclude');
@@ -22,9 +23,9 @@ export function excludeKeptFolder() {
   return !!native && native.exclude(keptFolder().uri) === true;
 }
 
-/** Deletes her saved nights and recordings; her wish and pages, kept beside them, are not theirs to delete. */
+/** Deletes her saved nights and recordings; her wish, pages and board, kept beside them, are not theirs to delete. */
 export function emptyNightsFolder() {
   const dir = keptFolder();
   if (!dir.exists) return;
-  for (const entry of dir.list()) if (!entry.name.startsWith(WISH_FILE)) entry.delete();
+  for (const entry of dir.list()) if (!entry.name.startsWith(WISH_FILE) && entry.name !== BOARD_FOLDER) entry.delete();
 }
