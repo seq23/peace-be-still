@@ -5001,6 +5001,7 @@ wishTest('notice: back after a week, the line she noticed is under the greeting 
 wishTest('notice: thank you keeps the lines she wrote as one page, and nothing when all are empty', async () => {
   await freshWish(); setHour(21);
   const empty = await freeWay('thanks');
+  await typeInto(empty, en['wish.thanks.line'].replace('%{n}', '1'), '   ');
   await press(empty, en['wish.pages.done']);
   assert.equal(storedWish()?.pages.length ?? 0, 0);
   await closeFree(empty);
