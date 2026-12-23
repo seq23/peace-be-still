@@ -4971,7 +4971,7 @@ wishTest('notice: she keeps what showed up, deletes a line only on the second ta
 wishTest('notice: an arrived wish shows on Today with its date and offers the next one', async () => {
   await freshWish(JSON.stringify({ v: 1, wish: { id: 'w1', text: SECRET_WISH, at: 1, arrivedAt: clock.now().getTime() }, pages: [] })); setHour(9);
   const today = await mount('today', wishMindset);
-  assert.ok(strings(today).includes(en['wish.today.arrived'].split('{date}')[0]), strings(today));
+  assert.ok(strings(today).includes(en['wish.today.arrived'].split('%{date}')[0]), strings(today));
   assert.ok(strings(today).includes(en['wish.today.add']), strings(today));
   assert.ok(!strings(today).includes(en['wish.today.begin']), strings(today));
   await closeFree(today);
@@ -5005,7 +5005,7 @@ wishTest('notice: thank you keeps the lines she wrote as one page, and nothing w
   assert.equal(storedWish()?.pages.length ?? 0, 0);
   await closeFree(empty);
   const tree = await freeWay('thanks');
-  const line = (n: number) => en['wish.thanks.line'].replace('{n}', String(n));
+  const line = (n: number) => en['wish.thanks.line'].replace('%{n}', String(n));
   await typeInto(tree, line(1), 'TEST my sister');
   await press(tree, en['wish.thanks.more']);
   await typeInto(tree, line(4), 'TEST the warm kettle');
