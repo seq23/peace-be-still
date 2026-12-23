@@ -17125,7 +17125,7 @@ No. Free chat goes to free AI providers, which may keep and use what you type to
 
 ### Is paid chat private?
 
-For your first 50 messages each day. Those go to a paid AI service that does not use them to train or improve its AI. After that, chat keeps going, just not private, and the app asks before it uses free chat.
+With a paid plan, yes, for your first 50 messages each day. Those go to a paid AI service that does not use them to train or improve its AI. After that, chat keeps going, just not private, and the app asks before it uses free chat.
 
 ### Do you know who I am?
 
