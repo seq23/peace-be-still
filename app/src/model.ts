@@ -206,7 +206,7 @@ export function tabsFor(settings: Settings): Tab[] {
 }
 
 /** Who may see "Write your own night", the one screen that can send her saved wish off the phone: adults on the Mindset
- *  door, and never a Korean or Chinese phone, which has no notice of that in its language (test/wish.unit.ts). */
+ *  door, and never a Korean or Chinese phone, which has no notice of that in its language (test/wishStays.unit.ts). */
 export const mayWriteOwnNight = (settings: { age: string | null; door: string | null; language?: string }) =>
   settings.age === 'adult' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
 
