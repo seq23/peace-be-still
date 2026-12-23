@@ -4597,7 +4597,8 @@ wishTest('wish: nothing she writes leaves the phone before her yes: no request, 
     await press(writer, en['wish.pages.done']);
     await act(async () => writer.unmount());
     const today = await asPaid(() => mount('today', wishMindset));
-    await press(today, en['wish.today.begin']);
+    // She has written a page today, so the card's link is the one for another page.
+    await press(today, en['wish.today.write']);
     await act(async () => today.unmount());
     const night = await asPaid(() => mount('ownNight', mindsetAdult));
     await press(night, 'Write a new night');
