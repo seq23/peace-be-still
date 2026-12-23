@@ -4700,8 +4700,13 @@ wishTest('wish: a language waiting for a native reader is not offered it, and a 
 
     local.delete(OWN_NIGHT_CONSENT);
     const night = await asPaid(() => mount('ownNight', { ...mindsetAdult, language }));
-    await press(night, theirs['ownNight.new']);
-    assert.ok(strings(night).includes(en['wish.night.use']), `${language}: her wish is offered to her night`);
+    // Her own night is not offered in Korean or Chinese at all, so only a Spanish phone can use the wish there.
+    if (language === 'es') {
+      await press(night, theirs['ownNight.new']);
+      assert.ok(strings(night).includes(en['wish.night.use']), `${language}: her wish is offered to her night`);
+    } else {
+      assert.equal(href(night), '/nights', `${language}: her own night`);
+    }
     await act(async () => night.unmount());
     local.set(OWN_NIGHT_CONSENT, 'yes');
   }
