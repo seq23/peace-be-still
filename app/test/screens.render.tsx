@@ -94,6 +94,9 @@ const sessionHistory = { get: (key: string) => local.get(key) };
     else if (key === 'peace-be-still-settings') saved = value;
     else local.set(key, value);
   },
+  removeItem: async (key: string) => {
+    local.delete(key);
+  },
 };
 type Call = [string, unknown?];
 let calls: Call[] = [];
@@ -4362,4 +4365,54 @@ test('the night sound reports a pause it did not ask for, and her recording neve
   assert.ok(settled, 'stopping ends the saying');
   clearNights();
   (globalThis as any).__pbsAudio = undefined;
+});
+
+// Every switch from a plan's paid chat to free chat asks before the first message goes (consent review 23 Dec 2026).
+test('a yes to free chat is used up once the paid service answers again: the next switch asks again', async () => {
+  const fetch = globalThis.fetch;
+  const sent: Array<{ overflowConsent?: boolean }> = [];
+  const answer = (over: object) => ({ kind: 'answer', ai: true, text: 'An answer.', scripture: [], remaining: null, limit: null, reminder: false, ...over });
+  // The paid service is down (she is asked, and says yes), one free answer, then the paid service answers again.
+  const replies = [answer({ kind: 'overflow_consent', ai: false, text: 'Free chat?' }), answer({ notPrivate: true }), answer({ remaining: 10, limit: 50 }), answer({ remaining: 9, limit: 50 })];
+  globalThis.fetch = async (url, options) => String(url).endsWith('/chat')
+    ? (sent.push(JSON.parse(String(options?.body))), Response.json(replies.shift()))
+    : Response.json({ private: false });
+  local.set('peace-be-still-chat-disclosure-v2', 'yes');
+  const tree = await asPaid(() => mount('chat', { ...base, journey: 'psalm-nights' }));
+  try {
+    const say = async (words: string) => { await type(tree, words); await press(tree, en['chat.send']); await settle(); };
+    await say('one');
+    await press(tree, en['chat.overflow.continue']);
+    await settle();
+    await say('two');
+    await say('three');
+    assert.deepEqual(sent.map(body => body.overflowConsent === true), [false, true, true, false]);
+    assert.equal(local.get('peace-be-still-chat-overflow-day'), undefined);
+  } finally {
+    globalThis.fetch = fetch;
+    local.delete('peace-be-still-chat-disclosure-v2');
+    local.delete('peace-be-still-chat-overflow-day');
+    await closePaid(tree);
+  }
+});
+
+test('a plan drops the earlier yes to free chat: when the plan ends she is asked before anything goes', async () => {
+  const fetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ private: false });
+  local.set('peace-be-still-chat-disclosure-v2', 'yes');
+  local.set('peace-be-still-free-chat-consent-v2', 'yes');
+  const tree = await asPaid(() => mount('chat', { ...base, journey: 'psalm-nights' }));
+  try {
+    await settle();
+    assert.equal(local.get('peace-be-still-free-chat-consent-v2'), undefined);
+    await act(async () => listeners.forEach(fn => fn(customerInfo(false))));
+    await settle();
+    assert.equal(tree.root.findAll(n => n.props.testID === 'free-continue').length > 0, true);
+    assert.equal(host(tree, 'TextInput').length, 0);
+  } finally {
+    globalThis.fetch = fetch;
+    local.delete('peace-be-still-chat-disclosure-v2');
+    local.delete('peace-be-still-free-chat-consent-v2');
+    await closePaid(tree);
+  }
 });
