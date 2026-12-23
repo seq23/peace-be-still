@@ -244,3 +244,55 @@ test("the 和合本 importer keeps the printed words and nothing else", async ()
   // Leftover markup is a stop, never stored.
   assert.throws(() => bookLines("PSA", parseBook("{{verse|1|1}}文字{{unknown|x}}", "t")), /CUV_TEMPLATE/);
 });
+
+// Search-engine pages quote Scripture as plain prose, with no data-ref. A quoted passage in a paragraph
+// that names a chapter and verse must be word for word from the KJV or the Reina-Valera 1909.
+const bare = (s) => " " + (s.replace(/[\[\]¶]/g, "").replace(/’/g, "'").toLowerCase().match(/[\p{L}\p{N}]+(?:'\p{L}+)*/gu) || []).join(" ") + " ";
+let chapters;
+function inBible(quote) {
+  if (!chapters) {
+    const byChapter = new Map();
+    for (const tr of ["KJV", "RV1909"]) for (const [ref, t] of bibleLines(tr)) {
+      const key = `${tr} ${ref.split(":")[0]}`;
+      byChapter.set(key, `${byChapter.get(key) || ""} ${t}`);
+    }
+    chapters = [...byChapter.values()].map(bare);
+  }
+  return chapters.some((c) => c.includes(bare(quote)));
+}
+export function proseQuoteIssues(name, html) {
+  const bad = [];
+  let n = 0;
+  for (const block of html.matchAll(/<(p|li|dd|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+    const t = inner(block[2]).replace(/&quot;|&#34;/g, '"').replace(/&#39;|&#x27;|&apos;/g, "'");
+    if (!/\d+:\d+/.test(t)) continue;
+    for (const m of t.matchAll(/(?:["“«]|(?<!\p{L})'(?=\p{Lu}))([^"“”«»]{8,400}?)(?:["”»]|[.!?,]'(?!\p{L}))/gu)) {
+      if (bare(m[1]).trim().split(" ").length < 5) continue;
+      n++;
+      if (!inBible(m[1])) bad.push(`${name}: not word for word: ${m[1]}`);
+    }
+  }
+  return { n, bad };
+}
+
+test("a misquote in a search-engine page's prose is caught", () => {
+  for (const wrong of [
+    '<p>Salmos 4:8 says, &quot;En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me haces estar confiado.&quot;</p>',
+    "<p>Salmo 4:8: 'En paz me acostaré, y asimismo dormiré; porque tú solo, Jehová, me harás estar confiado.'</p>",
+  ]) assert.equal(proseQuoteIssues("w", wrong).bad.length, 1, wrong);
+  assert.deepEqual(proseQuoteIssues("r", "<p>Psalm 4:8 says, &quot;I will both lay me down in peace, and sleep.&quot;</p>"), { n: 1, bad: [] });
+});
+
+test("every quotation on a search-engine page is word for word", () => {
+  const rows = JSON.parse(readFileSync(new URL("../../data/search-loop/pages.json", import.meta.url), "utf8")).pages.filter((r) => r.status === "live");
+  let n = 0;
+  const bad = [];
+  for (const row of rows) {
+    const r = proseQuoteIssues(row.route, readFileSync(new URL(`../../${row.rel}`, import.meta.url), "utf8"));
+    n += r.n;
+    bad.push(...r.bad);
+  }
+  assert.ok(n >= 10, `only ${n} quotations read on ${rows.length} pages`);
+  assert.deepEqual(bad, []);
+});
+
