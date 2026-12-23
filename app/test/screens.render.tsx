@@ -4077,9 +4077,12 @@ function fakeAudio() {
 }
 const tick = (ms = 0) => act(async () => { await new Promise(resolve => setTimeout(resolve, ms)); });
 const finishUp = async (tree: ReactTestRenderer) => { await act(async () => tree.unmount()); clearNights(); (globalThis as any).__pbsAudio = undefined; };
+// The night screen reads the listening player too: each test brings its own, never one a test before it left.
+const ownPlayer = () => testPlayer(publishedTracks[0] as Track);
 const startButton = (tree: ReactTestRenderer) => host(tree, 'Pressable').find(n => textOf(n).includes(en['ownNight.start']))!;
 
 test('a night recorded on 1.0.3 still plays after the update moved the app folder, and Delete removes the audio', async () => {
+  ownPlayer();
   clearNights();
   const audio = fakeAudio();
   setNights(JSON.stringify([mine]));
@@ -4099,6 +4102,7 @@ test('a night recorded on 1.0.3 still plays after the update moved the app folde
 });
 
 test('a recording that cannot be found says so plainly on the list and the night, and the night cannot be started', async () => {
+  ownPlayer();
   clearNights();
   fakeAudio();
   setNights(JSON.stringify([mine]));
@@ -4234,6 +4238,7 @@ test('leaving the screen while recording lets the microphone go', async () => {
 });
 
 test('headphones out or a call during a night: the screen says Paused, and Keep going starts it again', async () => {
+  ownPlayer();
   const { OwnNightPlay } = require('../src/ownNight/Play') as typeof import('../src/ownNight/Play');
   const { createNight } = require('../src/ownNight/night') as typeof import('../src/ownNight/night');
   const sound = { playing: false, changed: undefined as undefined | (() => void) };
