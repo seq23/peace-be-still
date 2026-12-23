@@ -4448,9 +4448,13 @@ wishTest('wish: she writes her wish, says it as if it is here, then writes a pag
 });
 
 wishTest('wish: the faith door never gets the wish screens or the card, and a wish kept from before stays hidden there', async () => {
-  await freshWish(seedWish());
   const faith: Settings = { ...base, journey: 'psalm-nights' };
-  for (const name of ['wish', 'pages'] as const) assert.equal(host(await wishMount(name, faith), 'Redirect')[0].props.href, '/today', name);
+  // With no wish saved the question itself would show, so only the door keeps her out.
+  await freshWish();
+  assert.equal(host(await wishMount('wish', faith), 'Redirect')[0]?.props.href, '/today', 'the question');
+  await freshWish(seedWish());
+  assert.equal(host(await wishMount('wish', faith, { mode: 'edit' }), 'Redirect')[0]?.props.href, '/today', 'changing her wish');
+  assert.equal(host(await wishMount('pages', faith), 'Redirect')[0]?.props.href, '/today', 'pages');
   const today = strings(await mount('today', faith));
   assert.doesNotMatch(today, /My wish|Larkspur|Write a page|Need a person now/);
 });
@@ -4615,14 +4619,16 @@ wishTest('wish: nothing she writes leaves the phone before her yes: no request, 
 wishTest('wish: a Spanish phone waits for a native reader, so it keeps the screens it had and nothing saved is touched', async () => {
   const es = require('../src/i18n/es.json') as typeof en;
   const spanish: Settings = { ...wishMindset, language: 'es' };
-  // Her wish is in the file a phone reads, so every screen below has it to hand.
-  await freshWish();
-  phoneFiles().set(WISH_FILE, seedWish());
   const href = (tree: ReactTestRenderer) => host(tree, 'Redirect')[0]?.props.href;
+  // With no wish saved the question itself would show, so only her language keeps it away.
+  await freshWish();
+  assert.equal(href(await wishMount('wish', spanish)), '/today', 'the question');
+  // Her wish is in the file a phone reads, so every screen below has it to hand.
+  phoneFiles().set(WISH_FILE, seedWish());
   wishAsk.pending = true;
   (globalThis as any).__pbsSegments = ['(onboarding)', 'journeys'];
   assert.equal(href(await mount('onboarding', spanish)), '/today', 'no question after the journey choice');
-  assert.equal(href(await wishMount('wish', spanish)), '/today');
+  assert.equal(href(await asPaid(() => wishMount('wish', spanish, { mode: 'edit' }))), '/today', 'changing a wish');
   assert.equal(href(await asPaid(() => wishMount('pages', spanish))), '/today');
   const today = await asPaid(() => mount('today', spanish));
   assert.ok(strings(today).includes(es['today.scene.text']), 'the scene card she had is there');
