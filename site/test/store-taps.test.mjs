@@ -158,11 +158,13 @@ test("GET /api/social-visits answers the 28-day store taps: social channels in t
   const ago = (d) => new Date(Date.now() - d * 86_400_000).toISOString().slice(0, 10);
   ins.run(ago(27), "facebook", "ios", 1); ins.run(ago(28), "facebook", "ios", 50);
   const body = await (await hit(env, new Request("https://peacebestillapp.com/api/social-visits"))).json();
-  assert.deepEqual(body.store, { total: 7, sources: { threads: 4, instagram: 2, facebook: 1, direct: 9 }, counting_since: today() });
+  const unverified = "sources.direct is not a count of people: a crawler with a browser's user agent is counted too";
+  assert.deepEqual(body.store, { total: 7, sources: { threads: 4, instagram: 2, facebook: 1, direct: 9 }, counting_since: today(), unverified });
   assert.equal(body.total, 0, "page views are counted apart from taps");
   // Empty: a real 0, with the day counting started.
   const empty = await (await hit(mkEnv(), new Request("https://peacebestillapp.com/api/social-visits"))).json();
-  assert.deepEqual(empty.store, { total: 0, sources: { threads: 0, instagram: 0, facebook: 0, direct: 0 }, counting_since: today() });
+  assert.deepEqual(empty.store, { total: 0, sources: { threads: 0, instagram: 0, facebook: 0, direct: 0 }, counting_since: today(), unverified: empty.store.unverified });
+  assert.match(empty.store.unverified, /not a count of people/);
 });
 
 test("when store_taps cannot be read, the store block says why and has no number, and page views still answer", async () => {

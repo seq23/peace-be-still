@@ -221,14 +221,19 @@ export async function countTap(request, env, store = STORE) {
 }
 
 /** The 28-day store taps. Threads + Instagram + Facebook make the total (as social_visits does); direct
- *  taps are shown, never added. A failed read answers total null with the reason, never 0. */
+ *  taps are shown, never added. A failed read answers total null with the reason, never 0.
+ *  Direct taps carry `unverified` (22 Dec 2026): nothing about them shows a person, only that the user agent
+ *  did not name a script, so whoever reads the number must not call them visitors. */
 async function readTaps(env, since) {
   try {
     const { results = [] } = await env.DB.prepare("SELECT source, SUM(n) AS n FROM store_taps WHERE day >= ? GROUP BY source").bind(since).all();
     const started = await env.DB.prepare("SELECT substr(applied_at, 1, 10) AS day FROM schema_version WHERE version = 3").first();
     const sources = Object.fromEntries(TAP_SOURCES.map((s) => [s, 0]));
     for (const r of results) if (r.source in sources) sources[r.source] = Number(r.n) || 0;
-    return { total: SOCIAL.reduce((a, s) => a + sources[s], 0), sources, counting_since: started?.day ?? null };
+    return {
+      total: SOCIAL.reduce((a, s) => a + sources[s], 0), sources, counting_since: started?.day ?? null,
+      unverified: "sources.direct is not a count of people: a crawler with a browser's user agent is counted too",
+    };
   } catch (e) {
     return { total: null, why: `store_taps could not be read: ${String(e?.message || e).slice(0, 200)}` };
   }
