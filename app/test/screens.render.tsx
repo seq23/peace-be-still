@@ -4615,7 +4615,9 @@ wishTest('wish: nothing she writes leaves the phone before her yes: no request, 
 wishTest('wish: a Spanish phone waits for a native reader, so it keeps the screens it had and nothing saved is touched', async () => {
   const es = require('../src/i18n/es.json') as typeof en;
   const spanish: Settings = { ...wishMindset, language: 'es' };
-  await freshWish(seedWish());
+  // Her wish is in the file a phone reads, so every screen below has it to hand.
+  await freshWish();
+  phoneFiles().set(WISH_FILE, seedWish());
   const href = (tree: ReactTestRenderer) => host(tree, 'Redirect')[0]?.props.href;
   wishAsk.pending = true;
   (globalThis as any).__pbsSegments = ['(onboarding)', 'journeys'];
@@ -4628,6 +4630,7 @@ wishTest('wish: a Spanish phone waits for a native reader, so it keeps the scree
   const night = await asPaid(() => mount('ownNight', { ...mindsetAdult, language: 'es' }));
   await press(night, es['ownNight.new']);
   assert.ok(inputs(night).length > 0, 'the editor opened');
+  assert.equal(wishBook.state().book?.wish?.text, SECRET_WISH, 'the saved wish was read, so leaving it out is the gate');
   assert.equal(inputs(night).some(n => String(n.props.value).includes('Larkspur')), false);
   assert.equal(strings(night).includes(es['wish.night.use']), false);
   assert.equal(storedWish().wish.text, SECRET_WISH);
