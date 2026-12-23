@@ -66,3 +66,9 @@ a SUSPECTED APP BUG (`gate.ts` `decide()`). A pass needs its minimum number of s
 app per patch and passes only when each broken app makes its check fail. A patch that no longer applies stops the run
 (`GATE_MUTATION_STALE`). `scripts/device-gate/test/harness.test.ts` (ci.yml `device-gate-harness`) fails when a check
 has no mutation.
+
+## Store builds
+
+`ios-store-build.yml` first runs `scripts/store-gate.sh` on Linux. It refuses, naming the files, when any file in the gate's
+`paths` differs from the last commit on main whose `gate / merge` was green, and when it cannot read that answer. To clear a
+refusal: `gh workflow run device-gate.yml --ref main`, wait for green, start the store build again. It covers iOS only.

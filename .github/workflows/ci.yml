@@ -104,6 +104,8 @@ jobs:
       - run: cd app && npm ci --no-audit --no-fund
       - run: app/node_modules/.bin/tsc -p scripts/device-gate/tsconfig.json
       - run: app/node_modules/.bin/tsx --test scripts/device-gate/test/*.test.ts
+      - name: The store build refuses an app the iPhone test has not seen
+        run: bash scripts/store-gate.test.sh
   # The app's typecheck and tests on a pull request that touches the app (or the Worker files it shares), so a PR
   # is not first tested on main (#153 review). No key and no environment: the git-crypt key stays with reviewed
   # main (#140), so the encrypted app file (test/chat.render.tsx) is named and left out here and runs on main.
