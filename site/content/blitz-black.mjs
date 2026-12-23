@@ -11,6 +11,31 @@ const RABOTEAU = ["Albert J. Raboteau, “The Secret Religion of the Slaves”, 
 const NHC = ["National Humanities Center: The Religious Experience of African Americans", "https://nationalhumanitiescenter.org/tserve/nineteen/nkeyinfo/aareligion.htm"];
 const NMAAHC_WATCH = ["Smithsonian NMAAHC: The Historical Legacy of Watch Night", "https://nmaahc.si.edu/explore/stories/historical-legacy-watch-night"];
 
+// Shared by the merged page below and the two retired pages it replaced.
+const NAMED_TABLE =
+      ["Named African people in the Bible", `<table class="t"><thead><tr><th>Person</th><th>Where from</th><th>Verse (KJV)</th></tr></thead><tbody>
+<tr><td>Moses's wife</td><td>Cush (“Ethiopian”)</td><td>${Q("NUM 12:1")} (Numbers 12:1)</td></tr>
+<tr><td>Cushi, the runner</td><td>Cush (“the Cushite”)</td><td>${Q("2SA 18:21")} (2 Samuel 18:21)</td></tr>
+<tr><td>Ebed-melech</td><td>Cush</td><td>${Q("JER 38:7")} (Jeremiah 38:7)</td></tr>
+<tr><td>The treasurer of Candace</td><td>Ethiopia</td><td>${Q("ACT 8:27")} (Acts 8:27)</td></tr>
+<tr><td>Tirhakah</td><td>King of Cush</td><td>${Q("2KI 19:9")} (2 Kings 19:9)</td></tr>
+<tr><td>Simeon called Niger</td><td>A leader in the church at Antioch</td><td>${Q("ACT 13:1")} (Acts 13:1)</td></tr>
+<tr><td>Simon of Cyrene</td><td>Cyrene, North Africa</td><td>${Q("MAR 15:21")} (Mark 15:21)</td></tr>
+<tr><td>Hagar</td><td>Egypt</td><td>${Q("GEN 16:1")} (Genesis 16:1)</td></tr>
+</tbody></table>`];
+const STORIES = [
+      ["Hagar the Egyptian", `<p>An Egyptian servant in Abraham's house who ran into the desert, pregnant and alone. God met her by a spring, and she became the only person in scripture who gives God a name.</p>
+${V("GEN 16:13")}`],
+      ["Moses's Cushite wife", `<p>Miriam and Aaron spoke against Moses because he had married a Cushite woman. God answered by rebuking them, not her (Numbers 12:1-15).</p>`],
+      ["Cushi, the runner", `<p>The man who carried the news of Absalom's death to King David is called Cushi, “the Cushite” (2 Samuel 18:21-32). He ran the hardest message in the story.</p>`],
+      ["Ebed-melech the Ethiopian", `<p>When Jeremiah was dropped into a muddy pit to die, a Cushite official at the king's court went to the king, got permission, and pulled him out with ropes and old rags so they would not cut him. God later sent Ebed-melech a promise by name.</p>
+${V("JER 39:18")}`],
+      ["Tirhakah, king of Ethiopia", `<p>Named in 2 Kings 19:9 and Isaiah 37:9 as marching against Assyria. Historians identify him with Taharqa, a king of Kush who ruled Egypt in the 600s BC.</p>`],
+      ["The Ethiopian treasurer", `<p>A court official of Candace, queen of the Ethiopians, reading Isaiah aloud in his chariot. Philip explained the passage, and the man asked to be baptised by the road.</p>
+${V("ACT 8:36")}`],
+      ["Simon of Cyrene", `<p>A man from Cyrene in North Africa, coming in from the country, made to carry Jesus's cross (Mark 15:21). Mark names his sons, Alexander and Rufus, as if the first readers knew them.</p>`],
+];
+
 export const BLACK = [
   {
     ...D, lang: "en", door: "faith", group: G, path: "/questions/black-people-in-the-bible/",
@@ -25,15 +50,7 @@ export const BLACK = [
     sections: [
       ["Are there Black people in the Bible?", `<p>Yes. Cush, the land south of Egypt in what is now Sudan, appears dozens of times, and the King James Version mostly translates it as Ethiopia. The ancient kingdom of Kush was a Black African kingdom that for a time ruled Egypt itself. Jeremiah even uses the dark skin of Cushites as a known fact in a proverb:</p>
 ${V("JER 13:23")}`],
-      ["Named African people in the Bible", `<table class="t"><thead><tr><th>Person</th><th>Where from</th><th>Verse (KJV)</th></tr></thead><tbody>
-<tr><td>Moses's wife</td><td>Cush (“Ethiopian”)</td><td>${Q("NUM 12:1")} (Numbers 12:1)</td></tr>
-<tr><td>Ebed-melech</td><td>Cush</td><td>${Q("JER 38:7")} (Jeremiah 38:7)</td></tr>
-<tr><td>The treasurer of Candace</td><td>Ethiopia</td><td>${Q("ACT 8:27")} (Acts 8:27)</td></tr>
-<tr><td>Tirhakah</td><td>King of Cush</td><td>${Q("2KI 19:9")} (2 Kings 19:9)</td></tr>
-<tr><td>Simeon called Niger</td><td>A leader in the church at Antioch</td><td>${Q("ACT 13:1")} (Acts 13:1)</td></tr>
-<tr><td>Simon of Cyrene</td><td>Cyrene, North Africa</td><td>${Q("MAR 15:21")} (Mark 15:21)</td></tr>
-<tr><td>Hagar</td><td>Egypt</td><td>${Q("GEN 16:1")} (Genesis 16:1)</td></tr>
-</tbody></table>`],
+      NAMED_TABLE,
       ["How many Black people are in the Bible?", `<p>Nobody can give an honest number. The Bible names people by land, tribe and family, not by colour, and ancient Egyptians, Cushites and Libyans ranged widely in appearance. What can be counted: Cush or Ethiopia appears well over fifty times in the King James Old Testament, and several named Cushites act at key moments in Israel's story.</p>`],
       ["Who was the first Black person in the Bible?", `<p>The first African name in scripture is Cush himself, listed among the sons of Ham in the table of nations, and his son Nimrod:</p>
 ${V("GEN 10:6")}
@@ -51,16 +68,20 @@ ${V("GEN 10:6")}
     related: ["/questions/who-are-black-people-in-the-bible/", "/questions/black-history-in-the-bible/", "/questions/black-bible-verses/", "/black-bible-app/", "/black-bible-chat/"],
   },
   {
-    ...D, lang: "en", door: "faith", group: G, path: "/questions/who-are-black-people-in-the-bible/",
-    title: "Who are Black people in the Bible? Key words · Peace Be Still",
-    description: "How readers work out who in the Bible was Black or African: the words Cush, Ethiopia, Niger, Ham, Put and Mizraim, what each meant, and why lists disagree.",
-    h1: "Who are Black people in the Bible? How readers tell, word by word",
+    ...D, updated: "2026-12-22", updatedText: "22 Dec 2026", lang: "en", door: "faith", group: G, path: "/questions/who-are-black-people-in-the-bible/",
+    title: "Who are Black people in the Bible? With verses · Peace Be Still",
+    description: "Who in the Bible was Black or African: named people with chapter and verse, their stories, the words that point to Africa and why lists disagree.",
+    h1: "Who are Black people in the Bible? Names, verses and how readers tell",
     indexLabel: "Who are Black people in the Bible?",
-    indexNote: "The words that point to Africa (Cush, Niger, Put) and what each means.",
-    definition: "Black people in the Bible are found by following the places and words the text uses: Cush (translated “Ethiopia” in the KJV), Mizraim (Egypt), Put (usually Libya), and Niger, a Latin word for black used as a nickname in Acts 13:1. Lists online disagree because some add people the text never places in Africa.",
+    indexNote: "Named people with the verse, their stories, and the words that point to Africa.",
+    definition: "Black and African people in the Bible include Hagar the Egyptian, Moses's Cushite wife, Cushi the messenger, Ebed-melech, King Tirhakah, the Ethiopian treasurer in Acts 8 and Simon of Cyrene. Readers find them by the places and words the text uses: Cush (translated “Ethiopia” in the KJV), Mizraim (Egypt), Put (usually Libya) and Niger. The Bible names lands; it does not sort people by race.",
     quick: "Trust a name when the verse itself says Cushite, Ethiopian, Egyptian, Cyrenian or Niger. Treat everyone else on popular lists as a later reading, however beloved.",
     bestFor: "people who have seen conflicting lists and want to know how to check one.",
     sections: [
+      ["Are there Black people in the Bible?", `<p>Yes. Cush, the land south of Egypt in what is now Sudan, appears dozens of times, and the King James Version mostly translates it as Ethiopia. The ancient kingdom of Kush was a Black African kingdom that for a time ruled Egypt itself. Jeremiah even uses the dark skin of Cushites as a known fact in a proverb:</p>
+${V("JER 13:23")}`],
+      NAMED_TABLE,
+      ...STORIES,
       ["Which Bible words point to Africa?", `<table class="t"><thead><tr><th>Word in the KJV</th><th>What it means</th><th>Example</th></tr></thead><tbody>
 <tr><td>Ethiopia, Ethiopian</td><td>Hebrew Cush: the Nile land south of Egypt (today Sudan)</td><td>Numbers 12:1; Acts 8:27</td></tr>
 <tr><td>Cushi</td><td>“The Cushite”, used as a name</td><td>2 Samuel 18:21; Zephaniah 1:1</td></tr>
@@ -73,22 +94,36 @@ ${V("GEN 10:6")}
 ${V("GEN 10:6")}
 <p>One warning. Genesis 9:25 puts a curse on Canaan, not on Ham and not on Cush. The claim that Black people carry a “curse of Ham” is not in the text, and it was used to defend slavery.</p>
 ${V("GEN 9:25")}`],
-      ["Who are some Black people in the Bible?", `<p>Named in the text as African: Moses's Cushite wife, Hagar the Egyptian, Ebed-melech the Ethiopian, Tirhakah king of Ethiopia, the Ethiopian treasurer, Simon of Cyrene, and Simeon called Niger. For the full table with each verse, see <a href="/questions/black-people-in-the-bible/">Black people in the Bible</a>.</p>`],
+      ["Who are some Black people in the Bible?", `<p>Named in the text as African: Moses's Cushite wife, Hagar the Egyptian, Ebed-melech the Ethiopian, Tirhakah king of Ethiopia, the Ethiopian treasurer, Simon of Cyrene, Cushi the messenger, and Simeon called Niger. The table above gives each verse.</p>`],
       ["Why do lists online disagree?", `<ul>
 <li>Some lists add people because of later art or tradition, not the text.</li>
 <li>Some treat any Egyptian or North African as “Black”, though ancient Egypt held many peoples.</li>
 <li>Some rely on what a name sounds like in English.</li>
 <li>Some miss that the KJV's “Ethiopia” is usually Cush, the land of the Kushite kingdom.</li>
 </ul>`],
-      ["Is there a Bible app for Black Christians?", `<p>Peace Be Still, {{stores.tag}}, has Hush Harbor · Black Bible Chat &amp; Stories: a chat in a Black church voice that answers with King James verses pasted word for word, and a Bible story every day told in that voice. See <a href="/black-bible-app/">the Black Bible app page</a>.</p>`],
+      ["How many Black people are in the Bible?", `<p>Nobody can give an honest number. The Bible names people by land, tribe and family, not by colour, and ancient Egyptians, Cushites and Libyans ranged widely in appearance. What can be counted: Cush or Ethiopia appears well over fifty times in the King James Old Testament, and several named Cushites act at key moments in Israel's story.</p>`],
+      ["Who was the first Black person in the Bible?", `<p>The first African name in scripture is Cush himself, listed among the sons of Ham in the table of nations, and his son Nimrod:</p>
+${V("GEN 10:6")}
+<p>Whether to call Cush “the first Black person” depends on reading a family list as a race list, which the text does not do. It does show Africa in the human story from the start.</p>`],
+      ["Who is the ancestor of Black people in the Bible?", `<p>Genesis 10 lists Cush, Mizraim (Egypt) and Phut among the sons of Ham, and readers have linked African peoples to them. The Bible does not present a race ancestor, and it says God ${F("ACT 17:26", "hath made of one blood all nations of men")} (Acts 17:26).</p>`],
+      ["What does this mean for Black believers?", `<p>That Africa is not a footnote in the Bible. An African official is one of the first people baptised after Pentecost. An African man carried the cross. A Cushite saved a prophet's life and God sent him a promise by name (Jeremiah 39:15-18). These are stories the Black church has preached for generations.</p>`],
+      ["Is there a Bible app for Black Christians?", `<p>Peace Be Still, {{stores.tag}}, has Hush Harbor · Black Bible Chat &amp; Stories: a chat in a Black church voice that answers with King James verses pasted word for word, and a Bible story every day told in that voice. Its Black favorites include Hagar, the Ethiopian on the desert road, Ebed-melech, Simon of Cyrene, and Moses and the Ethiopian woman. See <a href="/black-bible-app/">the Black Bible app page</a>.</p>`],
     ],
     faq: [
+      ["Is Cush Africa in the Bible?", "Yes. Cush is the region south of Egypt along the Nile, in what is now Sudan, home of the ancient kingdom of Kush. The King James Version usually translates it as “Ethiopia”, which is not the same as the modern country of Ethiopia."],
+      ["Who was the Ethiopian eunuch in Acts 8?", "A senior official, treasurer to Candace, queen of the Ethiopians. Philip met him on the desert road while he was reading Isaiah, explained the passage, and baptised him (Acts 8:26-39)."],
+      ["Was Moses's wife Black?", "Numbers 12:1 calls her an Ethiopian woman, Hebrew “Cushite”, from the African land of Cush. Miriam and Aaron spoke against Moses because of her, and God rebuked them."],
+      ["Was Hagar Black?", "Genesis calls her an Egyptian. Ancient Egypt held people of many complexions, so the text gives her nation, not her colour. Many Black readers have long seen their own story in hers."],
+      ["Who is Ebed-melech in the Bible?", "A Cushite official in King Zedekiah's court who rescued the prophet Jeremiah from a pit (Jeremiah 38:7-13). God promised to deliver him because he trusted in God (Jeremiah 39:15-18)."],
+      ["Was the Queen of Sheba Black?", "The Bible does not say. Sheba is often placed in southern Arabia (today's Yemen); Ethiopian tradition calls her Makeda and holds her as an Ethiopian queen. 1 Kings 10 tells her visit to Solomon."],
+      ["Does the Bible talk about race?", `Not in the modern sense. It names nations, lands and families. It also says God made all nations ${F("ACT 17:26", "of one blood")} (Acts 17:26).`],
       ["What does Niger mean in Acts 13:1?", "Niger is a Latin word meaning black or dark. Simeon “that was called Niger” was a teacher in the church at Antioch. Many readers take the nickname to describe his skin; the verse itself does not explain it."],
       ["Is Ethiopia in the Bible the same as Ethiopia today?", "Usually not. In the King James Version “Ethiopia” translates Cush, the land along the Nile south of Egypt, now mostly in Sudan. The modern country took the name much later."],
       ["Is the curse of Ham in the Bible?", "No. Genesis 9:25 curses Canaan, Ham's son, and says nothing about skin. The “curse of Ham” idea was read into the text and used to justify slavery."],
     ],
-    sources: [bg("Genesis 10:6-8", "Genesis 10:6-8 (KJV), Bible Gateway"), bg("Genesis 9:18-27", "Genesis 9:18-27 (KJV), Bible Gateway"), bg("Acts 13:1", "Acts 13:1 (KJV), Bible Gateway"), BRIT_KUSH],
-    related: ["/questions/black-people-in-the-bible/", "/questions/who-is-black-in-the-bible/", "/questions/black-history-in-the-bible/", "/black-bible-app/"],
+    sources: [bg("Genesis 10:6-8", "Genesis 10:6-8 (KJV), Bible Gateway"), bg("Genesis 9:18-27", "Genesis 9:18-27 (KJV), Bible Gateway"), bg("Acts 13:1", "Acts 13:1 (KJV), Bible Gateway"), BRIT_KUSH,
+      bg("Numbers 12:1", "Numbers 12:1 (KJV), Bible Gateway"), bg("Acts 8:26-39", "Acts 8:26-39 (KJV), Bible Gateway"), bg("Jeremiah 38:7-13", "Jeremiah 38:7-13 (KJV), Bible Gateway"), bg("Genesis 16", "Genesis 16 (KJV), Bible Gateway"), bg("2 Samuel 18:21-32", "2 Samuel 18:21-32 (KJV), Bible Gateway"), BRIT_TAHARQA],
+    related: ["/questions/black-history-in-the-bible/", "/questions/black-bible-verses/", "/questions/was-bathsheba-black-in-the-bible/", "/black-bible-app/", "/black-bible-chat/"],
   },
   {
     ...D, lang: "en", door: "faith", group: G, path: "/questions/who-is-black-in-the-bible/",
@@ -101,16 +136,7 @@ ${V("GEN 9:25")}`],
     quick: "Seven names you can open and read: Genesis 16, Numbers 12, 2 Samuel 18, Jeremiah 38, 2 Kings 19, Acts 8 and Mark 15.",
     bestFor: "someone who wants the stories behind the names, told short.",
     sections: [
-      ["Hagar the Egyptian", `<p>An Egyptian servant in Abraham's house who ran into the desert, pregnant and alone. God met her by a spring, and she became the only person in scripture who gives God a name.</p>
-${V("GEN 16:13")}`],
-      ["Moses's Cushite wife", `<p>Miriam and Aaron spoke against Moses because he had married a Cushite woman. God answered by rebuking them, not her (Numbers 12:1-15).</p>`],
-      ["Cushi, the runner", `<p>The man who carried the news of Absalom's death to King David is called Cushi, “the Cushite” (2 Samuel 18:21-32). He ran the hardest message in the story.</p>`],
-      ["Ebed-melech the Ethiopian", `<p>When Jeremiah was dropped into a muddy pit to die, a Cushite official at the king's court went to the king, got permission, and pulled him out with ropes and old rags so they would not cut him. God later sent Ebed-melech a promise by name.</p>
-${V("JER 39:18")}`],
-      ["Tirhakah, king of Ethiopia", `<p>Named in 2 Kings 19:9 and Isaiah 37:9 as marching against Assyria. Historians identify him with Taharqa, a king of Kush who ruled Egypt in the 600s BC.</p>`],
-      ["The Ethiopian treasurer", `<p>A court official of Candace, queen of the Ethiopians, reading Isaiah aloud in his chariot. Philip explained the passage, and the man asked to be baptised by the road.</p>
-${V("ACT 8:36")}`],
-      ["Simon of Cyrene", `<p>A man from Cyrene in North Africa, coming in from the country, made to carry Jesus's cross (Mark 15:21). Mark names his sons, Alexander and Rufus, as if the first readers knew them.</p>`],
+      ...STORIES,
       ["Who is the ancestor of Black people in the Bible?", `<p>Genesis 10 lists Cush, Mizraim (Egypt) and Phut among the sons of Ham, and readers have linked African peoples to them. The Bible does not present a race ancestor, and it says God ${F("ACT 17:26", "hath made of one blood all nations of men")} (Acts 17:26).</p>`],
     ],
     faq: [
@@ -150,7 +176,7 @@ ${V("EXO 3:7")}`],
       ["Why is the Exodus so important in Black churches?", "Because enslaved Christians heard in it a God who sees slaves and sets them free. The spirituals, the sermons and the freedom movement all drew on it."],
     ],
     sources: [BRIT_KUSH, BRIT_TAHARQA, NHC, bg("Acts 2:5-11", "Acts 2:5-11 (KJV), Bible Gateway")],
-    related: ["/questions/hush-harbor/", "/questions/black-people-in-the-bible/", "/questions/black-bible-verses/", "/questions/african-american-bible/"],
+    related: ["/questions/hush-harbor/", "/questions/who-are-black-people-in-the-bible/", "/questions/black-bible-verses/", "/questions/african-american-bible/"],
   },
   {
     ...D, lang: "en", door: "faith", group: G, path: "/questions/black-bible-verses/",
@@ -182,7 +208,7 @@ ${V("GAL 3:28")}`],
       ["What verse says God made all nations of one blood?", `Acts 17:26, from Paul's speech in Athens: God ${F("ACT 17:26", "hath made of one blood all nations of men for to dwell on all the face of the earth")}.`],
     ],
     sources: [bg("Song of Solomon 1:5-6", "Song of Solomon 1:5-6 (KJV), Bible Gateway"), bg("Psalm 68:31", "Psalm 68:31 (KJV), Bible Gateway"), bg("Amos 9:7", "Amos 9:7 (KJV), Bible Gateway")],
-    related: ["/questions/black-people-in-the-bible/", "/questions/black-history-in-the-bible/", "/questions/black-christian/", "/black-bible-chat/"],
+    related: ["/questions/who-are-black-people-in-the-bible/", "/questions/black-history-in-the-bible/", "/questions/black-christian/", "/black-bible-chat/"],
   },
   {
     ...D, lang: "en", door: "faith", group: G, path: "/questions/african-american-bible/",
@@ -281,7 +307,7 @@ ${V("MAT 1:5")}`],
       ["Is it wrong to picture Jesus as Black?", "Christians across the world have pictured Jesus in their own likeness for centuries. The Bible gives no picture to break. What matters is who he is, not a portrait."],
     ],
     sources: [bg("Revelation 1:12-16", "Revelation 1:12-16 (KJV), Bible Gateway"), bg("Isaiah 53:2", "Isaiah 53:2 (KJV), Bible Gateway"), bg("Matthew 1:1-6", "Matthew 1:1-6 (KJV), Bible Gateway")],
-    related: ["/questions/black-people-in-the-bible/", "/questions/was-samson-black-in-the-bible/", "/questions/black-bible-verses/", "/black-bible-chat/"],
+    related: ["/questions/who-are-black-people-in-the-bible/", "/questions/was-samson-black-in-the-bible/", "/questions/black-bible-verses/", "/black-bible-chat/"],
   },
   {
     ...D, lang: "en", door: "faith", group: G, path: "/questions/was-samson-black-in-the-bible/",
@@ -309,7 +335,7 @@ ${V("JDG 16:19")}
       ["Where is Samson's story in the Bible?", "Judges chapters 13 to 16, from the angel's announcement to his parents to his final prayer in the temple of Dagon."],
     ],
     sources: [bg("Judges 13", "Judges 13 (KJV), Bible Gateway"), bg("Judges 16", "Judges 16 (KJV), Bible Gateway")],
-    related: ["/questions/was-jesus-black-in-the-bible/", "/questions/was-bathsheba-black-in-the-bible/", "/questions/who-is-black-in-the-bible/", "/black-bible-app/"],
+    related: ["/questions/was-jesus-black-in-the-bible/", "/questions/was-bathsheba-black-in-the-bible/", "/questions/who-are-black-people-in-the-bible/", "/black-bible-app/"],
   },
   {
     ...D, lang: "en", door: "faith", group: G, path: "/questions/was-bathsheba-black-in-the-bible/",
@@ -338,7 +364,7 @@ ${V("MAT 1:6")}`],
       ["Where is Bathsheba's story?", "2 Samuel 11 and 12 (David and Uriah, Nathan's rebuke, Solomon's birth) and 1 Kings 1 and 2 (Solomon made king)."],
     ],
     sources: [bg("2 Samuel 11", "2 Samuel 11 (KJV), Bible Gateway"), bg("2 Samuel 23:34", "2 Samuel 23:34 (KJV), Bible Gateway"), bg("Matthew 1:6", "Matthew 1:6 (KJV), Bible Gateway")],
-    related: ["/questions/was-samson-black-in-the-bible/", "/questions/was-jesus-black-in-the-bible/", "/questions/who-is-black-in-the-bible/", "/black-bible-chat/"],
+    related: ["/questions/was-samson-black-in-the-bible/", "/questions/was-jesus-black-in-the-bible/", "/questions/who-are-black-people-in-the-bible/", "/black-bible-chat/"],
   },
   {
     ...D, lang: "en", door: "faith", group: G, path: "/questions/hush-harbor/",
@@ -403,6 +429,6 @@ ${V("MAR 4:39")}`],
       ["Is Hush Harbor free?", `Yes, in the free version: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), today's story and the whole King James Bible. A paid plan adds unlimited Bible chat and every past story. ${claimText("en")}`],
     ],
     sources: [["988 Suicide & Crisis Lifeline", "https://988lifeline.org/"], bg("Mark 4:35-41", "Mark 4:35-41 (KJV), Bible Gateway")],
-    related: ["/black-bible-chat/", "/questions/african-american-bible/", "/questions/black-christian/", "/questions/black-people-in-the-bible/", "/free-bible-chat/"],
+    related: ["/black-bible-chat/", "/questions/african-american-bible/", "/questions/black-christian/", "/questions/who-are-black-people-in-the-bible/", "/free-bible-chat/"],
   },
 ];

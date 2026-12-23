@@ -71,11 +71,19 @@ test("all eight country pages are built, with both stores above the doors and in
   }
 });
 
-test("each country pair links the other by hreflang, and the English page is the x-default", () => {
-  for (const [rel, [tag, , , , twin]] of Object.entries(PAGES)) {
-    const alts = [...read(rel).matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => `${m[1]} ${m[2]}`).sort();
-    const en = PAGES[rel][0].startsWith("en-") ? rel : twin;
-    assert.deepEqual(alts, [`${tag} ${urlOf(rel)}`, `${PAGES[twin][0]} ${urlOf(twin)}`, `x-default ${urlOf(en)}`].sort(), rel);
+// The four English country pages are hidden from search (noindex), not removed. A hidden page is not offered
+// to search as anyone's other language, so neither side of a pair names alternates.
+test("the four English country pages are noindex and out of the sitemap; the local ones stay, with no hreflang to a hidden page", () => {
+  const sitemap = readFileSync(join(pub, "sitemap.xml"), "utf8");
+  const hidden = Object.keys(PAGES).filter((rel) => PAGES[rel][0].startsWith("en-"));
+  assert.equal(hidden.length, 4);
+  for (const rel of Object.keys(PAGES)) {
+    const html = read(rel);
+    const en = hidden.includes(rel);
+    assert.equal(/<meta name="robots" content="noindex">/.test(html), en, rel);
+    assert.equal(sitemap.includes(`<loc>${urlOf(rel)}</loc>`), !en, `${rel} in the sitemap`);
+    assert.doesNotMatch(html, /hreflang="(?:en-|x-default)[^"]*"[^>]*href="[^"]*\/(?:kr|tw|hk|sg)\//, rel);
+    assert.doesNotMatch(html, /<link rel="alternate" hreflang=/, rel);
   }
 });
 
