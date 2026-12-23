@@ -121,6 +121,11 @@ export function onboard(c: Ctx, o: { lang?: Lang; door: 'faith' | 'mindset'; ban
   const journey = o.journey ?? tr(lang, o.door === 'faith' ? 'journey.hushHarbor.name' : 'journey.livingInTheEnd.name');
   tap(c, starts(journey), `the journey ${journey}`);
   tap(c, button(tr(lang, 'journeys.start', { name: journey })), 'Start');
+  // A first run on the Mindset door is asked "What do you hope for?" on its way to Today (never 12-5 AM, so both
+  // ways are right): Not now goes on to the tabs.
+  const notNow = button(tr(lang, 'wish.notNow'));
+  const at = c.ui.waitFor(els => has(els, tab(lang, 'today')) ? 'tabs' : has(els, notNow) ? 'wish' : null, 60_000, 'the tab bar or the wish question')!;
+  if (at === 'wish') tap(c, notNow, 'Not now on the wish question');
   see(c, tab(lang, 'today'), 60_000, 'the tab bar');
 }
 function goTab(c: Ctx, lang: Lang, k: typeof TABS[number]) { tap(c, tab(lang, k), `the ${k} tab`); }

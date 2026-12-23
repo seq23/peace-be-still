@@ -9,7 +9,7 @@ import { fonts } from '../theme/tokens';
 import { Body, TextLink, hangulWords, usePalette } from '../ui';
 import { wishLanguage } from './open';
 
-/** The wish screens' words: her journey language, or English while hers waits for a native reader (open.ts). */
+/** The wish screens' words: her journey language, or English while hers is held (open.ts). */
 export function useWishT() {
   const { settings } = useSettings();
   const locale = wishLanguage(journeyLanguage(settings));

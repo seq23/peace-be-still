@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { asksForWish } from '../src/wish/ask';
-import { release, wishLanguage, wishOffered, wishShown } from '../src/wish/open';
+import { HELD_LANGUAGES, release, wishLanguage, wishOffered, wishShown } from '../src/wish/open';
 import { readFileSync } from 'node:fs';
 import { initial } from '../src/model';
 import { PAGE_MAX, WISH_MAX, createBook, isWholeBook } from '../src/wish/book';
@@ -221,30 +221,37 @@ test('a starter swaps the opening words and keeps hers; a starter alone is not a
   assert.equal(isBareStarter(first, han), true);
 });
 
-test('a language no native reader has passed is not offered the wish, and one she saved is never hidden', () => {
+test('every language is offered the wish in its own words; a held one is not, and one she saved is never hidden', () => {
   release.privacyWordsPublic = true;
   const on = (language: 'en' | 'es' | 'ko' | 'zh-Hans' | 'zh-Hant') => ({ ...initial, door: 'mindset' as const, language });
   const nothing = { book: { wish: null, pages: [] }, failed: false };
   const wished = { book: { wish: { id: 'w', text: 'A porch', at: 1 }, pages: [] }, failed: false };
   const written = { book: { wish: null, pages: [{ id: 'a', wishId: null, prompt: 0, text: 'warm keys', at: 1, savedAt: 1 }] }, failed: false };
-  for (const language of ['es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
-    assert.equal(wishOffered(on(language)), false, language);
-    assert.equal(wishShown(on(language), nothing), false, language);
-    assert.equal(wishShown(on(language), wished), true, language);
-    assert.equal(wishShown(on(language), written), true, language);
-    assert.equal(wishShown(on(language), { book: null, failed: false }), null, 'not read yet is not "nothing saved"');
-    assert.equal(wishShown(on(language), { book: null, failed: true }), true, 'unreadable is never taken for empty');
-    assert.equal(wishLanguage(language), 'en', 'what shows is all one language');
+  for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
+    assert.equal(wishOffered(on(language)), true, language);
+    assert.equal(wishShown(on(language), nothing), true, language);
+    assert.equal(wishLanguage(language), language, language);
   }
-  assert.equal(wishOffered(on('en')), true);
-  assert.equal(wishShown(on('en'), nothing), true);
+  HELD_LANGUAGES.push('ko');
+  try {
+    assert.equal(wishOffered(on('ko')), false);
+    assert.equal(wishShown(on('ko'), nothing), false);
+    assert.equal(wishShown(on('ko'), wished), true);
+    assert.equal(wishShown(on('ko'), written), true);
+    assert.equal(wishShown(on('ko'), { book: null, failed: false }), null, 'not read yet is not "nothing saved"');
+    assert.equal(wishShown(on('ko'), { book: null, failed: true }), true, 'unreadable is never taken for empty');
+    assert.equal(wishLanguage('ko'), 'en', 'what shows is all one language');
+    assert.equal(wishOffered(on('en')), true);
+  } finally {
+    HELD_LANGUAGES.pop();
+  }
   release.privacyWordsPublic = shipped;
 });
 
-test('My wish ships only once the privacy words cover it: until then nobody is offered it, and a saved wish still shows', () => {
+test('My wish is offered exactly when both public privacy pages cover it; with the hold on nobody is offered it, and a saved wish still shows', () => {
   const words = ['../legal/privacy.md', '../legal/es/privacidad.md'].map(path => readFileSync(path, 'utf8'));
   const covered = words.every(text => /My wish/.test(text));
-  assert.ok(!shipped || covered, 'turn release.privacyWordsPublic on only with the privacy words in both languages');
+  assert.equal(shipped, covered, 'release.privacyWordsPublic is on exactly when the privacy words are public in both languages');
   const english = { ...initial, door: 'mindset' as const, language: 'en' as const };
   release.privacyWordsPublic = false;
   assert.equal(wishOffered(english), false);
