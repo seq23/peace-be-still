@@ -33,7 +33,7 @@ a:focus-visible{outline:2px solid var(--still-water);outline-offset:3px;border-r
 .site-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
 .site-head .brand{display:flex;line-height:0}
 .site-head .brand img{height:36px;width:auto}
-.lang{font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.lang{white-space:nowrap;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
 
 /* type */
 h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;text-wrap:balance}

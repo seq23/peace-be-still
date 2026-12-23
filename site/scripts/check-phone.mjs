@@ -24,7 +24,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => {
 
 /** Runs in the page: the words nearest each side of the screen, and whether a store link is showing.
  *  A button that only points at another page's store box does not count. */
-function measure() {
+function measure(ours) {
   const width = document.documentElement.clientWidth;
   const shown = (el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -46,11 +46,26 @@ function measure() {
       if (width - r.right < right.gap) right = { gap: Math.round(width - r.right), words: words.slice(0, 50) };
     }
   }
-  const getApp = [...document.querySelectorAll("a[href]")].some((a) => shown(a)
-    && /\/api\/go\/|apps\.apple\.com|play\.google\.com|\/open\//.test(a.getAttribute("href")));
-  return { left, right, count, getApp };
+  // Only our app counts: our own redirect links, or our listing in either store. Another app's link does not.
+  const getApp = [...document.querySelectorAll("a[href]")].some((a) => {
+    const url = new URL(a.href);
+    const own = [location.hostname, "peacebestillapp.com"].includes(url.hostname) && /^\/(api\/go|open)\//.test(url.pathname);
+    const apple = url.hostname === "apps.apple.com" && url.pathname.endsWith(`/${ours.apple}`);
+    const play = url.hostname === "play.google.com" && url.searchParams.get("id") === ours.play;
+    return shown(a) && (own || apple || play);
+  });
+  const lang = document.querySelector(".site-head .lang");
+  let wrapped = false;
+  if (lang && shown(lang)) {
+    const range = document.createRange();
+    range.selectNodeContents(lang);
+    wrapped = range.getClientRects().length > 1;
+  }
+  return { left, right, count, getApp, wrapped };
 }
 
+const store = JSON.parse(readFileSync(new URL("../config/store.json", import.meta.url), "utf8"));
+const ours = { apple: new URL(store.app_store_url).pathname.split("/").pop(), play: new URL(store.play_url).searchParams.get("id") };
 const pages = process.argv.length > 2 ? process.argv.slice(2) : walk(pub);
 if (!pages.length) { console.error("NAMED STOP [NO_PAGES] no page to open"); process.exit(1); }
 const browser = await chromium.launch(process.env.PW_EXEC ? { executablePath: process.env.PW_EXEC } : {});
@@ -71,8 +86,9 @@ for (const rel of pages) {
   await page.goto(`${ORIGIN}/${rel}`, { waitUntil: "load" });
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
-    const m = await page.evaluate(measure);
+    const m = await page.evaluate(measure, ours);
     if (!m.count) faults.push(`${rel} at ${width}: no words on the screen`);
+    if (m.wrapped) faults.push(`${rel} at ${width}: the header's language link wraps onto two lines`);
     for (const [side, edge] of [["left", m.left], ["right", m.right]])
       if (m.count && edge.gap < MIN_MARGIN) faults.push(`${rel} at ${width}: ${edge.gap}px from the ${side} edge: "${edge.words}"`);
     if (!m.getApp && !NO_APP_NEEDED.test(rel)) faults.push(`${rel} at ${width}: no way to get the app`);
