@@ -15,7 +15,7 @@ import { isListenPreview } from '../screens/listen/preview';
 import { sleepUsage, useSleepNights } from '../screens/listen/nights';
 import { useSettings, useT } from '../settings';
 import { fonts, night as colors } from '../theme/tokens';
-import { bedOutput, phoneVoice, recordingVoice } from './adapters';
+import { bedOutput, phoneVoice, recordingExists, recordingVoice } from './adapters';
 import { createNight, spokenSeconds, type Night } from './night';
 import type { SavedNight } from './saved';
 
@@ -27,10 +27,12 @@ export function OwnNightPlay({ night, close, make = makeNight }: { night: SavedN
   const { player, state: library } = usePlayer();
   const [runner] = useState(() => make(night, t('ownNight.player'), () => void markFirstValue()));
   const state = useSyncExternalStore(runner.subscribe, runner.getState);
+  // Her recording is looked for before the night is offered: a file that is gone is said, never skipped over.
+  const [missing] = useState(() => night.voice === 'mine' && !!night.recording && !recordingExists(night.recording));
   const [dimmer] = useState(() => createDimmer(expoBrightness));
   const dimmed = useSyncExternalStore(dimmer.subscribe, () => dimmer.dimmed);
   const focused = useIsFocused();
-  useEffect(() => { dimmer.setActive(focused && state.playing); }, [dimmer, focused, state.playing]);
+  useEffect(() => { dimmer.setActive(focused && state.playing && !state.paused); }, [dimmer, focused, state.playing, state.paused]);
   useEffect(() => {
     const sub = AppState.addEventListener('change', next => { if (next === 'active') runner.foreground(); });
     return () => { sub.remove(); runner.stop(); void dimmer.release(); };
@@ -43,11 +45,14 @@ export function OwnNightPlay({ night, close, make = makeNight }: { night: SavedN
   function toggle() {
     dimmer.touch();
     if (state.playing) { runner.stop(); return; }
-    if (!allowed) return;
+    if (!allowed || missing) return;
     if (library.playing) void player.pause(); // one sound at a time
     runner.start(night.minutes);
     if (!paid) nights.record(new Date()); // a night is spent only by the free lane (never reached: paid only)
   }
+
+  const blocked = !state.playing && (!allowed || missing);
+  const keepGoing = () => { dimmer.touch(); if (library.playing) void player.pause(); runner.resume(); };
 
   const voiceLabel = t(night.voice === 'mine' ? 'ownNight.myVoiceLabel' : 'ownNight.phoneVoiceLabel');
   return <SafeAreaView style={s.screen}>
@@ -62,12 +67,15 @@ export function OwnNightPlay({ night, close, make = makeNight }: { night: SavedN
       </View>
       <Text style={s.scene}>{night.scene}</Text>
       <Text accessibilityLiveRegion="polite" style={s.note}>
-        {state.error === 'voice' ? t('ownNight.voiceFailed') : state.playing && endsAt ? t('ownNight.endsAt', { time: endsAt }) : state.finished ? t('ownNight.ended') : t('ownNight.ready', { minutes: night.minutes })}
+        {missing ? t('ownNight.recordingMissing') : state.paused ? t('ownNight.paused') : state.error === 'voice' ? t('ownNight.voiceFailed') : state.playing && endsAt ? t('ownNight.endsAt', { time: endsAt }) : state.finished ? t('ownNight.ended') : t('ownNight.ready', { minutes: night.minutes })}
       </Text>
-      <Pressable onPress={toggle} disabled={!state.playing && !allowed} accessibilityRole="button" accessibilityState={{ disabled: !state.playing && !allowed }}
-        style={[s.pill, !state.playing && !allowed && { opacity: 0.55 }]}>
-        <Text style={s.pillText}>{state.playing ? t('ownNight.stopNight') : t('ownNight.start')}</Text>
+      <Pressable onPress={state.paused ? keepGoing : toggle} disabled={blocked} accessibilityRole="button" accessibilityState={{ disabled: blocked }}
+        style={[s.pill, blocked && { opacity: 0.55 }]}>
+        <Text style={s.pillText}>{state.paused ? t('ownNight.keepGoing') : state.playing ? t('ownNight.stopNight') : t('ownNight.start')}</Text>
       </Pressable>
+      {state.paused && <Pressable onPress={toggle} accessibilityRole="button" style={[s.control, { alignItems: 'center' }]}>
+        <Text style={s.link}>{t('ownNight.stopNight')}</Text>
+      </Pressable>}
     </ScrollView>
     {dimmed && <Pressable accessibilityRole="button" accessibilityLabel={t('listen.brighten')} onPress={() => dimmer.touch()} style={s.dim} />}
   </SafeAreaView>;

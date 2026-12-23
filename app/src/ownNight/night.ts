@@ -17,6 +17,8 @@ export const BED_FADE_S = 60;
 export const TICK_MS = 1000;
 /** After this many failed sayings in a row the night keeps the bed and says why (never a silent loop of errors). */
 export const VOICE_FAILS_MAX = 3;
+/** Ticks to wait for the bed to start before saying the night is paused. */
+export const BED_WAIT_TICKS = 5;
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 export const voiceVolumeAt = (elapsed: number, total: number) => VOICE_START + (VOICE_END - VOICE_START) * clamp(elapsed / total);
@@ -29,12 +31,22 @@ export function bedVolumeAt(elapsed: number, total: number): number {
 /** The last moment a saying may start: it must finish before the bed starts fading. */
 export const lastStart = (total: number, sayS: number) => total - BED_FADE_S - sayS;
 
-export interface BedOutput { start(volume: number): void; setVolume(volume: number): void; stop(): void }
+export interface BedOutput {
+  /** `changed` is called whenever the player's own state moves. */
+  start(volume: number, changed?: () => void): void;
+  /** Whether sound is actually coming from the bed: the phone stops it for a call or pulled-out headphones. */
+  playing(): boolean;
+  resume(): void;
+  setVolume(volume: number): void;
+  stop(): void;
+}
 /** Says (or plays) the moment once at this volume; resolves when it has finished. */
 export interface VoiceOutput { say(volume: number): Promise<void>; stop(): void }
 
 export type NightState = {
   playing: boolean;
+  /** The phone stopped the sound (a call, headphones pulled out): nothing is said until it goes again. */
+  paused: boolean;
   /** Wall-clock ms the night ends, while it plays. */
   endsAt: number | null;
   said: number;
@@ -52,11 +64,12 @@ export function createNight(options: {
 }) {
   const now = options.now ?? Date.now;
   const every = options.every ?? ((fn, ms) => { const id = setInterval(fn, ms); return () => clearInterval(id); });
-  let state: NightState = { playing: false, endsAt: null, said: 0, error: null, finished: false };
+  let state: NightState = { playing: false, paused: false, endsAt: null, said: 0, error: null, finished: false };
   const listeners = new Set<(s: NightState) => void>();
   const set = (patch: Partial<NightState>) => { state = { ...state, ...patch }; for (const l of listeners) l(state); };
   let startedAt = 0, total = 0, nextAt = 0, speaking = false, fails = 0, generation = 0;
   let cancel: (() => void) | null = null;
+  let pausedAt = 0, heard = false, silent = 0;
 
   const end = (finished: boolean) => {
     generation++;
@@ -64,16 +77,40 @@ export function createNight(options: {
     options.voice.stop();
     options.bed.stop();
     speaking = false;
-    set({ playing: false, endsAt: null, finished });
+    set({ playing: false, paused: false, endsAt: null, finished });
     if (finished) options.onFinish?.();
+  };
+
+  const pause = () => {
+    generation++;
+    options.voice.stop();
+    speaking = false;
+    pausedAt = now();
+    set({ paused: true, endsAt: null });
+  };
+  /** The time spent paused is not part of the night. */
+  const unpause = () => {
+    startedAt += now() - pausedAt;
+    nextAt = (now() - startedAt) / 1000 + LEAD_IN_S;
+    set({ paused: false, endsAt: startedAt + total * 1000 });
+  };
+  /** The night is only playing while the bed is. */
+  const check = () => {
+    if (!state.playing) return;
+    const on = options.bed.playing();
+    if (on) { heard = true; if (state.paused) unpause(); }
+    else if (heard && !state.paused) pause();
   };
 
   const tick = () => {
     if (!state.playing) return;
+    if (!state.paused && (now() - startedAt) / 1000 >= total) { end(true); return; }
+    check();
+    if (!state.paused && !heard && ++silent > BED_WAIT_TICKS) pause();
+    if (state.paused) return;
     const elapsed = (now() - startedAt) / 1000;
-    if (elapsed >= total) { end(true); return; }
     options.bed.setVolume(bedVolumeAt(elapsed, total));
-    if (speaking || elapsed < nextAt || elapsed > lastStart(total, options.sayS) || fails >= VOICE_FAILS_MAX) return;
+    if (!options.bed.playing() || speaking || elapsed < nextAt || elapsed > lastStart(total, options.sayS) || fails >= VOICE_FAILS_MAX) return;
     speaking = true;
     const mine = generation;
     const done = (ok: boolean) => {
@@ -93,13 +130,20 @@ export function createNight(options: {
     start(minutes: OwnNightMinutes) {
       if (state.playing) end(false);
       generation++;
-      startedAt = now(); total = minutes * 60; nextAt = LEAD_IN_S; fails = 0; speaking = false;
-      options.bed.start(BED_VOLUME);
-      set({ playing: true, endsAt: startedAt + total * 1000, said: 0, error: null, finished: false });
+      startedAt = now(); total = minutes * 60; nextAt = LEAD_IN_S; fails = 0; speaking = false; heard = false; silent = 0;
+      options.bed.start(BED_VOLUME, check);
+      set({ playing: true, paused: false, endsAt: startedAt + total * 1000, said: 0, error: null, finished: false });
       cancel = every(tick, TICK_MS);
       tick();
     },
     stop: () => { if (state.playing) end(false); },
+    /** Her tap after a pause. If the bed still does not sound, the night says paused again. */
+    resume() {
+      if (!state.paused) return;
+      heard = false; silent = 0;
+      options.bed.resume();
+      unpause();
+    },
     /** Back from the background: a night whose end passed while the phone slept stops now. */
     foreground: () => tick(),
   };
