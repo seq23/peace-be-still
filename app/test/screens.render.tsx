@@ -613,7 +613,7 @@ test('Today has the date, the week and the three items for the door, with no wel
   await press(faith, /^Open  ›$/);
   assert.deepEqual(calls, [['navigate', '/nights']]);
   const mindset = strings(await mount('today', { ...base, door: 'mindset', journey: 'imagination-nights' }));
-  assert.match(mindset, /Your scene.*Tonight: Imagination Nights/);
+  assert.match(mindset, /My wish.*Tonight: Imagination Nights/);
   assert.doesNotMatch(mindset, /Psalm|Bible/);
 });
 
@@ -4362,4 +4362,251 @@ test('the night sound reports a pause it did not ask for, and her recording neve
   assert.ok(settled, 'stopping ends the saying');
   clearNights();
   (globalThis as any).__pbsAudio = undefined;
+});
+
+// ---- One wish (Mindset door): the question, her line, Today, pages and the own-night hand-off. ----
+const { wishBook, WISH_KEY } = require('../src/wish/phone') as typeof import('../src/wish/phone');
+const { wishAsk } = require('../src/wish/ask') as typeof import('../src/wish/ask');
+const { SAVE_EVERY_MS } = require('../app/pages') as typeof import('../app/pages');
+const { daily } = require('../src/screens/daily/Daily') as typeof import('../src/screens/daily/Daily');
+const wishScreens = { wish: require('../app/wish').default, pages: require('../app/pages').default };
+const WISH_FILE = 'file:///doc/my-wish.json';
+const SECRET_WISH = 'TEST a blue door on Larkspur Street';
+const SECRET_PAGE = 'TEST the kettle is on and my sister is laughing in the kitchen';
+const wishMindset: Settings = { ...base, door: 'mindset', journey: 'living-in-the-end' };
+const storedWish = () => JSON.parse(phoneFiles().get(WISH_FILE) ?? local.get(WISH_KEY) ?? 'null');
+const seedWish = (text = SECRET_WISH, pages: object[] = []) => JSON.stringify({ v: 1, wish: { id: 'w1', text, at: 1 }, pages });
+const wishMount = (name: 'wish' | 'pages', value: Settings = wishMindset, params: Record<string, string> = {}) => mount('today', value, params, wishScreens[name]);
+const later = (ms: number) => act(async () => { await new Promise(resolve => setTimeout(resolve, ms)); });
+/** A new phone for the wish: nothing stored, and the one book re-read so no earlier test's wish is left in it. */
+async function freshWish(raw?: string) {
+  local.delete(WISH_KEY); phoneFiles().clear();
+  if (raw !== undefined) local.set(WISH_KEY, raw);
+  wishAsk.pending = false;
+  await wishBook.load();
+}
+
+/** A wish test still running after 30 s is looping. node:test's own timeout cannot stop a loop that never lets the
+ * event loop turn, so a second thread ends the whole process: it fails instead of growing. */
+function wishTest(name: string, run: () => Promise<void>) {
+  const { Worker } = require('node:worker_threads') as typeof import('node:worker_threads');
+  test(name, { timeout: 30_000 }, async () => {
+    const watch = new Worker(`setTimeout(() => { require('node:fs').writeSync(2, ${JSON.stringify(`still running after 30 s: ${name}\n`)}); process.kill(process.pid, 'SIGKILL'); }, 30_000)`, { eval: true });
+    try { await run(); } finally { await watch.terminate(); }
+  });
+}
+
+wishTest('wish: the question follows a first Mindset journey choice; never the faith door, never the small hours', async () => {
+  const afterStart = async (value: Settings, journey: string, hour: number) => {
+    await freshWish(); setHour(hour);
+    const picker = await mount('journeys', value);
+    await press(picker, journey);
+    await press(picker, `Start ${journey}`);
+    (globalThis as any).__pbsSegments = ['(onboarding)', 'journeys'];
+    return host(await mount('onboarding', store()), 'Redirect')[0].props.href;
+  };
+  const mindset: Settings = { door: 'mindset', age: 'adult', ageSetAt: 0, voice: 'plain', language: 'en' };
+  assert.equal(await afterStart(mindset, 'Imagination Nights', 22), '/wish');
+  assert.equal(await afterStart({ ...mindset, door: 'faith' }, 'Psalm Nights', 22), '/today');
+  assert.equal(await afterStart(mindset, 'Imagination Nights', 3), '/today');
+  assert.equal(await afterStart(mindset, 'Imagination Nights', 4), '/today');
+  assert.equal(await afterStart(mindset, 'Imagination Nights', 5), '/wish');
+});
+
+wishTest('wish: she writes her wish, says it as if it is here, then writes a page that saves itself', async () => {
+  await freshWish();
+  const asked = await wishMount('wish');
+  assert.match(strings(asked), /What do you hope for\?.*This is a practice, not a promise\./s);
+  // Never assert.equal on a drawn node: a failure prints the whole tree, and the diff grows without end.
+  assert.equal(button(asked, en['wish.hope.keep'])?.props.disabled, true, 'the pill is named by its words and waits for hers');
+  await type(asked, SECRET_WISH);
+  await press(asked, en['wish.hope.keep']);
+  assert.equal(storedWish().wish.text, SECRET_WISH);
+  assert.match(strings(asked), /Say it as if it's here/);
+  await press(asked, en['wish.now.have']);
+  assert.equal(host(asked, 'TextInput')[0].props.value, 'I have ');
+  // A starter alone is not a line.
+  assert.equal(host(asked, 'Pressable').find(n => textOf(n).startsWith(en['wish.now.keep']))!.props.disabled, true);
+  await type(asked, 'I have a blue door on Larkspur Street');
+  await press(asked, en['wish.now.keep']);
+  assert.equal(storedWish().wish.text, 'I have a blue door on Larkspur Street');
+  assert.deepEqual(calls.pop(), ['replace', '/pages']);
+  await act(async () => asked.unmount());
+
+  const writer = await wishMount('pages');
+  await type(writer, SECRET_PAGE);
+  await later(SAVE_EVERY_MS + 60);
+  assert.deepEqual(storedWish().pages.map((p: any) => p.text), [SECRET_PAGE]);
+  assert.match(strings(writer), /Saved on this phone/);
+  // Leaving the app saves the newest words at once, without waiting for the timer.
+  await type(writer, `${SECRET_PAGE} and it is warm`);
+  await act(async () => { for (const tell of (globalThis as any).__pbsAppState) tell('background'); });
+  assert.equal(storedWish().pages[0].text, `${SECRET_PAGE} and it is warm`);
+  await press(writer, en['wish.pages.done']);
+  assert.deepEqual(calls.pop(), ['replace', '/today']);
+  await act(async () => writer.unmount());
+});
+
+wishTest('wish: the faith door never gets the wish screens or the card, and a wish kept from before stays hidden there', async () => {
+  await freshWish(seedWish());
+  const faith: Settings = { ...base, journey: 'psalm-nights' };
+  for (const name of ['wish', 'pages'] as const) assert.equal(host(await wishMount(name, faith), 'Redirect')[0].props.href, '/today', name);
+  const today = strings(await mount('today', faith));
+  assert.doesNotMatch(today, /My wish|Larkspur|Write a page|Need a person now/);
+});
+
+wishTest('wish: Today shows her wish, lets her change or let it go, and offers one quietly to someone with none', async () => {
+  await freshWish();
+  const none = await mount('today', wishMindset);
+  assert.match(strings(none), /My wish.*Add my wish.*Write a page/s);
+  assert.doesNotMatch(strings(none), /What do you hope for/);
+  assert.deepEqual(calls, [], 'an existing person is never sent to the question');
+  await act(async () => none.unmount());
+  setHour(2);
+  const night = await mount('today', wishMindset);
+  assert.doesNotMatch(strings(night), /Add my wish/);
+  assert.match(strings(night), /Write a page/);
+  await act(async () => night.unmount());
+
+  setHour(22);
+  await freshWish(seedWish());
+  const today = await mount('today', wishMindset);
+  assert.match(strings(today), /Larkspur.*Begin/s);
+  await press(today, en['wish.today.change']);
+  assert.deepEqual(calls.pop(), ['push', { pathname: '/wish', params: { mode: 'edit' } }]);
+  await press(today, en['wish.today.letGo']);
+  assert.equal(storedWish().wish.text, SECRET_WISH, 'one tap never lets it go');
+  await press(today, en['wish.today.letGoYes']);
+  assert.equal(storedWish().wish, null);
+  assert.equal(storedWish().past[0].text, SECRET_WISH, 'it is kept on the phone');
+  await act(async () => today.unmount());
+
+  await freshWish(seedWish(SECRET_WISH, [{ id: 'p1', prompt: 0, text: SECRET_PAGE, at: clock.now().getTime(), savedAt: clock.now().getTime(), wishId: 'w1' }]));
+  assert.match(strings(await mount('today', wishMindset)), /That's today\. See you tonight\./);
+});
+
+wishTest('wish: a full phone loses nothing already saved, says so, and keeps her words on screen', async () => {
+  const before = seedWish(SECRET_WISH, [{ id: 'p1', prompt: 0, text: 'TEST an older page', at: 1, savedAt: 1, wishId: 'w1' }]);
+  await freshWish(before);
+  const storage = (globalThis as any).__pbsStorage;
+  const setItem = storage.setItem;
+  storage.setItem = async () => { throw new Error('QUOTA_EXCEEDED'); };
+  try {
+    const writer = await wishMount('pages');
+    await type(writer, SECRET_PAGE);
+    await later(SAVE_EVERY_MS + 60);
+    assert.match(strings(writer), /That did not save/);
+    assert.doesNotMatch(strings(writer), /Saved on this phone/);
+    assert.equal(host(writer, 'TextInput')[0].props.value, SECRET_PAGE);
+    calls = [];
+    await press(writer, en['wish.pages.done']);
+    assert.deepEqual(calls, [], 'the first Done after a failed save keeps her here');
+    await press(writer, en['wish.pages.done']);
+    assert.deepEqual(calls, [['replace', '/today']]);
+    await act(async () => writer.unmount());
+
+    const edit = await wishMount('wish', wishMindset, { mode: 'edit' });
+    await type(edit, 'TEST new words');
+    await press(edit, en['wish.now.keep']);
+    assert.match(strings(edit), /That did not save/);
+    assert.equal(host(edit, 'TextInput')[0].props.value, 'TEST new words');
+    await act(async () => edit.unmount());
+  } finally { storage.setItem = setItem; }
+  assert.equal(local.get(WISH_KEY), before);
+});
+
+wishTest('wish: a file that cannot be read is said to be unreadable, never shown as empty, and is never written over', async () => {
+  await freshWish();
+  phoneFiles().set(WISH_FILE, '{"v":1,"wish":{"id":"w1","te');
+  const damaged = phoneFiles().get(WISH_FILE);
+  const today = await asPaid(() => mount('today', wishMindset));
+  assert.match(strings(today), /We couldn't read your saved wish and pages/);
+  assert.doesNotMatch(strings(today), /Add my wish/);
+  await act(async () => today.unmount());
+  const writer = await asPaid(() => wishMount('pages'));
+  assert.match(strings(writer), /We couldn't read your saved wish and pages/);
+  await type(writer, SECRET_PAGE);
+  await later(SAVE_EVERY_MS + 60);
+  assert.match(strings(writer), /That did not save/);
+  assert.equal(phoneFiles().get(WISH_FILE), damaged);
+  await act(async () => writer.unmount());
+});
+
+wishTest('wish: old journal notes stay readable under her pages, and nothing rewrites them', async () => {
+  await freshWish(seedWish());
+  await daily.update(value => ({ ...value, journal: { '2026-12-01': 'TEST an old note from before pages' } }));
+  const kept = local.get('pbs-daily');
+  const writer = await wishMount('pages');
+  assert.match(strings(writer), /From your journal.*TEST an old note from before pages/s);
+  await type(writer, SECRET_PAGE);
+  await later(SAVE_EVERY_MS + 60);
+  assert.equal(local.get('pbs-daily'), kept);
+  await act(async () => writer.unmount());
+  await daily.update(value => ({ ...value, journal: {} }));
+});
+
+wishTest('wish: own night sends nothing of her wish before her yes, then her yes sends it', async () => {
+  // A paid phone: the wish is read from its file.
+  await freshWish();
+  phoneFiles().set(WISH_FILE, seedWish());
+  local.delete(OWN_NIGHT_CONSENT);
+  sceneRequests.length = 0;
+  sceneAnswer = () => Response.json({ kind: 'scene', scene: sceneText, remaining: 49 });
+  const night = await asPaid(() => mount('ownNight', mindsetAdult));
+  await press(night, 'Write a new night');
+  const box = () => inputs(night).find(n => n.props.accessibilityLabel === 'What do you hope for?');
+  assert.equal(box()!.props.value, '', 'her wish was put in the box before her yes');
+  await press(night, en['wish.night.use']);
+  assert.match(strings(night), /Before your first moment/);
+  assert.equal(sceneRequests.length, 0);
+  await press(night, en['ownNight.consent.agree']);
+  assert.deepEqual(sceneRequests.map(r => r.body.wish), [SECRET_WISH]);
+  await act(async () => night.unmount());
+
+  // Once she has said yes, a new night starts with her wish already there, and still sends nothing by itself.
+  sceneRequests.length = 0;
+  const next = await asPaid(() => mount('ownNight', mindsetAdult));
+  await press(next, 'Write a new night');
+  await act(async () => { await Promise.resolve(); });
+  assert.equal(inputs(next).find(n => n.props.accessibilityLabel === 'What do you hope for?')!.props.value, SECRET_WISH);
+  assert.equal(sceneRequests.length, 0);
+  await act(async () => next.unmount());
+});
+
+wishTest('wish: nothing she writes leaves the phone before her yes: no request, log, link, share or route carries it', async () => {
+  await freshWish();
+  local.delete(OWN_NIGHT_CONSENT);
+  const out: string[] = [];
+  const keep = (...parts: unknown[]) => out.push(parts.map(p => typeof p === 'string' ? p : JSON.stringify(p) ?? String(p)).join(' '));
+  const sent = globalThis.fetch;
+  const logs = { log: console.log, info: console.info, warn: console.warn, error: console.error, debug: console.debug };
+  const sharing = (globalThis as any).__pbsSharing;
+  (globalThis as any).__pbsSharing = { available: true, shared: [] as unknown[] };
+  (globalThis as any).__pbsOpenURL = (url: string) => keep(url);
+  globalThis.fetch = ((url: any, init?: RequestInit) => { keep(String(url), Object.fromEntries(new Headers(init?.headers)), String(init?.body ?? '')); return sent(url, init); }) as typeof fetch;
+  for (const name of Object.keys(logs) as (keyof typeof logs)[]) console[name] = keep;
+  try {
+    const asked = await asPaid(() => wishMount('wish'));
+    await type(asked, SECRET_WISH);
+    await press(asked, en['wish.hope.keep']);
+    await type(asked, `I am home: ${SECRET_WISH}`);
+    await press(asked, en['wish.now.keep']);
+    await act(async () => asked.unmount());
+    const writer = await asPaid(() => wishMount('pages'));
+    await type(writer, SECRET_PAGE);
+    await press(writer, en['wish.pages.done']);
+    await act(async () => writer.unmount());
+    const today = await asPaid(() => mount('today', wishMindset));
+    await press(today, en['wish.today.begin']);
+    await act(async () => today.unmount());
+    const night = await asPaid(() => mount('ownNight', mindsetAdult));
+    await press(night, 'Write a new night');
+    await press(night, en['wish.night.use']);
+    await act(async () => night.unmount());
+    keep(calls, (globalThis as any).__pbsSharing.shared);
+  } finally {
+    globalThis.fetch = sent; Object.assign(console, logs); (globalThis as any).__pbsSharing = sharing;
+  }
+  assert.equal(storedWish().pages[0].text, SECRET_PAGE, 'the flow did not run');
+  assert.deepEqual(out.filter(line => /Larkspur|kettle is on/.test(line)), []);
 });
