@@ -250,6 +250,8 @@ test('NEGATIVE: no app line, server reply, legal page or store text promises pri
   }
   const files = execSync('git ls-files app/src/i18n worker/src legal store', { cwd: new URL('.', root) }).toString().split('\n')
     .filter(f => /(?:i18n\/[^/]+\.json|replies[^/]*\.(?:ts|json)|\.md)$/.test(f) || /^legal\//.test(f) && /\.(md|html)$/.test(f));
+  // The published legal pages too: the site claim check skips them, so this is their only guard.
+  files.push(...privacy.filter(f => f.startsWith('site/')), 'site/public/terms.html', 'site/public/es/terminos.html');
   for (const lang of Object.keys(AFTER)) assert.ok(files.includes(`app/src/i18n/${lang}.json`), `${lang} strings are scanned`);
   assert.ok(files.includes('worker/src/replies.ts') && files.some(f => f.startsWith('store/google-play/')) && files.length > 30, 'replies and store listings are scanned');
   for (const f of files) {

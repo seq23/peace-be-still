@@ -17,7 +17,7 @@ HOW TO REACH EACH PART
 
 PAID FEATURES
 6. More > Settings > "Get unlimited Bible chat" opens the price screen. Buy Monthly ($7.99) or Yearly ($39.99) with a sandbox Apple ID. Restore Purchases, Terms, Privacy and Manage are there.
-7. Paid chat: no one-chat-a-day limit. Up to 50 messages a day on a paid AI service that does not use them to improve its AI, then the app asks before free chat.
+7. Paid chat: up to 50 messages a day on a paid AI service that does not use them to improve its AI, then the app asks before free chat. No one-chat-a-day limit.
 8. Made for you: Nights > Made for you. Write a short note, tap "Make my session". The audio is made overnight.
 9. Today: every past story, longer reading plans, declaration topics, and "Story Shorts" after the first three. Unpaid, each opens the price screen or a "See plans" card.
 
