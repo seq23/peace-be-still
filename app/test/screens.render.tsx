@@ -4822,6 +4822,12 @@ const WAYS_FILE = 'file:///doc/own-nights/my-wish-ways.json';
 async function phoneWithWish() { await freshWish(); phoneFiles().set(WISH_FILE, seedWish()); }
 const wayMount = (way: string, value: Settings = wishMindset) => asPaid(() => mount('today', value, { way }, wayScreens.way));
 const countNow = (tree: ReactTestRenderer) => host(tree, 'Text').find(n => n.props.testID === 'way-count')?.children.join('');
+/** A card by its whole spoken label: the Write card's hint names 3-6-9 too. */
+async function tapCard(tree: ReactTestRenderer, label: string) {
+  const card = host(tree, 'Pressable').find(n => n.props['aria-label'] === label);
+  assert.ok(card, `no card ${label} in: ${strings(tree)}`);
+  await act(async () => card.props.onPress());
+}
 
 wishTest('ways: the chooser is offered on Today, opens 3-6-9 and Today then offers the one she chose', async () => {
   await phoneWithWish(); setHour(9);
@@ -4830,8 +4836,8 @@ wishTest('ways: the chooser is offered on Today, opens 3-6-9 and Today then offe
   assert.deepEqual(calls.at(-1), ['push', '/ways']);
   await closePaid(today);
   const chooser = await asPaid(() => mount('today', wishMindset, {}, wayScreens.ways));
-  await press(chooser, en['wish.verb.write']);
-  await press(chooser, en['wish.way.369']);
+  await tapCard(chooser, en['wish.verb.write']);
+  await tapCard(chooser, en['wish.way.369']);
   assert.deepEqual(calls.at(-1), ['push', { pathname: '/way/[way]', params: { way: '369' } }]);
   await later(20);
   await closePaid(chooser);
@@ -4840,7 +4846,7 @@ wishTest('ways: the chooser is offered on Today, opens 3-6-9 and Today then offe
   await closePaid(again);
 });
 
-wishTest('ways: 3-6-9 counts a typed line and a paper line, and both are there after the app is closed', async () => {
+wishTest('ways: 3-6-9 keeps a typed line and half a line through closing, and paper finishes the part', async () => {
   await phoneWithWish(); setHour(9);
   const first = await wayMount('369');
   assert.equal(countNow(first), '0 of 3');
@@ -4848,15 +4854,15 @@ wishTest('ways: 3-6-9 counts a typed line and a paper line, and both are there a
   await typeInto(first, en['wish.ways.lineLabel'], 'TEST my key is in the blue door');
   await press(first, en['wish.ways.keepLine']);
   assert.equal(countNow(first), '1 of 3');
-  await press(first, en['wish.ways.paper']);
-  assert.equal(countNow(first), '2 of 3');
   // Half a line, then she closes it.
   await typeInto(first, en['wish.ways.lineLabel'], 'TEST half a li');
   await closePaid(first);
   const back = await wayMount('369');
-  assert.equal(countNow(back), '2 of 3');
+  assert.equal(countNow(back), '1 of 3');
   assert.equal(inputs(back)[0]?.props.value, 'TEST half a li');
+  // Paper counts in full.
   await press(back, en['wish.ways.paper']);
+  assert.equal(countNow(back), '3 of 3');
   assert.ok(strings(back).includes(en['wish.369.partDone']), strings(back));
   await closePaid(back);
 });
@@ -4905,14 +4911,18 @@ wishTest('ways: letting the wish go takes its counts with it', async () => {
   await closePaid(tree);
 });
 
-wishTest('ways: never on the faith door, and held with the rest until the privacy words are public', async () => {
-  await phoneWithWish();
+wishTest('ways: never on the faith door; until the privacy words are public they are not offered, and a saved wish is never hidden', async () => {
   const gated = [['ways', {}], ...['369', 'thanks', 'one', 'showing', 'letgo'].map(way => ['way', { way }] as const)] as const;
   for (const [name, params] of gated) {
-    const faith = await asPaid(() => mount('today', { ...wishMindset, door: 'faith' }, params, wayScreens[name]));
+    await phoneWithWish();
+    const faith = await asPaid(() => mount('today', { ...wishMindset, door: 'faith', journey: 'hush-harbor' }, params, wayScreens[name]));
     assert.equal(host(faith, 'Redirect')[0]?.props.href, '/today', `faith door: ${name}`);
     await closePaid(faith);
     release.privacyWordsPublic = false;
+    const kept = await asPaid(() => mount('today', wishMindset, params, wayScreens[name]));
+    assert.equal(host(kept, 'Redirect').length, 0, `her saved wish still opens: ${name}`);
+    await closePaid(kept);
+    await freshWish();
     const held = await asPaid(() => mount('today', wishMindset, params, wayScreens[name]));
     assert.equal(host(held, 'Redirect')[0]?.props.href, '/today', `held: ${name}`);
     await closePaid(held);
@@ -5021,6 +5031,13 @@ wishTest('notice: one small thing is kept as she types and is there when she com
 
 wishTest('notice: what is not hers to carry is let go and written nowhere, and the monthly day is hers to set', async () => {
   await phoneWithWish(); setHour(9);
+  const switching = await wayMount('letgo');
+  await press(switching, en['wish.letgo.monthly']);
+  assert.equal(storedWish().monthly, clock.now().getDate());
+  await closePaid(switching);
+  const due = await asPaid(() => mount('today', wishMindset));
+  assert.ok(strings(due).includes(en['wish.today.way.letgo']), strings(due));
+  await closePaid(due);
   const tree = await wayMount('letgo');
   await typeInto(tree, en['wish.letgo.notMine'], 'TEST what my cousin thinks of me');
   await later(SAVE_EVERY_MS + 150);
@@ -5030,12 +5047,11 @@ wishTest('notice: what is not hers to carry is let go and written nowhere, and t
   assert.equal(inputs(tree).find(n => n.props.accessibilityLabel === en['wish.letgo.notMine'])?.props.value, '');
   assert.ok(!everythingStored().includes('cousin'), 'nor after');
   assert.ok(everythingStored().includes('released'), 'only that she let something go');
-  await press(tree, en['wish.letgo.monthly']);
-  assert.equal(storedWish().monthly, clock.now().getDate());
   await closePaid(tree);
-  const today = await asPaid(() => mount('today', wishMindset));
-  assert.ok(strings(today).includes(en['wish.today.way.letgo']), strings(today));
-  await closePaid(today);
+  // Once she has let something go, the day is done: Today stops asking.
+  const after = await asPaid(() => mount('today', wishMindset));
+  assert.ok(!strings(after).includes(en['wish.today.way.letgo']), strings(after));
+  await closePaid(after);
 });
 
 wishTest('notice: See and Notice are on the chooser, and a way switched off is neither listed nor opened', async () => {
