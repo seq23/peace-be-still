@@ -99,9 +99,9 @@ function BoardScreen() {
     return <Screen>
       <BackLink onPress={close}>{t('board.title')}</BackLink>
       <Picture file={viewed.file} label={say(viewed)} whole />
+      <Body size={15}>{say(viewed)}</Body>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 20 }}>
         <TextLink disabled={at === 0} onPress={() => void change(board.move(viewed.file, -1))}>{t('board.earlier')}</TextLink>
-        <Body size={15}>{say(viewed)}</Body>
         <TextLink disabled={at === photos.length - 1} onPress={() => void change(board.move(viewed.file, 1))}>{t('board.later')}</TextLink>
       </View>
       {asking === 'one'

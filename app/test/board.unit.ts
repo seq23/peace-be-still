@@ -11,12 +11,13 @@ function fakePhone(start: { list?: string | null; files?: string[] } = {}) {
   const phone = {
     list: start.list ?? null as string | null,
     files: new Set(start.files ?? []),
-    readFails: false, writeFails: false, listFails: false,
+    readFails: false, writeFails: false, listFails: false, prepareFails: false,
     badPictures: new Set<string>(),
   };
   const storage: BoardStorage = {
     async read() { if (phone.readFails) throw new Error('READ'); return phone.list; },
     async write(text) { if (phone.writeFails) throw new Error('WRITE'); phone.list = text; },
+    async prepare() { if (phone.prepareFails) throw new Error('BACKUP_EXCLUDE_FAILED'); },
     async keep(uri, name) { phone.files.add(name); if (phone.badPictures.has(uri)) throw new Error('DECODE'); },
     async files() { if (phone.listFails) throw new Error('LIST'); return [...phone.files]; },
     async remove(name) { phone.files.delete(name); },
@@ -67,6 +68,14 @@ test('a list that cannot be saved is said, and no picture already on the board i
   assert.equal(await board.removeAll(), false);
   assert.equal(phone.list, list('p-old.jpg'));
   assert.ok(phone.files.has('p-old.jpg'));
+});
+
+test('when nothing may be saved, no picture is copied and it is not blamed on the pictures', async () => {
+  const { phone, board } = fakePhone();
+  phone.prepareFails = true;
+  assert.deepEqual(await board.add(picked(2), FREE_BOARD), { added: 0, missed: 0, saved: false });
+  assert.equal(phone.files.size, 0);
+  assert.equal(phone.list, null);
 });
 
 test('an unreadable list is unknown: nothing is deleted or written over', async () => {

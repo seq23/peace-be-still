@@ -16,6 +16,8 @@ export interface BoardStorage {
   /** The whole list, or null when none was ever saved. Throws when the phone cannot read it. */
   read(): Promise<string | null>;
   write(text: string): Promise<void>;
+  /** Throws when nothing may be saved at all (the folder cannot be left out of backups). */
+  prepare(): Promise<void>;
   /** Puts a copy of a picked picture, made smaller, into the board's folder under `name`. Throws when it cannot. */
   keep(uri: string, name: string): Promise<void>;
   /** The names of the files in the board's folder. */
@@ -99,6 +101,8 @@ export function createBoard(storage: BoardStorage, now: () => number = Date.now,
       const result: Added = { added: 0, missed: 0, saved: true };
       await next(async () => {
         let { raw } = await read();
+        // Asked once first: "nothing can be saved" is never reported as pictures that could not be copied.
+        await storage.prepare();
         for (const uri of uris) {
           if (raw.photos.filter(isPhoto).length >= max) break;
           const file = name();

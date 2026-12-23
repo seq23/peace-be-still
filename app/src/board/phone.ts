@@ -43,6 +43,7 @@ const list = safeFile({
 const native: BoardStorage = {
   async read() { return list.read(); },
   async write(text) { ready(); list.write(text); },
+  async prepare() { ready(); },
   async keep(uri, name) {
     ready();
     const { ImageManipulator, SaveFormat } = manipulator();
@@ -65,6 +66,7 @@ const webPicture = (name: string) => `${BOARD_KEY}/${name}`;
 const web: BoardStorage = {
   read: () => AsyncStorage.getItem(BOARD_KEY),
   write: text => AsyncStorage.setItem(BOARD_KEY, text),
+  prepare: async () => undefined,
   keep: async (uri, name) => localStorage.setItem(webPicture(name), uri),
   files: async () => Object.keys(localStorage).filter(key => key.startsWith(webPicture(''))).map(key => key.slice(webPicture('').length)),
   remove: async name => localStorage.removeItem(webPicture(name)),
@@ -74,6 +76,7 @@ const here = () => (Platform.OS === 'web' ? web : native);
 export const board = createBoard({
   read: () => here().read(),
   write: text => here().write(text),
+  prepare: () => here().prepare(),
   keep: (uri, name) => here().keep(uri, name),
   files: () => here().files(),
   remove: name => here().remove(name),
