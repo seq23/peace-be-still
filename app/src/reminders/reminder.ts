@@ -61,7 +61,7 @@ export type NotificationsApi = {
   /** Shows the phone's own prompt. Called only from turnOn, which only a tap reaches. */
   requestPermission(): Promise<Permission>;
   cancelAll(): Promise<void>;
-  scheduleDaily(id: string, content: ReminderContent, hour: number, minute: number): Promise<void>;
+  scheduleDaily(id: string, content: Omit<ReminderContent, 'may369'>, hour: number, minute: number): Promise<void>;
 };
 
 const isTime = (hour: unknown, minute: unknown) =>

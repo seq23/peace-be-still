@@ -2698,7 +2698,7 @@ test("changing to the God's Word door stops the 3-6-9 reminders at once, with no
   const phone = phoneWith369();
   let save!: (next: Settings) => void;
   const App = () => { save = useSettings().save; return <screens.root.Root fontsLoaded />; };
-  await mount('root', mindsetPerson, {}, App);
+  await mount('today', mindsetPerson, {}, App);
   await settle();
   assert.equal(phone.schedule.size, 2, 'on the Mindset door they stay booked');
   await act(async () => save({ ...base, journey: 'psalm-nights' }));
