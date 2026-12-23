@@ -119,7 +119,7 @@ test("the 50 is small print: never in a headline, title, description or lead", (
   assert.doesNotMatch(promo.match(/<title>([^<]*)/)[1] + promo.match(/<meta name="description" content="([^"]*)"/)[1], /\b50\b/);
   assert.doesNotMatch(plain(promo.slice(promo.indexOf('<p class="lead"'), promo.indexOf("</p>", promo.indexOf('<p class="lead"')))), /\b50\b/);
   // the paid line, where it appears, is the approved claim in full
-  assert.match(plain(section(promo, "What if I want more chat?")), /With a paid plan: unlimited Bible chat\. Private for your first 50 messages each day; after that, chat keeps going, just not private\. Your private chats are never used to train AI\./);
+  assert.match(plain(section(promo, "What if I want more chat?")), /With a paid plan: unlimited Bible chat\. Private for up to 50 messages each day; after that, chat keeps going, just not private\. Your private chats are never used to train AI\./);
 });
 
 test("every rival price is dated and linked to its own listing", () => {

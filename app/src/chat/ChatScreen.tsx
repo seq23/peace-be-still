@@ -11,20 +11,20 @@ import { displayRuns, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core
 import { noTracking } from '../ui';
 import type { Key, Language } from '../i18n';
 import { crisisLinks as linksFor, type HelpLink } from './crisisLines';
-import { FREE_CHAT_MESSAGES } from '../gates';
+import { FREE_CHAT_MESSAGES, PAID_CHAT_MESSAGES } from '../gates';
 import { usePurchases } from '../purchases/provider';
 import { usePlanPrices } from '../purchases/prices';
 import { PaidCard } from '../purchases/PaidOffer';
 import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
 import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, type ReportReason } from './api';
-import type { ChatResponse, ChatTurn } from './contract';
+import { disclosureWords, type ChatResponse, type ChatTurn } from './contract';
 
 type Palette = ReturnType<typeof usePalette>;
 type T = ((key: Key, values?: Record<string, string | number>) => string) & { locale: Language };
 type Entry = { role: 'user'; text: string } | { role: 'reply'; res: ChatResponse } | { role: 'note'; text: string; region: string | null };
 /** Her one-time yes that free chat goes to a free AI service that may keep what she types (two lanes, 21 Nov 2026). */
-export const FREE_CONSENT_KEY = 'peace-be-still-free-chat-consent';
+export const FREE_CONSENT_KEY = 'peace-be-still-free-chat-consent-v2';
 
 /** Tappable lines for a crisis reply: 988 always; the hotline the reply names (Poison Control and 911 first for medical danger). */
 import { HelpLine, lineLinkProps, phoneRegion } from './HelpLine';
@@ -127,7 +127,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   </>;
   const remember = (key: string) => AsyncStorage.setItem(key, 'yes').catch(() => undefined);
   // What she just had, at the store's monthly price.
-  const keepPrivate = monthly ? t('chat.limit.firstPrivate', { price: monthly }) : t('chat.limit.firstPrivateNoPrice');
+  const count = PAID_CHAT_MESSAGES;
+  const keepPrivate = monthly ? t('chat.limit.firstPrivate', { price: monthly, count }) : t('chat.limit.firstPrivateNoPrice', { count });
 
   // Free chat: one screen, once, before the first free chat: what free chat does with her words, and
   // the private way. No free chat without it (the Worker refuses one too: kind 'consent').
@@ -137,7 +138,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       {disclosure}
       <Text style={[s.title, { color: c.ink }]}>{t('chat.free.title')}</Text>
       <Text style={[s.body, { color: c.ink }]}>{t('chat.free.body')}</Text>
-      <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private')}</Text>
+      <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private', { count })}</Text>
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" testID="free-continue" onPress={() => { setFreeOk(true); setAccepted(true); void remember(FREE_CONSENT_KEY); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.free.continue')}</Text>
@@ -151,7 +152,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     return <View style={[s.card, { backgroundColor: c.card, borderColor: c.line }]}>
       <Text style={[s.label, { color: c.muted }, noTracking(t('chat.disclosure.label'))]}>{t('chat.disclosure.label')}</Text>
       {disclosure}
-      <Text style={[s.body, { color: c.ink }]}>{t('chat.paid.private')}</Text>
+      {/* What is true for her now: a plan, a private first chat, or free chat she already said yes to. */}
+      <Text style={[s.body, { color: c.ink }]}>{t(disclosureWords(paid, freeOk), { count })}</Text>
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" onPress={() => { setAccepted(true); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.disclosure.ok')}</Text>

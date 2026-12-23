@@ -75,7 +75,7 @@ export function launchFindings(name, text, store) {
 const withoutUrls = (t) => t.replace(/<link rel="manifest"[^>]*>/g, "").replace(/(?:href|src)="[^"]*"/g, "").replace(/https?:\/\/[^\s"<]+/g, "");
 
 // (8) Claims the privacy policy and the app contradict (PR 256 review, 23 Dec 2026): free chat goes to
-// providers that may keep and learn from it, paid chat is private for the first 50 messages a day, and
+// providers that may keep and learn from it, paid chat is private for up to 50 messages a day, and
 // not every chapter has audio. Legal pages are the source these are held to, so they are not checked.
 // This is the word-level backstop; search-loop's product check reads meaning against product.facts.
 const LEGAL_PAGE = /(?:^|\/)(?:privacy|privacidad|terms|terminos)(?:\.html)?\/?$/;

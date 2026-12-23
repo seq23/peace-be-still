@@ -3,6 +3,7 @@ import { strict as assert } from 'node:assert';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { FREE_CHAT_MESSAGES, PAID_CHAT_MESSAGES, PAID_SHORT_ANSWERS_DAILY } from '../src/gates';
+import { disclosureWords } from '../src/chat/contract';
 
 // Every place paid chat is described to people says the fair-use number the worker enforces
 // (PAID_CHAT_MESSAGES) and the monthly heavy-use pause (CHAT_USER_MONTHLY_USD_*), in EN and ES.
@@ -195,4 +196,68 @@ test('every selling line on the paywall is mapped to a tap-through step, and its
     for (const [, n] of p.text.matchAll(/(\d+) messages/g)) assert.equal(Number(n), PAID_CHAT_MESSAGES, `tap-through.json promises ${n}, not PAID_CHAT_MESSAGES`);
   }
   assert.ok(mapped.some(p => /\d+ messages/.test(p.text)), 'no tap-through promise names the private-message count');
+});
+
+// Her words 23 Dec 2026 ("walk all 5 apps"): the consent screen said "Paid chat is private." with no limit,
+// while a plan is private for PAID_CHAT_MESSAGES a day. Safety words, so they are pinned.
+const AFTER = {
+  en: 'free chat is not private, and we ask before you use it',
+  es: 'el chat gratis no es privado, y te preguntamos antes de que lo uses',
+  ko: '무료 채팅은 비공개가 아니며, 사용하기 전에 먼저 여쭤볼게요',
+  'zh-Hans': '免费聊天不是私密的，使用前我们会先问你',
+  'zh-Hant': '免費聊天不是私密的，使用前我們會先問你',
+};
+const NO_LIMIT = /Paid chat is private\.|El chat de pago es privado\.|유료 대화는 비공개예요|유료 채팅은 비공개예요|付费聊天是私密的|付費聊天是私密的|Your chat is private:|Tu chat es privado:|Keep it private|Mantenlo privado/;
+
+test('every consent line that calls a plan private says how many messages a day, and what comes after', () => {
+  for (const [lang, after] of Object.entries(AFTER)) {
+    const words = JSON.parse(read(`app/src/i18n/${lang}.json`));
+    for (const key of ['chat.free.private', 'chat.paid.private', 'chat.limit.firstPrivate', 'chat.limit.firstPrivateNoPrice']) {
+      assert.ok(String(words[key]).includes('%{count}'), `${lang} ${key} names no count`);
+    }
+    for (const key of ['chat.free.private', 'chat.paid.private', 'chat.first.private']) {
+      assert.ok(String(words[key]).toLowerCase().includes(after.toLowerCase()), `${lang} ${key} does not say what comes after`);
+    }
+    assert.doesNotMatch(read(`app/src/i18n/${lang}.json`), NO_LIMIT, lang);
+    const reply = lang === 'en' || lang === 'es' ? read('worker/src/replies.ts') : String(JSON.parse(read(`worker/src/replies.${lang}.json`)).consent);
+    assert.ok(reply.toLowerCase().includes(after.toLowerCase()), `${lang}: the Worker's consent reply does not say what comes after`);
+    assert.doesNotMatch(reply, NO_LIMIT, `${lang} Worker reply`);
+  }
+  for (const [f, line] of [
+    ['legal/privacy.md', `Paid chat is private for up to ${PAID_CHAT_MESSAGES} messages a day:`],
+    ['legal/es/privacidad.md', `El chat de pago es privado hasta ${PAID_CHAT_MESSAGES} mensajes al día:`],
+    ['site/public/privacy.html', `Paid chat is private for up to ${PAID_CHAT_MESSAGES} messages a day:`],
+    ['site/public/es/privacidad.html', `El chat de pago es privado hasta ${PAID_CHAT_MESSAGES} mensajes al día:`],
+  ]) assert.ok(read(f).includes(line), `${f} calls paid chat private with no limit`);
+});
+
+test('the first card shows the words that are true for who reads it, and a yes to the old words is asked again', () => {
+  assert.equal(disclosureWords(true, false), 'chat.paid.private');
+  assert.equal(disclosureWords(true, true), 'chat.paid.private');
+  assert.equal(disclosureWords(false, true), 'chat.free.body');
+  assert.equal(disclosureWords(false, false), 'chat.first.private'); // only the private first chat reaches here
+  assert.doesNotMatch(read('app/src/chat/api.ts'), /'peace-be-still-chat-disclosure'/);
+  assert.doesNotMatch(read('app/src/chat/ChatScreen.tsx'), /'peace-be-still-free-chat-consent'/);
+});
+
+// The count is a ceiling, not a promise: the Worker's monthly per-install limit can end private chat earlier
+// (worker/src/index.ts), so no surface says "your first 50" are private. It says "up to".
+const UP_TO = {
+  en: 'Private for up to %{count} messages each day',
+  es: 'Privado en hasta %{count} mensajes',
+  ko: '매일 최대 %{count}개의 메시지',
+  'zh-Hans': '每天最多 %{count} 条消息',
+  'zh-Hant': '每天最多 %{count} 則訊息',
+};
+const FLAT_FIRST = /(?:your|the) first 50 (?:chat |private )?messages each day|primeros 50 mensajes de cada día|매일 처음 50개|每天前 ?50 ?[条條則]/i;
+
+test('the price screen, legal pages and site say "up to" the private count, never that the first 50 are private', () => {
+  for (const [lang, line] of Object.entries(UP_TO)) {
+    assert.ok(String(JSON.parse(read(`app/src/i18n/${lang}.json`))['paid.fairUse']).includes(line), `${lang} paid.fairUse`);
+  }
+  for (const f of ['legal/terms.md', 'legal/es/terminos.md', 'legal/privacy.md', 'legal/es/privacidad.md', 'search-loop.config.json', 'site/public/llms-full.txt']) {
+    assert.doesNotMatch(read(f), FLAT_FIRST, `${f} promises the first 50`);
+  }
+  assert.ok(read('legal/terms.md').includes(`Private for up to ${PAID_CHAT_MESSAGES} messages each day`), 'terms');
+  assert.ok(read('site/public/llms-full.txt').includes(`Private for up to ${PAID_CHAT_MESSAGES} messages each day`), 'the built site');
 });

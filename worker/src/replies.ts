@@ -25,6 +25,9 @@ function sayList(key: ListKey, en: string[], es: string[]): Record<ReplyLang, st
   return { en, es, ko: CJK.ko[key], 'zh-Hans': CJK['zh-Hans'][key], 'zh-Hant': CJK['zh-Hant'][key] };
 }
 const fill = (text: string, values: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? '');
+/** A reply in every language with its numbers filled in, so a count is never typed into the words. */
+const filled = (values: Record<string, string>, texts: Record<ReplyLang, string>) =>
+  Object.fromEntries(Object.entries(texts).map(([lang, text]) => [lang, fill(text, values)])) as Record<ReplyLang, string>;
 /** The language the chat model is asked to write in, for the languages with no prompt of their own. */
 export const answerLanguage = (lang: ReplyLang): string | null => lang === 'en' || lang === 'es' ? null : CJK[lang].contentLanguage;
 type Band = 'teen' | 'adult';
@@ -278,7 +281,7 @@ export const topicText: Record<Topic, Record<ReplyLang, string>> = {
 
 // Two lanes (21 Nov 2026). Free chat goes to a free AI service that may keep and use what is typed;
 // paid chat is private. These lines are what she sees at each edge, never an error.
-export const consentText = say('consent', 'Free chat uses a free AI service that may keep and use what you type to improve its AI, and people there may read it. Please do not share names or private details. Paid chat is private.', 'El chat gratis usa un servicio de IA gratuito que puede guardar y usar lo que escribes para mejorar su IA, y personas de ese servicio pueden leerlo. Por favor, no compartas nombres ni datos privados. El chat de pago es privado.');
+export const consentText = filled({ n: String(PAID_CHAT_MESSAGES) }, say('consent', 'Free chat uses a free AI service that may keep and use what you type to improve its AI, and people there may read it. Please do not share names or private details. With a paid plan, up to {n} messages a day are private. After that, free chat is not private, and we ask before you use it.', 'El chat gratis usa un servicio de IA gratuito que puede guardar y usar lo que escribes para mejorar su IA, y personas de ese servicio pueden leerlo. Por favor, no compartas nombres ni datos privados. Con un plan de pago, hasta {n} mensajes al día son privados. Después, el chat gratis no es privado, y te preguntamos antes de que lo uses.'));
 export const freeRestingText = say('freeResting', 'Free chat is resting. Try again later, or make chat private.', 'El chat gratis está descansando. Vuelve a intentarlo más tarde o haz tu chat privado.');
 export const paidDownText = say('paidDown', 'Private chat is down for a moment. Please try again in a few minutes.', 'El chat privado no está disponible por un momento. Vuelve a intentarlo en unos minutos.');
 export const pausedText = say('paused', 'Chat is paused on this account. If you think this is a mistake, write to us at peacebestillapp.com/support.', 'El chat está en pausa en esta cuenta. Si crees que es un error, escríbenos en peacebestillapp.com/es/soporte.');

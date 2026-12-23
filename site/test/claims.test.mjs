@@ -27,7 +27,7 @@ test("each claim that was live is caught, on the page, in its meta and in its JS
 test("the true sentences pass, and the legal pages are the source", () => {
   for (const html of [
     "<p>Free chat is not private: the providers may keep what you type and learn from it.</p>",
-    "<p>With a paid plan your first 50 chat messages each day are private and never used to train AI.</p>",
+    "<p>With a paid plan up to 50 chat messages each day are private and never used to train AI.</p>",
     "<p>Your private chats are never used to train AI.</p>",
     "<p>Read the whole King James Bible free, and hear most chapters.</p>",
   ]) assert.deepEqual(claimFindings("index.html", html), [], html);
@@ -72,7 +72,7 @@ test("the variants are caught", () => {
 
 test("true lines near the variants pass", () => {
   for (const line of [
-    "Paid chat is private for your first 50 messages each day.",
+    "Paid chat is private for up to 50 messages each day.",
     "Free chat is not private.",
     "Your chats aren't private on the free version.",
     "Your first chat on an iPhone is private.",
@@ -109,7 +109,7 @@ test("the engine's product facts say what the privacy policy says, with the app'
   const { facts: known, lacks } = JSON.parse(readFileSync(new URL("../../search-loop.config.json", import.meta.url), "utf8")).product;
   const all = known.join("\n");
   const { free, paid } = facts();
-  assert.ok(all.includes(`Paid chat is private for the first ${paid} messages each day`));
+  assert.ok(all.includes(`Paid chat is private for up to ${paid} messages each day`));
   assert.ok(all.includes(`one chat a day of up to ${free} messages`));
   assert.ok(all.includes("Free chat is not private"));
   assert.ok(!all.includes("completely private") && lacks.some((l) => l.includes("Free chat is not private")));

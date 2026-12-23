@@ -1,8 +1,8 @@
 {
   "h1": "Is your conversation in Peace Be Still private?",
   "title_lead": "Is your conversation private?",
-  "meta_description": "Not always. Free chat goes to AI providers that may keep and learn from what you type. Paid chat is private for the first 50 messages each day.",
-  "direct_answer": "Not always. Free chat goes to free AI providers, which may keep what you type and learn from it. Paid chat is private for your first 50 messages each day: it goes to a paid AI service that does not use it to improve its AI. After that, the app asks before it moves you to free chat.",
+  "meta_description": "Not always. Free chat goes to AI providers that may keep and learn from what you type. Paid chat is private for up to 50 messages each day.",
+  "direct_answer": "Not always. Free chat goes to free AI providers, which may keep what you type and learn from it. Paid chat is private for up to 50 messages each day: it goes to a paid AI service that does not use it to improve its AI. After that, the app asks before it moves you to free chat.",
   "sections": [
     {
       "heading": "Free chat is not private",
@@ -15,7 +15,7 @@
     {
       "heading": "What paid chat keeps private",
       "paragraphs": [
-        "With a paid plan, your first 50 messages each day go to a paid AI service under terms that do not let it use what you type to train or improve its AI. After that, or while the paid service is down, you can choose free chat, and the app always asks first.",
+        "With a paid plan, up to 50 messages each day go to a paid AI service under terms that do not let it use what you type to train or improve its AI. After that, or while the paid service is down, you can choose free chat, and the app always asks first.",
         "A session made for you is different. Free AI providers write the session script from your words, and they may keep what you write and learn from it. The request form says so before you send. For ages 13 to 17, no free provider that may learn from it is used."
       ],
       "bullets": []
@@ -36,7 +36,7 @@
     },
     {
       "q": "Is paid chat private?",
-      "a": "With a paid plan, yes, for your first 50 messages each day. Those go to a paid AI service that does not use them to train or improve its AI. After that, chat keeps going, just not private, and the app asks before it uses free chat."
+      "a": "With a paid plan, yes, for up to 50 messages each day. Those go to a paid AI service that does not use them to train or improve its AI. After that, chat keeps going, just not private, and the app asks before it uses free chat."
     },
     {
       "q": "Do you know who I am?",

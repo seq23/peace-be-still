@@ -37,13 +37,13 @@ export const FEAT = {
   en: {
     words: `<li><strong>Morning Word · Daily Declarations:</strong> one line to say out loud each morning, such as ${say("mindset.begin.1")} Free every day; a plan adds topics (${TOPICS("en")}).</li>`,
     nights: `<li><strong>Imagination Nights:</strong> ${NIGHTS} whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.</li>`,
-    chat: `<li><strong>Mindset chat:</strong> say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to ${F.free} messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first ${F.paid} messages each day are private and never used to train AI.</li>`,
+    chat: `<li><strong>Mindset chat:</strong> say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to ${F.free} messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to ${F.paid} messages each day are private and never used to train AI.</li>`,
     journal: `<li><strong>A journal that stays on your phone:</strong> Peace Be Still never receives your entries (<a href="/privacy">privacy policy</a>).</li>`,
   },
   es: {
     words: `<li><strong>Morning Word · Daily Declarations:</strong> una frase para decir en voz alta cada mañana, como ${say("mindset.begin.1", "es")} Gratis cada día; un plan suma temas (${TOPICS("es")}).</li>`,
     nights: `<li><strong>Imagination Nights:</strong> ${NIGHTS} sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.</li>`,
-    chat: `<li><strong>Chat de Mentalidad:</strong> escribe lo que tienes en mente y recibe una respuesta corta y tranquila, marcada como IA; no es un consejero ni una persona. El chat gratis (uno al día, hasta ${F.free} mensajes; de 13 a 17 años: una respuesta de la IA al día) usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero. Con un plan de pago, los primeros ${F.paid} mensajes de cada día son privados y nunca se usan para entrenar IA.</li>`,
+    chat: `<li><strong>Chat de Mentalidad:</strong> escribe lo que tienes en mente y recibe una respuesta corta y tranquila, marcada como IA; no es un consejero ni una persona. El chat gratis (uno al día, hasta ${F.free} mensajes; de 13 a 17 años: una respuesta de la IA al día) usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero. Con un plan de pago, hasta ${F.paid} mensajes de cada día son privados y nunca se usan para entrenar IA.</li>`,
     journal: `<li><strong>Un diario que se queda en tu teléfono:</strong> Peace Be Still nunca recibe lo que escribes (<a href="/es/privacidad">privacidad</a>).</li>`,
   },
 };
@@ -783,7 +783,7 @@ ${CRISIS}`],
 <li>Temporary Chats do not appear in your history, do not create memories and are not used to improve models; OpenAI says they may be kept for up to 30 days for safety.</li>
 </ul>`],
       ["A practical rule", `<p>Leave out names, addresses and anything you would not want a stranger to read in a free AI chat, unless its policy says plainly that chats are not kept and not used for training.</p>`],
-      app("How Peace Be Still handles it", `Peace Be Still's Mindset chat says where your words go before you type anything, and the paid chat is private for your first ${F.paid} messages each day.`, ["chat", "journal"]),
+      app("How Peace Be Still handles it", `Peace Be Still's Mindset chat says where your words go before you type anything, and the paid chat is private for up to ${F.paid} messages each day.`, ["chat", "journal"]),
     ],
     faq: [
       ["Does ChatGPT use my chats for training?", `On personal plans, by default, yes, according to OpenAI's Data Controls FAQ (read ${READ}). You can switch it off in Settings › Data controls.`],
@@ -1240,7 +1240,7 @@ const HUB_EN = {
   h1: "Mindset: daily words, calm nights, and a chat that is yours",
   indexLabel: "Mindset: what is inside the second door", indexNote: "Morning Word, Imagination Nights and the Mindset chat.",
   definition: "Mindset is one of the two doors in Peace Be Still, for calm words in the morning and imagination at night, with no religious content unless you choose to add it. It has three parts: Morning Word · Daily Declarations, Imagination Nights, and a Mindset chat.",
-  quick: `Morning Word gives you one line to say out loud each morning. Imagination Nights are ${NIGHTS} whispered sleep sessions built around a scene. The chat talks things through calmly; with a paid plan it is private for your first ${F.paid} messages each day.`,
+  quick: `Morning Word gives you one line to say out loud each morning. Imagination Nights are ${NIGHTS} whispered sleep sessions built around a scene. The chat talks things through calmly; with a paid plan it is private for up to ${F.paid} messages each day.`,
   bestFor: "people who want affirmations, visualization and a private place to think, in one calm app.",
   sections: [
     ["Morning Word · Daily Declarations", `<p>One short line to say out loud each morning, and again at night, such as ${say("mindset.calm.1")} or ${say("mindset.confidence.2")} The daily line is free. A plan adds topics: ${TOPICS("en")}. There is at most one gentle reminder a day, and you can turn it off.</p>`],
@@ -1248,7 +1248,7 @@ const HUB_EN = {
     ["The Mindset chat", `<p>Say what is on your mind and get a short, calm answer. Every answer is marked AI; it is not a counselor or a person. If you mention self-harm or abuse, it shows the 988 Lifeline and other help straight away.</p>
 <ul>
 <li><strong>Free chat</strong> is one chat a day, up to ${F.free} messages (ages 13 to 17: one AI answer a day). It uses a free AI service that may keep what you type, so the app asks before your first free chat.</li>
-<li><strong>With a paid plan</strong>, the first ${F.paid} messages each day are private and never used to train AI, and after that chat keeps going, just not private.</li>
+<li><strong>With a paid plan</strong>, up to ${F.paid} messages each day are private and never used to train AI, and after that chat keeps going, just not private.</li>
 </ul>`],
     ["What is free, and what a plan adds", `<ul>
 <li><strong>Free, for good:</strong> the daily declaration, your first Imagination Night then one a week, one chat a day, and a journal that stays on your phone. No ads.</li>
@@ -1257,7 +1257,7 @@ const HUB_EN = {
   ],
   faq: [
     ["Is the Mindset door religious?", "Only if you choose. It has no religious content unless you turn it on in Settings. It is daily declarations, imagination at night and a calm chat."],
-    ["Is the Mindset chat private?", `With a paid plan, yes: private for the first ${F.paid} messages each day and never used to train AI; after that, chat keeps going, just not private. Free chat uses a free AI service that may keep what you type, and the app asks before your first one.`],
+    ["Is the Mindset chat private?", `With a paid plan, yes: private for up to ${F.paid} messages each day and never used to train AI; after that, chat keeps going, just not private. Free chat uses a free AI service that may keep what you type, and the app asks before your first one.`],
     ["Is the chat a therapist?", "No. It is AI, it says so on every answer, and it is not a counselor or a person. If you mention self-harm, it shows the 988 Lifeline straight away."],
     ["Can teenagers use it?", "Chat is for ages 13 and up. Under 13, the app sends no chat to our service."],
   ],
@@ -1271,7 +1271,7 @@ const HUB_ES = {
   h1: "Mentalidad: palabras para el día, noches tranquilas y un chat tuyo",
   indexLabel: "Mentalidad: qué trae la segunda puerta", indexNote: "Morning Word, Imagination Nights y el chat de Mentalidad.",
   definition: "Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo. Tiene tres partes: Morning Word · Daily Declarations, Imagination Nights y un chat de Mentalidad, todo en español.",
-  quick: `Morning Word te da una frase para decir en voz alta cada mañana. Imagination Nights son ${NIGHTS} sesiones susurradas para dormir alrededor de una escena. El chat conversa contigo con calma; con un plan de pago es privado en tus primeros ${F.paid} mensajes de cada día.`,
+  quick: `Morning Word te da una frase para decir en voz alta cada mañana. Imagination Nights son ${NIGHTS} sesiones susurradas para dormir alrededor de una escena. El chat conversa contigo con calma; con un plan de pago es privado en hasta ${F.paid} mensajes de cada día.`,
   bestFor: "quien quiere afirmaciones, visualización y un lugar privado para pensar, en una sola app tranquila.",
   sections: [
     ["Morning Word · Daily Declarations", `<p>Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como ${say("mindset.calm.1", "es")} o ${say("mindset.confidence.2", "es")} La frase diaria es gratis. Un plan suma temas: ${TOPICS("es")}. Hay como mucho un recordatorio suave al día, y se puede apagar.</p>`],
@@ -1279,7 +1279,7 @@ const HUB_ES = {
     ["El chat de Mentalidad", `<p>Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada respuesta está marcada como IA; no es un consejero ni una persona. Si mencionas hacerte daño o abuso, muestra la línea 988 y otras ayudas de inmediato.</p>
 <ul>
 <li><strong>El chat gratis</strong> es un chat al día, hasta ${F.free} mensajes (de 13 a 17 años: una respuesta de la IA al día). Usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero.</li>
-<li><strong>Con un plan de pago</strong>, los primeros ${F.paid} mensajes de cada día son privados y nunca se usan para entrenar IA, y después el chat sigue, pero ya no es privado.</li>
+<li><strong>Con un plan de pago</strong>, hasta ${F.paid} mensajes de cada día son privados y nunca se usan para entrenar IA, y después el chat sigue, pero ya no es privado.</li>
 </ul>`],
     ["Qué es gratis y qué suma un plan", `<ul>
 <li><strong>Gratis, para siempre:</strong> la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario que se queda en tu teléfono. Sin anuncios.</li>
@@ -1288,7 +1288,7 @@ const HUB_ES = {
   ],
   faq: [
     ["¿La puerta de Mentalidad es religiosa?", "Solo si tú quieres. No tiene contenido religioso salvo que lo actives en Ajustes. Son declaraciones diarias, imaginación en la noche y un chat tranquilo."],
-    ["¿El chat de Mentalidad es privado?", `Con un plan de pago, sí: privado en los primeros ${F.paid} mensajes de cada día y nunca se usa para entrenar IA; después, el chat sigue, pero ya no es privado. El chat gratis usa un servicio de IA gratis que puede guardar lo que escribes, y la app pregunta antes del primero.`],
+    ["¿El chat de Mentalidad es privado?", `Con un plan de pago, sí: privado en hasta ${F.paid} mensajes de cada día y nunca se usa para entrenar IA; después, el chat sigue, pero ya no es privado. El chat gratis usa un servicio de IA gratis que puede guardar lo que escribes, y la app pregunta antes del primero.`],
     ["¿El chat es un terapeuta?", "No. Es IA, lo dice en cada respuesta, y no es un consejero ni una persona."],
     ["¿Pueden usarlo adolescentes?", "El chat es para mayores de 13 años."],
   ],
