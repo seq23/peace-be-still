@@ -6,12 +6,12 @@ import { AppState, View } from 'react-native';
 import { onboarded, startRoute } from '../src/model';
 import { useCanUse } from '../src/purchases/provider';
 import { daily } from '../src/screens/daily/Daily';
-import { useSettings, useT } from '../src/settings';
+import { useSettings } from '../src/settings';
 import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, styles } from '../src/ui';
 import { newId, PAGE_MAX } from '../src/wish/book';
-import { wishOpen } from '../src/wish/open';
+import { wishShown } from '../src/wish/open';
 import { useWishBook, wishBook } from '../src/wish/phone';
-import { AboveKeyboard, Alert, HerLine, NeedPerson, Unreadable, WritingBox } from '../src/wish/ui';
+import { AboveKeyboard, Alert, HerLine, NeedPerson, Unreadable, useWishT, WritingBox } from '../src/wish/ui';
 
 const PROMPTS = ['wish.prompt.where', 'wish.prompt.who', 'wish.prompt.ordinary'] as const;
 /** A keystroke is on the phone within this long. */
@@ -20,14 +20,17 @@ export const SAVE_EVERY_MS = 400;
 export default function PagesRoute() {
   const { settings } = useSettings();
   const canUse = useCanUse();
+  const saved = useWishBook();
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
   // Writing belongs to the journal feature, as "Your scene" did.
-  if (settings.door !== 'mindset' || !wishOpen(settings) || !canUse('journal')) return <Redirect href="/today" />;
+  const shown = wishShown(settings, saved);
+  if (settings.door !== 'mindset' || shown === false || !canUse('journal')) return <Redirect href="/today" />;
+  if (shown === null) return null;
   return <Writer />;
 }
 
 function Writer() {
-  const t = useT('journey');
+  const t = useWishT();
   const router = useRouter();
   const { book, failed, retry } = useWishBook();
   const journal = daily.useRecord();

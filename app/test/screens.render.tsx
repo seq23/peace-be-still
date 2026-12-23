@@ -4370,7 +4370,7 @@ const { wishAsk } = require('../src/wish/ask') as typeof import('../src/wish/ask
 const { SAVE_EVERY_MS } = require('../app/pages') as typeof import('../app/pages');
 const { daily } = require('../src/screens/daily/Daily') as typeof import('../src/screens/daily/Daily');
 const wishScreens = { wish: require('../app/wish').default, pages: require('../app/pages').default };
-const WISH_FILE = 'file:///doc/my-wish.json';
+const WISH_FILE = 'file:///doc/own-nights/my-wish.json';
 const SECRET_WISH = 'TEST a blue door on Larkspur Street';
 const SECRET_PAGE = 'TEST the kettle is on and my sister is laughing in the kitchen';
 const wishMindset: Settings = { ...base, door: 'mindset', journey: 'living-in-the-end' };
@@ -4479,14 +4479,61 @@ wishTest('wish: Today shows her wish, lets her change or let it go, and offers o
   await press(today, en['wish.today.change']);
   assert.deepEqual(calls.pop(), ['push', { pathname: '/wish', params: { mode: 'edit' } }]);
   await press(today, en['wish.today.letGo']);
+  assert.ok(strings(today).includes(en['wish.today.letGoNote']), 'she is told what goes before she presses');
   assert.equal(storedWish().wish.text, SECRET_WISH, 'one tap never lets it go');
   await press(today, en['wish.today.letGoYes']);
   assert.equal(storedWish().wish, null);
-  assert.equal(storedWish().past[0].text, SECRET_WISH, 'it is kept on the phone');
+  assert.deepEqual([...local.values()].filter(x => String(x).includes('Larkspur')), [], 'let go, and nowhere in the browser');
   await act(async () => today.unmount());
 
-  await freshWish(seedWish(SECRET_WISH, [{ id: 'p1', prompt: 0, text: SECRET_PAGE, at: clock.now().getTime(), savedAt: clock.now().getTime(), wishId: 'w1' }]));
-  assert.match(strings(await mount('today', wishMindset)), /That's today\. See you tonight\./);
+  // "See you tonight" is said from 5 AM to 6 PM; after that tonight has come.
+  for (const [hour, line] of [[5, 'wish.today.done'], [17, 'wish.today.done'], [18, 'wish.today.doneNight'], [22, 'wish.today.doneNight'], [4, 'wish.today.doneNight']] as const) {
+    setHour(hour);
+    await freshWish(seedWish(SECRET_WISH, [{ id: 'p1', prompt: 0, text: SECRET_PAGE, at: clock.now().getTime(), savedAt: clock.now().getTime(), wishId: 'w1' }]));
+    const card = await mount('today', wishMindset);
+    assert.ok(texts(card).includes(en[line]), `${hour}h: ${strings(card)}`);
+    await act(async () => card.unmount());
+  }
+});
+
+wishTest('wish: a phone keeps her wish out of backups, and letting go leaves it in no file', async () => {
+  await freshWish();
+  const asked = await asPaid(() => wishMount('wish'));
+  await type(asked, SECRET_WISH);
+  await press(asked, en['wish.hope.keep']);
+  await act(async () => asked.unmount());
+  assert.equal(JSON.parse(phoneFiles().get(WISH_FILE) ?? 'null')?.wish.text, SECRET_WISH, 'kept in a file on the phone');
+  assert.ok(!local.has(WISH_KEY), 'never in the app storage that backs up');
+  assert.deepEqual([...new Set(excludedFromBackup)], ['file:///doc/own-nights']);
+
+  const today = await asPaid(() => mount('today', wishMindset));
+  await press(today, en['wish.today.letGo']);
+  await press(today, en['wish.today.letGoYes']);
+  await act(async () => today.unmount());
+  assert.equal(storedWish().wish, null);
+  assert.deepEqual([...phoneFiles().values(), ...local.values()].filter(x => String(x).includes('Larkspur')), [], 'let go, and in no file');
+
+  // The folder cannot be kept out of backups: nothing new is written, and she is told.
+  backupMarks = false;
+  const again = await asPaid(() => wishMount('wish', wishMindset, { mode: 'add' }));
+  await type(again, 'TEST new words');
+  await press(again, en['wish.hope.keep']);
+  assert.ok(strings(again).includes(en['wish.notSaved']), strings(again));
+  assert.deepEqual([...phoneFiles().values(), ...local.values()].filter(x => String(x).includes('TEST new words')), []);
+  await act(async () => again.unmount());
+});
+
+wishTest('wish: deleting all her nights keeps her wish, which lives in the same folder', async () => {
+  await freshWish();
+  phoneFiles().set(WISH_FILE, seedWish());
+  setNights('{half');
+  phoneFiles().set('file:///doc/own-nights/n1-1700.m4a', 'sound');
+  const night = await asPaid(() => mount('ownNight', mindsetAdult));
+  await press(night, en['ownNight.deleteAll']);
+  await press(night, en['ownNight.deleteAllYes']);
+  assert.ok(!phoneFiles().has(NIGHTS_FILE) && !phoneFiles().has('file:///doc/own-nights/n1-1700.m4a'), 'the nights are gone');
+  assert.equal(JSON.parse(phoneFiles().get(WISH_FILE) ?? 'null')?.wish.text, SECRET_WISH);
+  await act(async () => night.unmount());
 });
 
 wishTest('wish: a full phone loses nothing already saved, says so, and keeps her words on screen', async () => {
@@ -4616,28 +4663,46 @@ wishTest('wish: nothing she writes leaves the phone before her yes: no request, 
   assert.deepEqual(out.filter(line => /Larkspur|kettle is on/.test(line)), []);
 });
 
-wishTest('wish: a Spanish phone waits for a native reader, so it keeps the screens it had and nothing saved is touched', async () => {
-  const es = require('../src/i18n/es.json') as typeof en;
-  const spanish: Settings = { ...wishMindset, language: 'es' };
-  const href = (tree: ReactTestRenderer) => host(tree, 'Redirect')[0]?.props.href;
-  // With no wish saved the question itself would show, so only her language keeps it away.
-  await freshWish();
-  assert.equal(href(await wishMount('wish', spanish)), '/today', 'the question');
-  // Her wish is in the file a phone reads, so every screen below has it to hand.
-  phoneFiles().set(WISH_FILE, seedWish());
-  wishAsk.pending = true;
-  (globalThis as any).__pbsSegments = ['(onboarding)', 'journeys'];
-  assert.equal(href(await mount('onboarding', spanish)), '/today', 'no question after the journey choice');
-  assert.equal(href(await asPaid(() => wishMount('wish', spanish, { mode: 'edit' }))), '/today', 'changing a wish');
-  assert.equal(href(await asPaid(() => wishMount('pages', spanish))), '/today');
-  const today = await asPaid(() => mount('today', spanish));
-  assert.ok(strings(today).includes(es['today.scene.text']), 'the scene card she had is there');
-  assert.deepEqual(texts(today).filter(x => x.includes('Larkspur') || x.includes(es['wish.today.write'])), []);
-  const night = await asPaid(() => mount('ownNight', { ...mindsetAdult, language: 'es' }));
-  await press(night, es['ownNight.new']);
-  assert.ok(inputs(night).length > 0, 'the editor opened');
-  assert.equal(wishBook.state().book?.wish?.text, SECRET_WISH, 'the saved wish was read, so leaving it out is the gate');
-  assert.equal(inputs(night).some(n => String(n.props.value).includes('Larkspur')), false);
-  assert.equal(strings(night).includes(es['wish.night.use']), false);
-  assert.equal(storedWish().wish.text, SECRET_WISH);
+wishTest('wish: a language waiting for a native reader is not offered it, and a wish already saved still shows, all in English', async () => {
+  for (const language of ['es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
+    const theirs = require(`../src/i18n/${language}.json`) as typeof en;
+    const waiting: Settings = { ...wishMindset, language };
+    const href = (tree: ReactTestRenderer) => host(tree, 'Redirect')[0]?.props.href;
+
+    // Nothing saved: no question, no screens, and Today keeps the card it had.
+    await freshWish();
+    assert.equal(href(await asPaid(() => wishMount('wish', waiting))), '/today', `${language}: the question`);
+    assert.equal(href(await asPaid(() => wishMount('pages', waiting))), '/today', `${language}: pages`);
+    wishAsk.pending = true;
+    (globalThis as any).__pbsSegments = ['(onboarding)', 'journeys'];
+    assert.equal(href(await mount('onboarding', waiting)), '/today', `${language}: no question after the journey choice`);
+    (globalThis as any).__pbsSegments = [];
+    const without = await asPaid(() => mount('today', waiting));
+    assert.ok(strings(without).includes(theirs['today.scene.text']), `${language}: the scene card she had is there`);
+    assert.deepEqual(texts(without).filter(x => x.includes(theirs['wish.today.add']) || x.includes(en['wish.today.add'])), [], language);
+    await act(async () => without.unmount());
+
+    // Saved before she switched: it is there to read, change and let go, in English.
+    await freshWish();
+    phoneFiles().set(WISH_FILE, seedWish());
+    const today = await asPaid(() => mount('today', waiting));
+    assert.ok(strings(today).includes(SECRET_WISH) && strings(today).includes(en['wish.today.letGo']), `${language}: ${strings(today)}`);
+    assert.equal(strings(today).includes(theirs['wish.today.letGo']), false, `${language}: half translated`);
+    await act(async () => today.unmount());
+    const edit = await asPaid(() => wishMount('wish', waiting, { mode: 'edit' }));
+    assert.equal(href(edit), undefined, `${language}: changing her wish`);
+    assert.ok(strings(edit).includes(en['wish.now.title']), language);
+    await act(async () => edit.unmount());
+    const writer = await asPaid(() => wishMount('pages', waiting));
+    assert.equal(href(writer), undefined, `${language}: her pages`);
+    assert.ok(strings(writer).includes(en['wish.pages.done']), language);
+    await act(async () => writer.unmount());
+
+    local.delete(OWN_NIGHT_CONSENT);
+    const night = await asPaid(() => mount('ownNight', { ...mindsetAdult, language }));
+    await press(night, theirs['ownNight.new']);
+    assert.ok(strings(night).includes(en['wish.night.use']), `${language}: her wish is offered to her night`);
+    await act(async () => night.unmount());
+    local.set(OWN_NIGHT_CONSENT, 'yes');
+  }
 });

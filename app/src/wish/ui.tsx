@@ -1,10 +1,24 @@
 // The few pieces the wish screens share: the writing box, choices in a grid, her line, and the help link.
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Text, TextInput, View, useWindowDimensions, type TextInputProps } from 'react-native';
 import { HelpLine, phoneRegion } from '../chat/HelpLine';
-import { useT } from '../settings';
+import { t as translate, type Key } from '../i18n';
+import { journeyLanguage } from '../model';
+import { useSettings, useT } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, TextLink, hangulWords, usePalette } from '../ui';
+import { wishLanguage } from './open';
+
+/** The wish screens' words: her journey language, or English while hers waits for a native reader (open.ts). */
+export function useWishT() {
+  const { settings } = useSettings();
+  const locale = wishLanguage(journeyLanguage(settings));
+  return useMemo(() => {
+    const t = (key: Key, values: Record<string, string | number> = {}) => translate(key, { ...values, locale });
+    t.locale = locale;
+    return t;
+  }, [locale]);
+}
 
 /** 390 pt phones and wider; below it the grids give up a column. */
 export const useWide = () => useWindowDimensions().width >= 380;
@@ -41,18 +55,19 @@ export function Alert({ children }: { children: string }) {
 
 /** One quiet line at the foot of every writing screen. Nothing she writes is read to decide whether to show it. */
 export function NeedPerson() {
-  const t = useT('journey');
+  const t = useWishT();
+  const hers = useT('journey');
   const c = usePalette();
   const [open, setOpen] = useState(false);
   return <View style={{ gap: 6 }}>
     <TextLink onPress={() => setOpen(!open)}>{`${t('wish.needPerson')}  ›`}</TextLink>
-    {open ? <HelpLine testID="wish-help" region={phoneRegion()} t={t} style={{ color: c.muted, fontFamily: fonts.body, fontSize: 14, lineHeight: 20 }} link={c.accent} /> : null}
+    {open ? <HelpLine testID="wish-help" region={phoneRegion()} t={hers} style={{ color: c.muted, fontFamily: fonts.body, fontSize: 14, lineHeight: 20 }} link={c.accent} /> : null}
   </View>;
 }
 
 /** The screen when her saved wish cannot be read: said plainly, never shown as "nothing yet". */
 export function Unreadable({ retry }: { retry: () => void }) {
-  const t = useT('journey');
+  const t = useWishT();
   return <View style={{ gap: 6 }}>
     <Body muted={false}>{t('wish.unreadable')}</Body>
     <TextLink onPress={retry}>{t('reader.retry')}</TextLink>

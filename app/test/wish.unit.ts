@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { asksForWish } from '../src/wish/ask';
-import { wishOpen } from '../src/wish/open';
+import { wishLanguage, wishOffered, wishShown } from '../src/wish/open';
 import { initial } from '../src/model';
 import { PAGE_MAX, WISH_MAX, createBook, isWholeBook } from '../src/wish/book';
 import { safeFile } from '../src/ownNight/shelf';
@@ -145,7 +145,7 @@ test('lengths, emoji and saving the same page again', async () => {
   assert.ok(book.state().book!.pages[0].savedAt > book.state().book!.pages[0].at, 'the first day it was written is kept');
 });
 
-test('changing a word keeps the same wish; letting it go keeps it and its pages on the phone', async () => {
+test('changing a word keeps the same wish; letting it go deletes the wish and keeps her pages', async () => {
   const p = phone();
   const book = p.open();
   await book.keepWish('A porch');
@@ -156,12 +156,23 @@ test('changing a word keeps the same wish; letting it go keeps it and its pages 
   assert.equal(await book.letGo(), true);
   assert.equal(book.state().book!.wish, null);
   assert.equal(book.state().book!.pages.length, 1);
-  assert.match(p.files.get('my-wish.json')!, /A wide porch/);
+  assert.ok(![...p.files.values()].some(text => /porch/i.test(text)), 'a wish let go is in no file');
   await book.keepWish('A garden');
   assert.notEqual(book.state().book!.wish!.id, id);
   assert.equal(book.state().book!.pages[0].wishId, id);
   assert.equal(await book.deletePage('a'), true);
   assert.equal(book.state().book!.pages.length, 0);
+});
+
+test('letting go deletes a wish set aside before it too, and a failed save keeps the one she has', async () => {
+  const p = phone({ 'my-wish.json': JSON.stringify({ v: 1, wish: { id: 'w1', text: 'A wide porch', at: 2 }, past: [{ id: 'w0', text: 'An old porch', at: 1 }], pages: [] }) });
+  const book = p.open();
+  p.fail.full = true;
+  assert.equal(await book.letGo(), false);
+  assert.match(p.files.get('my-wish.json')!, /A wide porch/);
+  p.fail.full = false;
+  assert.equal(await book.letGo(), true);
+  assert.ok(![...p.files.values()].some(text => /porch/i.test(text)), 'neither wish is left in any file');
 });
 
 test('rows this build does not understand are written back untouched', async () => {
@@ -206,7 +217,20 @@ test('a starter swaps the opening words and keeps hers; a starter alone is not a
   assert.equal(isBareStarter(first, han), true);
 });
 
-test('a language whose copy no native reader has passed gets no wish: Spanish, by her setting', () => {
-  assert.equal(wishOpen({ ...initial, door: 'mindset', language: 'es' }), false);
-  for (const language of ['en', 'ko', 'zh-Hans', 'zh-Hant'] as const) assert.equal(wishOpen({ ...initial, door: 'mindset', language }), true, language);
+test('a language no native reader has passed is not offered the wish, and one she saved is never hidden', () => {
+  const on = (language: 'en' | 'es' | 'ko' | 'zh-Hans' | 'zh-Hant') => ({ ...initial, door: 'mindset' as const, language });
+  const nothing = { book: { wish: null, pages: [] }, failed: false };
+  const wished = { book: { wish: { id: 'w', text: 'A porch', at: 1 }, pages: [] }, failed: false };
+  const written = { book: { wish: null, pages: [{ id: 'a', wishId: null, prompt: 0, text: 'warm keys', at: 1, savedAt: 1 }] }, failed: false };
+  for (const language of ['es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
+    assert.equal(wishOffered(on(language)), false, language);
+    assert.equal(wishShown(on(language), nothing), false, language);
+    assert.equal(wishShown(on(language), wished), true, language);
+    assert.equal(wishShown(on(language), written), true, language);
+    assert.equal(wishShown(on(language), { book: null, failed: false }), null, 'not read yet is not "nothing saved"');
+    assert.equal(wishShown(on(language), { book: null, failed: true }), true, 'unreadable is never taken for empty');
+    assert.equal(wishLanguage(language), 'en', 'what shows is all one language');
+  }
+  assert.equal(wishOffered(on('en')), true);
+  assert.equal(wishShown(on('en'), nothing), true);
 });

@@ -89,8 +89,12 @@ export function createBook(storage: BookStorage, now: () => number = Date.now) {
         // A wish row this build cannot read is set aside, never overwritten.
         : { ...raw, past: raw.wish ? [...(raw.past ?? []), raw.wish] : raw.past, wish: { id: newId(now()), text, at: now() } });
     },
-    /** She lets this one go: it leaves Today, and it and its pages stay on the phone. */
-    letGo: () => change(raw => (raw.wish ? { ...raw, wish: null, past: [...(raw.past ?? []), raw.wish] } : raw)),
+    /** She lets this one go: the wish is deleted from the phone, with any set aside before it. Her pages stay. */
+    letGo: () => change(raw => {
+      const left: Raw = { ...raw, wish: null };
+      delete left.past;
+      return left;
+    }),
     /** Saves one page under its own id. Empty words never replace saved ones. */
     savePage(page: { id: string; prompt: number; text: string }) {
       const text = cut(page.text, PAGE_MAX);

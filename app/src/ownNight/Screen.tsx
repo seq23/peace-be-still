@@ -9,6 +9,7 @@ import { crisisLinks } from '../chat/crisisLines';
 import { lineLinkProps } from '../chat/HelpLine';
 import { PAID_CHAT_MESSAGES } from '../gates';
 import { useT } from '../settings';
+import { useWishT } from '../wish/ui';
 import { fonts } from '../theme/tokens';
 import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, styles, usePalette } from '../ui';
 import { REPORT_REASONS, type MomentReport, type SceneResult } from './api';
@@ -154,6 +155,7 @@ function Choices<T extends string | number>({ label, options, value, onChange }:
 
 function Editor({ draft: start, hope, write, report, consent, saved, count, done }: { draft: Draft; hope?: string; write: Write; report: Props['report']; consent: OwnNightConsent; saved: SavedNights; count: number; done: (list?: SavedNight[]) => void }) {
   const t = useT('journey');
+  const wishT = useWishT();
   const c = usePalette();
   const [d, setD] = useState<Draft>(start);
   const [recordingNow, setRecordingNow] = useState(false);
@@ -261,7 +263,7 @@ function Editor({ draft: start, hope, write, report, consent, saved, count, done
         onChangeText={wish => set({ wish })} style={[input, { minHeight: 116 }]} />
       <Body size={14}>{t('ownNight.wishHint')}</Body>
       {/* Before her yes her wish is not put in the box: this opens the consent screen first. */}
-      {hope && !given && !d.wish.trim() && !sending ? <TextLink onPress={() => setAsking(true)}>{`${t('wish.night.use')}  ›`}</TextLink> : null}
+      {hope && !given && !d.wish.trim() && !sending ? <TextLink onPress={() => setAsking(true)}>{`${wishT('wish.night.use')}  ›`}</TextLink> : null}
       <Label>{t('ownNight.who')}</Label>
       <TextInput accessibilityLabel={t('ownNight.who')} maxLength={WHO_MAX} editable={!sending} value={d.who} onChangeText={who => set({ who })} style={input} />
     </> : <>

@@ -4,13 +4,13 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { onboarded, startRoute } from '../src/model';
-import { useSettings, useT } from '../src/settings';
+import { useSettings } from '../src/settings';
 import { BackLink, Body, Card, PillButton, Screen, TextLink, Title } from '../src/ui';
 import { wishAsk } from '../src/wish/ask';
 import { cut, WISH_MAX } from '../src/wish/book';
-import { wishOpen } from '../src/wish/open';
+import { wishShown } from '../src/wish/open';
 import { useWishBook, wishBook } from '../src/wish/phone';
-import { AboveKeyboard, Alert, Grid, HerLine, NeedPerson, Unreadable, useWide, WritingBox } from '../src/wish/ui';
+import { AboveKeyboard, Alert, Grid, HerLine, NeedPerson, Unreadable, useWide, useWishT, WritingBox } from '../src/wish/ui';
 import { isBareStarter, withStarter } from '../src/wish/words';
 
 type Mode = 'first' | 'add' | 'edit';
@@ -19,16 +19,19 @@ const CHIPS = ['love', 'money', 'work', 'home', 'peace', 'myself'] as const;
 export default function WishRoute() {
   const { settings } = useSettings();
   const { mode } = useLocalSearchParams<{ mode?: string }>();
+  const saved = useWishBook();
   // The question follows the journey choice once; arriving here is that once.
   useEffect(() => { wishAsk.pending = false; }, []);
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
-  if (settings.door !== 'mindset' || !wishOpen(settings)) return <Redirect href="/today" />;
+  const shown = wishShown(settings, saved);
+  if (settings.door !== 'mindset' || shown === false) return <Redirect href="/today" />;
+  if (shown === null) return null;
   return <WishScreens mode={mode === 'add' || mode === 'edit' ? mode : 'first'} />;
 }
 
 function WishScreens({ mode }: { mode: Mode }) {
   const { settings } = useSettings();
-  const t = useT('journey');
+  const t = useWishT();
   const router = useRouter();
   const wide = useWide();
   const { book, failed, retry } = useWishBook();

@@ -2,7 +2,7 @@
 // screen can lock), the phone's own voice through expo-speech (on-device, $0, no server voice), and the recording
 // files kept under the app's documents folder. Kept apart from night.ts and saved.ts so the tests run those with fakes.
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
-import { Directory, File, Paths } from 'expo-file-system';
+import { File } from 'expo-file-system';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
@@ -10,6 +10,7 @@ import { prepareAudioSession } from '../player/adapters';
 import { isOwnNightPreview } from './api';
 import { RECORDING_MAX_SECONDS } from './limits';
 import type { BedOutput, VoiceOutput } from './night';
+import { backupExclude, emptyNightsFolder, ensureKeptFolder, excludeKeptFolder, keptFolder } from './folder';
 import { createSavedNights, recordingRef, type RemoveFile, SAVED_NIGHTS_KEY } from './saved';
 import { createShelf } from './shelf';
 
@@ -58,8 +59,6 @@ export function bedOutput(title: string): BedOutput {
  */
 export const ownNightSupported = () => Platform.OS === 'web'
   || (!!requireOptionalNativeModule('ExpoSpeech') && (Platform.OS !== 'ios' || !!backupExclude()));
-/** The iPhone's backup mark for the folder (modules/backup-exclude); a binary without it never shows the feature. */
-const backupExclude = () => requireOptionalNativeModule<{ exclude(uri: string): boolean }>('PBSBackupExclude');
 // Loaded on first use only, never at startup, so an older binary that reached this code by update never loads it.
 const speech = () => require('expo-speech') as typeof import('expo-speech'); // eslint-disable-line @typescript-eslint/no-require-imports
 
@@ -111,19 +110,15 @@ export function previewRecording(lang: 'en' | 'es'): { uri: string; seconds: num
   return { uri: `${origin}/own-night-preview/test-recording-${lang}.mp3`, seconds: lang === 'es' ? 11 : 9 };
 }
 
-const folder = () => new Directory(Paths.document, 'own-nights');
+const folder = keptFolder;
 /**
  * The one folder for saved nights and recordings, kept out of iCloud and device backups before anything is
  * written (shelf.ts): the iPhone marks it at run time; Android leaves files/own-nights/ out by build-time rules
  * (plugins/own-night-backup.js), so there the mark is the build's. The web preview (no phone) keeps its TEST nights in the browser.
  */
 const shelf = createShelf({
-  ensureFolder() { const dir = folder(); if (!dir.exists) dir.create({ intermediates: true }); },
-  excludeFolder() {
-    if (Platform.OS === 'android') return true;
-    const native = backupExclude();
-    return !!native && native.exclude(folder().uri) === true;
-  },
+  ensureFolder: ensureKeptFolder,
+  excludeFolder: excludeKeptFolder,
   read(name) { const file = new File(folder(), name); return file.exists ? file.textSync() : null; },
   write(name, text) { new File(folder(), name).writeSync(text); },
   move(from, to) { new File(folder(), from).moveSync(new File(folder(), to), { overwrite: true }); },
@@ -191,8 +186,7 @@ export const savedNights = createSavedNights({
   fullPath: ref => (ref.includes('/') || !ref.endsWith('.m4a') ? ref : new File(folder(), ref).uri),
   async removeAll() {
     if (Platform.OS === 'web') return AsyncStorage.removeItem(SAVED_NIGHTS_KEY);
-    const dir = folder();
-    if (dir.exists) dir.delete();
+    emptyNightsFolder();
     madeNow.clear();
   },
 });

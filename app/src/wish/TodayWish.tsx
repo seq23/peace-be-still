@@ -1,22 +1,26 @@
-// Today's "My wish" card (it takes the place of "Your scene"), Mindset door only.
+// Today's Mindset card: "My wish", or `before` (the "Your scene" card) while her language waits and nothing is saved.
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { clock, inSmallHours } from '../clock';
 import { dayKey } from '../model';
-import { useT } from '../settings';
+import { useSettings } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, Card, Label, TextLink, hangulWords, styles, usePalette } from '../ui';
+import { wishShown } from './open';
 import { useWishBook, wishBook } from './phone';
-import { Alert, Unreadable } from './ui';
+import { Alert, Unreadable, useWishT } from './ui';
 
-export function TodayWish({ now }: { now: Date }) {
-  const t = useT('journey');
+export function TodayWish({ now, before }: { now: Date; before: React.ReactNode }) {
+  const { settings } = useSettings();
+  const t = useWishT();
   const c = usePalette();
   const router = useRouter();
   const { book, failed, retry } = useWishBook();
   const [letting, setLetting] = useState(false);
   const [notSaved, setNotSaved] = useState(false);
+
+  if (!wishShown(settings, { book, failed })) return <>{before}</>;
 
   const card = (body: React.ReactNode, done = false) => (
     <Card>
@@ -41,6 +45,9 @@ export function TodayWish({ now }: { now: Date }) {
 
   const done = book.pages.some(page => dayKey(new Date(page.savedAt)) === dayKey(now));
   const words = hangulWords(wish.text);
+  // "See you tonight" is said by day only; from 6 PM to dawn tonight has come.
+  const hour = clock.now().getHours();
+  const doneLine = hour >= 5 && hour < 18 ? 'wish.today.done' : 'wish.today.doneNight';
   async function letGo() {
     const ok = await wishBook.letGo();
     setNotSaved(!ok);
@@ -48,7 +55,7 @@ export function TodayWish({ now }: { now: Date }) {
   }
   return card(<>
     <Text lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }, words.style]}>{wish.text}</Text>
-    <Body muted={false} size={15}>{t(done ? 'wish.today.done' : 'wish.pages.firstTitle')}</Body>
+    <Body muted={false} size={15}>{t(done ? doneLine : 'wish.pages.firstTitle')}</Body>
     {write(t(done ? 'wish.today.write' : 'wish.today.begin'))}
     {letting ? <View style={{ gap: 4 }}>
       <Body size={14}>{t('wish.today.letGoNote')}</Body>

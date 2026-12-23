@@ -1,16 +1,17 @@
 // The phone's one wish book. On a phone it is a file kept with 243's safe save (../ownNight/shelf.ts: a new copy
-// is written beside it, then moved into place); the web preview keeps it in the browser's storage.
+// is written beside it, then moved into place), in the folder that is left out of backups (../ownNight/folder.ts);
+// the web preview keeps it in the browser's storage.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { File, Paths } from 'expo-file-system';
+import { File } from 'expo-file-system';
 import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
+import { ensureKeptFolder, excludeKeptFolder, keptFolder, WISH_FILE } from '../ownNight/folder';
 import { safeFile } from '../ownNight/shelf';
 import { createBook, isWholeBook } from './book';
 
 export const WISH_KEY = 'peace-be-still-wish';
-export const WISH_FILE = 'my-wish.json';
 
-const at = (name: string) => new File(Paths.document, name);
+const at = (name: string) => new File(keptFolder(), name);
 const file = safeFile({
   read(name) { const f = at(name); return f.exists ? f.textSync() : null; },
   write(name, text) { at(name).writeSync(text); },
@@ -19,7 +20,13 @@ const file = safeFile({
 
 export const wishBook = createBook({
   read: async () => (Platform.OS === 'web' ? AsyncStorage.getItem(WISH_KEY) : file.read()),
-  write: async text => (Platform.OS === 'web' ? AsyncStorage.setItem(WISH_KEY, text) : file.write(text)),
+  write: async text => {
+    if (Platform.OS === 'web') return AsyncStorage.setItem(WISH_KEY, text);
+    // Nothing is written unless the folder is out of backups: "stays on this phone" is never left to chance.
+    ensureKeptFolder();
+    if (!excludeKeptFolder()) throw new Error('BACKUP_EXCLUDE_FAILED');
+    file.write(text);
+  },
 });
 
 /** Her wish and pages, read when a screen that shows them opens. */

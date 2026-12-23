@@ -9,7 +9,7 @@ import { onboardingRoute } from '../../src/model';
 import { useSettings } from '../../src/settings';
 import { usePalette } from '../../src/ui';
 import { wishAsk } from '../../src/wish/ask';
-import { wishOpen } from '../../src/wish/open';
+import { wishOffered } from '../../src/wish/open';
 
 export default function OnboardingLayout() {
   const { settings } = useSettings();
@@ -19,6 +19,6 @@ export default function OnboardingLayout() {
   const fromSettings = params.change === '1' || params.correct === '1';
   const go = onboardingRoute(settings, step, fromSettings);
   // A first run on the Mindset door gets one question, "What do you hope for?", on its way to Today.
-  if (go) return <Redirect href={go === '/today' && wishAsk.pending && wishOpen(settings) ? '/wish' : go} />;
+  if (go) return <Redirect href={go === '/today' && wishAsk.pending && wishOffered(settings) ? '/wish' : go} />;
   return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }} />;
 }
