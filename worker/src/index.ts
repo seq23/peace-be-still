@@ -13,6 +13,7 @@ import './env';
 import { cleanup } from './cleanup';
 import { addUserSpend, appSpendMonth, blockFor, capAlert, openRouterHeadroom, safetyBudgetLeft, safetyMicro, spendStatus, liftBlock, resetsOn, setBlock, throttle, userCeilingUsd, userSpend } from './controls';
 import { admit, bump, logCode, refundMessage, reserve, testTraffic } from './counts';
+import { giveUpRefund } from './giveUp';
 import { aboutScripture, CRISIS_THINKING_HEADROOM, confirmRisk, crisisLevel, crisisPrompt, crisisSchema, crisisWords, distress, floor, phraseHit, saysNotSafe, saysSafe, RISK_TAG, riskMessages, riskSchema, riskVerdict, tripwire, type CrisisKind, type CrisisLevel, type RiskVerdict, type Turn } from './crisis';
 import { centralDay, pacificDay, utcDay } from './day';
 import { paidStatus, recheckMemory, type Paid } from './entitlement';
@@ -406,6 +407,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     return make();
   };
   const send = (body: ChatResponse) => {
+    giveUp.delivered();
     ctx.waitUntil(flush());
     return Response.json(body, { headers: { 'cache-control': 'no-store', 'x-chat-lane': route.lane, 'x-chat-safety': route.safety ? '1' : '0', 'x-chat-safety-wait': String(route.waitMs) } });
   };
@@ -432,6 +434,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     } catch { logCode('TEEN_ANSWER_CAP_UNREAD'); return 'unread'; }
   };
   const releaseTeenAnswer = () => env.DB.prepare('UPDATE chat_short_day SET n = n - 1 WHERE day = ? AND device = ? AND n > 0').bind(day, teenKey).run().then(() => undefined, () => logCode('TEEN_ANSWER_RELEASE_FAILED'));
+  const giveUp = giveUpRefund(env.DB, ctx, day, who.installId, releaseTeenAnswer);
   const capUsd = usd(env.PAID_AI_MONTHLY_CAP_USD, 100);
 
   // A high signal (owner, 21 Nov 2026): the fixed crisis card and its hotlines (by the device
@@ -591,6 +594,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     }
     return reply({ kind: 'limit', ai: false, helpLines: true, text: limitText(v.lang, region, door), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
   }
+  // Her message is counted: if her phone gives up before the reply leaves, a free message comes back and the same
+  // words sent again are no repeat (giveUp.ts). Nothing below stops for it: the answer and the safety read
+  // finish as they would.
+  giveUp.watch(request.signal, { hash: abuse.hash, free: !paid.paid });
   const row = await env.DB.prepare('SELECT messages, first_msg_at, last_reminder_at FROM chat_device_day WHERE day = ? AND device = ?').bind(day, who.installId)
     .first<{ messages: number; first_msg_at: number; last_reminder_at: number | null }>();
   // Paid: private messages left today (none counted on the free lane she chose after them).
@@ -715,6 +722,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // the day. A store that cannot be read is no answer (busy, or the crisis words), never unlimited. Given back if no model answered.
   const teenSlot = teenOnly && lane !== 'paid' ? await claimTeenAnswer() : null;
   if (teenSlot === 'used' || teenSlot === 'unread') tally(metrics, `teen_answer_${teenSlot}`);
+  if (teenSlot === 'claimed') await giveUp.holdTeen();
   for (let attempt = 0; attempt < ANSWER_TRIES; attempt++) {
     const steer: Message[] = objection ? [{ role: 'system', content: variety0 ? `Your last answer needs an edit. ${objection}` : `Your last answer was not used. ${objection} Write three different new answers. Reply with JSON {"versions": [{"text": string, "references": [...]}, ...]}.` }] : [];
     const messages = [...system, ...examples, ...history.slice(0, -1), ...steer, ...history.slice(-1)];
@@ -727,8 +735,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       : await runLadder(env.DB, rungs, messages, answerSchema, answerTokens, metrics, isAnswer);
     if ('empty' in out) {
       if (attempt === 0) {
-        await refundMessage(env.DB, day, me.installId, hash, 1, !isTest);
-        if (teenSlot === 'claimed') await releaseTeenAnswer();
+        await refundMessage(env.DB, day, (await giveUp.unanswered()) ? null : me.installId, hash, 1, !isTest);
+        if (teenSlot === 'claimed') await giveUp.releaseTeen();
         // A message on the crisis lane is never told chat is resting or busy: if the crisis model
         // gives nothing, she gets the fixed check-in and her region's lines (review of c7910f6, F2).
         // The safety read runs beside the answer (PBS_SAFETY_LATENCY): settle it first, so a high read is the card here too.
