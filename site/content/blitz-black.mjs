@@ -68,7 +68,7 @@ ${V("GEN 10:6")}
     related: ["/questions/who-are-black-people-in-the-bible/", "/questions/black-history-in-the-bible/", "/questions/black-bible-verses/", "/black-bible-app/", "/black-bible-chat/"],
   },
   {
-    ...D, lang: "en", door: "faith", group: G, path: "/questions/who-are-black-people-in-the-bible/",
+    ...D, updated: "2026-12-22", updatedText: "22 Dec 2026", lang: "en", door: "faith", group: G, path: "/questions/who-are-black-people-in-the-bible/",
     title: "Who are Black people in the Bible? With verses · Peace Be Still",
     description: "Who in the Bible was Black or African: named people with chapter and verse, their stories, the words that point to Africa and why lists disagree.",
     h1: "Who are Black people in the Bible? Names, verses and how readers tell",
