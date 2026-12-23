@@ -1252,6 +1252,14 @@ const HUB_EN = {
 <li><strong>Night:</strong> fall asleep to an Imagination Night, a scene read softly on a dark screen. With a paid plan, adults can also write their own night and tap “Use my wish”. What you write for that night is sent to make it (<a href="/privacy">privacy</a>).</li>
 </ul>
 <p>Nothing here promises a result. It is a few quiet minutes with what you want.</p>`],
+    ["Choose your way: 369, 55x5, mirror or whisper", `<p>Use your wish the way you already practise. The app keeps your place, so you do not have to. All of these are free.</p>
+<ul>
+<li><strong>Scripting:</strong> a page from the day it is true.</li>
+<li><strong>3-6-9:</strong> three in the morning, six at midday, nine at night. Type each line, or write it on paper and tap that you did.</li>
+<li><strong>55x5:</strong> 55 lines a day, five days. Miss a day and you carry on from where you were.</li>
+<li><strong>Repeat it, In the mirror, Whisper it:</strong> say your line and tap to count.</li>
+</ul>
+<p class="muted">Counting keeps your place. It does not make anything happen.</p>`],
     ["Morning Word · Daily Declarations", `<p>One short line to say out loud each morning, and again at night, such as ${say("mindset.calm.1")} or ${say("mindset.confidence.2")} The daily line is free. A plan adds topics: ${TOPICS("en")}. There is at most one gentle reminder a day, and you can turn it off.</p>`],
     ["Imagination Nights", `<p>Whispered night sessions in four parts: a slow body settle, a short teaching, one scene read softly (“The Key in Your Hand”, “Walking In Like You Belong”, “A Quiet House”), then quiet. The screen stays dark and dims, a sleep timer fades the voice out, and nothing plays next. You can also write your own scene: “Write it as if it is true now.” Your first night is free, then one a week; a plan opens one every night.</p>`],
     ["The Mindset chat", `<p>Say what is on your mind and get a short, calm answer. Every answer is marked AI; it is not a counselor or a person. If you mention self-harm or abuse, it shows the 988 Lifeline and other help straight away.</p>
@@ -1292,6 +1300,14 @@ const HUB_ES = {
 <li><strong>Noche:</strong> duérmete con una Imagination Night, una escena leída en voz baja con la pantalla oscura. Con un plan de pago, las personas adultas además pueden escribir su propia noche y tocar “Usar mi deseo”. Lo que escribes para esa noche se envía para crearla (<a href="/es/privacidad">privacidad</a>).</li>
 </ul>
 <p>Nada de esto promete un resultado. Son unos minutos tranquilos con lo que quieres.</p>`],
+    ["Elige tu forma: 369, 55x5, frente al espejo o susurrada", `<p>Usa tu deseo como ya practicas. La app guarda por dónde vas, para que no tengas que hacerlo tú. Todo esto es gratis.</p>
+<ul>
+<li><strong>Guion:</strong> una página del día en que ya es verdad.</li>
+<li><strong>3-6-9:</strong> tres en la mañana, seis al mediodía, nueve en la noche. Escribe cada línea, o escríbela en papel y marca que ya la hiciste.</li>
+<li><strong>55x5:</strong> 55 líneas al día, cinco días. Si un día no puedes, sigues donde ibas.</li>
+<li><strong>Repítela, Frente al espejo, Susúrrala:</strong> di tu frase y toca para contarla.</li>
+</ul>
+<p class="muted">Contar es para no perder el hilo. No hace que nada pase.</p>`],
     ["Morning Word · Daily Declarations", `<p>Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como ${say("mindset.calm.1", "es")} o ${say("mindset.confidence.2", "es")} La frase diaria es gratis. Un plan suma temas: ${TOPICS("es")}. Hay como mucho un recordatorio suave al día, y se puede apagar.</p>`],
     ["Imagination Nights", `<p>Sesiones nocturnas susurradas en cuatro partes: soltar el cuerpo, una enseñanza corta, una escena leída en voz baja (“Alguien que se alegra de verte”, “La mañana de después”, “En paz contigo”) y luego silencio. La pantalla se queda oscura, un temporizador baja la voz poco a poco y no sigue nada después. También puedes escribir tu propia escena. La primera noche es gratis, luego una por semana; un plan abre una cada noche.</p>`],
     ["El chat de Mentalidad", `<p>Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada respuesta está marcada como IA; no es un consejero ni una persona. Si mencionas hacerte daño o abuso, muestra la línea 988 y otras ayudas de inmediato.</p>
