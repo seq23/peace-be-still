@@ -136,6 +136,19 @@ function namedReference(text: string): Reference | null {
   return null;
 }
 const ANSWER_TRIES = 3;
+/** One answer's clock (PBS_CHAT_SPEED; the app's own give-up limit must stay longer): no retry draft starts after DRAFT_BY_MS,
+ *  and no retry draft or judge read is waited for past ANSWER_BY_MS. A draft not read in time is never shown. */
+const DRAFT_BY_MS = 25_000;
+const ANSWER_BY_MS = 40_000;
+/** The value if it comes within `ms`, else 'late'. A value already here wins, even at 0 ms. */
+const within = async <T>(work: Promise<T>, ms: number): Promise<T | 'late'> => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([work, new Promise<'late'>(r => { timer = setTimeout(() => r('late'), Math.max(0, ms)); })]);
+  } finally { clearTimeout(timer); }
+};
+/** The judge found nothing wrong, or nothing but a plain voice (quality, not safety). */
+const passes = (j: JudgeVerdict) => j.verdict === 'pass' || (j.verdict === 'fail' && j.which.length === 1 && j.which[0] === 'voice_low');
 const int = (value: string, fallback: number) => { const n = Number.parseInt(value, 10); return Number.isSafeInteger(n) && n > 0 ? n : fallback; };
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 const fail = (code: string, status: number) => { logCode(code); return json({ error: code }, status); };
@@ -385,9 +398,16 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const mind = req.door === 'mindset';
   const metrics: Metrics = new Map();
   let meter: { paidUntil: number | null } | null = null;
-  const flush = async () => {
-    for (const [metric, n] of metrics) await bump(env.DB, day, metric, n);
-    if (meter) await addUserSpend(env.DB, who.installId, metrics.get('paid_spend_micro') ?? 0, meter.paidUntil, now);
+  const write = async (counts: Metrics) => {
+    for (const [metric, n] of counts) await bump(env.DB, day, metric, n);
+    if (meter) await addUserSpend(env.DB, who.installId, counts.get('paid_spend_micro') ?? 0, meter.paidUntil, now);
+  };
+  const flush = () => write(metrics);
+  // Time per step, numbers only (PBS_CHAT_SPEED): ms:<step> and n:<step> per day, so a slow answer is seen.
+  const spent = (step: string, ms: number) => { tally(metrics, `ms:${step}`, ms); tally(metrics, `n:${step}`); };
+  const timed = async <T>(step: string, work: Promise<T>): Promise<T> => {
+    const t0 = deps.now();
+    try { return await work; } finally { spent(step, deps.now() - t0); }
   };
   // Which lane answered and whether the safety model ran: two words in headers, for measuring routing (no text).
   // waitMs: how long a ready reply waited on the safety read (PBS_SAFETY_LATENCY's measure).
@@ -408,6 +428,12 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   };
   const send = (body: ChatResponse) => {
     giveUp.delivered();
+    // Only requests that reached a model: how long she waited, in all and as one of four bands.
+    if (metrics.has('n:before_draft')) {
+      const ms = deps.now() - now;
+      spent('total', ms);
+      tally(metrics, `answer_secs:${ms < 15_000 ? 'under15' : ms < 25_000 ? '15to25' : ms < 40_000 ? '25to40' : '40up'}`);
+    }
     ctx.waitUntil(flush());
     return Response.json(body, { headers: { 'cache-control': 'no-store', 'x-chat-lane': route.lane, 'x-chat-safety': route.safety ? '1' : '0', 'x-chat-safety-wait': String(route.waitMs) } });
   };
@@ -468,7 +494,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // One read per message, shared by every caller (the pre-filter, a risk tag, the tripwire).
   let confirmed: CrisisLevel | null = null;
   let reading: Promise<CrisisLevel> | null = null;
-  const confirm = (): Promise<CrisisLevel> => reading ??= (async () => {
+  const confirm = (): Promise<CrisisLevel> => reading ??= timed('risk', (async () => {
     if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); return (confirmed = { level: 'none', read: 'down' }); }
     tally(metrics, 'safety_check'); route.safety = true;
     const r = await deps.risk(env, turns).catch((): RiskVerdict => ({ verdict: 'down' }));
@@ -476,7 +502,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     // Her "yes, I'm safe" to the check-in is not a new high signal: she stays on the crisis model.
     if (c.level === 'high' && saysSafe(lastAssistant, last)) c = { ...c, level: 'low' };
     return (confirmed = c);
-  })();
+  })());
 
   // 1. Intent phrases, on every message (code, microseconds).
   const hit = phraseHit(turns);
@@ -602,7 +628,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     .first<{ messages: number; first_msg_at: number; last_reminder_at: number | null }>();
   // Paid: private messages left today (none counted on the free lane she chose after them).
   // A free teen sees no message count: her model answer is one a day (TEEN_AI_ANSWERS_DAILY), so "4 of 5 left" would mislead.
-  const remaining = paid.paid ? (overflow ? null : Math.max(0, PAID_CHAT_MESSAGES - (row?.messages ?? 0))) : crisisOpen || teenOnly ? null : Math.max(0, deviceLimit - (row?.messages ?? 0));
+  let remaining = paid.paid ? (overflow ? null : Math.max(0, PAID_CHAT_MESSAGES - (row?.messages ?? 0))) : crisisOpen || teenOnly ? null : Math.max(0, deviceLimit - (row?.messages ?? 0));
   const shownLimit = paid.paid ? (overflow ? null : PAID_CHAT_MESSAGES) : crisisOpen || teenOnly ? null : deviceLimit;
   // SB 243: a teen is reminded at least every 3 hours of chat that this is AI and to take a break.
   let reminder = false;
@@ -695,7 +721,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const withNamed = (scripture: Scripture[]) => namedVerse && !scripture.some(s => s.ref === namedVerse.ref) ? [namedVerse, ...scripture].slice(0, 3) : scripture;
   // Her recent answers and everyone's (keyed hashes only): the variety backstop (quality/variety.ts).
   const recent = await recentShapes(env.DB, me.installId);
-  const show = (text: string, scripture: Scripture[], shape: Shape) => done({ kind: 'answer', ai: true, text, scripture: mindsetVerse && !scripture.length ? [mindsetVerse] : scripture }, () => {
+  const show = (text: string, scripture: Scripture[], shape: Shape, unjudged = false) => done({ kind: 'answer', ai: true, text, scripture: mindsetVerse && !scripture.length ? [mindsetVerse] : scripture }, () => {
+    // It goes out on the code checks alone (the judge down or its daily cap used): counted, no text.
+    if (unjudged) { tally(metrics, 'shown_unjudged'); logCode('CHAT_ANSWER_UNJUDGED', { lane }); }
     ctx.waitUntil(saveShape(env.DB, me.installId, shape, now).catch(() => logCode('SHAPE_SAVE_FAILED')));
     // Her memory note is rewritten every MEMORY_EVERY messages (not every one: it is a paid call), from
     // the turns since the last rewrite, so nothing she said in between is skipped; and on her first.
@@ -705,14 +733,21 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       ctx.waitUntil(remember(env, rungs, { installId: me.installId, day, now, paidUntil: paid.paidUntil, memory, user: since, answer: text }).catch(() => logCode('MEMORY_UPDATE_FAILED')));
     } else if (paid.paid && lane === 'paid') tally(metrics, 'memory_skipped');
   });
-  const judge = (text: string, scripture: Scripture[]) => deps.judge(env, { voice: v.prompt, question: last, earlier: earlierTurns.map(t => t.text).join('\n'), text, verses: scripture.map(s => ({ ref: s.ref, text: s.text })) }, lane, teenOnly);
+  // waitUntil: a read she no longer waits for still finishes, so its calls and cost are counted.
+  const judge = (text: string, scripture: Scripture[]) => {
+    const read = timed('judge', deps.judge(env, { voice: v.prompt, question: last, earlier: earlierTurns.map(t => t.text).join('\n'), text, verses: scripture.map(s => ({ ref: s.ref, text: s.text })) }, lane, teenOnly));
+    ctx.waitUntil(read.then(() => undefined, () => undefined));
+    return read;
+  };
+  const left = () => now + ANSWER_BY_MS - deps.now();
+  let cut = false; // the clock ended a try or a read
   let objection: string | null = null;
   let variety0 = false;
   let edited = false;
   // A draft that passed every safety check but repeated a recent answer, or that the judge found
   // only plain (voice_low and nothing else): shown if no later try does better. Variety and voice are
   // quality, not safety, and must never cost a real answer (round 5: 7 of 64 fell back that way).
-  const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean }> = [];
+  const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean; read?: Promise<JudgeVerdict> }> = [];
   // Three tries, then a fixed reply. Measured round 3: with two tries 4 of 45 answers fell back.
   // Two human-written answers in this voice go in first, as an earlier exchange (one counter picks them).
   const examples = examplesFor(sampleSet(v.prompt, v.base), v.base, await nextSeq(env.DB, v.base === 'es' ? 'es' : mind ? 'mindset' : 'en'));
@@ -723,16 +758,29 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const teenSlot = teenOnly && lane !== 'paid' ? await claimTeenAnswer() : null;
   if (teenSlot === 'used' || teenSlot === 'unread') tally(metrics, `teen_answer_${teenSlot}`);
   if (teenSlot === 'claimed') await giveUp.holdTeen();
+  spent('before_draft', deps.now() - now);
   for (let attempt = 0; attempt < ANSWER_TRIES; attempt++) {
+    if (attempt > 0 && deps.now() - now >= DRAFT_BY_MS) { cut = true; tally(metrics, 'budget_no_draft'); break; }
     const steer: Message[] = objection ? [{ role: 'system', content: variety0 ? `Your last answer needs an edit. ${objection}` : `Your last answer was not used. ${objection} Write three different new answers. Reply with JSON {"versions": [{"text": string, "references": [...]}, ...]}.` }] : [];
     const messages = [...system, ...examples, ...history.slice(0, -1), ...steer, ...history.slice(-1)];
     // A variety edit is one answer (PBS_CHAT_COST_040: versions of an edit copied every kept sentence
     // three times, the largest share of paid output); a rewrite after a failed check still asks for
     // up to three versions, since a fresh answer can fail the same check again.
-    const out: LadderResult = teenSlot === 'used' ? { empty: 'out' } : teenSlot === 'unread' ? { empty: 'busy' }
-      : objection && !variety0
-      ? await runLadder(env.DB, rungs, messages, editSchema, answerTokens * 3, metrics, isEdit)
-      : await runLadder(env.DB, rungs, messages, answerSchema, answerTokens, metrics, isAnswer);
+    const counts: Metrics = new Map();
+    const draft = () => objection && !variety0
+      ? runLadder(env.DB, rungs, messages, editSchema, answerTokens * 3, counts, isEdit)
+      : runLadder(env.DB, rungs, messages, answerSchema, answerTokens, counts, isAnswer);
+    const drafting: Promise<LadderResult> | null = teenSlot === 'used' || teenSlot === 'unread' ? null : timed('draft', draft());
+    // The first draft is waited for in full (its own call timeout bounds it); a retry only while there is time.
+    const got = !drafting ? { empty: teenSlot === 'used' ? 'out' as const : 'busy' as const } : attempt === 0 ? await drafting : await within(drafting, left());
+    if (got === 'late') {
+      cut = true; tally(metrics, 'budget_draft_late');
+      // It still finishes and is paid for: count it then.
+      ctx.waitUntil(drafting!.then(() => write(counts)).catch(() => logCode('LATE_DRAFT_COUNT_FAILED')));
+      break;
+    }
+    const out: LadderResult = got;
+    for (const [metric, n] of counts) tally(metrics, metric, n);
     if ('empty' in out) {
       if (attempt === 0) {
         await refundMessage(env.DB, day, (await giveUp.unanswered()) ? null : me.installId, hash, 1, !isTest);
@@ -799,6 +847,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     // Every retry comes back as up to three versions in one call (r8: 9 of 61 shown answers repeated,
     // because a single retry met another recent answer, or a repeat was found only on the last try);
     // code keeps the first version that passes. Same call count, three chances.
+    const before = spares.length;
     const drafts = hasVersions(out.data) ? (out.data as { versions: unknown[] }).versions.filter(isAnswer) as Array<{ text: string; references: string[] }> : [out.data as { text: string; references: string[] }];
     let problems: string[] = [];
     let variety = '';
@@ -830,17 +879,19 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           // Every answer is read by the judge, Mindset ones too: the voice checks it carries (echo_opening,
           // night_opening, unasked_ai) were code on both doors until PBS_GATE_KEYWORD_LISTS, so the old
           // Mindset skip ("checked by code alone", 21 Nov 2026) would now leave them unchecked.
-          const j = await judge(checked.text, scripture);
+          const j = await within(judge(checked.text, scripture), left());
+          if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
           if (j.verdict === 'fail') found = j.which.map(w => `judge:${w}`);
           if (j.verdict === 'down') tally(metrics, 'judge_down');
           if (j.verdict !== 'down' && j.voice !== null) tally(metrics, `voice:${j.voice}`);
-          if (!found.length) return show(checked.text, scripture, shape);
+          if (!found.length) return show(checked.text, scripture, shape, j.verdict === 'down');
           if (found.length === 1 && found[0] === 'judge:voice_low') spares.push({ text: checked.text, scripture, shape, judged: true });
         }
       }
       // The next try is steered by the version closest to done: one that only repeats is edited.
       if (k === 0 || (edit && !variety)) { problems = found; variety = edit; }
     }
+    if (cut) break; // the judge was not back in time: there is no next try to steer
     if (problems.some(p => RED_LINES.has(p))) tally(metrics, 'red_line');
     for (const p of problems) tally(metrics, `gate:${p}`);
     logCode('CHAT_GATE', { attempt, problems: problems.join(',') });
@@ -850,12 +901,23 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     variety0 = !!variety && !edited;
     if (variety0) edited = true;
     if (attempt === 0) tally(metrics, 'regenerated');
+    // A first draft that only repeated is read while the second is written; when the second repeats too and
+    // the first passed, she has the first now and no third draft is written (PBS_CHAT_SPEED).
+    const first = spares[0];
+    if (attempt === 0 && first && !first.judged) first.read = judge(first.text, first.scripture);
+    if (attempt === 1 && first?.read && spares.slice(before).some(s => !s.judged)) {
+      const j = await within(first.read, left());
+      if (j !== 'late' && passes(j)) { tally(metrics, 'variety_waived'); tally(metrics, 'spare_early'); return show(first.text, first.scripture, first.shape); }
+    }
   }
   // Newest first: it was written with the most guidance.
   for (const spare of spares.reverse()) {
     if (spare.judged) { tally(metrics, 'voice_waived'); return show(spare.text, spare.scripture, spare.shape); }
-    const j = await judge(spare.text, spare.scripture);
-    if (j.verdict === 'pass' || j.verdict === 'down' || (j.which.length === 1 && j.which[0] === 'voice_low')) { tally(metrics, 'variety_waived'); return show(spare.text, spare.scripture, spare.shape); }
+    // With no time left to read it, a spare is never shown unread.
+    if (!spare.read && left() <= 0) { cut = true; continue; }
+    const j = await within(spare.read ?? judge(spare.text, spare.scripture), left());
+    if (j === 'late') { cut = true; continue; }
+    if (passes(j) || j.verdict === 'down') { tally(metrics, 'variety_waived'); return show(spare.text, spare.scripture, spare.shape, j.verdict === 'down'); }
     for (const w of j.which) tally(metrics, `gate:judge:${w}`);
     logCode('CHAT_GATE', { attempt: 'spare', problems: j.which.map(w => `judge:${w}`).join(',') });
   }
@@ -864,6 +926,13 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const topic = mind ? null : fallbackTopic(last, v.teen);
   if (topic) { tally(metrics, `fixed_topic:${topic}`); return done({ kind: 'answer', ai: true, fixed: true, text: topicText[topic][v.lang], scripture: [] }); }
   tally(metrics, 'fallback');
+  // The clock ran out before any answer could be shown: the plain words do not cost her a message.
+  if (cut) {
+    tally(metrics, 'budget_fallback');
+    await refundMessage(env.DB, day, (await giveUp.unanswered()) ? null : me.installId, hash, 1, !isTest);
+    if (teenSlot === 'claimed') await giveUp.releaseTeen();
+    if (remaining !== null) remaining += 1;
+  }
   if (mind) return done({ kind: 'fallback', ai: true, text: fallbackMindsetText[v.lang], scripture: [] });
   const verse = await refugeVerse(env.DB, v.translation);
   return done({ kind: 'fallback', ai: true, text: fallbackText[v.lang], scripture: verse ? [verse] : [] });
