@@ -365,11 +365,11 @@ export const pages = {
 </ul>
 {{HONEST}}`],
     ],
-    app: ["Haz el método 369 con Peace Be Still", "Escribe tus frases de 3, 6 y 9 en el diario privado de Peace Be Still, di tu frase en voz alta con Morning Word y termina la noche dentro de la escena con una Imagination Night, escuchando mientras te duermes."],
+    app: ["Haz el método 369 con Peace Be Still", "Hazlo en la app: escribe tus frases de 3, 6 y 9 en el diario (es gratis y se queda en tu teléfono; no las cuenta por ti), di tu frase en voz alta con Morning Word y termina la noche dentro de la escena con una Imagination Night."],
     faq: [
       ["¿Nikola Tesla creó el método 369?", "No hay ningún registro confiable. En internet se cita a Tesla hablando del 3, el 6 y el 9, pero el método en sí se hizo popular en redes sociales alrededor de 2020."],
       ["¿Cuántos días se hace el método 369?", "La mayoría de las versiones dicen 33 o 45 días."],
-      ["¿Hay una app para el método 369?", "Peace Be Still tiene un diario privado para tus frases, una frase diaria para decir en voz alta y sesiones nocturnas, en el App Store y en Google Play."],
+      ["¿Hay una app para el método 369?", "Peace Be Still tiene un diario para tus frases que se queda en tu teléfono, una frase diaria para decir en voz alta y sesiones nocturnas, en el App Store y en Google Play. El papel también cuenta."],
     ],
   },
   "whisper-method": {
@@ -392,7 +392,7 @@ export const pages = {
       ["La verdad honesta", `<p>Las decisiones de otras personas son suyas. El uso sano del método del susurro es sentirte tú más en calma y más abierto, no controlar a nadie. Si alguien te dijo que no o te pidió espacio, respétalo.</p>
 {{HONEST}}`],
     ],
-    app: ["Imagínalo con calma con Peace Be Still", "Las Imagination Nights de Peace Be Still incluyen escenas como Someone Glad to See You y The Talk That Went Well, leídas en voz baja para que escuches, imagines y sueltes, además de un chat tranquilo para cuando le das demasiadas vueltas."],
+    app: ["Imagínalo con calma con Peace Be Still", "Hazlo en la app: pon Someone Glad to See You o The Talk That Went Well, Imagination Nights leídas en voz baja para que escuches, imagines y sueltes. También hay un chat tranquilo para cuando le das demasiadas vueltas."],
     faq: [
       ["¿Qué es el método del susurro?", "Una tendencia para manifestar: imaginas a alguien y te imaginas susurrándole un mensaje corto al oído tres veces, y luego lo sueltas."],
       ["¿El método del susurro hace que alguien piense en ti?", "Nadie puede prometer eso. Es una práctica para tus propios sentimientos; las decisiones de otras personas siguen siendo suyas."],
