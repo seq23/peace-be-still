@@ -127,7 +127,32 @@ export function check(files, storeState = storeConfig()) {
   return findings;
 }
 
-function readAll() {
+// Every page in the sitemap is within three links of the home page: a page deeper than that, or linked from
+// nowhere, is one a reader never finds and Google reads as unimportant.
+export function tooDeep(files, max = 3) {
+  const key = (p) => p.replace(/index\.html$/, "").replace(/\.html$/, "");
+  const pages = new Map(files.filter(([n]) => n.endsWith(".html")).map(([n, t]) => [key(`/${n}`), t]));
+  const locs = [...(files.find(([n]) => n === "sitemap.xml")?.[1] ?? "").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (!locs.length) return ["sitemap.xml: no pages listed, so how deep they are is unknown"];
+  const seen = new Set(["/"]);
+  let frontier = ["/"];
+  for (let depth = 0; depth < max; depth++) {
+    const next = [];
+    for (const from of frontier) {
+      const html = (pages.get(from) ?? "").replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, "");
+      for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+        const url = URL.parse(href, `https://peacebestillapp.com${from}`);
+        if (url?.hostname !== "peacebestillapp.com") continue;
+        const to = [key(url.pathname), `${url.pathname}/`].find((p) => pages.has(p));
+        if (to && !seen.has(to)) { seen.add(to); next.push(to); }
+      }
+    }
+    frontier = next;
+  }
+  return locs.filter((loc) => !seen.has(new URL(loc).pathname)).map((loc) => `${new URL(loc).pathname}: more than ${max} links from the home page, or linked from nowhere`);
+}
+
+export function readAll() {
   const files = [];
   (function walk(d) {
     for (const f of readdirSync(d)) {
@@ -207,7 +232,7 @@ if (isMain && process.argv.includes("--self-test")) {
 if (isMain) {
 const files = readAll();
 if (files.length === 0) { console.error("NAMED STOP [NO_PAGES] check-site read zero pages"); process.exit(1); }
-const findings = check(files);
+const findings = [...check(files), ...tooDeep(files)];
 if (findings.length) { console.error(findings.join("\n")); console.error(`check-site: ${findings.length} finding(s) in ${files.length} files`); process.exit(1); }
 console.log(`OUTPUT check-site: ${files.length} files clean`);
 }

@@ -40,9 +40,10 @@ jobs:
     with:
       engine_ref: v1
       stage: ${{ github.event_name == 'pull_request' && 'validate' || inputs.stage || 'auto' }}
-      # New pages join site/public/sitemap.xml; the safety check refuses a page that breaks the
-      # trademark, claims or two-door rules before it is committed. Pure node, no install.
-      post_build_command: node site/scripts/apply-cta.mjs && node site/scripts/build-sitemap.mjs && node site/scripts/check-site.mjs
+      # The /questions/ index is rebuilt so a new page is linked (build-seed-pages needs the one root
+      # dependency), new pages join site/public/sitemap.xml, and the safety check refuses a page that breaks
+      # the trademark, claims, two-door or three-clicks-from-home rules before it is committed.
+      post_build_command: npm ci --omit=dev --no-audit --no-fund && node site/scripts/build-seed-pages.mjs && node site/scripts/apply-cta.mjs && node site/scripts/build-sitemap.mjs && node site/scripts/check-site.mjs
     secrets:
       BOSS_OPEN_LOOPS_TOKEN: ${{ secrets.BOSS_OPEN_LOOPS_TOKEN }}  # named stops -> Boss OS Open Loops (search-loop v1.7.0); AI misses read (v1.14.0)
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

@@ -3,9 +3,10 @@
 // schema, dates, ending in the store call to action) from site/content/questions.mjs, plus the two
 // question indexes. The search-loop engine adds its own pages to the same folder later.
 // Run: node site/scripts/build-seed-pages.mjs   (then node site/scripts/build-sitemap.mjs)
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
+import { ENGINE_GROUPS } from "../content/question-groups.mjs";
 import { DRAFTS } from "../content/bible-chat.mjs";
 import { storeCtaHtml, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSameAs, storeConfig, storeWords, INDEX_WORDS, STORE_STATES, snippetFindings, signupHtml, sourceOf } from "../content/parts.mjs";
 import { applyCta } from "./apply-cta.mjs";
@@ -159,6 +160,34 @@ ${footerHtml(p.lang, p.updated, p.door)}
 `;
 }
 
+// The Search Loop engine writes its own pages into site/public/questions/. The index lists those too: with only
+// the hand-written pages listed, nothing on the site linked to them (25 orphans, 23 Dec 2026).
+function enginePages(lang) {
+  const dir = join(pub, "questions");
+  return readdirSync(dir).sort().flatMap((slug) => {
+    const file = join(dir, slug, "index.html");
+    if (!existsSync(file)) return [];
+    const html = readFileSync(file, "utf8");
+    const metas = [...html.matchAll(/<meta\b[^>]*>/g)].map((m) => m[0]);
+    if (!html.includes('class="search-loop-page"') || metas.some((m) => /noindex/i.test(m))) return [];
+    if (html.match(/<html\b[^>]*\blang="([a-z]+)/)?.[1] !== lang) return [];
+    const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].trim();
+    if (!h1) throw new Error(`NAMED STOP [ENGINE_PAGE_NO_H1] questions/${slug} has no heading to link it by`);
+    return [{
+      path: `/questions/${slug}/`,
+      h1,
+      description: metas.find((m) => /\bname="description"/.test(m))?.match(/\bcontent="([^"]*)"/)?.[1] ?? "",
+      door: html.match(/<meta name="pbs:door" content="(\w+)"/)?.[1],
+      group: lang === "en" ? Object.keys(ENGINE_GROUPS).find((g) => ENGINE_GROUPS[g].includes(slug)) : undefined,
+      modified: html.match(/"dateModified":\s*"(\d{4}-\d\d-\d\d)/)?.[1],
+    }];
+  });
+}
+
+// The index says when its list last changed: a newer engine page moves the date on.
+const indexDate = (list) => list.map((p) => p.modified ?? p.updated).filter(Boolean).sort().at(-1) ?? UPDATED;
+const shownDate = (iso, locale) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
+
 function renderIndex(lang, list) {
   const es = lang === "es";
   const path = es ? "/es/preguntas/" : "/questions/";
@@ -189,7 +218,7 @@ function renderIndex(lang, list) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", url: `${BASE}${path}`, name: title, inLanguage: lang, dateModified: UPDATED, isPartOf: { "@id": `${BASE}/#site` }, publisher: { "@type": "Organization", "@id": `${BASE}/#org`, name: "Peace Be Still", url: `${BASE}/`, logo: `${BASE}/icon-512.png`, sameAs: SAME_AS, parentOrganization: ENTITY.parentOrganization }, breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Peace Be Still", item: `${BASE}${es ? "/es/" : "/"}` }, { "@type": "ListItem", position: 2, name: es ? "Preguntas" : "Questions", item: `${BASE}${path}` }] } })}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", url: `${BASE}${path}`, name: title, inLanguage: lang, dateModified: indexDate(list), isPartOf: { "@id": `${BASE}/#site` }, publisher: { "@type": "Organization", "@id": `${BASE}/#org`, name: "Peace Be Still", url: `${BASE}/`, logo: `${BASE}/icon-512.png`, sameAs: SAME_AS, parentOrganization: ENTITY.parentOrganization }, breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Peace Be Still", item: `${BASE}${es ? "/es/" : "/"}` }, { "@type": "ListItem", position: 2, name: es ? "Preguntas" : "Questions", item: `${BASE}${path}` }] } })}</script>
 </head>
 <body>
 ${headerHtml(lang, null)}
@@ -198,7 +227,7 @@ ${headerHtml(lang, null)}
   <h1>${es ? "Preguntas" : "Questions"}</h1>
   <p class="lead">${es ? "Respuestas claras, con versículos citados palabra por palabra." : "Plain answers, with every verse quoted word for word."}</p>
 ${items}
-  <p class="byline">${es ? "Por Peace Be Still · una app de Spry Labs · Actualizado el 18 nov 2026" : "By Peace Be Still · a Spry Labs app · Updated 18 Nov 2026"}</p>
+  <p class="byline">${es ? `Por Peace Be Still · una app de Spry Labs · Actualizado el ${shownDate(indexDate(list), "es-ES")}` : `By Peace Be Still · a Spry Labs app · Updated ${shownDate(indexDate(list), "en-GB")}`}</p>
 </main>
 ${storeCtaHtml(lang)}
 ${footerHtml(lang)}
@@ -245,8 +274,8 @@ for (const p of DRAFTS) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }
-write("/questions/", fillStores(renderIndex("en", PAGES.filter((p) => p.lang === "en" && p.listed !== false)), "en"));
-write("/es/preguntas/", fillStores(renderIndex("es", PAGES.filter((p) => p.lang === "es" && p.listed !== false)), "es"));
+write("/questions/", fillStores(renderIndex("en", [...PAGES.filter((p) => p.lang === "en" && p.listed !== false), ...enginePages("en")]), "en"));
+write("/es/preguntas/", fillStores(renderIndex("es", [...PAGES.filter((p) => p.lang === "es" && p.listed !== false), ...enginePages("es")]), "es"));
 // The two home pages (two equal doors), from site/content/home.mjs.
 writeFileSync(join(pub, "index.html"), homeHtml("en"));
 writeFileSync(join(pub, "es/index.html"), homeHtml("es"));
