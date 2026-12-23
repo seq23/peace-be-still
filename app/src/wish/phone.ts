@@ -7,11 +7,14 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 import { ensureKeptFolder, excludeKeptFolder, keptFolder, WAYS_FILE, WISH_FILE } from '../ownNight/folder';
 import { safeFile } from '../ownNight/shelf';
+import { createVisit } from './back';
 import { createBook, isWholeBook, type BookStorage } from './book';
 import { createWays, isWholeWays } from './ways';
 
 export const WISH_KEY = 'peace-be-still-wish';
 export const WAYS_KEY = 'peace-be-still-wish-ways';
+/** A wish's id and a day, nothing of hers. */
+export const VISIT_KEY = 'peace-be-still-wish-visit';
 
 const at = (name: string) => new File(keptFolder(), name);
 function kept(key: string, name: string, whole: (text: string | null) => boolean): BookStorage & { remove(): Promise<void> } {
@@ -43,6 +46,18 @@ export const wishWays = createWays(kept(WAYS_KEY, WAYS_FILE, isWholeWays), async
   await wishBook.load();
   return wishBook.state().book?.wish?.id ?? null;
 });
+
+export const wishVisit = createVisit({
+  read: () => AsyncStorage.getItem(VISIT_KEY),
+  write: text => AsyncStorage.setItem(VISIT_KEY, text),
+});
+
+/** Whether she has just come back to this wish after a week or more. `day` is today's practice day. */
+export function useCameBack(wishId: string | undefined, day: string) {
+  const back = useSyncExternalStore(wishVisit.subscribe, wishVisit.state, wishVisit.state);
+  useEffect(() => { if (wishId) void wishVisit.visit(wishId, day); }, [wishId, day]);
+  return !!wishId && back === wishId;
+}
 
 /** Her wish and pages, read when a screen that shows them opens. */
 export function useWishBook() {

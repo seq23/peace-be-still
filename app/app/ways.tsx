@@ -6,14 +6,17 @@ import { BackLink, Body, Card, Chevron, Screen, Title, styles, usePalette } from
 import { fonts } from '../src/theme/tokens';
 import { WishGate } from '../src/wish/gate';
 import { openWay } from '../src/wish/go';
+import { isOn } from '../src/wish/open';
 import { useWishBook, wishWays } from '../src/wish/phone';
 import { useWide, useWishT } from '../src/wish/ui';
 import type { WayId } from '../src/wish/ways';
 
 const VERBS = {
-  write: ['pages', '369', '55x5'],
+  write: ['pages', '369', '55x5', 'thanks'],
   say: ['declaration', 'repeat', 'mirror', 'whisper'],
+  see: ['one'],
   sleep: ['scene'],
+  notice: ['showing', 'letgo'],
 } as const;
 type Verb = keyof typeof VERBS;
 
@@ -39,12 +42,12 @@ function Ways() {
   return <Screen>
     <BackLink onPress={() => (router.canGoBack() ? router.back() : router.replace('/today'))}>{t('common.back')}</BackLink>
     <Title>{t('wish.ways.title')}</Title>
-    {(Object.keys(VERBS) as Verb[]).map(verb => <View key={verb} style={{ gap: 8 }}>
+    {(Object.keys(VERBS) as Verb[]).filter(verb => VERBS[verb].some(isOn)).map(verb => <View key={verb} style={{ gap: 8 }}>
       <Card expanded={open === verb} label={t(`wish.verb.${verb}`)} onPress={() => setOpen(open === verb ? null : verb)} style={{ minHeight: 56, justifyContent: 'center' }}>
         {name(t(`wish.verb.${verb}`))}
         {wide ? <Body size={14}>{t(`wish.verb.${verb}.hint`)}</Body> : null}
       </Card>
-      {open === verb ? VERBS[verb].map(way => <Card key={way} label={t(`wish.way.${way}`)} onPress={() => go(way)} style={[styles.row, { minHeight: 56, marginLeft: 16 }]}>
+      {open === verb ? VERBS[verb].filter(isOn).map(way => <Card key={way} label={t(`wish.way.${way}`)} onPress={() => go(way)} style={[styles.row, { minHeight: 56, marginLeft: 16 }]}>
         <View style={styles.grow}>
           <Text style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{t(`wish.way.${way}`)}</Text>
           {wide ? <Body size={14}>{t(`wish.way.${way}.hint`)}</Body> : null}

@@ -1,18 +1,17 @@
 // The page writer: one page each time it opens, saving itself as she writes, with her earlier pages and her old
 // journal notes below. Everything stays on the phone; no model reads it.
 import { useRouter } from 'expo-router';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, View } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { View } from 'react-native';
 import { daily } from '../src/screens/daily/Daily';
 import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, styles } from '../src/ui';
+import { useAutosave } from '../src/wish/autosave';
 import { newId, PAGE_MAX } from '../src/wish/book';
 import { WishGate } from '../src/wish/gate';
 import { useWishBook, wishBook } from '../src/wish/phone';
 import { AboveKeyboard, Alert, HerLine, NeedPerson, Unreadable, useWishT, WritingBox } from '../src/wish/ui';
 
 const PROMPTS = ['wish.prompt.where', 'wish.prompt.who', 'wish.prompt.ordinary'] as const;
-/** A keystroke is on the phone within this long. */
-export const SAVE_EVERY_MS = 400;
 
 export default function PagesRoute() {
   return <WishGate><Writer /></WishGate>;
@@ -26,38 +25,15 @@ function Writer() {
   const [id] = useState(() => newId());
   const [text, setText] = useState('');
   const [prompt, setPrompt] = useState(0);
-  const [saved, setSaved] = useState<string | null>(null);
-  const [notSaved, setNotSaved] = useState(false);
   const [deleteFailed, setDeleteFailed] = useState(false);
   const [confirming, setConfirming] = useState<string | null>(null);
   const [typing, setTyping] = useState(false);
-  const latest = useRef({ text: '', prompt: 0 });
-  const onPhone = useRef('');
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const warned = useRef(false);
-
-  /** Puts the page on the phone now. False: it is not there. */
-  const flush = useCallback(async () => {
-    if (timer.current) { clearTimeout(timer.current); timer.current = null; }
-    const page = latest.current;
-    if (!page.text.trim() || page.text === onPhone.current) return true;
-    const ok = await wishBook.savePage({ id, ...page });
-    if (ok) { onPhone.current = page.text; setSaved(page.text); }
-    setNotSaved(!ok);
-    return ok;
-  }, [id]);
-
-  // Saved again when she leaves this screen or the app, however she does it.
-  useEffect(() => {
-    const away = AppState.addEventListener('change', state => { if (state !== 'active') void flush(); });
-    return () => { away.remove(); void flush(); };
-  }, [flush]);
+  const { change, flush, saved, notSaved } = useAutosave(words => wishBook.savePage({ id, prompt, text: words }));
 
   function write(words: string) {
     setText(words);
-    latest.current = { ...latest.current, text: words };
-    // Not restarted by the next key, so steady typing is saved too.
-    timer.current ??= setTimeout(() => { timer.current = null; void flush(); }, SAVE_EVERY_MS);
+    change(words);
   }
   const close = () => (router.canGoBack() ? router.back() : router.replace('/today'));
   async function done() {
@@ -82,7 +58,7 @@ function Writer() {
       {book?.wish ? <HerLine text={book.wish.text} typing={typing} /> : null}
       {failed ? <Unreadable retry={() => void retry()} /> : null}
       <Body muted={false}>{t(PROMPTS[prompt])}</Body>
-      <TextLink onPress={() => { const next = (prompt + 1) % PROMPTS.length; setPrompt(next); latest.current = { ...latest.current, prompt: next }; }}>{t('wish.pages.another')}</TextLink>
+      <TextLink onPress={() => setPrompt((prompt + 1) % PROMPTS.length)}>{t('wish.pages.another')}</TextLink>
       <WritingBox height={220} accessibilityLabel={t(PROMPTS[prompt])} maxLength={PAGE_MAX} value={text}
         onChangeText={write} onFocus={() => setTyping(true)} onBlur={() => { setTyping(false); void flush(); }} />
       {notSaved ? <View style={{ gap: 4 }}>

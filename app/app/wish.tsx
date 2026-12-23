@@ -51,7 +51,8 @@ function WishScreens({ mode }: { mode: Mode }) {
   </Screen>;
   if (!book) return <Screen>{null}</Screen>;
   // One wish at a time: asking again never writes over the one she has.
-  if (mode === 'edit' ? !book.wish : !savedHere.current && book.wish) return <Redirect href="/today" />;
+  // A wish that arrived makes room for the next one.
+  if (mode === 'edit' ? !book.wish : !savedHere.current && book.wish && !book.wish.arrivedAt) return <Redirect href="/today" />;
 
   const starter = (key: 'have' | 'am' | 'love' | 'thanks' | 'learning' | 'allowed' | 'ready') => t(`wish.now.${key}`);
   const starters = (['have', 'am', 'love', 'thanks', 'learning', 'allowed', 'ready'] as const).map(starter);

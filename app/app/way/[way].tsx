@@ -1,5 +1,6 @@
-// The counted ways: 3-6-9, 55x5, repeat it, in the mirror, whisper it. Paper counts the same as typing, the line
-// being typed is kept as she types, and nothing ever restarts because of a missed day. No model reads anything here.
+// One screen a way. The counted ways are here (3-6-9, 55x5, repeat it, in the mirror, whisper it): paper counts the
+// same as typing, the line being typed is kept as she types, and nothing ever restarts because of a missed day. The
+// rest are in src/wish/notice. No model reads anything here.
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Text, View } from 'react-native';
@@ -9,6 +10,8 @@ import { TIMES_369 } from '../../src/reminders/reminder';
 import { fonts } from '../../src/theme/tokens';
 import { BackLink, Body, Card, PillButton, Screen, SwitchRow, TextLink, Title, styles, usePalette } from '../../src/ui';
 import { WishGate } from '../../src/wish/gate';
+import { LetGo, OneThing, Showing, Thanks } from '../../src/wish/notice';
+import { isOn } from '../../src/wish/open';
 import { useWishBook, useWishWays, wishWays } from '../../src/wish/phone';
 import { AboveKeyboard, Alert, Grid, HerLine, NeedPerson, Unreadable, useWishT, WritingBox } from '../../src/wish/ui';
 import {
@@ -16,7 +19,7 @@ import {
   todayOf, type Ways,
 } from '../../src/wish/ways';
 
-const SCREENS = ['369', '55x5', 'repeat', 'mirror', 'whisper'] as const;
+const SCREENS = ['369', '55x5', 'repeat', 'mirror', 'whisper', 'thanks', 'one', 'showing', 'letgo'] as const;
 type Way = (typeof SCREENS)[number];
 /** The line she is typing is on the phone within this long. */
 const DRAFT_EVERY_MS = 400;
@@ -24,7 +27,7 @@ const today = () => practiceDay(clock.now());
 
 export default function WayRoute() {
   const { way } = useLocalSearchParams<{ way?: string }>();
-  if (!SCREENS.includes(way as Way)) return <Redirect href="/today" />;
+  if (!SCREENS.includes(way as Way) || !isOn(way as Way)) return <Redirect href="/today" />;
   return <WishGate><WayScreen way={way as Way} /></WishGate>;
 }
 
@@ -42,8 +45,12 @@ function WayScreen({ way }: { way: Way }) {
     return () => back.remove();
   }, []);
 
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/today'));
   let body: React.ReactNode = null;
   if (failed) body = <Unreadable retry={() => void retry()} />;
+  // These two need no wish: a thank you stands alone, and what she noticed stays after a wish is let go.
+  else if (way === 'thanks') body = <Thanks onTyping={setTyping} onDone={close} />;
+  else if (way === 'showing') body = book ? <Showing book={book} onTyping={setTyping} /> : null;
   else if (book && !wish) body = <View style={{ gap: 6 }}>
     <Body muted={false}>{t('wish.ways.needsWish')}</Body>
     {/* The question is never put to her in the small hours. */}
@@ -52,12 +59,13 @@ function WayScreen({ way }: { way: Way }) {
   else if (wish && counts.failed) body = <Damaged retry={() => void counts.retry()} />;
   else if (wish && counts.ways) {
     const props = { wishId: wish.id, ways: counts.ways, onTyping: setTyping };
-    body = way === '369' ? <ThreeSixNine {...props} /> : way === '55x5' ? <FiftyFive {...props} /> : <Say {...props} way={way} />;
+    body = way === '369' ? <ThreeSixNine {...props} /> : way === '55x5' ? <FiftyFive {...props} />
+      : way === 'one' ? <OneThing {...props} /> : way === 'letgo' ? <LetGo {...props} book={book!} /> : <Say {...props} way={way} />;
   }
 
   return <AboveKeyboard>
     <Screen>
-      <BackLink onPress={() => (router.canGoBack() ? router.back() : router.replace('/today'))}>{t('common.back')}</BackLink>
+      <BackLink onPress={close}>{t('common.back')}</BackLink>
       <Title>{t(`wish.${way}.title`)}</Title>
       <Body>{t(`wish.${way}.body`)}</Body>
       {wish ? <HerLine text={wish.text} typing={typing} /> : null}

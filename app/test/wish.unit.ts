@@ -224,14 +224,15 @@ test('a starter swaps the opening words and keeps hers; a starter alone is not a
 test('a language no native reader has passed is not offered the wish, and one she saved is never hidden', () => {
   release.privacyWordsPublic = true;
   const on = (language: 'en' | 'es' | 'ko' | 'zh-Hans' | 'zh-Hant') => ({ ...initial, door: 'mindset' as const, language });
-  const nothing = { book: { wish: null, pages: [] }, failed: false };
-  const wished = { book: { wish: { id: 'w', text: 'A porch', at: 1 }, pages: [] }, failed: false };
-  const written = { book: { wish: null, pages: [{ id: 'a', wishId: null, prompt: 0, text: 'warm keys', at: 1, savedAt: 1 }] }, failed: false };
+  const nothing = { book: { wish: null, pages: [], seen: [], monthly: null }, failed: false };
+  const wished = { book: { wish: { id: 'w', text: 'A porch', at: 1 }, pages: [], seen: [], monthly: null }, failed: false };
+  const written = { book: { wish: null, pages: [{ id: 'a', wishId: null, prompt: 0, text: 'warm keys', at: 1, savedAt: 1 }], seen: [], monthly: null }, failed: false };
   for (const language of ['es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
     assert.equal(wishOffered(on(language)), false, language);
     assert.equal(wishShown(on(language), nothing), false, language);
     assert.equal(wishShown(on(language), wished), true, language);
     assert.equal(wishShown(on(language), written), true, language);
+    assert.equal(wishShown(on(language), { book: { wish: null, pages: [], seen: [{ id: 's', wishId: null, text: 'TEST', at: 1 }], monthly: null }, failed: false }), true, language);
     assert.equal(wishShown(on(language), { book: null, failed: false }), null, 'not read yet is not "nothing saved"');
     assert.equal(wishShown(on(language), { book: null, failed: true }), true, 'unreadable is never taken for empty');
     assert.equal(wishLanguage(language), 'en', 'what shows is all one language');
@@ -248,7 +249,7 @@ test('My wish ships only once the privacy words cover it: until then nobody is o
   const english = { ...initial, door: 'mindset' as const, language: 'en' as const };
   release.privacyWordsPublic = false;
   assert.equal(wishOffered(english), false);
-  assert.equal(wishShown(english, { book: { wish: null, pages: [] }, failed: false }), false);
-  assert.equal(wishShown(english, { book: { wish: { id: 'w', text: 'TEST', at: 1 }, pages: [] }, failed: false }), true);
+  assert.equal(wishShown(english, { book: { wish: null, pages: [], seen: [], monthly: null }, failed: false }), false);
+  assert.equal(wishShown(english, { book: { wish: { id: 'w', text: 'TEST', at: 1 }, pages: [], seen: [], monthly: null }, failed: false }), true);
   release.privacyWordsPublic = shipped;
 });
