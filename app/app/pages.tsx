@@ -9,6 +9,7 @@ import { daily } from '../src/screens/daily/Daily';
 import { useSettings, useT } from '../src/settings';
 import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, styles } from '../src/ui';
 import { newId, PAGE_MAX } from '../src/wish/book';
+import { wishOpen } from '../src/wish/open';
 import { useWishBook, wishBook } from '../src/wish/phone';
 import { AboveKeyboard, Alert, HerLine, NeedPerson, Unreadable, WritingBox } from '../src/wish/ui';
 
@@ -21,7 +22,7 @@ export default function PagesRoute() {
   const canUse = useCanUse();
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
   // Writing belongs to the journal feature, as "Your scene" did.
-  if (settings.door !== 'mindset' || !canUse('journal')) return <Redirect href="/today" />;
+  if (settings.door !== 'mindset' || !wishOpen(settings) || !canUse('journal')) return <Redirect href="/today" />;
   return <Writer />;
 }
 

@@ -3,6 +3,8 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { asksForWish } from '../src/wish/ask';
+import { wishOpen } from '../src/wish/open';
+import { initial } from '../src/model';
 import { PAGE_MAX, WISH_MAX, createBook, isWholeBook } from '../src/wish/book';
 import { safeFile } from '../src/ownNight/shelf';
 import { isBareStarter, withStarter } from '../src/wish/words';
@@ -202,4 +204,9 @@ test('a starter swaps the opening words and keeps hers; a starter alone is not a
   const first = han[0].replace(/…$/, '');
   assert.equal(withStarter('蓝色的门', han[0], han), `${first}蓝色的门`);
   assert.equal(isBareStarter(first, han), true);
+});
+
+test('a language whose copy no native reader has passed gets no wish: Spanish, by her setting', () => {
+  assert.equal(wishOpen({ ...initial, door: 'mindset', language: 'es' }), false);
+  for (const language of ['en', 'ko', 'zh-Hans', 'zh-Hant'] as const) assert.equal(wishOpen({ ...initial, door: 'mindset', language }), true, language);
 });

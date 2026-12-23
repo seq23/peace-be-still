@@ -25,6 +25,7 @@ import { PaidCard } from '../../src/purchases/PaidOffer';
 import { MOMENTS } from '../../src/moments';
 import { momentKey } from '../../src/screens/moments/Moment';
 import { ShortsRow } from '../../src/shorts/ShortsRow';
+import { wishOpen } from '../../src/wish/open';
 import { TodayWish } from '../../src/wish/TodayWish';
 
 
@@ -80,7 +81,8 @@ export default function Today() {
         <TextLink onPress={() => open('story')}>{t('daily.openStory')}</TextLink>
       </>)}
       {faith && canUse(pages.story.feature) && <ShortsRow todayStoryId={story?.id} />}
-      {!faith && canUse(pages.journal.feature) && <TodayWish now={now} />}
+      {!faith && canUse(pages.journal.feature) && (wishOpen(settings) ? <TodayWish now={now} />
+        : item(t('today.scene.label'), t('today.scene.text'), <TextLink onPress={() => open('journal')}>{t('daily.title.journal')}</TextLink>))}
       {settings.journey === 'living-in-the-end' && <OwnNightEntry />}
       <Card style={{ paddingVertical: 12 }}>
         <View style={styles.row}>

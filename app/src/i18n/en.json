@@ -66,6 +66,8 @@
   "today.declaration.label": "Today's declaration",
   "today.declaration.mindset": "I can begin again today.",
   "today.story.label": "Today's story",
+  "today.scene.label": "Your scene",
+  "today.scene.text": "Write it as if it is true now.",
   "today.tonight": "Tonight: %{name}",
   "today.tonight.faith": "Whispered scripture. Your first night is free.",
   "today.tonight.mindset": "A whispered scene to rest in.",

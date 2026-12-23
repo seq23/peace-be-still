@@ -8,6 +8,7 @@ import { useSettings, useT } from '../src/settings';
 import { BackLink, Body, Card, PillButton, Screen, TextLink, Title } from '../src/ui';
 import { wishAsk } from '../src/wish/ask';
 import { cut, WISH_MAX } from '../src/wish/book';
+import { wishOpen } from '../src/wish/open';
 import { useWishBook, wishBook } from '../src/wish/phone';
 import { AboveKeyboard, Alert, Grid, HerLine, NeedPerson, Unreadable, useWide, WritingBox } from '../src/wish/ui';
 import { isBareStarter, withStarter } from '../src/wish/words';
@@ -21,7 +22,7 @@ export default function WishRoute() {
   // The question follows the journey choice once; arriving here is that once.
   useEffect(() => { wishAsk.pending = false; }, []);
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
-  if (settings.door !== 'mindset') return <Redirect href="/today" />;
+  if (settings.door !== 'mindset' || !wishOpen(settings)) return <Redirect href="/today" />;
   return <WishScreens mode={mode === 'add' || mode === 'edit' ? mode : 'first'} />;
 }
 
