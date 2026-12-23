@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { canUse } from '../src/gates';
 import { OWN_NIGHT_MINUTES, RECORDING_MAX_SECONDS, SAVED_NIGHTS_MAX, SCENE_MESSAGE_COST } from '../src/ownNight/limits';
-import { BED_FADE_S, BED_VOLUME, GAP_END_S, GAP_START_S, LEAD_IN_S, VOICE_END, VOICE_FAILS_MAX, VOICE_START, bedVolumeAt, createNight, spokenSeconds, voiceVolumeAt } from '../src/ownNight/night';
+import { BED_FADE_S, BED_VOLUME, BED_WAIT_TICKS, GAP_END_S, GAP_START_S, LEAD_IN_S, VOICE_END, VOICE_FAILS_MAX, VOICE_START, bedVolumeAt, createNight, spokenSeconds, voiceVolumeAt } from '../src/ownNight/night';
 import { createSavedNights, parseNights, SAVED_NIGHTS_KEY, type SavedNight } from '../src/ownNight/saved';
 
 function fakeNight(sayS = 10, failing = false) {
@@ -18,10 +18,16 @@ function fakeNight(sayS = 10, failing = false) {
   const said: Array<{ at: number; volume: number }> = [];
   let finished = 0;
   let pending: (() => void) | null = null;
+  // The bed sounds once started; a test drops it as the phone does for a call or pulled-out headphones.
+  const sound = { on: false, resumes: true, changed: undefined as (() => void) | undefined };
   const night = createNight({
     now: () => clock, sayS,
     every: fn => { tick = fn; return () => { tick = null; }; },
-    bed: { start: v => { events.push('bed:start'); bed.push(v); }, setVolume: v => bed.push(v), stop: () => events.push('bed:stop') },
+    bed: {
+      start: (v, changed) => { events.push('bed:start'); bed.push(v); sound.on = true; sound.changed = changed; },
+      playing: () => sound.on, resume: () => { events.push('bed:resume'); if (sound.resumes) sound.on = true; },
+      setVolume: v => bed.push(v), stop: () => { events.push('bed:stop'); sound.on = false; },
+    },
     voice: {
       say: volume => { said.push({ at: clock, volume }); return failing ? Promise.reject(new Error('no voice')) : new Promise<void>(resolve => { pending = resolve; }); },
       stop: () => events.push('voice:stop'),
@@ -37,7 +43,7 @@ function fakeNight(sayS = 10, failing = false) {
       await Promise.resolve();
     }
   }
-  return { night, run, bed, said, events, get finished() { return finished; }, get ticking() { return tick !== null; }, setClock: (ms: number) => { clock += ms; }, start: () => clock };
+  return { night, run, bed, said, events, sound, get finished() { return finished; }, get ticking() { return tick !== null; }, setClock: (ms: number) => { clock += ms; }, start: () => clock };
 }
 
 test('a 20-minute night: bed from the start, the moment after the lead-in, quieter each time, gaps growing, ends on time', async () => {
@@ -128,11 +134,11 @@ test('saved nights: up to SAVED_NIGHTS_MAX; the next new one is refused (never p
   for (let i = 0; i < SAVED_NIGHTS_MAX; i++) assert.equal((await s.save(night(i))).ok, true, `night ${i}`);
   const over = await s.save(night(99));
   assert.deepEqual(over, { ok: false, reason: 'full' });
-  assert.equal((await s.list()).length, SAVED_NIGHTS_MAX);
+  assert.equal((await s.list())!.length, SAVED_NIGHTS_MAX);
   const edit = await s.save(night(3, { scene: 'I am home and it is done. The lamp is warm.' }));
   assert.equal(edit.ok, true);
-  assert.equal((await s.list()).find(n => n.id === 'n3')?.scene, 'I am home and it is done. The lamp is warm.');
-  assert.equal((await s.list()).length, SAVED_NIGHTS_MAX);
+  assert.equal((await s.list())!.find(n => n.id === 'n3')?.scene, 'I am home and it is done. The lamp is warm.');
+  assert.equal((await s.list())!.length, SAVED_NIGHTS_MAX);
 });
 
 test('deleting a night deletes its recording file first; a file that will not delete keeps the night listed', async () => {
@@ -140,12 +146,12 @@ test('deleting a night deletes its recording file first; a file that will not de
   await ok.s.save(night(1, { voice: 'mine', recording: 'file:///docs/own-nights/n1.m4a', recordingSeconds: 9 }));
   const done = await ok.s.remove('n1');
   assert.equal(done.ok, true);
-  assert.deepEqual(ok.removed, ['file:///docs/own-nights/n1.m4a']);
+  assert.deepEqual(ok.removed, ['n1.m4a']);
   assert.deepEqual(await ok.s.list(), []);
   const stuck = shelf(true);
   await stuck.s.save(night(2, { voice: 'mine', recording: 'file:///docs/own-nights/n2.m4a', recordingSeconds: 9 }));
   assert.deepEqual(await stuck.s.remove('n2'), { ok: false, reason: 'failed' });
-  assert.equal((await stuck.s.list()).length, 1);
+  assert.equal((await stuck.s.list())!.length, 1);
 });
 
 test('an edit that replaces the recording deletes the old file; switching to the phone voice deletes it too', async () => {
@@ -164,7 +170,7 @@ test('nothing invalid is saved or read back: my voice needs a recording, sizes a
   assert.deepEqual(await s.save(night(1, { scene: '   ' })), { ok: false, reason: 'invalid' });
   assert.deepEqual(await s.save(night(1, { minutes: 30 as never })), { ok: false, reason: 'invalid' });
   data.set(SAVED_NIGHTS_KEY, JSON.stringify([night(1), { id: 'x' }, 'junk', night(2, { lang: 'fr' as never })]));
-  assert.deepEqual((await s.list()).map(n => n.id), ['n1']);
+  assert.deepEqual((await s.list())!.map(n => n.id), ['n1']);
   assert.deepEqual(parseNights('not json'), []);
 });
 
@@ -279,4 +285,114 @@ test('the own-night consent names every service the Worker sends a wish to, from
     for (const h of hosts) assert.ok(body.includes(HOSTS[h]), `${lang} consent does not name ${HOSTS[h]} (PAID_HOSTS)`);
     for (const [id, name] of Object.entries(HOSTS)) if (!hosts.includes(id)) assert.ok(!body.includes(name), `${lang} consent names ${name}, which PAID_HOSTS no longer allows`);
   }
+});
+
+// ---- The recorder repair (22 Dec 2026): paused nights, recordings that survive an update, nothing lost on a bad read.
+
+test('a call or pulled-out headphones pauses the night: the voice stops, nothing is said, and the paused time is not spent', async () => {
+  const f = fakeNight(10);
+  f.night.start(20);
+  const endsAt = f.night.getState().endsAt!;
+  await f.run(LEAD_IN_S + 1);
+  assert.equal(f.said.length, 1);
+  f.sound.on = false;
+  f.sound.changed!(); // at once, not at the next second
+  assert.equal(f.night.getState().paused, true);
+  assert.equal(f.night.getState().endsAt, null);
+  assert.equal(f.events.at(-1), 'voice:stop');
+  await f.run(600);
+  assert.equal(f.said.length, 1, 'nothing is said while paused');
+  f.sound.on = true;
+  await f.run(1);
+  assert.equal(f.night.getState().paused, false);
+  assert.ok(f.night.getState().endsAt! >= endsAt + 599_000, 'the ten paused minutes are given back');
+  await f.run(LEAD_IN_S + 2);
+  assert.equal(f.said.length, 2, 'she hears it again after a short quiet');
+});
+
+test('a bed that never sounds says nothing and shows paused; her tap tries again, and pauses again if it still cannot', async () => {
+  const f = fakeNight(10);
+  f.sound.resumes = false;
+  f.night.start(20);
+  f.sound.on = false;
+  await f.run(BED_WAIT_TICKS + LEAD_IN_S + 5);
+  assert.equal(f.said.length, 0, 'her voice never plays without the bed');
+  assert.equal(f.night.getState().paused, true);
+  f.night.resume();
+  assert.equal(f.events.at(-1), 'bed:resume');
+  assert.equal(f.night.getState().paused, false);
+  await f.run(BED_WAIT_TICKS + 1);
+  assert.equal(f.night.getState().paused, true);
+  f.sound.resumes = true;
+  f.night.resume();
+  await f.run(LEAD_IN_S + 2);
+  assert.equal(f.said.length, 1);
+  f.night.stop();
+  assert.equal(f.night.getState().paused, false);
+});
+
+test('a night whose end passed while the phone slept is over, even if the bed was stopped meanwhile', async () => {
+  const f = fakeNight(10);
+  f.night.start(20);
+  await f.run(3);
+  f.sound.on = false;
+  f.setClock(30 * 60_000);
+  f.night.foreground();
+  assert.equal(f.night.getState().playing, false);
+  assert.equal(f.night.getState().finished, true);
+});
+
+const OLD_PATH = 'file:///var/mobile/Containers/Data/Application/OLD-CONTAINER/Documents/own-nights/n1-1700.m4a';
+function rows(raw: string | null, names: string[] = [], failRead = false) {
+  const data = new Map<string, string>(raw === null ? [] : [[SAVED_NIGHTS_KEY, raw]]);
+  const removed: string[] = [];
+  const s = createSavedNights({ getItem: async k => { if (failRead) throw new Error('disk'); return data.get(k) ?? null; }, setItem: async (k, v) => { data.set(k, v); } },
+    async ref => { removed.push(ref); }, () => names);
+  return { s, data, removed, stored: () => data.get(SAVED_NIGHTS_KEY) };
+}
+
+test('a recording saved with its full path reads as its file name, every time, with nothing rewritten or deleted', async () => {
+  const raw = JSON.stringify([night(1, { voice: 'mine', recording: OLD_PATH, recordingSeconds: 30 })]);
+  const f = rows(raw);
+  assert.equal((await f.s.list())![0].recording, 'n1-1700.m4a');
+  assert.equal((await f.s.list())![0].recording, 'n1-1700.m4a');
+  assert.equal(f.stored(), raw, 'reading writes nothing');
+  assert.deepEqual(f.removed, []);
+  // The next save stores the name only; an edit that keeps the recording does not delete it.
+  await f.s.save(night(1, { voice: 'mine', recording: 'n1-1700.m4a', recordingSeconds: 30, scene: 'I am home. The lamp is warm.' }));
+  assert.ok(!f.stored()!.includes('file:'), f.stored());
+  await f.s.save(night(1, { voice: 'mine', recording: OLD_PATH, recordingSeconds: 30 }));
+  assert.ok(!f.stored()!.includes('file:'), 'a full path handed in is never stored');
+  assert.deepEqual(f.removed, []);
+});
+
+test('a list that cannot be read is unknown, never empty: nothing is saved over it, deleted or swept', async () => {
+  for (const [name, f] of [['not JSON', rows('{half', ['n1-1.m4a'])], ['empty text', rows('', ['n1-1.m4a'])], ['not a list', rows('{}', ['n1-1.m4a'])], ['read fails', rows('[]', ['n1-1.m4a'], true)]] as const) {
+    const before = f.stored();
+    assert.equal(await f.s.list(), null, name);
+    assert.deepEqual(await f.s.save(night(2)), { ok: false, reason: 'failed' }, name);
+    assert.deepEqual(await f.s.remove('n1'), { ok: false, reason: 'failed' }, name);
+    await f.s.sweep();
+    assert.equal(f.stored(), before, name);
+    assert.deepEqual(f.removed, [], name);
+  }
+});
+
+test('a row this version cannot read is written back untouched, and its recording is not swept', async () => {
+  const odd = { id: 'z', scene: 'x', minutes: 999, recording: 'z-1.m4a' };
+  const f = rows(JSON.stringify([night(1), odd]), ['z-1.m4a']);
+  await f.s.save(night(2));
+  await f.s.remove('n1');
+  await f.s.sweep();
+  assert.deepEqual(JSON.parse(f.stored()!).at(-1), odd);
+  assert.deepEqual(f.removed, []);
+});
+
+test('the sweep removes only files no row names, and nothing when there is no list at all', async () => {
+  const f = rows(JSON.stringify([night(1, { voice: 'mine', recording: OLD_PATH })]), ['n1-1700.m4a', 'gone-5.m4a']);
+  await f.s.sweep();
+  assert.deepEqual(f.removed, ['gone-5.m4a']);
+  const none = rows(null, ['n1-1700.m4a']);
+  await none.s.sweep();
+  assert.deepEqual(none.removed, []);
 });

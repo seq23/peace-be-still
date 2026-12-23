@@ -10,7 +10,7 @@ import { prepareAudioSession } from '../player/adapters';
 import { isOwnNightPreview } from './api';
 import { RECORDING_MAX_SECONDS } from './limits';
 import type { BedOutput, VoiceOutput } from './night';
-import { createSavedNights, type RemoveFile } from './saved';
+import { createSavedNights, recordingRef, type RemoveFile } from './saved';
 import { createShelf } from './shelf';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -22,24 +22,32 @@ const speechLanguage = (lang: 'en' | 'es') => (lang === 'es' ? 'es-MX' : 'en-US'
 
 export function bedOutput(title: string): BedOutput {
   let player: AudioPlayer | null = null;
+  let listening: { remove(): void } | null = null;
+  const stop = () => {
+    listening?.remove();
+    listening = null;
+    if (!player) return;
+    player.pause();
+    player.clearLockScreenControls();
+    player.remove();
+    player = null;
+  };
   return {
-    start(volume) {
-      player?.remove();
+    start(volume, changed) {
+      stop();
       player = createAudioPlayer(BED);
       player.loop = true;
       player.volume = volume;
       // The night shows on the lock screen like any session; it has no seek (it is a timed night, not a file).
       player.setActiveForLockScreen(true, { title, artist: 'Peace Be Still' }, { showSeekBackward: false, showSeekForward: false, isLiveStream: true });
+      // A call, or headphones pulled out, pauses the player on the phone's side; this is how the night hears of it.
+      listening = player.addListener('playbackStatusUpdate', () => changed?.());
       player.play();
     },
+    playing: () => !!player?.playing,
+    resume: () => { player?.play(); },
     setVolume(volume) { if (player) player.volume = Math.max(0, Math.min(1, volume)); },
-    stop() {
-      if (!player) return;
-      player.pause();
-      player.clearLockScreenControls();
-      player.remove();
-      player = null;
-    },
+    stop,
   };
 }
 
@@ -64,24 +72,31 @@ export function phoneVoice(scene: string, lang: 'en' | 'es'): VoiceOutput {
   };
 }
 
-/** Her recording, once per saying; a file that will not play (or never ends) is a failed saying, never a hang. */
-export function recordingVoice(uri: string): VoiceOutput {
+/** Her recording, once per saying; a file that is missing, will not play or never ends is a failed saying, never a hang. */
+export function recordingVoice(ref: string): VoiceOutput {
   let player: AudioPlayer | null = null;
+  let settle: (() => void) | null = null;
   const release = () => { player?.pause(); player?.remove(); player = null; };
+  /** Stopping ends the saying too, so nothing waits on a player that is gone. */
+  const stop = () => { settle?.(); release(); };
   return {
     say: volume => new Promise<void>((resolve, reject) => {
-      release();
-      const current = createAudioPlayer({ uri });
+      stop();
+      if (!recordingExists(ref)) { reject(new Error('RECORDING_MISSING')); return; }
+      const current = createAudioPlayer({ uri: recordingUri(ref) });
       player = current;
       current.volume = volume;
-      const timer = setTimeout(() => { sub.remove(); reject(new Error('RECORDING_TIMEOUT')); }, (RECORDING_MAX_SECONDS + 15) * 1000);
-      const sub = current.addListener('playbackStatusUpdate', status => {
-        if (!status.didJustFinish) return;
-        clearTimeout(timer); sub.remove(); resolve();
-      });
-      try { current.play(); } catch (error) { clearTimeout(timer); sub.remove(); reject(error); }
+      let sub: { remove(): void } | null = null;
+      const done = (error?: unknown) => {
+        clearTimeout(timer); sub?.remove(); settle = null;
+        if (error) reject(error); else resolve();
+      };
+      const timer = setTimeout(() => done(new Error('RECORDING_TIMEOUT')), (RECORDING_MAX_SECONDS + 15) * 1000);
+      sub = current.addListener('playbackStatusUpdate', status => { if (status.didJustFinish) done(); });
+      settle = () => done();
+      try { current.play(); } catch (error) { done(error); }
     }),
-    stop: release,
+    stop,
   };
 }
 
@@ -112,22 +127,46 @@ const shelf = createShelf({
   read(name) { const file = new File(folder(), name); return file.exists ? file.textSync() : null; },
   write(name, text) { new File(folder(), name).writeSync(text); },
 });
-/** Moves a finished recording from the recorder's cache into the app's own-nights folder, named for its night. */
+/** Recordings made since the app opened: one still in the editor is on no row yet, and is never swept. */
+const madeNow = new Set<string>();
+/**
+ * Moves a finished recording from the recorder's cache into the app's own-nights folder, named for its night,
+ * and returns that name. The name is all that is saved: the folder's full path changes with app updates.
+ */
 export function keepRecording(from: string, nightId: string): string {
   shelf.ready();
-  const dir = folder();
-  const target = new File(dir, `${nightId}-${Date.now()}.m4a`);
-  new File(from).move(target);
-  return target.uri;
+  const name = `${nightId}-${Date.now()}.m4a`;
+  const target = new File(folder(), name);
+  new File(from).moveSync(target);
+  if (!target.exists) throw new Error('RECORDING_NOT_KEPT');
+  madeNow.add(name);
+  return name;
 }
 
-/** Deletes a recording file on this phone. Only files in the app's own own-nights folder are ever touched. */
-export const removeRecording: RemoveFile = async uri => {
-  if (!uri.startsWith('file:')) return; // the preview's TEST recording is a web address: nothing on the phone
-  if (!uri.includes('/own-nights/')) throw new Error('NOT_OUR_FILE');
-  const file = new File(uri);
+/** The preview's TEST recording is a web address: nothing on the phone. */
+const onWeb = (ref: string) => /^https?:/.test(ref);
+/** Where a saved recording is now. Only a file in the app's own own-nights folder is ever opened or deleted. */
+export function recordingUri(ref: string): string {
+  if (onWeb(ref)) return ref;
+  const name = recordingRef(ref);
+  if (name.includes('/') || !name.endsWith('.m4a')) throw new Error('NOT_OUR_FILE');
+  return new File(folder(), name).uri;
+}
+/** False also when the phone cannot say: nothing is played that was not seen. */
+export function recordingExists(ref: string): boolean {
+  try { return onWeb(ref) || new File(recordingUri(ref)).exists; } catch { return false; }
+}
+/** Deletes a recording file on this phone. */
+export const removeRecording: RemoveFile = async ref => {
+  if (onWeb(ref)) return;
+  const file = new File(recordingUri(ref));
   if (file.exists) file.delete();
 };
+/** The recording files an interrupted delete or an unsaved editor may have left behind. */
+function listRecordings(): string[] {
+  if (!canRecord() || !folder().exists) return [];
+  return folder().list().filter(entry => entry instanceof File && entry.name.endsWith('.m4a') && !madeNow.has(entry.name)).map(entry => entry.name);
+}
 
 /** Recording needs the session to allow the microphone; afterwards playback goes back to the speaker. */
 export const recordingSession = (on: boolean) => on
@@ -139,4 +178,4 @@ const nightStorage = () => (Platform.OS === 'web' ? AsyncStorage : shelf.storage
 export const savedNights = createSavedNights({
   getItem: key => nightStorage().getItem(key),
   setItem: (key, value) => nightStorage().setItem(key, value),
-}, removeRecording);
+}, removeRecording, listRecordings);

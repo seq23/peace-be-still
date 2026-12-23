@@ -12,7 +12,7 @@ const host = names => names.map(name => `exports[${JSON.stringify(name)}] = ${JS
 const MOCKS = {
   'react-native': `${host(['ActivityIndicator', 'FlatList', 'Image', 'Modal', 'Pressable', 'ScrollView', 'Switch', 'Text', 'TextInput', 'View'])}
     exports.StyleSheet = { create: x => x };
-    exports.AppState = { currentState: 'active', addEventListener: () => ({ remove() {} }) };
+    exports.AppState = { currentState: 'active', addEventListener: (type, fn) => { const all = (globalThis.__pbsAppState ??= new Set()); all.add(fn); return { remove() { all.delete(fn); } }; } };
     exports.Linking = { openURL: async url => globalThis.__pbsOpenURL?.(url), openSettings: async () => globalThis.__pbsOpenURL?.('app-settings:') };
     exports.Platform = { get OS() { return globalThis.__pbsPlatform ?? 'web'; }, select: o => o.web ?? o.default };
     exports.useColorScheme = () => globalThis.__pbsScheme || 'light';
@@ -36,15 +36,18 @@ const MOCKS = {
   'expo-file-system': `const files = () => (globalThis.__pbsFiles ??= new Map());
     const dirs = () => (globalThis.__pbsDirs ??= new Set());
     const at = (a, b) => (b === undefined ? (typeof a === 'string' ? a : a.uri) : (typeof a === 'string' ? a : a.uri) + '/' + b);
-    class Directory { constructor(a, b) { this.uri = at(a, b); } get exists() { return dirs().has(this.uri); } create() { dirs().add(this.uri); } }
+    class Directory { constructor(a, b) { this.uri = at(a, b); } get exists() { return dirs().has(this.uri); } create() { dirs().add(this.uri); }
+      list() { return [...files().keys()].filter(k => k.startsWith(this.uri + '/') && !k.slice(this.uri.length + 1).includes('/')).map(k => new File(k)); } }
     class File {
       constructor(a, b) { this.uri = at(a, b); }
+      get name() { return this.uri.slice(this.uri.lastIndexOf('/') + 1); }
       get exists() { return files().has(this.uri); }
       textSync() { if (!files().has(this.uri)) throw new Error('no file'); return files().get(this.uri); }
       writeSync(text) { files().set(this.uri, String(text)); }
       write(text) { files().set(this.uri, String(text)); }
       delete() { files().delete(this.uri); }
-      move(target) { files().set(target.uri, files().get(this.uri) ?? ''); files().delete(this.uri); this.uri = target.uri; }
+      moveSync(target) { files().set(target.uri, files().get(this.uri) ?? ''); files().delete(this.uri); this.uri = target.uri; }
+      async move(target) { await null; this.moveSync(target); }
     }
     exports.Paths = { document: { uri: 'file:///doc' }, cache: { uri: 'file:///cache' } };
     exports.Directory = Directory; exports.File = File;`,
@@ -84,7 +87,13 @@ const MOCKS = {
   'expo-constants': `exports.__esModule = true; exports.default = { get expoConfig() {
     return { ...globalThis.__pbsExpoConfig, extra: { audioBaseUrl: require('./app.config').default.extra.audioBaseUrl, ...globalThis.__pbsExpoConfig?.extra } };
   } };`,
-  'expo-audio': '',
+  // The recorder and players, only when a test sets globalThis.__pbsAudio; otherwise there is no audio at all.
+  'expo-audio': `const audio = () => globalThis.__pbsAudio;
+    exports.RecordingPresets = { HIGH_QUALITY: {} };
+    exports.useAudioRecorder = () => audio()?.recorder;
+    exports.requestRecordingPermissionsAsync = async () => ({ granted: !!audio()?.granted });
+    exports.setAudioModeAsync = async mode => { if (!audio()) throw new Error('no audio'); audio().modes.push(mode); };
+    exports.createAudioPlayer = source => { if (!audio()) throw new Error('no audio'); return audio().player(source); };`,
   // The phone voice (Write your own night): what was said, at what volume, in which language.
   'expo-speech': `exports.speak = (text, options) => globalThis.__pbsSpeech?.speak(text, options); exports.stop = async () => globalThis.__pbsSpeech?.stop();`,
   // The phone's own time picker, drawn as a host the test can turn and close.
