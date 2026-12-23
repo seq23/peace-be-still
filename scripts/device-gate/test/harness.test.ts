@@ -188,6 +188,10 @@ test('the device gate runs on app changes and by hand, never on a timer', () => 
       assert.ok(covers(paths, p), `${trigger} paths miss ${p}`);
   }
   assert.match(pathsOf('push').block, /branches: \[main, 'device-gate\/mutate\*\*'\]/);
+  // the full test starts once, at land: a push to a PR starts none and only cancels the older commit's run
+  assert.match(pathsOf('pull_request').block, /^    types: \[synchronize\]$/m);
+  assert.match(wf, /^    if: github\.event_name != 'pull_request'(\s+#.*)?$/m);
+  assert.match(wf, /^  group: device-gate-.*\|\| github\.head_ref \|\| github\.ref_name \}\}$/m);
 });
 
 test('every mutation names a real check and a build, and every check has a mutation', () => {
