@@ -50,7 +50,7 @@
     },
     {
       "q": "Can I use the app on my Android phone?",
-      "a": "Currently, Peace Be Still is only available as an iPhone app through the App Store. We do not support Android or Google Play devices at this time. We are focused on the current platform, so please check back later for any updates regarding potential availability on other mobile operating systems."
+      "a": "Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone."
     },
     {
       "q": "Is there a free trial for the paid plan?",
@@ -71,7 +71,7 @@
       "checked_status": 200
     },
     {
-      "claim": "Peace Be Still is an iPhone app that is currently available on the App Store.",
+      "claim": "Peace Be Still is available on the App Store for iPhone and on Google Play for Android.",
       "source_url": "https://peacebestillapp.com/",
       "source_name": "Peace Be Still: the app, its doors and its plans",
       "verified": true,

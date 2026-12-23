@@ -2,7 +2,7 @@
   "h1": "Is there a Bible ASMR app for quiet reflection?",
   "title_lead": "Bible ASMR and quiet scripture reading",
   "meta_description": "Find a nightly practice with whispered scripture and Bible stories. Peace Be Still offers whispered Psalms and KJV readings for your quiet time.",
-  "direct_answer": "Peace Be Still is an iPhone app for the end of the day. It provides a nightly practice through whispered scripture readings and Bible stories. You can listen to the King James Bible read aloud or hear whispered Psalms for sleep. It is a space for quiet reflection and reading.",
+  "direct_answer": "Peace Be Still is an app for the end of the day, on iPhone and Android. It provides a nightly practice through whispered scripture readings and Bible stories. You can listen to the King James Bible read aloud or hear whispered Psalms for sleep. It is a space for quiet reflection and reading.",
   "sections": [
     {
       "heading": "What does a whispered Bible practice look like?",
@@ -46,7 +46,7 @@
   "faq": [
     {
       "q": "Is this app available on Android?",
-      "a": "Peace Be Still is designed specifically for iPhone users and is found exclusively on the App Store. Because it is not currently developed for Google Play or Android devices, you cannot download it on those platforms. We focus our resources on the iOS experience to ensure the best possible app performance."
+      "a": "Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone."
     },
     {
       "q": "Does the app have a free trial?",
@@ -71,7 +71,7 @@
       "checked_status": 200
     },
     {
-      "claim": "Peace Be Still is an iPhone app available on the App Store that includes the whole King James Bible to read and most chapters read aloud.",
+      "claim": "Peace Be Still is an app for iPhone and Android that includes the whole King James Bible to read and most chapters read aloud.",
       "source_url": "https://peacebestillapp.com/kjv-bible-app/",
       "source_name": "King James Bible app",
       "verified": true,

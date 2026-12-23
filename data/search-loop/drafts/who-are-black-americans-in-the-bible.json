@@ -50,7 +50,7 @@
     },
     {
       "q": "Is Peace Be Still available on Android phones?",
-      "a": "Peace Be Still is currently an iPhone app made by Spry Labs and is available on the App Store. It is not yet available on Google Play or for Android devices. We are focused on providing a stable and simple experience for our current users on the iOS platform."
+      "a": "Yes. Peace Be Still is made by Spry Labs and is on Google Play for Android phones and on the App Store for iPhone."
     },
     {
       "q": "Does Peace Be Still offer a free trial before charging?",
@@ -71,7 +71,7 @@
       "checked_status": 200
     },
     {
-      "claim": "The app is currently available only on the App Store for iPhone users.",
+      "claim": "The app is available on the App Store for iPhone and on Google Play for Android.",
       "source_url": "https://peacebestillapp.com/",
       "source_name": "Peace Be Still",
       "verified": true,

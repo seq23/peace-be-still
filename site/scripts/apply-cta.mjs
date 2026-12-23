@@ -22,7 +22,10 @@ export function applyCta() {
       const p = join(d, f);
       if (statSync(p).isDirectory()) { walk(p); continue; }
       if (!f.endsWith(".html")) continue;
-      const s = readFileSync(p, "utf8");
+      const was = readFileSync(p, "utf8");
+      // The search engine's pages carry no markers and it re-renders them: give each one the block here.
+      const s = was.includes('class="search-loop-page"') && !was.includes("<!-- cta:start -->")
+        ? was.replace("</article></main>", "</article></main>\n<!-- cta:start --><!-- cta:end -->") : was;
       if (!s.includes("<!-- cta:start -->")) continue;
       // The privacy lead (home hero, the Bible chat pages, the Mindset hub) comes from the same strings as
       // the app; Mindset pages and the two-door home pages carry it with no faith words.
@@ -31,7 +34,7 @@ export function applyCta() {
       const out = s.replace(/<!-- claim:start -->[\s\S]*?<!-- claim:end -->/g, `<!-- claim:start -->${claimHtml(langOf(s), claimKind(rel, door))}<!-- claim:end -->`).replace(/<!-- cta:start -->[\s\S]*?<!-- cta:end -->/g, storeCtaHtml(langOf(s), storeConfig(), sourceOf(rel), rel, door, sf))
         .replace(/<!-- hero-cta:start -->[\s\S]*?<!-- hero-cta:end -->/g, storeHeroHtml(langOf(s), storeConfig(), sourceOf(rel), rel, door, sf))
         .replace(/<!-- signup:start (\w+) -->[\s\S]*?<!-- signup:end -->/g, (_, kind) => signupHtml(kind, langOf(s), storeConfig(), sourceOf(rel), rel, door));
-      if (out !== s) writeFileSync(p, out);
+      if (out !== was) writeFileSync(p, out);
       campaigns.add(sourceOf(rel));
       n++;
     }

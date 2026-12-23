@@ -23,7 +23,8 @@ body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--sans)
 img,svg{max-width:100%}
 a{color:var(--still-water);font-weight:600;text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--still-water);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+/* .search-loop-page is the article the search engine writes (engine markup carries no .wrap). */
+.wrap,.search-loop-page{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .lab{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:16px;top:16px;background:var(--surface-raised);padding:8px 12px;z-index:10}
@@ -54,6 +55,7 @@ section{padding-top:56px;padding-bottom:56px}
 /* hero */
 .hero{display:grid;gap:40px;align-items:center;padding-top:24px;padding-bottom:56px}
 .hero-text{display:flex;flex-direction:column;gap:20px}
+.hero>*{min-width:0}
 .soon{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);background:var(--surface-raised);border-radius:18px;padding:14px 16px;max-width:30em}
 .soon img{width:44px;height:44px;flex:none}
 .soon b{display:block;font-size:17px}
@@ -164,9 +166,10 @@ section{padding-top:56px;padding-bottom:56px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* question pages */
-.article{max-width:46em;padding-top:8px;padding-bottom:40px;display:flex;flex-direction:column;gap:20px}
-.article h1{font-size:clamp(30px,5vw,42px)}
-.article h2{font-size:clamp(22px,3vw,27px)}
+.article,.search-loop-page{max-width:46em;padding-top:8px;padding-bottom:40px;display:flex;flex-direction:column;gap:20px}
+.article h1,.search-loop-page h1{font-size:clamp(30px,5vw,42px)}
+.article h2,.search-loop-page h2{font-size:clamp(22px,3vw,27px)}
+.search-loop-page section{display:flex;flex-direction:column;gap:12px;padding:0}
 .qa{display:flex;flex-direction:column;gap:12px;padding:0}
 .qa ul,.qa ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
 .crumbs{font-size:14px;color:var(--ink-muted)}

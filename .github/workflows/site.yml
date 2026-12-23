@@ -14,13 +14,21 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --omit=dev --no-audit --no-fund # htmlparser2 only, for scripts/lib/html-text.mjs
       - run: node site/scripts/check-site.mjs && node site/scripts/check-site.mjs --self-test && node --test site/test/*.test.mjs
+      - name: Phone check, every page at 390 and 320 px (side margins, a store link)
+        env:
+          PW_DIR: ${{ runner.temp }}/pw
+        run: |
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          npm i --no-save --no-audit --no-fund --prefix "$PW_DIR" playwright@1.62.1 >/dev/null
+          "$PW_DIR/node_modules/.bin/playwright" install chromium >/dev/null
+          node site/scripts/check-phone.mjs
   # Capture the same public files at phone and desktop widths on a local HTTP server.
   preview:
     needs: check

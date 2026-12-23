@@ -2,7 +2,7 @@
   "h1": "How do I find a Bible chat app for my daily walk?",
   "title_lead": "Finding a Bible chat app for your walk",
   "meta_description": "Looking for a Bible chat app? Peace Be Still offers a quiet space for scripture, whispered Psalms, and AI-powered Bible chat for your nightly practice.",
-  "direct_answer": "Peace Be Still is an iPhone app designed for your morning and evening quiet time. It provides a space to read the King James Bible, listen to whispered Psalms, and engage with an AI-powered Bible chat that quotes scripture word for word. It is a simple tool for your nightly practice.",
+  "direct_answer": "Peace Be Still is an app for iPhone and Android, designed for your morning and evening quiet time. It provides a space to read the King James Bible, listen to whispered Psalms, and engage with an AI-powered Bible chat that quotes scripture word for word. It is a simple tool for your nightly practice.",
   "sections": [
     {
       "heading": "What is the Bible chat experience?",
@@ -36,7 +36,7 @@
     {
       "heading": "A note on your journey",
       "paragraphs": [
-        "We know that finding the right digital space for your faith is important. Peace Be Still is not for everyone, and that is okay. We are currently only available on the iPhone. We are not on Google Play or Android at this time. We do not offer medical advice or promise specific outcomes for your sleep or your mood. We simply provide the Word of God in a quiet, digital format. We hope that this app serves as a helpful tool for your daily walk with the Lord.",
+        "We know that finding the right digital space for your faith is important. Peace Be Still is not for everyone, and that is okay. We are available on iPhone through the App Store and on Android through Google Play. We do not offer medical advice or promise specific outcomes for your sleep or your mood. We simply provide the Word of God in a quiet, digital format. We hope that this app serves as a helpful tool for your daily walk with the Lord.",
         "As you consider your options, remember that your time with the Bible is personal. Whether you are reading the Psalms or chatting with the AI, the goal is to draw closer to the truth. We invite you to explore the app and see if it fits your nightly practice. Thank you for letting us be a part of your quiet moments."
       ],
       "bullets": []
@@ -49,7 +49,7 @@
     },
     {
       "q": "Does the app work on Android devices?",
-      "a": "The Peace Be Still app is currently designed exclusively for iPhone users and is available through the App Store. We do not offer a version for Android devices or the Google Play store. Our primary goal is to ensure a stable, high-quality experience for all of our existing mobile app users."
+      "a": "Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone."
     },
     {
       "q": "Can I cancel my paid subscription?",
@@ -70,7 +70,7 @@
       "checked_status": 200
     },
     {
-      "claim": "Peace Be Still is an iPhone app currently available on the App Store.",
+      "claim": "Peace Be Still is available on the App Store for iPhone and on Google Play for Android.",
       "source_url": "https://peacebestillapp.com/",
       "source_name": "Peace Be Still: the app, its doors and its plans",
       "verified": true,
