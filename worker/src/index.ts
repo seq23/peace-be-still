@@ -417,7 +417,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   };
   const reply = (body: ChatResponse): Promise<Response> => body.kind === 'crisis' ? Promise.resolve(send(body)) : cleared(() => send(underLines(body)));
   const turns = withoutCrisisWords(req.messages.slice(-12));
-  const band = v.teen ? 'teen' : 'adult';
+  const band = v.teen || teenOnly ? 'teen' : 'adult'; // a request may only tighten
 
   const last = turns[turns.length - 1].text;
   const region = regionOf(req.region ?? (request as unknown as { cf?: { country?: string } }).cf?.country);
