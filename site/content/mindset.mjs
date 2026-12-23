@@ -783,7 +783,7 @@ ${CRISIS}`],
 <li>Temporary Chats do not appear in your history, do not create memories and are not used to improve models; OpenAI says they may be kept for up to 30 days for safety.</li>
 </ul>`],
       ["A practical rule", `<p>Leave out names, addresses and anything you would not want a stranger to read in a free AI chat, unless its policy says plainly that chats are not kept and not used for training.</p>`],
-      app("How Peace Be Still handles it", "Peace Be Still's Mindset chat says where your words go before you type anything, and the paid chat is private.", ["chat", "journal"]),
+      app("How Peace Be Still handles it", `Peace Be Still's Mindset chat says where your words go before you type anything, and the paid chat is private for your first ${F.paid} messages each day.`, ["chat", "journal"]),
     ],
     faq: [
       ["Does ChatGPT use my chats for training?", `On personal plans, by default, yes, according to OpenAI's Data Controls FAQ (read ${READ}). You can switch it off in Settings › Data controls.`],
@@ -1236,11 +1236,11 @@ const ES = [
 const HUB_EN = {
   ...D, lang: "en", door: "mindset", hub: true, claim: true, group: "Mindset", path: "/mindset/", alt: "/es/mentalidad/",
   title: "Mindset: declarations and Imagination Nights · Peace Be Still",
-  description: "The Mindset door in Peace Be Still: Morning Word daily declarations, Imagination Nights for sleep, and a calm chat that is private with a paid plan.",
+  description: `The Mindset door in Peace Be Still: daily declarations, Imagination Nights for sleep, and a chat private on paid plans for ${F.paid} messages a day.`,
   h1: "Mindset: daily words, calm nights, and a chat that is yours",
   indexLabel: "Mindset: what is inside the second door", indexNote: "Morning Word, Imagination Nights and the Mindset chat.",
   definition: "Mindset is one of the two doors in Peace Be Still, for calm words in the morning and imagination at night, with no religious content unless you choose to add it. It has three parts: Morning Word · Daily Declarations, Imagination Nights, and a Mindset chat.",
-  quick: `Morning Word gives you one line to say out loud each morning. Imagination Nights are ${NIGHTS} whispered sleep sessions built around a scene. The chat talks things through calmly; with a paid plan it is private.`,
+  quick: `Morning Word gives you one line to say out loud each morning. Imagination Nights are ${NIGHTS} whispered sleep sessions built around a scene. The chat talks things through calmly; with a paid plan it is private for your first ${F.paid} messages each day.`,
   bestFor: "people who want affirmations, visualization and a private place to think, in one calm app.",
   sections: [
     ["Morning Word · Daily Declarations", `<p>One short line to say out loud each morning, and again at night, such as ${say("mindset.calm.1")} or ${say("mindset.confidence.2")} The daily line is free. A plan adds topics: ${TOPICS("en")}. There is at most one gentle reminder a day, and you can turn it off.</p>`],
@@ -1267,11 +1267,11 @@ const HUB_EN = {
 const HUB_ES = {
   ...DES, lang: "es", door: "mindset", hub: true, claim: true, group: "Mentalidad", path: "/es/mentalidad/", alt: "/mindset/",
   title: "Mentalidad: declaraciones e Imagination Nights · Peace Be Still",
-  description: "La puerta de Mentalidad de Peace Be Still: declaraciones diarias Morning Word, Imagination Nights para dormir y un chat tranquilo, privado con un plan de pago.",
+  description: `La puerta de Mentalidad de Peace Be Still: declaraciones diarias, Imagination Nights y un chat privado con plan de pago hasta ${F.paid} mensajes al día.`,
   h1: "Mentalidad: palabras para el día, noches tranquilas y un chat tuyo",
   indexLabel: "Mentalidad: qué trae la segunda puerta", indexNote: "Morning Word, Imagination Nights y el chat de Mentalidad.",
   definition: "Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo. Tiene tres partes: Morning Word · Daily Declarations, Imagination Nights y un chat de Mentalidad, todo en español.",
-  quick: `Morning Word te da una frase para decir en voz alta cada mañana. Imagination Nights son ${NIGHTS} sesiones susurradas para dormir alrededor de una escena. El chat conversa contigo con calma; con un plan de pago es privado.`,
+  quick: `Morning Word te da una frase para decir en voz alta cada mañana. Imagination Nights son ${NIGHTS} sesiones susurradas para dormir alrededor de una escena. El chat conversa contigo con calma; con un plan de pago es privado en tus primeros ${F.paid} mensajes de cada día.`,
   bestFor: "quien quiere afirmaciones, visualización y un lugar privado para pensar, en una sola app tranquila.",
   sections: [
     ["Morning Word · Daily Declarations", `<p>Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como ${say("mindset.calm.1", "es")} o ${say("mindset.confidence.2", "es")} La frase diaria es gratis. Un plan suma temas: ${TOPICS("es")}. Hay como mucho un recordatorio suave al día, y se puede apagar.</p>`],

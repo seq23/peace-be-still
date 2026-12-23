@@ -27,6 +27,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { Parser } from "htmlparser2";
 import { storeConfig } from "../content/parts.mjs";
 import { llmsSections } from "./build-llms-full.mjs";
 
@@ -73,6 +74,36 @@ export function launchFindings(name, text, store) {
 }
 const withoutUrls = (t) => t.replace(/<link rel="manifest"[^>]*>/g, "").replace(/(?:href|src)="[^"]*"/g, "").replace(/https?:\/\/[^\s"<]+/g, "");
 
+// (8) Claims the privacy policy and the app contradict (PR 256 review, 23 Dec 2026): free chat goes to
+// providers that may keep and learn from it, paid chat is private for the first 50 messages a day, and
+// not every chapter has audio. Legal pages are the source these are held to, so they are not checked.
+const LEGAL_PAGE = /(?:^|\/)(?:privacy|privacidad|terms|terminos)(?:\.html)?\/?$/;
+const CLAIMS = [
+  [/(?<!identificador (?:de instalación )?)(?:\banonym(?:ous|ously|ity)\b(?! install id| app user id)|\banónim[oa]s?\b|익명|匿名)/i, null, "says something is anonymous"],
+  [/\byour (?:chats?(?: history)?|conversations?(?: with [^.!?]{0,30})?) (?:is|are) (?:not|never) used (?:to train|for training)\b|\btus? (?:chats?|conversaci[oó]n(?:es)?) (?:no|nunca) se usan? para entrenar/i, /\bpaid\b|de pago/i, "says your chats are not used for training without saying paid"],
+  [/\bpaid (?:plan|chat) is private\b|\bwith a paid plan,? (?:it|the chat) is private\b|\bprivate with a paid plan\b|\bprivado con un plan de pago\b|\bcon un plan de pago es privado\b/i, /\b50\b/, "says paid chat is private without the 50 a day limit"],
+  [/\b(?:hear|listen(?:ing)? to|read (?:and|or) (?:hear|listen to)) (?:the )?(?:whole|entire) (?:King James |KJV )?Bible\b/i, null, "says the whole Bible can be heard"],
+];
+// A page's words (JSON-LD included), one line per block element.
+const BLOCKS = new Set("p li h1 h2 h3 h4 h5 h6 div td th tr br title script ul ol table section header footer main nav".split(" "));
+function plainText(html) {
+  let out = "";
+  const edge = (name) => { if (BLOCKS.has(name)) out += "\n"; };
+  new Parser({ onopentagname: edge, ontext: (t) => { out += t; }, onclosetag: edge }, { decodeEntities: false }).end(html);
+  return out;
+}
+// Sentences, with what a search result shows (meta and JSON-LD text) read like the page's own words.
+const sentences = (text) => plainText([text, ...[...text.matchAll(/<meta[^>]*?content="([^"]*)"/g)].map((m) => m[1])].join("\n"))
+  .split(/(?<=[.!?。])\s+|\n+|"[,}\]:]/);
+export function claimFindings(name, text) {
+  if (LEGAL_PAGE.test(name)) return [];
+  const all = sentences(text);
+  return CLAIMS.flatMap(([re, unless, why]) => {
+    const hit = all.find((t) => re.test(t) && !unless?.test(t));
+    return hit ? [`${name}: ${why} (${hit.trim().slice(0, 140)})`] : [];
+  });
+}
+
 export function check(files, storeState = storeConfig()) {
   // (7) llms-full.txt is split into its pages, each carrying its own page's door.
   files = files.flatMap(([name, text]) => {
@@ -102,6 +133,7 @@ export function check(files, storeState = storeConfig()) {
     if (store) findings.push(`${name}: a store link or badge outside the store CTA (${store[0]})`);
     for (const b of text.matchAll(/class="store-badge" href="([^"]*)"/g)) if (!/^\/api\/go\/(?:app-store|google-play)(?:\?|$)/.test(b[1])) findings.push(`${name}: a store badge that skips the /api/go/ tap count (${b[1]})`);
     findings.push(...launchFindings(name, withoutUrls(text), storeState));
+    findings.push(...claimFindings(name, withoutUrls(text)));
     for (const [re, why] of banned) if (re.test(text)) findings.push(`${name}: ${why} (${text.match(re)[0]})`);
     if (/<form\b/i.test(text)) findings.push(`${name}: a form (sign-ups are closed; the site collects nothing)`);
     if (/<input\b/i.test(text)) findings.push(`${name}: an input (the site collects nothing)`);
@@ -127,7 +159,38 @@ export function check(files, storeState = storeConfig()) {
   return findings;
 }
 
-function readAll() {
+// The links a reader can follow: one inside a comment or a script is not a link.
+function linksIn(html) {
+  const hrefs = [];
+  new Parser({ onopentag: (name, attribs) => { if (name === "a" && attribs.href) hrefs.push(attribs.href); } }).end(html);
+  return hrefs;
+}
+
+// Every page in the sitemap is within three links of the home page: a page deeper than that, or linked from
+// nowhere, is one a reader never finds and Google reads as unimportant.
+export function tooDeep(files, max = 3) {
+  const key = (p) => p.replace(/index\.html$/, "").replace(/\.html$/, "");
+  const pages = new Map(files.filter(([n]) => n.endsWith(".html")).map(([n, t]) => [key(`/${n}`), t]));
+  const locs = [...(files.find(([n]) => n === "sitemap.xml")?.[1] ?? "").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (!locs.length) return ["sitemap.xml: no pages listed, so how deep they are is unknown"];
+  const seen = new Set(["/"]);
+  let frontier = ["/"];
+  for (let depth = 0; depth < max; depth++) {
+    const next = [];
+    for (const from of frontier) {
+      for (const href of linksIn(pages.get(from) ?? "")) {
+        const url = URL.parse(href, `https://peacebestillapp.com${from}`);
+        if (url?.hostname !== "peacebestillapp.com") continue;
+        const to = [key(url.pathname), `${url.pathname}/`].find((p) => pages.has(p));
+        if (to && !seen.has(to)) { seen.add(to); next.push(to); }
+      }
+    }
+    frontier = next;
+  }
+  return locs.filter((loc) => !seen.has(new URL(loc).pathname)).map((loc) => `${new URL(loc).pathname}: more than ${max} links from the home page, or linked from nowhere`);
+}
+
+export function readAll() {
   const files = [];
   (function walk(d) {
     for (const f of readdirSync(d)) {
@@ -207,7 +270,7 @@ if (isMain && process.argv.includes("--self-test")) {
 if (isMain) {
 const files = readAll();
 if (files.length === 0) { console.error("NAMED STOP [NO_PAGES] check-site read zero pages"); process.exit(1); }
-const findings = check(files);
+const findings = [...check(files), ...tooDeep(files)];
 if (findings.length) { console.error(findings.join("\n")); console.error(`check-site: ${findings.length} finding(s) in ${files.length} files`); process.exit(1); }
 console.log(`OUTPUT check-site: ${files.length} files clean`);
 }
