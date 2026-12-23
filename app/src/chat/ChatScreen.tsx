@@ -90,7 +90,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const [left, setLeft] = useState<{ remaining: number; limit: number } | null>(null);
   const [closed, setClosed] = useState(false);
   const [conversation, setConversation] = useState(() => randomUUID());
-  // overflowDay: the day she accepted free chat after her private messages (asked again each day).
+  // overflowDay: the day she accepted free chat after her plan's messages; forgotten when the paid service
+  // answers again, and asked again each day.
   // pending: what she sent when the Worker asked, kept so it goes on the lane she picks, never retyped.
   const [overflowDay, setOverflowDay] = useState<string | null>(null);
   const [pending, setPending] = useState<ChatTurn[] | null>(null);
@@ -117,6 +118,12 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     return () => { live = false; };
   }, [paid, conversation]);
   useEffect(() => { if (seed) setInput(seed); }, [seed]);
+  // A plan drops her earlier yes to free chat, so the end of the plan asks again before the first free message.
+  useEffect(() => {
+    if (!paid || !freeOk) return;
+    setFreeOk(false);
+    void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined);
+  }, [paid, freeOk]);
   if (accepted === null || freeOk === null) return null;
   // Waiting for the Worker's word before the free-chat screen: a private first chat never shows it.
   if (!paid && !freeOk && firstPrivate === null) return null;
@@ -190,6 +197,9 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       if (res.kind === 'consent') { setFreeOk(false); setFirstPrivate(false); void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined); return; }
       if (res.firstPrivate && !hadFirst) { setHadFirst(true); void remember(FIRST_HAD_KEY); }
       if (res.firstPrivate && firstConv?.id !== conv) setFirstConv({ id: conv, day: today() });
+      // A plan's message count comes back only from the paid service: today's yes to free chat is used up,
+      // so the next switch to free chat asks again.
+      if (paid && res.remaining !== null) { setOverflowDay(null); void AsyncStorage.removeItem(OVERFLOW_KEY).catch(() => undefined); }
       setEntries(list => [...list, { role: 'reply', res }]);
       if (res.remaining !== null && res.limit) setLeft({ remaining: res.remaining, limit: res.limit });
       if (CLOSES.has(res.kind)) setClosed(true);
