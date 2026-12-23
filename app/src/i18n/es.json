@@ -728,6 +728,7 @@
   "wish.today.letGoNote": "Esto borra el deseo de tu teléfono. Tus páginas se quedan, y las noches que guardaste conservan sus palabras.",
   "wish.today.letGoYes": "Sí, dejarlo ir",
   "wish.today.letGoNo": "Conservar mi deseo",
+  "wish.today.letGoFailed": "No funcionó. Tu deseo sigue aquí.",
   "wish.today.add": "Añadir mi deseo",
   "wish.today.write": "Escribir una página",
   "wish.night.use": "Usar mi deseo"

@@ -728,6 +728,7 @@
   "wish.today.letGoNote": "这会把这个心愿从手机里删除。你写的页面会保留，保存过的夜晚也会保留原来的文字。",
   "wish.today.letGoYes": "是的，放下",
   "wish.today.letGoNo": "留住心愿",
+  "wish.today.letGoFailed": "没有成功。你的心愿还在这里。",
   "wish.today.add": "添加我的心愿",
   "wish.today.write": "写一页",
   "wish.night.use": "用我的心愿"

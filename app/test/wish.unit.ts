@@ -3,13 +3,17 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { asksForWish } from '../src/wish/ask';
-import { wishLanguage, wishOffered, wishShown } from '../src/wish/open';
+import { release, wishLanguage, wishOffered, wishShown } from '../src/wish/open';
+import { readFileSync } from 'node:fs';
 import { initial } from '../src/model';
 import { PAGE_MAX, WISH_MAX, createBook, isWholeBook } from '../src/wish/book';
 import { safeFile } from '../src/ownNight/shelf';
 import { isBareStarter, withStarter } from '../src/wish/words';
 import en from '../src/i18n/en.json';
 import zh from '../src/i18n/zh-Hans.json';
+
+/** What the app ships with, read before any test turns the hold off. */
+const shipped = release.privacyWordsPublic;
 
 /** A phone's files: `full` throws on write (no space), `cut` writes half and dies, `dead` cannot be read. */
 function phone(first: Record<string, string> = {}) {
@@ -218,6 +222,7 @@ test('a starter swaps the opening words and keeps hers; a starter alone is not a
 });
 
 test('a language no native reader has passed is not offered the wish, and one she saved is never hidden', () => {
+  release.privacyWordsPublic = true;
   const on = (language: 'en' | 'es' | 'ko' | 'zh-Hans' | 'zh-Hant') => ({ ...initial, door: 'mindset' as const, language });
   const nothing = { book: { wish: null, pages: [] }, failed: false };
   const wished = { book: { wish: { id: 'w', text: 'A porch', at: 1 }, pages: [] }, failed: false };
@@ -233,4 +238,17 @@ test('a language no native reader has passed is not offered the wish, and one sh
   }
   assert.equal(wishOffered(on('en')), true);
   assert.equal(wishShown(on('en'), nothing), true);
+  release.privacyWordsPublic = shipped;
+});
+
+test('My wish ships only once the privacy words cover it: until then nobody is offered it, and a saved wish still shows', () => {
+  const words = ['../legal/privacy.md', '../legal/es/privacidad.md'].map(path => readFileSync(path, 'utf8'));
+  const covered = words.every(text => /My wish/.test(text));
+  assert.ok(!shipped || covered, 'turn release.privacyWordsPublic on only with the privacy words in both languages');
+  const english = { ...initial, door: 'mindset' as const, language: 'en' as const };
+  release.privacyWordsPublic = false;
+  assert.equal(wishOffered(english), false);
+  assert.equal(wishShown(english, { book: { wish: null, pages: [] }, failed: false }), false);
+  assert.equal(wishShown(english, { book: { wish: { id: 'w', text: 'TEST', at: 1 }, pages: [] }, failed: false }), true);
+  release.privacyWordsPublic = shipped;
 });

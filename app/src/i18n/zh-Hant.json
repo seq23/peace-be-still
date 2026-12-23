@@ -728,6 +728,7 @@
   "wish.today.letGoNote": "這會把這個心願從手機裡刪除。你寫的頁面會保留，儲存過的夜晚也會保留原來的文字。",
   "wish.today.letGoYes": "是的，放下",
   "wish.today.letGoNo": "留住心願",
+  "wish.today.letGoFailed": "沒有成功。你的心願還在這裡。",
   "wish.today.add": "添加我的心願",
   "wish.today.write": "寫一頁",
   "wish.night.use": "用我的心願"

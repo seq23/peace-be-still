@@ -63,7 +63,7 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
         <TextLink onPress={() => void letGo()}>{t('wish.today.letGoYes')}</TextLink>
         <TextLink onPress={() => { setLetting(false); setNotSaved(false); }}>{t('wish.today.letGoNo')}</TextLink>
       </View>
-      {notSaved ? <Alert>{t('wish.notSaved')}</Alert> : null}
+      {notSaved ? <Alert>{t('wish.today.letGoFailed')}</Alert> : null}
     </View> : <View style={[styles.row, { flexWrap: 'wrap' }]}>
       <TextLink onPress={() => router.push({ pathname: '/wish', params: { mode: 'edit' } })}>{t('wish.today.change')}</TextLink>
       <TextLink onPress={() => setLetting(true)}>{t('wish.today.letGo')}</TextLink>

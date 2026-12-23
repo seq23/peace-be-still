@@ -728,6 +728,7 @@
   "wish.today.letGoNote": "This deletes the wish from your phone. Your pages stay, and any night you saved keeps its words.",
   "wish.today.letGoYes": "Yes, let it go",
   "wish.today.letGoNo": "Keep my wish",
+  "wish.today.letGoFailed": "That did not work. Your wish is still here.",
   "wish.today.add": "Add my wish",
   "wish.today.write": "Write a page",
   "wish.night.use": "Use my wish"

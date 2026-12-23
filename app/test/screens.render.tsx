@@ -613,7 +613,7 @@ test('Today has the date, the week and the three items for the door, with no wel
   await press(faith, /^Open  ›$/);
   assert.deepEqual(calls, [['navigate', '/nights']]);
   const mindset = strings(await mount('today', { ...base, door: 'mindset', journey: 'imagination-nights' }));
-  assert.match(mindset, /My wish.*Tonight: Imagination Nights/);
+  assert.match(mindset, /Your scene.*Tonight: Imagination Nights/);
   assert.doesNotMatch(mindset, /Psalm|Bible/);
 });
 
@@ -4367,6 +4367,7 @@ test('the night sound reports a pause it did not ask for, and her recording neve
 // ---- One wish (Mindset door): the question, her line, Today, pages and the own-night hand-off. ----
 const { wishBook, WISH_KEY } = require('../src/wish/phone') as typeof import('../src/wish/phone');
 const { wishAsk } = require('../src/wish/ask') as typeof import('../src/wish/ask');
+const { release } = require('../src/wish/open') as typeof import('../src/wish/open');
 const { SAVE_EVERY_MS } = require('../app/pages') as typeof import('../app/pages');
 const { daily } = require('../src/screens/daily/Daily') as typeof import('../src/screens/daily/Daily');
 const wishScreens = { wish: require('../app/wish').default, pages: require('../app/pages').default };
@@ -4392,25 +4393,40 @@ function wishTest(name: string, run: () => Promise<void>) {
   const { Worker } = require('node:worker_threads') as typeof import('node:worker_threads');
   test(name, { timeout: 30_000 }, async () => {
     const watch = new Worker(`setTimeout(() => { require('node:fs').writeSync(2, ${JSON.stringify(`still running after 30 s: ${name}\n`)}); process.kill(process.pid, 'SIGKILL'); }, 30_000)`, { eval: true });
-    try { await run(); } finally { await watch.terminate(); }
+    // The wish screens are tested with the release hold off; what ships (on) has its own test.
+    release.privacyWordsPublic = true;
+    try { await run(); } finally { release.privacyWordsPublic = false; await watch.terminate(); }
   });
 }
 
+/** Chooses a first journey and says where onboarding sends her next. */
+const afterStart = async (value: Settings, journey: string, hour: number) => {
+  await freshWish(); setHour(hour);
+  const picker = await mount('journeys', value);
+  await press(picker, journey);
+  await press(picker, `Start ${journey}`);
+  (globalThis as any).__pbsSegments = ['(onboarding)', 'journeys'];
+  return host(await mount('onboarding', store()), 'Redirect')[0].props.href;
+};
+
 wishTest('wish: the question follows a first Mindset journey choice; never the faith door, never the small hours', async () => {
-  const afterStart = async (value: Settings, journey: string, hour: number) => {
-    await freshWish(); setHour(hour);
-    const picker = await mount('journeys', value);
-    await press(picker, journey);
-    await press(picker, `Start ${journey}`);
-    (globalThis as any).__pbsSegments = ['(onboarding)', 'journeys'];
-    return host(await mount('onboarding', store()), 'Redirect')[0].props.href;
-  };
   const mindset: Settings = { door: 'mindset', age: 'adult', ageSetAt: 0, voice: 'plain', language: 'en' };
   assert.equal(await afterStart(mindset, 'Imagination Nights', 22), '/wish');
   assert.equal(await afterStart({ ...mindset, door: 'faith' }, 'Psalm Nights', 22), '/today');
   assert.equal(await afterStart(mindset, 'Imagination Nights', 3), '/today');
   assert.equal(await afterStart(mindset, 'Imagination Nights', 4), '/today');
   assert.equal(await afterStart(mindset, 'Imagination Nights', 5), '/wish');
+});
+
+wishTest('wish: held until the privacy words are public, nobody is offered it and Today keeps "Your scene"', async () => {
+  release.privacyWordsPublic = false;
+  await freshWish(); setHour(22);
+  const today = await mount('today', wishMindset);
+  assert.match(strings(today), /Your scene/);
+  assert.doesNotMatch(strings(today), /My wish/);
+  await act(async () => today.unmount());
+  for (const name of ['wish', 'pages'] as const) assert.equal(host(await asPaid(() => wishMount(name)), 'Redirect')[0]?.props.href, '/today', name);
+  assert.equal(await afterStart(wishMindset, 'Imagination Nights', 22), '/today');
 });
 
 wishTest('wish: she writes her wish, says it as if it is here, then writes a page that saves itself', async () => {
@@ -4508,6 +4524,13 @@ wishTest('wish: a phone keeps her wish out of backups, and letting go leaves it 
 
   const today = await asPaid(() => mount('today', wishMindset));
   await press(today, en['wish.today.letGo']);
+  // It cannot be written: she is told in words about letting go, and the wish is still there.
+  backupMarks = false;
+  await press(today, en['wish.today.letGoYes']);
+  assert.ok(strings(today).includes(en['wish.today.letGoFailed']), strings(today));
+  assert.ok(!strings(today).includes(en['wish.notSaved']));
+  assert.equal(storedWish().wish.text, SECRET_WISH);
+  backupMarks = true;
   await press(today, en['wish.today.letGoYes']);
   await act(async () => today.unmount());
   assert.equal(storedWish().wish, null);

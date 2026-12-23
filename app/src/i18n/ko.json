@@ -728,6 +728,7 @@
   "wish.today.letGoNote": "이 소원은 휴대폰에서 지워져요. 쓴 글은 남고, 저장한 밤의 문장도 그대로예요.",
   "wish.today.letGoYes": "네, 보낼게요",
   "wish.today.letGoNo": "소원 간직하기",
+  "wish.today.letGoFailed": "잘 안 됐어요. 소원은 그대로 있어요.",
   "wish.today.add": "내 소원 더하기",
   "wish.today.write": "글쓰기",
   "wish.night.use": "내 소원 넣기"
