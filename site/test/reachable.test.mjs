@@ -15,7 +15,7 @@ const site = (loc) => ["sitemap.xml", `<urlset><url><loc>https://peacebestillapp
 const chain = [
   ["index.html", '<a href="/a/">a</a>'],
   ["a/index.html", '<a href="https://peacebestillapp.com/b">b</a>'],
-  ["b/index.html", '<a href="../c/">c</a><!-- <a href="/d/">gone</a> --><a href="https://example.com/d/">other site</a>'],
+  ["b/index.html", '<a href="../c/">c</a><!-- <a href="/d/">gone</a> --><SCRIPT>w(\'<a href="/d/">not a link</a>\')</SCRIPT><a href="https://example.com/d/">other site</a>'],
   ["c/index.html", '<a href="/d/">d</a>'],
   ["d/index.html", "<p>end</p>"],
 ];

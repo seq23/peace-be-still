@@ -27,6 +27,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { Parser } from "htmlparser2";
 import { storeConfig } from "../content/parts.mjs";
 import { llmsSections } from "./build-llms-full.mjs";
 
@@ -83,10 +84,16 @@ const CLAIMS = [
   [/\bpaid (?:plan|chat) is private\b|\bwith a paid plan,? (?:it|the chat) is private\b|\bprivate with a paid plan\b|\bprivado con un plan de pago\b|\bcon un plan de pago es privado\b/i, /\b50\b/, "says paid chat is private without the 50 a day limit"],
   [/\b(?:hear|listen(?:ing)? to|read (?:and|or) (?:hear|listen to)) (?:the )?(?:whole|entire) (?:King James |KJV )?Bible\b/i, null, "says the whole Bible can be heard"],
 ];
+// A page's words (JSON-LD included), one line per block element.
+const BLOCKS = new Set("p li h1 h2 h3 h4 h5 h6 div td th tr br title script ul ol table section header footer main nav".split(" "));
+function plainText(html) {
+  let out = "";
+  const edge = (name) => { if (BLOCKS.has(name)) out += "\n"; };
+  new Parser({ onopentagname: edge, ontext: (t) => { out += t; }, onclosetag: edge }, { decodeEntities: false }).end(html);
+  return out;
+}
 // Sentences, with what a search result shows (meta and JSON-LD text) read like the page's own words.
-const sentences = (text) => [text, ...[...text.matchAll(/<meta[^>]*?content="([^"]*)"/g)].map((m) => m[1])].join("\n")
-  .replace(/<\/?(?:p|li|h[1-6]|div|td|th|tr|br|title|script|ul|ol|table|section|header|footer|main|nav)\b[^>]*>/gi, "\n")
-  .replace(/<[^>]+>/g, "")
+const sentences = (text) => plainText([text, ...[...text.matchAll(/<meta[^>]*?content="([^"]*)"/g)].map((m) => m[1])].join("\n"))
   .split(/(?<=[.!?。])\s+|\n+|"[,}\]:]/);
 export function claimFindings(name, text) {
   if (LEGAL_PAGE.test(name)) return [];
@@ -152,6 +159,13 @@ export function check(files, storeState = storeConfig()) {
   return findings;
 }
 
+// The links a reader can follow: one inside a comment or a script is not a link.
+function linksIn(html) {
+  const hrefs = [];
+  new Parser({ onopentag: (name, attribs) => { if (name === "a" && attribs.href) hrefs.push(attribs.href); } }).end(html);
+  return hrefs;
+}
+
 // Every page in the sitemap is within three links of the home page: a page deeper than that, or linked from
 // nowhere, is one a reader never finds and Google reads as unimportant.
 export function tooDeep(files, max = 3) {
@@ -164,8 +178,7 @@ export function tooDeep(files, max = 3) {
   for (let depth = 0; depth < max; depth++) {
     const next = [];
     for (const from of frontier) {
-      const html = (pages.get(from) ?? "").replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, "");
-      for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+      for (const href of linksIn(pages.get(from) ?? "")) {
         const url = URL.parse(href, `https://peacebestillapp.com${from}`);
         if (url?.hostname !== "peacebestillapp.com") continue;
         const to = [key(url.pathname), `${url.pathname}/`].find((p) => pages.has(p));
