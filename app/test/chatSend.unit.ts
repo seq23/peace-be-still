@@ -11,7 +11,7 @@ const loader = Module as unknown as { _load: (name: string, ...rest: unknown[]) 
 const load = loader._load;
 loader._load = function (this: unknown, name: string, ...rest: unknown[]) { return name in native ? native[name] : load.call(this, name, ...rest); };
 const AsyncStorage = (require('@react-native-async-storage/async-storage') as typeof import('@react-native-async-storage/async-storage')).default;
-const { CHAT_WAIT_MS, ChatError, sendChat } = require('../src/chat/api') as typeof import('../src/chat/api');
+const { authorizedPost, CHAT_WAIT_MS, ChatError, sendChat } = require('../src/chat/api') as typeof import('../src/chat/api');
 
 const settings = { door: 'faith', age: 'adult', ageSetAt: 0, voice: 'church', language: 'en', journey: 'hush-harbor' } as Settings;
 const store = new Map<string, string>();
@@ -68,6 +68,18 @@ test('a token that never comes: the send gives up, nothing is posted, and the ne
   answers = true;
   assert.equal((await send(fetcher, 500)).text, 'Here.');
   assert.deepEqual(asked, ['token', 'token', 'chat']);
+});
+
+test('a token that never comes does not hold the other signed calls (own night) for good', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  store.clear();
+  let ended: unknown = 'waiting';
+  authorizedPost('adult', '/own', {}, (() => new Promise<Response>(() => undefined)) as typeof fetch)
+    .catch(error => { ended = error; });
+  const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
+  await flush();
+  t.mock.timers.tick(CHAT_WAIT_MS); await flush();
+  assert.ok(timedOut(ended), String(ended));
 });
 
 test('an answer in time still comes through', async () => {
