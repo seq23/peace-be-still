@@ -110,6 +110,7 @@ ${V("GEN 10:6")}
       ["Is there a Bible app for Black Christians?", `<p>Peace Be Still, {{stores.tag}}, has Hush Harbor · Black Bible Chat &amp; Stories: a chat in a Black church voice that answers with King James verses pasted word for word, and a Bible story every day told in that voice. Its Black favorites include Hagar, the Ethiopian on the desert road, Ebed-melech, Simon of Cyrene, and Moses and the Ethiopian woman. See <a href="/black-bible-app/">the Black Bible app page</a>.</p>`],
     ],
     faq: [
+      ["Is Cush Africa in the Bible?", "Yes. Cush is the region south of Egypt along the Nile, in what is now Sudan, home of the ancient kingdom of Kush. The King James Version usually translates it as “Ethiopia”, which is not the same as the modern country of Ethiopia."],
       ["Who was the Ethiopian eunuch in Acts 8?", "A senior official, treasurer to Candace, queen of the Ethiopians. Philip met him on the desert road while he was reading Isaiah, explained the passage, and baptised him (Acts 8:26-39)."],
       ["Was Moses's wife Black?", "Numbers 12:1 calls her an Ethiopian woman, Hebrew “Cushite”, from the African land of Cush. Miriam and Aaron spoke against Moses because of her, and God rebuked them."],
       ["Was Hagar Black?", "Genesis calls her an Egyptian. Ancient Egypt held people of many complexions, so the text gives her nation, not her colour. Many Black readers have long seen their own story in hers."],
