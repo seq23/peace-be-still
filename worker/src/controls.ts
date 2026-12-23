@@ -30,7 +30,8 @@ async function keyed(secret: string, text: string): Promise<string> {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(`abuse|${secret}`), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return [...new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(text))).slice(0, 8)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
-export type Throttle = { verdict: 'ok' | 'slow' | 'paused'; reason?: string };
+/** `hash`: this message's words as the repeat rule keeps them (never the words themselves). */
+export type Throttle = { verdict: 'ok' | 'slow' | 'paused'; reason?: string; hash: string | null };
 /**
  * One strike for each sign of abuse in this message: the same words as her last message, an
  * injection or jailbreak shape, or the burst limiter tripped. At SLOW_AT strikes in a day she is
@@ -49,11 +50,15 @@ export async function throttle(db: D1Database, secret: string, day: string, inst
     const reason = `abuse:${reasons[0] ?? 'repeat'}`;
     await setBlock(db, installId, reason, now + PAUSE_HOURS * HOUR, now);
     logCode('CHAT_ABUSE_PAUSE', { reason, strikes });
-    return { verdict: 'paused', reason };
+    return { verdict: 'paused', reason, hash };
   }
-  if (strikes >= SLOW_AT && reasons.length) { logCode('CHAT_ABUSE_SLOW', { reason: reasons[0], strikes }); return { verdict: 'slow', reason: reasons[0] }; }
-  return { verdict: 'ok' };
+  if (strikes >= SLOW_AT && reasons.length) { logCode('CHAT_ABUSE_SLOW', { reason: reasons[0], strikes }); return { verdict: 'slow', reason: reasons[0], hash }; }
+  return { verdict: 'ok', hash };
 }
+/** A send she gave up on never counts as "the same words sent before" (giveUp.ts). Only that send's words are
+ *  forgotten: a later, different message stays. */
+export const forgetWords = (db: D1Database, day: string, installId: string, hash: string | null) =>
+  db.prepare('UPDATE chat_abuse SET last_hash = NULL WHERE day = ? AND install_id = ? AND last_hash = ?').bind(day, installId, hash);
 
 /** Millionths of a dollar for one call at per-million-token prices (thinking is billed as output). */
 /** Cost in millionths of a dollar. Cached input (a repeated prompt prefix the route caches) is billed at priceCached. */
