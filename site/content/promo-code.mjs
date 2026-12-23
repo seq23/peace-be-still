@@ -69,7 +69,7 @@ ${legal()}`],
     sources: [[`Bible Chat: Daily Devotional: App Store listing (US), read ${BC_READ}`, BIBLE_CHAT], APPLE_CANCEL, PLAY_CANCEL],
     notAffiliated: "Bible Chat (Book Vitals Inc.)",
     relatedTitle: "Keep reading",
-    related: [CANCEL_PATH, "/free-bible-chat/", "/compare/peace-be-still-vs-bible-chat/", "/bible-chat-alternative/"],
+    related: [CANCEL_PATH, "/free-bible-chat/", "/black-bible-chat/", "/compare/peace-be-still-vs-bible-chat/", "/bible-chat-alternative/"],
   },
 ];
 

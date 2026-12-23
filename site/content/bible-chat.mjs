@@ -64,7 +64,7 @@ ${row("Weekly", "$4.99 after its trial, about $259 over a year. Its list also sh
 ${row("Monthly", "Listed from $4.99 to $19.99", monthly)}
 ${row("Yearly", "$39.99 and $59.99", yearly)}
 ${row("Free trial that turns into a plan", "7 days", "None. Free stays free")}
-${row("Free chat", `“A limited number of AI conversations” (${out(BC_SITE, "its site")}); we found no number there`, `Up to ${N} messages a day (ages 13 to 17: one AI answer)`)}
+${row("Free chat", `“A limited number of AI conversations” (${out(BC_SITE, "its site")}); we found no number there`, `Up to ${N} messages a day (ages 13 to 17: one AI answer a day)`)}
 ${row("Paid chat", "See its listing", claimText("en"))}
 ${row("Black church voice, Black faces", "Not mentioned in its App Store description", "Hush Harbor: a story every day, 80 paintings, 10 videos (first three free)")}
 </tbody></table>`;

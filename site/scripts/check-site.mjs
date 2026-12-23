@@ -34,11 +34,12 @@ const root = new URL("../public/", import.meta.url).pathname;
 
 // Korean and Chinese names too (29 Nov 2026: the teacher pages are in four languages).
 const teachers = /neville|abraham[- ]hicks|네빌|고다드|에이브러햄|힉스|内维尔|戈达德|亚伯拉罕|希克斯|內維爾|戈達德|亞伯拉罕/i;
+// support@thebiblechat.com is Bible Chat's own public support address, given by the cancel page (22 Dec 2026).
 const banned = [
   [/black\s+bible\s+stories/i, 'registered trademark "Black Bible Stories"'],
   [/speak\s+life/i, '"Speak Life" (live trademarks)'],
   [/\bcures?\b|insomnia|\bheals?\b|(?<!\bnot )guarantee/i, "outcome or health promise"],
-  [/(?<![A-Z0-9._%+-])(?!info@peacebestillapp\.com\b)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, "an email address"],
+  [/(?<![A-Z0-9._%+-])(?!(?:info@peacebestillapp\.com|support@thebiblechat\.com)\b)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, "an email address"],
   [/<script(?![^>]*application\/ld\+json)[^>]*>/i, "a script other than JSON-LD"],
 
 ];
@@ -91,7 +92,7 @@ export function check(files, storeState = storeConfig()) {
     // The store blocks (the CTA, the home hero, llms.txt's store line) are filled from store.json; the
     // JSON-LD may name exactly the listings store.json holds (downloadUrl, installUrl, sameAs).
     const listings = [storeState.app_store_url, storeState.play_url].filter(Boolean);
-    const outside = text.replace(/<!-- (cta|hero-cta|stores):start -->[\s\S]*?<!-- \1:end -->/g, "")
+    const outside = text.replace(/<!-- (cta|hero-cta|stores|signup):start(?: [\w-]+)? -->[\s\S]*?<!-- \1:end -->/g, "")
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (ld) => listings.reduce((t, u) => t.split(JSON.stringify(u).slice(1, -1)).join(""), ld)).replace(/<a class="src" rel="nofollow noopener" href="https:\/\/apps\.apple\.com\/[^"]+">/g, "")
       // Sourced fact links to another app's Google Play listing (never our own app id) are allowed, like App Store sourced links.
       .replace(/<a class="src" rel="nofollow noopener" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=(?!com\.peacebestillapp\.mobile\b)[^"]+">/g, "")
@@ -191,7 +192,7 @@ if (isMain && process.argv.includes("--self-test")) {
   const missing = want.filter((w) => !bad.some((f) => f.includes(w)));
   if (missing.length) { console.error(`check-site --self-test: did not catch: ${missing.join("; ")}`); process.exit(1); }
   if (bad.some((f) => f.startsWith("b.html"))) { console.error("check-site --self-test: flagged a clean mindset page"); process.exit(1); }
-  const cleanFiles = [["es/index.html", "<p>La Biblia o la manifestación: una gran calma, cada noche.</p>"], ["f.html", "<p>Listening does not guarantee sleep. Write to info@peacebestillapp.com.</p>"], ["i.xml", "<loc>https://peacebestillapp.com/questions/how-to-manifest/</loc>"], ["j.html", '<link rel="manifest" href="/site.webmanifest">'], ["k.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/account/subscriptions">cancel</a>'], ["r.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/apps/details?id=com.biblewatch.app&amp;hl=en_US">listing</a>']];
+  const cleanFiles = [["es/index.html", "<p>La Biblia o la manifestación: una gran calma, cada noche.</p>"], ["f.html", "<p>Listening does not guarantee sleep. Write to info@peacebestillapp.com.</p>"], ["sg.html", '<p>Write to support@thebiblechat.com.</p><!-- signup:start top --><a class="store-badge" href="/api/go/app-store?ct=x"><img src="/brand/stores/app-store-en.svg"></a><!-- signup:end -->'], ["i.xml", "<loc>https://peacebestillapp.com/questions/how-to-manifest/</loc>"], ["j.html", '<link rel="manifest" href="/site.webmanifest">'], ["k.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/account/subscriptions">cancel</a>'], ["r.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/apps/details?id=com.biblewatch.app&amp;hl=en_US">listing</a>']];
   const clean = [SOON, IOS, PLAY].flatMap((st) => check(cleanFiles, st));
   if (clean.length) { console.error(`check-site --self-test: flagged the legal contact or a negated guarantee: ${clean.join("; ")}`); process.exit(1); }
   const full = check([["llms-full.txt", "# All\n\n<!-- page: https://peacebestillapp.com/a/ door=faith -->\nManifest your blessing.\n<!-- page: https://peacebestillapp.com/b/ door=mindset -->\nHow to manifest, gently.\n"]], SOON);

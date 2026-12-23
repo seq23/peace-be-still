@@ -179,14 +179,14 @@ ${V("MAR 4:39")}`],
   {
     // Retargeted 21 Nov 2026 at "bible chat" (3,600 a month, KD 27) and "bible chat app" (1,900), same URL.
     // The verse claim stays soft (CHAT_VERSES) until the chat answer gate (PR #52) is on main.
-    ...D, updated: "2026-12-22", updatedText: BC_READ, lang: "en", door: "neutral", group: "Bible apps", path: "/free-bible-chat/", claim: true,
+    ...D, updated: "2026-12-22", updatedText: BC_READ, lang: "en", door: "neutral", group: "Bible apps", path: "/free-bible-chat/", claim: true, ldName: "Free Bible chat app with no trial", h1Note: "Ages 13 to 17: one AI answer a day",
     title: "Free Bible Chat App: 5 Free Messages a Day, No Trial", plainTitle: true,
     description: "Up to 5 free Bible chat messages every day, with the King James verse shown. No trial, no ads, no weekly plan. Ages 13 to 17: one AI answer a day.",
     h1: "Free Bible chat: up to 5 messages a day, no trial",
     indexLabel: "Bible chat (free)",
     indexNote: "What a Bible chat should and should not do, and what stays free.",
     videos: [VIDEO],
-    definition: "<strong>Yes, there is a free Bible chat with no trial: up to 5 messages every day, with the verse shown.</strong> A Bible chat is an app where you type what is on your heart or a question about faith, and an AI answers by pointing you to scripture. A good one shows each verse with its book, chapter and verse so you can check it, says plainly that it is AI, never speaks as God or Jesus, and does not lock the chat behind a trial.",
+    definition: "<strong>Yes, there is a free Bible chat with no trial: up to 5 messages every day (ages 13 to 17: one AI answer a day), with the verse shown.</strong> A Bible chat is an app where you type what is on your heart or a question about faith, and an AI answers by pointing you to scripture. A good one shows each verse with its book, chapter and verse so you can check it, says plainly that it is AI, never speaks as God or Jesus, and does not lock the chat behind a trial.",
     sections: [
       [null, `<section class="qa">${signup("top")}
 ${SHOTS.chat(true)}

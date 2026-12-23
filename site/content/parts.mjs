@@ -268,8 +268,8 @@ export function signupHtml(kind, lang, store = storeConfig(), source = "", page 
   const c = make(), id = `signup-${kind}`;
   return `<!-- signup:start ${kind} --><aside class="card cta-card signup" id="${id}" aria-labelledby="${id}-h">
 <h2 id="${id}-h">${c.h}</h2>
-<p>${c.p}</p>
-${c.b ? `<p><a class="btn" href="/open/hush-harbor?ct=${source}">${c.b}</a></p>\n` : ""}${storeListHtml(CTA[l], l, store, source, page, door)}${c.small ? `\n<p class="fine">${c.small}</p>` : ""}
+<p>${c.p}</p>${c.small ? `\n<p class="fine">${c.small}</p>` : ""}
+${c.b ? `<p><a class="btn" href="/open/hush-harbor?ct=${source}">${c.b}</a></p>\n` : ""}${storeListHtml(CTA[l], l, store, source, page, door)}
 <p class="fine">${SIGNUP[l].age}</p>
 </aside><!-- signup:end -->`;
 }
