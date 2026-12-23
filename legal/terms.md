@@ -1,6 +1,6 @@
 # Terms of use
 
-Effective: November 22, 2026
+Effective: December 23, 2026
 
 ## Who these terms are with
 
@@ -14,9 +14,9 @@ You must be at least 13 to use chat. If you are 13 to 17, a parent or guardian m
 
 ## Free and paid
 
-The free version is free with no time limit: the whole Bible in text and most chapters in audio, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day; on an iPhone, your very first chat is private), the first sleep night and then one a week, a daily declaration, basic 7-day plans, saved verses, the journal, the streak and share cards.
+The free version is free with no time limit: the whole Bible in text and most chapters in audio, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day; on an iPhone, your very first chat goes to the paid AI service, which does not use what you type to improve its AI), the first sleep night and then one a week, a daily declaration, basic 7-day plans, saved verses, the journal, the streak and share cards.
 
-A paid plan adds unlimited Bible chat, chat that remembers, a session every night, sessions made for you, every past story, longer plans, declaration topics and offline downloads. With a paid plan: unlimited Bible chat. Private for up to 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI. It is sold monthly or yearly.
+A paid plan adds unlimited Bible chat, chat that remembers, a session every night, sessions made for you, every past story, longer plans, declaration topics and offline downloads. With a paid plan: unlimited Bible chat. Up to 50 messages a day that the AI service does not use to improve its AI. After that, chat keeps going on free AI services that may use what you type. What you type in messages the paid AI service answers is not used to improve its AI. It is sold monthly or yearly.
 
 What is free stays free. While you stay subscribed, your price does not go up.
 
@@ -28,11 +28,11 @@ On Android, Google Play shows the price and renewal terms before you buy and cha
 
 ## Chat and AI
 
-Chat answers are written by AI and marked AI. They can be wrong, incomplete or unhelpful. Scripture in an answer is inserted from the stored King James Version or Reina-Valera 1909; the rest of the answer is AI text, not the words of a pastor, counselor or any person. In free chat, what you type goes to free AI providers that may keep it, as the privacy policy explains, so leave out names and private details. Paid chat goes to a paid AI service that does not use it to train its AI. A message that seems unsafe is answered with crisis lines and by the private AI, free or paid. Do not rely on the app for emergencies, medical, legal or financial decisions; see the disclaimer.
+Chat answers are written by AI and marked AI. They can be wrong, incomplete or unhelpful. Scripture in an answer is inserted from the stored King James Version or Reina-Valera 1909; the rest of the answer is AI text, not the words of a pastor, counselor or any person. In free chat, what you type goes to free AI providers that may keep it, as the privacy policy explains, so leave out names and private details. Paid chat goes to a paid AI service that does not use it to train its AI. A message that seems unsafe is answered with crisis lines and by the paid AI, free or paid. Do not rely on the app for emergencies, medical, legal or financial decisions; see the disclaimer.
 
 ## Using the app well
 
-Use the app lawfully. Do not try to get around the daily limits, overload or attack our service, copy the app's stories, audio or sessions to offer them elsewhere, or use chat to harm anyone. We may limit or end access for anyone who does, and chat pauses itself for 24 hours after a flood of messages, repeated messages or attempts to break its rules. Paid chat also has a monthly limit on private AI use per install. After your 50 private messages in a day, or past that monthly limit, or while the paid service is down, you can choose to keep chatting on free chat, which is not private; it never switches without your yes. If free chat is unavailable, you get shorter private answers, up to 50 a day, and after those chat may be busy for a while.
+Use the app lawfully. Do not try to get around the daily limits, overload or attack our service, copy the app's stories, audio or sessions to offer them elsewhere, or use chat to harm anyone. We may limit or end access for anyone who does, and chat pauses itself for 24 hours after a flood of messages, repeated messages or attempts to break its rules. Paid chat also has a monthly limit on paid AI use per install. After your 50 messages a day on the paid AI service, or past that monthly limit, or while the paid service is down, you can choose to keep chatting on free chat, where free AI services may use what you type; it never switches without your yes. If free chat is unavailable, you get shorter answers from the paid AI service, up to 50 a day, and after those chat may be busy for a while.
 
 The King James Version and the Reina-Valera 1909 are in the public domain. The stories, audio, sessions, design and software are ours and are licensed to you for personal, non-commercial use in the app.
 

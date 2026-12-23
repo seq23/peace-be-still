@@ -30,10 +30,11 @@ const described: Array<[string, 'en' | 'es']> = [ // the language each file is m
 const privacy = ['legal/privacy.md', 'legal/es/privacidad.md', 'site/public/privacy.html', 'site/public/es/privacidad.html'];
 const everywhere = [...described.map(([f]) => f), ...privacy, 'app/src/i18n/en.json', 'app/src/i18n/es.json', 'worker/src/replies.ts'];
 
-test('every paid-chat number in the copy is the enforced private-message setting', () => {
+test('every paid-chat number in the copy is the enforced paid-message setting', () => {
   for (const f of [...described.map(([f]) => f), ...privacy]) {
-    const numbers = [...read(f).matchAll(/(\d+) (?:private messages|mensajes privados)|(?:[Pp]rivate for (?:your|the) first|[Pp]rivado en (?:tus|los) primeros) (\d+) (?:messages|mensajes)/g)].map(m => Number(m[1] ?? m[2]));
-    assert.ok(numbers.length > 0, `${f} names no private-message number`);
+    // A day's count that is not the free day's is a paid count.
+    const numbers = [...read(f).matchAll(/(\d+) (?:messages a day|mensajes al día)/g)].map(m => Number(m[1])).filter(n => n !== FREE_CHAT_MESSAGES);
+    assert.ok(numbers.length > 0, `${f} names no paid-message number`);
     assert.deepEqual([...new Set(numbers)], [PAID_CHAT_MESSAGES], f);
   }
 });
@@ -131,7 +132,10 @@ test('every message count in customer copy is the setting: the free day is FREE_
       const word = (m[1] ?? '').toLowerCase();
       const n = m[2] ? Number(m[2]) : /^\d+$/.test(word) ? Number(word) : spelled[word];
       const before = text.slice(Math.max(0, m.index! - 40), m.index! + m[0].length + 12);
-      const paid = /private|privad|paid|pago|plan\b/i.test(before);
+      // A paid count says so before the number, or says right after it what the paid service does not do.
+      const after = text.slice(m.index! + m[0].length, m.index! + m[0].length + 90);
+      const paid = /private|privad|paid|pago|plan\b/i.test(before)
+        || /^[^.!?]{0,20}?(?:that the (?:paid )?AI service does not use|that don't improve|que el servicio de IA no usa)/i.test(after);
       assert.equal(n, paid ? PAID_CHAT_MESSAGES : FREE_CHAT_MESSAGES, `${f}: "${before.replace(/\s+/g, ' ')}"`);
       if (!paid) free++;
     }
@@ -147,9 +151,9 @@ test('every message count in customer copy is the setting: the free day is FREE_
   assert.ok(en['chat.limit.upgrade'].includes(en['paid.chatHeadline']));
 });
 
-test('the short private answers a paid user gets when free chat is down are the setting (PAID_SHORT_ANSWERS_DAILY), in EN and ES', () => {
+test('the short answers a paid user gets when free chat is down are the setting (PAID_SHORT_ANSWERS_DAILY), in EN and ES', () => {
   // The worker caps them with PAID_SHORT_ANSWERS_DAILY (worker/src/index.ts); the terms promise the same number.
-  const short = /shorter private answers, up to (\d+) a day|respuestas privadas más cortas, hasta (\d+) al día/g;
+  const short = /shorter answers from the paid AI service, up to (\d+) a day|respuestas más cortas del servicio de IA de pago, hasta (\d+) al día/g;
   for (const f of ['legal/terms.md', 'legal/es/terminos.md', 'site/public/terms.html', 'site/public/es/terminos.html']) {
     const numbers = [...read(f).matchAll(short)].map(m => Number(m[1] ?? m[2]));
     assert.ok(numbers.length > 0, `${f} names no short-answer number`);
@@ -158,13 +162,13 @@ test('the short private answers a paid user gets when free chat is down are the 
   // Nowhere else in customer copy names a different short-answer number.
   const files = execSync('git ls-files app/src/i18n store legal site/content site/public', { cwd: new URL('.', root) }).toString().split('\n')
     .filter(f => /\.(json|md|mjs|html|txt|xml)$/.test(f));
-  const loose = /(?:short(?:er)? (?:private )?answers|respuestas (?:privadas )?(?:más )?cortas)[^.]{0,30}?(\d+)/gi;
+  const loose = /(?:short(?:er)? answers|respuestas (?:más )?cortas)[^.]{0,60}?(\d+)/gi;
   for (const f of files) for (const m of read(f).matchAll(loose)) assert.equal(Number(m[1]), PAID_SHORT_ANSWERS_DAILY, `${f}: "${m[0]}"`);
 });
 
 // Her final ruling, 21 Nov 2026 19:29 CT: "ok keep 50" (after weighing 75, then 25 or 30). #119 set 75 from a
 // brain line that missed this answer; the live 1.0.0 app says 50. Changing the number is her call, never a build's.
-test('paid private chat is 50 messages a day and free is 5 (her rulings, 21 Nov 2026)', () => {
+test('paid chat is 50 messages a day and free is 5 (her rulings, 21 Nov 2026)', () => {
   assert.equal(PAID_CHAT_MESSAGES, 50);
   assert.equal(FREE_CHAT_MESSAGES, 5);
 });
@@ -198,37 +202,61 @@ test('every selling line on the paywall is mapped to a tap-through step, and its
   assert.ok(mapped.some(p => /\d+ messages/.test(p.text)), 'no tap-through promise names the private-message count');
 });
 
-// Her words 23 Dec 2026 ("walk all 5 apps"): the consent screen said "Paid chat is private." with no limit,
-// while a plan is private for PAID_CHAT_MESSAGES a day. Safety words, so they are pinned.
-const AFTER = {
-  en: 'free chat is not private, and we ask before you use it',
-  es: 'el chat gratis no es privado, y te preguntamos antes de que lo uses',
-  ko: '무료 채팅은 비공개가 아니며, 사용하기 전에 먼저 여쭤볼게요',
-  'zh-Hans': '免费聊天不是私密的，使用前我们会先问你',
-  'zh-Hant': '免費聊天不是私密的，使用前我們會先問你',
+// Her words 23 Dec 2026 ("walk all 5 apps"): the consent screen said "Paid chat is private." with no limit.
+// The legal read of the same day: "private" promises more than the fact we can prove, which is only that the
+// paid AI service does not use what they type to improve its AI. Safety words, so they are pinned.
+const AFTER: Record<string, RegExp> = {
+  en: /free AI services may use what you type, and we ask before you use it/i,
+  es: /servicios de IA gratuitos pueden usar lo que escribes, y te preguntamos antes de que lo uses/i,
+  ko: /무료 AI 서비스가 (?:내가 쓴|입력한) 내용을 사용할 수 있으며, 사용하기 전에 먼저 여쭤볼게요/,
+  'zh-Hans': /免费 AI 服务可能会使用你输入的内容，使用前我们会先问你/,
+  'zh-Hant': /免費 AI 服務可能會使用你輸入的內容，使用前我們會先問你/,
 };
-const NO_LIMIT = /Paid chat is private\.|El chat de pago es privado\.|유료 대화는 비공개예요|유료 채팅은 비공개예요|付费聊天是私密的|付費聊天是私密的|Your chat is private:|Tu chat es privado:|Keep it private|Mantenlo privado/;
 
-test('every consent line that calls a plan private says how many messages a day, and what comes after', () => {
+test('every consent line names the daily count of a plan and what the free services may do after it', () => {
   for (const [lang, after] of Object.entries(AFTER)) {
     const words = JSON.parse(read(`app/src/i18n/${lang}.json`));
     for (const key of ['chat.free.private', 'chat.paid.private', 'chat.limit.firstPrivate', 'chat.limit.firstPrivateNoPrice']) {
       assert.ok(String(words[key]).includes('%{count}'), `${lang} ${key} names no count`);
     }
     for (const key of ['chat.free.private', 'chat.paid.private', 'chat.first.private']) {
-      assert.ok(String(words[key]).toLowerCase().includes(after.toLowerCase()), `${lang} ${key} does not say what comes after`);
+      assert.match(String(words[key]), after, `${lang} ${key} does not say what comes after`);
     }
-    assert.doesNotMatch(read(`app/src/i18n/${lang}.json`), NO_LIMIT, lang);
     const reply = lang === 'en' || lang === 'es' ? read('worker/src/replies.ts') : String(JSON.parse(read(`worker/src/replies.${lang}.json`)).consent);
-    assert.ok(reply.toLowerCase().includes(after.toLowerCase()), `${lang}: the Worker's consent reply does not say what comes after`);
-    assert.doesNotMatch(reply, NO_LIMIT, `${lang} Worker reply`);
+    assert.match(reply, after, `${lang}: the Worker's consent reply does not say what comes after`);
   }
   for (const [f, line] of [
-    ['legal/privacy.md', `Paid chat is private for up to ${PAID_CHAT_MESSAGES} messages a day:`],
-    ['legal/es/privacidad.md', `El chat de pago es privado hasta ${PAID_CHAT_MESSAGES} mensajes al día:`],
-    ['site/public/privacy.html', `Paid chat is private for up to ${PAID_CHAT_MESSAGES} messages a day:`],
-    ['site/public/es/privacidad.html', `El chat de pago es privado hasta ${PAID_CHAT_MESSAGES} mensajes al día:`],
-  ]) assert.ok(read(f).includes(line), `${f} calls paid chat private with no limit`);
+    ['legal/privacy.md', 'under terms that do not let it use what you type to train or improve its AI'],
+    ['legal/privacy.md', `up to ${PAID_CHAT_MESSAGES} messages a day on the paid AI service`],
+    ['legal/es/privacidad.md', `hasta ${PAID_CHAT_MESSAGES} mensajes al día en el servicio de IA de pago`],
+    ['site/public/privacy.html', 'under terms that do not let it use what you type to train or improve its AI'],
+    ['site/public/privacy.html', `up to ${PAID_CHAT_MESSAGES} messages a day on the paid AI service`],
+    ['site/public/es/privacidad.html', `hasta ${PAID_CHAT_MESSAGES} mensajes al día en el servicio de IA de pago`],
+  ]) assert.ok(read(f).includes(line), `${f} does not say: ${line}`);
+});
+
+// A promise of private or confidential chat must not come back, in any language. What may stay: saying free
+// chat is not private, and asking people to leave out their private details.
+const NOT_A_PROMISE = /\b(?:not|isn't|aren't) private\b|\bprivate (?:details|information)\b|\bno (?:es |son )?privad[oa]s?\b|\b(?:datos|detalles) privados\b|비공개(?:가)? 아|不(?:是|再)?私密|私人/gi;
+const PROMISE = /\bprivate(?:ly)?\b|confidential|\bprivad[oa]s?\b|confidencial|비공개|비밀|私密|保密/i;
+
+test('NEGATIVE: no app line, server reply, legal page or store text promises private or confidential chat', () => {
+  // The probe: the sentences this replaced, one a language, are caught; the warnings that stay are not.
+  for (const old of ['Paid chat is private.', 'Make chat private', 'Tu chat es privado', '유료 채팅은 비공개예요', '付费聊天是私密的', '付費聊天是私密的']) {
+    assert.match(old.replace(NOT_A_PROMISE, ' '), PROMISE, old);
+  }
+  for (const kept of ['Keep chatting (not private)', 'Seguir conversando (no privado)', '무료 대화 (비공개 아님)', '继续聊天（不私密）', 'leave out names and private details']) {
+    assert.doesNotMatch(kept.replace(NOT_A_PROMISE, ' '), PROMISE, kept);
+  }
+  const files = execSync('git ls-files app/src/i18n worker/src legal store', { cwd: new URL('.', root) }).toString().split('\n')
+    .filter(f => /(?:i18n\/[^/]+\.json|replies[^/]*\.(?:ts|json)|\.md)$/.test(f) || /^legal\//.test(f) && /\.(md|html)$/.test(f));
+  for (const lang of Object.keys(AFTER)) assert.ok(files.includes(`app/src/i18n/${lang}.json`), `${lang} strings are scanned`);
+  assert.ok(files.includes('worker/src/replies.ts') && files.some(f => f.startsWith('store/google-play/')) && files.length > 30, 'replies and store listings are scanned');
+  for (const f of files) {
+    // In the app's strings and replies, what a person reads is the value; the key names are code.
+    const lines = f.endsWith('.json') ? Object.entries(JSON.parse(read(f))).map(([k, v]) => [k, String(v)]) : read(f).split('\n').map((l, i) => [String(i + 1), l]);
+    for (const [where, line] of lines) assert.doesNotMatch(line.replace(NOT_A_PROMISE, ' '), PROMISE, `${f} ${where}`);
+  }
 });
 
 test('the first card shows the words that are true for who reads it, and a yes to the old words is asked again', () => {
@@ -240,24 +268,25 @@ test('the first card shows the words that are true for who reads it, and a yes t
   assert.doesNotMatch(read('app/src/chat/ChatScreen.tsx'), /'peace-be-still-free-chat-consent'/);
 });
 
-// The count is a ceiling, not a promise: the Worker's monthly per-install limit can end private chat earlier
-// (worker/src/index.ts), so no surface says "your first 50" are private. It says "up to".
+// The count is a ceiling, not a promise: the Worker's monthly per-install limit can end paid chat earlier
+// (worker/src/index.ts), so no surface says "your first 50". It says "up to".
 const UP_TO = {
-  en: 'Private for up to %{count} messages each day',
-  es: 'Privado en hasta %{count} mensajes',
-  ko: '매일 최대 %{count}개의 메시지',
-  'zh-Hans': '每天最多 %{count} 条消息',
-  'zh-Hant': '每天最多 %{count} 則訊息',
+  en: 'Up to %{count} messages a day that the AI service does not use to improve its AI',
+  es: 'Hasta %{count} mensajes al día que el servicio de IA no usa para mejorar su IA',
+  ko: '하루 최대 %{count}개의 메시지는 AI 서비스가 AI 개선에 쓰지 않아요',
+  'zh-Hans': '每天最多 %{count} 条消息，AI 服务不会用来改进它的 AI',
+  'zh-Hant': '每天最多 %{count} 條訊息，AI 服務不會用來改進它的 AI',
 };
 const FLAT_FIRST = /(?:your|the) first 50 (?:chat |private )?messages each day|primeros 50 mensajes de cada día|매일 처음 50개|每天前 ?50 ?[条條則]/i;
 
-test('the price screen, legal pages and site say "up to" the private count, never that the first 50 are private', () => {
+test('the price screen, legal pages and site say "up to" the paid count, never a flat first 50', () => {
   for (const [lang, line] of Object.entries(UP_TO)) {
     assert.ok(String(JSON.parse(read(`app/src/i18n/${lang}.json`))['paid.fairUse']).includes(line), `${lang} paid.fairUse`);
   }
   for (const f of ['legal/terms.md', 'legal/es/terminos.md', 'legal/privacy.md', 'legal/es/privacidad.md', 'search-loop.config.json', 'site/public/llms-full.txt']) {
     assert.doesNotMatch(read(f), FLAT_FIRST, `${f} promises the first 50`);
   }
-  assert.ok(read('legal/terms.md').includes(`Private for up to ${PAID_CHAT_MESSAGES} messages each day`), 'terms');
-  assert.ok(read('site/public/llms-full.txt').includes(`Private for up to ${PAID_CHAT_MESSAGES} messages each day`), 'the built site');
+  const line = `Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI`;
+  assert.ok(read('legal/terms.md').includes(line), 'terms');
+  assert.ok(read('site/public/llms-full.txt').includes(line), 'the built site');
 });

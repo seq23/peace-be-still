@@ -27,14 +27,14 @@ WHAT YOU GET FREE, AND IT STAYS FREE
 WHAT A PAID PLAN ADDS (MONTHLY OR YEARLY)
 • A whispered sleep session every night, plus sessions made for you
 • A night you write yourself to fall asleep to (ages 18 and over)
-• Unlimited Bible chat that remembers what you are carrying. Private for your first 50 messages each day; after that, chat keeps going, just not private. Your private chats are never used to train AI.
+• Unlimited Bible chat that remembers what you are carrying. Up to 50 messages a day that the AI service does not use to improve its AI. After that, chat keeps going on free AI services that may use what you type. What you type in messages the paid AI service answers is not used to improve its AI.
 • Every past story, longer plans, declaration topics, and offline listening
 
 SCRIPTURE & LANGUAGES
 Scripture is quoted word for word from the King James Version; in Spanish from the Reina-Valera 1909, in Korean from the 개역한글 (1961), and in Chinese from the 1919 Chinese Union Version. Screens and chat speak English, Spanish, Korean, and Chinese; whispered sleep audio and stories are in English and Spanish.
 
 TRANSPARENCY & SUBSCRIPTIONS
-• Chat answers are written by AI and marked AI; free chat and messages beyond your 50 daily private messages go to free AI providers that may learn from them.
+• Chat answers are written by AI and marked AI; free chat, and messages you choose to send after your paid plan's messages for the day run out, go to free AI providers that may learn from them.
 • Peace Be Still is for spiritual reflection and rest, not medical or mental health treatment.
 • Chat is AI, not a pastor, therapist or doctor. In a crisis in the US, call or text 988.
 • No trial. Paid plans renew monthly or yearly until canceled. Prices and renewal terms appear before purchase. Cancel any time in Settings: tap your name, then Subscriptions.

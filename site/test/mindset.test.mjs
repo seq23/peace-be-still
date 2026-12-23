@@ -219,7 +219,7 @@ test("the Mindset hub leads with the paid-plan privacy claim and opens the Imagi
     const s = read(rel);
     assert.equal(doorOf(s), "mindset", rel);
     const claim = claimHtml(lang, "any");
-    assert.match(claim, lang === "es" ? new RegExp(String.raw`<b>Con un plan de pago: chat ilimitado\.<\/b> <small>Privado en hasta ${facts().paid} mensajes`) : new RegExp(String.raw`<b>With a paid plan: unlimited chat\.<\/b> <small>Private for up to ${facts().paid} messages`));
+    assert.match(claim, lang === "es" ? new RegExp(String.raw`<b>Con un plan de pago: chat ilimitado\.<\/b> <small>Hasta ${facts().paid} mensajes al día que el servicio de IA no usa`) : new RegExp(String.raw`<b>With a paid plan: unlimited chat\.<\/b> <small>Up to ${facts().paid} messages a day that the AI service does not use`));
     const at = s.indexOf(claim);
     assert.ok(at > 0 && at - s.indexOf("</h1>") < 80, `${rel}: the claim is not the lead under the heading`);
     for (const name of ["Morning Word", "Imagination Nights"]) assert.ok(words(s).includes(name), `${rel}: ${name}`);

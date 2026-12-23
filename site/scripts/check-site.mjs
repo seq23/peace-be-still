@@ -75,7 +75,8 @@ export function launchFindings(name, text, store) {
 const withoutUrls = (t) => t.replace(/<link rel="manifest"[^>]*>/g, "").replace(/(?:href|src)="[^"]*"/g, "").replace(/https?:\/\/[^\s"<]+/g, "");
 
 // (8) Claims the privacy policy and the app contradict (PR 256 review, 23 Dec 2026): free chat goes to
-// providers that may keep and learn from it, paid chat is private for up to 50 messages a day, and
+// providers that may keep and learn from it, chat is never promised as private or confidential (the one
+// fact we can say is that the paid AI service does not use it to improve its AI), and
 // not every chapter has audio. Legal pages are the source these are held to, so they are not checked.
 // This is the word-level backstop; search-loop's product check reads meaning against product.facts.
 const LEGAL_PAGE = /(?:^|\/)(?:privacy|privacidad|terms|terminos)(?:\.html)?\/?$/;
@@ -88,7 +89,7 @@ const CLAIMS = [
     /\b(?:chats?(?: history)?|conversations?(?: with [^.!?]{0,30})?|messages|reflections) (?:is |are |will )?(?:not|never) (?:be )?(?:used (?:to train|for training)|train)/,
     /\b(?:we|it|they) (?:never|do not|does not|don't|doesn't|will not|won't) (?:use (?:your |the )?(?:chats?|conversations?|messages?|reflections?|words|what you (?:type|write|share|say))[^.!?]{0,20}\b(?:to train|for training)|train[^.!?]{0,30}\b(?:on|with) (?:your |the )?(?:chats?|conversations?|messages?|reflections?|words|what you))/,
     /\btus? (?:chats?|conversaci[oó]n(?:es)?) (?:no|nunca) se usan? para entrenar|\b(?:nunca|no) (?:usamos|utilizamos) (?:tus? )?(?:chats?|conversaci[oó]n(?:es)?|mensajes) para entrenar/,
-  ), /\bpaid\b|de pago|\bprivate (?:chats?|messages?)\b|\bchats? privados?\b|Cloudflare|\b13 (?:to|a) 17\b/i, "says your chats are not used for training without saying paid"],
+  ), /\bpaid\b|de pago|Cloudflare|\b13 (?:to|a) 17\b/i, "says your chats are not used for training without saying paid"],
   [either(
     new RegExp(`\\b${CHAT}(?: [\\w']+){0,5}? (?:is|are|stays?|remains?|(?:is |are )?kept) ${SURE}(?:private|confidential|secure)\\b`),
     new RegExp(`\\bkeeps? (?:[\\w']+ ){0,8}?${CHAT}(?: [\\w']+){0,5}? ${SURE}(?:private|confidential|secure)\\b`),
@@ -97,7 +98,11 @@ const CLAIMS = [
     /\bpaid (?:plan|chat) is private\b|\bwith a paid plan,? (?:it|the chat) is private\b|\bprivate with a paid plan\b/,
     /\b(?:chats?|conversaci[oó]n(?:es)?|mensajes|reflexiones)(?: [\wáéíóúñü]+){0,5}? (?:son|es|est[aá]n?|se mantienen?|se quedan?|siguen?) (?:completamente |totalmente |siempre |estrictamente )?(?:privad[oa]s?|confidencial(?:es)?)\b/,
     /\b(?:completamente|totalmente|siempre) (?:privad[oa]s?|confidencial(?:es)?)\b|\bprivado con un plan de pago\b|\bcon un plan de pago es privado\b/,
-  ), /\b50\b|\bfirst chat\b|\bprimer chat\b|\bwhether\b|\bonly (?:if|when)\b|\?["”]?\s*$|(?:\bnot|n't) (?:completely |entirely |fully |always )?(?:private|confidential|secure)\b|\bno (?:es|son|est[aá]n?) (?:\S+ )?(?:privad|confidencial)/i, "says chat is private without the 50 a day limit"],
+    /\b(?:private|confidential) (?:[\w-]+ )?(?:chats?|messages?|conversations?|(?:short )?answers?)\b|\b(?:chats?|messages?) (?:(?:is|are) )?private\b/,
+    /\b(?:chats?|mensajes|conversaci[oó]n(?:es)?|respuestas)(?: [\wáéíóúñü]+)? privad[oa]s?\b|\bprivado (?:en )?hasta\b/,
+    /\b(?:first chat|paid chat)\b[^.!?]{0,60}\b(?:is|stays) private\b|\b(?:primer chat|chat de pago)\b[^.!?]{0,60}\b(?:es|sigue) privado\b/,
+    /비공개|私密|保密|(?:대화|채팅|메시지)[^.!?]{0,20}비밀/,
+  ), /\bwhether\b|\bonly (?:if|when)\b|\?["”]?(?:\]\()?\s*$|(?:\bnot|n't) (?:completely |entirely |fully |always )?(?:private|confidential|secure)\b|\bno (?:es|son|est[aá]n?) (?:\S+ )?(?:privad|confidencial)|비공개(?:가)? 아|不是私密|不再私密|？/i, "promises private or confidential chat"],
   [either(
     /\b(?:hear|listen(?:ing)? to|read (?:and|or) (?:hear|listen to)) (?:the )?(?:whole|entire) (?:King James |KJV )?Bible\b/,
     /\b(?:whole|entire) (?:King James |KJV )?Bible[^.!?;,]{0,20}\b(?:to|and|or) (?:hear|listen)\b(?! (?:to )?(?:most|many|nearly|some)\b)/,

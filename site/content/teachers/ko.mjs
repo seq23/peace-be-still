@@ -14,7 +14,7 @@ export const words = ({ F, NIGHTS, app, say, topics }) => {
     feat: {
       words: `<li><strong>Morning Word (아침 한 줄):</strong> 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 ${say("mindset.begin.1")} 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(${topics}).</li>`,
       nights: `<li><strong>${app("journey.imaginationNights.name")} (Imagination Nights):</strong> 속삭이듯 들려주는 밤 세션 ${NIGHTS}편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. <strong>음성은 지금 영어와 스페인어로만 나와요.</strong> 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.</li>`,
-      chat: `<li><strong>마인드셋 채팅:</strong> 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 ${F.free}개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 매일 최대 ${F.paid}개 메시지가 비공개이고 AI 학습에 쓰이지 않아요.</li>`,
+      chat: `<li><strong>마인드셋 채팅:</strong> 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 ${F.free}개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 하루 최대 ${F.paid}개의 메시지는 AI 서비스가 AI 개선에 쓰지 않아요.</li>`,
       journal: `<li><strong>휴대폰에만 남는 일기:</strong> 쓰신 내용은 Peace Be Still로 보내지지 않아요(<a href="/privacy" hreflang="en">개인정보 처리방침, 영문</a>).</li>`,
       own: `<li><strong>${app("ownNight.title")}</strong> (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.</li>`,
     },
