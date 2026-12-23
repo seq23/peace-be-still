@@ -66,7 +66,7 @@
         "b5 FAQ answer is 35 words (aim 40-60): \"How much does the app cost after I download it?\""
       ],
       "indexnow_at": "2026-11-19",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-23",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-18",
@@ -151,7 +151,7 @@
         "psalm 91 for sleeping 8 hours"
       ],
       "indexnow_at": "2026-11-19",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-23",
       "indexed": false
     },
     {
@@ -229,8 +229,15 @@
         "b1 title does not put the search first"
       ],
       "indexnow_at": "2026-11-19",
-      "inspected_at": "2026-12-18",
-      "indexed": false
+      "inspected_at": "2026-12-23",
+      "indexed": false,
+      "refreshed": {
+        "at": "2026-12-23",
+        "changes": [],
+        "left": [
+          "the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"the app includes the whole king james bible to read and to hear you mi...\", the page does not)"
+        ]
+      }
     },
     {
       "slug": "does-the-holy-bible-app-cost-money",
@@ -313,7 +320,7 @@
       "extra_queries": [
         "does the bible app cost money"
       ],
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-23",
       "indexed": false
     },
     {
@@ -377,7 +384,7 @@
         "b5 FAQ answer is 39 words (aim 40-60): \"Is there a version of the app for Spanish speakers\""
       ],
       "indexnow_at": "2026-11-20",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-23",
       "indexed": false
     },
     {
@@ -447,7 +454,7 @@
         "daily prayer for black women"
       ],
       "indexnow_at": "2026-11-20",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-23",
       "indexed": false
     },
     {
@@ -507,7 +514,7 @@
         }
       },
       "indexnow_at": "2026-11-21",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-23",
       "indexed": false
     },
     {
@@ -569,13 +576,25 @@
           "checkpoint": "w2",
           "lane": "striking",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "striking",
+          "top3": false
         }
       },
       "extra_queries": [
         "what is the bible verse for prayer before sleeping"
       ],
       "indexnow_at": "2026-11-22",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-23",
       "indexed": false
     },
     {
@@ -622,13 +641,25 @@
           "checkpoint": "w2",
           "lane": "striking",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "striking",
+          "top3": false
         }
       },
       "gate_notes": [
         "b5 FAQ answer is 38 words (aim 40-60): \"Are the Bible stories suitable for my family?\""
       ],
       "indexnow_at": "2026-11-22",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-23",
       "indexed": false
     },
     {
@@ -673,13 +704,25 @@
           "checkpoint": "w2",
           "lane": "striking",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "striking",
+          "top3": false
         }
       },
       "gate_notes": [
         "b2 meta description is 117 chars (aim 120-160)"
       ],
       "indexnow_at": "2026-11-22",
-      "inspected_at": "2026-12-18",
+      "inspected_at": "2026-12-23",
       "indexed": false
     },
     {
@@ -715,12 +758,27 @@
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "indexnow_at": "2026-12-06",
       "extra_queries": [
         "bedtime bible stories for adults",
         "bedtime bible stories audio"
-      ]
+      ],
+      "inspected_at": "2026-12-23",
+      "indexed": false
     },
     {
       "slug": "kjv-audio-bible-psalm-91",
@@ -753,12 +811,27 @@
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b1 title does not put the search first",
         "b5 FAQ answer is 37 words (aim 40-60): \"Can I listen to Psalm 91 in the app?\""
       ],
-      "indexnow_at": "2026-12-06"
+      "indexnow_at": "2026-12-06",
+      "inspected_at": "2026-12-23",
+      "indexed": false
     },
     {
       "slug": "african-american-vernacular-bible",
@@ -792,11 +865,26 @@
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "indexnow_at": "2026-12-06",
       "extra_queries": [
         "african american bible stories"
-      ]
+      ],
+      "inspected_at": "2026-12-23",
+      "indexed": false
     },
     {
       "slug": "bible-sleep-stories-no-ads",
@@ -831,8 +919,23 @@
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
-      "checks": {},
-      "indexnow_at": "2026-12-08"
+      "checks": {
+        "w2": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-08",
+      "inspected_at": "2026-12-23",
+      "indexed": false
     },
     {
       "slug": "who-are-black-americans-in-the-bible",
@@ -864,8 +967,23 @@
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
-      "checks": {},
-      "indexnow_at": "2026-12-08"
+      "checks": {
+        "w2": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-08",
+      "inspected_at": "2026-12-23",
+      "indexed": false
     },
     {
       "slug": "what-tribe-are-black-people-in-the-bible-verse",
@@ -897,11 +1015,26 @@
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b5 FAQ answer is 34 words (aim 40-60): \"Can I read the Bible in Spanish?\""
       ],
-      "indexnow_at": "2026-12-08"
+      "indexnow_at": "2026-12-08",
+      "inspected_at": "2026-12-23",
+      "indexed": false
     },
     {
       "slug": "prayer-for-sleep-and-healing-abide-8-hr",
@@ -957,8 +1090,23 @@
         "https://peacebestillapp.com/"
       ],
       "linked_from": [],
-      "checks": {},
-      "indexnow_at": "2026-12-09"
+      "checks": {
+        "w2": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-09",
+      "inspected_at": "2026-12-23",
+      "indexed": false
     },
     {
       "slug": "bible-chat-app-customer-service",
@@ -1014,8 +1162,23 @@
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
-      "checks": {},
-      "indexnow_at": "2026-12-09"
+      "checks": {
+        "w2": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-09",
+      "inspected_at": "2026-12-23",
+      "indexed": false
     },
     {
       "slug": "bible-asmr-app",
@@ -1050,8 +1213,23 @@
         "https://peacebestillapp.com/kjv-bible-app/"
       ],
       "linked_from": [],
-      "checks": {},
-      "indexnow_at": "2026-12-09"
+      "checks": {
+        "w2": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-09",
+      "inspected_at": "2026-12-23",
+      "indexed": false
     },
     {
       "slug": "does-the-haven-app-cost-money",
@@ -1143,8 +1321,23 @@
         "https://peacebestillapp.com/free-bible-chat/"
       ],
       "linked_from": [],
-      "checks": {},
-      "indexnow_at": "2026-12-10"
+      "checks": {
+        "w2": {
+          "at": "2026-12-23",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-10",
+      "inspected_at": "2026-12-23",
+      "indexed": false
     },
     {
       "slug": "free-bedtime-scripture-audio-no-credit-card-or-trial",
@@ -1287,7 +1480,8 @@
         "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/"
       ],
       "linked_from": [],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-23"
     },
     {
       "slug": "bible-verses-for-sleep-8-hours",
@@ -1327,7 +1521,8 @@
         "bible verses for sleep and rest",
         "bible verses to relax and sleep",
         "calming bible verses for sleep"
-      ]
+      ],
+      "indexnow_at": "2026-12-23"
     },
     {
       "slug": "salmo-4-vers-culo-8",
