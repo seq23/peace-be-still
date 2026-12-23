@@ -31,14 +31,21 @@ const saved = async () => JSON.parse((await AsyncStorage.getItem(TOKEN_KEY)) ?? 
  *  key), never replaced by a new id; a new id is made only for a first chat or a new age band. */
 const tokenRequests = new Map<Age, Promise<string>>();
 
-// One shared request per age, with its own limit: a request that never answers must not be handed to the next send.
-function token(age: Age, fetcher: typeof fetch, refresh = false, waitMs = CHAT_WAIT_MS): Promise<string> {
-  const pending = tokenRequests.get(age);
-  if (pending) return pending;
-  const request = within(waitMs, signal => fetchToken(age, fetcher, refresh, signal)).finally(() => tokenRequests.delete(age));
-  tokenRequests.set(age, request);
-  return request;
+// One shared request per age, with its own limit. `gaveUp` is the waiting send's signal: a request it stops waiting
+// for is forgotten at that moment, so the next send asks afresh instead of being handed the stuck one.
+function token(age: Age, fetcher: typeof fetch, refresh = false, waitMs = CHAT_WAIT_MS, gaveUp?: AbortSignal): Promise<string> {
+  let request = tokenRequests.get(age);
+  if (!request) {
+    const made: Promise<string> = within(waitMs, signal => fetchToken(age, fetcher, refresh, signal)).finally(() => forget(age, made));
+    tokenRequests.set(age, (request = made));
+  }
+  const waiting = request;
+  gaveUp?.addEventListener('abort', () => forget(age, waiting), { once: true });
+  return waiting;
 }
+
+/** Only the request itself is removed, never a newer one that has taken its place. */
+const forget = (age: Age, request: Promise<string>) => { if (tokenRequests.get(age) === request) tokenRequests.delete(age); };
 
 async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean, signal: AbortSignal): Promise<string> {
   const old = await saved();
@@ -74,7 +81,7 @@ export async function sendChat(settings: Settings, conversation: string, message
     for (const refresh of [false, true]) {
       const res = await fetcher(`${CHAT_API}/chat`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${await token(age, fetcher, refresh, waitMs)}` },
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${await token(age, fetcher, refresh, waitMs, signal)}` },
         body: JSON.stringify(body),
         signal, // already aborted if the token came too late: nothing is sent after giving up
       });
