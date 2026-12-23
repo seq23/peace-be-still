@@ -193,7 +193,7 @@
   "paid.fairUse": "每天前 %{count} 条消息是私密的；之后聊天仍可继续，只是不再私密。",
   "paid.restore": "恢复购买",
   "paid.terms": "条款",
-  "paid.privacy": "隐私",
+  "paid.privacy": "隐私（英文）",
   "paid.apple": "费用从你的 Apple 账户扣除。要停止续订，请在当前周期结束前至少 24 小时到 Apple 订阅中取消。",
   "paid.loading": "正在从 App Store 获取价格",
   "paid.unavailable": "现在无法获取 App Store 价格。",

@@ -6,7 +6,8 @@ import { journeyLanguage, type Settings } from '../model';
 import type { BookState } from './book';
 
 /** Held only while the privacy page its readers are shown does not cover My wish. Korean and Chinese phones are shown the
- *  English page (app/paid), Spanish phones the Spanish one; both name My wish. No native-reader hold (owner ruling 23 Dec 2026). */
+ *  English page (app/paid), Spanish phones the Spanish one; both name My wish. No native-reader hold (owner ruling 23 Dec 2026).
+ *  Also held: a language whose phone could ever send a wish off with no notice in that language (test/wishStays.unit.ts). */
 export const HELD_LANGUAGES: Language[] = [];
 
 const held = (language: Language) => HELD_LANGUAGES.includes(language);
