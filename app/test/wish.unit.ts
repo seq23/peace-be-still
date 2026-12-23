@@ -131,6 +131,9 @@ test('lengths, emoji and saving the same page again', async () => {
   const book = p.open();
   await book.keepWish('x'.repeat(WISH_MAX + 20));
   assert.equal(book.state().book!.wish!.text.length, WISH_MAX);
+  // The limit falls in the middle of an emoji: the whole emoji goes, never half of it.
+  await book.keepWish(`${'x'.repeat(WISH_MAX - 1)}🏡`);
+  assert.equal(book.state().book!.wish!.text, 'x'.repeat(WISH_MAX - 1));
   await book.keepWish('Soft mornings ☀️🏡');
   assert.equal(book.state().book!.wish!.text, 'Soft mornings ☀️🏡');
   await book.savePage(page('a', 'y'.repeat(PAGE_MAX + 5)));
