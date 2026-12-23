@@ -1,6 +1,6 @@
 # Privacy policy
 
-Effective: December 2, 2026
+Effective: December 23, 2026
 
 This policy covers the Peace Be Still app and the website peacebestillapp.com. Peace Be Still is made by Spry Labs, the trade name of Redwood Reserve Holdings LLC, a Wyoming limited liability company. Write to info@peacebestillapp.com with any privacy question or request.
 
