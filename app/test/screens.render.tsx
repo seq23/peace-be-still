@@ -4822,6 +4822,12 @@ const WAYS_FILE = 'file:///doc/own-nights/my-wish-ways.json';
 async function phoneWithWish() { await freshWish(); phoneFiles().set(WISH_FILE, seedWish()); }
 const wayMount = (way: string, value: Settings = wishMindset) => asPaid(() => mount('today', value, { way }, wayScreens.way));
 const countNow = (tree: ReactTestRenderer) => host(tree, 'Text').find(n => n.props.testID === 'way-count')?.children.join('');
+/** A card by its whole spoken label: the Write card's hint names 3-6-9 too. */
+async function tapCard(tree: ReactTestRenderer, label: string) {
+  const card = host(tree, 'Pressable').find(n => n.props['aria-label'] === label);
+  assert.ok(card, `no card ${label} in: ${strings(tree)}`);
+  await act(async () => card.props.onPress());
+}
 
 wishTest('ways: the chooser is offered on Today, opens 3-6-9 and Today then offers the one she chose', async () => {
   await phoneWithWish(); setHour(9);
@@ -4830,8 +4836,8 @@ wishTest('ways: the chooser is offered on Today, opens 3-6-9 and Today then offe
   assert.deepEqual(calls.at(-1), ['push', '/ways']);
   await closePaid(today);
   const chooser = await asPaid(() => mount('today', wishMindset, {}, wayScreens.ways));
-  await press(chooser, en['wish.verb.write']);
-  await press(chooser, en['wish.way.369']);
+  await tapCard(chooser, en['wish.verb.write']);
+  await tapCard(chooser, en['wish.way.369']);
   assert.deepEqual(calls.at(-1), ['push', { pathname: '/way/[way]', params: { way: '369' } }]);
   await later(20);
   await closePaid(chooser);
@@ -4840,7 +4846,7 @@ wishTest('ways: the chooser is offered on Today, opens 3-6-9 and Today then offe
   await closePaid(again);
 });
 
-wishTest('ways: 3-6-9 counts a typed line and a paper line, and both are there after the app is closed', async () => {
+wishTest('ways: 3-6-9 keeps a typed line and half a line through closing, and paper finishes the part', async () => {
   await phoneWithWish(); setHour(9);
   const first = await wayMount('369');
   assert.equal(countNow(first), '0 of 3');
@@ -4848,15 +4854,15 @@ wishTest('ways: 3-6-9 counts a typed line and a paper line, and both are there a
   await typeInto(first, en['wish.ways.lineLabel'], 'TEST my key is in the blue door');
   await press(first, en['wish.ways.keepLine']);
   assert.equal(countNow(first), '1 of 3');
-  await press(first, en['wish.ways.paper']);
-  assert.equal(countNow(first), '2 of 3');
   // Half a line, then she closes it.
   await typeInto(first, en['wish.ways.lineLabel'], 'TEST half a li');
   await closePaid(first);
   const back = await wayMount('369');
-  assert.equal(countNow(back), '2 of 3');
+  assert.equal(countNow(back), '1 of 3');
   assert.equal(inputs(back)[0]?.props.value, 'TEST half a li');
+  // Paper counts in full.
   await press(back, en['wish.ways.paper']);
+  assert.equal(countNow(back), '3 of 3');
   assert.ok(strings(back).includes(en['wish.369.partDone']), strings(back));
   await closePaid(back);
 });
@@ -4908,7 +4914,7 @@ wishTest('ways: letting the wish go takes its counts with it', async () => {
 wishTest('ways: never on the faith door, and held with the rest until the privacy words are public', async () => {
   await phoneWithWish();
   for (const [name, params] of [['ways', {}], ['way', { way: '369' }]] as const) {
-    const faith = await asPaid(() => mount('today', { ...wishMindset, door: 'faith' }, params, wayScreens[name]));
+    const faith = await asPaid(() => mount('today', { ...wishMindset, door: 'faith', journey: 'hush-harbor' }, params, wayScreens[name]));
     assert.equal(host(faith, 'Redirect')[0]?.props.href, '/today', `faith door: ${name}`);
     await closePaid(faith);
     release.privacyWordsPublic = false;
