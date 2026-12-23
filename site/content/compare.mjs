@@ -344,6 +344,7 @@ ${V(verse)}
 <li><strong>Write it:</strong> one wish in My wish, then pages about the day it is true. Free, and they stay on your phone.</li>
 <li><strong>Count it:</strong> 3-6-9, 55x5, repeat, mirror and whisper, with your count kept. Free.</li>
 <li><strong>Say it:</strong> one Morning Word line out loud. Free every day.</li>
+<li><strong>Notice it:</strong> write what happened, three lines of thanks, one small step, or let it go. Free.</li>
 <li><strong>Sleep on it:</strong> an Imagination Night, read softly on a dark screen. Your first night is free, then one a week; a plan opens one every night, and adults on a plan can write their own.</li>
 </ul>
 <p class="muted">A practice for your own mind, not a promise of any result.</p>`],

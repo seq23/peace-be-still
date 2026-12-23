@@ -1260,6 +1260,13 @@ const HUB_EN = {
 <li><strong>Repeat it, In the mirror, Whisper it:</strong> say your line and tap to count.</li>
 </ul>
 <p class="muted">Counting keeps your place. It does not make anything happen.</p>`],
+    ["After you write it: notice, give thanks, act, let go", `<p>Four quiet screens for the days after. All four are free.</p>
+<ul>
+<li><strong>It's showing up:</strong> write what happened, even a little. Nothing yet is fine.</li>
+<li><strong>Thank you:</strong> three lines of thanks.</li>
+<li><strong>One small thing:</strong> one step you can take today that fits your wish.</li>
+<li><strong>Let it go:</strong> set down what is not yours to carry.</li>
+</ul>`],
     ["Morning Word · Daily Declarations", `<p>One short line to say out loud each morning, and again at night, such as ${say("mindset.calm.1")} or ${say("mindset.confidence.2")} The daily line is free. A plan adds topics: ${TOPICS("en")}. There is at most one gentle reminder a day, and you can turn it off.</p>`],
     ["Imagination Nights", `<p>Whispered night sessions in four parts: a slow body settle, a short teaching, one scene read softly (“The Key in Your Hand”, “Walking In Like You Belong”, “A Quiet House”), then quiet. The screen stays dark and dims, a sleep timer fades the voice out, and nothing plays next. You can also write your own scene: “Write it as if it is true now.” Your first night is free, then one a week; a plan opens one every night.</p>`],
     ["The Mindset chat", `<p>Say what is on your mind and get a short, calm answer. Every answer is marked AI; it is not a counselor or a person. If you mention self-harm or abuse, it shows the 988 Lifeline and other help straight away.</p>
@@ -1308,6 +1315,13 @@ const HUB_ES = {
 <li><strong>Repítela, Frente al espejo, Susúrrala:</strong> di tu frase y toca para contarla.</li>
 </ul>
 <p class="muted">Contar es para no perder el hilo. No hace que nada pase.</p>`],
+    ["Después de escribirlo: nota, agradece, actúa y suelta", `<p>Cuatro pantallas tranquilas para los días que siguen. Las cuatro son gratis.</p>
+<ul>
+<li><strong>Ya se nota:</strong> escribe lo que pasó, aunque sea poco. Si todavía no hay nada, está bien.</li>
+<li><strong>Gracias:</strong> tres líneas de gratitud.</li>
+<li><strong>Una cosa pequeña:</strong> un paso que puedes dar hoy y que va con tu deseo.</li>
+<li><strong>Suéltalo:</strong> deja lo que no te toca cargar.</li>
+</ul>`],
     ["Morning Word · Daily Declarations", `<p>Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como ${say("mindset.calm.1", "es")} o ${say("mindset.confidence.2", "es")} La frase diaria es gratis. Un plan suma temas: ${TOPICS("es")}. Hay como mucho un recordatorio suave al día, y se puede apagar.</p>`],
     ["Imagination Nights", `<p>Sesiones nocturnas susurradas en cuatro partes: soltar el cuerpo, una enseñanza corta, una escena leída en voz baja (“Alguien que se alegra de verte”, “La mañana de después”, “En paz contigo”) y luego silencio. La pantalla se queda oscura, un temporizador baja la voz poco a poco y no sigue nada después. También puedes escribir tu propia escena. La primera noche es gratis, luego una por semana; un plan abre una cada noche.</p>`],
     ["El chat de Mentalidad", `<p>Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada respuesta está marcada como IA; no es un consejero ni una persona. Si mencionas hacerte daño o abuso, muestra la línea 988 y otras ayudas de inmediato.</p>
