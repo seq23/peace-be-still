@@ -156,12 +156,15 @@ export function createWays(storage: WaysStorage, wishNow: () => Promise<string |
     paper55: (wishId: string, day: string) => change(wishId, raw => add55(raw, day, ROUND_55)),
     restart55: (wishId: string) => change(wishId, raw => ({ ...raw, run: { sets: 0, lines: 0, last: null } })),
     tap: (wishId: string, day: string, tap: Tap) => change(wishId, raw => onDay(raw, day, d => ({ ...d, [tap]: d[tap] + 1 }))),
-    /** Takes the file off the phone: her letting a wish go, or starting a damaged count again. */
+    /** Takes the file off the phone: her letting a wish go (`then`), or starting a damaged count again. The wish
+     *  goes first, so a let-go that cannot be saved costs her no count. A count tapped meanwhile waits for this
+     *  turn, then finds its wish gone and writes nothing. */
     clear: (then?: () => Promise<boolean>) => next(async () => {
-      await storage.remove();
+      if (then && !(await then())) return false;
+      // Once the wish is gone, a file that will not delete belongs to no wish and is never read again.
+      await (then ? storage.remove().catch(() => undefined) : storage.remove());
       publish({ wishId: null, ways: null, failed: false });
-      // Still this job's turn: a count tapped meanwhile waits, then finds its wish gone and writes nothing.
-      return then ? then() : true;
+      return true;
     }).catch(() => false),
   };
 }

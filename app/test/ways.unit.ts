@@ -176,6 +176,18 @@ test('letting the wish go while a count is running leaves no count and no typed 
   assert.equal(p.ways.state().ways!.draft, '');
 });
 
+test('a let-go that cannot be saved keeps the wish and every count', async () => {
+  const p = await withWish();
+  assert.ok(await p.ways.paper369(p.id, DAY, 0));
+  p.fail.full = true;
+  assert.equal(await p.ways.clear(() => p.book.letGo()), false);
+  p.fail.full = false;
+  const again = p.open();
+  await again.ways.load(p.id);
+  assert.equal(again.book.state().book!.wish!.id, p.id);
+  assert.equal(todayOf(again.ways.state().ways!, DAY).three[0], 3);
+});
+
 test('a very long line is cut to the limit, on the way in and when read back', async () => {
   const p = await withWish();
   assert.ok(await p.ways.keepDraft(p.id, 'a'.repeat(LINE_MAX * 4)));
