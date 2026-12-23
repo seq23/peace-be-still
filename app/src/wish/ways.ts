@@ -2,7 +2,7 @@
 // wish, so a damaged count never locks her wish or pages. Every count belongs to one wish: a write for a wish she
 // has let go is refused, and a new wish starts at nothing. Nothing is ever "missed": 3-6-9 is counted per practice
 // day, and 55x5 moves on only when a set of 55 is complete, however many days that takes.
-import { cut, type BookStorage } from './book';
+import { cut, type BookState, type BookStorage } from './book';
 
 export const WAY_IDS = ['pages', '369', '55x5', 'thanks', 'declaration', 'repeat', 'mirror', 'whisper', 'one', 'scene', 'showing', 'letgo'] as const;
 export type WayId = (typeof WAY_IDS)[number];
@@ -98,8 +98,12 @@ export function offeredDone(ways: Ways, way: WayId, now: Date): boolean {
 export interface WaysState { wishId: string | null; ways: Ways | null; failed: boolean }
 export interface WaysStorage extends BookStorage { remove(): Promise<void> }
 
-/** `wishNow` says which wish is on the phone at this moment (null: none). */
-export function createWays(storage: WaysStorage, wishNow: () => Promise<string | null>) {
+/** Which wish the phone holds: null when it was read and holds none, undefined when it could not be read. */
+export const wishIdOf = ({ book, failed }: BookState): string | null | undefined =>
+  (failed || !book ? undefined : book.wish?.id ?? null);
+
+/** `wishNow` says which wish is on the phone at this moment (see `wishIdOf`). */
+export function createWays(storage: WaysStorage, wishNow: () => Promise<string | null | undefined>) {
   let state: WaysState = { wishId: null, ways: null, failed: false };
   let line: Promise<unknown> = Promise.resolve();
   const listeners = new Set<() => void>();
@@ -166,6 +170,9 @@ export function createWays(storage: WaysStorage, wishNow: () => Promise<string |
     did: (wishId: string, day: string) => change(wishId, raw => onDay(raw, day, d => ({ ...d, did: 1 }))),
     /** She let something go. Only that it happened is kept: the words never reach this store. */
     release: (wishId: string, day: string) => change(wishId, raw => onDay(raw, day, d => ({ ...d, released: d.released + 1 }))),
+    /** A file whose wish was let go but would not delete (or the app died in between) goes now, so no typed line of
+     *  hers stays behind. Only when the wish is known to be gone: an unreadable wish book keeps every count. */
+    sweep: () => next(async () => { if (await wishNow() === null) await storage.remove(); }).catch(() => undefined),
     /** Takes the file off the phone: her letting a wish go (`then`), or starting a damaged count again. The wish
      *  goes first, so a let-go that cannot be saved costs her no count. A count tapped meanwhile waits for this
      *  turn, then finds its wish gone and writes nothing. */

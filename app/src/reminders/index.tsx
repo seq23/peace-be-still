@@ -96,20 +96,21 @@ export function useReminder() {
   const [ready, setReady] = useState(false);
   const api = reminderApi();
   // 새벽기도 gets a dawn reminder, Morning Word a morning one, the other journeys an evening one, each in its own words.
-  const kind = reminderKind(useSettings().settings.journey);
-  const content: ReminderContent = { title: t('reminder.title'), body: t(WORDS[kind].body), body369: t('reminder.body.369'), kind };
+  const { journey, door } = useSettings().settings;
+  const kind = reminderKind(journey);
+  const content: ReminderContent = { title: t('reminder.title'), body: t(WORDS[kind].body), body369: t('reminder.body.369'), kind, may369: door === 'mindset' };
   const time = timeOf(state, kind);
   useEffect(() => {
     let live = true;
     void load().then(async () => {
-      // Once per app open, and again when the journey's kind or language changes (Psalm Nights' 8:30 PM to
-      // 새벽기도's 5:00): the phone's schedule is made to match (clears anything stale, books the one reminder).
-      const key = `${kind}|${t.locale}`;
+      // Once per app open, and again when the journey's kind, language or door changes (Psalm Nights' 8:30 PM to
+      // 새벽기도's 5:00): the phone's schedule is made to match (clears anything stale, books what the state asks).
+      const key = `${kind}|${t.locale}|${door}`;
       if (api && syncedFor !== key) { syncedFor = key; const next = await sync(api, current, content); if (next !== current) publish(next); }
       if (live) setReady(true);
     });
     return () => { live = false; };
-  }, [kind, t.locale]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [kind, t.locale, door]); // eslint-disable-line react-hooks/exhaustive-deps
   const run = useCallback(async (change: (s: ReminderState) => Promise<ReminderState> | ReminderState) => publish(await change(current)), []);
   return {
     state, time, kind, ready, available: !!api,
@@ -128,6 +129,12 @@ export function useReminder() {
 }
 
 export { formatTime } from './reminder';
+
+/** Always mounted (app/_layout), so a change of door or language rebooks even when no reminder screen is open. */
+export function ReminderSync() {
+  useReminder();
+  return null;
+}
 
 /** Whether Today shows the reminder's pre-ask now (its pill is then Today's one button, so the paid card waits). */
 export function offersReminder(reminder: ReturnType<typeof useReminder>) {
@@ -153,7 +160,7 @@ export function ReminderOffer() {
   );
 }
 
-/** Settings: one switch, the time, and (if the phone said no) how to allow it there. */
+/** Settings: one switch for every reminder, the daily one's time, and (if the phone said no) how to allow it there. */
 export function ReminderSettings() {
   const t = useT();
   const c = usePalette();
@@ -161,14 +168,15 @@ export function ReminderSettings() {
   if (!reminder.available) return null;
   const { state } = reminder;
   const time = formatTime(reminder.time, t.locale);
+  const any = state.on || has369(state);
   return (
     <View style={{ gap: 10, marginTop: 10 }}>
-      <SwitchRow title={t('reminder.settings.title')} detail={state.on ? (has369(state) ? t('reminder.settings.replaced') : t('reminder.settings.on', { time })) : t('reminder.settings.off')}
-        value={state.on} onChange={on => void (on ? reminder.turnOn() : reminder.turnOff())} />
+      <SwitchRow title={t('reminder.settings.title')} detail={has369(state) ? t('reminder.settings.replaced') : state.on ? t('reminder.settings.on', { time }) : t('reminder.settings.off')}
+        value={any} onChange={on => void (on ? reminder.turnOn() : reminder.turnOff())} />
       {state.on && <Card>
         <TimePicker value={reminder.time} label={t('reminder.settings.time')} shown={time} onClose={next => void reminder.setTime(next)} />
       </Card>}
-      {!state.on && state.osDenied && <Card>
+      {!any && state.osDenied && <Card>
         <Body>{t('reminder.settings.denied')}</Body>
         <Body>{t('reminder.settings.deniedInApp')}</Body>
         <TextLink onPress={() => void Linking.openSettings()}>{t('reminder.settings.openPhone')}</TextLink>

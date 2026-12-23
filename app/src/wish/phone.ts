@@ -9,7 +9,7 @@ import { ensureKeptFolder, excludeKeptFolder, keptFolder, WAYS_FILE, WISH_FILE }
 import { safeFile } from '../ownNight/shelf';
 import { createVisit } from './back';
 import { createBook, isWholeBook, type BookStorage } from './book';
-import { createWays, isWholeWays } from './ways';
+import { createWays, isWholeWays, wishIdOf } from './ways';
 
 export const WISH_KEY = 'peace-be-still-wish';
 export const WAYS_KEY = 'peace-be-still-wish-ways';
@@ -44,7 +44,7 @@ export const wishBook = createBook(kept(WISH_KEY, WISH_FILE, isWholeBook));
 
 export const wishWays = createWays(kept(WAYS_KEY, WAYS_FILE, isWholeWays), async () => {
   await wishBook.load();
-  return wishBook.state().book?.wish?.id ?? null;
+  return wishIdOf(wishBook.state());
 });
 
 export const wishVisit = createVisit({
@@ -62,7 +62,7 @@ export function useCameBack(wishId: string | undefined, day: string) {
 /** Her wish and pages, read when a screen that shows them opens. */
 export function useWishBook() {
   const state = useSyncExternalStore(wishBook.subscribe, wishBook.state, wishBook.state);
-  useEffect(() => { void wishBook.load(); }, []);
+  useEffect(() => { void wishBook.load().then(() => wishWays.sweep()); }, []);
   return { ...state, retry: wishBook.load };
 }
 
@@ -74,7 +74,7 @@ export function useWishWays(wishId: string | null | undefined) {
   return { ways: mine ? state.ways : null, failed: mine && state.failed, retry: () => wishId ? wishWays.load(wishId) : Promise.resolve() };
 }
 
-/** She lets this one go: its counts first (the line she was typing is in them), then the wish. False: still here. */
+/** She lets this one go: the wish, then its counts (the line she was typing is in them). False: still here. */
 export async function letWishGo() {
   return wishWays.clear(() => wishBook.letGo());
 }
