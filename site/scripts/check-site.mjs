@@ -73,6 +73,30 @@ export function launchFindings(name, text, store) {
 }
 const withoutUrls = (t) => t.replace(/<link rel="manifest"[^>]*>/g, "").replace(/(?:href|src)="[^"]*"/g, "").replace(/https?:\/\/[^\s"<]+/g, "");
 
+// (8) Claims the privacy policy and the app contradict (PR 256 review, 23 Dec 2026): free chat goes to
+// providers that may keep and learn from it, paid chat is private for the first 50 messages a day, and
+// not every chapter has audio. Legal pages are the source these are held to, so they are not checked.
+const LEGAL_PAGE = /(?:^|\/)(?:privacy|privacidad|terms|terminos)(?:\.html)?\/?$/;
+const CLAIMS = [
+  [/(?<!identificador (?:de instalación )?)(?:\banonym(?:ous|ously|ity)\b(?! install id| app user id)|\banónim[oa]s?\b|익명|匿名)/i, null, "says something is anonymous"],
+  [/\byour (?:chats?(?: history)?|conversations?(?: with [^.!?]{0,30})?) (?:is|are) (?:not|never) used (?:to train|for training)\b|\btus? (?:chats?|conversaci[oó]n(?:es)?) (?:no|nunca) se usan? para entrenar/i, /\bpaid\b|de pago/i, "says your chats are not used for training without saying paid"],
+  [/\bpaid (?:plan|chat) is private\b|\bwith a paid plan,? (?:it|the chat) is private\b|\bprivate with a paid plan\b|\bprivado con un plan de pago\b|\bcon un plan de pago es privado\b/i, /\b50\b/, "says paid chat is private without the 50 a day limit"],
+  [/\b(?:hear|listen(?:ing)? to|read (?:and|or) (?:hear|listen to)) (?:the )?(?:whole|entire) (?:King James |KJV )?Bible\b/i, null, "says the whole Bible can be heard"],
+];
+// Sentences, with what a search result shows (meta and JSON-LD text) read like the page's own words.
+const sentences = (text) => [text, ...[...text.matchAll(/<meta[^>]*?content="([^"]*)"/g)].map((m) => m[1])].join("\n")
+  .replace(/<\/?(?:p|li|h[1-6]|div|td|th|tr|br|title|script|ul|ol|table|section|header|footer|main|nav)\b[^>]*>/gi, "\n")
+  .replace(/<[^>]+>/g, "")
+  .split(/(?<=[.!?。])\s+|\n+|"[,}\]:]/);
+export function claimFindings(name, text) {
+  if (LEGAL_PAGE.test(name)) return [];
+  const all = sentences(text);
+  return CLAIMS.flatMap(([re, unless, why]) => {
+    const hit = all.find((t) => re.test(t) && !unless?.test(t));
+    return hit ? [`${name}: ${why} (${hit.trim().slice(0, 140)})`] : [];
+  });
+}
+
 export function check(files, storeState = storeConfig()) {
   // (7) llms-full.txt is split into its pages, each carrying its own page's door.
   files = files.flatMap(([name, text]) => {
@@ -102,6 +126,7 @@ export function check(files, storeState = storeConfig()) {
     if (store) findings.push(`${name}: a store link or badge outside the store CTA (${store[0]})`);
     for (const b of text.matchAll(/class="store-badge" href="([^"]*)"/g)) if (!/^\/api\/go\/(?:app-store|google-play)(?:\?|$)/.test(b[1])) findings.push(`${name}: a store badge that skips the /api/go/ tap count (${b[1]})`);
     findings.push(...launchFindings(name, withoutUrls(text), storeState));
+    findings.push(...claimFindings(name, withoutUrls(text)));
     for (const [re, why] of banned) if (re.test(text)) findings.push(`${name}: ${why} (${text.match(re)[0]})`);
     if (/<form\b/i.test(text)) findings.push(`${name}: a form (sign-ups are closed; the site collects nothing)`);
     if (/<input\b/i.test(text)) findings.push(`${name}: an input (the site collects nothing)`);

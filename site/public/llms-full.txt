@@ -2144,7 +2144,7 @@ Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas
 
 ## Respuesta rápida
 
-Morning Word te da una frase para decir en voz alta cada mañana. Imagination Nights son 30 sesiones susurradas para dormir alrededor de una escena. El chat conversa contigo con calma; con un plan de pago es privado.
+Morning Word te da una frase para decir en voz alta cada mañana. Imagination Nights son 30 sesiones susurradas para dormir alrededor de una escena. El chat conversa contigo con calma; con un plan de pago es privado en tus primeros 50 mensajes de cada día.
 
 Para quién es esta página: quien quiere afirmaciones, visualización y un lugar privado para pensar, en una sola app tranquila.
 
@@ -2223,7 +2223,7 @@ Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualiza
 <!-- page: https://peacebestillapp.com/es/preguntas/ door=neutral -->
 Title: Preguntas sobre la Biblia y el sueño · Peace Be Still
 URL: https://peacebestillapp.com/es/preguntas/
-Updated: 2026-12-02
+Updated: 2026-12-22
 
 # Preguntas
 
@@ -2319,7 +2319,7 @@ Respuestas claras, con versículos citados palabra por palabra.
 
 - Palabra de DiosDeclaraciones de feDeclaraciones para decir con fe, cada una con su versículo.
 
-Por Peace Be Still · una app de Spry Labs · Actualizado el 2 dic 2026
+Por Peace Be Still · una app de Spry Labs · Actualizado el 22 dic 2026
 
 <!-- page: https://peacebestillapp.com/es/preguntas/abraham-hicks-ensenanzas/ door=mindset -->
 Title: Las enseñanzas de Abraham-Hicks · Peace Be Still
@@ -9698,7 +9698,7 @@ Mindset is one of the two doors in Peace Be Still, for calm words in the morning
 
 ## Quick answer
 
-Morning Word gives you one line to say out loud each morning. Imagination Nights are 30 whispered sleep sessions built around a scene. The chat talks things through calmly; with a paid plan it is private.
+Morning Word gives you one line to say out loud each morning. Imagination Nights are 30 whispered sleep sessions built around a scene. The chat talks things through calmly; with a paid plan it is private for your first 50 messages each day.
 
 What this page is best for: people who want affirmations, visualization and a private place to think, in one calm app.
 
@@ -9895,7 +9895,7 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/ door=neutral -->
 Title: Bible, sleep and app questions · Peace Be Still
 URL: https://peacebestillapp.com/questions/
-Updated: 2026-12-22
+Updated: 2026-12-23
 
 # Questions
 
@@ -9923,27 +9923,27 @@ Plain answers, with every verse quoted word for word.
 
 - God's WordNight prayerA prayer for tonight, five steps, and a 3 a.m. prayer.
 
-- For everyoneA Bedtime Prayer for AdultsFind a quiet bedtime prayer for adults. Read or listen to whispered Psalms, daily Bible stories told in a Black church voice, and Reina-Valera 1909.
+- God's WordA Bedtime Prayer for AdultsA quiet prayer to end the day.
 
-- For everyoneBible Verses for a Nightly Practice of RestFind comfort in the King James Bible for your nightly practice. Read Psalms and verses to settle your heart before a long night of rest and quiet prayer.
+- God's WordBible Verses for a Nightly Practice of RestVerses to read before a long night.
 
-- For everyoneBible verses for sleepless nightsRead and hear KJV Bible verses for sleepless nights. Enjoy whispered Psalms, daily prayers, and no surprise charges on your phone.
+- God's WordBible verses for sleepless nightsKing James verses for a night without sleep.
 
-- For everyoneHow to find Christian guided breathing and scripture for overthinkingFind calm in scripture. Learn how to choose a nightly practice for overthinking using Bible verses, whispered Psalms, and prayerful reflection.
+- God's WordHow to find Christian guided breathing and scripture for overthinkingScripture for a mind that will not slow down.
 
-- For everyoneHow to find free bedtime scripture audio without a trialLooking for free bedtime scripture audio without a credit card or trial? Learn how to choose a nightly practice that fits your needs and your budget.
+- God's WordHow to find free bedtime scripture audio without a trialWhat to check before paying for bedtime audio.
 
-- For everyoneListening to Psalm 91 in the King James VersionListen to the comfort of Psalm 91 in the King James Version. Find peace in your nightly practice with whispered scripture readings and daily Bible prayer.
+- God's WordListening to Psalm 91 in the King James VersionHearing Psalm 91 in the King James Version.
 
-- For everyoneFinding a nightly practice for rest and prayerA nightly practice of scripture reading and prayer for your rest. Explore whispered Psalms and Bible stories told in a Black church voice for your evening.
+- God's WordFinding a nightly practice for rest and prayerScripture and prayer at the end of the day.
 
-- For everyoneIs Psalm 23 a Good Choice for Sleep Meditation?Find peace at bedtime with the words of Psalm 23. Explore a nightly practice of listening to scripture in a quiet, simple, and ad-free environment.
+- God's WordIs Psalm 23 a Good Choice for Sleep Meditation?Psalm 23, slowly, before sleep.
 
-- For everyonePsalm 91 Prayer for Sleep: Rest in the Shadow of the AlmightyRead and hear Psalm 91 at bedtime with whispered Scripture readings. A nightly practice for quiet rest with no trial and no surprise charges.
+- God's WordPsalm 91 Prayer for Sleep: Rest in the Shadow of the AlmightyPsalm 91 as a bedtime prayer.
 
-- For everyonePsalms for Sleep and ComfortFind rest in the King James Version. Read whispered Psalms for sleep and comfort through a nightly practice of scripture and prayer at Peace Be Still.
+- God's WordPsalms for Sleep and ComfortKing James Psalms for bedtime.
 
-- For everyoneWhat is a Bible verse for sleep prayer?Discover a quiet nightly practice using scripture. Read or listen to Psalms for sleep with our app, featuring KJV and Reina-Valera 1909 readings.
+- God's WordWhat is a Bible verse for sleep prayer?A verse to pray before sleep.
 
 ## Mindset
 
@@ -9983,17 +9983,17 @@ Plain answers, with every verse quoted word for word.
 
 - For everyoneDaily Bible verse appWhat to look for, and Morning Word in Peace Be Still.
 
-- For everyoneIs there a Bible ASMR app for quiet reflection?Find a nightly practice with whispered scripture and Bible stories. Peace Be Still offers whispered Psalms and KJV readings for your quiet time.
+- For everyoneIs there a Bible ASMR app for quiet reflection?Whispered scripture at bedtime.
 
-- For everyoneHow do I reach customer service for Bible chat?If you have questions about using Bible chat or your account, here is how you can find help and support for your nightly practice.
+- For everyoneHow do I reach customer service for Bible chat?Where to get help.
 
-- For everyoneHow do I find a Bible chat app for my daily walk?Looking for a Bible chat app? Peace Be Still offers a quiet space for scripture, whispered Psalms, and AI-powered Bible chat for your nightly practice.
+- For everyoneHow do I find a Bible chat app for my daily walk?What to look for in a Bible chat app.
 
-- For everyoneDoes the Holy Bible app cost money to use?Learn about the costs associated with Bible apps. Peace Be Still offers a clear path for your daily scripture reading and nightly prayer practice.
+- For everyoneDoes the Holy Bible app cost money to use?What is free and what costs money.
 
-- For everyoneIs there a Bible app that does not require internet?Find a Bible app for your nightly practice that works without an internet connection. Peace Be Still offers offline access for your daily scripture reading.
+- For everyoneIs there a Bible app that does not require internet?What works without a connection.
 
-- For everyoneIs your conversation in Peace Be Still private?We keep your Bible chat and personal reflections private. Learn how Peace Be Still handles your data and keeps your nightly practice between you and the Lord.
+- For everyoneIs your conversation in Peace Be Still private?Free chat is not private. Paid chat is, with a daily limit.
 
 ## Bible apps compared
 
@@ -10035,9 +10035,9 @@ Plain answers, with every verse quoted word for word.
 
 - God's WordChristian short filmsHow to choose faithful Christian short films and check their scripture.
 
-- For everyoneWhere can I find Bible sleep stories with no ads?Find a quiet space for nightly scripture. Peace Be Still offers whispered Psalms and Bible stories without advertisements to support your nightly practice.
+- God's WordWhere can I find Bible sleep stories with no ads?Bible sleep stories without ads.
 
-- For everyoneFinding Bible Stories for Adults to Listen to at NightDiscover a nightly practice with whispered scripture and Bible stories for adults. Access the King James Bible and Spanish Reina-Valera 1909 for quiet.
+- God's WordFinding Bible Stories for Adults to Listen to at NightBible stories to hear at night.
 
 ## Morning
 
@@ -10049,11 +10049,11 @@ Plain answers, with every verse quoted word for word.
 
 - God's WordFaith declarationsDeclarations to speak in faith, each tied to a verse.
 
-- For everyoneA Daily Devotional for the Black WomanFind a quiet place for daily prayer and scripture. Peace Be Still offers Bible stories told in a Black church voice, whispered Psalms, and the KJV.
+- God's WordA Daily Devotional for the Black WomanA verse and a prayer for the day.
 
-- For everyoneHow to Build a Daily Devotional PracticeFind simple ways to build a daily devotional practice. Read scripture, listen to whispered Psalms, and reflect on God's word in the morning or at night.
+- God's WordHow to Build a Daily Devotional PracticeHow to keep a daily devotional habit.
 
-- For everyoneWhere can I find a daily devotional for Black women?Find a quiet space for your daily walk with the Lord. Peace Be Still offers whispered scripture, Bible stories in a Black church voice, and Spanish resources.
+- God's WordWhere can I find a daily devotional for Black women?Where to find a daily devotional.
 
 ## Bible verses and prayers for hard days
 
@@ -10085,11 +10085,11 @@ Plain answers, with every verse quoted word for word.
 
 - God's WordWhat was a hush harbor?Secret worship under slavery, in the words of people who were there.
 
-- For everyoneIs there an African American vernacular Bible?Explore the tradition of hearing scripture in a Black church voice. Discover how Peace Be Still offers Bible stories told in this familiar, warm tradition.
+- God's WordIs there an African American vernacular Bible?Scripture told in a Black church voice.
 
-- For everyoneWhat Tribe Are Black People in the Bible Verse?Explore the scriptural accounts of African people in the Bible. Read and listen to the King James Version to understand the history of these figures.
+- God's WordWhat Tribe Are Black People in the Bible Verse?What the text says about African peoples.
 
-- For everyoneWho are the Black Americans in the Bible?Explore the presence of African figures in scripture. Learn how to read the text for yourself with our nightly practice of scripture and prayer.
+- God's WordWho are the Black Americans in the Bible?African people named in scripture.
 
 ## Prayer points, declarations and vigils
 
@@ -10181,7 +10181,7 @@ Plain answers, with every verse quoted word for word.
 
 - God's Word21-day fastKinds of fast, a fasting prayer, and a plan for every day.
 
-By Peace Be Still · a Spry Labs app · Updated 22 Dec 2026
+By Peace Be Still · a Spry Labs app · Updated 23 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/21-day-fast/ door=faith -->
 Title: 21-day fast: a day-by-day prayer plan (KJV) · Peace Be Still
@@ -11213,7 +11213,7 @@ By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 
 <!-- page: https://peacebestillapp.com/questions/bedtime-prayer-for-adults/ door=neutral -->
 Title: Bedtime prayer for adults — Peace Be Still
 URL: https://peacebestillapp.com/questions/bedtime-prayer-for-adults/
-Updated: 2026-11-20
+Updated: 2026-12-23
 
 # A Bedtime Prayer for Adults
 
@@ -11263,7 +11263,7 @@ A bedtime prayer helps you release the worries of the day and place them into th
 
 ### Can I listen to scripture instead of reading?
 
-Yes, you can listen to the whole King James Bible and whispered Psalms for sleep with a sleep timer. The gentle voice helps you focus on the word of God in the dark without straining your eyes, making it easy to drift off peacefully.
+Yes, you can listen to most chapters of the King James Bible and whispered Psalms for sleep with a sleep timer. The gentle voice helps you focus on the word of God in the dark without straining your eyes, making it easy to drift off peacefully.
 
 ### What Bible translation is used?
 
@@ -13205,7 +13205,7 @@ By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 
 <!-- page: https://peacebestillapp.com/questions/christian-guided-breathing-with-bible-verses-for-overthinking/ door=neutral -->
 Title: Christian guided breathing and scripture — Peace Be Still
 URL: https://peacebestillapp.com/questions/christian-guided-breathing-with-bible-verses-for-overthinking/
-Updated: 2026-12-15
+Updated: 2026-12-23
 
 # How to find Christian guided breathing and scripture for overthinking
 
@@ -13219,7 +13219,7 @@ When the day ends and your mind keeps racing, many find comfort in returning to 
 
 Peace Be Still offers a way to engage with scripture at the end of the day. It does not provide guided breathing exercises, but it does offer a space to read or listen to the King James Bible. You can use the Psalm Nights feature to hear whispered scripture as you settle into bed. This is a nightly practice meant to turn your attention toward the Lord. It is not a medical tool for anxiety, but a way to fill your quiet hours with the Word.
 
-- Read or listen to the whole King James Bible.
+- Read the whole King James Bible, or listen to most chapters.
 - Use Psalm Nights for whispered scripture.
 - Engage with Bible chat to ask questions about verses.
 - Reflect on daily Bible stories or declarations.
@@ -16885,7 +16885,7 @@ Leave out names, addresses and anything you would not want a stranger to read in
 
 ## How Peace Be Still handles it
 
-Peace Be Still's Mindset chat says where your words go before you type anything, and the paid chat is private.
+Peace Be Still's Mindset chat says where your words go before you type anything, and the paid chat is private for your first 50 messages each day.
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, the first 50 messages each day are private and never used to train AI.
 
@@ -17014,11 +17014,11 @@ By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 
 <!-- page: https://peacebestillapp.com/questions/is-there-a-bible-app-that-doesnt-require-internet/ door=neutral -->
 Title: Bible apps that work offline — Peace Be Still
 URL: https://peacebestillapp.com/questions/is-there-a-bible-app-that-doesnt-require-internet/
-Updated: 2026-11-18
+Updated: 2026-12-23
 
 # Is there a Bible app that does not require internet?
 
-Peace Be Still is a phone app designed for your nightly practice. It allows you to read and hear the whole King James Bible without needing a constant internet connection. You can keep your focus on the Word of God in the quiet of your home, morning or night, without interruptions.
+Peace Be Still is a phone app designed for your nightly practice. It allows you to read the whole King James Bible without needing a constant internet connection. You can keep your focus on the Word of God in the quiet of your home, morning or night, without interruptions.
 
 Published 18 November 2026 · Peace Be Still
 
@@ -17028,8 +17028,8 @@ Many people look for a way to read scripture when they are away from home or whe
 
 The app includes the whole King James Bible to read, and most chapters read aloud. You might choose to listen to whispered Psalms for sleep with a sleep timer, known as Psalm Nights. These recordings are meant to accompany your nightly practice. You will find that having these resources available offline makes it easier to keep your routine consistent. There is no need to worry about a sudden loss of signal while you are reading. The app is designed to be a companion for your quiet moments.
 
-- Access the whole King James Bible offline.
-- Listen to whispered Psalms for sleep.
+- Read the whole King James Bible offline.
+- Listen to whispered Psalms for sleep (saving audio for offline listening is part of the paid plan).
 - Use the sleep timer for your nightly practice.
 - Read Bible stories told in a Black church voice in Hush Harbor.
 - Access Mi Refugio in Reina-Valera 1909.
@@ -17073,7 +17073,7 @@ We do not have any ads, trials, or surprise charges. You can use the free versio
 
 ### Can I use the app without an internet connection?
 
-Yes, the app is designed to work without a constant internet connection. You can read and hear the whole King James Bible offline. This allows you to maintain your nightly practice or morning routine even when you are away from home or have a weak signal.
+Yes, the app is designed to work without a constant internet connection. You can read the whole King James Bible offline. Saving audio to hear offline is part of the paid plan. This allows you to maintain your nightly practice or morning routine even when you are away from home or have a weak signal.
 
 ## Related questions
 
@@ -17086,37 +17086,31 @@ Where to get Peace Be Still
 <!-- page: https://peacebestillapp.com/questions/is-this-conversation-private/ door=neutral -->
 Title: Is your conversation private? — Peace Be Still
 URL: https://peacebestillapp.com/questions/is-this-conversation-private/
-Updated: 2026-12-09
+Updated: 2026-12-23
 
 # Is your conversation in Peace Be Still private?
 
-Peace Be Still is a private space for your nightly Bible practice. Your conversations with the AI Bible chat are not used to train external models. We do not sell your data to advertisers, and your personal reflections remain yours alone, ensuring a quiet, secure environment for your time in the Word.
+Not always. Free chat goes to free AI providers, which may keep what you type and learn from it. Paid chat is private for your first 50 messages each day: it goes to a paid AI service that does not use it to improve its AI. After that, the app asks before it moves you to free chat.
 
-Published 9 December 2026 · Peace Be Still
+Published 9 December 2026 · Updated 23 December 2026 · Peace Be Still
 
-## Keeping your time with the Lord quiet
+## Free chat is not private
 
-When you open the app to read the King James Bible or listen to whispered Psalms for sleep, you want a space that feels like your own front porch after dark. You might be using Bible chat to ask questions about scripture or reflecting on a daily Bible story told in a Black church voice. We understand that these moments are personal. Your peace of mind matters as much as the scripture you read.
+Each free message travels through our service to an AI provider, which writes the answer: Cloudflare Workers AI, Google Gemini's free tier or a free model reached through OpenRouter. These providers may keep and use what you type to improve their services, and people at those companies may read it. Leave out names and anything that identifies you or someone else.
 
-We do not use your chat history to build profiles on you. The AI is there to help you explore the text, not to learn about your life for outside gain. Whether you are using Mi Refugio to read the Reina-Valera 1909 or finding rest with Psalm Nights, your activity stays within the app. We believe that your spiritual walk is a private matter between you and God, and our design reflects that belief.
+Two cases are different. For ages 13 to 17, free chat is answered only by Cloudflare Workers AI, which does not train on it; when a conversation shows signs of danger, our private paid AI also checks the answers. And your first chat on an iPhone is private: that one conversation, up to the free day's messages, goes to the same private paid service as a paid plan. On Android and the web, the first chat is the normal free chat, with its own notice first.
 
-- Your chat history is not used to train public AI models.
-- We do not share your reading habits with third-party advertisers.
-- Your personal reflections are kept secure within your account.
-- The app contains no ads that track your behavior.
-- You can clear your chat history at any time.
+## What paid chat keeps private
 
-## Understanding how your data stays safe
+With a paid plan, your first 50 messages each day go to a paid AI service under terms that do not let it use what you type to train or improve its AI. After that, or while the paid service is down, you can choose free chat, and the app always asks first.
 
-Many people worry that their digital conversations are being watched or sold. In Peace Be Still, we take a different path. We provide a simple, honest service. You pay for the app, and in return, we provide a quiet place for your nightly practice. Because we do not rely on ads, we have no reason to track what you read or what you ask the Bible chat.
+A session made for you is different. Free AI providers write the session script from your words, and they may keep what you write and learn from it. The request form says so before you send. For ages 13 to 17, no free provider that may learn from it is used.
 
-If you are concerned about what happens when you type a question, remember that the AI is only there to quote the King James Bible word for word. It does not store your personal identity alongside your questions in a way that creates a profile. You are free to read, listen, and pray without the weight of being watched. This is a sanctuary for your soul, not a place for data collection.
+## What we keep, and what stays on your phone
 
-## Why privacy is part of our promise
+There is no account, and we do not store the text of your chat messages. We do keep an answer you report, for 90 days; on a paid plan, a short memory summary and your made-for-you sessions, which you can delete in Settings; and a few records with no words in them under a random install id.
 
-A nightly practice should be unhurried and plain. It should not feel like a transaction where you are the product. We built this app for Christians who want to focus on the Psalms or the daily declaration without distraction. When you use the God's Word door, you are entering a space designed for stillness. Privacy is the foundation of that stillness.
-
-We invite you to read our other pages, such as Is my AI chat private, or used for training? and Private journal app: five checks before you write anything personal, to learn more about how we protect your digital footprint. We want you to feel comfortable as you engage with the scripture. Your trust is the most important part of our work.
+Your birth year, saved verses, highlights, journal entries and streak stay on your phone, though a phone backup may hold a copy. The full details are in the privacy policy.
 
 ## Before you start your nightly practice
 
@@ -17125,21 +17119,21 @@ We invite you to read our other pages, such as Is my AI chat private, or used fo
 
 ## Frequently asked questions
 
-### Does Bible chat save my personal name or identity?
+### Is free Bible chat private?
 
-No, the Bible chat does not store your name or personal identifying details alongside your questions. The AI is designed to focus strictly on quoting the King James Bible word for word. Your identity remains separate from the scripture you explore, ensuring your spiritual questions stay entirely anonymous and private.
+No. Free chat goes to free AI providers, which may keep and use what you type to improve their services, and people at those companies may read it. For ages 13 to 17, free chat is answered only by Cloudflare Workers AI, which does not train on it.
 
-### Can other users see what I type in the chat?
+### Is paid chat private?
 
-No, your conversations are strictly between you and the app. There is no social feed, no public forum, and no way for other users to view your history or your questions. Every interaction you have within the Bible chat or your personal reflections is kept hidden from everyone else.
+For your first 50 messages each day. Those go to a paid AI service that does not use them to train or improve its AI. After that, chat keeps going, just not private, and the app asks before it uses free chat.
 
-### Is my reading history tracked for ads?
+### Do you know who I am?
 
-We do not track your reading history for the purpose of showing you advertisements. Because the app has no ads, there is no need to monitor which Psalms or chapters you choose to read. Your time in the Word is your own, and we do not monetize your spiritual habits.
+There is no account and we never ask for your name. Chat limits use a random install id that is not tied to your name, email or phone number, and a one-way hash of your IP address.
 
-### Where can I read more about data safety?
+### Do you sell my information or show ads?
 
-You can find more information about our approach to your information on our support page. We believe in being plain and honest about how the app works. If you have further questions about how we handle your data, please visit our support section for clear, detailed answers about your privacy.
+No. There are no ads, the app carries no ad or analytics software, and we do not sell or share personal information.
 
 ## Related questions
 

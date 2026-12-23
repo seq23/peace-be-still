@@ -6,7 +6,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
-import { ENGINE_GROUPS } from "../content/question-groups.mjs";
+import { ENGINE_GROUPS, ENGINE_NOTES, GENERAL_GROUPS, LIST_CHANGED } from "../content/question-groups.mjs";
 import { DRAFTS } from "../content/bible-chat.mjs";
 import { storeCtaHtml, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSameAs, storeConfig, storeWords, INDEX_WORDS, STORE_STATES, snippetFindings, signupHtml, sourceOf } from "../content/parts.mjs";
 import { applyCta } from "./apply-cta.mjs";
@@ -173,19 +173,21 @@ function enginePages(lang) {
     if (html.match(/<html\b[^>]*\blang="([a-z]+)/)?.[1] !== lang) return [];
     const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].trim();
     if (!h1) throw new Error(`NAMED STOP [ENGINE_PAGE_NO_H1] questions/${slug} has no heading to link it by`);
+    const group = lang === "en" ? Object.keys(ENGINE_GROUPS).find((g) => ENGINE_GROUPS[g].includes(slug)) : undefined;
     return [{
       path: `/questions/${slug}/`,
       h1,
+      indexNote: ENGINE_NOTES[slug],
       description: metas.find((m) => /\bname="description"/.test(m))?.match(/\bcontent="([^"]*)"/)?.[1] ?? "",
-      door: html.match(/<meta name="pbs:door" content="(\w+)"/)?.[1],
-      group: lang === "en" ? Object.keys(ENGINE_GROUPS).find((g) => ENGINE_GROUPS[g].includes(slug)) : undefined,
+      door: html.match(/<meta name="pbs:door" content="(\w+)"/)?.[1] ?? (group && !GENERAL_GROUPS.includes(group) ? "faith" : undefined),
+      group,
       modified: html.match(/"dateModified":\s*"(\d{4}-\d\d-\d\d)/)?.[1],
     }];
   });
 }
 
-// The index says when its list last changed: a newer engine page moves the date on.
-const indexDate = (list) => list.map((p) => p.modified ?? p.updated).filter(Boolean).sort().at(-1) ?? UPDATED;
+// The index says when it last changed: the day its list changed, or a newer date on a page it lists.
+const indexDate = (lang, list) => [LIST_CHANGED[lang], ...list.map((p) => p.modified ?? p.updated)].filter(Boolean).sort().at(-1);
 const shownDate = (iso, locale) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 
 function renderIndex(lang, list) {
@@ -218,7 +220,7 @@ function renderIndex(lang, list) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", url: `${BASE}${path}`, name: title, inLanguage: lang, dateModified: indexDate(list), isPartOf: { "@id": `${BASE}/#site` }, publisher: { "@type": "Organization", "@id": `${BASE}/#org`, name: "Peace Be Still", url: `${BASE}/`, logo: `${BASE}/icon-512.png`, sameAs: SAME_AS, parentOrganization: ENTITY.parentOrganization }, breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Peace Be Still", item: `${BASE}${es ? "/es/" : "/"}` }, { "@type": "ListItem", position: 2, name: es ? "Preguntas" : "Questions", item: `${BASE}${path}` }] } })}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", url: `${BASE}${path}`, name: title, inLanguage: lang, dateModified: indexDate(lang, list), isPartOf: { "@id": `${BASE}/#site` }, publisher: { "@type": "Organization", "@id": `${BASE}/#org`, name: "Peace Be Still", url: `${BASE}/`, logo: `${BASE}/icon-512.png`, sameAs: SAME_AS, parentOrganization: ENTITY.parentOrganization }, breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Peace Be Still", item: `${BASE}${es ? "/es/" : "/"}` }, { "@type": "ListItem", position: 2, name: es ? "Preguntas" : "Questions", item: `${BASE}${path}` }] } })}</script>
 </head>
 <body>
 ${headerHtml(lang, null)}
@@ -227,7 +229,7 @@ ${headerHtml(lang, null)}
   <h1>${es ? "Preguntas" : "Questions"}</h1>
   <p class="lead">${es ? "Respuestas claras, con versículos citados palabra por palabra." : "Plain answers, with every verse quoted word for word."}</p>
 ${items}
-  <p class="byline">${es ? `Por Peace Be Still · una app de Spry Labs · Actualizado el ${shownDate(indexDate(list), "es-ES")}` : `By Peace Be Still · a Spry Labs app · Updated ${shownDate(indexDate(list), "en-GB")}`}</p>
+  <p class="byline">${es ? `Por Peace Be Still · una app de Spry Labs · Actualizado el ${shownDate(indexDate(lang, list), "es-ES")}` : `By Peace Be Still · a Spry Labs app · Updated ${shownDate(indexDate(lang, list), "en-GB")}`}</p>
 </main>
 ${storeCtaHtml(lang)}
 ${footerHtml(lang)}
