@@ -12,7 +12,7 @@ const { chromium } = require("playwright");
 
 export const MIN_MARGIN = 12; // the shared .wrap padding is 20 px
 // Pages that are not there to win a download: the error page, about, the legal pages and support.
-const NO_APP_NEEDED = /^(404|about|disclaimer|privacy|terms|support|es\/(privacidad|terminos|soporte))\.html$/;
+const NO_APP_NEEDED = /^(404|about|disclaimer|privacy|terms|support|es\/(aviso|privacidad|terminos|soporte))\.html$/;
 const ORIGIN = "http://pbs.test";
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml",
   ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".json": "application/json" };
