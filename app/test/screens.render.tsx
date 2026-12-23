@@ -4911,13 +4911,17 @@ wishTest('ways: letting the wish go takes its counts with it', async () => {
   await closePaid(tree);
 });
 
-wishTest('ways: never on the faith door, and held with the rest until the privacy words are public', async () => {
-  await phoneWithWish();
+wishTest('ways: never on the faith door; until the privacy words are public they are not offered, and a saved wish is never hidden', async () => {
   for (const [name, params] of [['ways', {}], ['way', { way: '369' }]] as const) {
+    await phoneWithWish();
     const faith = await asPaid(() => mount('today', { ...wishMindset, door: 'faith', journey: 'hush-harbor' }, params, wayScreens[name]));
     assert.equal(host(faith, 'Redirect')[0]?.props.href, '/today', `faith door: ${name}`);
     await closePaid(faith);
     release.privacyWordsPublic = false;
+    const kept = await asPaid(() => mount('today', wishMindset, params, wayScreens[name]));
+    assert.equal(host(kept, 'Redirect').length, 0, `her saved wish still opens: ${name}`);
+    await closePaid(kept);
+    await freshWish();
     const held = await asPaid(() => mount('today', wishMindset, params, wayScreens[name]));
     assert.equal(host(held, 'Redirect')[0]?.props.href, '/today', `held: ${name}`);
     await closePaid(held);
