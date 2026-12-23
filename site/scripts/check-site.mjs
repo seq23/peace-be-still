@@ -102,7 +102,7 @@ const CLAIMS = [
     /\b(?:chats?|mensajes|conversaci[oó]n(?:es)?|respuestas)(?: [\wáéíóúñü]+)? privad[oa]s?\b|\bprivado (?:en )?hasta\b/,
     /\b(?:first chat|paid chat)\b[^.!?]{0,60}\b(?:is|stays) private\b|\b(?:primer chat|chat de pago)\b[^.!?]{0,60}\b(?:es|sigue) privado\b/,
     /비공개|私密|保密|(?:대화|채팅|메시지)[^.!?]{0,20}비밀/,
-  ), /\bwhether\b|\bonly (?:if|when)\b|\?["”]?(?:\]\()?\s*$|(?:\bnot|n't) (?:completely |entirely |fully |always )?(?:private|confidential|secure)\b|\bno (?:es|son|est[aá]n?) (?:\S+ )?(?:privad|confidencial)|비공개(?:가)? 아|不是私密|不再私密|？/i, "promises private or confidential chat"],
+  ), /\bwhether\b|\bonly (?:if|when)\b|\?["”]?(?:\]\([^()\s]*\)?)?\s*$|(?:\bnot|n't) (?:completely |entirely |fully |always )?(?:private|confidential|secure)\b|\bno (?:es|son|est[aá]n?) (?:\S+ )?(?:privad|confidencial)|비공개(?:가)? 아|不是私密|不再私密|？/i, "promises private or confidential chat"],
   [either(
     /\b(?:hear|listen(?:ing)? to|read (?:and|or) (?:hear|listen to)) (?:the )?(?:whole|entire) (?:King James |KJV )?Bible\b/,
     /\b(?:whole|entire) (?:King James |KJV )?Bible[^.!?;,]{0,20}\b(?:to|and|or) (?:hear|listen)\b(?! (?:to )?(?:most|many|nearly|some)\b)/,

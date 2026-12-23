@@ -117,7 +117,7 @@ test("the engine's product facts say what the privacy policy says, with the app'
   const { facts: known, lacks } = JSON.parse(readFileSync(new URL("../../search-loop.config.json", import.meta.url), "utf8")).product;
   const all = known.join("\n");
   const { free, paid } = facts();
-  assert.ok(all.includes(`Paid chat is private for up to ${paid} messages each day`));
+  assert.ok(all.includes(`A paid plan gives up to ${paid} messages a day that the paid AI service does not use to improve its AI`));
   assert.ok(all.includes(`one chat a day of up to ${free} messages`));
   assert.ok(all.includes("Free chat is not private"));
   assert.ok(!all.includes("completely private") && lacks.some((l) => l.includes("Free chat is not private")));
