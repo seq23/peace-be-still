@@ -487,7 +487,7 @@ ${CRISIS}`],
 </ol>`],
       ["What manifesting is, and what it is not", `<p>It is a way of using imagination and attention to stay clear and steady about what you want. It is not magic, and it does not replace work, money, health care or other people's choices. Anyone who promises a house, a partner or a sum of money from a method is selling something.</p>`],
       ["Why many people do it at night", `<p>The drowsy minutes before sleep are quiet and easy to fill with one scene. Ending the day on a hopeful picture is also simply calmer than ending it on the news.</p>`],
-      app("Manifesting, calmly, in Peace Be Still", "Peace Be Still's Mindset door is built around this nightly method: you write your scene, and Imagination Nights whisper a session that ends in quiet.", ["nights", "words", "chat"]),
+      app("Manifesting, calmly, in Peace Be Still", "Do this in the app: write your scene in the journal, then play an Imagination Night, a whispered session that ends in quiet.", ["nights", "words", "chat"]),
     ],
     faq: [
       ["How long does it take to manifest something?", "There is no honest timeline, and nobody can promise a result. Treat it as a practice that keeps you clear and steady, and keep taking real steps."],
@@ -519,7 +519,7 @@ ${CRISIS}`],
 <li><strong>Huge, vague scenes</strong> are hard to picture; one ordinary day is easier.</li>
 <li><strong>Rewriting it daily</strong> can turn it into worry. One script, read nightly, is enough.</li>
 </ul>`],
-      app("Scripts in Peace Be Still", "In Peace Be Still's Mindset door, your script becomes your scene: write it once (“Write it as if it is true now”) and keep it in your journal; with a paid plan, a session made for you can be whispered around what you write.", ["nights", "journal"]),
+      app("Scripts in Peace Be Still", "Do this in the app: write your script as your scene (“Write it as if it is true now”) and keep it in your journal. With a paid plan, adults can also write their own night and fall asleep to it.", ["nights", "journal"]),
     ],
     faq: [
       ["Should scripting be past or present tense?", "Either works. Past tense (a diary of a day that happened) feels natural to many people; present tense feels more immediate."],
@@ -1221,7 +1221,7 @@ const ES = [
 </ol>`],
       ["Qué es y qué no es", `<p>Es una forma de usar la imaginación y la atención para mantenerte clara y firme en lo que quieres. No es magia, y no reemplaza el trabajo, el dinero, la atención médica ni las decisiones de otras personas. Quien promete que un método te traerá una casa, una pareja o dinero está vendiendo algo.</p>`],
       ["Por qué muchas personas lo hacen de noche", `<p>Los minutos de sueño antes de dormir son tranquilos y fáciles de llenar con una escena. Terminar el día con una imagen esperanzadora también es, simplemente, más tranquilo que terminarlo con las noticias.</p>`],
-      app("Manifestar con calma en Peace Be Still", "La puerta de Mentalidad de Peace Be Still está hecha alrededor de este método nocturno: escribes tu escena y las Imagination Nights susurran una sesión que termina en silencio.", ["nights", "words", "chat"], "es"),
+      app("Manifestar con calma en Peace Be Still", "Hazlo en la app: escribe tu escena en el diario y pon una Imagination Night, una sesión susurrada que termina en silencio.", ["nights", "words", "chat"], "es"),
     ],
     faq: [
       ["¿Cuánto tarda en manifestarse algo?", "No hay un plazo honesto, y nadie puede prometer un resultado. Tómalo como una práctica que te da claridad, y sigue dando pasos reales."],
@@ -1235,14 +1235,22 @@ const ES = [
 // ---- The hubs.
 const HUB_EN = {
   ...D, lang: "en", door: "mindset", hub: true, claim: true, group: "Mindset", path: "/mindset/", alt: "/es/mentalidad/",
-  title: "Mindset: declarations and Imagination Nights · Peace Be Still",
-  description: `The Mindset door in Peace Be Still: daily declarations, Imagination Nights for sleep, and a calm chat. A free version, and a paid plan.`,
-  h1: "Mindset: daily words, calm nights, and a chat that is yours",
+  title: "Manifesting app: words and sleep nights · Peace Be Still",
+  description: `A manifesting app with a quiet routine: a line to say in the morning, your scene in a journal, and ${NIGHTS} whispered Imagination Nights for sleep.`,
+  h1: "Say it in the morning. Sleep on it at night.",
   indexLabel: "Mindset: what is inside the second door", indexNote: "Morning Word, Imagination Nights and the Mindset chat.",
-  definition: "Mindset is one of the two doors in Peace Be Still, for calm words in the morning and imagination at night, with no religious content unless you choose to add it. It has three parts: Morning Word · Daily Declarations, Imagination Nights, and a Mindset chat.",
+  definition: "Peace Be Still is a manifesting app with a quiet routine: say one line in the morning, write your scene, and fall asleep to a whispered Imagination Night. This is a practice, not a promise.",
+  heroNote: `<p class="muted">Free: the daily line, your journal, your first night and then one a week. A plan (${F.monthly} a month or ${F.yearly} a year, no trial) opens a night every night.</p>`,
   quick: `Morning Word gives you one line to say out loud each morning. Imagination Nights are ${NIGHTS} whispered sleep sessions built around a scene. The chat talks things through calmly; a paid plan gives up to ${F.paid} messages a day that the AI service does not use to improve its AI.`,
   bestFor: "people who want affirmations, visualization and a calm place to think, in one calm app.",
   sections: [
+    ["Write it, say it, sleep on it", `<p>Mindset is one of the two doors in Peace Be Still, for calm words in the morning and imagination at night, with no religious content unless you choose to add it. One day with it looks like this:</p>
+<ul>
+<li><strong>Morning:</strong> say one line out loud with Morning Word. The daily line is free.</li>
+<li><strong>Any time:</strong> write your scene in the journal, as if it is true now. The journal is free and stays on your phone.</li>
+<li><strong>Night:</strong> fall asleep to an Imagination Night, a scene read softly on a dark screen. With a paid plan, adults can also write their own night.</li>
+</ul>
+<p>Nothing here promises a result. It is a few quiet minutes with what you want.</p>`],
     ["Morning Word · Daily Declarations", `<p>One short line to say out loud each morning, and again at night, such as ${say("mindset.calm.1")} or ${say("mindset.confidence.2")} The daily line is free. A plan adds topics: ${TOPICS("en")}. There is at most one gentle reminder a day, and you can turn it off.</p>`],
     ["Imagination Nights", `<p>Whispered night sessions in four parts: a slow body settle, a short teaching, one scene read softly (“The Key in Your Hand”, “Walking In Like You Belong”, “A Quiet House”), then quiet. The screen stays dark and dims, a sleep timer fades the voice out, and nothing plays next. You can also write your own scene: “Write it as if it is true now.” Your first night is free, then one a week; a plan opens one every night.</p>`],
     ["The Mindset chat", `<p>Say what is on your mind and get a short, calm answer. Every answer is marked AI; it is not a counselor or a person. If you mention self-harm or abuse, it shows the 988 Lifeline and other help straight away.</p>
@@ -1266,14 +1274,22 @@ const HUB_EN = {
 };
 const HUB_ES = {
   ...DES, lang: "es", door: "mindset", hub: true, claim: true, group: "Mentalidad", path: "/es/mentalidad/", alt: "/mindset/",
-  title: "Mentalidad: declaraciones e Imagination Nights · Peace Be Still",
-  description: `La puerta de Mentalidad de Peace Be Still: declaraciones diarias, Imagination Nights para dormir y un chat tranquilo. Hay una versión gratis.`,
-  h1: "Mentalidad: palabras para el día, noches tranquilas y un chat tuyo",
+  title: "App para manifestar: frases para dormir · Peace Be Still",
+  description: `Una app para manifestar con calma: una frase para la mañana, tu escena en un diario y ${NIGHTS} Imagination Nights susurradas para dormir.`,
+  h1: "Dilo en la mañana y duérmete imaginándolo.",
   indexLabel: "Mentalidad: qué trae la segunda puerta", indexNote: "Morning Word, Imagination Nights y el chat de Mentalidad.",
-  definition: "Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo. Tiene tres partes: Morning Word · Daily Declarations, Imagination Nights y un chat de Mentalidad, todo en español.",
+  definition: "Peace Be Still es una app para manifestar con una rutina tranquila: dices una frase en la mañana, escribes tu escena y te duermes con una Imagination Night susurrada. Es una práctica, no una promesa.",
+  heroNote: `<p class="muted">Gratis: la frase del día, tu diario, tu primera noche y después una por semana. Un plan (${F.monthly} al mes o ${F.yearly} al año, sin prueba) abre una noche cada noche.</p>`,
   quick: `Morning Word te da una frase para decir en voz alta cada mañana. Imagination Nights son ${NIGHTS} sesiones susurradas para dormir alrededor de una escena. El chat conversa contigo con calma; con un plan de pago tienes hasta ${F.paid} mensajes al día que el servicio de IA no usa para mejorar su IA.`,
   bestFor: "quien quiere afirmaciones, visualización y un lugar tranquilo para pensar, en una sola app tranquila.",
   sections: [
+    ["Escríbelo, dilo y duérmete con él", `<p>Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo. Un día con ella es así:</p>
+<ul>
+<li><strong>Mañana:</strong> di una frase en voz alta con Morning Word. La frase del día es gratis.</li>
+<li><strong>Cuando quieras:</strong> escribe tu escena en el diario, como si ya fuera cierta. El diario es gratis y se queda en tu teléfono.</li>
+<li><strong>Noche:</strong> duérmete con una Imagination Night, una escena leída en voz baja con la pantalla oscura. Con un plan de pago, las personas adultas además pueden escribir su propia noche.</li>
+</ul>
+<p>Nada de esto promete un resultado. Son unos minutos tranquilos con lo que quieres.</p>`],
     ["Morning Word · Daily Declarations", `<p>Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como ${say("mindset.calm.1", "es")} o ${say("mindset.confidence.2", "es")} La frase diaria es gratis. Un plan suma temas: ${TOPICS("es")}. Hay como mucho un recordatorio suave al día, y se puede apagar.</p>`],
     ["Imagination Nights", `<p>Sesiones nocturnas susurradas en cuatro partes: soltar el cuerpo, una enseñanza corta, una escena leída en voz baja (“Alguien que se alegra de verte”, “La mañana de después”, “En paz contigo”) y luego silencio. La pantalla se queda oscura, un temporizador baja la voz poco a poco y no sigue nada después. También puedes escribir tu propia escena. La primera noche es gratis, luego una por semana; un plan abre una cada noche.</p>`],
     ["El chat de Mentalidad", `<p>Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada respuesta está marcada como IA; no es un consejero ni una persona. Si mencionas hacerte daño o abuso, muestra la línea 988 y otras ayudas de inmediato.</p>

@@ -356,11 +356,11 @@ export const pages = {
 </ul>
 {{HONEST}}`],
     ],
-    app: ["Do the 369 method with Peace Be Still", "Write your 3, 6 and 9 lines in the Peace Be Still journal, kept on your phone, say your line out loud with Morning Word, and end the night inside the scene with an Imagination Night, listening as you fall asleep."],
+    app: ["Do the 369 method with Peace Be Still", "Do this in the app: write your 3, 6 and 9 lines in the journal (it is free and stays on your phone; it does not count them for you), say your line out loud with Morning Word, and end the night inside the scene with an Imagination Night."],
     faq: [
       ["Did Nikola Tesla create the 369 method?", "There is no reliable record of it. Tesla is quoted online about 3, 6 and 9, but the method itself spread on social media around 2020."],
       ["How many days do you do the 369 method?", "Most versions say 33 or 45 days."],
-      ["Is there a 369 method app?", "Peace Be Still has a journal kept on your phone for your lines, a daily line to say out loud and night sessions, on the App Store and Google Play."],
+      ["Is there a 369 method app?", "Peace Be Still has a journal for your lines that stays on your phone, a daily line to say out loud and night sessions, on the App Store and Google Play. Paper counts too."],
     ],
   },
   "whisper-method": {
@@ -382,7 +382,7 @@ export const pages = {
       ["The honest line", `<p>Other people's choices are their own. The healthy use of the whisper method is to feel calmer and more open yourself, not to control anyone. If someone has said no or asked for space, respect it.</p>
 {{HONEST}}`],
     ],
-    app: ["Picture it calmly with Peace Be Still", "Peace Be Still's Imagination Nights include scenes such as Someone Glad to See You and The Talk That Went Well, read softly so you can listen, picture and let go, plus a calm chat when you are overthinking."],
+    app: ["Picture it calmly with Peace Be Still", "Do this in the app: play Someone Glad to See You or The Talk That Went Well, Imagination Nights read softly so you can listen, picture and let go. There is a calm chat too, for when you are overthinking."],
     faq: [
       ["What is the whisper method?", "A manifesting trend: picture someone and imagine whispering a short message into their ear three times, then let it go."],
       ["Does the whisper method make someone think about you?", "No one can promise that. It is a practice for your own feelings; other people's choices stay their own."],
