@@ -6,7 +6,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
-import { storeCtaHtml, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSameAs, storeConfig, storeWords, INDEX_WORDS, STORE_STATES, snippetFindings } from "../content/parts.mjs";
+import { DRAFTS } from "../content/bible-chat.mjs";
+import { storeCtaHtml, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSameAs, storeConfig, storeWords, INDEX_WORDS, STORE_STATES, snippetFindings, signupHtml, sourceOf } from "../content/parts.mjs";
 import { applyCta } from "./apply-cta.mjs";
 import { legalPages } from "../content/legal.mjs";
 import { homeHtml } from "../content/home.mjs";
@@ -17,6 +18,8 @@ const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.
 const SAME_AS = orgSameAs();
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const brandTitle = (title) => /Peace Be Still/i.test(title) ? title : `${title} · Peace Be Still`;
+// A page may give its whole title as written (plainTitle), where the panel fixed it and the brand would not fit.
+const pageTitle = (p) => p.plainTitle ? p.title : brandTitle(p.title);
 const LANGUAGE_NAME = { en: "English", es: "Español", ko: "한국어", "zh-Hans": "简体中文" };
 const LANGUAGE_LABEL = { en: "Read in another language", es: "Leer en otro idioma", ko: "다른 언어로 읽기", "zh-Hans": "阅读其他语言版本" };
 import { extractHtmlText } from "../../scripts/lib/html-text.mjs";
@@ -54,14 +57,14 @@ function render(p) {
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Article", "@id": `${url}#article`, headline: p.h1, description: p.description, inLanguage: p.lang, url,
+      { "@type": "Article", "@id": `${url}#article`, headline: p.ldName || p.h1, description: p.description, inLanguage: p.lang, url,
         datePublished: p.published, dateModified: p.updated, image: `${BASE}/${og}`,
         author: { "@type": "Organization", "@id": `${BASE}/#org`, name: "Peace Be Still", url: `${BASE}/`, logo: `${BASE}/icon-512.png`, sameAs: SAME_AS, parentOrganization: ENTITY.parentOrganization },
         publisher: { "@type": "Organization", "@id": `${BASE}/#org`, name: "Peace Be Still", url: `${BASE}/`, logo: { "@type": "ImageObject", url: `${BASE}/icon-512.png` }, sameAs: SAME_AS, parentOrganization: ENTITY.parentOrganization },
         isPartOf: { "@id": `${BASE}/#site` },
         ...(p.audience ? { audience: { "@type": "Audience", audienceType: p.audience } } : {}),
         speakable: { "@type": "SpeakableSpecification", cssSelector: ["#what", "#faq"] } },
-      { "@type": "BreadcrumbList", itemListElement: [...crumbs, [p.h1, p.path]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${BASE}${path}` })) },
+      { "@type": "BreadcrumbList", itemListElement: [...crumbs, [p.ldName || p.h1, p.path]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${BASE}${path}` })) },
       { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: text(a) } })) },
       // A promo-code page (site/content/promo-code.mjs) names its free offer: an Offer at price 0, never a Coupon.
       ...(p.freeOffer ? [{ "@type": "Offer", "@id": `${url}#offer`, name: "Peace Be Still free version", price: "0", priceCurrency: "USD", description: text(p.freeOffer), url: `${BASE}/`, seller: { "@id": `${BASE}/#org` }, itemOffered: { "@type": "MobileApplication", name: "Peace Be Still" } }] : []),
@@ -71,18 +74,20 @@ function render(p) {
         name: v.title,
         description: v.description,
         inLanguage: p.lang,
-        thumbnailUrl: `${BASE}/api/story-art/${v.posterId || v.id}.webp`,
-        contentUrl: `${BASE}/api/story-shorts/${v.id}.mp4`,
+        thumbnailUrl: `${BASE}${v.poster || `/api/story-art/${v.posterId || v.id}.webp`}`,
+        contentUrl: `${BASE}${v.src || `/api/story-shorts/${v.id}.mp4`}`,
         uploadDate: `${p.updated}T00:00:00Z`,
         duration: v.durationIso || "PT55S",
         publisher: { "@id": `${BASE}/#org` },
       })) : []),
     ],
   };
-  const videosHtml = p.videos?.length ? `  <section class="qa shorts-preview" id="watch-shorts"><h2>${es ? "Mira historias bíblicas animadas en 1 minuto" : "Watch 1-minute animated Bible Story Shorts"}</h2>
+  // A video with inBody is shown by the page's own section (site/content/bible-chat.mjs), not here.
+  const shorts = (p.videos || []).filter((v) => !v.inBody);
+  const videosHtml = shorts.length ? `  <section class="qa shorts-preview" id="watch-shorts"><h2>${es ? "Mira historias bíblicas animadas en 1 minuto" : "Watch 1-minute animated Bible Story Shorts"}</h2>
     <p class="muted">${es ? "Escucha el relato en español con la Reina-Valera 1909 palabra por palabra." : "Animated Bible stories narrated with word-for-word King James scripture — watch free below, or hear the full stories in Peace Be Still."}</p>
     <div class="shorts-grid">
-${p.videos.map((v) => `      <figure class="short-card">
+${shorts.map((v) => `      <figure class="short-card">
         <video controls preload="none" playsinline poster="/api/story-art/${esc(v.posterId || v.id)}.webp" aria-label="${esc(v.title)}">
           <source src="/api/story-shorts/${esc(v.id)}.mp4" type="video/mp4">
         </video>
@@ -90,7 +95,8 @@ ${p.videos.map((v) => `      <figure class="short-card">
       </figure>`).join("\n")}
     </div>
   </section>\n` : "";
-  const sections = p.sections.map(([h, body]) => `  <section class="qa"><h2>${h}</h2>\n${body}\n  </section>`).join("\n");
+  // A section with no heading of its own (a sign-up block) is placed as written.
+  const sections = p.sections.map(([h, body]) => h === null ? body : `  <section class="qa"><h2>${h}</h2>\n${body}\n  </section>`).join("\n");
   const faq = p.faq.map(([q, a]) => `      <div><h3>${q}</h3><p>${a}</p></div>`).join("\n");
   // Another app's own store listing is linked as a sourced fact (check-site allows exactly this shape).
   // A third item "nofollow" (a competitor's own page, cited on a comparison) passes it no ranking.
@@ -107,7 +113,7 @@ ${p.videos.map((v) => `      <figure class="short-card">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(brandTitle(p.title))}</title>
+<title>${esc(pageTitle(p))}</title>
 <meta name="description" content="${esc(p.description)}">
 <meta name="pbs:door" content="${p.door}">
 <link rel="canonical" href="${url}">${hreflangs(p, url)}
@@ -134,10 +140,9 @@ ${p.videos.map((v) => `      <figure class="short-card">
 ${headerHtml(p.lang, isLocal(p.lang) ? "/" : null, p.door)}
 <main id="main" class="wrap article">
   <nav class="crumbs" aria-label="${t.crumbs}">${crumbs.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" › ")}</nav>
-  <h1>${p.h1}</h1>
+  <h1>${p.h1}${p.h1Note ? ` <small class="h1-note">${p.h1Note}</small>` : ""}</h1>
 ${p.claim ? "  <!-- claim:start --><!-- claim:end -->\n" : ""}  <p class="lead" id="what">${p.definition}</p>
-${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : ""}  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>
-${pick}${sections}
+${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : ""}${p.quick ? `  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>\n` : ""}${pick}${sections}
 ${videosHtml}  <section class="qa" id="faq"><h2>${t.faq}</h2>
     <div class="faq">
 ${faq}
@@ -223,13 +228,23 @@ if (PAGES.length === 0) { console.error("NAMED STOP [NO_SEED_PAGES] content/ques
 {
   const bad = [];
   for (const [state, store] of Object.entries(STORE_STATES)) {
-    for (const p of PAGES) bad.push(...snippetFindings(`${p.path} [${state}]`, fillStores(brandTitle(p.title), p.lang, store), fillStores(p.description, p.lang, store)));
+    for (const p of PAGES) bad.push(...snippetFindings(`${p.path} [${state}]`, fillStores(pageTitle(p), p.lang, store), fillStores(p.description, p.lang, store)));
     for (const [lang, w] of Object.entries(INDEX_WORDS)) bad.push(...snippetFindings(`${lang} index [${state}]`, fillStores(w.title, lang, store), fillStores(w.description, lang, store)));
   }
   if (bad.length) { console.error(`NAMED STOP [SNIPPET_LENGTH]\n${[...new Set(bad.map((b) => b.replace(/ \[\w+\]:/, ":")))].join("\n")}`); process.exit(1); }
 }
 // Every {{stores.*}} token (the launch state, from store.json) is filled here, per page language.
 for (const p of PAGES) write(p.path, fillStores(render(p), p.lang));
+// Drafts (bible-chat.mjs ES_CANCEL_DRAFT) are built outside public/: no address, no sitemap, no link, until
+// a native reader passes them and the page moves to PAGES.
+for (const p of DRAFTS) {
+  const door = p.door, store = storeConfig();
+  const html = fillStores(render(p), p.lang).replace(/<!-- signup:start (\w+) --><!-- signup:end -->/g, (_, kind) => signupHtml(kind, p.lang, store, sourceOf(p.path), p.path, door));
+  const file = new URL(`../drafts${p.path}index.html`, import.meta.url).pathname;
+  if (process.env.PBS_SITE_OUT) continue; // a test's copy of the build: the drafts stay as committed
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html);
+}
 write("/questions/", fillStores(renderIndex("en", PAGES.filter((p) => p.lang === "en" && p.listed !== false)), "en"));
 write("/es/preguntas/", fillStores(renderIndex("es", PAGES.filter((p) => p.lang === "es" && p.listed !== false)), "es"));
 // The two home pages (two equal doors), from site/content/home.mjs.

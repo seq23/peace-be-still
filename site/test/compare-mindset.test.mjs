@@ -4,7 +4,8 @@
 // fact, zero rivals passing, our own label drifting from the "we" rows, and a vs page on a neutral list.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { MOVED } from "../src/app.js";
 import { mindsetComparePages, rivalRows, selfFindings, pageFacts, MINDSET_DATA, MINDSET_INDEX } from "../content/compare.mjs";
 import { refresh, parsePage } from "../scripts/read-mindset-listings.mjs";
 
@@ -12,21 +13,37 @@ const PUB = new URL("../public/", import.meta.url).pathname;
 const SRC = readFileSync(new URL("../content/compare.mjs", import.meta.url), "utf8");
 const real = pageFacts();
 const pages = mindsetComparePages();
+// The ten one-app pages are folded into the index (src/app.js MOVED), so only what is left is built.
+const live = pages.filter((p) => !MOVED[p.path]);
 const built = (p) => readFileSync(`${PUB}${p.path.replace(/^\//, "")}index.html`, "utf8");
 const money = (s) => [...String(s).matchAll(/\$\d[\d,]*(?:\.\d\d)?/g)].map((m) => m[0]);
 const clone = () => structuredClone(MINDSET_DATA);
 const rival = (listing) => ({ slug: "x", name: "X", appStoreId: 1, listing: { app: "X", owner: "X Inc.", url: "https://apps.apple.com/us/app/x/id1", read: "2026-11-29", tracks: [], purposes: ["App Functionality"], iap: [], mentions: { bible: true, sleep: true }, ...listing } });
 
-test("one page per compared app plus the index, all on the Mindset door and built", () => {
+test("one comparison page for every compared app, on the Mindset door and built; the one-app pages move to it", () => {
   assert.ok(MINDSET_DATA.apps.length >= 8, `only ${MINDSET_DATA.apps.length} apps compared`);
   assert.equal(pages.length, MINDSET_DATA.apps.length + 1);
   assert.equal(pages[0].path, MINDSET_INDEX);
-  for (const p of pages) {
+  assert.deepEqual(live.map((p) => p.path), [MINDSET_INDEX]);
+  for (const p of pages.slice(1)) assert.equal(MOVED[p.path], MINDSET_INDEX, p.path);
+  for (const p of live) {
     assert.equal(p.door, "mindset", p.path);
     const html = built(p);
     assert.match(html, /<meta name="pbs:door" content="mindset">/, p.path);
     assert.match(html, /<h1>(Peace Be Still vs |The manifesting app with the Word beside it)/, p.path);
   }
+});
+
+test("the merged page and every other kept comparison page say we make the app they pick", () => {
+  const kept = readdirSync(`${PUB}compare`).map((d) => `/compare/${d}/`).filter((path) => !MOVED[path]);
+  assert.ok(kept.includes(MINDSET_INDEX) && kept.length >= 3, `kept comparison pages: ${kept}`);
+  for (const path of kept) assert.ok(built({ path }).includes("We make Peace Be Still, so weigh our pick accordingly"), path);
+});
+
+test("the merged page keeps what the Mindset door holds, with the free chat privacy note", () => {
+  const html = built({ path: MINDSET_INDEX });
+  assert.ok(html.includes("What the Mindset door holds"), "no section");
+  assert.ok(html.includes("uses a free AI service that may keep what you type"), "no free chat note");
 });
 
 test("zero apps, or an app whose read listing backs no row, stops the build by name (Rule 0)", () => {
@@ -94,17 +111,21 @@ test("a listing page with no privacy label or purchases line is unread, never 'n
 });
 
 test("every rival claim is on its page with the listing link and checked date right after it", () => {
+  const html = built(pages[0]).replace(/&amp;/g, "&");
   for (const p of pages.slice(1)) {
     const a = MINDSET_DATA.apps.find((x) => p.path.endsWith(`-vs-${x.slug}/`));
-    const html = built(p).replace(/&amp;/g, "&");
+    assert.ok(html.includes(`<h3 id="app-${a.slug}">Peace Be Still vs ${a.name}</h3>`), `${a.name}: no section`);
+    // That app's own section only: two apps can carry the same summary, and each needs its own link.
+    const start = html.indexOf(`<h3 id="app-${a.slug}">`);
+    const section = html.slice(start, start + html.slice(start).indexOf("</ul>"));
     const rows = rivalRows(a, real);
     assert.ok(rows.length >= 1, `${p.path}: no rows`);
     for (const r of rows) {
       assert.match(r.url, /^https:\/\/apps\.apple\.com\/us\/app\//);
       assert.match(r.checked, /^\d{1,2} [A-Z][a-z]{2} 20\d\d$/);
-      const at = html.indexOf(r.summary);
+      const at = section.indexOf(r.summary);
       assert.ok(at >= 0, `${p.path}: row ${r.id} is not on the page`);
-      const tail = html.slice(at + r.summary.length, at + r.summary.length + 300);
+      const tail = section.slice(at + r.summary.length, at + r.summary.length + 300);
       assert.ok(tail.includes(`href="${r.url}"`) && tail.includes(`checked ${r.checked}`), `${p.path}: row ${r.id} has no listing link and date right after it`);
     }
   }
@@ -120,7 +141,7 @@ test("our prices and counts come from facts(); every other dollar amount is the 
   }
   for (const v of [real.monthly, real.yearly]) assert.ok(!SRC.includes(v), `compare.mjs types ${v}`);
   const theirs = new Set(MINDSET_DATA.apps.flatMap((a) => a.listing.iap.map((i) => i.price)));
-  for (const p of pages) {
+  for (const p of live) {
     const html = built(p).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
     const stray = money(html).filter((m) => m !== real.monthly && m !== real.yearly && !theirs.has(m));
     assert.deepEqual([...new Set(stray)], [], `${p.path}: amounts from neither facts() nor a listing`);
@@ -137,12 +158,12 @@ test("the vs pages are reached from their Mindset index, never from a neutral li
   for (const p of pages.slice(1)) {
     assert.ok(!questions.includes(`href="${p.path}"`), `${p.path} is on the neutral questions index`);
     assert.ok(!llms.includes(p.path), `${p.path} is in llms.txt`);
-    assert.ok(index.includes(`href="${p.path}"`), `${p.path} is not linked from the Mindset compare index`);
+    assert.ok(index.includes(`href="#app-${p.path.match(/-vs-(.+)\/$/)[1]}"`), `${p.path}: the table does not link its section`);
   }
 });
 
 test("no logo or implied link: names belong to their owners, nothing but our own images", () => {
-  for (const p of pages) {
+  for (const p of live) {
     const html = built(p);
     assert.match(html, /belong to their owners/);
     assert.match(html, /is not affiliated with/);

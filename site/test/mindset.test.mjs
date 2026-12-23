@@ -7,10 +7,11 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
+import { MOVED } from "../src/app.js";
 import { MINDSET } from "../content/mindset.mjs";
 import { BRIDGE } from "../content/bridge.mjs";
 import { TEACHERS, TEACHER_BRIDGE, FAITH_WORDS, BY_LANG, KIND_OF } from "../content/teachers.mjs";
-import { mindsetComparePages, MINDSET_DATA } from "../content/compare.mjs";
+import { mindsetComparePages } from "../content/compare.mjs";
 import { appStoreHref, claimHtml, facts, storeConfig } from "../content/parts.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
@@ -67,14 +68,14 @@ test("at least 24 English and 8 Spanish Mindset question pages are built (hard f
 // purpose (her ask 29 Nov 2026: "when on the new age side u can still bring in the word"): exactly those
 // pages, built from compare-mindset.json, and no other.
 // Plus the manifesting-and-the-Bible pages (site/content/bridge.mjs, her ask 29 Nov 2026), and no other.
-const VS_PAGES = new Set(mindsetComparePages().map((p) => `${p.path.replace(/^\//, "")}index.html`));
+const VS_PAGES = new Set(mindsetComparePages().filter((p) => !MOVED[p.path]).map((p) => `${p.path.replace(/^\//, "")}index.html`));
 const TEACHER_BRIDGE_ALL = [...KIND_OF].filter(([, k]) => k === "bridge").map(([path]) => path);
 const BRIDGE_Q = new Set([...BRIDGE.map((p) => p.path), ...TEACHER_BRIDGE_ALL].map((p) => `${p.replace(/^\//, "")}index.html`));
 const BRIDGE_PAGES = new Set([...VS_PAGES, ...BRIDGE_Q]);
 
 test("no Mindset page carries a faith word (title, description, body, CTA and footer), the Mindset vs pages aside", () => {
   assert.ok(mindsetBuilt.length >= 34, `only ${mindsetBuilt.length} Mindset pages read`);
-  assert.equal(VS_PAGES.size, MINDSET_DATA.apps.length + 1, "the vs pages are one per compared app plus their index");
+  assert.equal(VS_PAGES.size, 1, "one comparison page holds every compared app");
   assert.equal(BRIDGE_Q.size, 12, "the four manifesting-and-the-Bible pages and the two Neville Goddard pages in each of 4 languages");
   const hits = mindsetBuilt.filter((rel) => !BRIDGE_PAGES.has(rel)).map((rel) => [rel, seen(read(rel)).match(FAITH)?.[0]]).filter(([, w]) => w);
   assert.deepEqual(hits, []);

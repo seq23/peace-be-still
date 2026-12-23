@@ -25,7 +25,7 @@ const HEAD = `<table class="t"><thead><tr><th>App</th><th>Prices listed</th><th>
 const CANCEL_STEPS = `<ol>
 <li>iPhone: Settings › your name › Subscriptions › the app › Cancel Subscription.</li>
 <li>Android: Google Play › profile icon › Payments &amp; subscriptions › Subscriptions › the app › Cancel subscription.</li>
-<li>Deleting the app does not cancel it. See <a href="/bible-chat-cancel-subscription/">the full steps and refunds</a>, or <a href="/questions/how-to-cancel-bible-app-subscription/">cancel steps for seven Bible and prayer apps</a>.</li>
+<li>Deleting the app does not cancel it. See <a href="/questions/how-to-cancel-bible-chat-subscription/">the full steps and refunds</a>, or <a href="/questions/how-to-cancel-bible-app-subscription/">cancel steps for seven Bible and prayer apps</a>.</li>
 </ol>`;
 // 21 Nov 2026 refresh: what recent App Store reviewers report, with the method (gripe-leverage.md).
 // Reviewers' words are claims, never our findings; counts only with the window and the method.
@@ -317,7 +317,7 @@ ${V("ISA 55:1")}`],
     ],
     sources: [src("duomo", "Duomo: Daily Prayer & Bible"), APPLE_CANCEL, PLAY_CANCEL],
     notAffiliated: "Duomo",
-    related: ["/questions/glorify-app-reviews/", "/questions/is-hallow-app-free/", "/bible-chat-cancel-subscription/", "/free-bible-chat/"],
+    related: ["/questions/glorify-app-reviews/", "/questions/is-hallow-app-free/", "/questions/how-to-cancel-bible-chat-subscription/", "/free-bible-chat/"],
   },
   // ---- Landing pages ----
   {

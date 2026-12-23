@@ -106,13 +106,15 @@
     "https://support.google.com",
     "https://ebible.org"
   ],
-  "mode": "slow",
+  "mode": "off",
+  "mode_reason": "22 Dec 2026: no new daily pages on this site while Google indexes few of them (17 of 281 on 21 Dec). The daily check and report still run. Way back: set mode to slow once 60% of sitemap pages are indexed in two weekly reads running.",
   "cap": {
     "max_live_pages": 15,
     "min_pages": 10,
     "grow_share": 0.1,
     "max_per_day": 3
   },
+  "reserved_titles": "data/search-loop/reserved.json",
   "distinct": {
     "sitemap_files": [
       "site/public/sitemap.xml"
@@ -123,7 +125,7 @@
   "health": {
     "real_facts": {
       "services": [
-        "a coming-soon phone app (App Store and Google Play)",
+        "a phone app for iPhone and Android, on the App Store and Google Play",
         "the whole King James Bible to read, and most chapters read aloud",
         "whispered Psalms for sleep with a sleep timer (Psalm Nights)",
         "Bible chat that is AI, labelled as AI, quoting KJV verses word for word",
@@ -356,7 +358,7 @@
   "product": {
     "checked_at": "2026-11-27 from https://peacebestillapp.com/llms.txt",
     "facts": [
-      "Peace Be Still is an iPhone app for the end of the day, made by Spry Labs; it is on the App Store now.",
+      "Peace Be Still is an app for iPhone and Android for the end of the day, made by Spry Labs; it is on the App Store and Google Play now.",
       "It opens with one question, What do you need tonight?, and two doors: God's Word and Mindset.",
       "The God's Word door has the whole King James Bible to read, and most chapters read aloud, Bible chat, a daily Bible story and whispered Psalms for sleep.",
       "Bible chat is AI, labelled as AI, and quotes verses word for word from stored King James text.",
@@ -385,7 +387,7 @@
         "name": "Free Bible chat: what is free and what is paid"
       },
       {
-        "url": "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+        "url": "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
         "name": "Prices and how to cancel"
       },
       {

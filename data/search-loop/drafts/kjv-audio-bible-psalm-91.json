@@ -36,8 +36,8 @@
     {
       "heading": "Understanding the app structure",
       "paragraphs": [
-        "Peace Be Still is an iPhone app developed by Spry Labs. It is available on the App Store for those who wish to use it as part of their nightly practice. The app is built on the belief that scripture should be accessible and easy to navigate. There is a free version available that allows you to read the entire King James Bible, listen to most chapters, and access a daily story, among other features.",
-        "For those who wish to access more, there is a paid plan. This plan includes full access to all features, such as the complete library of whispered Psalms and unlimited chat. Private for your first 50 messages each day; after that, chat keeps going, just not private. There is no free trial, and there are no advertisements. You can manage your subscription directly through the app. This structure is intended to keep the experience focused and simple, allowing you to concentrate on the scripture without interruption or surprise charges."
+        "Peace Be Still is an app for iPhone and Android developed by Spry Labs. It is available on the App Store and Google Play for those who wish to use it as part of their nightly practice. The app is built on the belief that scripture should be accessible and easy to navigate. There is a free version available that allows you to read the entire King James Bible, listen to most chapters, and access a daily story, among other features.",
+        "For those who wish to access more, there is a paid plan. This plan includes full access to all features, such as the complete library of whispered Psalms and unlimited chat. Your private chats are never used to train AI. Private for your first 50 messages each day; after that, chat keeps going, just not private. There is no free trial, and there are no advertisements. You can manage your subscription directly through the app. This structure is intended to keep the experience focused and simple, allowing you to concentrate on the scripture without interruption or surprise charges."
       ],
       "bullets": []
     }
@@ -64,13 +64,13 @@
   "facts": [
     {
       "claim": "The paid plan costs $7.99 a month or $39.99 a year with no free trial and no ads.",
-      "source_url": "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+      "source_url": "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
       "source_name": "Prices and how to cancel",
       "verified": true,
       "checked_status": 200
     },
     {
-      "claim": "Peace Be Still is an iPhone app available on the App Store.",
+      "claim": "Peace Be Still is available on the App Store for iPhone and on Google Play for Android.",
       "source_url": "https://peacebestillapp.com/",
       "source_name": "Peace Be Still: the app, its doors and its plans",
       "verified": true,

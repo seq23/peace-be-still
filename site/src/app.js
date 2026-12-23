@@ -1,6 +1,6 @@
 // The logic and its helpers (imported by tests). src/worker.js is the entry and exports only the handler.
 // Peace Be Still website: static pages from ./public, plus what the files cannot do alone:
-// 1) www.peacebestillapp.com -> peacebestillapp.com (301, path and query kept)
+// 1) www.peacebestillapp.com and http://peacebestillapp.com -> https://peacebestillapp.com (301, path and query kept)
 // 2) the old launch waitlist: sign-ups closed 18 Nov 2026 (POST /api/waitlist answers 410 and stores
 //    nothing); the remove link (GET /waitlist/remove, POST /api/waitlist/remove) keeps working
 //    (D1 database "peace-be-still", table "waitlist"; nothing is ever emailed from here)
@@ -25,7 +25,25 @@ import { storeTarget } from "../content/store-links.mjs";
 export const APEX = "peacebestillapp.com";
 const MAX_BODY = 2048;
 // 18 Nov 2026: the Black Bible app question page became the /black-bible-app/ landing page.
-export const MOVED = { "/questions/black-bible-app/": "/black-bible-app/" };
+export const MOVED = {
+  "/questions/black-bible-app/": "/black-bible-app/",
+  // 22 Dec 2026: merged pages (Google stopped holding them). The source content stays; delete a line to bring a page back.
+  "/compare/peace-be-still-vs-aya/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-i-am/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-innertune/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-law-of-attraction-toolbox/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-manifest-affirmations/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-manifest/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-mantra/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-soul/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-stella/": "/compare/manifestation-apps/",
+  "/compare/peace-be-still-vs-thinkup/": "/compare/manifestation-apps/",
+  // 22 Dec 2026: one cancel page and one Haven cost page.
+  "/bible-chat-cancel-subscription/": "/questions/how-to-cancel-bible-chat-subscription/",
+  "/questions/does-the-haven-app-cost-money/": "/questions/is-the-haven-bible-app-free/",
+  "/questions/black-people-in-the-bible/": "/questions/who-are-black-people-in-the-bible/",
+  "/questions/who-is-black-in-the-bible/": "/questions/who-are-black-people-in-the-bible/",
+};
 
 const HEADERS = {
   "Content-Security-Policy":
@@ -221,14 +239,19 @@ export async function countTap(request, env, store = STORE) {
 }
 
 /** The 28-day store taps. Threads + Instagram + Facebook make the total (as social_visits does); direct
- *  taps are shown, never added. A failed read answers total null with the reason, never 0. */
+ *  taps are shown, never added. A failed read answers total null with the reason, never 0.
+ *  Direct taps carry `unverified` (22 Dec 2026): nothing about them shows a person, only that the user agent
+ *  did not name a script, so whoever reads the number must not call them visitors. */
 async function readTaps(env, since) {
   try {
     const { results = [] } = await env.DB.prepare("SELECT source, SUM(n) AS n FROM store_taps WHERE day >= ? GROUP BY source").bind(since).all();
     const started = await env.DB.prepare("SELECT substr(applied_at, 1, 10) AS day FROM schema_version WHERE version = 3").first();
     const sources = Object.fromEntries(TAP_SOURCES.map((s) => [s, 0]));
     for (const r of results) if (r.source in sources) sources[r.source] = Number(r.n) || 0;
-    return { total: SOCIAL.reduce((a, s) => a + sources[s], 0), sources, counting_since: started?.day ?? null };
+    return {
+      total: SOCIAL.reduce((a, s) => a + sources[s], 0), sources, counting_since: started?.day ?? null,
+      unverified: "sources.direct is not a count of people: a crawler with a browser's user agent is counted too",
+    };
   } catch (e) {
     return { total: null, why: `store_taps could not be read: ${String(e?.message || e).slice(0, 200)}` };
   }
@@ -248,9 +271,39 @@ export async function readVisits(url, env) {
   });
 }
 
+// iPhone Safari plays a video only from a server that answers byte ranges, and Workers static assets answer
+// every Range request with the whole file (200). So our own videos are sliced here: 206, or 416 past the end.
+// https://developers.cloudflare.com/workers/static-assets/binding/ · https://www.rfc-editor.org/rfc/rfc9110#section-14
+async function video(request, env) {
+  const res = await env.ASSETS.fetch(request);
+  if (res.status !== 200) return res;
+  const headers = new Headers(res.headers);
+  headers.set("Accept-Ranges", "bytes");
+  const whole = () => new Response(res.body, { status: 200, headers });
+  const m = /^bytes=(\d*)-(\d*)$/.exec((request.headers.get("Range") || "").trim());
+  const [, from, to] = m || [];
+  const ifRange = request.headers.get("If-Range");
+  // Anything we do not understand (no range, several ranges, last before first, a stale If-Range) gets the whole file.
+  if (request.method !== "GET" || !m || (!from && !to) || (from && to && Number(to) < Number(from)) || (ifRange && ifRange !== res.headers.get("ETag"))) return whole();
+  const bytes = await res.arrayBuffer();
+  const size = bytes.byteLength;
+  const start = from ? Number(from) : Math.max(size - Number(to), 0);
+  const end = from && to ? Math.min(Number(to), size - 1) : size - 1;
+  if (start >= size) {
+    headers.set("Content-Range", `bytes */${size}`);
+    headers.delete("Content-Length");
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  headers.set("Content-Length", String(end - start + 1));
+  return new Response(bytes.slice(start, end + 1), { status: 206, headers });
+}
+
 async function route(request, env) {
   const url = new URL(request.url);
-  if (url.hostname === `www.${APEX}`) {
+  // Only the live domain: localhost, previews and the staging copy keep the address they were asked for.
+  if (url.hostname === `www.${APEX}` || (url.hostname === APEX && url.protocol === "http:")) {
+    url.protocol = "https:";
     url.hostname = APEX;
     return Response.redirect(url.toString(), 301);
   }
@@ -271,6 +324,7 @@ async function route(request, env) {
   const go = goTarget(url);
   if (go) return new Response(null, { status: 302, headers: { Location: go.location, "Cache-Control": "no-store" } });
   if (p === "/waitlist/remove" || p === "/es/waitlist/remove") return removeForm(p.startsWith("/es/") ? "es" : "en", url.searchParams.get("t"));
+  if (p.startsWith("/media/") && p.endsWith(".mp4")) return video(request, env);
   return env.ASSETS.fetch(request);
 }
 

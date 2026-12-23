@@ -80,13 +80,13 @@
   "facts": [
     {
       "claim": "The paid plan for Peace Be Still is seven dollars and ninety-nine cents a month or thirty-nine dollars and ninety-nine cents a year.",
-      "source_url": "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+      "source_url": "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
       "source_name": "Peace Be Still",
       "verified": true,
       "checked_status": 200
     },
     {
-      "claim": "Peace Be Still is an iPhone app currently available on the App Store.",
+      "claim": "Peace Be Still is available on the App Store for iPhone and on Google Play for Android.",
       "source_url": "https://peacebestillapp.com/",
       "source_name": "Peace Be Still",
       "verified": true,

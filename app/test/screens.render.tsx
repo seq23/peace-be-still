@@ -4559,6 +4559,61 @@ wishTest('wish: deleting all her nights keeps her wish, which lives in the same 
   await act(async () => night.unmount());
 });
 
+wishTest('wish: record a night, save a wish and a page, delete all recordings, reopen: her words are intact and no recording is left', async () => {
+  await freshWish();
+  clearNights();
+  fakeAudio();
+  const recordings = () => [...phoneFiles().keys()].filter(name => name.endsWith('.m4a'));
+
+  const recorder = await asPaid(() => mount('ownNight', mindsetAdult));
+  await press(recorder, 'Write a new night');
+  await press(recorder, 'Write it myself');
+  await typeInto(recorder, 'Your moment', sceneText);
+  await press(recorder, 'My voice');
+  await press(recorder, en['ownNight.record']);
+  await tick();
+  await press(recorder, en['ownNight.stop']);
+  await tick();
+  await press(recorder, 'Save this night');
+  assert.equal(recordings().length, 1, strings(recorder));
+  await act(async () => recorder.unmount());
+
+  const asked = await asPaid(() => wishMount('wish'));
+  await type(asked, SECRET_WISH);
+  await press(asked, en['wish.hope.keep']);
+  await act(async () => asked.unmount());
+  const writer = await asPaid(() => wishMount('pages'));
+  await type(writer, SECRET_PAGE);
+  await later(SAVE_EVERY_MS + 60);
+  await act(async () => writer.unmount());
+  const saved = phoneFiles().get(WISH_FILE) ?? '';
+  assert.ok(saved.includes(SECRET_WISH) && saved.includes(SECRET_PAGE), 'both are in the file before anything is deleted');
+
+  // The button shows when the list cannot be read.
+  setNights('{half');
+  const clearing = await asPaid(() => mount('ownNight', mindsetAdult));
+  await press(clearing, en['ownNight.deleteAll']);
+  await press(clearing, en['ownNight.deleteAllYes']);
+  assert.deepEqual(recordings(), []);
+  assert.equal(phoneFiles().get(WISH_FILE), saved);
+  await act(async () => clearing.unmount());
+
+  // She reopens: the book is read again from the phone, and the clean-up of unlisted recordings runs on a readable list.
+  putFile('n9-1700.m4a');
+  setNights('[]');
+  await wishBook.load();
+  const reopened = await asPaid(() => mount('ownNight', mindsetAdult));
+  await tick();
+  assert.deepEqual(recordings(), [], 'no recording is left');
+  assert.equal(phoneFiles().get(WISH_FILE), saved, 'the wish and pages, byte for byte');
+  await act(async () => reopened.unmount());
+  const today = await asPaid(() => mount('today', wishMindset));
+  assert.ok(strings(today).includes(SECRET_WISH), strings(today));
+  await act(async () => today.unmount());
+  clearNights();
+  (globalThis as any).__pbsAudio = undefined;
+});
+
 wishTest('wish: a full phone loses nothing already saved, says so, and keeps her words on screen', async () => {
   const before = seedWish(SECRET_WISH, [{ id: 'p1', prompt: 0, text: 'TEST an older page', at: 1, savedAt: 1, wishId: 'w1' }]);
   await freshWish(before);

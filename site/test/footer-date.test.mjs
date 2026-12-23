@@ -15,7 +15,7 @@ test("each language writes the page's date its own way", () => {
 });
 
 test("a built page's footer date equals its dateModified", () => {
-  for (const [path, lang] of [["ko/index.html", "ko"], ["zh/index.html", "zh-Hans"], ["zh/questions/bedtime-prayer/index.html", "zh-Hans"], ["prayer-points/index.html", "en"], ["questions/black-people-in-the-bible/index.html", "en"]]) {
+  for (const [path, lang] of [["ko/index.html", "ko"], ["zh/index.html", "zh-Hans"], ["zh/questions/bedtime-prayer/index.html", "zh-Hans"], ["prayer-points/index.html", "en"], ["questions/who-are-black-people-in-the-bible/index.html", "en"]]) {
     const html = readFileSync(new URL(`../public/${path}`, import.meta.url), "utf8");
     const mod = html.match(/"dateModified":"(\d{4}-\d\d-\d\d)"/)[1];
     const foot = html.match(/<footer[\s\S]*?<\/footer>/)[0];

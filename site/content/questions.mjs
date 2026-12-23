@@ -8,6 +8,7 @@ const DES = { published: "2026-11-18", updated: "2026-11-18", publishedText: "18
 import { SLEEP } from "./blitz-sleep.mjs";
 import { BIBLE_SHORTS_PAGES } from "./blitz-bible-shorts.mjs";
 import { BLACK } from "./blitz-black.mjs";
+import { MOVED } from "../src/app.js";
 import { APPS } from "./blitz-apps.mjs";
 import { ES } from "./blitz-es.mjs";
 import { KO } from "./diaspora-ko.mjs";
@@ -23,8 +24,10 @@ import { BRIDGE } from "./bridge.mjs";
 import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS, TEACHER_I18N, TEACHER_PATHS_ES } from "./teachers.mjs";
 import { claimText } from "./parts.mjs";
 import { PROMO_PAGES } from "./promo-code.mjs";
+import { CANCEL_PAGE, SHOTS, VIDEO, VIDEO_H, videoBlock, HUSH, freeCompare, freeChat, legal, signup, BIBLE_CHAT, BC_READ } from "./bible-chat.mjs";
 
-export const PAGES = [
+// A page with a MOVED line (site/src/app.js) is retired: its source stays, it is not built.
+const ALL = [
   {
     ...D, lang: "en", door: "faith", group: "Sleep, prayer and Bible verses", path: "/questions/whispered-bible-for-sleep/",
     title: "Whispered Bible for sleep: how it works · Peace Be Still",
@@ -97,42 +100,7 @@ ${V("PSA 4:8")}`],
     ],
     sources: [],
   },
-  {
-    ...D, lang: "en", door: "neutral", group: "Cancelling a subscription", path: "/questions/how-to-cancel-bible-chat-subscription/",
-    title: "How to cancel a Bible Chat subscription · Peace Be Still",
-    description: "Cancel a Bible Chat subscription bought in the App Store or Google Play, with Apple's and Google's own steps. Deleting the app does not cancel it.",
-    h1: "How to cancel a Bible Chat subscription on iPhone or Android",
-    definition: "To cancel a Bible Chat subscription, cancel it where you paid: in your iPhone's Settings if you subscribed through the App Store, or in the Google Play app if you subscribed on Android. Deleting the app does not cancel the subscription. After you cancel, you can normally keep using what you paid for until the end of the current period.",
-    quick: "iPhone: Settings › your name › Subscriptions › Bible Chat › Cancel Subscription. Android: Google Play › Payments & subscriptions › Subscriptions › Bible Chat › Cancel subscription.",
-    bestFor: "anyone who subscribed to Bible Chat and wants to stop the next charge.",
-    sections: [
-      ["How do I cancel on an iPhone or iPad?", `<p>These are Apple's own steps (Apple Support, “Cancel a subscription from Apple”):</p>
-<ol>
-<li>In Settings, tap your name.</li>
-<li>Tap Subscriptions.</li>
-<li>Tap the subscription (Bible Chat).</li>
-<li>Tap Cancel Subscription. You might need to scroll down to find it.</li>
-<li>If there is no Cancel button, or you see an expiration message in red text, the subscription is already cancelled.</li>
-</ol>`],
-      ["How do I cancel on Android?", `<p>These are Google's own steps (Google Play Help, “Cancel, pause, or change a subscription on Google Play”):</p>
-<ol>
-<li>On your Android device, go to subscriptions in Google Play.</li>
-<li>Select the subscription you want to cancel.</li>
-<li>Tap Cancel subscription.</li>
-<li>Follow the instructions.</li>
-</ol>
-<p>Google notes that when you uninstall the app, your subscription won't cancel.</p>`],
-      ["Does deleting the app cancel the subscription?", `<p>No. The subscription is billed by Apple or Google, not by the app on your phone, so it keeps renewing until you cancel it in Settings (iPhone) or Google Play (Android).</p>`],
-      ["What if I am on a free trial?", `<p>Cancel at least 24 hours before the trial ends, as Apple advises, so it does not turn into a paid plan. You can usually keep using the trial until its end date after cancelling.</p>`],
-      ["Is there a Bible app with no trial?", `<p>Peace Be Still, {{stores.tag}}, has no trial and no weekly plan: a free version that stays free (the whole King James Bible to read, and most chapters read aloud, one chat a day, a daily story) and a paid plan at $7.99 a month or $39.99 a year, with the price shown before you tap and a cancel link on the paid screen.</p>`],
-    ],
-    faq: [
-      ["Why can't I find Bible Chat in my subscriptions?", "Check that you are signed in with the same Apple ID or Google account you used to subscribe. If you subscribed on the app's website instead of in the store, you need to cancel it there. A missing Cancel button on iPhone means it is already cancelled."],
-      ["Will I get a refund if I cancel?", "Cancelling stops the next renewal; it does not refund the current period by itself. On iPhone you can ask Apple for a refund at reportaproblem.apple.com. On Android, Google Play's refund rules apply."],
-      ["Does cancelling delete my account?", "No. Cancelling only stops future charges. Your account and anything saved in the app are separate; the app's own settings or support page explain how to delete an account."],
-    ],
-    sources: [["Apple Support: Cancel a subscription from Apple", "https://support.apple.com/en-us/118428"], ["Google Play Help: Cancel, pause, or change a subscription", "https://support.google.com/googleplay/answer/7018481"], ["Apple: Request a refund", "https://reportaproblem.apple.com/"]],
-  },
+  CANCEL_PAGE,
   {
     ...D, updated: "2026-11-21", updatedText: "21 Nov 2026", lang: "en", door: "neutral", group: "Cancelling a subscription", path: "/questions/how-to-cancel-haven-subscription/",
     title: "How to cancel a Haven subscription · Peace Be Still",
@@ -172,7 +140,7 @@ ${V("PSA 4:8")}`],
     ],
     sources: [["Apple Support: Cancel a subscription from Apple", "https://support.apple.com/en-us/118428"], ["Google Play Help: Cancel, pause, or change a subscription", "https://support.google.com/googleplay/answer/7018481"], ["Apple: Request a refund", "https://reportaproblem.apple.com/"], ["Haven - Bible Chat: App Store listing (US), checked 21 Nov 2026", "https://apps.apple.com/us/app/haven-bible-chat/id6503387382"]],
     notAffiliated: "Haven",
-    related: ["/questions/how-to-cancel-bible-app-subscription/", "/questions/is-the-haven-bible-app-free/", "/bible-chat-cancel-subscription/", "/bible-chat-alternative/"],
+    related: ["/questions/how-to-cancel-bible-app-subscription/", "/questions/is-the-haven-bible-app-free/", "/questions/how-to-cancel-bible-chat-subscription/", "/bible-chat-alternative/"],
   },
   // ---- Landing pages for "Bible chat" searches (owner ask 18 Nov 2026). Competitor facts only from
   // their own App Store listings, checked 18 Nov 2026; unknown = "not listed". Nominative use only.
@@ -211,16 +179,25 @@ ${V("MAR 4:39")}`],
   {
     // Retargeted 21 Nov 2026 at "bible chat" (3,600 a month, KD 27) and "bible chat app" (1,900), same URL.
     // The verse claim stays soft (CHAT_VERSES) until the chat answer gate (PR #52) is on main.
-    ...D, updated: "2026-11-21", updatedText: "21 Nov 2026", lang: "en", door: "neutral", group: "Bible apps", path: "/free-bible-chat/", claim: true,
-    title: "Bible chat: a free Bible chat app with no trial · Peace Be Still",
-    description: "Bible chat, free for good: say what is on your heart and get an answer pointed to scripture, with the verse and reference. No trial, no ads, one chat a day.",
-    h1: "Bible chat: talk it through, with verses you can check",
+    ...D, updated: "2026-12-22", updatedText: BC_READ, lang: "en", door: "neutral", group: "Bible apps", path: "/free-bible-chat/", claim: true, ldName: "Free Bible chat app with no trial", h1Note: "Ages 13 to 17: one AI answer a day",
+    title: "Free Bible Chat App: 5 Free Messages a Day, No Trial", plainTitle: true,
+    description: "Up to 5 free Bible chat messages every day, with the King James verse shown. No trial, no ads, no weekly plan. Ages 13 to 17: one AI answer a day.",
+    h1: "Free Bible chat: up to 5 messages a day, no trial",
     indexLabel: "Bible chat (free)",
     indexNote: "What a Bible chat should and should not do, and what stays free.",
-    definition: "A Bible chat is an app where you type what is on your heart or a question about faith, and an AI answers by pointing you to scripture. A good one shows each verse with its book, chapter and verse so you can check it, says plainly that it is AI, never speaks as God or Jesus, and does not lock the chat behind a trial.",
-    quick: `Test any Bible chat with a verse you know by heart: if it gets the words wrong, do not trust it with the rest. ${CHAT_VERSES}. Its free version, for good: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), the whole King James Bible and today's story, with no trial and no ads.`,
-    bestFor: "anyone choosing a Bible chat app, and anyone who wants one that is free without a trial and honest about being AI.",
+    videos: [VIDEO],
+    definition: "<strong>Yes, there is a free Bible chat with no trial: up to 5 messages every day (ages 13 to 17: one AI answer a day), with the verse shown.</strong> A Bible chat is an app where you type what is on your heart or a question about faith, and an AI answers by pointing you to scripture. A good one shows each verse with its book, chapter and verse so you can check it, says plainly that it is AI, never speaks as God or Jesus, and does not lock the chat behind a trial.",
     sections: [
+      [null, `<section class="qa">${signup("top")}
+${SHOTS.chat(true)}
+</section>`],
+      ["How much Bible chat is free each day?", freeChat()],
+      [VIDEO_H, videoBlock()],
+      [null, `<section class="qa">${signup("middle")}
+${SHOTS.stories()}
+</section>`],
+      HUSH,
+      ["What is free in Bible Chat, and what is free here?", freeCompare()],
       ["What is a Bible chat?", `<p>It is a conversation with an AI about faith and scripture. You might ask what the Bible says about worry, how to pray for a friend, or what a hard passage means. The answer should be short, kind and rooted in named verses, and it should send you to your pastor for your own situation.</p>`],
       ["How accurate are Bible chat apps?", `<p>It varies, which is why the verse matters. YouVersion's founder and CEO, Bobby Gruenewald, said AI models misquote Scripture “at least 15% of the time,” and “Some of them as much as 60% of the time” (reported by <a rel="nofollow noopener" href="https://www.crosswalk.com/headlines/contributors/guest-commentary/ais-bible-misquotes-scripture-according-to-youversion-ceo.html">Crosswalk</a>, 18 Mar 2026). Those are his figures, not a test we ran.</p>
 <p>So ask any Bible chat for a verse you know well, and compare it with your own Bible. The words should match a named translation, and the reference should be one that exists.</p>
@@ -240,8 +217,10 @@ ${V("PRO 30:5-6")}`],
 <tr><td>A daily declaration, basic 7-day plans, saved verses, journal, streak and share cards</td><td>Declaration topics and offline downloads</td></tr>
 </tbody></table>
 <p>There is no trial at all: the free version does not end, and a paid plan starts only when you choose it, with the price shown before you tap. No ads, free or paid.</p>`],
-      ["Is there a Bible chat in a Black church voice or in Spanish?", `<p>Yes, both at launch. <a href="/black-bible-chat/">Hush Harbor · Black Bible Chat &amp; Stories</a> answers in a Black church voice, and <a href="/es/chat-biblico-gratis/">Mi Refugio</a> is the whole chat in Spanish with the Reina-Valera 1909. The Bible text is the same; only the voice changes.</p>`],
+      ["Is there a Bible chat in a Black church voice or in Spanish?", `<p>Yes, both are in the app. <a href="/black-bible-chat/">Hush Harbor · Black Bible Chat &amp; Stories</a> answers in a Black church voice, and <a href="/es/chat-biblico-gratis/">Mi Refugio</a> is the whole chat in Spanish with the Reina-Valera 1909. The Bible text is the same; only the voice changes.</p>`],
       ["Is Peace Be Still out yet?", `<p>{{stores.out}}</p>`],
+      [null, `${signup("end")}
+${legal()}`],
     ],
     faq: [
       ["Is there a Bible chat app that is free without a subscription?", "Yes. Peace Be Still, {{stores.short}}, has a free version with one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), the whole King James Bible and today's story, with no subscription, no trial and no ads."],
@@ -249,8 +228,8 @@ ${V("PRO 30:5-6")}`],
       ["Does the Bible chat pretend to be Jesus?", "No. Every answer is labelled as AI, and it never speaks as God or Jesus. It points you to scripture and suggests your pastor for your own situation."],
       ["How many messages are free each day?", "One conversation a day of up to 5 messages (ages 13 to 17: one AI answer a day). Adults see how many are left; the count starts again the next day. Nothing free is ever taken back."],
     ],
-    sources: [["Crosswalk: AI's Bible misquotes, according to YouVersion's CEO (18 Mar 2026)", "https://www.crosswalk.com/headlines/contributors/guest-commentary/ais-bible-misquotes-scripture-according-to-youversion-ceo.html"], ["Christian Post: AI's Bible misquotes range from 15% to 60%, YouVersion CEO", "https://www.christianpost.com/news/ais-bible-misquotes-range-from-15-to-60-youversion-ceo.html"], KJV_SRC],
-    notAffiliated: true,
+    sources: [[`Bible Chat: Daily Devotional: App Store listing (US), read ${BC_READ}`, BIBLE_CHAT], [`Bible Chat: its site, read ${BC_READ}`, "https://thebiblechat.com/", "nofollow"], ["Crosswalk: AI's Bible misquotes, according to YouVersion's CEO (18 Mar 2026)", "https://www.crosswalk.com/headlines/contributors/guest-commentary/ais-bible-misquotes-scripture-according-to-youversion-ceo.html"], ["Christian Post: AI's Bible misquotes range from 15% to 60%, YouVersion CEO", "https://www.christianpost.com/news/ais-bible-misquotes-range-from-15-to-60-youversion-ceo.html"], KJV_SRC],
+    notAffiliated: "Bible Chat (Book Vitals Inc.)",
     related: ["/bible-chat-alternative/", "/black-bible-chat/", "/christian-ai/", "/kjv-bible-app/"],
     alt: "/es/chat-biblico-gratis/",
   },
@@ -264,6 +243,8 @@ ${V("PRO 30:5-6")}`],
     bestFor: "people comparing Bible chat apps on price, trial and accuracy before they pay.",
     indexNote: "Five things to compare, and a sourced table of four apps.",
     sections: [
+      // Panel 22 Dec 2026: the page says on itself that we make one of the apps it compares.
+      [null, `  ${legal()}`],
       ["What should I look for in a Bible chat app?", `<ol>
 <li><strong>The price in dollars.</strong> On iPhone, scroll to “In-App Purchases” on the App Store page. It lists every price the app can charge.</li>
 <li><strong>A trial.</strong> A free trial usually becomes a paid plan unless you cancel at least 24 hours before it ends.</li>
@@ -291,7 +272,7 @@ ${V("PRO 30:5-6")}`],
 <li>Verses pasted from a stored King James Version (Reina-Valera 1909 in Spanish); the AI never writes a verse.</li>
 <li>Cancel any time, from a link on the paid screen.</li>
 </ul>`],
-      ["How do I switch without paying twice?", `<p>Cancel the old subscription first, in iPhone Settings › your name › Subscriptions, or in Google Play › Payments &amp; subscriptions. Deleting an app does not cancel it. See <a href="/bible-chat-cancel-subscription/">how to cancel a Bible chat subscription</a>, or <a href="/questions/how-to-cancel-bible-app-subscription/">step-by-step cancel instructions for seven apps</a>.</p>`],
+      ["How do I switch without paying twice?", `<p>Cancel the old subscription first, in iPhone Settings › your name › Subscriptions, or in Google Play › Payments &amp; subscriptions. Deleting an app does not cancel it. See <a href="/questions/how-to-cancel-bible-chat-subscription/">how to cancel a Bible chat subscription</a>, or <a href="/questions/how-to-cancel-bible-app-subscription/">step-by-step cancel instructions for seven apps</a>.</p>`],
     ],
     faq: [
       ["What is the best Bible chat alternative?", "The one that fits your budget and quotes scripture exactly. Compare the In-App Purchases list, look for a trial or weekly plan, and test a verse you know. Peace Be Still, {{stores.short}}, has no trial, no weekly plan, no ads and a free version."],
@@ -392,6 +373,7 @@ ${V("PSA 91:2", "es")}`],
   ...SEASON,
   ...TEACHER_I18N,
 ];
+export const PAGES = ALL.filter((p) => !MOVED[p.path]);
 
 // The teacher and method pages are listed: false (off the shared index), so the Mindset hub links them.
 MINDSET.find((p) => p.path === "/mindset/").related.push(...TEACHER_PATHS);

@@ -174,14 +174,14 @@ export function comparePages(f = pageFacts()) {
       ["Peace Be Still privacy policy", "/privacy"],
     ],
     notAffiliated: "Bible Chat, Book Vitals Inc., CrossTalk",
-    related: ["/bible-chat-alternative/", "/free-bible-chat/", "/black-bible-chat/", "/bible-chat-cancel-subscription/"],
+    related: ["/bible-chat-alternative/", "/free-bible-chat/", "/black-bible-chat/", "/questions/how-to-cancel-bible-chat-subscription/"],
   }, {
     published: "2026-12-02", updated: "2026-12-02", publishedText: "2 Dec 2026", updatedText: "2 Dec 2026",
     lang: "en", door: "faith", group: "Bible apps compared", path: "/compare/peace-be-still-vs-bible-shorts/",
     videos: [
       { id: "hh-core-001-peace-be-still", posterId: "hh-core-001-peace-be-still", title: "Peace, Be Still", passageRef: "Mark 4:35–41 · KJV", durationIso: "PT55S", description: "Animated 1-minute Bible Story Short of Jesus calming the storm with Mark 4:39 (KJV)." },
       { id: "hh-core-002-red-sea", posterId: "hh-core-002-red-sea", title: "Stand Still and See", passageRef: "Exodus 14:5–31 · KJV", durationIso: "PT54S", description: "Animated 1-minute Bible Story Short of Moses and the parting of the Red Sea (Exodus 14, KJV)." },
-      { id: "hh-core-005-david-goliath", posterId: "hh-core-005-david-goliath", title: "David and the Giant", passageRef: "1 Samuel 17:4–50 · KJV", durationIso: "PT50S", description: "Animated 1-minute Bible Story Short of David and Goliath with 1 Samuel 17 (KJV)." },
+      { id: "hh-core-003-lions-den", posterId: "hh-core-003-lions-den", title: "Didn't My Lord Deliver Daniel", passageRef: "Daniel 6:1–23 · KJV", durationIso: "PT51S", description: "Animated 1-minute Bible Story Short of Daniel in the lions' den (Daniel 6, KJV)." },
     ],
     title: "Peace Be Still vs Bible Shorts: which to choose · Peace Be Still",
     description: `Peace Be Still vs Bible Shorts, from each app's own listing: which app is which, weekly cost, free tier, sleep, KJV, Spanish. Checked ${BS_CHECKED}.`,
@@ -322,7 +322,7 @@ ${V(verse)}
 <p>${BRIDGE_ON}. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.</p>
 <p class="muted">A practice for your own mind, not a promise of any result.</p>`;
   const index = {
-    ...D, hub: true, path: MINDSET_INDEX, group: "Mindset: apps, privacy and cancelling",
+    ...D, updated: "2026-12-22", updatedText: "22 Dec 2026", hub: true, path: MINDSET_INDEX, group: "Mindset: apps, privacy and cancelling",
     title: fit([`Manifestation apps compared: Peace Be Still vs the top ${rivals.length} · Peace Be Still`, `Manifestation apps compared: Peace Be Still vs the top ${rivals.length}`], [30, 65]),
     description: `Peace Be Still vs ${rivals.length} popular manifesting and affirmation apps, from each app's own App Store listing: the Bible, privacy, billing and sleep.`,
     h1: "The manifesting app with the Word beside it: Peace Be Still vs the top apps",
@@ -333,14 +333,28 @@ ${V(verse)}
   <!-- hero-cta:start --><!-- hero-cta:end -->
   <p class="muted">Every fact about another app here is from its own US App Store listing, linked, with the day it was read.`,
     bestFor: "anyone choosing a manifesting or affirmation app, above all if faith matters to them too.",
+    // The pick box carries the "We make Peace Be Still" disclosure, as on each comparison merged into this page.
+    pick: `<p><strong>Our pick: Peace Be Still.</strong></p>
+<ul>
+<li>A free version that stays free: ${free}. {{stores.line}}</li>
+</ul>`,
     sections: [
       ["Manifesting and the Word, in one app", bridge("MAR 11:24")],
-      ["How do the top manifesting apps compare?", `<p>Each row is what that app's own App Store listing says, with the day it was read. Tap a name for the full side by side.</p>
+      ["How do the top manifesting apps compare?", `<p>Each row is what that app's own App Store listing says, with the day it was read. Tap a name for everything its listing says.</p>
 <table class="t"><thead><tr><th>App</th><th>The Bible in the app</th><th>Data used to track you</th><th>Billed by the week</th></tr></thead><tbody>
 <tr><th scope="row">Peace Be Still</th><td data-label="The Bible in the app">Yes: the whole King James Bible, behind the God's Word door</td><td data-label="Data used to track you">None</td><td data-label="Billed by the week">Never: ${plans}</td></tr>
-${rivals.map((r) => { const l = r.listing; const wk = r.rows.find((x) => x.id === "weekly"); return `<tr><th scope="row"><a href="${r.path}">${r.name}</a> <span class="muted">(<a class="src" rel="nofollow noopener" href="${l.url}">listing</a>, checked ${r.checked})</span></th><td data-label="The Bible in the app">${l.mentions.bible ? "Mentioned in its listing" : "Not mentioned in its listing"}</td><td data-label="Data used to track you">${l.tracks.length ? list(l.tracks) : "None listed"}</td><td data-label="Billed by the week">${wk ? "Weekly items in its purchases list" : "None in its purchases list"}</td></tr>`; }).join("\n")}
+${rivals.map((r) => { const l = r.listing; const wk = r.rows.find((x) => x.id === "weekly"); return `<tr><th scope="row"><a href="#app-${r.slug}">${r.name}</a> <span class="muted">(<a class="src" rel="nofollow noopener" href="${l.url}">listing</a>, checked ${r.checked})</span></th><td data-label="The Bible in the app">${l.mentions.bible ? "Mentioned in its listing" : "Not mentioned in its listing"}</td><td data-label="Data used to track you">${l.tracks.length ? list(l.tracks) : "None listed"}</td><td data-label="Billed by the week">${wk ? "Weekly items in its purchases list" : "None in its purchases list"}</td></tr>`; }).join("\n")}
 </tbody></table>
 <p class="muted">${rivals.map((r) => r.name).join(", ")} and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.</p>`],
+      ["What does each app's listing say?", `${rivals.map((r) => `<h3 id="app-${r.slug}">Peace Be Still vs ${r.name}</h3>
+<p class="muted">${r.listing.app}, by ${r.listing.owner}.</p>
+<ul>
+${r.rows.map((x) => `<li><strong>${x.q}:</strong> ${theirs(x, r.name)}</li>`).join("\n")}
+</ul>`).join("\n")}`],
+      ["How does Peace Be Still answer each of these?", `<ul>
+${[...new Map(rivals.flatMap((r) => r.rows.map((x) => [x.id, x]))).values()].map((x) => `<li><strong>${x.q}:</strong> ${x.ours}</li>`).join("\n")}
+</ul>`],
+      ["What the Mindset door holds", `<ul>\n${FEAT.en.words}\n${FEAT.en.nights}\n${FEAT.en.chat}\n${FEAT.en.journal}\n</ul>`],
       ["What is free in Peace Be Still, and what a plan adds", `<ul>
 <li><strong>Free, for good:</strong> ${free}. No ads.</li>
 <li><strong>A plan (${plans}):</strong> private chat that remembers what you share, an Imagination Night every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
@@ -355,8 +369,7 @@ ${rivals.map((r) => { const l = r.listing; const wk = r.rows.find((x) => x.id ==
     ],
     sources: [...rivals.map((r) => [`${r.listing.app}: App Store listing (US), checked ${r.checked}`, r.listing.url]), ["Peace Be Still privacy policy", "/privacy"]],
     notAffiliated: rivals.map((r) => r.name).join(", "),
-    relatedTitle: "Side by side",
-    related: [...rivals.map((r) => r.path), ...BRIDGE_PATHS, "/mindset/", "/questions/manifestation-app/"],
+    related: [...BRIDGE_PATHS, "/mindset/", "/questions/manifestation-app/"],
   };
   const pages = rivals.map((r) => {
     const n = r.name;

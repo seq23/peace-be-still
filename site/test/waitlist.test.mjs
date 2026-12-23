@@ -2,7 +2,8 @@
 // remove link still deletes a stored row, same-origin enforced, www redirect.
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker from "../src/app.js";
+import worker, { MOVED } from "../src/app.js";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 function fakeDb() {
   const rows = [];
@@ -77,6 +78,22 @@ test("www redirects to the apex with path and query", async () => {
   assert.equal(res.headers.get("Location"), "https://peacebestillapp.com/es/?a=1");
 });
 
+test("http and www reach the https apex in one hop, path and query kept", async () => {
+  const path = "/questions/bedtime-prayer/?utm_source=threads&a=1";
+  for (const from of ["http://peacebestillapp.com", "http://www.peacebestillapp.com", "https://www.peacebestillapp.com"]) {
+    const res = await worker.fetch(new Request(from + path), env());
+    assert.equal(res.status, 301, from);
+    assert.equal(res.headers.get("Location"), `https://peacebestillapp.com${path}`, from);
+  }
+});
+
+test("the https apex, localhost and the staging copy are served, never redirected (no loop)", async () => {
+  for (const origin of ["https://peacebestillapp.com", "http://localhost:8787", "http://127.0.0.1:8787", "http://peace-be-still-site-staging.example.workers.dev"]) {
+    const res = await worker.fetch(new Request(`${origin}/questions/bedtime-prayer/`), env());
+    assert.equal(res.status, 200, origin);
+  }
+});
+
 test("a moved page answers 301 to its new home, with or without the trailing slash", async () => {
   for (const path of ["/questions/black-bible-app/", "/questions/black-bible-app"]) {
     const res = await worker.fetch(new Request(`https://peacebestillapp.com${path}`), env());
@@ -84,4 +101,24 @@ test("a moved page answers 301 to its new home, with or without the trailing sla
     assert.equal(res.headers.get("Location"), "https://peacebestillapp.com/black-bible-app/");
   }
   assert.equal((await worker.fetch(new Request("https://peacebestillapp.com/black-bible-app/"), env())).status, 200);
+});
+
+// A retired address must be gone everywhere we control it, or the old page keeps competing with its new home.
+test("every moved address has no built page, no sitemap or llms line and no link from any page, and lands on a live one", async () => {
+  const pub = new URL("../public/", import.meta.url).pathname;
+  const pages = readdirSync(pub, { recursive: true }).filter((f) => f.endsWith(".html")).map((f) => [f, readFileSync(pub + f, "utf8")]);
+  assert.ok(pages.length > 200, `only ${pages.length} pages read`);
+  const lists = ["sitemap.xml", "llms.txt", "llms-full.txt"].map((f) => [f, readFileSync(pub + f, "utf8")]);
+  const bad = [];
+  for (const [from, to] of Object.entries(MOVED)) {
+    const res = await worker.fetch(new Request(`https://peacebestillapp.com${from}`), env());
+    if (res.status !== 301 || res.headers.get("Location") !== `https://peacebestillapp.com${to}`) bad.push(`${from} does not 301 to ${to}`);
+    if (MOVED[to]) bad.push(`${from} -> ${to} moves again`);
+    if (!existsSync(`${pub}${to.slice(1)}index.html`)) bad.push(`${from} -> ${to} is not built`);
+    if (existsSync(`${pub}${from.slice(1)}index.html`)) bad.push(`${from} is still built`);
+    for (const [f, text] of [...pages, ...lists]) {
+      if (text.includes(`href="${from}"`) || text.includes(`peacebestillapp.com${from}`)) bad.push(`${f} still points at ${from}`);
+    }
+  }
+  assert.deepEqual(bad, []);
 });

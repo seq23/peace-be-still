@@ -34,11 +34,12 @@ const root = new URL("../public/", import.meta.url).pathname;
 
 // Korean and Chinese names too (29 Nov 2026: the teacher pages are in four languages).
 const teachers = /neville|abraham[- ]hicks|네빌|고다드|에이브러햄|힉스|内维尔|戈达德|亚伯拉罕|希克斯|內維爾|戈達德|亞伯拉罕/i;
+// support@thebiblechat.com is Bible Chat's own public support address, given by the cancel page (22 Dec 2026).
 const banned = [
   [/black\s+bible\s+stories/i, 'registered trademark "Black Bible Stories"'],
   [/speak\s+life/i, '"Speak Life" (live trademarks)'],
   [/\bcures?\b|insomnia|\bheals?\b|(?<!\bnot )guarantee/i, "outcome or health promise"],
-  [/(?<![A-Z0-9._%+-])(?!info@peacebestillapp\.com\b)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, "an email address"],
+  [/(?<![A-Z0-9._%+-])(?!(?:info@peacebestillapp\.com|support@thebiblechat\.com)\b)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, "an email address"],
   [/<script(?![^>]*application\/ld\+json)[^>]*>/i, "a script other than JSON-LD"],
 
 ];
@@ -91,7 +92,7 @@ export function check(files, storeState = storeConfig()) {
     // The store blocks (the CTA, the home hero, llms.txt's store line) are filled from store.json; the
     // JSON-LD may name exactly the listings store.json holds (downloadUrl, installUrl, sameAs).
     const listings = [storeState.app_store_url, storeState.play_url].filter(Boolean);
-    const outside = text.replace(/<!-- (cta|hero-cta|stores):start -->[\s\S]*?<!-- \1:end -->/g, "")
+    const outside = text.replace(/<!-- (cta|hero-cta|stores|signup):start(?: [\w-]+)? -->[\s\S]*?<!-- \1:end -->/g, "")
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (ld) => listings.reduce((t, u) => t.split(JSON.stringify(u).slice(1, -1)).join(""), ld)).replace(/<a class="src" rel="nofollow noopener" href="https:\/\/apps\.apple\.com\/[^"]+">/g, "")
       // Sourced fact links to another app's Google Play listing (never our own app id) are allowed, like App Store sourced links.
       .replace(/<a class="src" rel="nofollow noopener" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=(?!com\.peacebestillapp\.mobile\b)[^"]+">/g, "")
@@ -114,6 +115,8 @@ export function check(files, storeState = storeConfig()) {
       const hit = text.match(/law of assumption|living in the end/i);
       if (hit) findings.push(`${name}: mindset-practice words on a ${door} page (${hit[0]})`);
     }
+    // A link that starts with the folder name on disk is a 404 on the live site.
+    if (text.includes('href="/site/public/')) findings.push(`${name}: links /site/public/, which is a folder on disk, not a page address`);
     if (door === "faith" || door === "mindset") {
       for (const h of text.matchAll(/href="(\/[^"#?]*)/g)) {
         const target = urlToDoor.get(h[1]);
@@ -142,6 +145,7 @@ if (isMain && process.argv.includes("--self-test")) {
   const SOON = { app_store_url: null, play_url: null }, IOS = { app_store_url: "https://apps.apple.com/us/app/x/id1", play_url: null };
   const PLAY = { app_store_url: null, play_url: "https://play.google.com/store/apps/details?id=x" };
   const bad = check([
+    ["sp.html", '<a href="/site/public/questions/prayer-for-sleep/">x</a>'],
     ["a.html", '<meta name="pbs:door" content="faith"><p>Black Bible Stories</p><a href="/b">x</a><form action="https://x.example">'],
     ["d.html", '<p>Available now!</p><a href="https://apps.apple.com/us/app/x/id1">get</a>'],
     ["b.html", '<meta name="pbs:door" content="mindset"><p>law of assumption: how to manifest, and the law of attraction</p><link rel="manifest" href="/site.webmanifest">'],
@@ -187,11 +191,11 @@ if (isMain && process.argv.includes("--self-test")) {
     ...check([["s2.html", '<p>Now on the App Store for iPhone. Coming soon to Google Play.</p><span class="store-soon">Google Play: coming soon</span><p>Ya está en el App Store para iPhone. Llega muy pronto a Google Play.</p><p>지금 App Store에 있어요. Google Play에는 곧 나와요.</p><script type="application/ld+json">{"downloadUrl":"https://apps.apple.com/us/app/x/id1"}</script><!-- cta:start --><a class="store-badge" href="/api/go/app-store?ct=home&amp;ppid=p-1"><img src="/brand/stores/app-store-en.svg"></a><!-- cta:end -->']], IOS),
   ];
   if (statesClean.length) { console.error(`check-site --self-test: flagged a true launch line: ${statesClean.join("; ")}`); process.exit(1); }
-  const want = ["gk.html: manifesting words on a faith page", "gz.html: manifesting words on a faith page", "gt.html: manifesting words on a neutral page", "tt.html: law-of-attraction teacher names on a neutral page", "tk.html: law-of-attraction teacher names on a faith page", "tz.html: law-of-attraction teacher names on a faith page", "registered trademark", "a faith page links a mindset page", "a form (sign-ups are closed", "a store link or badge outside the store CTA", "available now", "mindset-practice words on a neutral page", "a script other than JSON-LD", "e.html: outcome or health promise", "e.html: an email address", "g.html: manifesting words on a faith page", "t.html: law-of-attraction teacher names on a faith page", "h.txt: manifesting words on a neutral page (law of attraction)", "p.html: a store link or badge outside the store CTA", "q.html: says the app is on App Store"];
+  const want = ["sp.html: links /site/public/", "gk.html: manifesting words on a faith page", "gz.html: manifesting words on a faith page", "gt.html: manifesting words on a neutral page", "tt.html: law-of-attraction teacher names on a neutral page", "tk.html: law-of-attraction teacher names on a faith page", "tz.html: law-of-attraction teacher names on a faith page", "registered trademark", "a faith page links a mindset page", "a form (sign-ups are closed", "a store link or badge outside the store CTA", "available now", "mindset-practice words on a neutral page", "a script other than JSON-LD", "e.html: outcome or health promise", "e.html: an email address", "g.html: manifesting words on a faith page", "t.html: law-of-attraction teacher names on a faith page", "h.txt: manifesting words on a neutral page (law of attraction)", "p.html: a store link or badge outside the store CTA", "q.html: says the app is on App Store"];
   const missing = want.filter((w) => !bad.some((f) => f.includes(w)));
   if (missing.length) { console.error(`check-site --self-test: did not catch: ${missing.join("; ")}`); process.exit(1); }
   if (bad.some((f) => f.startsWith("b.html"))) { console.error("check-site --self-test: flagged a clean mindset page"); process.exit(1); }
-  const cleanFiles = [["es/index.html", "<p>La Biblia o la manifestación: una gran calma, cada noche.</p>"], ["f.html", "<p>Listening does not guarantee sleep. Write to info@peacebestillapp.com.</p>"], ["i.xml", "<loc>https://peacebestillapp.com/questions/how-to-manifest/</loc>"], ["j.html", '<link rel="manifest" href="/site.webmanifest">'], ["k.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/account/subscriptions">cancel</a>'], ["r.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/apps/details?id=com.biblewatch.app&amp;hl=en_US">listing</a>']];
+  const cleanFiles = [["es/index.html", "<p>La Biblia o la manifestación: una gran calma, cada noche.</p>"], ["f.html", "<p>Listening does not guarantee sleep. Write to info@peacebestillapp.com.</p>"], ["sg.html", '<p>Write to support@thebiblechat.com.</p><!-- signup:start top --><a class="store-badge" href="/api/go/app-store?ct=x"><img src="/brand/stores/app-store-en.svg"></a><!-- signup:end -->'], ["i.xml", "<loc>https://peacebestillapp.com/questions/how-to-manifest/</loc>"], ["j.html", '<link rel="manifest" href="/site.webmanifest">'], ["k.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/account/subscriptions">cancel</a>'], ["r.html", '<a class="src" rel="nofollow noopener" href="https://play.google.com/store/apps/details?id=com.biblewatch.app&amp;hl=en_US">listing</a>']];
   const clean = [SOON, IOS, PLAY].flatMap((st) => check(cleanFiles, st));
   if (clean.length) { console.error(`check-site --self-test: flagged the legal contact or a negated guarantee: ${clean.join("; ")}`); process.exit(1); }
   const full = check([["llms-full.txt", "# All\n\n<!-- page: https://peacebestillapp.com/a/ door=faith -->\nManifest your blessing.\n<!-- page: https://peacebestillapp.com/b/ door=mindset -->\nHow to manifest, gently.\n"]], SOON);

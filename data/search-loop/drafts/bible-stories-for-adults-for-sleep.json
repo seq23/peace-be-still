@@ -2,7 +2,7 @@
   "h1": "Finding Bible Stories for Adults to Listen to at Night",
   "title_lead": "Bible stories for adults for sleep",
   "meta_description": "Discover a nightly practice with whispered scripture and Bible stories for adults. Access the King James Bible and Spanish Reina-Valera 1909 for quiet.",
-  "direct_answer": "Peace Be Still is an iPhone app designed for your nightly practice. It offers whispered Psalms for sleep, Bible stories told in a Black church voice, and Spanish scripture readings. It provides a quiet space to engage with the King James Bible or Reina-Valera 1909 through audio and text at the day's end.",
+  "direct_answer": "Peace Be Still is an app for iPhone and Android, designed for your nightly practice. It offers whispered Psalms for sleep, Bible stories told in a Black church voice, and Spanish scripture readings. It provides a quiet space to engage with the King James Bible or Reina-Valera 1909 through audio and text at the day's end.",
   "sections": [
     {
       "heading": "Creating a quiet space at the end of the day",
@@ -21,7 +21,7 @@
     {
       "heading": "Listening to scripture in a familiar voice",
       "paragraphs": [
-        "The way we hear scripture matters. In Hush Harbor, you will find Bible stories told in a Black church voice. These stories are presented as text and audio, focusing on the richness of the narrative without any pictures or faces. This approach keeps the focus entirely on the words themselves. It is a way to connect with the heritage of faith through stories that have been passed down for generations. By listening to these readings, you can create a consistent rhythm for your evenings.",
+        "The way we hear scripture matters. In Hush Harbor, you will find Bible stories told in a Black church voice. You can read them or listen to them. It is a way to connect with the heritage of faith through stories that have been passed down for generations. By listening to these readings, you can create a consistent rhythm for your evenings.",
         "Sleep stories for adults: slow, low-stakes and softly read are also available for those who want a calm experience. These are not meant to solve sleep problems or provide medical advice, but rather to offer a steady, quiet companion for your bedtime routine. Whether you are listening to a Psalm or a story from the Gospels, the goal is simply to spend time with the Word of God before you close your eyes for the night."
       ],
       "bullets": []
@@ -38,7 +38,7 @@
       "heading": "Understanding how the app works",
       "paragraphs": [
         "Peace Be Still is built to be a tool for your personal walk with God. The Bible chat feature is helpful for those who want to explore specific verses or themes. Because the chat is AI, it is programmed to quote verses word for word from the stored King James text. This keeps the conversation focused on the Bible's own language. You can use this feature to look up passages or reflect on a specific verse that has been on your heart throughout the day.",
-        "The app is currently available for iPhone users on the App Store. It is not yet available on Google Play or for Android devices. We have kept the structure simple: a free plan that is available forever, and a paid plan for those who want full access to all features. We believe that everyone should have the opportunity to engage with the Bible in a way that fits their life, whether they are just beginning their journey or have been reading the Word for many years."
+        "The app is available on the App Store for iPhone and on Google Play for Android. We have kept the structure simple: a free plan that is available forever, and a paid plan for those who want full access to all features. We believe that everyone should have the opportunity to engage with the Bible in a way that fits their life, whether they are just beginning their journey or have been reading the Word for many years."
       ],
       "bullets": []
     }
@@ -46,7 +46,7 @@
   "faq": [
     {
       "q": "Are there pictures or faces in the bedtime stories?",
-      "a": "No, the Bible stories and readings within the app consist entirely of text and audio. There are no pictures, illustrations, or faces of people included. This design choice ensures that your focus remains entirely on the scripture and the spoken word, allowing for a quiet and undistracted experience during your nightly practice."
+      "a": "Yes. Hush Harbor stories have paintings, and some have short videos. You do not have to look at them: you can put the phone down and listen with your eyes closed."
     },
     {
       "q": "What Bible translations are included in the app?",
@@ -54,7 +54,7 @@
     },
     {
       "q": "Can I use the app on an Android phone?",
-      "a": "At this time, Peace Be Still is only available as an iPhone app on the App Store. It is not currently available on Google Play or for Android devices. We are working to make the app accessible to more people in the future, but for now, it is limited to the iPhone platform."
+      "a": "Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone."
     },
     {
       "q": "Is there a free trial for the paid plan?",
@@ -65,7 +65,7 @@
   "facts": [
     {
       "claim": "The paid plan for full access costs $7.99 a month or $39.99 a year with no free trial and no ads.",
-      "source_url": "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+      "source_url": "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
       "source_name": "Prices and how to cancel",
       "verified": true,
       "checked_status": 200

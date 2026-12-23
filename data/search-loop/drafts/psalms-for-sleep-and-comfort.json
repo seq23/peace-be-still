@@ -53,13 +53,13 @@
     },
     {
       "q": "Can I use the app on an Android phone?",
-      "a": "At this time, Peace Be Still remains exclusively an iPhone application found on the App Store. Users cannot download it on Google Play or other Android devices yet, because the developers currently focus all their platform development efforts solely on supporting iOS users."
+      "a": "Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone."
     }
   ],
   "facts_heading": "Before you begin your nightly practice",
   "facts": [
     {
-      "claim": "Peace Be Still is an iPhone app on the App Store that offers a free plan forever and a paid plan for $7.99 a month or $39.99 a year.",
+      "claim": "Peace Be Still is an app for iPhone and Android that offers a free plan forever and a paid plan for $7.99 a month or $39.99 a year.",
       "source_url": "https://peacebestillapp.com/",
       "source_name": "Peace Be Still",
       "verified": true,
@@ -74,7 +74,7 @@
     },
     {
       "claim": "Peace Be Still does not have a free trial and you can cancel the paid subscription at any time from a link on the paid screen.",
-      "source_url": "https://peacebestillapp.com/bible-chat-cancel-subscription/",
+      "source_url": "https://peacebestillapp.com/questions/how-to-cancel-bible-chat-subscription/",
       "source_name": "Peace Be Still",
       "verified": true,
       "checked_status": 200
