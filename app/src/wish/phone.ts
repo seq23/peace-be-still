@@ -1,32 +1,47 @@
-// The phone's one wish book. On a phone it is a file kept with 243's safe save (../ownNight/shelf.ts: a new copy
-// is written beside it, then moved into place), in the folder that is left out of backups (../ownNight/folder.ts);
-// the web preview keeps it in the browser's storage.
+// The phone's one wish book, and beside it the counts for the counted ways. On a phone each is a file kept with 243's
+// safe save (../ownNight/shelf.ts: a new copy is written beside it, then moved into place), in the folder that is left
+// out of backups (../ownNight/folder.ts); the web preview keeps them in the browser's storage.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { File } from 'expo-file-system';
 import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
-import { ensureKeptFolder, excludeKeptFolder, keptFolder, WISH_FILE } from '../ownNight/folder';
+import { ensureKeptFolder, excludeKeptFolder, keptFolder, WAYS_FILE, WISH_FILE } from '../ownNight/folder';
 import { safeFile } from '../ownNight/shelf';
-import { createBook, isWholeBook } from './book';
+import { createBook, isWholeBook, type BookStorage } from './book';
+import { createWays, isWholeWays } from './ways';
 
 export const WISH_KEY = 'peace-be-still-wish';
+export const WAYS_KEY = 'peace-be-still-wish-ways';
 
 const at = (name: string) => new File(keptFolder(), name);
-const file = safeFile({
-  read(name) { const f = at(name); return f.exists ? f.textSync() : null; },
-  write(name, text) { at(name).writeSync(text); },
-  move(from, to) { at(from).moveSync(at(to), { overwrite: true }); },
-}, WISH_FILE, `${WISH_FILE}.tmp`, isWholeBook);
+function kept(key: string, name: string, whole: (text: string | null) => boolean): BookStorage & { remove(): Promise<void> } {
+  const file = safeFile({
+    read(n) { const f = at(n); return f.exists ? f.textSync() : null; },
+    write(n, text) { at(n).writeSync(text); },
+    move(from, to) { at(from).moveSync(at(to), { overwrite: true }); },
+  }, name, `${name}.tmp`, whole);
+  return {
+    read: async () => (Platform.OS === 'web' ? AsyncStorage.getItem(key) : file.read()),
+    write: async text => {
+      if (Platform.OS === 'web') return AsyncStorage.setItem(key, text);
+      // Nothing is written unless the folder is out of backups: "stays on this phone" is never left to chance.
+      ensureKeptFolder();
+      if (!excludeKeptFolder()) throw new Error('BACKUP_EXCLUDE_FAILED');
+      file.write(text);
+    },
+    async remove() {
+      if (Platform.OS === 'web') return AsyncStorage.removeItem(key);
+      // The copy goes first: left behind alone, it would be read as the file.
+      for (const n of [`${name}.tmp`, name]) if (at(n).exists) at(n).delete();
+    },
+  };
+}
 
-export const wishBook = createBook({
-  read: async () => (Platform.OS === 'web' ? AsyncStorage.getItem(WISH_KEY) : file.read()),
-  write: async text => {
-    if (Platform.OS === 'web') return AsyncStorage.setItem(WISH_KEY, text);
-    // Nothing is written unless the folder is out of backups: "stays on this phone" is never left to chance.
-    ensureKeptFolder();
-    if (!excludeKeptFolder()) throw new Error('BACKUP_EXCLUDE_FAILED');
-    file.write(text);
-  },
+export const wishBook = createBook(kept(WISH_KEY, WISH_FILE, isWholeBook));
+
+export const wishWays = createWays(kept(WAYS_KEY, WAYS_FILE, isWholeWays), async () => {
+  await wishBook.load();
+  return wishBook.state().book?.wish?.id ?? null;
 });
 
 /** Her wish and pages, read when a screen that shows them opens. */
@@ -34,4 +49,17 @@ export function useWishBook() {
   const state = useSyncExternalStore(wishBook.subscribe, wishBook.state, wishBook.state);
   useEffect(() => { void wishBook.load(); }, []);
   return { ...state, retry: wishBook.load };
+}
+
+/** The counts for this wish; `ways` is null until they are read, or when they cannot be (`failed`). */
+export function useWishWays(wishId: string | null | undefined) {
+  const state = useSyncExternalStore(wishWays.subscribe, wishWays.state, wishWays.state);
+  useEffect(() => { if (wishId) void wishWays.load(wishId); }, [wishId]);
+  const mine = !!wishId && state.wishId === wishId;
+  return { ways: mine ? state.ways : null, failed: mine && state.failed, retry: () => wishId ? wishWays.load(wishId) : Promise.resolve() };
+}
+
+/** She lets this one go: its counts first (the line she was typing is in them), then the wish. False: still here. */
+export async function letWishGo() {
+  return wishWays.clear(() => wishBook.letGo());
 }

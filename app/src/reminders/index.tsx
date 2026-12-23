@@ -9,7 +9,7 @@ import { fonts } from '../theme/tokens';
 import { TimePicker, type Time } from './TimePicker';
 import {
   REMINDER_KEY, formatTime, initialReminder, reminderKind, timeOf, markFirstValue as withFirstValue, notNow as withNotNow, parseReminder,
-  shouldOffer, sync, withTime, turnOff, turnOn, type NotificationsApi, type Permission, type ReminderContent, type ReminderState,
+  shouldOffer, sync, withTime, turnOff, turnOn, has369, off369, set369, type NotificationsApi, type Permission, type ReminderContent, type ReminderState,
 } from './reminder';
 
 const isPreview = () => Platform.OS === 'web' && process.env.EXPO_PUBLIC_PBS_PREVIEW === '1';
@@ -97,7 +97,7 @@ export function useReminder() {
   const api = reminderApi();
   // 새벽기도 gets a dawn reminder, Morning Word a morning one, the other journeys an evening one, each in its own words.
   const kind = reminderKind(useSettings().settings.journey);
-  const content: ReminderContent = { title: t('reminder.title'), body: t(WORDS[kind].body), kind };
+  const content: ReminderContent = { title: t('reminder.title'), body: t(WORDS[kind].body), body369: t('reminder.body.369'), kind };
   const time = timeOf(state, kind);
   useEffect(() => {
     let live = true;
@@ -115,6 +115,9 @@ export function useReminder() {
     state, time, kind, ready, available: !!api,
     turnOn: () => api && run(s => turnOn(api, s, content)),
     turnOff: () => api && run(s => turnOff(api, s, content)),
+    set369: (part: number, on: boolean) => api && run(s => set369(api, s, content, part, on)),
+    /** Her wish is let go: no 3-6-9 reminder rings for it, whether or not this screen has read the state yet. */
+    off369: () => api && load().then(() => run(s => off369(api, s, content))),
     /** One reschedule per closed picker; an unchanged time books nothing new. */
     setTime: (next: Time | null) => api && next && run(s => {
       const now = timeOf(s, kind);
@@ -160,7 +163,7 @@ export function ReminderSettings() {
   const time = formatTime(reminder.time, t.locale);
   return (
     <View style={{ gap: 10, marginTop: 10 }}>
-      <SwitchRow title={t('reminder.settings.title')} detail={state.on ? t('reminder.settings.on', { time }) : t('reminder.settings.off')}
+      <SwitchRow title={t('reminder.settings.title')} detail={state.on ? (has369(state) ? t('reminder.settings.replaced') : t('reminder.settings.on', { time })) : t('reminder.settings.off')}
         value={state.on} onChange={on => void (on ? reminder.turnOn() : reminder.turnOff())} />
       {state.on && <Card>
         <TimePicker value={reminder.time} label={t('reminder.settings.time')} shown={time} onClose={next => void reminder.setTime(next)} />

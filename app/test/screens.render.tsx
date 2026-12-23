@@ -4813,3 +4813,117 @@ wishTest('wish: a language waiting for a native reader is not offered it, and a 
     local.set(OWN_NIGHT_CONSENT, 'yes');
   }
 });
+
+// ---- The counted ways: the chooser, 3-6-9, 55x5 and the three said ways. ----
+const wayScreens = { ways: require('../app/ways').default, way: require('../app/way/[way]').default };
+const { letWishGo } = require('../src/wish/phone') as typeof import('../src/wish/phone');
+const WAYS_FILE = 'file:///doc/own-nights/my-wish-ways.json';
+/** A paying phone on the Mindset door with her wish already kept, as the app leaves it. */
+async function phoneWithWish() { await freshWish(); phoneFiles().set(WISH_FILE, seedWish()); }
+const wayMount = (way: string, value: Settings = wishMindset) => asPaid(() => mount('today', value, { way }, wayScreens.way));
+const countNow = (tree: ReactTestRenderer) => host(tree, 'Text').find(n => n.props.testID === 'way-count')?.children.join('');
+
+wishTest('ways: the chooser is offered on Today, opens 3-6-9 and Today then offers the one she chose', async () => {
+  await phoneWithWish(); setHour(9);
+  const today = await asPaid(() => mount('today', wishMindset));
+  await press(today, en['wish.ways.title']);
+  assert.deepEqual(calls.at(-1), ['push', '/ways']);
+  await closePaid(today);
+  const chooser = await asPaid(() => mount('today', wishMindset, {}, wayScreens.ways));
+  await press(chooser, en['wish.verb.write']);
+  await press(chooser, en['wish.way.369']);
+  assert.deepEqual(calls.at(-1), ['push', { pathname: '/way/[way]', params: { way: '369' } }]);
+  await later(20);
+  await closePaid(chooser);
+  const again = await asPaid(() => mount('today', wishMindset));
+  assert.ok(strings(again).includes(en['wish.today.way.369']), strings(again));
+  await closePaid(again);
+});
+
+wishTest('ways: 3-6-9 counts a typed line and a paper line, and both are there after the app is closed', async () => {
+  await phoneWithWish(); setHour(9);
+  const first = await wayMount('369');
+  assert.equal(countNow(first), '0 of 3');
+  await press(first, en['wish.ways.type']);
+  await typeInto(first, en['wish.ways.lineLabel'], 'TEST my key is in the blue door');
+  await press(first, en['wish.ways.keepLine']);
+  assert.equal(countNow(first), '1 of 3');
+  await press(first, en['wish.ways.paper']);
+  assert.equal(countNow(first), '2 of 3');
+  // Half a line, then she closes it.
+  await typeInto(first, en['wish.ways.lineLabel'], 'TEST half a li');
+  await closePaid(first);
+  const back = await wayMount('369');
+  assert.equal(countNow(back), '2 of 3');
+  assert.equal(inputs(back)[0]?.props.value, 'TEST half a li');
+  await press(back, en['wish.ways.paper']);
+  assert.ok(strings(back).includes(en['wish.369.partDone']), strings(back));
+  await closePaid(back);
+});
+
+wishTest('ways: 55x5 and the mirror count, and nothing on a way screen is clipped by large text', async () => {
+  await phoneWithWish(); setHour(21);
+  for (const way of ['369', '55x5', 'repeat', 'mirror', 'whisper']) {
+    const tree = await wayMount(way);
+    if (way === '55x5') {
+      await press(tree, en['wish.55x5.paper']);
+      assert.ok(strings(tree).includes('Day 1 of 5'), strings(tree));
+    } else if (way === '369') {
+      await press(tree, en['wish.ways.type']);
+    } else {
+      await press(tree, en['wish.ways.said']);
+      assert.equal(countNow(tree), '1 of 3', way);
+    }
+    const fixed = ['Text', 'TextInput', 'Pressable'].flatMap(type => host(tree, type)).filter(n => {
+      const style = Object.assign({}, ...[typeof n.props.style === 'function' ? n.props.style({ pressed: false }) : n.props.style].flat(5).filter(Boolean));
+      return style.height !== undefined || style.maxHeight !== undefined || n.props.allowFontScaling === false || n.props.maxFontSizeMultiplier !== undefined;
+    }).map(n => n.props.accessibilityLabel ?? n.children.join(''));
+    assert.deepEqual(fixed, [], way);
+    // At rest her wish wraps in full, however large her text is.
+    assert.equal(host(tree, 'Text').find(n => n.props.testID === 'her-line')?.props.numberOfLines, undefined, way);
+    await closePaid(tree);
+  }
+});
+
+wishTest('ways: a damaged count says so and offers a retry, and her wish still shows', async () => {
+  await phoneWithWish(); phoneFiles().set(WAYS_FILE, '{half'); setHour(9);
+  const tree = await wayMount('369');
+  assert.ok(strings(tree).includes(en['wish.ways.unreadable']), strings(tree));
+  assert.ok(strings(tree).includes(SECRET_WISH), strings(tree));
+  assert.equal(countNow(tree), undefined, 'never shown as a count of zero');
+  assert.equal(phoneFiles().get(WAYS_FILE), '{half', 'nothing is written over it');
+  await closePaid(tree);
+});
+
+wishTest('ways: letting the wish go takes its counts with it', async () => {
+  await phoneWithWish(); setHour(9);
+  const tree = await wayMount('mirror');
+  await press(tree, en['wish.ways.said']);
+  assert.ok(phoneFiles().has(WAYS_FILE));
+  await act(async () => { assert.equal(await letWishGo(), true); });
+  assert.ok(!phoneFiles().has(WAYS_FILE), 'the counts are gone');
+  await closePaid(tree);
+});
+
+wishTest('ways: never on the faith door, and held with the rest until the privacy words are public', async () => {
+  await phoneWithWish();
+  for (const [name, params] of [['ways', {}], ['way', { way: '369' }]] as const) {
+    const faith = await asPaid(() => mount('today', { ...wishMindset, door: 'faith' }, params, wayScreens[name]));
+    assert.equal(host(faith, 'Redirect')[0]?.props.href, '/today', `faith door: ${name}`);
+    await closePaid(faith);
+    release.privacyWordsPublic = false;
+    const held = await asPaid(() => mount('today', wishMindset, params, wayScreens[name]));
+    assert.equal(host(held, 'Redirect')[0]?.props.href, '/today', `held: ${name}`);
+    await closePaid(held);
+    release.privacyWordsPublic = true;
+  }
+});
+
+wishTest('ways: counting is free, on a phone that has never paid', async () => {
+  await freshWish(seedWish()); setHour(9);
+  const tree = await mount('today', wishMindset, { way: 'mirror' }, wayScreens.way);
+  assert.equal(host(tree, 'Redirect').length, 0, strings(tree));
+  await press(tree, en['wish.ways.said']);
+  assert.equal(countNow(tree), '1 of 3');
+  await act(async () => tree.unmount());
+});
