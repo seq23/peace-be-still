@@ -182,7 +182,8 @@ function ThreeSixNine({ wishId, ways, onTyping }: Counted) {
   return <View style={{ gap: 12 }}>
     <Grid role="radiogroup" label={t('wish.369.title')}>
       {PARTS.map((name, i) => <Card key={name} role="radio" selected={part === i} label={`${t(`wish.369.${name}`)}, ${t('wish.ways.of', { done: three[i], total: TARGETS_369[i] })}`}
-        onPress={() => pick(i as 0 | 1 | 2)} style={{ flexGrow: 1, flexBasis: '30%', minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 6 }}>
+        // A third each while the words fit; at large text a card takes its word's width and the row wraps.
+        onPress={() => pick(i as 0 | 1 | 2)} style={{ flexGrow: 1, flexBasis: 'auto', minWidth: '30%', minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 6 }}>
         <Body muted={false} size={15}>{t(`wish.369.${name}`)}</Body>
         <Body size={13}>{`${three[i]}/${TARGETS_369[i]}`}</Body>
       </Card>)}
