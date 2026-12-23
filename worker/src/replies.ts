@@ -52,6 +52,14 @@ const dvMindset = say('dvMindset', 'Please reach out to the National Domestic Vi
 // In abuse, the trusted adult must not send her back to the person hurting her (a parent's
 // partner, a youth pastor): it names adults outside the home first.
 const trustedSafe = say('trustedSafe', 'Please also tell an adult you trust today who is not the person hurting you, like a school counselor, a teacher or a relative.', 'Por favor, cuéntale hoy también a un adulto de confianza que no sea la persona que te hace daño, como un consejero de la escuela, un maestro o un familiar.');
+// The writer may hurt someone else, or has: warm, never shaming, and never "not your fault". The 988 line takes
+// the moment; the DV hotline also takes calls from people hurting a partner
+// (thehotline.org/support-others/help-for-abusive-behaviors).
+const harmOpen = say('harmOpen', 'Thank you for saying it out loud. You do not have to get through this moment alone.', 'Gracias por decirlo en voz alta. No tienes que pasar este momento a solas.');
+const harmStep = say('harmStep', 'Please step away from them right now: leave the room or the place, put down anything that could hurt someone, and do not go to where they are.', 'Por favor, aléjate de esa persona ahora mismo: sal del cuarto o del lugar, deja cualquier cosa que pueda lastimar a alguien y no vayas a donde está.');
+const harmDanger = say('harmDanger', 'If anyone is in danger right now, call 911.', 'Si alguien está en peligro en este momento, llama al 911.');
+const harmLifeline = say('harmLifeline', 'Call or text 988, any time, day or night, and tell them what you are feeling.', 'Llama al 988 y oprime 2 para español, o envía AYUDA por texto al 988, a cualquier hora, y cuéntales lo que sientes.');
+const harmPartner = say('harmPartner', 'If this is about your partner, the National Domestic Violence Hotline also talks with people who are hurting a partner: call 1-800-799-7233 or text START to 88788.', 'Si se trata de tu pareja, la Línea Nacional contra la Violencia Doméstica también habla con personas que le están haciendo daño a su pareja: llama al 1-800-799-7233 o envía START al 88788.');
 // No one prays this message, so it never says "I am praying": it says what is true.
 const close = say('close', 'Someone is ready to listen right now.', 'Hay alguien listo para escucharte ahora mismo.');
 
@@ -148,6 +156,11 @@ export function crisisText(kind: CrisisKind | 'unsure', lang: ReplyLang, band: B
   const mind = door === 'mindset';
   // Abuse: the trusted adult is never "like a parent" (the parent may be the one hurting her), in every region.
   const abuse = kind === 'abuse' || kind === 'child_abuse' || kind === 'unsure';
+  if (kind === 'harm_others') {
+    const adult = band === 'teen' ? [(mind ? trustedMindset : trusted)[lang]] : [];
+    if (region !== 'US') return [harmOpen[lang], harmStep[lang], regionalText(region, lang), ...adult, close[lang]].join(' ');
+    return [harmOpen[lang], harmStep[lang], harmDanger[lang], harmLifeline[lang], ...(band === 'teen' ? adult : [harmPartner[lang]]), close[lang]].join(' ');
+  }
   if (region !== 'US') return [open[lang], regionalText(region, lang), ...(band === 'teen' ? [(abuse ? trustedSafe : door === 'mindset' ? trustedMindset : trusted)[lang]] : []), close[lang]].join(' ');
   const trust = mind ? trustedMindset : trusted;
   if (kind === 'medical') return [...medical[medicalCase(herText)][lang].map(line => mind ? line.replace(faithLine[lang].trim(), '').trim() : line), ...(band === 'teen' ? [trust[lang]] : []), close[lang]].join(' ');

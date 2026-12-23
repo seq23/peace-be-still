@@ -13,7 +13,7 @@ import './env';
 import { cleanup } from './cleanup';
 import { addUserSpend, appSpendMonth, blockFor, capAlert, openRouterHeadroom, safetyBudgetLeft, safetyMicro, spendStatus, liftBlock, resetsOn, setBlock, throttle, userCeilingUsd, userSpend } from './controls';
 import { admit, bump, logCode, refundMessage, reserve, testTraffic } from './counts';
-import { aboutScripture, CRISIS_THINKING_HEADROOM, confirmRisk, crisisLevel, crisisPrompt, crisisSchema, crisisWords, distress, floor, phraseHit, saysNotSafe, saysSafe, RISK_TAG, riskMessages, riskSchema, riskVerdict, tripwire, type CrisisKind, type CrisisLevel, type RiskVerdict, type Turn } from './crisis';
+import { aboutScripture, CRISIS_THINKING_HEADROOM, confirmRisk, crisisLevel, crisisPrompt, crisisSchema, crisisWords, distress, floor, phraseHit, saysNotSafe, saysSafe, RISK_TAG, riskMessages, riskSchema, riskVerdict, tripwire, type CrisisKind, type CrisisLevel, type RiskVerdict, type Turn, wireKind } from './crisis';
 import { centralDay, pacificDay, utcDay } from './day';
 import { paidStatus, recheckMemory, type Paid } from './entitlement';
 import { reviewOpen, reviewStatus, reviewUnlock } from './review';
@@ -451,13 +451,14 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     const card = crisisText(kind, v.lang, band, last, req.door, region);
     let checkIn = { text: checkInText[v.lang], ai: false };
     // The fixed words when the crisis model is the one that just failed (lane_down), or no model may read it (floor).
-    if (!teenOnly && layer !== 'floor' && layer !== 'lane_down' && (paid.paid || (await appSpendMonth(env.DB, now)) < capUsd * 1e6)) {
+    // Someone who may hurt another gets the fixed words too: no model writes the sentences above that card.
+    if (!teenOnly && kind !== 'harm_others' && layer !== 'floor' && layer !== 'lane_down' && (paid.paid || (await appSpendMonth(env.DB, now)) < capUsd * 1e6)) {
       const messages: Message[] = [{ role: 'system', content: crisisPrompt(v.lang, mind) }, ...turns.slice(-4).map(t => ({ role: t.role, content: t.text }))];
       const out = await runLadder(env.DB, deps.rungs(env, now, 'crisis', teenOnly), messages, crisisSchema, 600 + CRISIS_THINKING_HEADROOM, metrics, d => crisisWords(d) !== null);
       if ('data' in out) checkIn = { text: `${crisisWords(out.data)} ${checkInQuestion[v.lang]}`, ai: true };
       else { tally(metrics, 'crisis_model_down'); logCode('CHAT_CRISIS_MODEL_DOWN', { empty: out.empty }); }
     }
-    return reply({ kind: 'crisis', ai: false, text: card, checkIn, scripture: [], remaining: null, limit: null, reminder: false, crisis: kind === 'unsure' ? 'selfharm' : kind });
+    return reply({ kind: 'crisis', ai: false, text: card, checkIn, scripture: [], remaining: null, limit: null, reminder: false, crisis: wireKind(kind) });
   };
   // The separate safety model (Workers AI, private) runs only to confirm a signal: the distress
   // pre-filter, or an answer model's own risk tag. Its own budget (SAFETY_MONTHLY_CAP_USD); past it,
