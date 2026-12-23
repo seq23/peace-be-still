@@ -12,9 +12,9 @@ import { useT } from '../settings';
 import { fonts } from '../theme/tokens';
 import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, styles, usePalette } from '../ui';
 import { REPORT_REASONS, type MomentReport, type SceneResult } from './api';
-import { canRecord, previewRecording } from './adapters';
+import { canRecord, previewRecording, recordingExists } from './adapters';
 import { OWN_NIGHT_MINUTES, SAVED_NIGHTS_MAX, SCENE_MAX, WHO_MAX, WISH_MAX, type OwnNightMinutes } from './limits';
-import { Recorder } from './Recorder';
+import { PlayBack, Recorder } from './Recorder';
 import type { NightVoice, SavedNight, SavedNights } from './saved';
 
 type Write = (input: { wish: string; who?: string; lang: 'en' | 'es'; region?: string }) => Promise<SceneResult>;
@@ -42,50 +42,50 @@ type Notice = 'busy' | 'offline' | 'limit' | 'saveFailed' | 'needRecording' | 'f
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 const blank = (lang: 'en' | 'es'): Draft => ({ id: newId(), wish: '', who: '', scene: '', lang, minutes: 45, voice: 'phone', ai: false, isNew: true });
 
-export function OwnNightScreen(props: Props) {
-  const t = useT('journey');
-  if (!props.paid) return <Screen>
-    <BackLink onPress={props.close}>{t('common.back')}</BackLink>
-    <Title>{t('ownNight.title')}</Title>
-    <Body>{t('ownNight.locked')}</Body>
-    <PillButton onPress={props.plans}>{t('ownNight.seePlans')}</PillButton>
-  </Screen>;
-  return <Nights {...props} />;
-}
-
-function Nights({ lang, saved, write, report, consent, close, play, startEditing }: Props) {
+export function OwnNightScreen({ paid, lang, saved, write, report, consent, close, plans, play, startEditing }: Props) {
   const t = useT('journey');
   const c = usePalette();
   const [nights, setNights] = useState<SavedNight[] | null>(null);
   const [draft, setDraft] = useState<Draft | null>(startEditing ? blank(lang) : null);
   const [confirming, setConfirming] = useState<string | null>(null);
   const [deleteFailed, setDeleteFailed] = useState(false);
-  useEffect(() => { let live = true; void saved.list().then(list => { if (live) setNights(list); }); return () => { live = false; }; }, [saved]);
+  const [unread, setUnread] = useState(false);
+  useEffect(() => {
+    let live = true;
+    // Files no row names are removed first; then the list. Unread is said, never shown as "no nights".
+    void saved.sweep().then(() => saved.list()).then(list => { if (live) { setNights(list); setUnread(!list); } });
+    return () => { live = false; };
+  }, [saved]);
 
+  async function clearAll() {
+    setDeleteFailed(false);
+    const result = await saved.clear();
+    if (result.ok) { setNights(result.nights); setUnread(false); setConfirming(null); } else setDeleteFailed(true);
+  }
   async function remove(id: string) {
     setDeleteFailed(false);
     const result = await saved.remove(id);
     if (result.ok) { setNights(result.nights); setConfirming(null); } else setDeleteFailed(true);
   }
 
-  if (draft) return <Editor draft={draft} write={write} report={report} consent={consent} saved={saved} count={nights?.length ?? 0}
+  if (draft && paid) return <Editor draft={draft} write={write} report={report} consent={consent} saved={saved} count={nights?.length ?? 0}
     done={list => { if (list) setNights(list); setDraft(null); }} />;
 
   const full = (nights?.length ?? 0) >= SAVED_NIGHTS_MAX;
   const voiceName = (voice: NightVoice) => t(voice === 'mine' ? 'ownNight.voice.mine' : 'ownNight.voice.phone');
-  return <Screen>
-    <BackLink onPress={close}>{t('common.back')}</BackLink>
-    <Label>{t('journey.livingInTheEnd.name')}</Label>
-    <Title>{t('ownNight.title')}</Title>
-    <Body>{t('ownNight.intro')}</Body>
-    {nights && <View style={{ gap: 10 }}>
-      <Label>{t('ownNight.saved')}</Label>
-      <Body size={14}>{nights.length ? t('ownNight.savedCount', { count: nights.length, max: SAVED_NIGHTS_MAX }) : t('ownNight.none')}</Body>
-      {nights.map(night => <Card key={night.id}>
-        <Pressable accessibilityRole="button" onPress={() => play(night.id)} style={{ gap: 4, minHeight: 44 }}>
-          <Text numberOfLines={2} style={[styles.t3, { color: c.ink }]}>{night.scene}</Text>
-          <Body size={14}>{t('ownNight.row', { minutes: night.minutes, voice: voiceName(night.voice) })}</Body>
-        </Pressable>
+  const list = nights && <View style={{ gap: 10 }}>
+    <Label>{t('ownNight.saved')}</Label>
+    <Body size={14}>{!paid ? t('ownNight.savedLocked') : nights.length ? t('ownNight.savedCount', { count: nights.length, max: SAVED_NIGHTS_MAX }) : t('ownNight.none')}</Body>
+    {nights.map(night => {
+      const found = !night.recording || recordingExists(night.recording);
+      const words = <>
+        <Text numberOfLines={2} style={[styles.t3, { color: c.ink }]}>{night.scene}</Text>
+        <Body size={14}>{t('ownNight.row', { minutes: night.minutes, voice: voiceName(night.voice) })}</Body>
+        {!found && <Body size={14} muted={false}>{t('ownNight.recordingMissing')}</Body>}
+      </>;
+      return <Card key={night.id}>
+        {paid ? <Pressable accessibilityRole="button" onPress={() => play(night.id)} style={{ gap: 4, minHeight: 44 }}>{words}</Pressable>
+          : <View style={{ gap: 4 }}>{words}</View>}
         {confirming === night.id ? <View style={{ gap: 4 }}>
           <Body muted={false}>{t('ownNight.deleteConfirm')}</Body>
           <View style={[styles.row, { flexWrap: 'wrap' }]}>
@@ -93,12 +93,46 @@ function Nights({ lang, saved, write, report, consent, close, play, startEditing
             <TextLink onPress={() => setConfirming(null)}>{t('ownNight.deleteNo')}</TextLink>
           </View>
         </View> : <View style={[styles.row, { flexWrap: 'wrap' }]}>
-          <TextLink onPress={() => setDraft({ ...night, ai: night.ai ?? false, isNew: false })}>{t('ownNight.edit')}</TextLink>
+          {paid ? <TextLink onPress={() => setDraft({ ...night, ai: night.ai ?? false, isNew: false })}>{t('ownNight.edit')}</TextLink>
+            : night.recording && found ? <PlayBack uri={night.recording} /> : null}
           <TextLink onPress={() => { setDeleteFailed(false); setConfirming(night.id); }}>{t('ownNight.delete')}</TextLink>
         </View>}
-      </Card>)}
-      {deleteFailed && <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body }}>{t('ownNight.deleteFailed')}</Text>}
-    </View>}
+      </Card>;
+    })}
+    {deleteFailed && <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body }}>{t('ownNight.deleteFailed')}</Text>}
+  </View>;
+  const warning = (text: string) => <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body }}>{text}</Text>;
+  // A list that stays unreadable has one way out, and only on her confirmed word.
+  const unreadNote = unread && <View style={{ gap: 6 }}>
+    {warning(t('ownNight.readFailed'))}
+    {confirming === 'all' ? <View style={{ gap: 4 }}>
+      <Body muted={false}>{t('ownNight.deleteAllConfirm')}</Body>
+      <View style={[styles.row, { flexWrap: 'wrap' }]}>
+        <TextLink onPress={() => void clearAll()}>{t('ownNight.deleteAllYes')}</TextLink>
+        <TextLink onPress={() => setConfirming(null)}>{t('ownNight.deleteAllNo')}</TextLink>
+      </View>
+    </View> : <TextLink onPress={() => { setDeleteFailed(false); setConfirming('all'); }}>{t('ownNight.deleteAll')}</TextLink>}
+    {deleteFailed && warning(t('ownNight.deleteAllFailed'))}
+  </View>;
+
+  // Without a plan: what it is and the price screen; nights already on this phone can still be played back once
+  // and deleted. Playing a night, writing and recording stay paid.
+  if (!paid) return <Screen>
+    <BackLink onPress={close}>{t('common.back')}</BackLink>
+    <Title>{t('ownNight.title')}</Title>
+    <Body>{t('ownNight.locked')}</Body>
+    <PillButton onPress={plans}>{t('ownNight.seePlans')}</PillButton>
+    {unreadNote}
+    {nights?.length ? list : null}
+  </Screen>;
+
+  return <Screen>
+    <BackLink onPress={close}>{t('common.back')}</BackLink>
+    <Label>{t('journey.livingInTheEnd.name')}</Label>
+    <Title>{t('ownNight.title')}</Title>
+    <Body>{t('ownNight.intro')}</Body>
+    {unreadNote}
+    {list}
     {full ? <Body muted={false}>{t('ownNight.full', { max: SAVED_NIGHTS_MAX })}</Body>
       : nights && <PillButton onPress={() => setDraft(blank(lang))}>{t('ownNight.new')}</PillButton>}
   </Screen>;
@@ -120,6 +154,7 @@ function Editor({ draft: start, write, report, consent, saved, count, done }: { 
   const t = useT('journey');
   const c = usePalette();
   const [d, setD] = useState<Draft>(start);
+  const [recordingNow, setRecordingNow] = useState(false);
   const [step, setStep] = useState<'ask' | 'scene'>(start.isNew ? 'ask' : 'scene');
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -229,7 +264,7 @@ function Editor({ draft: start, write, report, consent, saved, count, done }: { 
     <Choices<'en' | 'es'> label={t('ownNight.language')} value={d.lang} onChange={lang => set({ lang })}
       options={[{ value: 'en', text: t('ownNight.language.en') }, { value: 'es', text: t('ownNight.language.es') }]} />
     {step === 'scene' && d.voice === 'mine' && recordingAllowed &&
-      <Recorder nightId={d.id} lang={d.lang} recording={d.recording}
+      <Recorder onBusy={setRecordingNow} nightId={d.id} lang={d.lang} recording={d.recording}
         onRecorded={(uri, seconds) => { if (unsaved.current && unsaved.current !== start.recording && unsaved.current !== uri) void saved.discard(unsaved.current); unsaved.current = uri; set({ recording: uri, recordingSeconds: seconds }); setNotice(null); }} />}
     {step === 'ask' && <Body size={14}>{t('ownNight.privacy')}</Body>}
     {refused ? alert(refused) : null}
@@ -237,7 +272,7 @@ function Editor({ draft: start, write, report, consent, saved, count, done }: { 
     {step === 'ask'
       ? <>{sending ? <Body>{t('ownNight.writing')}</Body> : <PillButton disabled={!d.wish.trim()} onPress={() => void ask()}>{t('ownNight.write')}</PillButton>}
           {!sending && <TextLink onPress={() => { setNotice(null); setStep('scene'); }}>{t('ownNight.myself')}</TextLink>}</>
-      : <PillButton disabled={!d.scene.trim()} onPress={() => void save()}>{t('ownNight.save')}</PillButton>}
+      : <PillButton disabled={!d.scene.trim() || recordingNow} onPress={() => void save()}>{t('ownNight.save')}</PillButton>}
   </Screen>;
 }
 

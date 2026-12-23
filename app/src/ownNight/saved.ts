@@ -14,7 +14,7 @@ export type SavedNight = {
   lang: 'en' | 'es';
   minutes: OwnNightMinutes;
   voice: NightVoice;
-  /** The recording's file URI on this phone, for voice 'mine'. */
+  /** The recording's file name in the app's own-nights folder, for voice 'mine' (a web address in the preview). */
   recording?: string;
   /** How long the recording plays, for the night's schedule. */
   recordingSeconds?: number;
@@ -28,7 +28,15 @@ export interface NightStorage {
   setItem(key: string, value: string): Promise<void>;
 }
 /** Deletes a recording file; resolves once it is gone (a file already gone counts as gone). */
-export type RemoveFile = (uri: string) => Promise<void>;
+export type RemoveFile = (ref: string) => Promise<void>;
+/**
+ * Versions up to 1.0.3 saved the recording's full path, and iPhone moves the app's folder on every update: only
+ * the file name stays true. Read this way every time, so an old row needs no one-time rewrite and no file moves.
+ * The full path is still what is written, so 1.0.3 can play and delete a night if an update is ever rolled back;
+ * it is never trusted on the way back in.
+ */
+export const recordingRef = (saved: string) => (/^file:.*\/own-nights\/[^/]+$/.test(saved) ? saved.slice(saved.lastIndexOf('/') + 1) : saved);
+const withRef = (night: SavedNight): SavedNight => (night.recording ? { ...night, recording: recordingRef(night.recording) } : night);
 
 const valid = (n: unknown): n is SavedNight => {
   const x = n as Partial<SavedNight> | null;
@@ -40,10 +48,17 @@ const valid = (n: unknown): n is SavedNight => {
     && (x.ai === undefined || typeof x.ai === 'boolean') && typeof x.savedAt === 'number';
 };
 
+/** The stored text as rows: nights this version can read, and any it cannot (kept as they are). Throws if unreadable. */
+function parseStored(raw: string | null): { nights: SavedNight[]; others: unknown[] } {
+  const list: unknown = raw === null ? [] : JSON.parse(raw);
+  if (!Array.isArray(list)) throw new Error('NIGHTS_UNREADABLE');
+  const nights = list.filter(valid).slice(0, SAVED_NIGHTS_MAX).map(withRef);
+  return { nights, others: list.filter(n => !valid(n)) };
+}
+
 export function parseNights(raw: string | null): SavedNight[] {
   try {
-    const list = raw ? JSON.parse(raw) : [];
-    return Array.isArray(list) ? list.filter(valid).slice(0, SAVED_NIGHTS_MAX) : [];
+    return parseStored(raw).nights;
   } catch {
     return [];
   }
@@ -52,22 +67,61 @@ export function parseNights(raw: string | null): SavedNight[] {
 export type SaveResult = { ok: true; nights: SavedNight[] } | { ok: false; reason: 'full' | 'invalid' | 'failed' };
 export type DeleteResult = { ok: true; nights: SavedNight[] } | { ok: false; reason: 'failed' };
 
-export function createSavedNights(storage: NightStorage, removeFile: RemoveFile) {
-  const read = async () => parseNights(await storage.getItem(SAVED_NIGHTS_KEY));
-  const write = (nights: SavedNight[]) => storage.setItem(SAVED_NIGHTS_KEY, JSON.stringify(nights));
+export type Phone = {
+  /** The full path of a recording's file name, as it is today. */
+  fullPath?: (ref: string) => string;
+  /** Removes every saved night and recording on this phone. */
+  removeAll?: () => Promise<void>;
+};
+
+export function createSavedNights(storage: NightStorage, removeFile: RemoveFile, listRecordings: () => string[] = () => [], phone: Phone = {}) {
+  const { fullPath = (ref: string) => ref, removeAll = async () => { throw new Error('CANNOT_REMOVE_ALL'); } } = phone;
+  const read = async () => {
+    const raw = await storage.getItem(SAVED_NIGHTS_KEY);
+    return { raw, ...parseStored(raw) };
+  };
+  // A row this version cannot read goes back exactly as it was: a save never drops it or its recording.
+  const write = (nights: SavedNight[], others: unknown[]) => storage.setItem(SAVED_NIGHTS_KEY, JSON.stringify([
+    ...nights.map(n => (n.recording ? { ...n, recording: fullPath(n.recording) } : n)), ...others]));
+  /** null: the list could not be read, which is not the same as having none. */
+  const list = (): Promise<SavedNight[] | null> => read().then(stored => stored.nights, () => null);
   return {
-    list: () => read().catch(() => [] as SavedNight[]),
+    list,
+    /** Her confirmed way out of a list that cannot be read. It is read once more first: a list that reads is left alone. */
+    async clear(): Promise<DeleteResult> {
+      const again = await list();
+      if (again) return { ok: true, nights: again };
+      try {
+        await removeAll();
+        return { ok: true, nights: [] };
+      } catch {
+        return { ok: false, reason: 'failed' };
+      }
+    },
+    /**
+     * Deletes recording files that no row names (a recording never saved, or left by an edit). Only after the
+     * list was read; a missing or unreadable list deletes nothing.
+     */
+    async sweep(): Promise<void> {
+      try {
+        const { raw } = await read();
+        if (raw === null) return;
+        for (const name of listRecordings()) if (!raw.includes(name)) await removeFile(name).catch(() => undefined);
+      } catch {
+        // Nothing is deleted on a failed read or folder listing.
+      }
+    },
     /** A new night, or an edit of one already saved (same id). A 21st new night is refused, never pushes one out. */
     async save(night: SavedNight): Promise<SaveResult> {
-      const clean = { ...night, scene: night.scene.trim(), wish: night.wish.trim(), who: night.who.trim() };
+      const clean = withRef({ ...night, scene: night.scene.trim(), wish: night.wish.trim(), who: night.who.trim() });
       if (!valid(clean)) return { ok: false, reason: 'invalid' };
       try {
-        const nights = await read();
+        const { nights, others } = await read();
         const at = nights.findIndex(n => n.id === clean.id);
         if (at < 0 && nights.length >= SAVED_NIGHTS_MAX) return { ok: false, reason: 'full' };
         const old = at >= 0 ? nights[at] : null;
         const next = at >= 0 ? nights.map((n, i) => (i === at ? clean : n)) : [clean, ...nights];
-        await write(next);
+        await write(next, others);
         // An edit that replaced or dropped the recording deletes the old file (the new list is already saved).
         if (old?.recording && old.recording !== clean.recording) await removeFile(old.recording).catch(() => undefined);
         return { ok: true, nights: next };
@@ -76,15 +130,15 @@ export function createSavedNights(storage: NightStorage, removeFile: RemoveFile)
       }
     },
     /** A recording made in the editor and never saved (cancelled, re-recorded, or the phone voice chosen). */
-    discard: (uri: string) => removeFile(uri).catch(() => undefined),
+    discard: (ref: string) => removeFile(ref).catch(() => undefined),
     /** Deletes the night's recording, then the night. */
     async remove(id: string): Promise<DeleteResult> {
       try {
-        const nights = await read();
+        const { nights, others } = await read();
         const night = nights.find(n => n.id === id);
         if (night?.recording) await removeFile(night.recording);
         const next = nights.filter(n => n.id !== id);
-        await write(next);
+        await write(next, others);
         return { ok: true, nights: next };
       } catch {
         return { ok: false, reason: 'failed' };

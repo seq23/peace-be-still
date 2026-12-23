@@ -16,12 +16,13 @@ export default function OwnNightPlayRoute() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [night, setNight] = useState<SavedNight | null | undefined>(undefined);
-  useEffect(() => { let live = true; void savedNights.list().then(list => { if (live) setNight(list.find(n => n.id === id) ?? null); }); return () => { live = false; }; }, [id]);
+  const [unread, setUnread] = useState(false);
+  useEffect(() => { let live = true; void savedNights.list().then(list => { if (live) { setUnread(!list); setNight(list?.find(n => n.id === id) ?? null); } }); return () => { live = false; }; }, [id]);
   const close = () => router.canGoBack() ? router.back() : router.replace('/own-night');
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
   if (!showsOwnNight(settings)) return <Redirect href="/nights" />;
   if (!canUse('ownNight')) return <Redirect href="/own-night" />;
   if (night === undefined) return null;
-  if (!night) return <Screen><BackLink onPress={close}>{t('common.back')}</BackLink><Body>{t('ownNight.notFound')}</Body></Screen>;
+  if (!night) return <Screen><BackLink onPress={close}>{t('common.back')}</BackLink><Body>{t(unread ? 'ownNight.readFailed' : 'ownNight.notFound')}</Body></Screen>;
   return <OwnNightPlay key={night.id} night={night} close={close} />;
 }
