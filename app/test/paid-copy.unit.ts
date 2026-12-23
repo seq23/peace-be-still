@@ -277,7 +277,17 @@ const UP_TO = {
   'zh-Hans': '每天最多 %{count} 条消息，AI 服务不会用来改进它的 AI',
   'zh-Hant': '每天最多 %{count} 條訊息，AI 服務不會用來改進它的 AI',
 };
-const FLAT_FIRST = /(?:your|the) first 50 (?:chat |private )?messages each day|primeros 50 mensajes de cada día|매일 처음 50개|每天前 ?50 ?[条條則]/i;
+const FLAT_FIRST = /(?:your|the) first 50 (?:chat |private )?messages (?:each|a) day|primeros 50 mensajes (?:de cada|al) día|매일 처음 50개|每天前 ?50 ?[条條則]/i;
+
+// A count typed by hand into one translation would stop following the plan's real number.
+test('every server reply carries the same {count} marks in Korean and both Chinese scripts', () => {
+  const [ko, hans, hant] = ['ko', 'zh-Hans', 'zh-Hant'].map(l => JSON.parse(read(`worker/src/replies.${l}.json`)) as Record<string, unknown>);
+  const marks = (v: unknown) => (JSON.stringify(v ?? null).match(/\{\w+\}/g) || []).sort().join(' ');
+  assert.equal(marks(ko!.consent), '{n}', 'the free-chat notice says the paid count from the code');
+  for (const key of Object.keys({ ...ko, ...hans, ...hant })) {
+    assert.deepEqual([marks(hans![key]), marks(hant![key])], [marks(ko![key]), marks(ko![key])], `replies ${key}`);
+  }
+});
 
 test('the price screen, legal pages and site say "up to" the paid count, never a flat first 50', () => {
   for (const [lang, line] of Object.entries(UP_TO)) {
