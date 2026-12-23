@@ -164,15 +164,12 @@ function Lines({ wishId, draft, label, paper, onLine, onPaper, onTyping }: {
 function ThreeSixNine({ wishId, ways, onTyping }: Counted) {
   const t = useWishT();
   const [picked, setPicked] = useState<{ part: 0 | 1 | 2; day: string } | null>(null);
-  const [, setWoke] = useState(0);
   const typing = useRef(false);
   const empty = !ways.draft;
   // Back after a while: the clock chooses the part again, unless she is in the middle of a line.
   useEffect(() => {
     const back = AppState.addEventListener('change', state => {
-      if (state !== 'active') return;
-      if (!typing.current && empty) setPicked(null);
-      setWoke(n => n + 1);
+      if (state === 'active' && !typing.current && empty) setPicked(null);
     });
     return () => back.remove();
   }, [empty]);
