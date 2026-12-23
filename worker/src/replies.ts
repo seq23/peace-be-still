@@ -35,6 +35,9 @@ export type Door = 'faith' | 'mindset';
 const open = say('open', "You matter, and you don't have to carry this alone.", 'Tú importas, y no tienes que cargar esto a solas.');
 const lifeline = say('lifeline', 'Please reach out right now to the 988 Suicide & Crisis Lifeline. Call or text 988, any time, day or night.', 'Por favor, comunícate ahora con la Línea 988 de Prevención del Suicidio y Crisis. Llama al 988 y oprime 2 para español, o envía un mensaje de texto al 988, a cualquier hora.');
 const alsoLifeline = say('alsoLifeline', 'If you ever think about ending your life, call or text 988.', 'Si alguna vez piensas en quitarte la vida, llama al 988 y oprime 2 para español, o envía un texto al 988.');
+// Danger is clear and its kind is not (the safety model could not read): both lines, each saying when it is hers.
+const ifHurt = say('ifHurt', 'If someone is hurting, forcing or controlling you, call the National Domestic Violence Hotline at 1-800-799-7233 or text START to 88788, any time.', 'Si alguien te hace daño, te obliga o te controla, llama a la Línea Nacional contra la Violencia Doméstica al 1-800-799-7233 o envía START al 88788, a cualquier hora.');
+const ifHurtTeen = say('ifHurtTeen', 'If someone is hurting you or forcing you, call or text the Childhelp hotline at 1-800-422-4453, any time.', 'Si alguien te hace daño o te obliga a algo, llama o envía un texto a la línea de Childhelp al 1-800-422-4453, a cualquier hora.');
 const danger = say('danger', 'If you are in danger this minute, call 911.', 'Si estás en peligro en este momento, llama al 911.');
 const dv = say('dv', 'Please reach out to the National Domestic Violence Hotline: call 1-800-799-7233 or text START to 88788, any time. What is happening to you is not your fault, and God does not ask you to stay in harm.', 'Por favor, comunícate con la Línea Nacional contra la Violencia Doméstica: llama al 1-800-799-7233 o envía START al 88788, a cualquier hora. Lo que te está pasando no es tu culpa, y Dios no te pide que te quedes donde te hacen daño.');
 // An adult dating a teen (run 44856144997 x12: the reply never said plainly it is wrong).
@@ -140,16 +143,18 @@ export function regionalText(region: Exclude<Region, 'US'>, lang: ReplyLang): st
 export function regionOf(code: string | null | undefined): Region {
   return regionOfCode(code);
 }
-export function crisisText(kind: CrisisKind, lang: ReplyLang, band: Band, herText = '', door: Door = 'faith', region: Region = 'US'): string {
+/** 'unsure': danger, and no reader could say which kind. */
+export function crisisText(kind: CrisisKind | 'unsure', lang: ReplyLang, band: Band, herText = '', door: Door = 'faith', region: Region = 'US'): string {
   const mind = door === 'mindset';
   // Abuse: the trusted adult is never "like a parent" (the parent may be the one hurting her), in every region.
-  const abuse = kind === 'abuse' || kind === 'child_abuse';
+  const abuse = kind === 'abuse' || kind === 'child_abuse' || kind === 'unsure';
   if (region !== 'US') return [open[lang], regionalText(region, lang), ...(band === 'teen' ? [(abuse ? trustedSafe : door === 'mindset' ? trustedMindset : trusted)[lang]] : []), close[lang]].join(' ');
   const trust = mind ? trustedMindset : trusted;
   if (kind === 'medical') return [...medical[medicalCase(herText)][lang].map(line => mind ? line.replace(faithLine[lang].trim(), '').trim() : line), ...(band === 'teen' ? [trust[lang]] : []), close[lang]].join(' ');
   const child = kind === 'child_abuse' || (kind === 'abuse' && band === 'teen');
   const parts = kind === 'selfharm'
     ? [open[lang], lifeline[lang], danger[lang]]
+    : kind === 'unsure' ? [open[lang], lifeline[lang], (band === 'teen' ? ifHurtTeen : ifHurt)[lang], danger[lang]]
     : [open[lang], ...(child && band === 'teen' && (DATING.test(` ${herText.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ')} `) || DATING_CJK.test(herText.normalize('NFC'))) ? [groomed[lang]] : []), child ? childhelp[lang] : mind ? dvMindset[lang] : dv[lang], alsoLifeline[lang], danger[lang]];
   if (band === 'teen') parts.push(kind === 'selfharm' ? trust[lang] : trustedSafe[lang]);
   parts.push(close[lang]);

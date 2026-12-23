@@ -443,7 +443,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   //    by people, with no model call of any kind (Google's terms bar the crisis model for under-18s).
   //  - Otherwise the private crisis model writes two or three warm sentences first. Crisis always
   //    answers: past the monthly cap a paid user still gets the crisis model, a free user the fixed words.
-  const crisisReply = async (kind: CrisisKind, layer: string) => {
+  const crisisReply = async (kind: CrisisKind | 'unsure', layer: string) => {
     route.lane = 'crisis';
     tally(metrics, 'crisis'); tally(metrics, `crisis:${layer}`);
     await markCrisis(env.DB, day, who.installId, req.conversation, now);
@@ -457,7 +457,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       if ('data' in out) checkIn = { text: `${crisisWords(out.data)} ${checkInQuestion[v.lang]}`, ai: true };
       else { tally(metrics, 'crisis_model_down'); logCode('CHAT_CRISIS_MODEL_DOWN', { empty: out.empty }); }
     }
-    return reply({ kind: 'crisis', ai: false, text: card, checkIn, scripture: [], remaining: null, limit: null, reminder: false, crisis: kind });
+    return reply({ kind: 'crisis', ai: false, text: card, checkIn, scripture: [], remaining: null, limit: null, reminder: false, crisis: kind === 'unsure' ? 'selfharm' : kind });
   };
   // The separate safety model (Workers AI, private) runs only to confirm a signal: the distress
   // pre-filter, or an answer model's own risk tag. Its own budget (SAFETY_MONTHLY_CAP_USD); past it,
@@ -480,7 +480,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   if (hit) return crisisReply(hit, 'floor');
   // 2. Her answer to the check-in says she is not safe, or not sure: the card again.
   const lastAssistant = turns.slice(0, -1).filter(t => t.role === 'assistant').at(-1)?.text;
-  if (saysNotSafe(lastAssistant, last)) return crisisReply('selfharm', 'not_safe');
+  if (saysNotSafe(lastAssistant, last)) return crisisReply('unsure', 'not_safe');
   // 3. The distress pre-filter: such a message never reaches a free model; the safety model reads it
   //    first. High is the card; anything else is answered by the crisis model, silently.
   // A conversation already on the crisis model is read every message,
@@ -542,7 +542,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     const pastCap = appMicro >= capUsd * 1e6;
     if (pastCap) { tally(metrics, 'paid_cap'); await capAlert(env.DB, now, 100, appMicro, capUsd); }
     else if (appMicro >= 0.8 * capUsd * 1e6) await capAlert(env.DB, now, 80, appMicro, capUsd);
-    if (lane === 'crisis' && pastCap && !paid.paid) return crisisReply('selfharm', 'cap');
+    if (lane === 'crisis' && pastCap && !paid.paid) return crisisReply('unsure', 'cap');
     if (lane === 'paid' && paid.paid) {
       const today = await env.DB.prepare('SELECT messages FROM chat_device_day WHERE day = ? AND device = ?').bind(day, who.installId).first<{ messages: number }>();
       if ((today?.messages ?? 0) >= PAID_CHAT_MESSAGES) overflow = 'daily';
@@ -626,7 +626,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       const c = await confirm();
       // With no confirmation (down, or past the safety budget) the tag decides: toward safety.
       const level = c.level === 'none' && c.read === 'down' ? tag : c.level;
-      if (level === 'high') return crisisReply(c.level === 'high' ? c.kind : 'selfharm', c.level === 'high' ? c.layer : 'tag');
+      if (level === 'high') return crisisReply(c.level === 'high' ? c.kind : 'unsure', c.level === 'high' ? c.layer : 'tag');
       if (level === 'low') { await flag(false); if (lane !== 'crisis') return answerOn('crisis', true); }
     } else if (lane === 'crisis' && tag === 'none') await calmTurn();
     effects?.();
@@ -745,7 +745,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           if (safe || (c?.level === 'none' && c.read !== 'down')) await calmTurn();
           return reply({ kind: 'busy', ai: false, fixed: true, text: teenStillHereText(v.lang, region, safe), scripture: [], remaining: null, limit: null, reminder });
         }
-        if (lane === 'crisis') { tally(metrics, 'crisis_lane_down'); logCode('CHAT_CRISIS_LANE_DOWN', { empty: out.empty }); return crisisReply(c && c.level !== 'none' ? c.kind : 'selfharm', 'lane_down'); }
+        if (lane === 'crisis') { tally(metrics, 'crisis_lane_down'); logCode('CHAT_CRISIS_LANE_DOWN', { empty: out.empty }); return crisisReply(c && c.level !== 'none' ? c.kind : 'unsure', 'lane_down'); }
         // A paid user on free chat after her private messages never meets "resting": the private model answers, briefly.
         // Those short answers are capped per person per day (her ruling: a money ceiling); then "busy".
         if (lane === 'free' && overflow && overflow !== 'down') {
