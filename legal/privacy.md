@@ -10,6 +10,8 @@ The short version: there is no account, we never ask for your name, there are no
 
 Your birth year, saved verses, highlights, journal entries and your streak stay on your phone, and so do your settings, apart from the few sent with each chat message (below). We never receive them. Deleting the app deletes them from your phone; a backup of your phone that you made may still hold a copy.
 
+The wish and the pages you write in My wish also stay on your phone. The app keeps them out of iPhone and Android backups, the same way as your own nights, so a new phone starts fresh. The one exception is your own night: if you use your wish in a night you write, it is sent as described under Write your own night. Letting a wish go deletes it from your phone; your pages stay until you delete them.
+
 ## Chat
 
 Chat is optional, and it comes free or paid. Before your first free chat, the app asks for your permission in plain words and tells you where your words go; there is no free chat without that yes, and the app remembers it on your phone. You can choose to make chat private instead.
