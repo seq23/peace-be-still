@@ -1,6 +1,6 @@
 // The logic and its helpers (imported by tests). src/worker.js is the entry and exports only the handler.
 // Peace Be Still website: static pages from ./public, plus what the files cannot do alone:
-// 1) www.peacebestillapp.com -> peacebestillapp.com (301, path and query kept)
+// 1) www.peacebestillapp.com and http://peacebestillapp.com -> https://peacebestillapp.com (301, path and query kept)
 // 2) the old launch waitlist: sign-ups closed 18 Nov 2026 (POST /api/waitlist answers 410 and stores
 //    nothing); the remove link (GET /waitlist/remove, POST /api/waitlist/remove) keeps working
 //    (D1 database "peace-be-still", table "waitlist"; nothing is ever emailed from here)
@@ -255,7 +255,9 @@ export async function readVisits(url, env) {
 
 async function route(request, env) {
   const url = new URL(request.url);
-  if (url.hostname === `www.${APEX}`) {
+  // Only the live domain: localhost, previews and the staging copy keep the address they were asked for.
+  if (url.hostname === `www.${APEX}` || (url.hostname === APEX && url.protocol === "http:")) {
+    url.protocol = "https:";
     url.hostname = APEX;
     return Response.redirect(url.toString(), 301);
   }
