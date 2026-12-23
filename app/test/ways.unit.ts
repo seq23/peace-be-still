@@ -78,6 +78,17 @@ test('a full phone or a write cut off halfway: the save says no, and the count a
   assert.equal(again.ways.state().ways!.run.lines, 0);
 });
 
+test('the very first count cut off halfway is no damaged file: she just counts again', async () => {
+  const p = await withWish();
+  p.fail.cut = true;
+  assert.equal(await p.ways.line369(p.id, DAY, 0), false);
+  p.fail.cut = false;
+  const again = p.open();
+  await again.ways.load(p.id);
+  assert.equal(again.ways.state().failed, false);
+  assert.ok(await again.ways.line369(p.id, DAY, 0));
+});
+
 test('past midnight is still the same day; 4 a.m. starts a new one; a clock change neither skips nor repeats a day', () => {
   assert.equal(practiceDay(at('2026-12-22T23:59:00')), '2026-12-22');
   assert.equal(practiceDay(at('2026-12-23T00:30:00')), '2026-12-22');
@@ -154,7 +165,7 @@ test('a damaged count never locks her wish or pages, is never written over, and 
   assert.equal(await again.ways.line369(p.id, DAY, 0), false);
   assert.equal(p.files.get('ways.json'), '{"v":1,"wishId":');
   assert.equal(again.book.state().book!.wish!.id, p.id);
-  assert.ok(await again.book.keepPage({ id: 'p1', prompt: 0, text: 'The door is open.' }));
+  assert.ok(await again.book.savePage({ id: 'p1', prompt: 0, text: 'The door is open.' }));
   assert.equal(await again.ways.clear(), true);
   assert.ok(await again.ways.line369(p.id, DAY, 0));
   assert.equal(again.book.state().book!.pages.length, 1);
@@ -183,6 +194,7 @@ test('a let-go that cannot be saved keeps the wish and every count', async () =>
   assert.equal(await p.ways.clear(() => p.book.letGo()), false);
   p.fail.full = false;
   const again = p.open();
+  await again.book.load();
   await again.ways.load(p.id);
   assert.equal(again.book.state().book!.wish!.id, p.id);
   assert.equal(todayOf(again.ways.state().ways!, DAY).three[0], 3);

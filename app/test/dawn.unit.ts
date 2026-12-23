@@ -114,7 +114,7 @@ test('the dawn reminder: 5:00 AM by default, the time she picks (across midnight
   const booked: Array<[number, number, string]> = [];
   const phone = { getPermission: async () => 'granted' as const, requestPermission: async () => 'granted' as const, cancelAll: async () => { booked.length = 0; },
     scheduleDaily: async (_id: string, c: { body: string }, hour: number, minute: number) => { booked.push([hour, minute, c.body]); } };
-  const content = { title: 'Peace Be Still', body: ko['reminder.body.dawn'], kind: 'dawn' as const };
+  const content = { title: 'Peace Be Still', body: ko['reminder.body.dawn'], body369: ko['reminder.body.369'], kind: 'dawn' as const };
   await sync(phone, { on: true }, content);
   assert.deepEqual(booked, [[5, 0, ko['reminder.body.dawn']]]);
   for (const [hour, minute] of [[23, 40], [0, 20], [4, 30]]) {
