@@ -17,7 +17,7 @@ import { usePlanPrices } from '../purchases/prices';
 import { PaidCard } from '../purchases/PaidOffer';
 import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
-import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, type ReportReason } from './api';
+import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, sendErrorKey, STILL_WRITING_MS, type ReportReason } from './api';
 import type { ChatResponse, ChatTurn } from './contract';
 
 type Palette = ReturnType<typeof usePalette>;
@@ -33,6 +33,13 @@ export { regionHelp } from './regionHelp';
 /** The help line under an error note: muted, with its [bracketed] words as inline links. */
 function NoteHelp({ region, c, t }: { region: string | null; c: Palette; t: T }) {
   return <HelpLine testID="note-help" region={region} t={t} style={[s.note, { color: c.muted }]} link={c.accent} />;
+}
+
+/** One calm line once a reply has taken a while, so nobody thinks it froze. Mounted only while one is on its way. */
+function StillWriting({ c, t }: { c: Palette; t: T }) {
+  const [long, setLong] = useState(false);
+  useEffect(() => { const timer = setTimeout(() => setLong(true), STILL_WRITING_MS); return () => clearTimeout(timer); }, []);
+  return long ? <Text testID="chat-still-writing" accessibilityLiveRegion="polite" style={[s.note, { color: c.muted }]}>{t('chat.stillWriting')}</Text> : null;
 }
 
 /** The card's one-tap help, from the one list (./crisisLines.ts) Made for you and Write your own night use too. */
@@ -190,6 +197,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     setSending(true);
     // The phone's region picks the crisis lines (988 in the US, Línea de la Vida in Mexico, 024 in Spain).
     const region = phoneRegion();
+    const asked = Date.now();
     try {
       const res = await sendChat(settings, conv, history, fetch, !paid && !!freeOk, region, overflow);
       if (res.kind === 'overflow_consent') setPending(history);
@@ -204,7 +212,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       const why = error instanceof ChatError ? error.message : '';
       if (why === 'network') setClosed(true); // no new install can start from this network today
       giveBack(history[history.length - 1].text);
-      setEntries(list => [...list, { role: 'note', text: t(why === 'slow' ? 'chat.error.slow' : why === 'network' ? 'chat.error.network' : 'chat.error.offline'), region }]);
+      setEntries(list => [...list, { role: 'note', text: t(sendErrorKey(error, Date.now() - asked)), region }]);
     } finally { setSending(false); }
   }
 
@@ -282,7 +290,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           {e.res.ai && <ReportAnswer answer={e.res.text} c={c} t={t} />}
         </View>)}
     {/* While a reply is on its way the help line is already here: no waiting for a send to fail, no network needed. */}
-    {sending && <View testID="chat-pending" style={{ marginTop: 12 }}><NoteHelp region={phoneRegion()} c={c} t={t} /></View>}
+    {sending && <View testID="chat-pending" style={{ marginTop: 12 }}><StillWriting c={c} t={t} /><NoteHelp region={phoneRegion()} c={c} t={t} /></View>}
     {left && <Text style={[s.left, { color: c.muted }]}>{t('chat.left', { count: left.remaining, limit: left.limit })}</Text>}
     {/* Focus shows on the pill's border (the accent), never as the browser's rectangle inside it. */}
     <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>

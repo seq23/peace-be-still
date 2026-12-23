@@ -11,7 +11,7 @@ const loader = Module as unknown as { _load: (name: string, ...rest: unknown[]) 
 const load = loader._load;
 loader._load = function (this: unknown, name: string, ...rest: unknown[]) { return name in native ? native[name] : load.call(this, name, ...rest); };
 const AsyncStorage = (require('@react-native-async-storage/async-storage') as typeof import('@react-native-async-storage/async-storage')).default;
-const { authorizedPost, CHAT_WAIT_MS, ChatError, sendChat } = require('../src/chat/api') as typeof import('../src/chat/api');
+const { authorizedPost, CHAT_WAIT_MS, ChatError, sendChat, sendErrorKey, STILL_WRITING_MS, TOKEN_WAIT_MS } = require('../src/chat/api') as typeof import('../src/chat/api');
 
 const settings = { door: 'faith', age: 'adult', ageSetAt: 0, voice: 'church', language: 'en', journey: 'hush-harbor' } as Settings;
 const store = new Map<string, string>();
@@ -30,7 +30,7 @@ const silence = (signal?: AbortSignal | null) => new Promise<Response>((_, fail)
 const send = (fetcher: typeof fetch, waitMs?: number) => sendChat(settings, 'c1', [{ role: 'user', text: 'hello' }], fetcher, true, 'US', false, waitMs);
 const timedOut = (error: unknown) => error instanceof ChatError && error.message === 'timeout';
 
-test('a server that never answers: the send gives up at 45 seconds, not before, and stops the request', async t => {
+test('a server that never answers: the send gives up at 90 seconds, not before, and stops the request', async t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   signedIn();
   let stopped: AbortSignal | null | undefined;
@@ -44,7 +44,37 @@ test('a server that never answers: the send gives up at 45 seconds, not before, 
   t.mock.timers.tick(1); await flush();
   assert.ok(timedOut(ended), String(ended));
   assert.equal(stopped?.aborted, true);
-  assert.equal(CHAT_WAIT_MS, 45_000);
+  assert.equal(CHAT_WAIT_MS, 90_000);
+  await sending;
+});
+
+test('a good answer at 55 seconds still reaches her', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  signedIn();
+  const slow = ((_url: string, init: RequestInit) => new Promise<Response>((done, fail) => {
+    init.signal?.addEventListener('abort', () => fail(new Error('aborted')));
+    setTimeout(() => done(new Response(JSON.stringify(reply))), 55_000);
+  })) as typeof fetch;
+  const sending = send(slow);
+  sending.catch(() => undefined);
+  for (let i = 0; i < 20; i++) await Promise.resolve();
+  t.mock.timers.tick(55_000);
+  assert.equal((await sending).text, 'Here.');
+});
+
+test('a token that never comes is given up on at 45 seconds, well before the answer limit', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  store.clear();
+  let ended: unknown = 'waiting';
+  const sending = send((async () => new Promise<Response>(() => undefined)) as unknown as typeof fetch)
+    .then(() => { ended = 'answered'; }, error => { ended = error; });
+  const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
+  await flush();
+  t.mock.timers.tick(TOKEN_WAIT_MS - 1); await flush();
+  assert.equal(ended, 'waiting');
+  t.mock.timers.tick(1); await flush();
+  assert.ok(timedOut(ended), String(ended));
+  assert.equal(TOKEN_WAIT_MS, 45_000);
   await sending;
 });
 
@@ -90,4 +120,17 @@ test('an answer in time still comes through', async () => {
 test('airplane mode fails at once, without waiting for the limit', { timeout: 2000 }, async () => {
   signedIn();
   await assert.rejects(send((async () => { throw new TypeError('Network request failed'); }) as typeof fetch), /Network request failed/);
+});
+
+test('the note says "couldn\'t reach us" only for a request that failed at once', () => {
+  const net = new TypeError('Network request failed');
+  assert.equal(STILL_WRITING_MS, 15_000);
+  assert.equal(sendErrorKey(net, 0), 'chat.error.offline');
+  assert.equal(sendErrorKey(net, STILL_WRITING_MS - 1), 'chat.error.offline');
+  assert.equal(sendErrorKey(net, STILL_WRITING_MS), 'chat.error.noAnswer');
+  assert.equal(sendErrorKey(new SyntaxError('Unexpected token <'), 100), 'chat.error.noAnswer');
+  assert.equal(sendErrorKey(new ChatError('timeout'), 90_000), 'chat.error.noAnswer');
+  assert.equal(sendErrorKey(new ChatError('error'), 100), 'chat.error.noAnswer');
+  assert.equal(sendErrorKey(new ChatError('slow'), 100), 'chat.error.slow');
+  assert.equal(sendErrorKey(new ChatError('network'), 100), 'chat.error.network');
 });

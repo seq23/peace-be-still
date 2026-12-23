@@ -422,6 +422,8 @@
   "chat.error.slow": "One moment, then send that again.",
   "chat.error.network": "Chat can't start on this network today. Try again on another connection.",
   "chat.error.offline": "Chat couldn't reach us just now. Check your connection and try again.",
+  "chat.error.noAnswer": "No answer came back. Your words are back in the box, so you can send them again.",
+  "chat.stillWriting": "Still writing. This one is taking a little longer.",
   "chat.ai.mindset": "AI · not a person",
   "chat.ai.rv": "AI · verses from Reina-Valera 1909",
   "chat.ai.kjv": "AI · verses from KJV",

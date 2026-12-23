@@ -12,8 +12,21 @@ export const DISCLOSURE_KEY = 'peace-be-still-chat-disclosure';
 
 export class ChatError extends Error {}
 
-/** How long a send waits before it gives up: longer than one 25 s model try on the server (worker CHAT_TIMEOUT_MS). */
-export const CHAT_WAIT_MS = 45_000;
+/** How long a send waits before it gives up. The server has no limit of its own: one model try is 25 s (worker
+ *  CHAT_TIMEOUT_MS) with up to 3 tries, and a real answer took 52 s, so this is that with room to spare. */
+export const CHAT_WAIT_MS = 90_000;
+/** The token request has no model in it: it gives up sooner, and every other signed call shares this limit. */
+export const TOKEN_WAIT_MS = 45_000;
+/** From here a wait shows the "still writing" line, and a failure is no longer called a connection problem. */
+export const STILL_WRITING_MS = 15_000;
+
+/** The note for a send that did not get through. "Couldn't reach us" only when the request itself failed at once:
+ *  a wait that ran out, a server error or a late drop is not known to be the connection. */
+export function sendErrorKey(error: unknown, waitedMs: number) {
+  if (error instanceof ChatError) return error.message === 'slow' ? 'chat.error.slow' as const : error.message === 'network' ? 'chat.error.network' as const : 'chat.error.noAnswer' as const;
+  // A SyntaxError means something answered, so the connection did not fail.
+  return waitedMs < STILL_WRITING_MS && !(error instanceof SyntaxError) ? 'chat.error.offline' as const : 'chat.error.noAnswer' as const;
+}
 
 /** Runs `run` for at most `waitMs`, then gives up with ChatError('timeout'); the signal stops its requests. React
  *  Native's fetch has no limit of its own on Android, so a server that never answers would otherwise hold it for good. */
@@ -33,7 +46,7 @@ const tokenRequests = new Map<Age, Promise<string>>();
 
 // One shared request per age, with its own limit. `gaveUp` is the waiting send's signal: a request it stops waiting
 // for is forgotten at that moment, so the next send asks afresh instead of being handed the stuck one.
-function token(age: Age, fetcher: typeof fetch, refresh = false, waitMs = CHAT_WAIT_MS, gaveUp?: AbortSignal): Promise<string> {
+function token(age: Age, fetcher: typeof fetch, refresh = false, waitMs = TOKEN_WAIT_MS, gaveUp?: AbortSignal): Promise<string> {
   let request = tokenRequests.get(age);
   if (!request) {
     const made: Promise<string> = within(waitMs, signal => fetchToken(age, fetcher, refresh, signal)).finally(() => forget(age, made));
@@ -81,7 +94,7 @@ export async function sendChat(settings: Settings, conversation: string, message
     for (const refresh of [false, true]) {
       const res = await fetcher(`${CHAT_API}/chat`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${await token(age, fetcher, refresh, waitMs, signal)}` },
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${await token(age, fetcher, refresh, Math.min(waitMs, TOKEN_WAIT_MS), signal)}` },
         body: JSON.stringify(body),
         signal, // already aborted if the token came too late: nothing is sent after giving up
       });

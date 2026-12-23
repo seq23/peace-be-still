@@ -24,7 +24,7 @@ const { PurchasesProvider } = require('../src/purchases/provider');
 const Chat = require('../app/(tabs)/chat').default;
 const { FREE_CONSENT_KEY } = require('../src/chat/ChatScreen');
 
-const replies: Array<ChatResponse | 'offline' | 'never'> = [];
+const replies: Array<ChatResponse | 'offline' | 'never' | 'drops-late' | 500> = [];
 const sent: any[] = [];
 (globalThis as any).fetch = async (url: string, init: any) => {
   if (url.endsWith('/token')) return new Response(JSON.stringify({ token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'iid-1' }));
@@ -35,6 +35,9 @@ const sent: any[] = [];
   if (next === 'never') return new Promise((_, fail) => init.signal?.addEventListener('abort', () => fail(new Error('aborted'))));
   // Airplane mode, as React Native's fetch reports it.
   if (next === 'offline') throw new TypeError('Network request failed');
+  if (next === 500) return new Response('{}', { status: 500 });
+  // A connection that was open for a while and then fell.
+  if (next === 'drops-late') return new Promise((_, fail) => setTimeout(() => fail(new TypeError('Network request failed')), 20_000));
   return new Response(JSON.stringify(next));
 };
 
@@ -58,6 +61,7 @@ const texts = (tree: ReactTestRenderer) => tree.root.findAll(n => (n.type as unk
 const whole = (n: any): string => n.children.map((x: any) => typeof x === 'string' ? x : whole(x)).join('');
 const helpLines = (tree: ReactTestRenderer) => tree.root.findAll(n => (n.type as unknown) === 'Text' && n.props.testID === 'note-help').map(whole);
 const pending = (tree: ReactTestRenderer) => tree.root.findAllByProps({ testID: 'chat-pending' }).length > 0;
+const stillWriting = (tree: ReactTestRenderer) => tree.root.findAllByProps({ testID: 'chat-still-writing' }).length > 0;
 const userWords = () => sent.at(-1).messages.filter((m: { role: string }) => m.role === 'user').map((m: { text: string }) => m.text);
 const HELP = "If you're in danger, call or text 988.";
 
@@ -79,12 +83,20 @@ test('a server that never answers: help while she waits, then a plain line, her 
   assert.equal(sendButton(tree).props.disabled, true);
   await press(tree);
   assert.equal(sent.length, before + 1);
-  await act(async () => t.mock.timers.tick(44_999));
+  assert.ok(!stillWriting(tree));
+  await act(async () => t.mock.timers.tick(14_999));
+  assert.ok(!stillWriting(tree));
+  await act(async () => t.mock.timers.tick(1));
+  assert.ok(stillWriting(tree));
+  assert.match(texts(tree), /Still writing/);
+  await act(async () => t.mock.timers.tick(74_999));
   assert.ok(pending(tree));
-  assert.doesNotMatch(texts(tree), /couldn't reach us/);
+  assert.doesNotMatch(texts(tree), /No answer came back/);
   await act(async () => t.mock.timers.tick(1));
   assert.ok(!pending(tree));
-  assert.match(texts(tree), /couldn't reach us/);
+  assert.ok(!stillWriting(tree));
+  assert.match(texts(tree), /No answer came back/);
+  assert.doesNotMatch(texts(tree), /couldn't reach us|connection/);
   assert.deepEqual(helpLines(tree), [HELP]); // still there after it failed
   assert.equal(boxOf(tree).props.value, 'first words, waiting\nsecond words');
   assert.doesNotMatch(texts(tree), /first words/); // no longer shown as sent
@@ -93,6 +105,23 @@ test('a server that never answers: help while she waits, then a plain line, her 
   await press(tree);
   assert.deepEqual(userWords(), ['first words, waiting\nsecond words']);
   assert.equal(boxOf(tree).props.value, '');
+});
+
+test('a server error or a connection that drops late is not blamed on her connection', async t => {
+  fresh();
+  const tree = await mount();
+  replies.push(500);
+  await say(tree, 'hello');
+  assert.match(texts(tree), /No answer came back/);
+  assert.doesNotMatch(texts(tree), /couldn't reach us|connection/);
+  assert.equal(boxOf(tree).props.value, 'hello');
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  replies.push('drops-late');
+  await press(tree);
+  await act(async () => t.mock.timers.tick(20_000));
+  assert.ok(!pending(tree));
+  assert.doesNotMatch(texts(tree), /couldn't reach us|connection/);
+  assert.equal(boxOf(tree).props.value, 'hello');
 });
 
 test('airplane mode: the help line, her words back, and the next send carries them once', async () => {
@@ -140,7 +169,7 @@ test('words given back beside new ones are never cut: over 2,000 they wait for h
   replies.push('never');
   await say(tree, 'a'.repeat(1999));
   await type(tree, 'bb');
-  await act(async () => t.mock.timers.tick(45_000));
+  await act(async () => t.mock.timers.tick(90_000));
   assert.equal(boxOf(tree).props.value.length, 2002);
   assert.equal(boxOf(tree).props.maxLength, 2002);
   assert.equal(sendButton(tree).props.disabled, true);
