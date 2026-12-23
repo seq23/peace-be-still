@@ -8,6 +8,7 @@ import React from 'react';
 import { onboardingRoute } from '../../src/model';
 import { useSettings } from '../../src/settings';
 import { usePalette } from '../../src/ui';
+import { wishAsk } from '../../src/wish/ask';
 
 export default function OnboardingLayout() {
   const { settings } = useSettings();
@@ -16,6 +17,7 @@ export default function OnboardingLayout() {
   const params = useGlobalSearchParams<{ change?: string; correct?: string }>();
   const fromSettings = params.change === '1' || params.correct === '1';
   const go = onboardingRoute(settings, step, fromSettings);
-  if (go) return <Redirect href={go} />;
+  // A first run on the Mindset door gets one question, "What do you hope for?", on its way to Today.
+  if (go) return <Redirect href={go === '/today' && wishAsk.pending ? '/wish' : go} />;
   return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }} />;
 }

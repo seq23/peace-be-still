@@ -35,6 +35,8 @@ type Props = {
   play: (id: string) => void;
   /** Opens straight into the editor (the web preview's ?state=… switches). */
   startEditing?: boolean;
+  /** Her saved wish, on this phone. It fills a new night's hope only once she has said yes to the services above. */
+  hope?: string;
 };
 type Draft = Omit<SavedNight, 'savedAt' | 'ai'> & { ai: boolean; isNew: boolean };
 type Notice = 'busy' | 'offline' | 'limit' | 'saveFailed' | 'needRecording' | 'full';
@@ -42,7 +44,7 @@ type Notice = 'busy' | 'offline' | 'limit' | 'saveFailed' | 'needRecording' | 'f
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 const blank = (lang: 'en' | 'es'): Draft => ({ id: newId(), wish: '', who: '', scene: '', lang, minutes: 45, voice: 'phone', ai: false, isNew: true });
 
-export function OwnNightScreen({ paid, lang, saved, write, report, consent, close, plans, play, startEditing }: Props) {
+export function OwnNightScreen({ paid, lang, saved, write, report, consent, close, plans, play, startEditing, hope }: Props) {
   const t = useT('journey');
   const c = usePalette();
   const [nights, setNights] = useState<SavedNight[] | null>(null);
@@ -68,7 +70,7 @@ export function OwnNightScreen({ paid, lang, saved, write, report, consent, clos
     if (result.ok) { setNights(result.nights); setConfirming(null); } else setDeleteFailed(true);
   }
 
-  if (draft && paid) return <Editor draft={draft} write={write} report={report} consent={consent} saved={saved} count={nights?.length ?? 0}
+  if (draft && paid) return <Editor draft={draft} hope={draft.isNew ? hope : undefined} write={write} report={report} consent={consent} saved={saved} count={nights?.length ?? 0}
     done={list => { if (list) setNights(list); setDraft(null); }} />;
 
   const full = (nights?.length ?? 0) >= SAVED_NIGHTS_MAX;
@@ -150,7 +152,7 @@ function Choices<T extends string | number>({ label, options, value, onChange }:
   </View>;
 }
 
-function Editor({ draft: start, write, report, consent, saved, count, done }: { draft: Draft; write: Write; report: Props['report']; consent: OwnNightConsent; saved: SavedNights; count: number; done: (list?: SavedNight[]) => void }) {
+function Editor({ draft: start, hope, write, report, consent, saved, count, done }: { draft: Draft; hope?: string; write: Write; report: Props['report']; consent: OwnNightConsent; saved: SavedNights; count: number; done: (list?: SavedNight[]) => void }) {
   const t = useT('journey');
   const c = usePalette();
   const [d, setD] = useState<Draft>(start);
@@ -164,22 +166,30 @@ function Editor({ draft: start, write, report, consent, saved, count, done }: { 
   const busy = useRef(false);
   // Nothing is sent before her yes to the services that read it; an unreadable answer counts as not yet.
   const agreed = useRef(false);
+  const [given, setGiven] = useState(false);
   const [asking, setAsking] = useState(false);
-  useEffect(() => { let live = true; void consent.given().then(yes => { if (live && yes) agreed.current = true; }, () => undefined); return () => { live = false; }; }, [consent]);
+  useEffect(() => { let live = true; void consent.given().then(yes => { if (live && yes) { agreed.current = true; setGiven(true); } }, () => undefined); return () => { live = false; }; }, [consent]);
+  // Her wish fills the box once, and only after her yes: a box she has typed in, or cleared after a crisis line, is left alone.
+  const filled = useRef(false);
+  useEffect(() => {
+    if (!given || !hope || filled.current) return;
+    filled.current = true;
+    setD(current => (current.wish ? current : { ...current, wish: hope }));
+  }, [given, hope]);
   // A recording made here and not saved is deleted when she leaves (only the saved night's own file is kept).
   const unsaved = useRef<string | null>(null);
   const set = (patch: Partial<Draft>) => setD(current => ({ ...current, ...patch }));
   const recordingAllowed = canRecord() || !!previewRecording(d.lang);
   const input = { minHeight: 52, borderWidth: 1, borderColor: c.line, borderRadius: 16, padding: 14, color: c.ink, backgroundColor: c.card, fontFamily: fonts.body, fontSize: 17, textAlignVertical: 'top' as const };
 
-  async function ask() {
-    if (busy.current || !d.wish.trim()) return;
+  async function ask(wish = d.wish) {
+    if (busy.current || !wish.trim()) return;
     if (!agreed.current) { setAsking(true); return; }
     busy.current = true; setSending(true); setNotice(null); setRefused(''); setCrisis('');
     let region: string | undefined;
     try { region = getLocales()[0]?.regionCode ?? undefined; } catch { region = undefined; }
     try {
-      const result = await write({ wish: d.wish, who: d.who || undefined, lang: d.lang, region });
+      const result = await write({ wish, who: d.who || undefined, lang: d.lang, region });
       if (result.kind === 'scene') { set({ scene: result.scene, ai: true }); setRemaining(result.remaining); setStep('scene'); }
       else if (result.kind === 'crisis') setCrisis(result.text);
       else if (result.kind === 'refused' || result.kind === 'paused') setRefused(result.text);
@@ -233,7 +243,12 @@ function Editor({ draft: start, write, report, consent, saved, count, done }: { 
       <Body muted={false} size={15}>{t('ownNight.consent.body')}</Body>
       <TextLink onPress={() => void Linking.openURL(POLICY[d.lang])}>{t('ownNight.consent.policy')}</TextLink>
     </Card>
-    <PillButton onPress={() => { agreed.current = true; setAsking(false); void consent.give().catch(() => undefined); void ask(); }}>{t('ownNight.consent.agree')}</PillButton>
+    <PillButton onPress={() => {
+      agreed.current = true; setGiven(true); setAsking(false); void consent.give().catch(() => undefined);
+      // She came here from "Use my wish" with an empty box: her wish is what she agreed to send.
+      const wish = d.wish.trim() ? d.wish : hope ?? '';
+      set({ wish }); void ask(wish);
+    }}>{t('ownNight.consent.agree')}</PillButton>
     <TextLink onPress={() => { setAsking(false); setNotice(null); setStep('scene'); }}>{t('ownNight.consent.no')}</TextLink>
   </Screen>;
 
@@ -245,6 +260,8 @@ function Editor({ draft: start, write, report, consent, saved, count, done }: { 
       <TextInput accessibilityLabel={t('ownNight.wish')} multiline maxLength={WISH_MAX} editable={!sending} value={d.wish}
         onChangeText={wish => set({ wish })} style={[input, { minHeight: 116 }]} />
       <Body size={14}>{t('ownNight.wishHint')}</Body>
+      {/* Before her yes her wish is not put in the box: this opens the consent screen first. */}
+      {hope && !given && !d.wish.trim() && !sending ? <TextLink onPress={() => setAsking(true)}>{`${t('wish.night.use')}  ›`}</TextLink> : null}
       <Label>{t('ownNight.who')}</Label>
       <TextInput accessibilityLabel={t('ownNight.who')} maxLength={WHO_MAX} editable={!sending} value={d.who} onChangeText={who => set({ who })} style={input} />
     </> : <>

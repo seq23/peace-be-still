@@ -8,6 +8,7 @@ import { savedNights } from '../../src/ownNight/adapters';
 import { isOwnNightPreview, previewWrite, reportMoment, writeScene } from '../../src/ownNight/api';
 import { showsOwnNight } from '../../src/ownNight/Entry';
 import { OwnNightScreen, type OwnNightConsent } from '../../src/ownNight/Screen';
+import { useWishBook } from '../../src/wish/phone';
 
 /** Her one-time yes to the services that read a wish (Apple 5.1.2(i)); kept on this phone. */
 export const OWN_NIGHT_CONSENT_KEY = 'peace-be-still-own-night-consent';
@@ -21,6 +22,7 @@ export default function OwnNightRoute() {
   const { locale } = useT('journey');
   const canUse = useCanUse();
   const router = useRouter();
+  const hope = useWishBook().book?.wish?.text;
   const { state } = useLocalSearchParams<{ state?: string }>();
   const preview = isOwnNightPreview();
   const previewState = preview ? state : undefined;
@@ -32,7 +34,7 @@ export default function OwnNightRoute() {
   return <OwnNightScreen key={`${settings.age}:${locale}:${previewState ?? ''}`} lang={lang}
     paid={canUse('ownNight') && previewState !== 'locked'} saved={savedNights}
     write={input => write(settings.age, input)}
-    consent={consent}
+    consent={consent} hope={hope}
     report={reason => previewState !== undefined ? Promise.resolve(true) : reportMoment(settings.age, reason)} startEditing={!!previewState && previewState !== 'locked'}
     close={() => router.canGoBack() ? router.back() : router.replace('/nights')}
     plans={() => router.push('/paid')}

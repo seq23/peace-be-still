@@ -41,6 +41,9 @@ const view = (raw: Raw): Book => ({
   pages: raw.pages.filter(isPage).sort((a, b) => b.savedAt - a.savedAt),
 });
 
+/** At most `max` characters, never ending on half of an emoji. */
+export const cut = (text: string, max: number) => text.slice(0, max).replace(/[\uD800-\uDBFF]$/, '');
+
 export const newId = (now = Date.now()) => `${now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 export interface BookState { book: Book | null; ready: boolean; failed: boolean }
@@ -79,7 +82,7 @@ export function createBook(storage: BookStorage, now: () => number = Date.now) {
     load: () => next(read).then(() => undefined, () => undefined),
     /** Adds her wish, or changes its words. Empty words are not a wish. */
     keepWish(words: string) {
-      const text = words.trim().slice(0, WISH_MAX);
+      const text = cut(words.trim(), WISH_MAX);
       if (!text) return Promise.resolve(false);
       return change(raw => isWish(raw.wish)
         ? { ...raw, wish: { ...raw.wish, text } }
@@ -90,7 +93,7 @@ export function createBook(storage: BookStorage, now: () => number = Date.now) {
     letGo: () => change(raw => (raw.wish ? { ...raw, wish: null, past: [...(raw.past ?? []), raw.wish] } : raw)),
     /** Saves one page under its own id. Empty words never replace saved ones. */
     savePage(page: { id: string; prompt: number; text: string }) {
-      const text = page.text.slice(0, PAGE_MAX);
+      const text = cut(page.text, PAGE_MAX);
       if (!text.trim()) return Promise.resolve(true);
       return change(raw => {
         const at = raw.pages.findIndex(p => isPage(p) && p.id === page.id);
