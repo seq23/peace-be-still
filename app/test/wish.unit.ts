@@ -5,6 +5,9 @@ import { strict as assert } from 'node:assert';
 import { asksForWish } from '../src/wish/ask';
 import { PAGE_MAX, WISH_MAX, createBook, isWholeBook } from '../src/wish/book';
 import { safeFile } from '../src/ownNight/shelf';
+import { isBareStarter, withStarter } from '../src/wish/words';
+import en from '../src/i18n/en.json';
+import zh from '../src/i18n/zh-Hans.json';
 
 /** A phone's files: `full` throws on write (no space), `cut` writes half and dies, `dead` cannot be read. */
 function phone(first: Record<string, string> = {}) {
@@ -178,4 +181,22 @@ test('the wish is asked on a Mindset first run only, and never in the small hour
   assert.equal(asksForWish('mindset', true, at(5, 0)), true);
   assert.equal(asksForWish('mindset', false, at(22, 40)), false, 'changing journeys in Settings never asks');
   assert.equal(asksForWish('faith', true, at(22, 40)), false);
+});
+
+test('a starter swaps the opening words and keeps hers; a starter alone is not a line', () => {
+  const list = (words: object) => ['have', 'am', 'love', 'thanks', 'learning', 'allowed', 'ready'].map(k => (words as Record<string, string>)[`wish.now.${k}`]);
+  const starters = list(en);
+  assert.equal(withStarter('', 'I have…', starters), 'I have ');
+  assert.equal(withStarter('a blue door', 'I have…', starters), 'I have a blue door');
+  assert.equal(withStarter('I have a blue door', 'I am…', starters), 'I am a blue door');
+  // "I am" opens "I am allowed" only as a whole word.
+  assert.equal(withStarter('Iceland in June', 'I am…', starters), 'I am Iceland in June');
+  assert.equal(isBareStarter('', starters), true);
+  assert.equal(isBareStarter('I have ', starters), true);
+  assert.equal(isBareStarter('I have a blue door', starters), false);
+  // Chinese takes no space after the opening words.
+  const han = list(zh);
+  const first = han[0].replace(/…$/, '');
+  assert.equal(withStarter('蓝色的门', han[0], han), `${first}蓝色的门`);
+  assert.equal(isBareStarter(first, han), true);
 });
