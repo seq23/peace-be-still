@@ -61,7 +61,7 @@
   "facts_heading": "Before you begin your nightly practice",
   "facts": [
     {
-      "claim": "Peace Be Still is an iPhone app on the App Store that offers the King James Bible and whispered Psalms for a nightly practice.",
+      "claim": "Peace Be Still is an app for iPhone and Android that offers the King James Bible and whispered Psalms for a nightly practice.",
       "source_url": "https://peacebestillapp.com/",
       "source_name": "Peace Be Still",
       "verified": true,
@@ -75,7 +75,7 @@
       "checked_status": 200
     },
     {
-      "claim": "The app is not currently available on Google Play or Android devices.",
+      "claim": "The app is available on Google Play for Android devices.",
       "source_url": "https://peacebestillapp.com/about",
       "source_name": "About Peace Be Still",
       "verified": true,

@@ -35,13 +35,13 @@
     {
       "heading": "Cómo leer la Biblia con una aplicación en el teléfono",
       "paragraphs": [
-        "Llevar las Escrituras en el dispositivo móvil permite tener un momento de devoción en cualquier lugar. La aplicación Peace Be Still es una herramienta para el iPhone que se abre con una pregunta sencilla al terminar el día: ¿Qué necesitas tonight? A partir de ahí, muestra dos puertas principales llamadas God's Word y Mindset.",
+        "Llevar las Escrituras en el dispositivo móvil permite tener un momento de devoción en cualquier lugar. La aplicación Peace Be Still es una herramienta para iPhone y Android que se abre con una pregunta sencilla al terminar el día: ¿Qué necesitas esta noche? A partir de ahí, muestra dos puertas principales llamadas God's Word y Mindset.",
         "La puerta de God's Word incluye la Biblia entera en inglés para leer, la mayoría de los capítulos leídos en voz alta, un chat bíblico, una historia diaria de las Escrituras y salmos susurrados para el descanso. El chat bíblico funciona con inteligencia artificial, se identifica claramente como tal y cita los versículos palabra por palabra desde el texto guardado.",
         "Para quienes usan la versión gratuita, se ofrece acceso permanente sin costo a todo el texto bíblico, la mayoría de los capítulos leídos en audio, la historia del día, una consulta diaria al chat de hasta cinco mensajes, el primer salmo susurrado y luego uno por semana, además de la declaración matutina. Es una manera práctica de mantener el hábito diario.",
         "Cuando se desea una experiencia completa sin límites, existe un plan de pago que cuesta 7.99 dólares al mes o 39.99 dólares al año. No incluye pruebas gratuitas ni planes semanales, y carece por completo de anuncios publicitarios. La cancelación se realiza fácilmente desde un enlace en la pantalla correspondiente."
       ],
       "bullets": [
-        "Disponible actualmente en la App Store para dispositivos iPhone.",
+        "Disponible actualmente en la App Store y en Google Play, para iPhone y Android.",
         "Plan gratuito permanente con funciones esenciales de lectura y audio.",
         "Suscripción mensual o anual opcional, sin contratos ocultos."
       ]
@@ -64,7 +64,7 @@
     },
     {
       "q": "En qué dispositivos se puede instalar Peace Be Still",
-      "a": "Peace Be Still es una aplicación creada específicamente para teléfonos iPhone y se puede descargar fácilmente desde la App Store oficial. Los usuarios solamente deben buscar el nombre de la herramienta en la tienda digital de su dispositivo para iniciar la instalación y comenzar a disfrutar de su contenido."
+      "a": "Peace Be Still es una aplicación para iPhone y Android que se puede descargar fácilmente desde la App Store o desde Google Play. Los usuarios solamente deben buscar el nombre de la herramienta en la tienda digital de su dispositivo para iniciar la instalación y comenzar a disfrutar de su contenido."
     },
     {
       "q": "Cuáles son las opciones de pago en la aplicación",
@@ -78,7 +78,7 @@
   "facts_heading": "Lo que necesitas saber antes de elegir tu espacio de lectura",
   "facts": [
     {
-      "claim": "Peace Be Still es una aplicación para iPhone creada por Spry Labs que se encuentra disponible en la App Store.",
+      "claim": "Peace Be Still es una aplicación para iPhone y Android creada por Spry Labs que se encuentra disponible en la App Store y en Google Play.",
       "source_url": "https://peacebestillapp.com/",
       "source_name": "Peace Be Still",
       "verified": true,

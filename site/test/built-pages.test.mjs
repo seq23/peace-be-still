@@ -3,7 +3,7 @@
 // while every check passed on the stale pages. This builds into a copy (PBS_SITE_OUT) and compares it file by file.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
@@ -30,5 +30,22 @@ test("site/public is exactly what the builders make from today's source (rebuild
     for (const s of ["build-seed-pages.mjs", "build-sitemap.mjs"]) execFileSync(process.execPath, [join(scripts, s)], { env: { ...process.env, PBS_SITE_OUT: out + "/" }, stdio: "pipe" });
     assert.ok(files(out).length >= 200, `only ${files(out).length} files built`);
     assert.deepEqual(stalePages(out, pub), [], "run node site/scripts/build-seed-pages.mjs && node site/scripts/build-sitemap.mjs, then commit site/public");
+  } finally { rmSync(out, { recursive: true, force: true }); }
+});
+
+test("a search-engine page in Spanish is marked Spanish and gets the Spanish store badges after an engine re-render", () => {
+  const out = mkdtempSync(join(tmpdir(), "pbs-lang-"));
+  try {
+    cpSync(pub, out, { recursive: true });
+    const file = join(out, "questions/salmo-4-vers-culo-8/index.html");
+    // What the engine writes: lang="en" and no store block.
+    const fresh = readFileSync(file, "utf8").replace('<html lang="es">', '<html lang="en">').replace(/\n<!-- cta:start -->[\s\S]*?<!-- cta:end -->/, "");
+    assert.ok(fresh.includes('<html lang="en">') && !fresh.includes("cta:start"), "the page was not reset to the engine's shape");
+    writeFileSync(file, fresh);
+    execFileSync(process.execPath, [join(scripts, "apply-cta.mjs")], { env: { ...process.env, PBS_SITE_OUT: out + "/" }, stdio: "pipe" });
+    const built = readFileSync(file, "utf8");
+    assert.match(built, /<html lang="es">/);
+    assert.match(built, /google-play-es\.png/);
+    assert.doesNotMatch(built, /google-play-en\.png/);
   } finally { rmSync(out, { recursive: true, force: true }); }
 });
