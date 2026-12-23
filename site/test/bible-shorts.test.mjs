@@ -2,7 +2,7 @@
 // llms.txt / llms-full.txt entries, exact trademark disclaimer, and no-revenue-estimates rule.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const PUB = new URL("../public/", import.meta.url).pathname;
@@ -93,4 +93,13 @@ test("no revenue estimates, paid-ads mentions, or cinematic-drama claims on any 
     const html = readPage(path);
     assert.doesNotMatch(html, forbidden, `${path} contains forbidden copy`);
   }
+});
+
+// Five Hush Harbor shorts have picture faults (Jonah, David, the prodigal son, Ruth, the hem). Their files
+// stay; no page, sitemap or llms file plays one until it is repaired. Take a number out here when it is.
+test("no page plays one of the five faulty Hush Harbor shorts", () => {
+  const read = readdirSync(PUB, { recursive: true }).filter((f) => /\.(html|xml|txt|json)$/.test(f));
+  assert.ok(read.length > 100, `only ${read.length} files read`);
+  const played = read.filter((f) => /hh-core-0(04|05|07|08|10)-[a-z-]+\.mp4/.test(readFileSync(join(PUB, f), "utf8")));
+  assert.deepEqual(played, []);
 });

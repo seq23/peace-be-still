@@ -7,7 +7,7 @@
 // (sourceOf): the only ct values the Worker's /api/go/ redirect passes on to a store listing.
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { claimHtml, claimKind, storeCtaHtml, storeHeroHtml, langOf, sourceOf, storeConfig } from "../content/parts.mjs";
+import { claimHtml, claimKind, signupHtml, storeCtaHtml, storeHeroHtml, langOf, sourceOf, storeConfig } from "../content/parts.mjs";
 
 export const storefrontOf = (html) => String(html).match(/<meta name="pbs:storefront" content="([a-z-]+)"/)?.[1] || "";
 export const doorOf = (html) => String(html).match(/<meta name="pbs:door" content="(\w+)"/)?.[1] || "neutral";
@@ -29,7 +29,8 @@ export function applyCta() {
       // A country page (site/content/countries.mjs) names its storefront, so its badges open that country's store.
       const rel = p.slice(pub.length), door = doorOf(s), sf = storefrontOf(s);
       const out = s.replace(/<!-- claim:start -->[\s\S]*?<!-- claim:end -->/g, `<!-- claim:start -->${claimHtml(langOf(s), claimKind(rel, door))}<!-- claim:end -->`).replace(/<!-- cta:start -->[\s\S]*?<!-- cta:end -->/g, storeCtaHtml(langOf(s), storeConfig(), sourceOf(rel), rel, door, sf))
-        .replace(/<!-- hero-cta:start -->[\s\S]*?<!-- hero-cta:end -->/g, storeHeroHtml(langOf(s), storeConfig(), sourceOf(rel), rel, door, sf));
+        .replace(/<!-- hero-cta:start -->[\s\S]*?<!-- hero-cta:end -->/g, storeHeroHtml(langOf(s), storeConfig(), sourceOf(rel), rel, door, sf))
+        .replace(/<!-- signup:start (\w+) -->[\s\S]*?<!-- signup:end -->/g, (_, kind) => signupHtml(kind, langOf(s), storeConfig(), sourceOf(rel), rel, door));
       if (out !== s) writeFileSync(p, out);
       campaigns.add(sourceOf(rel));
       n++;

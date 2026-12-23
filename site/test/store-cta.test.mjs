@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { appStoreHref, claimHtml, claimKind, facts, fillStores, storeCtaHtml, storeConfig, storeHeroHtml, storeWords, langOf, sourceOf } from "../content/parts.mjs";
+import { appStoreHref, claimHtml, claimKind, facts, fillStores, storeCtaHtml, storeConfig, storeHeroHtml, storeWords, langOf, sourceOf, signupHtml } from "../content/parts.mjs";
 import { homeHtml } from "../content/home.mjs";
 import { check, launchFindings } from "../scripts/check-site.mjs";
 import { doorOf, storefrontOf } from "../scripts/apply-cta.mjs";
@@ -76,7 +76,8 @@ test("every built page carries the CTA only from the component, up to date with 
     const blocks = s.match(/<!-- cta:start -->[\s\S]*?<!-- cta:end -->/g) || [];
     for (const b of blocks) assert.equal(b, storeCtaHtml(lang, store, sourceOf(p.slice(pub.length)), p.slice(pub.length), doorOf(s), storefrontOf(s)), `${p}: stale or hand-edited CTA (run node site/scripts/apply-cta.mjs)`);
     for (const b of s.match(/<!-- hero-cta:start -->[\s\S]*?<!-- hero-cta:end -->/g) || []) assert.equal(b, storeHeroHtml(lang, store, sourceOf(p.slice(pub.length)), p.slice(pub.length), doorOf(s), storefrontOf(s)), `${p}: stale or hand-edited hero store line`);
-    const outside = s.replace(/<!-- (cta|hero-cta):start -->[\s\S]*?<!-- \1:end -->/g, "");
+    for (const [b, kind] of s.matchAll(/<!-- signup:start (\w+) -->[\s\S]*?<!-- signup:end -->/g)) assert.equal(b, signupHtml(kind, lang, store, sourceOf(p.slice(pub.length)), p.slice(pub.length), doorOf(s)), `${p}: stale or hand-edited sign-up block`);
+    const outside = s.replace(/<!-- (cta|hero-cta|signup):start(?: \w+)? -->[\s\S]*?<!-- \1:end -->/g, "");
     assert.doesNotMatch(outside, /store-badge|store-soon|\/brand\/stores\/|id="waitlist"|#waitlist|action="\/api\/waitlist"/, `${p}: a CTA or waitlist outside the component`);
     if (blocks.length) withCta++;
   }

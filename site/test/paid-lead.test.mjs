@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { facts } from "../content/parts.mjs";
+import { facts, privacyClaim } from "../content/parts.mjs";
 
 const PUB = new URL("../public/", import.meta.url).pathname;
 const CLAIM = /unlimited[^.<"]{0,40}private|(?:chat (?:bíblico )?)?ilimitado[^.<"]{0,40}privad/gi;
@@ -30,22 +30,25 @@ test("no page in site/public states unlimited private chat without 'With a paid 
 });
 
 // Her ruling 24 Nov 2026: "unlimited is what we are selling like the competitors", and the 50 a day is the small
-// print. So wherever a page sells unlimited chat, the small print (from PAID_CHAT_MESSAGES) follows it.
+// print. So wherever a page sells unlimited chat, the training promise and the small print (from PAID_CHAT_MESSAGES) follow it.
 const UNLIMITED = /\bunlimited (?:Bible )?chat\b|\bchat (?:bíblico )?ilimitado\b/gi;
 export function unsmall(text, paid) {
   const small = [`Private for your first ${paid} messages each day`, `Privado en los primeros ${paid} mensajes de cada día`];
-  return [...text.matchAll(UNLIMITED)].filter((m) => !small.some((s) => text.slice(m.index, m.index + 700).includes(s)))
+  const promise = [privacyClaim("en").promise, privacyClaim("es").promise];
+  const has = (near, list) => list.some((s) => near.includes(s));
+  return [...text.matchAll(UNLIMITED)].filter((m) => { const near = text.slice(m.index, m.index + 700); return !has(near, small) || !has(near, promise); })
     .map((m) => text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40));
 }
 
 test("the small-print check catches an unlimited claim with no small print, and passes one with it", () => {
   const paid = facts().paid;
   assert.equal(unsmall("<b>With a paid plan: unlimited Bible chat.</b> Your private chats are never used to train AI.", paid).length, 1);
-  assert.equal(unsmall(`<b>With a paid plan: unlimited Bible chat.</b> <small>Private for your first ${paid} messages each day; after that</small>`, paid).length, 0);
+  assert.equal(unsmall(`<b>With a paid plan: unlimited Bible chat.</b> <small>Your private chats are never used to train AI. Private for your first ${paid} messages each day; after that</small>`, paid).length, 0);
+  assert.equal(unsmall(`Unlimited Bible chat. Private for your first ${paid} messages each day`, paid).length, 1);
   assert.equal(unsmall(`Chat bíblico ilimitado. Privado en los primeros ${paid + 1} mensajes de cada día`, paid).length, 1);
 });
 
-test("every page in site/public that sells unlimited chat carries the small print right after it", () => {
+test("every page in site/public that sells unlimited chat carries the promise and the small print right after it", () => {
   const pages = [];
   (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.html$/.test(f)) pages.push(p); } })(PUB);
   const paid = facts().paid;
