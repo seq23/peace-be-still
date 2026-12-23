@@ -2,9 +2,16 @@
 // finishes all end in ChatError('timeout'), and nothing is sent after the app has given up.
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { CHAT_WAIT_MS, ChatError, sendChat } from '../src/chat/api';
+import Module from 'node:module';
 import type { Settings } from '../src/model';
+
+// Plain node cannot read react-native (api.ts reaches it through the device check): stand-ins, before api.ts loads.
+const native: Record<string, unknown> = { 'react-native': { Platform: { OS: 'android' } }, 'expo-modules-core': { requireOptionalNativeModule: () => null } };
+const loader = Module as unknown as { _load: (name: string, ...rest: unknown[]) => unknown };
+const load = loader._load;
+loader._load = function (this: unknown, name: string, ...rest: unknown[]) { return name in native ? native[name] : load.call(this, name, ...rest); };
+const AsyncStorage = (require('@react-native-async-storage/async-storage') as typeof import('@react-native-async-storage/async-storage')).default;
+const { CHAT_WAIT_MS, ChatError, sendChat } = require('../src/chat/api') as typeof import('../src/chat/api');
 
 const settings = { door: 'faith', age: 'adult', ageSetAt: 0, voice: 'church', language: 'en', journey: 'hush-harbor' } as Settings;
 const store = new Map<string, string>();
