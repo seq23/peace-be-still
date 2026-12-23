@@ -4054,8 +4054,9 @@ function fakeAudio() {
     granted: true, modes: [] as unknown[], played, mic, listeners, players,
     recorder: {
       get uri() { return mic.uri; },
-      prepareToRecordAsync: async () => undefined,
-      record: () => { mic.on = true; mic.ms = 4000; mic.uri = 'file:///cache/rec.m4a'; phoneFiles().set(mic.uri, 'TEST audio'); },
+      // As expo-audio does it: the file and its address exist once the recorder is prepared.
+      prepareToRecordAsync: async () => { mic.uri = 'file:///cache/rec.m4a'; phoneFiles().set(mic.uri, 'TEST audio'); },
+      record: () => { mic.on = true; mic.ms = 4000; },
       stop: async () => { mic.on = false; mic.ms = 0; mic.stops += 1; },
       getStatus: () => ({ isRecording: mic.on, durationMillis: mic.ms }),
     },
@@ -4146,12 +4147,81 @@ test('a saved list that cannot be read is said, never shown as none, and no reco
   assert.ok(strings(tree).includes(en['ownNight.readFailed']), strings(tree));
   assert.ok(!strings(tree).includes(en['ownNight.none']), strings(tree));
   assert.ok(phoneFiles().has(DOCS + 'n1-1700.m4a'));
-  await press(tree, en['ownNight.new']);
+  assert.ok(!button(tree, en['ownNight.new']) && !host(tree, 'Pressable').some(n => textOf(n).includes(en['ownNight.new'])), 'no new night until it is cleared');
+  const { savedNights } = require('../src/ownNight/adapters') as typeof import('../src/ownNight/adapters');
+  assert.deepEqual(await savedNights.save({ ...mine, lang: 'en', voice: 'mine' }), { ok: false, reason: 'failed' });
+  assert.equal(phoneFiles().get(NIGHTS_FILE), '{half', 'nothing is written over the unread list');
+  await finishUp(tree);
+});
+
+for (const paid of [true, false]) {
+  test(`a list that stays unreadable can be deleted, only when she confirms, and the recorder works again (${paid ? 'with a plan' : 'plan ended'})`, async () => {
+    clearNights();
+    fakeAudio();
+    setNights('{half');
+    putFile('n1-1700.m4a');
+    asSubscriber(paid);
+    const tree = await mount('ownNight', mindsetAdult);
+    await tick();
+    const has = (key: keyof typeof en) => host(tree, 'Pressable').some(n => textOf(n).includes(en[key]));
+    await press(tree, en['ownNight.deleteAll']);
+    assert.ok(strings(tree).includes(en['ownNight.deleteAllConfirm']), strings(tree));
+    assert.equal(phoneFiles().get(NIGHTS_FILE), '{half');
+    assert.ok(phoneFiles().has(DOCS + 'n1-1700.m4a'), 'asking deletes nothing');
+    await press(tree, en['ownNight.deleteAllNo']);
+    assert.ok(phoneFiles().has(DOCS + 'n1-1700.m4a'), 'Keep them keeps them');
+    assert.ok(!has('ownNight.deleteAllYes'));
+    (globalThis as any).__pbsNoDelete = true;
+    try {
+      await press(tree, en['ownNight.deleteAll']);
+      await press(tree, en['ownNight.deleteAllYes']);
+    } finally { (globalThis as any).__pbsNoDelete = false; }
+    assert.ok(strings(tree).includes(en['ownNight.deleteAllFailed']) && strings(tree).includes(en['ownNight.readFailed']), strings(tree));
+    await press(tree, en['ownNight.deleteAllYes']);
+    assert.ok(!phoneFiles().has(DOCS + 'n1-1700.m4a') && !phoneFiles().has(NIGHTS_FILE), 'recordings and list are gone');
+    assert.ok(!strings(tree).includes(en['ownNight.readFailed']), strings(tree));
+    assert.equal(has('ownNight.new'), paid);
+    const { savedNights } = require('../src/ownNight/adapters') as typeof import('../src/ownNight/adapters');
+    assert.equal((await savedNights.save({ ...mine, lang: 'en', voice: 'mine' })).ok, true);
+    assert.equal(ownNightsSaved().length, 1);
+    await finishUp(tree);
+  });
+}
+
+test('while the microphone is on the night cannot be saved, and the screen says leaving drops the recording', async () => {
+  clearNights();
+  fakeAudio();
+  asSubscriber(true);
+  const tree = await asPaid(() => mount('ownNight', mindsetAdult));
+  await press(tree, 'Write a new night');
   await press(tree, 'Write it myself');
   await typeInto(tree, 'Your moment', sceneText);
+  await press(tree, 'My voice');
+  const save = () => host(tree, 'Pressable').find(n => textOf(n).includes('Save this night'))!;
+  await press(tree, en['ownNight.record']);
+  await tick();
+  assert.equal(save().props.disabled, true);
+  assert.ok(strings(tree).includes(en['ownNight.leaveDrops']), strings(tree));
+  await press(tree, en['ownNight.stop']);
+  await tick();
+  assert.notEqual(save().props.disabled, true);
   await press(tree, 'Save this night');
-  assert.match(strings(tree), /That night couldn't be saved/);
-  assert.equal(phoneFiles().get(NIGHTS_FILE), '{half', 'nothing is written over the unread list');
+  // The full path is what is stored, so 1.0.3 could still play it; the screen reads it by name.
+  assert.match(String(ownNightsSaved()[0].recording), /^file:\/\/\/doc\/own-nights\/[^/]+\.m4a$/);
+  assert.ok(phoneFiles().has(String(ownNightsSaved()[0].recording)));
+  await finishUp(tree);
+});
+
+test('a recorder that reports no length after a real recording is timed by the clock and kept', async () => {
+  clearNights();
+  const audio = fakeAudio();
+  const { tree, kept } = await recorderOn();
+  await tick(700);
+  audio.mic.ms = 0;
+  await press(tree, en['ownNight.stop']);
+  await tick();
+  assert.equal(kept.length, 1, strings(tree));
+  assert.equal(kept[0][1], 1);
   await finishUp(tree);
 });
 
@@ -4194,6 +4264,7 @@ test('a call stops the recorder: the screen stops saying Recording, keeps what w
   await tick(700);
   assert.ok(!strings(tree).includes(en['ownNight.recording']), strings(tree));
   assert.ok(strings(tree).includes(en['ownNight.recordingStopped']), strings(tree));
+  assert.match(en['ownNight.recordingStopped'], /then save it/);
   assert.equal(kept.length, 1);
   assert.equal(kept[0][1], 4);
   assert.ok(phoneFiles().has(DOCS + kept[0][0]), 'kept in the own-nights folder');
@@ -4217,10 +4288,15 @@ test('an empty recording is not kept and says it failed; the one already there s
   clearNights();
   const audio = fakeAudio();
   putFile('n1-1700.m4a');
+  const now = Date.now;
+  Date.now = () => 1_000_000; // stopped the instant it started
   const { tree, kept } = await recorderOn('n1-1700.m4a');
   audio.mic.ms = 0;
-  await press(tree, en['ownNight.stop']);
-  await tick();
+  try {
+    await press(tree, en['ownNight.stop']);
+    await tick();
+  } finally { Date.now = now; }
+  assert.ok(!phoneFiles().has('file:///cache/rec.m4a'), 'the unkept audio is not left in the cache');
   assert.ok(strings(tree).includes(en['ownNight.recordFailed']), strings(tree));
   assert.deepEqual(kept, []);
   assert.ok(phoneFiles().has(DOCS + 'n1-1700.m4a'));
@@ -4231,7 +4307,11 @@ test('leaving the screen while recording lets the microphone go', async () => {
   clearNights();
   const audio = fakeAudio();
   const { tree, kept } = await recorderOn();
-  await finishUp(tree);
+  await act(async () => tree.unmount());
+  await tick();
+  assert.ok(!phoneFiles().has('file:///cache/rec.m4a'), 'the dropped audio is not left in the cache');
+  clearNights();
+  (globalThis as any).__pbsAudio = undefined;
   assert.equal(audio.mic.stops, 1);
   assert.equal(audio.mic.on, false);
   assert.deepEqual(kept, []);

@@ -6,6 +6,8 @@
 import { SAVED_NIGHTS_KEY, type NightStorage } from './saved';
 
 export const NIGHTS_FILE = 'nights.json';
+/** A new list is written here first and then moved into place, so a write that fails never touches the good one. */
+export const NIGHTS_NEXT = 'nights.json.tmp';
 
 export interface ShelfFiles {
   /** Creates the folder if it is not there. */
@@ -14,7 +16,14 @@ export interface ShelfFiles {
   excludeFolder(): boolean;
   read(name: string): string | null;
   write(name: string, text: string): void;
+  /** Moves a file over another. The iPhone removes the target first, so for a moment only `from` exists. */
+  move(from: string, to: string): void;
 }
+
+const isList = (text: string | null) => {
+  if (text === null) return false;
+  try { return Array.isArray(JSON.parse(text)); } catch { return false; }
+};
 
 export function createShelf(files: ShelfFiles) {
   /** The folder, created and marked out of backups on every use (the mark is read back each time, so a folder made
@@ -24,9 +33,35 @@ export function createShelf(files: ShelfFiles) {
     if (!files.excludeFolder()) throw new Error('BACKUP_EXCLUDE_FAILED');
   };
   const only = (key: string) => { if (key !== SAVED_NIGHTS_KEY) throw new Error(`NOT_A_NIGHTS_KEY: ${key}`); };
+  /** nights.json; or, when it is gone or unreadable, the finished copy beside it. */
+  const current = (): { text: string | null; spare: boolean } => {
+    let text: string | null = null;
+    let failed: { error: unknown } | null = null;
+    try { text = files.read(NIGHTS_FILE); } catch (error) { failed = { error }; }
+    if (!isList(text)) {
+      let next: string | null = null;
+      try { next = files.read(NIGHTS_NEXT); } catch { /* a copy cut off mid-write is no copy */ }
+      if (isList(next)) return { text: next, spare: true };
+    }
+    if (failed) throw failed.error;
+    return { text, spare: false };
+  };
   const storage: NightStorage = {
-    async getItem(key) { only(key); ready(); return files.read(NIGHTS_FILE); },
-    async setItem(key, value) { only(key); ready(); files.write(NIGHTS_FILE, value); },
+    async getItem(key) {
+      only(key);
+      // Reading writes nothing, so a mark that fails never makes a good list look damaged (and offered for deletion).
+      try { ready(); } catch { /* the next write still refuses */ }
+      return current().text;
+    },
+    async setItem(key, value) {
+      only(key); ready();
+      // When the copy is the only good list, it goes into place before the copy is written again.
+      let spare = false;
+      try { spare = current().spare; } catch { /* neither can be read: there is nothing to keep */ }
+      if (spare) files.move(NIGHTS_NEXT, NIGHTS_FILE);
+      files.write(NIGHTS_NEXT, value);
+      files.move(NIGHTS_NEXT, NIGHTS_FILE);
+    },
   };
   return { ready, storage };
 }

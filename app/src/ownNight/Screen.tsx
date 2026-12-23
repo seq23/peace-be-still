@@ -57,6 +57,11 @@ export function OwnNightScreen({ paid, lang, saved, write, report, consent, clos
     return () => { live = false; };
   }, [saved]);
 
+  async function clearAll() {
+    setDeleteFailed(false);
+    const result = await saved.clear();
+    if (result.ok) { setNights(result.nights); setUnread(false); setConfirming(null); } else setDeleteFailed(true);
+  }
   async function remove(id: string) {
     setDeleteFailed(false);
     const result = await saved.remove(id);
@@ -96,7 +101,19 @@ export function OwnNightScreen({ paid, lang, saved, write, report, consent, clos
     })}
     {deleteFailed && <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body }}>{t('ownNight.deleteFailed')}</Text>}
   </View>;
-  const unreadNote = unread && <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body }}>{t('ownNight.readFailed')}</Text>;
+  const warning = (text: string) => <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body }}>{text}</Text>;
+  // A list that stays unreadable has one way out, and only on her confirmed word.
+  const unreadNote = unread && <View style={{ gap: 6 }}>
+    {warning(t('ownNight.readFailed'))}
+    {confirming === 'all' ? <View style={{ gap: 4 }}>
+      <Body muted={false}>{t('ownNight.deleteAllConfirm')}</Body>
+      <View style={[styles.row, { flexWrap: 'wrap' }]}>
+        <TextLink onPress={() => void clearAll()}>{t('ownNight.deleteAllYes')}</TextLink>
+        <TextLink onPress={() => setConfirming(null)}>{t('ownNight.deleteAllNo')}</TextLink>
+      </View>
+    </View> : <TextLink onPress={() => { setDeleteFailed(false); setConfirming('all'); }}>{t('ownNight.deleteAll')}</TextLink>}
+    {deleteFailed && warning(t('ownNight.deleteAllFailed'))}
+  </View>;
 
   // Without a plan: what it is and the price screen; nights already on this phone can still be played back once
   // and deleted. Playing a night, writing and recording stay paid.
@@ -117,7 +134,7 @@ export function OwnNightScreen({ paid, lang, saved, write, report, consent, clos
     {unreadNote}
     {list}
     {full ? <Body muted={false}>{t('ownNight.full', { max: SAVED_NIGHTS_MAX })}</Body>
-      : (nights || unread) && <PillButton onPress={() => setDraft(blank(lang))}>{t('ownNight.new')}</PillButton>}
+      : nights && <PillButton onPress={() => setDraft(blank(lang))}>{t('ownNight.new')}</PillButton>}
   </Screen>;
 }
 
@@ -137,6 +154,7 @@ function Editor({ draft: start, write, report, consent, saved, count, done }: { 
   const t = useT('journey');
   const c = usePalette();
   const [d, setD] = useState<Draft>(start);
+  const [recordingNow, setRecordingNow] = useState(false);
   const [step, setStep] = useState<'ask' | 'scene'>(start.isNew ? 'ask' : 'scene');
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -246,7 +264,7 @@ function Editor({ draft: start, write, report, consent, saved, count, done }: { 
     <Choices<'en' | 'es'> label={t('ownNight.language')} value={d.lang} onChange={lang => set({ lang })}
       options={[{ value: 'en', text: t('ownNight.language.en') }, { value: 'es', text: t('ownNight.language.es') }]} />
     {step === 'scene' && d.voice === 'mine' && recordingAllowed &&
-      <Recorder nightId={d.id} lang={d.lang} recording={d.recording}
+      <Recorder onBusy={setRecordingNow} nightId={d.id} lang={d.lang} recording={d.recording}
         onRecorded={(uri, seconds) => { if (unsaved.current && unsaved.current !== start.recording && unsaved.current !== uri) void saved.discard(unsaved.current); unsaved.current = uri; set({ recording: uri, recordingSeconds: seconds }); setNotice(null); }} />}
     {step === 'ask' && <Body size={14}>{t('ownNight.privacy')}</Body>}
     {refused ? alert(refused) : null}
@@ -254,7 +272,7 @@ function Editor({ draft: start, write, report, consent, saved, count, done }: { 
     {step === 'ask'
       ? <>{sending ? <Body>{t('ownNight.writing')}</Body> : <PillButton disabled={!d.wish.trim()} onPress={() => void ask()}>{t('ownNight.write')}</PillButton>}
           {!sending && <TextLink onPress={() => { setNotice(null); setStep('scene'); }}>{t('ownNight.myself')}</TextLink>}</>
-      : <PillButton disabled={!d.scene.trim()} onPress={() => void save()}>{t('ownNight.save')}</PillButton>}
+      : <PillButton disabled={!d.scene.trim() || recordingNow} onPress={() => void save()}>{t('ownNight.save')}</PillButton>}
   </Screen>;
 }
 

@@ -10,7 +10,7 @@ import { prepareAudioSession } from '../player/adapters';
 import { isOwnNightPreview } from './api';
 import { RECORDING_MAX_SECONDS } from './limits';
 import type { BedOutput, VoiceOutput } from './night';
-import { createSavedNights, recordingRef, type RemoveFile } from './saved';
+import { createSavedNights, recordingRef, type RemoveFile, SAVED_NIGHTS_KEY } from './saved';
 import { createShelf } from './shelf';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -126,12 +126,13 @@ const shelf = createShelf({
   },
   read(name) { const file = new File(folder(), name); return file.exists ? file.textSync() : null; },
   write(name, text) { new File(folder(), name).writeSync(text); },
+  move(from, to) { new File(folder(), from).moveSync(new File(folder(), to), { overwrite: true }); },
 });
 /** Recordings made since the app opened: one still in the editor is on no row yet, and is never swept. */
 const madeNow = new Set<string>();
 /**
  * Moves a finished recording from the recorder's cache into the app's own-nights folder, named for its night,
- * and returns that name. The name is all that is saved: the folder's full path changes with app updates.
+ * and returns that name. A night is found by this name alone: the folder's full path changes with app updates.
  */
 export function keepRecording(from: string, nightId: string): string {
   shelf.ready();
@@ -141,6 +142,14 @@ export function keepRecording(from: string, nightId: string): string {
   if (!target.exists) throw new Error('RECORDING_NOT_KEPT');
   madeNow.add(name);
   return name;
+}
+
+/** The recorder's own file in the cache, when its audio is not being kept. */
+export function dropCapture(uri: string | null): void {
+  try {
+    const file = uri ? new File(uri) : null;
+    if (file?.exists) file.delete();
+  } catch { /* the phone clears its cache by itself */ }
 }
 
 /** The preview's TEST recording is a web address: nothing on the phone. */
@@ -178,4 +187,12 @@ const nightStorage = () => (Platform.OS === 'web' ? AsyncStorage : shelf.storage
 export const savedNights = createSavedNights({
   getItem: key => nightStorage().getItem(key),
   setItem: (key, value) => nightStorage().setItem(key, value),
-}, removeRecording, listRecordings);
+}, removeRecording, listRecordings, {
+  fullPath: ref => (ref.includes('/') || !ref.endsWith('.m4a') ? ref : new File(folder(), ref).uri),
+  async removeAll() {
+    if (Platform.OS === 'web') return AsyncStorage.removeItem(SAVED_NIGHTS_KEY);
+    const dir = folder();
+    if (dir.exists) dir.delete();
+    madeNow.clear();
+  },
+});

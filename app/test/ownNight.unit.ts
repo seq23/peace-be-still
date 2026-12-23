@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { canUse } from '../src/gates';
 import { OWN_NIGHT_MINUTES, RECORDING_MAX_SECONDS, SAVED_NIGHTS_MAX, SCENE_MESSAGE_COST } from '../src/ownNight/limits';
 import { BED_FADE_S, BED_VOLUME, BED_WAIT_TICKS, GAP_END_S, GAP_START_S, LEAD_IN_S, VOICE_END, VOICE_FAILS_MAX, VOICE_START, bedVolumeAt, createNight, spokenSeconds, voiceVolumeAt } from '../src/ownNight/night';
-import { createSavedNights, parseNights, SAVED_NIGHTS_KEY, type SavedNight } from '../src/ownNight/saved';
+import { createSavedNights, parseNights, SAVED_NIGHTS_KEY, type SavedNight, type Phone } from '../src/ownNight/saved';
 
 function fakeNight(sayS = 10, failing = false) {
   let clock = 1_000_000;
@@ -207,12 +207,13 @@ test('own nights are kept out of backups before anything is written, and nothing
     excludeFolder: () => { log.push(`exclude:${marks}`); return marks; },
     read: (name: string) => disk.get(name) ?? null,
     write: (name: string, text: string) => { log.push(`write:${name}`); disk.set(name, text); },
+    move: (from: string, to: string) => { disk.set(to, disk.get(from)!); disk.delete(from); },
   });
   const ok = createShelf(files(true));
   const shelf = createSavedNights(ok.storage, async () => undefined);
   assert.equal((await shelf.save(night(1))).ok, true);
   assert.deepEqual(log.slice(0, 2), ['folder', 'exclude:true'], 'the folder is marked before the first write');
-  assert.ok(log.indexOf('exclude:true') < log.indexOf(`write:${NIGHTS_FILE}`));
+  assert.ok(log.indexOf('exclude:true') < log.findIndex(l => l.startsWith('write:')));
   assert.equal(parseNights(disk.get(NIGHTS_FILE) ?? null).length, 1, 'the night is in the folder file, not elsewhere');
   // The mark cannot be set or read back: no write, the save says it failed, and a recording is not moved in.
   log.length = 0; disk.clear();
@@ -220,6 +221,8 @@ test('own nights are kept out of backups before anything is written, and nothing
   assert.deepEqual(await createSavedNights(refused.storage, async () => undefined).save(night(2)), { ok: false, reason: 'failed' });
   assert.ok(!log.some(l => l.startsWith('write:')), `wrote while not out of backups: ${log.join(', ')}`);
   assert.throws(() => refused.ready(), /BACKUP_EXCLUDE_FAILED/);
+  disk.set(NIGHTS_FILE, JSON.stringify([night(1)]));
+  assert.equal((await createSavedNights(refused.storage, async () => undefined).list())?.length, 1, 'a failed mark is not a damaged list');
   await assert.rejects(ok.storage.setItem('peace-be-still-settings', '{}'), /NOT_A_NIGHTS_KEY/);
 });
 
@@ -343,27 +346,99 @@ test('a night whose end passed while the phone slept is over, even if the bed wa
 });
 
 const OLD_PATH = 'file:///var/mobile/Containers/Data/Application/OLD-CONTAINER/Documents/own-nights/n1-1700.m4a';
-function rows(raw: string | null, names: string[] = [], failRead = false) {
+function rows(raw: string | null, names: string[] = [], failRead = false, phone: Phone = {}) {
   const data = new Map<string, string>(raw === null ? [] : [[SAVED_NIGHTS_KEY, raw]]);
   const removed: string[] = [];
   const s = createSavedNights({ getItem: async k => { if (failRead) throw new Error('disk'); return data.get(k) ?? null; }, setItem: async (k, v) => { data.set(k, v); } },
-    async ref => { removed.push(ref); }, () => names);
+    async ref => { removed.push(ref); }, () => names, phone);
   return { s, data, removed, stored: () => data.get(SAVED_NIGHTS_KEY) };
 }
 
 test('a recording saved with its full path reads as its file name, every time, with nothing rewritten or deleted', async () => {
   const raw = JSON.stringify([night(1, { voice: 'mine', recording: OLD_PATH, recordingSeconds: 30 })]);
-  const f = rows(raw);
+  const today = 'file:///var/mobile/Containers/Data/Application/NEW-CONTAINER/Documents/own-nights/';
+  const f = rows(raw, [], false, { fullPath: ref => today + ref });
   assert.equal((await f.s.list())![0].recording, 'n1-1700.m4a');
   assert.equal((await f.s.list())![0].recording, 'n1-1700.m4a');
   assert.equal(f.stored(), raw, 'reading writes nothing');
   assert.deepEqual(f.removed, []);
-  // The next save stores the name only; an edit that keeps the recording does not delete it.
+  // The next save stores today's full path, which 1.0.3 can still use after a rollback; reading is by name.
   await f.s.save(night(1, { voice: 'mine', recording: 'n1-1700.m4a', recordingSeconds: 30, scene: 'I am home. The lamp is warm.' }));
-  assert.ok(!f.stored()!.includes('file:'), f.stored());
+  assert.equal(parseNights(f.stored()!)[0].recording, 'n1-1700.m4a');
+  assert.equal(JSON.parse(f.stored()!)[0].recording, today + 'n1-1700.m4a');
   await f.s.save(night(1, { voice: 'mine', recording: OLD_PATH, recordingSeconds: 30 }));
-  assert.ok(!f.stored()!.includes('file:'), 'a full path handed in is never stored');
+  assert.equal(JSON.parse(f.stored()!)[0].recording, today + 'n1-1700.m4a', 'never the old folder handed in');
   assert.deepEqual(f.removed, []);
+});
+
+/** The own-nights folder, failing the way a full phone does: a write empties the file first, a move removes the target first. */
+async function phoneDisk() {
+  const { createShelf } = await import('../src/ownNight/shelf');
+  const disk = new Map<string, string>();
+  const fail = { write: false, move: false };
+  const shelf = createShelf({
+    ensureFolder: () => undefined, excludeFolder: () => true,
+    read: name => { const text = disk.get(name); if (text === '\ufffd') throw new Error('not text'); return text ?? null; },
+    write: (name, text) => { if (fail.write) { disk.set(name, ''); throw new Error('disk full'); } disk.set(name, text); },
+    move: (from, to) => { disk.delete(to); if (fail.move) throw new Error('disk full'); disk.set(to, disk.get(from)!); disk.delete(from); },
+  });
+  const s = createSavedNights(shelf.storage, async () => undefined);
+  return { disk, fail, s, ids: async () => (await s.list())?.map(n => n.id).sort() ?? null };
+}
+
+test('a save that fails on a full phone keeps the nights already saved, and the next save works', async () => {
+  const f = await phoneDisk();
+  await f.s.save(night(1));
+  f.fail.write = true;
+  assert.deepEqual(await f.s.save(night(2)), { ok: false, reason: 'failed' });
+  assert.deepEqual(await f.ids(), ['n1']);
+  f.fail.write = false;
+  assert.equal((await f.s.save(night(2))).ok, true);
+  assert.deepEqual(await f.ids(), ['n1', 'n2']);
+});
+
+test('a move that removed the old list and then failed: the copy is read, and a later failed save does not lose it', async () => {
+  const f = await phoneDisk();
+  await f.s.save(night(1));
+  f.fail.move = true;
+  assert.equal((await f.s.save(night(2))).ok, false);
+  f.fail.move = false;
+  assert.deepEqual(await f.ids(), ['n1', 'n2'], 'the finished copy is the list');
+  f.fail.write = true;
+  assert.equal((await f.s.save(night(3))).ok, false);
+  assert.deepEqual(await f.ids(), ['n1', 'n2']);
+  f.fail.write = false;
+  assert.equal((await f.s.save(night(3))).ok, true);
+  assert.deepEqual(await f.ids(), ['n1', 'n2', 'n3']);
+});
+
+test('a damaged list is replaced by the finished copy beside it; a cut-off first copy is not a damaged list', async () => {
+  const f = await phoneDisk();
+  const { NIGHTS_FILE, NIGHTS_NEXT } = await import('../src/ownNight/shelf');
+  for (const cut of ['[{"id":', '\ufffd']) {
+    f.disk.set(NIGHTS_NEXT, cut);
+    assert.deepEqual(await f.ids(), [], `no list yet, copy ${cut}`);
+    f.disk.set(NIGHTS_FILE, '{half');
+    assert.equal(await f.ids(), null, `damaged list, copy ${cut}`);
+    f.disk.delete(NIGHTS_FILE);
+  }
+  f.disk.set(NIGHTS_NEXT, JSON.stringify([night(1)]));
+  for (const damaged of ['{half', '', '\ufffd']) {
+    f.disk.set(NIGHTS_FILE, damaged);
+    assert.deepEqual(await f.ids(), ['n1'], JSON.stringify(damaged));
+  }
+});
+
+test('delete everything is only for a list that cannot be read, and a failure to delete is reported', async () => {
+  let removed = 0;
+  const removeAll = async () => { removed += 1; };
+  const readable = rows(JSON.stringify([night(1)]), [], false, { removeAll });
+  assert.equal((await readable.s.clear()).ok, true);
+  assert.equal(removed, 0, 'a list that reads is left alone');
+  assert.equal((await rows('{half', [], false, { removeAll }).s.clear()).ok, true);
+  assert.equal(removed, 1);
+  assert.deepEqual(await rows('{half', [], false, { removeAll: async () => { throw new Error('disk'); } }).s.clear(), { ok: false, reason: 'failed' });
+  assert.deepEqual(await rows('{half').s.clear(), { ok: false, reason: 'failed' }, 'no way to delete is not deleted');
 });
 
 test('a list that cannot be read is unknown, never empty: nothing is saved over it, deleted or swept', async () => {

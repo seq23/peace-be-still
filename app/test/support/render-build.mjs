@@ -37,6 +37,7 @@ const MOCKS = {
     const dirs = () => (globalThis.__pbsDirs ??= new Set());
     const at = (a, b) => (b === undefined ? (typeof a === 'string' ? a : a.uri) : (typeof a === 'string' ? a : a.uri) + '/' + b);
     class Directory { constructor(a, b) { this.uri = at(a, b); } get exists() { return dirs().has(this.uri); } create() { dirs().add(this.uri); }
+      delete() { if (globalThis.__pbsNoDelete) throw new Error('NO_DELETE'); dirs().delete(this.uri); for (const k of [...files().keys()]) if (k.startsWith(this.uri + '/')) files().delete(k); }
       list() { return [...files().keys()].filter(k => k.startsWith(this.uri + '/') && !k.slice(this.uri.length + 1).includes('/')).map(k => new File(k)); } }
     class File {
       constructor(a, b) { this.uri = at(a, b); }
