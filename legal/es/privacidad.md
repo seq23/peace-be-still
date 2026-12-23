@@ -12,6 +12,8 @@ En pocas palabras: no hay cuenta, nunca le pedimos su nombre, no hay anuncios y 
 
 Su año de nacimiento, los versículos guardados, los resaltados, las entradas del diario y su racha se quedan en su teléfono, y también su configuración, salvo los pocos datos que se envían con cada mensaje del chat (más abajo). Nunca los recibimos. Si borra la app, se borran de su teléfono; una copia de seguridad de su teléfono que usted haya hecho puede conservar una copia.
 
+El deseo y las páginas que escriba en My wish (Mi deseo) también se quedan en su teléfono. La app los deja fuera de las copias de seguridad de iPhone y Android, igual que sus noches propias, así que un teléfono nuevo empieza de cero. La única excepción es su propia noche: si usa su deseo en una noche que escriba, se envía como se describe en la sección de abajo sobre escribir su propia noche. Dejar ir un deseo borra el deseo de su teléfono; sus páginas se quedan hasta que usted las borre, y una noche que guardó conserva sus palabras.
+
 ## El chat
 
 El chat es opcional, gratis o de pago. Antes de su primer chat gratis, la app le pide permiso con palabras sencillas y le dice adónde van sus palabras; sin ese sí no hay chat gratis, y la app lo recuerda en su teléfono. También puede elegir hacer privado el chat.

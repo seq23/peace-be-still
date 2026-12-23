@@ -1,10 +1,10 @@
 name: Site
 on:
   pull_request:
-    paths: ["site/**", "scripts/deploy/**", "scripts/lib/pages-publish.mjs", "scripts/lib/html-text.mjs", "package-lock.json", "scripts/review-capture/**", ".github/workflows/site.yml"]
+    paths: ["site/**", "legal/**", "scripts/deploy/**", "scripts/lib/pages-publish.mjs", "scripts/lib/html-text.mjs", "package-lock.json", "scripts/review-capture/**", ".github/workflows/site.yml"]
   push:
     branches: [main]
-    paths: ["site/**", "scripts/deploy/**", ".github/workflows/site.yml"]
+    paths: ["site/**", "legal/**", "scripts/deploy/**", ".github/workflows/site.yml"]
   workflow_dispatch:
 concurrency:
   group: site-${{ github.ref }}
