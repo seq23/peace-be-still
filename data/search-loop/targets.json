@@ -2145,28 +2145,6 @@
       ]
     },
     {
-      "query": "salmo 4 vers culo 8",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 14,
-        "gsc_impressions": 1,
-        "gsc_page": "https://peacebestillapp.com/es/preguntas/salmo-4-8/",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 43.1,
-        "can_be_one": 0
-      },
-      "score": 43.1,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 14 in Search Console (1 impressions)"
-      ]
-    },
-    {
       "query": "kjv audio bible psalms",
       "variants": [
         "psalms audio bible kjv"

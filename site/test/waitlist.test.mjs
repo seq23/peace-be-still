@@ -111,8 +111,10 @@ test("every moved address has no built page, no sitemap or llms line and no link
   const lists = ["sitemap.xml", "llms.txt", "llms-full.txt"].map((f) => [f, readFileSync(pub + f, "utf8")]);
   const bad = [];
   for (const [from, to] of Object.entries(MOVED)) {
-    const res = await worker.fetch(new Request(`https://peacebestillapp.com${from}`), env());
-    if (res.status !== 301 || res.headers.get("Location") !== `https://peacebestillapp.com${to}`) bad.push(`${from} does not 301 to ${to}`);
+    for (const asked of [from, from.replace(/\/$/, "")]) {
+      const res = await worker.fetch(new Request(`https://peacebestillapp.com${asked}`), env());
+      if (res.status !== 301 || res.headers.get("Location") !== `https://peacebestillapp.com${to}`) bad.push(`${asked} does not 301 to ${to}`);
+    }
     if (MOVED[to]) bad.push(`${from} -> ${to} moves again`);
     if (!existsSync(`${pub}${to.slice(1)}index.html`)) bad.push(`${from} -> ${to} is not built`);
     if (existsSync(`${pub}${from.slice(1)}index.html`)) bad.push(`${from} is still built`);
