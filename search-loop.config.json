@@ -106,7 +106,8 @@
     "https://support.google.com",
     "https://ebible.org"
   ],
-  "mode": "slow",
+  "mode": "off",
+  "mode_reason": "22 Dec 2026: no new daily pages on this site while Google indexes few of them (17 of 281 on 21 Dec). The daily check and report still run. Way back: set mode to slow once 60% of sitemap pages are indexed in two weekly reads running.",
   "cap": {
     "max_live_pages": 15,
     "min_pages": 10,

@@ -77,6 +77,22 @@ test("www redirects to the apex with path and query", async () => {
   assert.equal(res.headers.get("Location"), "https://peacebestillapp.com/es/?a=1");
 });
 
+test("http and www reach the https apex in one hop, path and query kept", async () => {
+  const path = "/questions/bedtime-prayer/?utm_source=threads&a=1";
+  for (const from of ["http://peacebestillapp.com", "http://www.peacebestillapp.com", "https://www.peacebestillapp.com"]) {
+    const res = await worker.fetch(new Request(from + path), env());
+    assert.equal(res.status, 301, from);
+    assert.equal(res.headers.get("Location"), `https://peacebestillapp.com${path}`, from);
+  }
+});
+
+test("the https apex, localhost and the staging copy are served, never redirected (no loop)", async () => {
+  for (const origin of ["https://peacebestillapp.com", "http://localhost:8787", "http://127.0.0.1:8787", "http://peace-be-still-site-staging.example.workers.dev"]) {
+    const res = await worker.fetch(new Request(`${origin}/questions/bedtime-prayer/`), env());
+    assert.equal(res.status, 200, origin);
+  }
+});
+
 test("a moved page answers 301 to its new home, with or without the trailing slash", async () => {
   for (const path of ["/questions/black-bible-app/", "/questions/black-bible-app"]) {
     const res = await worker.fetch(new Request(`https://peacebestillapp.com${path}`), env());
