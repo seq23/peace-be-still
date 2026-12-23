@@ -12,6 +12,18 @@ export const DISCLOSURE_KEY = 'peace-be-still-chat-disclosure';
 
 export class ChatError extends Error {}
 
+/** How long a send waits before it gives up: longer than one 25 s model try on the server (worker CHAT_TIMEOUT_MS). */
+export const CHAT_WAIT_MS = 45_000;
+
+/** Runs `run` for at most `waitMs`, then gives up with ChatError('timeout'); the signal stops its requests. React
+ *  Native's fetch has no limit of its own on Android, so a server that never answers would otherwise hold it for good. */
+async function within<R>(waitMs: number, run: (signal: AbortSignal) => Promise<R>): Promise<R> {
+  const stop = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, fail) => { timer = setTimeout(() => { fail(new ChatError('timeout')); stop.abort(); }, waitMs); });
+  try { return await Promise.race([run(stop.signal), late]); } finally { clearTimeout(timer); }
+}
+
 type Saved = { token: string; age: Age; installId?: string };
 const saved = async () => JSON.parse((await AsyncStorage.getItem(TOKEN_KEY)) ?? 'null') as Saved | null;
 
@@ -19,19 +31,20 @@ const saved = async () => JSON.parse((await AsyncStorage.getItem(TOKEN_KEY)) ?? 
  *  key), never replaced by a new id; a new id is made only for a first chat or a new age band. */
 const tokenRequests = new Map<Age, Promise<string>>();
 
-function token(age: Age, fetcher: typeof fetch, refresh = false): Promise<string> {
+// One shared request per age, with its own limit: a request that never answers must not be handed to the next send.
+function token(age: Age, fetcher: typeof fetch, refresh = false, waitMs = CHAT_WAIT_MS): Promise<string> {
   const pending = tokenRequests.get(age);
   if (pending) return pending;
-  const request = fetchToken(age, fetcher, refresh).finally(() => tokenRequests.delete(age));
+  const request = within(waitMs, signal => fetchToken(age, fetcher, refresh, signal)).finally(() => tokenRequests.delete(age));
   tokenRequests.set(age, request);
   return request;
 }
 
-async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean): Promise<string> {
+async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean, signal: AbortSignal): Promise<string> {
   const old = await saved();
   if (old?.token && old.age === age) {
     if (!refresh && old.installId) return old.token;
-    const res = await fetcher(`${CHAT_API}/token/renew`, { method: 'POST', headers: { authorization: `Bearer ${old.token}` } });
+    const res = await fetcher(`${CHAT_API}/token/renew`, { method: 'POST', headers: { authorization: `Bearer ${old.token}` }, signal });
     if (res.ok) {
       const { token: value, installId } = (await res.json()) as { token: string; installId: string };
       await AsyncStorage.setItem(TOKEN_KEY, JSON.stringify({ token: value, age, installId }));
@@ -39,7 +52,7 @@ async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean): Pr
     }
     if (res.status !== 401) throw new ChatError(res.status === 429 ? 'slow' : `renew ${res.status}`);
   }
-  const res = await fetcher(`${CHAT_API}/token`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ age }) });
+  const res = await fetcher(`${CHAT_API}/token`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ age }), signal });
   if (res.status === 429) {
     const r = (await res.json().catch(() => null)) as { kind?: string } | null;
     throw new ChatError(r?.kind === 'network_limit' ? 'network' : 'slow');
@@ -51,22 +64,27 @@ async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean): Pr
 }
 
 /** freeConsent: she said yes on the free-chat screen (free chat goes to a free AI service that may keep it).
- *  overflowConsent: a paid user said yes, today, to free chat (not private) after her private messages. */
-export async function sendChat(settings: Settings, conversation: string, messages: ChatTurn[], fetcher: typeof fetch = fetch, freeConsent = false, region: string | null = null, overflowConsent = false): Promise<ChatResponse> {
+ *  overflowConsent: a paid user said yes, today, to free chat (not private) after her private messages.
+ *  Gives up after waitMs (token, send and reply together) with ChatError('timeout'). */
+export async function sendChat(settings: Settings, conversation: string, messages: ChatTurn[], fetcher: typeof fetch = fetch, freeConsent = false, region: string | null = null, overflowConsent = false, waitMs = CHAT_WAIT_MS): Promise<ChatResponse> {
   const body = buildChatRequest(settings, conversation, messages, freeConsent, region, overflowConsent);
-  if (!body || !settings.age) throw new ChatError('chat closed');
-  for (const refresh of [false, true]) {
-    const res = await fetcher(`${CHAT_API}/chat`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${await token(settings.age, fetcher, refresh)}` },
-      body: JSON.stringify(body),
-    });
-    if (res.status === 401 && !refresh) continue; // expired: renew once, same install id
-    if (res.status === 429) { const r = (await res.json().catch(() => null)) as Partial<ChatResponse> | null; if (r?.kind === 'limit') throw new ChatError('slow'); }
-    if (!res.ok) throw new ChatError(`chat ${res.status}`);
-    return (await res.json()) as ChatResponse;
-  }
-  throw new ChatError('unauthorized');
+  const age = settings.age;
+  if (!body || !age) throw new ChatError('chat closed');
+  return within(waitMs, async signal => {
+    for (const refresh of [false, true]) {
+      const res = await fetcher(`${CHAT_API}/chat`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${await token(age, fetcher, refresh, waitMs)}` },
+        body: JSON.stringify(body),
+        signal, // already aborted if the token came too late: nothing is sent after giving up
+      });
+      if (res.status === 401 && !refresh) continue; // expired: renew once, same install id
+      if (res.status === 429) { const r = (await res.json().catch(() => null)) as Partial<ChatResponse> | null; if (r?.kind === 'limit') throw new ChatError('slow'); }
+      if (!res.ok) throw new ChatError(`chat ${res.status}`);
+      return (await res.json()) as ChatResponse;
+    }
+    throw new ChatError('unauthorized');
+  });
 }
 
 /** A signed POST to another Worker route with her install token (Write your own night), renewed once on a 401
@@ -90,7 +108,7 @@ export async function authorizedPost(age: Age, path: string, body: unknown, fetc
 export async function askFirstPrivate(settings: Settings, conversation: string, fetcher: typeof fetch = fetch, waitMs = 6000): Promise<boolean> {
   if (settings.age !== 'adult' && settings.age !== 'teen') return false;
   const age = settings.age;
-  const ask = (async () => {
+  return within(waitMs, async () => {
     const deviceCheck = await deviceCheckToken();
     const res = await fetcher(`${CHAT_API}/chat/first`, {
       method: 'POST',
@@ -98,10 +116,7 @@ export async function askFirstPrivate(settings: Settings, conversation: string, 
       body: JSON.stringify({ conversation, ...(deviceCheck ? { deviceCheck } : {}) }),
     });
     return res.ok && ((await res.json()) as { private?: unknown }).private === true;
-  })();
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<boolean>(done => { timer = setTimeout(() => done(false), waitMs); });
-  try { return await Promise.race([ask.catch(() => false), late]); } finally { clearTimeout(timer); }
+  }).catch(() => false);
 }
 
 export type ReportReason = 'hurtful' | 'wrong' | 'unsafe' | 'other';

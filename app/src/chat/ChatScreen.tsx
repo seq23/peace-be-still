@@ -70,6 +70,8 @@ export const OVERFLOW_KEY = 'peace-be-still-chat-overflow-day';
 /** She had her private first chat on this phone: the next free-chat screen names what she had. */
 export const FIRST_HAD_KEY = 'peace-be-still-first-private-had';
 const today = () => new Date().toDateString();
+/** The Worker refuses a longer message. */
+const MESSAGE_MAX = 2000;
 
 /** `seed`: her first words from a "For when…" moment's "Talk it through", put in the box for her to send or change (never sent for her). */
 export default function ChatScreen({ seed }: { seed?: string } = {}) {
@@ -161,7 +163,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
 
   async function send() {
     const text = input.trim();
-    if (!text || sending || closed) return;
+    if (!text || text.length > MESSAGE_MAX || sending || closed) return;
     const history: ChatTurn[] = [...entries.flatMap((e): ChatTurn[] => e.role === 'user' ? [{ role: 'user', text: e.text }] : e.role === 'reply' && e.res.ai ? [{ role: 'assistant', text: e.res.text }] : e.role === 'reply' && e.res.checkIn ? [{ role: 'assistant', text: e.res.checkIn.text }] : []), { role: 'user', text }];
     setInput('');
     if (firstConv && conversation === firstConv.id && (firstConv.day !== today() || firstPrivate === false)) {
@@ -176,6 +178,13 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     await deliver(history, overflowDay === today());
   }
 
+  /** A message that did not go: out of the chat and back in the box, ahead of anything typed since. She sends it
+   *  again herself; it is never in the history twice and never re-sent for her. */
+  function giveBack(text: string) {
+    setEntries(list => { const at = list.map(e => e.role).lastIndexOf('user'); return list.filter((_, i) => i !== at); });
+    setInput(now => now.trim() ? `${text}\n${now}` : text);
+  }
+
   /** Sends her turns; with overflow, on the free lane she accepted today. */
   async function deliver(history: ChatTurn[], overflow: boolean, conv = conversation) {
     setSending(true);
@@ -185,7 +194,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       const res = await sendChat(settings, conv, history, fetch, !paid && !!freeOk, region, overflow);
       if (res.kind === 'overflow_consent') setPending(history);
       // Her consent is gone on the server's side (another device, cleared storage): ask again.
-      if (res.kind === 'consent') { setFreeOk(false); setFirstPrivate(false); void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined); return; }
+      if (res.kind === 'consent') { giveBack(history[history.length - 1].text); setFreeOk(false); setFirstPrivate(false); void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined); return; }
       if (res.firstPrivate && !hadFirst) { setHadFirst(true); void remember(FIRST_HAD_KEY); }
       if (res.firstPrivate && firstConv?.id !== conv) setFirstConv({ id: conv, day: today() });
       setEntries(list => [...list, { role: 'reply', res }]);
@@ -194,6 +203,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     } catch (error) {
       const why = error instanceof ChatError ? error.message : '';
       if (why === 'network') setClosed(true); // no new install can start from this network today
+      giveBack(history[history.length - 1].text);
       setEntries(list => [...list, { role: 'note', text: t(why === 'slow' ? 'chat.error.slow' : why === 'network' ? 'chat.error.network' : 'chat.error.offline'), region }]);
     } finally { setSending(false); }
   }
@@ -271,11 +281,13 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           </> : null}
           {e.res.ai && <ReportAnswer answer={e.res.text} c={c} t={t} />}
         </View>)}
+    {/* While a reply is on its way the help line is already here: no waiting for a send to fail, no network needed. */}
+    {sending && <View testID="chat-pending" style={{ marginTop: 12 }}><NoteHelp region={phoneRegion()} c={c} t={t} /></View>}
     {left && <Text style={[s.left, { color: c.muted }]}>{t('chat.left', { count: left.remaining, limit: left.limit })}</Text>}
     {/* Focus shows on the pill's border (the accent), never as the browser's rectangle inside it. */}
     <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
-      <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline maxLength={2000} style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
-      <Pressable accessibilityRole="button" accessibilityLabel={t('chat.send')} disabled={sending || closed} onPress={() => void send()} style={[s.send, { backgroundColor: c.accent, opacity: sending || closed ? 0.5 : 1 }]}>
+      <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline maxLength={Math.max(MESSAGE_MAX, input.length)} style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
+      <Pressable accessibilityRole="button" accessibilityLabel={t('chat.send')} disabled={sending || closed || input.trim().length > MESSAGE_MAX} onPress={() => void send()} style={[s.send, { backgroundColor: c.accent, opacity: sending || closed || input.trim().length > MESSAGE_MAX ? 0.5 : 1 }]}>
         <Text style={{ color: c.on, fontSize: 18 }}>↑</Text>
       </Pressable>
     </View>

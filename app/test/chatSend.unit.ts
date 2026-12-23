@@ -1,0 +1,74 @@
+// A chat send never waits for good: a server that never answers, a token that never comes and a reply that never
+// finishes all end in ChatError('timeout'), and nothing is sent after the app has given up.
+import { test } from 'node:test';
+import { strict as assert } from 'node:assert';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { CHAT_WAIT_MS, ChatError, sendChat } from '../src/chat/api';
+import type { Settings } from '../src/model';
+
+const settings = { door: 'faith', age: 'adult', ageSetAt: 0, voice: 'church', language: 'en', journey: 'hush-harbor' } as Settings;
+const store = new Map<string, string>();
+Object.assign(AsyncStorage, {
+  getItem: async (k: string) => store.get(k) ?? null,
+  setItem: async (k: string, v: string) => { store.set(k, v); },
+});
+const signedIn = () => store.set('peace-be-still-chat-token', JSON.stringify({ token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', age: 'adult', installId: 'iid-1' }));
+const reply = { kind: 'answer', ai: true, text: 'Here.', scripture: [], remaining: null, limit: null, reminder: false };
+
+/** A request no one answers: it ends only when the app aborts it, as a real fetch does. */
+const silence = (signal?: AbortSignal | null) => new Promise<Response>((_, fail) => {
+  if (signal?.aborted) fail(new Error('aborted'));
+  signal?.addEventListener('abort', () => fail(new Error('aborted')));
+});
+const send = (fetcher: typeof fetch, waitMs?: number) => sendChat(settings, 'c1', [{ role: 'user', text: 'hello' }], fetcher, true, 'US', false, waitMs);
+const timedOut = (error: unknown) => error instanceof ChatError && error.message === 'timeout';
+
+test('a server that never answers: the send gives up at 45 seconds, not before, and stops the request', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  signedIn();
+  let stopped: AbortSignal | null | undefined;
+  let ended: unknown = 'waiting';
+  const sending = send((async (_url: string, init: RequestInit) => { stopped = init.signal; return silence(init.signal); }) as typeof fetch)
+    .then(() => { ended = 'answered'; }, error => { ended = error; });
+  const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
+  await flush();
+  t.mock.timers.tick(CHAT_WAIT_MS - 1); await flush();
+  assert.equal(ended, 'waiting');
+  t.mock.timers.tick(1); await flush();
+  assert.ok(timedOut(ended), String(ended));
+  assert.equal(stopped?.aborted, true);
+  assert.equal(CHAT_WAIT_MS, 45_000);
+  await sending;
+});
+
+test('a reply that starts and never finishes is given up on too', { timeout: 2000 }, async () => {
+  signedIn();
+  const half = (async () => ({ ok: true, status: 200, json: () => new Promise(() => undefined) })) as unknown as typeof fetch;
+  await assert.rejects(send(half, 20), timedOut);
+});
+
+test('a token that never comes: the send gives up, nothing is posted, and the next send asks afresh', { timeout: 2000 }, async () => {
+  store.clear();
+  const asked: string[] = [];
+  let answers = false;
+  const fetcher = (async (url: string) => {
+    asked.push(url.split('/').at(-1) ?? '');
+    if (url.endsWith('/token')) return answers ? new Response(JSON.stringify({ token: 'cccccccccccc.dddddddddddd', installId: 'iid-2' })) : new Promise<Response>(() => undefined);
+    return new Response(JSON.stringify(reply));
+  }) as typeof fetch;
+  await assert.rejects(send(fetcher, 20), timedOut);
+  assert.deepEqual(asked, ['token']);
+  answers = true;
+  assert.equal((await send(fetcher, 500)).text, 'Here.');
+  assert.deepEqual(asked, ['token', 'token', 'chat']);
+});
+
+test('an answer in time still comes through', async () => {
+  signedIn();
+  assert.equal((await send((async () => new Response(JSON.stringify(reply))) as typeof fetch)).text, 'Here.');
+});
+
+test('airplane mode fails at once, without waiting for the limit', { timeout: 2000 }, async () => {
+  signedIn();
+  await assert.rejects(send((async () => { throw new TypeError('Network request failed'); }) as typeof fetch), /Network request failed/);
+});
