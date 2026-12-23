@@ -743,7 +743,7 @@ Peace, Be StillMark 4:35–41 · KJV
 
 Stand Still and SeeExodus 14:5–31 · KJV
 
-David and the Giant1 Samuel 17:4–50 · KJV
+Didn't My Lord Deliver DanielDaniel 6:1–23 · KJV
 
 ## What else do people ask?
 
@@ -1222,6 +1222,8 @@ A Bible chat alternative is another app you can switch to when the one you use c
 Check the In-App Purchases list on the App Store page (it shows every price), read the description for the words “free trial” and “weekly”, and ask the chat for a verse you know by heart to see if it quotes it exactly.
 
 What this page is best for: people comparing Bible chat apps on price, trial and accuracy before they pay.
+
+We make Peace Be Still, so weigh our pick accordingly. We are not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps. Chat answers are AI, not a pastor, therapist or doctor. If you are thinking about harming yourself, call or text 988 (US).
 
 ## What should I look for in a Bible chat app?
 
@@ -11474,7 +11476,7 @@ The app opens with a simple question: What do you need tonight? From there, you 
 
 ## Finding comfort in the Word
 
-The Bible contains many stories that speak to the heart. In Hush Harbor, you will find Bible stories told in a Black church voice. These stories are text and audio, meant to be read or heard during your quiet time. They offer a way to engage with the narrative of scripture in a familiar and comforting tone. There are no pictures or faces, just the strength of the story itself.
+The Bible contains many stories that speak to the heart. In Hush Harbor, you will find Bible stories told in a Black church voice. They are meant to be read or heard during your quiet time. They offer a way to engage with the narrative of scripture in a familiar and comforting tone.
 
 For those who prefer to read or listen in Spanish, Mi Refugio provides the Reina-Valera 1909. This section includes both the Bible text and a chat feature. It is a way to keep your practice rooted in the language of your home. Whether you are reading in English or Spanish, the goal is the same: to provide a steady, quiet place for your nightly routine. It is a simple, plain way to keep the Word close.
 
@@ -11509,9 +11511,9 @@ We do not offer a trial period for our paid subscription plan. However, you are 
 
 You have the freedom to cancel your subscription whenever you choose. To do this, simply navigate to the paid screen located inside the app. There, you will find a direct link that allows you to manage your account settings and complete the cancellation process whenever you are ready to stop.
 
-### Does the app use pictures or faces?
+### Does the app have pictures or videos?
 
-Our app contains no illustrations, photos, or depictions of human faces. We intentionally limit the interface to text and audio content only. This design choice is intended to remove visual distractions, allowing you to direct your full attention and focus entirely on the scripture while you use the app daily.
+Yes. Hush Harbor stories have paintings, and some have short videos. Your first three videos are free, plus today's story when it has one. If you would rather not look at the screen, you can listen with your eyes closed.
 
 ## Related questions
 
@@ -11851,7 +11853,7 @@ For those who prefer to hear the Word spoken, most chapters of the King James Bi
 
 ## Listening to scripture in a familiar voice
 
-The way we hear scripture matters. In Hush Harbor, you will find Bible stories told in a Black church voice. These stories are presented as text and audio, focusing on the richness of the narrative without any pictures or faces. This approach keeps the focus entirely on the words themselves. It is a way to connect with the heritage of faith through stories that have been passed down for generations. By listening to these readings, you can create a consistent rhythm for your evenings.
+The way we hear scripture matters. In Hush Harbor, you will find Bible stories told in a Black church voice. You can read them or listen to them. It is a way to connect with the heritage of faith through stories that have been passed down for generations. By listening to these readings, you can create a consistent rhythm for your evenings.
 
 Sleep stories for adults: slow, low-stakes and softly read are also available for those who want a calm experience. These are not meant to solve sleep problems or provide medical advice, but rather to offer a steady, quiet companion for your bedtime routine. Whether you are listening to a Psalm or a story from the Gospels, the goal is simply to spend time with the Word of God before you close your eyes for the night.
 
@@ -11876,7 +11878,7 @@ The app is currently available for iPhone users on the App Store. It is not yet 
 
 ### Are there pictures or faces in the bedtime stories?
 
-No, the Bible stories and readings within the app consist entirely of text and audio. There are no pictures, illustrations, or faces of people included. This design choice ensures that your focus remains entirely on the scripture and the spoken word, allowing for a quiet and undistracted experience during your nightly practice.
+Yes. Hush Harbor stories have paintings, and some have short videos. You do not have to look at them: you can put the phone down and listen with your eyes closed.
 
 ### What Bible translations are included in the app?
 
@@ -13265,7 +13267,7 @@ Short films work well in the daytime or with a small group. Late at night, a bri
 
 ## Where Peace Be Still fits
 
-Peace Be Still, on the App Store and Google Play, is an audio and reading app built for quiet nights, not a video feed. It gives you the whole King James Bible to read, nearly every chapter read aloud for free, daily narrated Bible stories (text and audio, including Hush Harbor in a Black church voice and Mi Refugio in Spanish) and whispered Psalms for sleep on a dark screen that dims. Every verse is quoted word for word from a stored copy, with no ads, no trial and no weekly plan.
+Peace Be Still, on the App Store and Google Play, is built for quiet nights: Bible reading, audio, and Story Shorts, Bible stories told in about a minute each. The first three are free, plus today's story when it has one. It gives you the whole King James Bible to read, nearly every chapter read aloud for free, daily narrated Bible stories (including Hush Harbor in a Black church voice and Mi Refugio in Spanish) and whispered Psalms for sleep on a dark screen that dims. Every verse is quoted word for word from a stored copy, with no ads, no trial and no weekly plan.
 
 ## What else do people ask?
 
@@ -13275,7 +13277,7 @@ No. Many short Bible videos paraphrase or add dramatic dialogue. Always check th
 
 ### Does Peace Be Still have videos?
 
-No. Peace Be Still's stories are text and audio, built so you can read quietly or close your eyes and listen on a dimmed screen.
+Yes. Story Shorts are Bible stories told in about a minute, with King James scripture. The first three are free, plus today's story when it has one. Members can watch them all.
 
 ### What is a good Bible passage to read alongside a short faith film?
 

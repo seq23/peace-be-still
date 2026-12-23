@@ -150,3 +150,9 @@ test("the page links the comparison, the alternative page and the Hush Harbor pa
   assert.doesNotMatch(promo, /<table/, "a table on the promo page (no duplicated comparison tables)");
   assert.doesNotMatch(plain(promo), /Black Bible Stories/);
 });
+
+test("the alternative page says on itself that we make one of the apps it compares", () => {
+  const words = plain(html("bible-chat-alternative/"));
+  assert.match(words, /We make Peace Be Still, so weigh our pick accordingly\./);
+  assert.match(words, /We are not affiliated with Bible Chat or Book Vitals Inc\./);
+});

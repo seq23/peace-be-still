@@ -243,6 +243,8 @@ ${legal()}`],
     bestFor: "people comparing Bible chat apps on price, trial and accuracy before they pay.",
     indexNote: "Five things to compare, and a sourced table of four apps.",
     sections: [
+      // Panel 22 Dec 2026: the page says on itself that we make one of the apps it compares.
+      [null, `  ${legal()}`],
       ["What should I look for in a Bible chat app?", `<ol>
 <li><strong>The price in dollars.</strong> On iPhone, scroll to “In-App Purchases” on the App Store page. It lists every price the app can charge.</li>
 <li><strong>A trial.</strong> A free trial usually becomes a paid plan unless you cancel at least 24 hours before it ends.</li>

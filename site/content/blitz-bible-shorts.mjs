@@ -208,11 +208,11 @@ ${V("PSA 4:8")}`],
 </ol>
 ${V("2TI 3:16")}`],
       ["When is audio better than a screen?", `<p>Short films work well in the daytime or with a small group. Late at night, a bright phone screen and an endless feed of clips often keep your mind wired. Many believers switch to audio after dark: listening to a chapter of the Bible, a narrated Bible story or a whispered psalm with the screen dimmed.</p>`],
-      ["Where Peace Be Still fits", `<p>Peace Be Still, {{stores.tag}}, is an audio and reading app built for quiet nights, not a video feed. It gives you the whole King James Bible to read, nearly every chapter read aloud for free, daily narrated Bible stories (text and audio, including Hush Harbor in a Black church voice and Mi Refugio in Spanish) and whispered Psalms for sleep on a dark screen that dims. Every verse is quoted word for word from a stored copy, with no ads, no trial and no weekly plan.</p>`],
+      ["Where Peace Be Still fits", `<p>Peace Be Still, {{stores.tag}}, is built for quiet nights: Bible reading, audio, and Story Shorts, Bible stories told in about a minute each. The first three are free, plus today's story when it has one. It gives you the whole King James Bible to read, nearly every chapter read aloud for free, daily narrated Bible stories (including Hush Harbor in a Black church voice and Mi Refugio in Spanish) and whispered Psalms for sleep on a dark screen that dims. Every verse is quoted word for word from a stored copy, with no ads, no trial and no weekly plan.</p>`],
     ],
     faq: [
       ["Are short Bible videos always word-for-word scripture?", "No. Many short Bible videos paraphrase or add dramatic dialogue. Always check the book, chapter and verse in a printed or stored Bible."],
-      ["Does Peace Be Still have videos?", "No. Peace Be Still's stories are text and audio, built so you can read quietly or close your eyes and listen on a dimmed screen."],
+      ["Does Peace Be Still have videos?", "Yes. Story Shorts are Bible stories told in about a minute, with King James scripture. The first three are free, plus today's story when it has one. Members can watch them all."],
       ["What is a good Bible passage to read alongside a short faith film?", "Start with the passage the story is drawn from, such as Luke 15:11-32 (the prodigal son) or Mark 4:35-41 (Jesus calming the storm), so you hear scripture in its own words."],
     ],
     sources: [KJV_SRC, bg("2 Timothy 3:16", "2 Timothy 3:16 (KJV), Bible Gateway")],
