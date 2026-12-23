@@ -8,6 +8,7 @@ import { savedNights } from '../../src/ownNight/adapters';
 import { isOwnNightPreview, previewWrite, reportMoment, writeScene } from '../../src/ownNight/api';
 import { showsOwnNight } from '../../src/ownNight/Entry';
 import { OwnNightScreen, type OwnNightConsent } from '../../src/ownNight/Screen';
+import { wishHope } from '../../src/wish/open';
 import { useWishBook } from '../../src/wish/phone';
 
 /** Her one-time yes to the services that read a wish (Apple 5.1.2(i)); kept on this phone. */
@@ -22,7 +23,7 @@ export default function OwnNightRoute() {
   const { locale } = useT('journey');
   const canUse = useCanUse();
   const router = useRouter();
-  const hope = useWishBook().book?.wish?.text;
+  const hope = wishHope(settings, useWishBook());
   const { state } = useLocalSearchParams<{ state?: string }>();
   const preview = isOwnNightPreview();
   const previewState = preview ? state : undefined;

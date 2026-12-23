@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { asksForWish } from '../src/wish/ask';
-import { release, wishLanguage, wishOffered, wishShown } from '../src/wish/open';
+import { release, wishHope, wishOffered, wishShown } from '../src/wish/open';
 import { readFileSync } from 'node:fs';
 import { initial } from '../src/model';
 import { PAGE_MAX, WISH_MAX, createBook, isWholeBook } from '../src/wish/book';
@@ -221,7 +221,7 @@ test('a starter swaps the opening words and keeps hers; a starter alone is not a
   assert.equal(isBareStarter(first, han), true);
 });
 
-test('a language no native reader has passed is not offered the wish, and one she saved is never hidden', () => {
+test('a language no native reader has passed sees none of the wish, saved or not', () => {
   release.privacyWordsPublic = true;
   const on = (language: 'en' | 'es' | 'ko' | 'zh-Hans' | 'zh-Hant') => ({ ...initial, door: 'mindset' as const, language });
   const nothing = { book: { wish: null, pages: [] }, failed: false };
@@ -230,14 +230,21 @@ test('a language no native reader has passed is not offered the wish, and one sh
   for (const language of ['es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
     assert.equal(wishOffered(on(language)), false, language);
     assert.equal(wishShown(on(language), nothing), false, language);
-    assert.equal(wishShown(on(language), wished), true, language);
-    assert.equal(wishShown(on(language), written), true, language);
-    assert.equal(wishShown(on(language), { book: null, failed: false }), null, 'not read yet is not "nothing saved"');
-    assert.equal(wishShown(on(language), { book: null, failed: true }), true, 'unreadable is never taken for empty');
-    assert.equal(wishLanguage(language), 'en', 'what shows is all one language');
+    assert.equal(wishShown(on(language), wished), false, language);
+    assert.equal(wishShown(on(language), written), false, language);
+    assert.equal(wishShown(on(language), { book: null, failed: false }), false, language);
+    assert.equal(wishShown(on(language), { book: null, failed: true }), false, `${language}: not even the unreadable note`);
+    assert.equal(wishHope(on(language), wished), undefined, `${language}: Own night is not handed her wish`);
   }
+  // Mi Refugio speaks Spanish whatever the app speaks, so it waits too.
+  assert.equal(wishShown({ ...on('en'), journey: 'mi-refugio' }, wished), false);
   assert.equal(wishOffered(on('en')), true);
   assert.equal(wishShown(on('en'), nothing), true);
+  assert.equal(wishShown(on('en'), { book: null, failed: false }), true);
+  assert.equal(wishHope(on('en'), wished), 'A porch');
+  release.privacyWordsPublic = false;
+  assert.equal(wishShown(on('en'), { book: null, failed: false }), null, 'not read yet is not "nothing saved"');
+  assert.equal(wishShown(on('en'), { book: null, failed: true }), true, 'unreadable is never taken for empty');
   release.privacyWordsPublic = shipped;
 });
 

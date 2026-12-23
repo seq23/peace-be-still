@@ -4765,7 +4765,7 @@ wishTest('wish: nothing she writes leaves the phone before her yes: no request, 
   assert.deepEqual(out.filter(line => /Larkspur|kettle is on/.test(line)), []);
 });
 
-wishTest('wish: a language waiting for a native reader is not offered it, and a wish already saved still shows, all in English', async () => {
+wishTest('wish: a language waiting for a native reader sees none of it, and a wish already saved stays on the phone', async () => {
   for (const language of ['es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
     const theirs = require(`../src/i18n/${language}.json`) as typeof en;
     const waiting: Settings = { ...wishMindset, language };
@@ -4784,32 +4784,28 @@ wishTest('wish: a language waiting for a native reader is not offered it, and a 
     assert.deepEqual(texts(without).filter(x => x.includes(theirs['wish.today.add']) || x.includes(en['wish.today.add'])), [], language);
     await act(async () => without.unmount());
 
-    // Saved before she switched: it is there to read, change and let go, in English.
+    // Saved before she switched: no screen shows it, in either language, and it stays on the phone.
     await freshWish();
     phoneFiles().set(WISH_FILE, seedWish());
     const today = await asPaid(() => mount('today', waiting));
-    assert.ok(strings(today).includes(SECRET_WISH) && strings(today).includes(en['wish.today.letGo']), `${language}: ${strings(today)}`);
-    assert.equal(strings(today).includes(theirs['wish.today.letGo']), false, `${language}: half translated`);
+    assert.ok(strings(today).includes(theirs['today.scene.text']), `${language}: the scene card she had is there`);
+    assert.deepEqual(texts(today).filter(x => x.includes(SECRET_WISH) || x.includes(en['wish.today.letGo']) || x.includes(theirs['wish.today.letGo'])), [], language);
     await act(async () => today.unmount());
-    const edit = await asPaid(() => wishMount('wish', waiting, { mode: 'edit' }));
-    assert.equal(href(edit), undefined, `${language}: changing her wish`);
-    assert.ok(strings(edit).includes(en['wish.now.title']), language);
-    await act(async () => edit.unmount());
-    const writer = await asPaid(() => wishMount('pages', waiting));
-    assert.equal(href(writer), undefined, `${language}: her pages`);
-    assert.ok(strings(writer).includes(en['wish.pages.done']), language);
-    await act(async () => writer.unmount());
+    assert.equal(href(await asPaid(() => wishMount('wish', waiting, { mode: 'edit' }))), '/today', `${language}: changing her wish`);
+    assert.equal(href(await asPaid(() => wishMount('pages', waiting))), '/today', `${language}: her pages`);
 
     local.delete(OWN_NIGHT_CONSENT);
     const night = await asPaid(() => mount('ownNight', { ...mindsetAdult, language }));
-    // Her own night is not offered in Korean or Chinese at all, so only a Spanish phone can use the wish there.
+    // Her own night is not offered in Korean or Chinese at all, so only a Spanish phone gets as far as the editor.
     if (language === 'es') {
       await press(night, theirs['ownNight.new']);
-      assert.ok(strings(night).includes(en['wish.night.use']), `${language}: her wish is offered to her night`);
+      assert.ok(strings(night).includes(theirs['ownNight.wish']), `${language}: the editor is open`);
+      assert.deepEqual(texts(night).filter(x => x.includes(en['wish.night.use']) || x.includes(theirs['wish.night.use'])), [], `${language}: her wish is not offered to her night`);
     } else {
       assert.equal(href(night), '/nights', `${language}: her own night`);
     }
     await act(async () => night.unmount());
     local.set(OWN_NIGHT_CONSENT, 'yes');
+    assert.equal(phoneFiles().get(WISH_FILE), seedWish(), `${language}: her wish is as she left it`);
   }
 });

@@ -7,12 +7,11 @@ import { journeyLanguage } from '../model';
 import { useSettings, useT } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, TextLink, hangulWords, usePalette } from '../ui';
-import { wishLanguage } from './open';
 
-/** The wish screens' words: her journey language, or English while hers waits for a native reader (open.ts). */
+/** The wish screens' words, in her journey language. A language waiting for a native reader never gets here (open.ts). */
 export function useWishT() {
   const { settings } = useSettings();
-  const locale = wishLanguage(journeyLanguage(settings));
+  const locale = journeyLanguage(settings);
   return useMemo(() => {
     const t = (key: Key, values: Record<string, string | number> = {}) => translate(key, { ...values, locale });
     t.locale = locale;
