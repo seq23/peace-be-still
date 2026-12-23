@@ -87,6 +87,11 @@ test('the crisis card buttons follow the reply text, in its order, from the same
   assert.deepEqual(urls('Please call 1-800-799-7233. If you ever think about ending your life, call or text 988. If you are in danger this minute, call 911.'), ['tel:18007997233', 'sms:88788?body=START', 'tel:988', 'sms:988']);
 });
 
+test('the error note texts 988 with AYUDA prefilled for Spanish, and plain for English', () => {
+  assert.equal(regionHelp('US', 'es').links[1].url, 'sms:988?body=AYUDA');
+  assert.equal(regionHelp('US', 'en').links[1].url, 'sms:988');
+});
+
 test('each language reads its own Bible, and a Korean or Chinese verse always carries its credit line', () => {
   assert.deepEqual(TRANSLATION_OF, { en: 'KJV', es: 'RV1909', ko: 'KRV', 'zh-Hans': 'CUVS', 'zh-Hant': 'CUVT' });
   const krv = JSON.parse(readFileSync('../content/bible/krv_source.json', 'utf8'));

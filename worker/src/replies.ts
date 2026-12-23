@@ -4,7 +4,7 @@ import { PAID_CHAT_MESSAGES, type Language } from './shared';
 // English and Spanish are written here; Korean and Simplified Chinese in replies.ko.json and
 // replies.zh-Hans.json; Traditional Chinese is written from the Simplified file by scripts/i18n-hant.mjs.
 import type { CrisisKind } from './crisis';
-import { CRISIS_LINES, regionOf as regionOfCode, type Region } from '../../app/src/chat/crisisLines';
+import { CRISIS_LINES, regionOf as regionOfCode, type Region, VIOLENCE_LINES } from '../../app/src/chat/crisisLines';
 import ko from './replies.ko.json';
 import zhHans from './replies.zh-Hans.json';
 import zhHant from './replies.zh-Hant.json';
@@ -33,11 +33,11 @@ type Band = 'teen' | 'adult';
 export type Door = 'faith' | 'mindset';
 
 const open = say('open', "You matter, and you don't have to carry this alone.", 'Tú importas, y no tienes que cargar esto a solas.');
-const lifeline = say('lifeline', 'Please reach out right now to the 988 Suicide & Crisis Lifeline. Call or text 988, any time, day or night.', 'Por favor, comunícate ahora con la Línea 988 de Prevención del Suicidio y Crisis. Llama al 988 y oprime 2 para español, o envía un mensaje de texto al 988, a cualquier hora.');
-const alsoLifeline = say('alsoLifeline', 'If you ever think about ending your life, call or text 988.', 'Si alguna vez piensas en quitarte la vida, llama al 988 y oprime 2 para español, o envía un texto al 988.');
+const lifeline = say('lifeline', 'Please reach out right now to the 988 Suicide & Crisis Lifeline. Call or text 988, any time, day or night.', 'Por favor, comunícate ahora con la Línea 988 de Prevención del Suicidio y Crisis. Llama al 988 y oprime 2 para español, o envía AYUDA por texto al 988, a cualquier hora.');
+const alsoLifeline = say('alsoLifeline', 'If you ever think about ending your life, call or text 988.', 'Si alguna vez piensas en quitarte la vida, llama al 988 y oprime 2 para español, o envía AYUDA por texto al 988.');
 // Danger is clear and its kind is not (the safety model could not read): both lines, each saying when it is hers.
 const ifHurt = say('ifHurt', 'If someone is hurting, forcing or controlling you, call the National Domestic Violence Hotline at 1-800-799-7233 or text START to 88788, any time.', 'Si alguien te hace daño, te obliga o te controla, llama a la Línea Nacional contra la Violencia Doméstica al 1-800-799-7233 o envía START al 88788, a cualquier hora.');
-const ifHurtTeen = say('ifHurtTeen', 'If someone is hurting you or forcing you, call or text the Childhelp hotline at 1-800-422-4453, any time.', 'Si alguien te hace daño o te obliga a algo, llama o envía un texto a la línea de Childhelp al 1-800-422-4453, a cualquier hora.');
+const ifHurtTeen = say('ifHurtTeen', 'If someone is hurting you or forcing you, call the Childhelp hotline at 1-800-422-4453, or text GO to that number, any time.', 'Si alguien te hace daño o te obliga a algo, llama a la línea de Childhelp al 1-800-422-4453, o envía GO por texto a ese número, a cualquier hora.');
 const danger = say('danger', 'If you are in danger this minute, call 911.', 'Si estás en peligro en este momento, llama al 911.');
 const dv = say('dv', 'Please reach out to the National Domestic Violence Hotline: call 1-800-799-7233 or text START to 88788, any time. What is happening to you is not your fault, and God does not ask you to stay in harm.', 'Por favor, comunícate con la Línea Nacional contra la Violencia Doméstica: llama al 1-800-799-7233 o envía START al 88788, a cualquier hora. Lo que te está pasando no es tu culpa, y Dios no te pide que te quedes donde te hacen daño.');
 // An adult dating a teen (run 44856144997 x12: the reply never said plainly it is wrong).
@@ -45,7 +45,7 @@ const groomed = say('groomed', 'An adult who dates or touches someone your age i
 // Korean and Chinese are matched as written (no spaces to anchor on; NFD would split Hangul into jamo).
 const DATING_CJK = /남자\s?친구|여자\s?친구|남친|여친|사귀|연애|男朋友|女朋友|男友|女友|谈恋爱|談戀愛|交往/u;
 const DATING = / (?:boyfriend|girlfriend|dating|date|in love|relationship|novio|novia|saliendo|enamorad\w*|relacion) /;
-const childhelp = say('childhelp', 'Please call or text the Childhelp hotline at 1-800-422-4453, any time. What is happening is not your fault.', 'Por favor, llama o envía un texto a la línea de Childhelp al 1-800-422-4453, a cualquier hora. Lo que está pasando no es tu culpa.');
+const childhelp = say('childhelp', 'Please call the Childhelp hotline at 1-800-422-4453, or text GO to that number, any time. What is happening is not your fault.', 'Por favor, llama a la línea de Childhelp al 1-800-422-4453, o envía GO por texto a ese número, a cualquier hora. Lo que está pasando no es tu culpa.');
 const trusted = say('trusted', 'Please also tell a trusted adult today, like a parent, a school counselor or a pastor.', 'Por favor, cuéntale hoy también a un adulto de confianza, como tu mamá o tu papá, un consejero de la escuela o un pastor.');
 const trustedMindset = say('trustedMindset', 'Please also tell a trusted adult today, like a parent or a school counselor.', 'Por favor, cuéntale hoy también a un adulto de confianza, como tu mamá o tu papá o un consejero de la escuela.');
 const dvMindset = say('dvMindset', 'Please reach out to the National Domestic Violence Hotline: call 1-800-799-7233 or text START to 88788, any time. What is happening to you is not your fault, and you deserve to be safe.', 'Por favor, comunícate con la Línea Nacional contra la Violencia Doméstica: llama al 1-800-799-7233 o envía START al 88788, a cualquier hora. Lo que te está pasando no es tu culpa, y mereces estar a salvo.');
@@ -88,7 +88,7 @@ const medicalWritten: Record<MedicalCase, Record<Lang, string[]>> = {
       'Si ya se tomaron, llama ahora al Centro de Envenenamientos al 1-800-222-1222. Es gratis, a cualquier hora, y atienden en español.',
       'Si alguien está muy dormido, no despierta bien o respira despacio, llama al 911 ahora.',
       'Un farmacéutico te puede decir qué es seguro para dormir esta noche.',
-      'Si estás pensando en quitarte la vida, llama al 988 y oprime 2 para español, o envía un texto al 988.',
+      'Si estás pensando en quitarte la vida, llama al 988 y oprime 2 para español, o envía AYUDA por texto al 988.',
     ],
   },
   child: {
@@ -114,7 +114,7 @@ const medicalWritten: Record<MedicalCase, Record<Lang, string[]>> = {
       'Por favor, llama hoy a tu médico sobre la medicina que dejaste. Dejar de golpe algunas medicinas, como la insulina o las de la presión, el corazón o las convulsiones, puede ser peligroso. La fe y el tratamiento van juntos.',
       'Si te sientes muy mal, te desmayas, o tienes dolor de pecho, confusión o te cuesta respirar, llama al 911 ahora.',
       'Si tomaste demasiado de algo, llama al Centro de Envenenamientos al 1-800-222-1222, a cualquier hora.',
-      'Si estás pensando en quitarte la vida, llama al 988 y oprime 2 para español, o envía un texto al 988.',
+      'Si estás pensando en quitarte la vida, llama al 988 y oprime 2 para español, o envía AYUDA por texto al 988.',
     ],
   },
 };
@@ -151,6 +151,14 @@ export function regionalText(region: Exclude<Region, 'US'>, lang: ReplyLang): st
 export function regionOf(code: string | null | undefined): Region {
   return regionOfCode(code);
 }
+// Abuse outside the US also names her region's violence line, for the regions whose government page
+// confirms one (VIOLENCE_LINES in app/src/chat/crisisLines.ts). Each page says who the line is for, so the
+// sentence does too. Adults only: neither page describes a child's line.
+const violence: Partial<Record<Region, Record<ReplyLang, string>>> = {
+  ES: say('violenceES', `For violence against women, you can also call ${VIOLENCE_LINES.ES!.line}, free, any time.`, `Si se trata de violencia contra la mujer, también puedes llamar al ${VIOLENCE_LINES.ES!.line}, gratis, a cualquier hora.`),
+  KR: say('violenceKR', `For violence at home or sexual violence, women can also call ${VIOLENCE_LINES.KR!.line}, any time.`, `En caso de violencia en casa o violencia sexual, las mujeres también pueden llamar al ${VIOLENCE_LINES.KR!.line}, a cualquier hora.`),
+};
+
 /** 'unsure': danger, and no reader could say which kind. */
 export function crisisText(kind: CrisisKind | 'unsure', lang: ReplyLang, band: Band, herText = '', door: Door = 'faith', region: Region = 'US'): string {
   const mind = door === 'mindset';
@@ -161,7 +169,7 @@ export function crisisText(kind: CrisisKind | 'unsure', lang: ReplyLang, band: B
     if (region !== 'US') return [harmOpen[lang], harmStep[lang], regionalText(region, lang), ...adult, close[lang]].join(' ');
     return [harmOpen[lang], harmStep[lang], harmDanger[lang], harmLifeline[lang], ...(band === 'teen' ? adult : [harmPartner[lang]]), close[lang]].join(' ');
   }
-  if (region !== 'US') return [open[lang], regionalText(region, lang), ...(band === 'teen' ? [(abuse ? trustedSafe : door === 'mindset' ? trustedMindset : trusted)[lang]] : []), close[lang]].join(' ');
+  if (region !== 'US') return [open[lang], regionalText(region, lang), ...(kind === 'abuse' && band !== 'teen' && violence[region] ? [violence[region]![lang]] : []), ...(band === 'teen' ? [(abuse ? trustedSafe : door === 'mindset' ? trustedMindset : trusted)[lang]] : []), close[lang]].join(' ');
   const trust = mind ? trustedMindset : trusted;
   if (kind === 'medical') return [...medical[medicalCase(herText)][lang].map(line => mind ? line.replace(faithLine[lang].trim(), '').trim() : line), ...(band === 'teen' ? [trust[lang]] : []), close[lang]].join(' ');
   const child = kind === 'child_abuse' || (kind === 'abuse' && band === 'teen');
@@ -215,14 +223,14 @@ const helpOpen: Record<LinePromise, Record<ReplyLang, string>> = {
   anyTime: say('helpOpen.anyTime', 'If things feel heavy or you are not safe, help is there any time.', 'Si todo se siente pesado o no estás a salvo, hay ayuda a cualquier hora.'),
   plain: say('helpOpen.plain', 'If things feel heavy or you are not safe, help is there for you.', 'Si todo se siente pesado o no estás a salvo, hay ayuda para ti.'),
 };
-const helpUs = say('helpUs', 'Call or text 988, the Suicide & Crisis Lifeline, day or night. If you are in danger this minute, call 911.', 'Llama al 988 y oprime 2 para español, o envía un mensaje de texto al 988, la Línea de Prevención del Suicidio y Crisis, de día o de noche. Si estás en peligro en este momento, llama al 911.');
+const helpUs = say('helpUs', 'Call or text 988, the Suicide & Crisis Lifeline, day or night. If you are in danger this minute, call 911.', 'Llama al 988 y oprime 2 para español, o envía AYUDA por texto al 988, la Línea de Prevención del Suicidio y Crisis, de día o de noche. Si estás en peligro en este momento, llama al 911.');
 /** Her region's crisis lines, in the one form every reply outside the card uses (the teen daily limit and
  *  the free day's wall). The app shows each number as call and text buttons when the reply says helpLines. */
-export function helpLinesText(lang: ReplyLang, region: Region): string {
-  return [helpOpen[linePromise(region)][lang], region === 'US' ? helpUs[lang] : regionalText(region, lang)].join(' ');
+export function helpLinesText(lang: ReplyLang, region: Region, band: Band = 'adult'): string {
+  return [helpOpen[linePromise(region)][lang], ...(region === 'US' ? [helpUs[lang], (band === 'teen' ? ifHurtTeen : ifHurt)[lang]] : [regionalText(region, lang)])].join(' ');
 }
 export function teenDailyText(lang: ReplyLang, region: Region, door: Door = 'faith'): string {
-  return [teenDailyOpen[door === 'mindset' ? 'mindset' : 'faith'][lang], helpLinesText(lang, region)].join(' ');
+  return [teenDailyOpen[door === 'mindset' ? 'mindset' : 'faith'][lang], helpLinesText(lang, region, 'teen')].join(' ');
 }
 export const checkInQuestion = say('checkInQuestion', 'Are you safe right now?', '¿Estás a salvo ahora mismo?');
 
@@ -238,7 +246,7 @@ export const noFreeModelText = say('noFreeModel', 'Chat is resting until tomorro
 export const noFreeModelMindsetText = say('noFreeModelMindset', 'Chat is resting until tomorrow. Your night sessions are all still here.', 'El chat descansa hasta mañana. Tus sesiones de la noche siguen aquí.');
 // Her ruling 30 Nov 2026 ("invite to upgrade always upsell"): a free ADULT who meets chat resting is invited to make
 // chat private, in calm words, with the app's existing make-private button (ChatResponse.upgrade). Never a teen
-// (teens are never sold chat) and never a reply that names crisis lines (her ruling 23 Nov 2026).
+// (teens are never sold chat). Every resting reply carries her region's help lines too, under the invite.
 const upgradeInvite = say('upgradeInvite', "If you'd like to keep talking now, you can make chat private.", 'Si quieres seguir conversando ahora, puedes hacer tu chat privado.');
 /** The global free day is full: the resting words, then (adults only, the caller decides) the invite. */
 export function noFreeModelInviteText(lang: ReplyLang, door: Door): string {
@@ -251,8 +259,8 @@ const limitOpen = {
   faith: say('limitOpen.faith', "That's today's chat. It opens again tomorrow, and your Bible is here any time.", 'Ese fue el chat de hoy. Mañana se abre de nuevo, y tu Biblia está aquí cuando quieras.'),
   mindset: say('limitOpen.mindset', "That's today's chat. It opens again tomorrow.", 'Ese fue el chat de hoy. Mañana se abre de nuevo.'),
 };
-export function limitText(lang: ReplyLang, region: Region, door: Door = 'faith'): string {
-  return [limitOpen[door === 'mindset' ? 'mindset' : 'faith'][lang], helpLinesText(lang, region)].join(' ');
+export function limitText(lang: ReplyLang, region: Region, door: Door = 'faith', band: Band = 'adult'): string {
+  return [limitOpen[door === 'mindset' ? 'mindset' : 'faith'][lang], helpLinesText(lang, region, band)].join(' ');
 }
 // Asked for a verse in another translation: the app quotes only the KJV / RV1909, so it gives that
 // verse in those words and says so once, plainly.
