@@ -24,7 +24,7 @@ import { BRIDGE } from "./bridge.mjs";
 import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS, TEACHER_I18N, TEACHER_PATHS_ES } from "./teachers.mjs";
 import { claimText } from "./parts.mjs";
 import { PROMO_PAGES } from "./promo-code.mjs";
-import { CANCEL_PAGE, SHOTS, VIDEO, VIDEO_H, videoBlock, HUSH, comparison, freeChat, legal, signup, BIBLE_CHAT, BC_READ } from "./bible-chat.mjs";
+import { CANCEL_PAGE, SHOTS, VIDEO, VIDEO_H, videoBlock, HUSH, freeCompare, freeChat, legal, signup, BIBLE_CHAT, BC_READ } from "./bible-chat.mjs";
 
 // A page with a MOVED line (site/src/app.js) is retired: its source stays, it is not built.
 const ALL = [
@@ -197,7 +197,7 @@ ${SHOTS.chat(true)}
 ${SHOTS.stories()}
 </section>`],
       HUSH,
-      ["What you pay: Bible Chat and Peace Be Still", comparison()],
+      ["What is free in Bible Chat, and what is free here?", freeCompare()],
       ["What is a Bible chat?", `<p>It is a conversation with an AI about faith and scripture. You might ask what the Bible says about worry, how to pray for a friend, or what a hard passage means. The answer should be short, kind and rooted in named verses, and it should send you to your pastor for your own situation.</p>`],
       ["How accurate are Bible chat apps?", `<p>It varies, which is why the verse matters. YouVersion's founder and CEO, Bobby Gruenewald, said AI models misquote Scripture “at least 15% of the time,” and “Some of them as much as 60% of the time” (reported by <a rel="nofollow noopener" href="https://www.crosswalk.com/headlines/contributors/guest-commentary/ais-bible-misquotes-scripture-according-to-youversion-ceo.html">Crosswalk</a>, 18 Mar 2026). Those are his figures, not a test we ran.</p>
 <p>So ask any Bible chat for a verse you know well, and compare it with your own Bible. The words should match a named translation, and the reference should be one that exists.</p>
@@ -217,7 +217,7 @@ ${V("PRO 30:5-6")}`],
 <tr><td>A daily declaration, basic 7-day plans, saved verses, journal, streak and share cards</td><td>Declaration topics and offline downloads</td></tr>
 </tbody></table>
 <p>There is no trial at all: the free version does not end, and a paid plan starts only when you choose it, with the price shown before you tap. No ads, free or paid.</p>`],
-      ["Is there a Bible chat in a Black church voice or in Spanish?", `<p>Yes, both at launch. <a href="/black-bible-chat/">Hush Harbor · Black Bible Chat &amp; Stories</a> answers in a Black church voice, and <a href="/es/chat-biblico-gratis/">Mi Refugio</a> is the whole chat in Spanish with the Reina-Valera 1909. The Bible text is the same; only the voice changes.</p>`],
+      ["Is there a Bible chat in a Black church voice or in Spanish?", `<p>Yes, both are in the app. <a href="/black-bible-chat/">Hush Harbor · Black Bible Chat &amp; Stories</a> answers in a Black church voice, and <a href="/es/chat-biblico-gratis/">Mi Refugio</a> is the whole chat in Spanish with the Reina-Valera 1909. The Bible text is the same; only the voice changes.</p>`],
       ["Is Peace Be Still out yet?", `<p>{{stores.out}}</p>`],
       [null, `${signup("end")}
 ${legal()}`],

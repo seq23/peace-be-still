@@ -52,7 +52,7 @@ ${PRICE_LINE}
 <p>Bible Chat sells a $39.99 yearly plan too, so Peace Be Still is not the lower price per year. What differs is that Peace Be Still has no trial and no weekly plan, and its free version, ${FREE_LIMIT}, needs no code.</p>
 <p>A free trial usually becomes a paid plan unless you cancel at least 24 hours before it ends. Deleting the app does not cancel it: <a href="${CANCEL_PATH}">the iPhone and Android steps are here</a>.</p>`],
       ["What does Peace Be Still give without a code?", `<p>${FREE_SENTENCE}</p>
-<p>There is no trial and no code to find, so there is nothing to cancel and nothing that starts charging by surprise. ${FREE_AI}</p>
+<p>There is no trial and no code to find, so there is nothing to cancel and nothing that starts charging by surprise. Free chat is shared, so on a very busy day it can run out until tomorrow. ${FREE_AI}</p>
 ${HAGAR()}`],
       ["What if I want more chat?", `<p>The paid plan is $7.99 a month or $39.99 a year, with no weekly plan and no trial; the price is shown before you tap, and you can cancel from a link on the paid screen. ${claimText("en")}</p>`],
       [null, `${signup("end")}

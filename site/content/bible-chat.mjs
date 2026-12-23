@@ -29,13 +29,13 @@ export const freeChat = () => `<p><strong>Up to ${N} free Bible chat messages ev
 // Screenshots of version 1.0.3, resized from the store set and never retouched.
 const shot = (file, alt, caption, first = false, h = 533) => `<figure class="shot"><img src="/media/${file}.webp" width="300" height="${h}" alt="${alt}"${first ? "" : ' loading="lazy"'}><figcaption>${caption}</figcaption></figure>`;
 export const SHOTS = {
-  chat: (first) => shot("app-screen-chat", `The Peace Be Still chat screen: an answer with its Bible verse, marked AI, not a pastor or a person, and 4 of ${N} messages left today`, "Your free chat, with the verse shown and your messages counted.", first),
-  story: (first) => shot("app-screen-story", "A Peace Be Still story screen, In the Beginning, with its painting and the line that says it was retold with AI help", "Today&rsquo;s story, free, with Black faces in the paintings.", first),
-  stories: (first) => shot("app-screen-stories", "The list of Hush Harbor stories in Peace Be Still", "Hush Harbor stories. Today&rsquo;s is free; a plan opens the rest.", first),
+  chat: (first, caption) => shot("app-screen-chat", `The Peace Be Still chat screen: an answer with its Bible verse, marked AI, not a pastor or a person, and 4 of ${N} messages left today`, caption || "Your free chat, with the verse shown and your messages counted.", first),
+  story: (first, caption) => shot("app-screen-story", "A Peace Be Still story screen, In the Beginning, with its painting and the line that says it was retold with AI help", caption || "Today&rsquo;s story, free, with Black faces in the paintings.", first),
+  stories: (first, caption) => shot("app-screen-stories", "The list of Hush Harbor stories in Peace Be Still", caption || "Hush Harbor stories. Today&rsquo;s is free; a plan opens the rest.", first),
 };
 
 export const painting = (id, alt, caption) => `<figure class="painting"><img src="/api/story-art/${id}.webp" width="1024" height="720" loading="lazy" alt="${alt}"><figcaption>${caption}</figcaption></figure>`;
-export const HEM = () => painting("hh-core-010-hem-of-his-garment", "A Hush Harbor painting of a Black woman reaching to touch the hem of Jesus&rsquo; robe in a crowd", "“If I May Touch But His Clothes” (Mark 5:25-34). A Hush Harbor painting, made with AI.");
+export const HEM = () => painting("hh-core-010-hem-of-his-garment", "A Hush Harbor painting of a Black woman standing with her hands clasped, facing Jesus, with a crowd behind them", "“If I May Touch But His Clothes” (Mark 5:25-34). A Hush Harbor painting, made with AI.");
 export const HAGAR = () => painting("hh-fav-01-hagar", "A Hush Harbor painting of Hagar, a Black woman, in the wilderness", "Hagar, from the Hush Harbor stories. A painting made with AI.");
 
 export const VIDEO = {
@@ -44,9 +44,14 @@ export const VIDEO = {
   src: "/media/hush-harbor-peace-be-still.mp4", poster: "/media/hush-harbor-peace-be-still.webp",
 };
 // Nothing loads until she taps (preload="none"); no autoplay, no loop.
-export const videoBlock = () => `<p><strong>Watch Bible stories with Black faces. Your first three Hush Harbor videos are free: Peace, Be Still, Stand Still and See, and Didn&rsquo;t My Lord Deliver Daniel.</strong></p>
-<figure class="hh-video"><video controls preload="none" playsinline width="720" height="1280" poster="${VIDEO.poster}" aria-label="Peace, Be Still, a Hush Harbor video"><source src="${VIDEO.src}" type="video/mp4"></video><figcaption>Peace, Be Still · Mark 4:35-41, King James. A Hush Harbor video, made with AI. Your first three are free in the app.</figcaption></figure>
-<p class="fine">About a minute each. Today&rsquo;s story is free too when it has a video. A plan opens them all.</p>`;
+const VIDEO_WORDS = {
+  lead: "Watch Bible stories with Black faces. Your first three Hush Harbor videos are free: Peace, Be Still, Stand Still and See, and Didn&rsquo;t My Lord Deliver Daniel.",
+  cap: "Peace, Be Still · Mark 4:35-41, King James. A Hush Harbor video, made with AI. Your first three are free in the app.",
+  fine: "About a minute each. Today&rsquo;s story is free too when it has a video. A plan opens them all.",
+};
+export const videoBlock = (words = VIDEO_WORDS) => `<p><strong>${words.lead}</strong></p>
+<figure class="hh-video"><video controls preload="none" playsinline width="720" height="1280" poster="${VIDEO.poster}" aria-label="Peace, Be Still, a Hush Harbor video"><source src="${VIDEO.src}" type="video/mp4"></video><figcaption>${words.cap}</figcaption></figure>
+<p class="fine">${words.fine}</p>`;
 export const VIDEO_H = "Watch a Bible story with Black faces";
 
 export const HUSH = ["See yourself in the story", `<p><strong>Hush Harbor · Black Bible Chat &amp; Stories.</strong> King James scripture, told in a Black church voice, with Black faces in the paintings.</p>
@@ -68,6 +73,26 @@ ${row("Free chat", `“A limited number of AI conversations” (${out(BC_SITE, "
 ${row("Paid chat", "See its listing", claimText("en"))}
 ${row("Black church voice, Black faces", "Not mentioned in its App Store description", "Hush Harbor: a story every day, 80 paintings, 10 videos (first three free)")}
 </tbody></table>`;
+
+// The free page answers "what is free", so it gets its own short comparison rather than the cancel page's table.
+export const freeCompare = () => `<p><strong>${out(BC_SITE, "Bible Chat&rsquo;s site")} promises &ldquo;A limited number of AI conversations&rdquo; and we found no number there (read ${BC_READ}). Our free version states one: up to ${N} messages a day (ages 13 to 17: one AI answer a day).</strong></p>
+<ul>
+<li><strong>Trial.</strong> ${listing("Bible Chat&rsquo;s listing")} offers 7 days, then $4.99 a week. We run no trial: the free version simply stays free.</li>
+<li><strong>Over a year.</strong> That weekly plan adds up to about $259. Our yearly plan is ${yearly}, and Bible Chat also lists yearly plans at $39.99 and $59.99 (US App Store).</li>
+<li><strong>Voice.</strong> Its App Store description does not mention a Black church voice. Ours has Hush Harbor: a story every day and 10 videos, the first three free.</li>
+</ul>`;
+
+// The cancel page's own middle: written for someone who is leaving, not for someone shopping for free chat.
+const CANCEL_VIDEO = {
+  lead: "Cancelling does not have to mean doing without. Peace Be Still plays three Hush Harbor videos at no charge (Black church voice, Black faces): Peace, Be Still, then Stand Still and See, then Didn&rsquo;t My Lord Deliver Daniel.",
+  cap: "Press play on one of them now: the storm on the lake, from Mark 4 in the King James. This video was made with AI.",
+  fine: "Each runs close to a minute. When the story of the day has a video, you can watch that at $0 as well; the full set comes with a plan.",
+};
+const CANCEL_HUSH = `<p>If what you wanted was a voice that sounds like home, try <a href="/black-bible-chat/">Hush Harbor · Black Bible Chat &amp; Stories</a>. You ask in your own words and the answer comes from the King James, in a Black church voice. Its stories are read the same way, with Black faces in the paintings.</p>
+${HEM()}
+<p>One story opens each day without paying, and a paid plan unlocks the ones you missed.</p>`;
+const CANCEL_CHAT = `<p><strong>You can keep asking after you cancel. Peace Be Still answers up to ${N} messages a day (ages 13 to 17: one AI answer a day) for $0. For an adult that is as many as ${N * 30} over 30 days, with no trial to remember and no ads.</strong></p>
+<p class="fine">Those sit in one chat each day. Everyone draws on the same free supply, so a heavy day can use it up before tomorrow. Your words go to a free AI service that may keep and use them, so do not type anyone&rsquo;s name.</p>`;
 
 const D = { published: "2026-11-18", updated: "2026-12-22", publishedText: "18 Nov 2026", updatedText: BC_READ };
 
@@ -107,15 +132,15 @@ export const CANCEL_PAGE = {
 <li>Paid by card on the web: write to support@thebiblechat.com. Its terms say fees are otherwise non-refundable, unless the law says different.</li>
 </ul>`],
     [null, `<section class="qa">${signup("top")}
-${SHOTS.chat(true)}
+${SHOTS.chat(true, `The chat you would move to: every answer shows its verse, and it counts down what is left of your ${N}.`)}
 </section>`],
-    [VIDEO_H, videoBlock()],
-    HUSH,
-    ["A story for tonight", SHOTS.story()],
+    ["Three videos to watch before you pay anyone", videoBlock(CANCEL_VIDEO)],
+    ["Want it in a Black church voice?", CANCEL_HUSH],
+    ["Something for the night you cancel", SHOTS.story(false, "A story to end the day on, retold with AI help. The one for today costs nothing.")],
     ["What you pay: Bible Chat and Peace Be Still", comparison()],
-    [`Free Bible chat: up to ${N} messages every day`, freeChat()],
+    ["Still want to talk it through? Ask here at no charge", CANCEL_CHAT],
     [null, `<section class="qa">${signup("middle")}
-${SHOTS.stories()}
+${SHOTS.stories(false, "The Hush Harbor shelf you would open: a new one is unlocked each day.")}
 </section>`],
     ["Cancel a Bible Chat free trial", `<p>${listing("Bible Chat&rsquo;s listing")} states a free 7-day trial, then a weekly plan at $4.99 (read ${BC_READ}). Its ${out(BC_TERMS, "terms")} say you are billed unless you cancel at least 24 hours before the trial ends. Use the iPhone or Android steps above.</p>`],
     ["Cancel Bible Chat Premium or membership", `<p>Premium and membership are the same thing here: a subscription. Cancel it with the steps above, in the store where you paid. You can normally keep using what you paid for until that period ends.</p>`],
