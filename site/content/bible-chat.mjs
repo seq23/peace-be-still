@@ -88,7 +88,7 @@ const CANCEL_VIDEO = {
   cap: "Press play on one of them now: the storm on the lake, from Mark 4 in the King James. This video was made with AI.",
   fine: "Each runs close to a minute. When the story of the day has a video, you can watch that at $0 as well; the full set comes with a plan.",
 };
-const CANCEL_HUSH = `<p>If what you wanted was a voice that sounds like home, try <a href="/black-bible-chat/">Hush Harbor · Black Bible Chat &amp; Stories</a>. You ask in your own words and the answer comes from the King James, in a Black church voice. Its stories are read the same way, with Black faces in the paintings.</p>
+const CANCEL_HUSH = `<p>If what you wanted was a voice that sounds like home, try <a href="/black-bible-chat/">Hush Harbor · Black Bible Chat &amp; Stories</a>. You ask in your own words and get an AI answer with its King James verse, in a Black church voice. Its stories are read the same way, with Black faces in the paintings.</p>
 ${HEM()}
 <p>One story opens each day without paying, and a paid plan unlocks the ones you missed.</p>`;
 const CANCEL_CHAT = `<p><strong>You can keep asking after you cancel. Peace Be Still answers up to ${N} messages a day (ages 13 to 17: one AI answer a day) for $0. For an adult that is as many as ${N * 30} over 30 days, with no trial to remember and no ads.</strong></p>

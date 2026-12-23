@@ -242,6 +242,8 @@ export function storeCtaHtml(lang, store = storeConfig(), source = "", page = ""
   </div>
 </section><!-- cta:end -->`;
 }
+// The two sentences that go with every unlimited claim (her ruling 24 Nov 2026), in the app's own words.
+const paidSmallPrint = (lang) => { const c = privacyClaim(lang); return `${c.promise} ${c.small}`; };
 // The strong sign-up blocks of the cancel, promo code and free Bible chat pages (panel 22 Dec 2026), top,
 // middle and end. Like the store CTA, only apply-cta.mjs writes them, between their markers, so their badges
 // and counts follow store.json and the app. With no store live there is nothing to sell: the block is empty.
@@ -251,14 +253,14 @@ const SIGNUP = {
     top: () => ({ h: "Done paying by the week? Chat free tonight.", p: `Up to ${facts().free} free messages every day. No trial, no weekly plan, no card to start. The chat is in the iPhone and Android app, not on this website.`, b: "Get the free chat app" }),
     nocode: () => ({ h: "No code. No trial. Just start.", p: `Up to ${facts().free} free messages every day. No trial, no weekly plan, no card to start. The chat is in the iPhone and Android app, not on this website.`, b: "Get the free chat app" }),
     middle: () => ({ h: "Hear the Bible in a Black church voice.", p: "Your first three Hush Harbor videos are free. So are today&rsquo;s story and the whole King James Bible.", b: "Get the app to watch free" }),
-    end: () => ({ h: "Keep your $4.99 this week.", p: `Start free and stay free. Want unlimited Bible chat? ${facts().monthly} a month or ${facts().yearly} a year, price shown before you tap.`, small: `Private for your first ${facts().paid} messages each day; after that, chat keeps going, just not private.`, b: "Get Peace Be Still free" }),
+    end: () => ({ h: "Keep your $4.99 this week.", p: `Start free and stay free. Want unlimited Bible chat? ${facts().monthly} a month or ${facts().yearly} a year, price shown before you tap.`, small: paidSmallPrint("en"), b: "Get Peace Be Still free" }),
   },
   // The Spanish cancel draft: store badges only (the /open/ page it would point to is the English one).
   es: {
     age: "De 13 a 17 a\u00f1os: una respuesta de IA al d\u00eda.",
     top: () => ({ h: "\u00bfYa basta de pagar por semana? Chatea gratis esta noche.", p: `Hasta ${facts().free} mensajes gratis cada d\u00eda. Sin prueba, sin plan semanal, sin tarjeta para empezar.` }),
     middle: () => ({ h: "Escucha la Biblia en espa\u00f1ol.", p: "La historia de hoy y la Biblia completa son gratis." }),
-    end: () => ({ h: "Qu\u00e9date con tus $4.99 esta semana.", p: `Empieza gratis y sigue gratis. \u00bfQuieres chat b\u00edblico sin l\u00edmite? ${facts().monthly} al mes o ${facts().yearly} al a\u00f1o, con el precio a la vista antes de tocar.`, small: `Privado en los primeros ${facts().paid} mensajes de cada d\u00eda; despu\u00e9s el chat sigue, solo que ya no es privado.` }),
+    end: () => ({ h: "Qu\u00e9date con tus $4.99 esta semana.", p: `Empieza gratis y sigue gratis. \u00bfQuieres chat b\u00edblico sin l\u00edmite? ${facts().monthly} al mes o ${facts().yearly} al a\u00f1o, con el precio a la vista antes de tocar.`, small: paidSmallPrint("es") }),
   },
 };
 export function signupHtml(kind, lang, store = storeConfig(), source = "", page = "", door = "neutral") {
