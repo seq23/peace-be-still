@@ -271,6 +271,34 @@ export async function readVisits(url, env) {
   });
 }
 
+// iPhone Safari plays a video only from a server that answers byte ranges, and Workers static assets answer
+// every Range request with the whole file (200). So our own videos are sliced here: 206, or 416 past the end.
+// https://developers.cloudflare.com/workers/static-assets/binding/ · https://www.rfc-editor.org/rfc/rfc9110#section-14
+async function video(request, env) {
+  const res = await env.ASSETS.fetch(request);
+  if (res.status !== 200) return res;
+  const headers = new Headers(res.headers);
+  headers.set("Accept-Ranges", "bytes");
+  const whole = () => new Response(res.body, { status: 200, headers });
+  const m = /^bytes=(\d*)-(\d*)$/.exec((request.headers.get("Range") || "").trim());
+  const [, from, to] = m || [];
+  const ifRange = request.headers.get("If-Range");
+  // Anything we do not understand (no range, several ranges, last before first, a stale If-Range) gets the whole file.
+  if (request.method !== "GET" || !m || (!from && !to) || (from && to && Number(to) < Number(from)) || (ifRange && ifRange !== res.headers.get("ETag"))) return whole();
+  const bytes = await res.arrayBuffer();
+  const size = bytes.byteLength;
+  const start = from ? Number(from) : Math.max(size - Number(to), 0);
+  const end = from && to ? Math.min(Number(to), size - 1) : size - 1;
+  if (start >= size) {
+    headers.set("Content-Range", `bytes */${size}`);
+    headers.delete("Content-Length");
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  headers.set("Content-Length", String(end - start + 1));
+  return new Response(bytes.slice(start, end + 1), { status: 206, headers });
+}
+
 async function route(request, env) {
   const url = new URL(request.url);
   if (url.hostname === `www.${APEX}`) {
@@ -294,6 +322,7 @@ async function route(request, env) {
   const go = goTarget(url);
   if (go) return new Response(null, { status: 302, headers: { Location: go.location, "Cache-Control": "no-store" } });
   if (p === "/waitlist/remove" || p === "/es/waitlist/remove") return removeForm(p.startsWith("/es/") ? "es" : "en", url.searchParams.get("t"));
+  if (p.startsWith("/media/") && p.endsWith(".mp4")) return video(request, env);
   return env.ASSETS.fetch(request);
 }
 
