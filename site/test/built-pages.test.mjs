@@ -41,9 +41,12 @@ test("a search-engine page in Spanish gets the Spanish store badges", () => {
     const file = join(out, "questions/prueba/index.html");
     // What the engine writes for a Spanish record: lang="es" and no store block.
     writeFileSync(file, '<!doctype html><html lang="es"><head></head><body><main><article class="search-loop-page"><h1>Prueba</h1></article></main></body></html>');
+    const campaigns = () => readFileSync(new URL("../config/campaigns.json", import.meta.url), "utf8");
+    const before = campaigns();
     execFileSync(process.execPath, [join(scripts, "apply-cta.mjs")], { env: { ...process.env, PBS_SITE_OUT: out + "/" }, stdio: "pipe" });
     const built = readFileSync(file, "utf8");
     assert.match(built, /google-play-es\.png/);
     assert.doesNotMatch(built, /google-play-en\.png/);
+    assert.equal(campaigns(), before, "a test's page was written into the real campaign list");
   } finally { rmSync(out, { recursive: true, force: true }); }
 });

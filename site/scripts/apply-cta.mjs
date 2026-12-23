@@ -45,7 +45,7 @@ export function applyCta() {
   const list = `${JSON.stringify([...campaigns].sort(), null, 1)}\n`;
   let was = "";
   try { was = readFileSync(CAMPAIGNS, "utf8"); } catch {}
-  if (list !== was) writeFileSync(CAMPAIGNS, list);
+  if (list !== was && !process.env.PBS_SITE_OUT) writeFileSync(CAMPAIGNS, list); // a test's copy never names a campaign
   return n;
 }
 if (import.meta.url === `file://${process.argv[1]}`) console.log(`OUTPUT apply-cta: store CTA on ${applyCta()} pages`);

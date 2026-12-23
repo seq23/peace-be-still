@@ -77,6 +77,11 @@
     "exclude_words": [
       "black bible stories",
       "speak life",
+      "salmo 4 8",
+      "salmos 4 8",
+      "salmo 4 versiculo 8",
+      "salmos 4 versiculo 8",
+      "salmo 4 verso 8",
       "manifest",
       "manifesting",
       "law of attraction",
@@ -98,6 +103,19 @@
   "action": {
     "label": "Where to get Peace Be Still",
     "url": "https://peacebestillapp.com/#get-the-app"
+  },
+  "languages": {
+    "es": {
+      "action": {
+        "label": "Descarga Peace Be Still",
+        "url": "https://peacebestillapp.com/es/#get-the-app"
+      },
+      "home_url": "/es/",
+      "section_url": "/es/preguntas/",
+      "section_name": "Preguntas",
+      "header_html": "<a class=\"skip\" href=\"#main\">Ir al contenido</a><header class=\"wrap site-head\"><a class=\"brand\" href=\"/es/\" aria-label=\"Peace Be Still, inicio\"><picture><source srcset=\"/brand/pbs-wordmark-dark.svg\" media=\"(prefers-color-scheme: dark)\"><img src=\"/brand/pbs-wordmark-light.svg\" alt=\"Peace Be Still\" width=\"225\" height=\"36\"></picture></a><a class=\"lang\" href=\"/\" hreflang=\"en\" lang=\"en\">English ›</a></header>",
+      "footer_html": "<footer class=\"site-foot\"><div class=\"wrap\"><span>Peace Be Still · una app de Spry Labs</span><nav aria-label=\"Pie de página\"><a href=\"/es/preguntas/\">Preguntas</a><a href=\"/about\">Acerca de</a><a href=\"/es/privacidad\">Privacidad</a><a href=\"/es/terminos\">Términos</a><a href=\"/\" hreflang=\"en\" lang=\"en\">English</a></nav><p class=\"care\">Las respuestas del chat son de IA, no de un pastor, terapeuta o médico. En una crisis en EE. UU., llama o escribe al 988.</p></div></footer>"
+    }
   },
   "allowed_link_targets": [
     "https://peacebestillapp.com",
