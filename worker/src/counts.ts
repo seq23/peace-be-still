@@ -34,12 +34,14 @@ export async function admit(db: D1Database, insert: D1PreparedStatement, day: st
   if (!test) { await insert.run(); return; }
   await db.batch([insert, db.prepare('UPDATE chat_global_day SET messages = max(0, messages - 1) WHERE day = ?').bind(day), bumpStatement(db, day, 'test_admitted')]);
 }
+export const deviceRefund = (db: D1Database, day: string, device: string, n: number) =>
+  db.prepare('UPDATE chat_device_day SET messages = max(0, messages - ?) WHERE day = ? AND device = ?').bind(n, day, device);
 /** Gives back messages admitted but never answered (busy, or every rung out): she is not charged for them.
  *  Chat and "Write your own night" share it (one write is SCENE_MESSAGE_COST messages). */
-export async function refundMessage(db: D1Database, day: string, device: string, hash: string, n = 1, global = true): Promise<void> {
+export async function refundMessage(db: D1Database, day: string, device: string | null, hash: string, n = 1, global = true): Promise<void> {
   // global false: a test message (index.ts testTraffic) never took from the app-wide day, so it gives nothing back to it.
   await db.batch([
-    db.prepare('UPDATE chat_device_day SET messages = max(0, messages - ?) WHERE day = ? AND device = ?').bind(n, day, device),
+    ...(device === null ? [] : [deviceRefund(db, day, device, n)]), // null: hers is already back (giveUp.ts)
     db.prepare('UPDATE chat_ip_day SET messages = max(0, messages - ?) WHERE day = ? AND ip_hash = ?').bind(n, day, hash),
     ...(global ? [db.prepare('UPDATE chat_global_day SET messages = max(0, messages - ?) WHERE day = ?').bind(n, day)] : []),
   ]);
