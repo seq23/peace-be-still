@@ -4702,6 +4702,30 @@ wishTest('wish: own night sends nothing of her wish before her yes, then her yes
   await act(async () => next.unmount());
 });
 
+wishTest('wish: a night written by hand from a filled box, then the wish let go: her wish is in no file', async () => {
+  await freshWish();
+  phoneFiles().set(WISH_FILE, seedWish());
+  local.delete(OWN_NIGHTS);
+  local.set(OWN_NIGHT_CONSENT, 'yes');
+  const night = await asPaid(() => mount('ownNight', mindsetAdult));
+  await press(night, 'Write a new night');
+  await act(async () => { await Promise.resolve(); });
+  assert.equal(inputs(night).find(n => n.props.accessibilityLabel === 'What do you hope for?')!.props.value, SECRET_WISH, 'the box starts with her wish');
+  await press(night, en['ownNight.myself']);
+  await typeInto(night, 'Your moment', sceneText);
+  await press(night, 'Save this night');
+  await act(async () => night.unmount());
+  assert.deepEqual(ownNightsSaved().map(n => n.scene), [sceneText]);
+  const today = await asPaid(() => mount('today', wishMindset));
+  await press(today, en['wish.today.letGo']);
+  await press(today, en['wish.today.letGoYes']);
+  await act(async () => today.unmount());
+  assert.equal(storedWish().wish, null);
+  assert.deepEqual([...phoneFiles().values(), ...local.values()].filter(x => String(x).includes('Larkspur')), [], 'her wish is in no file');
+  clearNights();
+  local.delete(OWN_NIGHT_CONSENT);
+});
+
 wishTest('wish: nothing she writes leaves the phone before her yes: no request, log, link, share or route carries it', async () => {
   await freshWish();
   local.delete(OWN_NIGHT_CONSENT);
