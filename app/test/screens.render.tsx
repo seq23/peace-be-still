@@ -2594,7 +2594,7 @@ test('a screen that throws shows the calm error screen in the app language, and 
 
 // The daily reminder: a fake phone with a real schedule (one entry per id) and a permission that answers once.
 const reminders = require('../src/reminders') as typeof import('../src/reminders');
-const { REMINDER_KEY } = require('../src/reminders/reminder') as typeof import('../src/reminders/reminder');
+const { REMINDER_KEY, IDS_369 } = require('../src/reminders/reminder') as typeof import('../src/reminders/reminder');
 function notificationPhone(permission: 'granted' | 'denied' | 'undetermined' = 'undetermined', answer: 'granted' | 'denied' = 'granted') {
   const status = (s: string) => ({ granted: s === 'granted', canAskAgain: s === 'undetermined', status: s });
   const phone = {
@@ -2666,6 +2666,44 @@ test('"Turn on the reminder" asks the phone once and books exactly one daily rem
   }
   assert.equal(phone.schedule.size, 1);
   assert.equal(phone.asked, 1, 'reopening never prompts');
+});
+
+/** A phone with the morning and night 3-6-9 reminders booked and saved, and no daily one. */
+function phoneWith369() {
+  onPhone();
+  const phone = notificationPhone('granted');
+  for (const id of [IDS_369[0], IDS_369[2]]) phone.schedule.set(id, { content: { body: en['reminder.body.369'] }, trigger: {} });
+  local.set(REMINDER_KEY, JSON.stringify({ on: false, parts369: [true, false, true] }));
+  return phone;
+}
+const mindsetPerson: Settings = { ...base, door: 'mindset', journey: 'living-in-the-end' };
+
+test('Settings never says nothing is sent while 3-6-9 reminders ring, and its switch turns them off', async () => {
+  const phone = phoneWith369();
+  const settings = await mount('settings', mindsetPerson);
+  await settle();
+  const toggle = () => host(settings, 'Pressable').find(n => n.props.role === 'switch' && n.props['aria-label'] === en['reminder.settings.title'])!;
+  assert.deepEqual([...phone.schedule.keys()], [IDS_369[0], IDS_369[2]]);
+  assert.equal(toggle().props['aria-checked'], true);
+  assert.ok(strings(settings).includes(en['reminder.settings.replaced']));
+  assert.ok(!strings(settings).includes(en['reminder.settings.off']));
+  await act(async () => toggle().props.onPress());
+  await settle();
+  assert.equal(phone.schedule.size, 0);
+  assert.equal(toggle().props['aria-checked'], false);
+  assert.ok(strings(settings).includes(en['reminder.settings.off']));
+});
+
+test("changing to the God's Word door stops the 3-6-9 reminders at once, with no reminder screen open", async () => {
+  const phone = phoneWith369();
+  let save!: (next: Settings) => void;
+  const App = () => { save = useSettings().save; return <screens.root.Root fontsLoaded />; };
+  await mount('root', mindsetPerson, {}, App);
+  await settle();
+  assert.equal(phone.schedule.size, 2, 'on the Mindset door they stay booked');
+  await act(async () => save({ ...base, journey: 'psalm-nights' }));
+  await settle();
+  assert.equal(phone.schedule.size, 0);
 });
 
 test('Settings has one reminder switch and the time; off clears the schedule at once', async () => {
@@ -4936,4 +4974,42 @@ wishTest('ways: counting is free, on a phone that has never paid', async () => {
   await press(tree, en['wish.ways.said']);
   assert.equal(countNow(tree), '1 of 3');
   await act(async () => tree.unmount());
+});
+
+wishTest('ways: a part picked last night never takes this morning\'s line, with the box closed or still open', async () => {
+  for (const stillTyping of [false, true]) {
+    await phoneWithWish();
+    clock.now = () => new Date(2026, 11, 22, 21, 12);
+    const tree = await wayMount('369');
+    await press(tree, en['wish.ways.type']);
+    await act(async () => inputs(tree)[0].props.onFocus());
+    if (!stillTyping) await act(async () => inputs(tree)[0].props.onBlur());
+    assert.equal(countNow(tree), '0 of 9');
+    clock.now = () => new Date(2026, 11, 23, 9, 12);
+    await act(async () => { for (const tell of (globalThis as any).__pbsAppState) tell('active'); });
+    assert.equal(countNow(tree), '0 of 3', `still typing: ${stillTyping}`);
+    await closePaid(tree);
+  }
+});
+
+wishTest('ways: deleting all of a kept half line leaves the box to type in', async () => {
+  await phoneWithWish(); setHour(9);
+  const first = await wayMount('369');
+  await press(first, en['wish.ways.type']);
+  await typeInto(first, en['wish.ways.lineLabel'], 'TEST half');
+  await closePaid(first);
+  const back = await wayMount('369');
+  assert.equal(inputs(back)[0]?.props.value, 'TEST half');
+  await typeInto(back, en['wish.ways.lineLabel'], '');
+  await later(700);
+  assert.equal(inputs(back).length, 1);
+  await closePaid(back);
+});
+
+wishTest('ways: a counts file left behind by a let-go is deleted when Today next opens', async () => {
+  await freshWish(); phoneFiles().set(WAYS_FILE, '{"left":"behind"}');
+  const today = await asPaid(() => mount('today', wishMindset));
+  await later(20);
+  assert.ok(!phoneFiles().has(WAYS_FILE));
+  await closePaid(today);
 });

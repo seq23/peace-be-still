@@ -5,15 +5,15 @@ import { strict as assert } from 'node:assert';
 import { safeFile } from '../src/ownNight/shelf';
 import { createBook, isWholeBook } from '../src/wish/book';
 import {
-  DAYS_55, LINE_MAX, createWays, isWholeWays, offeredDone, partNow, practiceDay, runFinished, setDoneToday, todayOf, wayDoneToday,
+  DAYS_55, LINE_MAX, createWays, isWholeWays, offeredDone, wishIdOf, partNow, practiceDay, runFinished, setDoneToday, todayOf, wayDoneToday,
 } from '../src/wish/ways';
-import { IDS_369, REMINDER_ID, has369, initialReminder, off369, parseReminder, set369, sync, turnOn, type NotificationsApi, type Permission } from '../src/reminders/reminder';
+import { IDS_369, REMINDER_ID, has369, initialReminder, off369, parseReminder, set369, sync, turnOn, type NotificationsApi, type Permission, turnOff } from '../src/reminders/reminder';
 import en from '../src/i18n/en.json';
 
 /** A phone's two files, each kept with the safe save: `full` throws (no space), `cut` writes half and dies. */
 function phone() {
   const files = new Map<string, string>();
-  const fail = { full: false, cut: false };
+  const fail = { full: false, cut: false, stuck: false };
   const safe = (name: string, whole: (text: string | null) => boolean) => safeFile({
     read: n => files.get(n) ?? null,
     write(n, text) {
@@ -31,8 +31,8 @@ function phone() {
     const book = createBook({ read: async () => wishFile.read(), write: async text => wishFile.write(text) }, () => ++clock);
     const ways = createWays({
       read: async () => waysFile.read(), write: async text => waysFile.write(text),
-      remove: async () => { files.delete('ways.json.tmp'); files.delete('ways.json'); },
-    }, async () => { await book.load(); return book.state().book?.wish?.id ?? null; });
+      remove: async () => { if (fail.stuck) throw new Error('EBUSY'); files.delete('ways.json.tmp'); files.delete('ways.json'); },
+    }, async () => { await book.load(); return wishIdOf(book.state()); });
     return { book, ways };
   };
   return { files, fail, open };
@@ -187,6 +187,33 @@ test('letting the wish go while a count is running leaves no count and no typed 
   assert.equal(p.ways.state().ways!.draft, '');
 });
 
+test('a counts file that would not delete on let-go goes at the next load, and only for a wish known to be gone', async () => {
+  const p = await withWish();
+  assert.ok(await p.ways.keepDraft(p.id, 'my half written line'));
+  p.fail.stuck = true;
+  assert.equal(await p.ways.clear(() => p.book.letGo()), true);
+  assert.equal(p.files.has('ways.json'), true);
+  p.fail.stuck = false;
+  await p.open().ways.sweep();
+  assert.equal(p.files.has('ways.json'), false);
+
+  // A wish book that cannot be read says nothing about her wish: every count stays.
+  const q = await withWish();
+  assert.ok(await q.ways.keepDraft(q.id, 'still mine'));
+  q.files.set('wish.json', '{"broken');
+  q.files.delete('wish.json.tmp');
+  const unread = q.open();
+  await unread.book.load();
+  assert.equal(unread.book.state().failed, true);
+  await unread.ways.sweep();
+  assert.equal(q.files.has('ways.json'), true);
+  // Nor does a wish that is still there.
+  const r = await withWish();
+  assert.ok(await r.ways.keepDraft(r.id, 'still mine'));
+  await r.open().ways.sweep();
+  assert.equal(r.files.has('ways.json'), true);
+});
+
 test('a let-go that cannot be saved keeps the wish and every count', async () => {
   const p = await withWish();
   assert.ok(await p.ways.paper369(p.id, DAY, 0));
@@ -212,7 +239,7 @@ test('a very long line is cut to the limit, on the way in and when read back', a
   assert.deepEqual([ways.run.sets, ways.run.lines], [DAYS_55, 54]);
 });
 
-const content = { title: 'Peace Be Still', body: en['reminder.body.evening'], body369: en['reminder.body.369'], kind: 'evening' as const };
+const content = { title: 'Peace Be Still', body: en['reminder.body.evening'], body369: en['reminder.body.369'], kind: 'evening' as const, may369: true };
 function fakePhone(permission: Permission, answer: Permission = 'granted') {
   const schedule = new Map<string, string>();
   const api: NotificationsApi & { schedule: typeof schedule; permission: Permission } = {
@@ -240,6 +267,37 @@ test('3-6-9 reminders: only the parts she turns on, instead of the daily one, ne
   state = await off369(api, state, content);
   assert.equal(has369(state), false);
   assert.deepEqual([...api.schedule.keys()], [REMINDER_ID]);
+});
+
+test('the daily switch off stops the 3-6-9 reminders too, and one the phone cannot clear still reads on', async () => {
+  const api = fakePhone('granted');
+  let state = await turnOn(api, initialReminder, content);
+  state = await set369(api, state, content, 2, true);
+  state = await turnOff(api, state, content);
+  assert.equal(api.schedule.size, 0);
+  assert.equal(state.on, false);
+  assert.equal(has369(state), false);
+  // 3-6-9 alone, no daily one.
+  state = await set369(api, state, content, 0, true);
+  state = await turnOff(api, state, content);
+  assert.equal(api.schedule.size, 0);
+  assert.equal(has369(state), false);
+  state = await set369(api, state, content, 0, true);
+  api.cancelAll = async () => { throw new Error('notifications unavailable'); };
+  assert.deepEqual(await turnOff(api, state, content), state);
+  assert.deepEqual(await set369(api, state, content, 0, false), state);
+});
+
+test('off the Mindset door no 3-6-9 reminder stays booked, and the daily one is kept', async () => {
+  const faith = { ...content, may369: false };
+  for (const daily of [false, true]) {
+    const api = fakePhone('granted');
+    let state = daily ? await turnOn(api, initialReminder, content) : initialReminder;
+    state = await set369(api, state, content, 2, true);
+    state = await sync(api, state, faith);
+    assert.equal(has369(state), false);
+    assert.deepEqual([...api.schedule.keys()], daily ? [REMINDER_ID] : []);
+  }
 });
 
 test('reminders denied: nothing is booked and the switch stays off', async () => {

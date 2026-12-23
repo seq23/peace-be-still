@@ -47,7 +47,9 @@ export const timeOf = (state: ReminderState, kind: ReminderKind) =>
   state.hour !== undefined && state.minute !== undefined ? { hour: state.hour, minute: state.minute } : DEFAULT_TIMES[kind];
 
 /** What the reminder says, and which journey kind it belongs to (that sets the default time). */
-export type ReminderContent = { title: string; body: string; body369: string; kind: ReminderKind };
+export type ReminderContent = { title: string; body: string; body369: string; kind: ReminderKind;
+  /** True on the Mindset door only: the one place 3-6-9 exists and has its switches. */
+  may369: boolean };
 
 export const IDS_369 = ['pbs-369-morning', 'pbs-369-midday', 'pbs-369-night'] as const;
 export const TIMES_369 = [{ hour: 8, minute: 0 }, { hour: 12, minute: 30 }, { hour: 21, minute: 0 }] as const;
@@ -103,6 +105,7 @@ export const withTime = (state: ReminderState, hour: number, minute: number): Re
 /** Books what the state asks for on a cleared schedule; throws when the phone cannot. */
 async function book(api: NotificationsApi, state: ReminderState, content: ReminderContent): Promise<ReminderState> {
   await api.cancelAll();
+  if (!content.may369 && state.parts369) state = { ...state, parts369: undefined };
   if (!state.on && !has369(state)) return state;
   const permission = await api.getPermission();
   if (permission !== 'granted') {
@@ -134,6 +137,16 @@ export async function sync(api: NotificationsApi, state: ReminderState, content:
   }
 }
 
+/** A switch turned off: if the phone cannot clear them, it still says on, because they may still ring. */
+async function stop(api: NotificationsApi, state: ReminderState, next: ReminderState, content: ReminderContent): Promise<ReminderState> {
+  try {
+    return await book(api, next, content);
+  } catch (error) {
+    console.warn('Reminder could not be turned off', error);
+    return state;
+  }
+}
+
 /**
  * One 3-6-9 reminder on or off, from a tap. Turning one on may ask the phone; one that cannot be booked stays off,
  * so the switch never says on when nothing will ring.
@@ -141,7 +154,7 @@ export async function sync(api: NotificationsApi, state: ReminderState, content:
 export async function set369(api: NotificationsApi, state: ReminderState, content: ReminderContent, part: number, on: boolean): Promise<ReminderState> {
   const parts = IDS_369.map((_, i) => (i === part ? on : !!state.parts369?.[i]));
   const next = { ...state, parts369: parts.some(Boolean) ? parts : undefined };
-  if (!on) return sync(api, next, content);
+  if (!on) return stop(api, state, next, content);
   try {
     let permission = await api.getPermission();
     if (permission === 'undetermined') permission = await api.requestPermission();
@@ -176,5 +189,6 @@ export async function turnOn(api: NotificationsApi, state: ReminderState, conten
   }
 }
 
-/** Off clears every scheduled notification at once. */
-export const turnOff = (api: NotificationsApi, state: ReminderState, content: ReminderContent) => sync(api, { ...state, on: false }, content);
+/** Off clears every scheduled notification at once, the 3-6-9 ones too. */
+export const turnOff = (api: NotificationsApi, state: ReminderState, content: ReminderContent) =>
+  stop(api, state, { ...state, on: false, parts369: undefined }, content);

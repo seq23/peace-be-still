@@ -122,6 +122,8 @@ function Lines({ wishId, draft, label, paper, onLine, onPaper, onTyping }: {
   }, [flush]);
 
   function write(words: string) {
+    // A line kept from last time opened the box; deleting all of it must not take the box away.
+    setChosen(true);
     setTyped(words);
     setNotSaved(false);
     unsaved.current = words;
@@ -161,15 +163,29 @@ function Lines({ wishId, draft, label, paper, onLine, onPaper, onTyping }: {
 
 function ThreeSixNine({ wishId, ways, onTyping }: Counted) {
   const t = useWishT();
-  const [picked, setPicked] = useState<0 | 1 | 2 | null>(null);
-  const part = picked ?? partNow(clock.now());
+  const [picked, setPicked] = useState<{ part: 0 | 1 | 2; day: string } | null>(null);
+  const [, setWoke] = useState(0);
+  const typing = useRef(false);
+  const empty = !ways.draft;
+  // Back after a while: the clock chooses the part again, unless she is in the middle of a line.
+  useEffect(() => {
+    const back = AppState.addEventListener('change', state => {
+      if (state !== 'active') return;
+      if (!typing.current && empty) setPicked(null);
+      setWoke(n => n + 1);
+    });
+    return () => back.remove();
+  }, [empty]);
+  // A pick belongs to its day: yesterday's "Night" never takes this morning's lines.
+  const part = picked?.day === today() ? picked.part : partNow(clock.now());
+  const pick = (i: 0 | 1 | 2) => setPicked({ part: i, day: today() });
   const three = todayOf(ways, today()).three;
   const done = three[part] >= TARGETS_369[part];
   const earlier = TARGETS_369.some((target, i) => i < part && three[i] < target);
   return <View style={{ gap: 12 }}>
     <Grid role="radiogroup" label={t('wish.369.title')}>
       {PARTS.map((name, i) => <Card key={name} role="radio" selected={part === i} label={`${t(`wish.369.${name}`)}, ${t('wish.ways.of', { done: three[i], total: TARGETS_369[i] })}`}
-        onPress={() => setPicked(i as 0 | 1 | 2)} style={{ flexGrow: 1, flexBasis: '30%', minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 6 }}>
+        onPress={() => pick(i as 0 | 1 | 2)} style={{ flexGrow: 1, flexBasis: '30%', minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 6 }}>
         <Body muted={false} size={15}>{t(`wish.369.${name}`)}</Body>
         <Body size={13}>{`${three[i]}/${TARGETS_369[i]}`}</Body>
       </Card>)}
@@ -178,7 +194,7 @@ function ThreeSixNine({ wishId, ways, onTyping }: Counted) {
     {earlier && !done ? <Body size={14}>{t('wish.ways.pickUp')}</Body> : null}
     {done ? <Body muted={false}>{t(three.every((n, i) => n >= TARGETS_369[i]) ? 'wish.369.allDone' : 'wish.369.partDone')}</Body>
       // The pick is made at the first line, so the clock turning over never moves her to another part mid-line.
-      : <Lines key={part} wishId={wishId} draft={ways.draft} label={t('wish.ways.lineLabel')} paper={t('wish.ways.paper')} onTyping={typing => { if (typing) setPicked(part); onTyping(typing); }}
+      : <Lines key={part} wishId={wishId} draft={ways.draft} label={t('wish.ways.lineLabel')} paper={t('wish.ways.paper')} onTyping={now => { typing.current = now; if (now) pick(part); onTyping(now); }}
         onLine={() => wishWays.line369(wishId, today(), part)} onPaper={() => wishWays.paper369(wishId, today(), part)} />}
     <Reminders />
   </View>;
