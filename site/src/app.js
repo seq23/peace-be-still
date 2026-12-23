@@ -43,6 +43,8 @@ export const MOVED = {
   "/questions/does-the-haven-app-cost-money/": "/questions/is-the-haven-bible-app-free/",
   "/questions/black-people-in-the-bible/": "/questions/who-are-black-people-in-the-bible/",
   "/questions/who-is-black-in-the-bible/": "/questions/who-are-black-people-in-the-bible/",
+  // 23 Dec 2026: the search engine's copy of a page we had already written by hand, with Psalm 4:8 misquoted.
+  "/questions/salmo-4-vers-culo-8/": "/es/preguntas/salmo-4-8/",
 };
 
 const HEADERS = {

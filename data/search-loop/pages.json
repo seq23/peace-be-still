@@ -1332,6 +1332,9 @@
     {
       "slug": "salmo-4-vers-culo-8",
       "query": "salmo 4 vers culo 8",
+      "extra_queries": [
+        "salmo 4 versiculo 8"
+      ],
       "lane": "striking",
       "score": 43.1,
       "scores": {
@@ -1353,7 +1356,7 @@
       "route": "/questions/salmo-4-vers-culo-8/",
       "url": "https://peacebestillapp.com/questions/salmo-4-vers-culo-8/",
       "published_at": "2026-12-22",
-      "status": "live",
+      "status": "merged",
       "hash": "a234a5107c0d3239c837455b5ca2dbc5b0af85a799ac0b677a3578ed1253c6d2",
       "model": "free-route",
       "facts": [
@@ -1365,7 +1368,12 @@
       "checks": {},
       "gate_notes": [
         "b4 direct answer does not define: \"X is ...\""
-      ]
+      ],
+      "merged": {
+        "at": "2026-12-23",
+        "into": "/es/preguntas/salmo-4-8/",
+        "reason": "misquoted Psalm 4:8; our hand-written page already answers it"
+      }
     }
   ],
   "dropped": [
