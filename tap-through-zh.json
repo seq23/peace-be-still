@@ -433,6 +433,61 @@
         "language": "zh-Hans"
       },
       "pbs-preview-hour": "21"
+    },
+    "/pages": {
+      "peace-be-still-settings": {
+        "door": "mindset",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "plain",
+        "language": "zh-Hans",
+        "journey": "imagination-nights"
+      },
+      "pbs-preview-hour": "21"
+    },
+    "/way/[way]": {
+      "peace-be-still-settings": {
+        "door": "mindset",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "plain",
+        "language": "zh-Hans",
+        "journey": "imagination-nights"
+      },
+      "pbs-preview-hour": "21"
+    },
+    "/ways": {
+      "peace-be-still-settings": {
+        "door": "mindset",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "plain",
+        "language": "zh-Hans",
+        "journey": "imagination-nights"
+      },
+      "pbs-preview-hour": "21"
+    },
+    "/wish": {
+      "peace-be-still-settings": {
+        "door": "mindset",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "plain",
+        "language": "zh-Hans",
+        "journey": "imagination-nights"
+      },
+      "pbs-preview-hour": "21"
+    },
+    "/own-night": {
+      "peace-be-still-settings": {
+        "door": "mindset",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "plain",
+        "language": "en",
+        "journey": "living-in-the-end"
+      },
+      "pbs-preview-hour": "21"
     }
   }
 }

@@ -132,6 +132,9 @@
   "listen.downloadFailed": "다운로드가 끝나지 않았어요. 다시 시도하세요.",
   "listen.brighten": "화면 밝게",
   "listen.timerFade": "재생이 멈추기 전에 소리가 서서히 줄어들어요.",
+  "listen.loading": "불러오는 중…",
+  "listen.listFailed": "밤 목록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.",
+  "listen.retry": "다시 시도",
   "listen.notReady": "아직 준비 중",
   "listen.nights": {
     "one": "%{count}일 밤",
@@ -435,6 +438,10 @@
   "chat.left": {
     "one": "오늘 %{limit}개 중 %{count}개 남음",
     "other": "오늘 %{limit}개 중 %{count}개 남음"
+  },
+  "chat.tooLong": {
+    "one": "2,000자 제한을 %{count}자 넘었어요. 줄이면 보낼 수 있어요.",
+    "other": "2,000자 제한을 %{count}자 넘었어요. 줄이면 보낼 수 있어요."
   },
   "chat.input": "마음속 이야기를 써 보세요",
   "chat.send": "보내기",

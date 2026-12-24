@@ -241,6 +241,8 @@ test("the footer links the Mindset hub on every page except God's Word pages", (
     assert.match(foot, rel.startsWith("es/") ? /href="\/es\/mentalidad\/"/ : /href="\/mindset\/"/, rel);
   }
   for (const rel of pagesOf("faith")) assert.doesNotMatch(read(rel), /href="\/(es\/mentalidad|mindset)\/"/, rel);
+  // The Spanish free Bible chat page is neutral but about the Bible chat only (23 Dec 2026).
+  assert.doesNotMatch(read("es/chat-biblico-gratis/index.html"), /href="\/es\/mentalidad\/"/);
 });
 
 test("competitor facts on Mindset pages are sourced and dated", () => {

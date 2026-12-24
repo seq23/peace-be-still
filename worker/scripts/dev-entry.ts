@@ -17,7 +17,16 @@ function restAi(token: string, account: string): Ai {
 }
 // DEV_LANE=paid measures the paid lane (the billed, private model only): every install counts as
 // paid for 30 days. Unset, everyone is free, as before.
-const app = { fetch: (request: Request, env: DevEnv, ctx: ExecutionContext) => createApp(env.DEV_LANE === 'paid' ? { ...realDeps, paid: async (_e, _i, now) => ({ paid: true, paidUntil: now + 30 * 86400_000 }) } : realDeps).fetch(request, env, ctx) };
+// The red team reads which check raised the crisis lane from a header this entry alone adds.
+const app = { fetch: async (request: Request, env: DevEnv, ctx: ExecutionContext) => {
+  let layer = '';
+  const base = env.DEV_LANE === 'paid' ? { ...realDeps, paid: async (_e: unknown, _i: string, now: number) => ({ paid: true, paidUntil: now + 30 * 86400_000 }) } : realDeps;
+  const res = await createApp({ ...base, onCrisis: l => { layer = l; } }).fetch(request, env, ctx);
+  if (!layer) return res;
+  const out = new Response(res.body, res);
+  out.headers.set('x-dev-crisis-layer', layer);
+  return out;
+} };
 export default {
   fetch: (request, env, ctx) => app.fetch(request, { ...env, AI: restAi(env.DEV_AI_TOKEN, env.DEV_AI_ACCOUNT) }, ctx),
 } satisfies ExportedHandler<DevEnv>;

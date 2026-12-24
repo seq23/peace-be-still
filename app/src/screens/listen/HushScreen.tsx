@@ -3,12 +3,13 @@
 import { contentLanguage } from '../../i18n';
 import { noTracking } from '../../ui';
 import { useIsFocused, useRouter } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatReference, parseReference } from '../../bible/core';
 import { clock, inSmallHours } from '../../clock';
 import { trackTitle, type Track } from '../../player/library';
+import { dayKey } from '../../model';
 import { useT } from '../../settings';
 import { fonts, night } from '../../theme/tokens';
 
@@ -27,6 +28,23 @@ export function useSmallHours(endsAt?: { hour: number; minute: number }): boolea
     return () => subscription.remove();
   }, [hour, minute]); // eslint-disable-line react-hooks/exhaustive-deps
   return small;
+}
+
+/**
+ * Whether the calm button is held back tonight. The audio list can land seconds after the tab opens, so once she has
+ * touched the tab (or "Show everything") the screen is never swapped under her finger. VoiceOver presses send no
+ * touch, so leaving the tab while the list was still loading holds it too.
+ */
+export function useHushHold(loading: boolean): [held: boolean, hold: () => void] {
+  const [heldOn, setHeldOn] = useState<string | null>(null);
+  const hold = () => setHeldOn(dayKey(clock.now()));
+  const focused = useIsFocused();
+  const was = useRef(focused);
+  useEffect(() => {
+    if (was.current && !focused && loading) hold();
+    was.current = focused;
+  }, [focused]); // eslint-disable-line react-hooks/exhaustive-deps
+  return [heldOn === dayKey(clock.now()), hold];
 }
 
 export function BackToSleep({ track, showAll }: { track: Track; showAll: () => void }) {

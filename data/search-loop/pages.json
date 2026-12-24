@@ -476,10 +476,15 @@
         "top10": "not read: outside this run's top-10 budget"
       },
       "rel": "site/public/questions/bedtime-prayer-for-adults/index.html",
+      "merged": {
+        "at": "2026-12-23",
+        "into": "/questions/bedtime-prayer/",
+        "reason": "same question as the hand-written bedtime prayer page"
+      },
       "route": "/questions/bedtime-prayer-for-adults/",
       "url": "https://peacebestillapp.com/questions/bedtime-prayer-for-adults/",
       "published_at": "2026-11-20",
-      "status": "live",
+      "status": "merged",
       "hash": "2ece17f0acde83c83d307133b81b68051117199f28bbeda42cba36b5aa439376",
       "model": "free-route",
       "facts": [
@@ -3284,8 +3289,8 @@
     {
       "query": "hallow free version",
       "at": "2026-11-29",
-      "url": "https://peacebestillapp.com/questions/is-hallow-app-free/",
-      "route": "/questions/is-hallow-app-free/",
+      "url": "https://peacebestillapp.com/questions/hallow-app-cost/",
+      "route": "/questions/hallow-app-cost/",
       "kind": "page",
       "matched_by": "same wording",
       "matched_text": "Is Hallow free? What you can use without paying",
