@@ -66,6 +66,8 @@ const chose: Settings = { ...mindset, widgetWish: 'w1' };
 test('her wish is hidden unless she chose to show this wish', () => {
   assert.equal(initial.widgetWish, undefined, 'off until she turns it on');
   assert.deepEqual(widgetContent(mindset, saved(), QUIET), { line: QUIET });
+  // Not chosen: the quiet line is written at once. Her book is not loaded just to hide it.
+  assert.deepEqual(widgetContent(mindset, { failed: false, book: null }, QUIET), { line: QUIET });
   assert.deepEqual(widgetContent(chose, saved(), QUIET), { line: HERS });
   // Her choice was for one wish: a new wish starts hidden again.
   assert.deepEqual(widgetContent(chose, saved({ id: 'w2' }), QUIET), { line: QUIET });
@@ -156,6 +158,7 @@ test('the build holds the widget, its App Group and both guards, and the app kee
     'enableAndroid: true', "name: 'PBSWish'", "'./plugins/wish-widget'"]) assert.ok(config.includes(part), part);
   assert.match(read('app/_layout.tsx'), /<WidgetSync \/>/);
   assert.match(read('app/settings.tsx'), /<WidgetSettings \/>/);
+  assert.ok(read('src/widget/Sync.tsx').includes('widgetContent(settings, saved, quiet, readFailed)'), 'choices that cannot be read hide her words');
 });
 
 test('the iPhone store build checks the widget and its App Group before anything is uploaded', () => {
