@@ -21,6 +21,14 @@ test('a saved Korean or Chinese choice survives a restart; anything else reads a
   assert.equal(migrateSettings({ language: 'fr' }).language, 'en');
 });
 
+test('every value slot is written %{name}: a bare {name} is shown to people as it stands', () => {
+  for (const language of LANGUAGES) {
+    for (const [key, value] of Object.entries(i18n.translations[language] as Record<string, unknown>)) {
+      assert.doesNotMatch(JSON.stringify(value), /(^|[^%{]){[A-Za-z]\w*}/, `${language} ${key}`);
+    }
+  }
+});
+
 test('a key missing in Korean or Chinese never shows English: there is no fallback', () => {
   const store = i18n.translations as Record<string, Record<string, unknown>>;
   const saved = store.ko['door.title'];

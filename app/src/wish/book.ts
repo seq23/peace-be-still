@@ -5,10 +5,15 @@
 
 export const WISH_MAX = 140;
 export const PAGE_MAX = 10000;
+export const SEEN_MAX = 280;
 
-export interface Wish { id: string; text: string; at: number }
+/** `arrivedAt`: she said it is here. It stays as her record until she writes the next one. */
+export interface Wish { id: string; text: string; at: number; arrivedAt?: number }
 export interface Page { id: string; wishId: string | null; prompt: number; text: string; at: number; savedAt: number }
-export interface Book { wish: Wish | null; pages: Page[] }
+/** One thing she noticed: her words, the wish they were for, and when. */
+export interface Seen { id: string; wishId: string | null; text: string; at: number }
+/** `monthly`: the day of the month she chose to begin and let go. */
+export interface Book { wish: Wish | null; pages: Page[]; seen: Seen[]; monthly: number | null }
 
 export interface BookStorage {
   /** The whole file, or null when nothing was ever saved. Throws when the phone cannot read it. */
@@ -16,11 +21,20 @@ export interface BookStorage {
   write(text: string): Promise<void>;
 }
 
-type Raw = { v: 1; wish?: unknown; past?: unknown[]; pages: unknown[] };
+type Raw = { v: 1; wish?: unknown; past?: unknown[]; pages: unknown[]; seen?: unknown[]; monthly?: unknown };
 
 const row = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object';
 const isWish = (x: unknown): x is Wish => row(x) && typeof x.id === 'string' && typeof x.text === 'string' && !!x.text && typeof x.at === 'number';
 const isPage = (x: unknown): x is Page => row(x) && typeof x.id === 'string' && typeof x.text === 'string' && typeof x.savedAt === 'number';
+
+const isSeen = (x: unknown): x is Seen => row(x) && typeof x.id === 'string' && typeof x.text === 'string' && typeof x.at === 'number';
+const isDayOfMonth = (x: unknown): x is number => Number.isInteger(x) && (x as number) >= 1 && (x as number) <= 31;
+
+/** Her monthly day. A month too short for it uses its last day, so the 31st is never skipped. */
+export function isMonthly(day: number | null, now: Date): boolean {
+  if (day === null) return false;
+  return now.getDate() === Math.min(day, new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate());
+}
 
 /** True when a text is a complete book (of any version), so a copy cut off mid-write is never taken for one. */
 export const isWholeBook = (text: string | null) => {
@@ -39,6 +53,8 @@ function parse(text: string | null): Raw {
 const view = (raw: Raw): Book => ({
   wish: isWish(raw.wish) ? raw.wish : null,
   pages: raw.pages.filter(isPage).sort((a, b) => b.savedAt - a.savedAt),
+  seen: (Array.isArray(raw.seen) ? raw.seen : []).filter(isSeen).sort((a, b) => b.at - a.at),
+  monthly: isDayOfMonth(raw.monthly) ? raw.monthly : null,
 });
 
 /** At most `max` characters, never ending on half of an emoji. */
@@ -84,9 +100,9 @@ export function createBook(storage: BookStorage, now: () => number = Date.now) {
     keepWish(words: string) {
       const text = cut(words.trim(), WISH_MAX);
       if (!text) return Promise.resolve(false);
-      return change(raw => isWish(raw.wish)
+      return change(raw => isWish(raw.wish) && !raw.wish.arrivedAt
         ? { ...raw, wish: { ...raw.wish, text } }
-        // A wish row this build cannot read is set aside, never overwritten.
+        // A wish that arrived, or a row this build cannot read, is set aside, never overwritten.
         : { ...raw, past: raw.wish ? [...(raw.past ?? []), raw.wish] : raw.past, wish: { id: newId(now()), text, at: now() } });
     },
     /** She lets this one go: the wish is deleted from the phone, with any set aside before it. Her pages stay. */
@@ -110,6 +126,22 @@ export function createBook(storage: BookStorage, now: () => number = Date.now) {
       });
     },
     deletePage: (id: string) => change(raw => ({ ...raw, pages: raw.pages.filter(p => !(isPage(p) && p.id === id)) })),
+    /** One line she noticed, under its own id. Empty words never replace saved ones. Like a page, it outlives the wish. */
+    saveSeen(id: string, words: string) {
+      const text = cut(words, SEEN_MAX);
+      if (!text.trim()) return Promise.resolve(true);
+      return change(raw => {
+        const rows = Array.isArray(raw.seen) ? raw.seen : [];
+        const old = rows.find(r => isSeen(r) && r.id === id) as Seen | undefined;
+        const saved: Seen = { id, text, at: old?.at ?? now(), wishId: old ? old.wishId : isWish(raw.wish) ? raw.wish.id : null };
+        return { ...raw, seen: old ? rows.map(r => (r === old ? saved : r)) : [...rows, saved] };
+      });
+    },
+    deleteSeen: (id: string) => change(raw => ({ ...raw, seen: (raw.seen ?? []).filter(r => !(isSeen(r) && r.id === id)) })),
+    /** "It's here". Only the wish she was looking at is marked, never one written since. */
+    arrive: (wishId: string) => change(raw => (isWish(raw.wish) && raw.wish.id === wishId && !raw.wish.arrivedAt
+      ? { ...raw, wish: { ...raw.wish, arrivedAt: now() } } : raw)),
+    setMonthly: (day: number | null) => change(raw => ({ ...raw, monthly: isDayOfMonth(day) ? day : undefined })),
   };
 }
 

@@ -15,7 +15,12 @@ const held = (language: Language) => HELD_LANGUAGES.includes(language);
 export const wishLanguage = (language: Language): Language => (held(language) ? 'en' : language);
 /** The hold on My wish: off until the public privacy words say a wish and its pages are left out of backups (a
  *  separate change to legal/). On: both privacy pages say so. Off, nobody is offered it and Today keeps "Your scene". */
-export const release = { privacyWordsPublic: true };
+export const release = {
+  privacyWordsPublic: true,
+  /** Each way, and the return card ('return'), can be switched off by an over-the-air update: name it here. */
+  off: [] as string[],
+};
+export const isOn = (id: string) => !release.off.includes(id);
 /** Whether someone with nothing saved is offered it. */
 export const wishOffered = (settings: Settings) => release.privacyWordsPublic && !held(journeyLanguage(settings));
 
@@ -24,7 +29,7 @@ type Saved = Pick<BookState, 'book' | 'failed'>;
 /** null: a held language, and what is saved for her has not been read yet. Unreadable counts as saved. */
 export function wishShown(settings: Settings, { book, failed }: Saved): boolean | null {
   if (wishOffered(settings) || failed) return true;
-  return book ? !!book.wish || book.pages.length > 0 : null;
+  return book ? !!book.wish || book.pages.length > 0 || book.seen.length > 0 : null;
 }
 
 /** Her saved wish, for Own night, which can send it off the phone: never in a held language, even where the wish

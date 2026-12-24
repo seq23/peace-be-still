@@ -41,7 +41,7 @@ test('nothing saved yet is an empty book; a wish and a page survive the app bein
   const p = phone();
   const book = p.open();
   await book.load();
-  assert.deepEqual(book.state(), { book: { wish: null, pages: [] }, ready: true, failed: false });
+  assert.deepEqual(book.state(), { book: { wish: null, pages: [], seen: [], monthly: null }, ready: true, failed: false });
   assert.equal(await book.keepWish('  A home with a porch  '), true);
   assert.equal(await book.savePage(page('a', 'The keys are warm.')), true);
   const again = p.open();
@@ -224,9 +224,9 @@ test('a starter swaps the opening words and keeps hers; a starter alone is not a
 test('every language is offered the wish in its own words; a held one is not, and one she saved is never hidden', () => {
   release.privacyWordsPublic = true;
   const on = (language: 'en' | 'es' | 'ko' | 'zh-Hans' | 'zh-Hant') => ({ ...initial, door: 'mindset' as const, language });
-  const nothing = { book: { wish: null, pages: [] }, failed: false };
-  const wished = { book: { wish: { id: 'w', text: 'A porch', at: 1 }, pages: [] }, failed: false };
-  const written = { book: { wish: null, pages: [{ id: 'a', wishId: null, prompt: 0, text: 'warm keys', at: 1, savedAt: 1 }] }, failed: false };
+  const nothing = { book: { wish: null, pages: [], seen: [], monthly: null }, failed: false };
+  const wished = { book: { wish: { id: 'w', text: 'A porch', at: 1 }, pages: [], seen: [], monthly: null }, failed: false };
+  const written = { book: { wish: null, pages: [{ id: 'a', wishId: null, prompt: 0, text: 'warm keys', at: 1, savedAt: 1 }], seen: [], monthly: null }, failed: false };
   for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
     assert.equal(wishOffered(on(language)), true, language);
     assert.equal(wishShown(on(language), nothing), true, language);
@@ -243,6 +243,7 @@ test('every language is offered the wish in its own words; a held one is not, an
     assert.equal(wishShown(on('ko'), nothing), false);
     assert.equal(wishShown(on('ko'), wished), true);
     assert.equal(wishShown(on('ko'), written), true);
+    assert.equal(wishShown(on('ko'), { book: { wish: null, pages: [], seen: [{ id: 's', wishId: null, text: 'TEST', at: 1 }], monthly: null }, failed: false }), true);
     assert.equal(wishShown(on('ko'), { book: null, failed: false }), null, 'not read yet is not "nothing saved"');
     assert.equal(wishShown(on('ko'), { book: null, failed: true }), true, 'unreadable is never taken for empty');
     assert.equal(wishLanguage('ko'), 'en', 'what shows is all one language');
@@ -261,7 +262,7 @@ test('My wish is offered exactly when both public privacy pages cover it; with t
   const english = { ...initial, door: 'mindset' as const, language: 'en' as const };
   release.privacyWordsPublic = false;
   assert.equal(wishOffered(english), false);
-  assert.equal(wishShown(english, { book: { wish: null, pages: [] }, failed: false }), false);
-  assert.equal(wishShown(english, { book: { wish: { id: 'w', text: 'TEST', at: 1 }, pages: [] }, failed: false }), true);
+  assert.equal(wishShown(english, { book: { wish: null, pages: [], seen: [], monthly: null }, failed: false }), false);
+  assert.equal(wishShown(english, { book: { wish: { id: 'w', text: 'TEST', at: 1 }, pages: [], seen: [], monthly: null }, failed: false }), true);
   release.privacyWordsPublic = shipped;
 });
