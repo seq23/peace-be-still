@@ -5405,8 +5405,9 @@ wishTest('wish: old journal notes stay readable under her pages, and nothing rew
   await daily.update(value => ({ ...value, journal: {} }));
 });
 
-/** Where the web build keeps a night she has not saved (ownNight/adapters). */
-const NIGHT_DRAFT = 'peace-be-still-own-night-draft';
+/** Where the phone keeps a night she has not saved (ownNight/shelf; a paid render is an iPhone). */
+const NIGHT_DRAFT = 'file:///doc/own-nights/draft.json';
+const dropNightDraft = () => { phoneFiles().delete(NIGHT_DRAFT); phoneFiles().delete(`${NIGHT_DRAFT}.tmp`); };
 
 wishTest('wish: own night sends nothing of her wish before her yes, then her yes sends it', async () => {
   // A paid phone: the wish is read from its file.
@@ -5428,7 +5429,7 @@ wishTest('wish: own night sends nothing of her wish before her yes, then her yes
 
   // Once she has said yes, a new night starts with her wish already there, and still sends nothing by itself.
   sceneRequests.length = 0;
-  local.delete(NIGHT_DRAFT); // the written night above was not saved, and would come back on its own step
+  dropNightDraft(); // the written night above was not saved, and would come back on its own step
   const next = await asPaid(() => mount('ownNight', mindsetAdult));
   await press(next, 'Write a new night');
   await act(async () => { await Promise.resolve(); });
@@ -5449,16 +5450,16 @@ wishTest('wish: letting it go takes the unsaved night that holds her words, and 
     if (typed) await typeInto(night, 'What do you hope for?', typed);
     else { sceneAnswer = () => Response.json({ kind: 'scene', scene: sceneText, remaining: 49 }); await press(night, 'Write my moment'); }
     await act(async () => night.unmount());
-    assert.ok(local.has(NIGHT_DRAFT), 'the unsaved night is kept');
+    assert.ok(phoneFiles().has(NIGHT_DRAFT), 'the unsaved night is kept');
     const today = await asPaid(() => mount('today', wishMindset));
     await press(today, en['wish.today.letGo']);
     await press(today, en['wish.today.letGoYes']);
     await act(async () => today.unmount());
     assert.equal(storedWish().wish, null);
-    assert.equal(local.has(NIGHT_DRAFT), stays);
+    assert.equal(phoneFiles().has(NIGHT_DRAFT), stays);
     assert.deepEqual([...phoneFiles().values(), ...local.values()].filter(x => String(x).includes('Larkspur')), [], 'her wish is in no file');
   }
-  local.delete(NIGHT_DRAFT);
+  dropNightDraft();
   local.delete(OWN_NIGHT_CONSENT);
 });
 
