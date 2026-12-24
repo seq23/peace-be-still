@@ -2257,7 +2257,7 @@ test('restore checks the store and grants access only when paid is active', asyn
 
 test('a teen on the paywall sees each plan and price and reaches the store\'s purchase sheet; Write your own night is never promised to her', async () => {
   for (const door of ['faith', 'mindset'] as const) {
-    const person = { ...readyForPaid, age: 'teen', voice: 'plain', ...(door === 'mindset' ? { door, journey: 'imagination-nights' } : {}) } as const;
+    const person: Settings = { ...readyForPaid, age: 'teen', voice: 'plain', ...(door === 'mindset' ? { door, journey: 'imagination-nights' } : {}) };
     const tree = await mountPaid(person);
     try {
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
@@ -2276,12 +2276,12 @@ test('Ask to Buy leaves paid access locked until the RevenueCat listener reports
   try {
     await press(tree, /Join /);
     assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id]);
-    assert.match(strings(tree), /waiting for a parent or guardian/);
+    assert.ok(strings(tree).includes(en['paid.askToBuy']), strings(tree));
     assert.equal(gate(tree), 'false true');
     assert.equal(paidControls(tree).length, 0);
     await act(async () => listeners.forEach(fn => fn(customerInfo(true))));
     assert.equal(gate(tree), 'true true');
-    assert.doesNotMatch(strings(tree), /waiting for a parent or guardian/);
+    assert.ok(!strings(tree).includes(en['paid.askToBuy']), strings(tree));
   } finally { await closePaid(tree); }
 });
 
