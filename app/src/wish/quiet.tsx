@@ -282,7 +282,7 @@ function Kept({ letter, title, note, body }: { letter: Sealed; title: string; no
     {note ? <Body size={14}>{note}</Body> : null}
     {body ? <Body muted={false}>{body}</Body> : null}
     {sure ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}>
-      <TextLink danger onPress={() => void remove()}>{t('quiet.letter.deleteYes')}</TextLink>
+      <TextLink onPress={() => void remove()}>{t('quiet.letter.deleteYes')}</TextLink>
       <TextLink onPress={() => { setSure(false); setFailed(false); }}>{t('quiet.letter.keep')}</TextLink>
     </View> : <TextLink onPress={() => setSure(true)}>{t('quiet.letter.delete')}</TextLink>}
     {failed ? <Alert>{t('wish.notSaved')}</Alert> : null}

@@ -4,10 +4,9 @@ import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { PAGE_MAX, createBook, isSealed, isWholeBook, lettersReady, opensOn, type Letter } from '../src/wish/book';
 import { release, wishShown } from '../src/wish/open';
-import { practiceDay } from '../src/clock';
 import { safeFile } from '../src/ownNight/shelf';
 import { initial } from '../src/model';
-import { WAY_IDS, createWays, isQuiet, wayDoneToday } from '../src/wish/ways';
+import { WAY_IDS, createWays, isQuiet, practiceDay, wayDoneToday } from '../src/wish/ways';
 
 /** A phone's files: `full` throws on write (no space), `cut` writes half and dies. */
 function phone() {
