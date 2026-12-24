@@ -13,6 +13,8 @@ import { keepReading, VERSE_AGAIN_MS, VERSE_RETRY_MS } from '../src/bible/core';
 
 const Module = require('node:module');
 const root = mkdtempSync(join(tmpdir(), 'bible-open-'));
+// Each run copies the whole Bible several times: removed when the run ends, failed or not.
+process.on('exit', () => rmSync(root, { recursive: true, force: true }));
 const bundled = join(process.cwd(), 'src/bible/data/cuvs.db');
 const nativeWork = () => new Promise(done => setTimeout(done, 1));
 

@@ -5,11 +5,13 @@
 //   the install id, so they go with the counters: within 48 hours;
 // - everyone's answer shapes (scope 'all', no identifier): deleted after 14 days;
 // - reported answers (the answer text and a reason, no identifier, src/report.ts): after 90 days;
+// - crash reports (no identifier, no words, src/crash.ts): after 90 days;
 // - paid chat memory: deleted 30 days after the paid plan ends (paid_until, kept current by
 //   recheckMemory and every paid check in entitlement.ts).
 import { SHAPE_DAYS } from './quality/variety';
 import { centralDay } from './day';
 import { REPORT_DAYS } from './report';
+import { CRASH_DAYS } from './crash';
 import { FIRST_PRIVATE_KEEP_DAYS } from './firstprivate';
 const HOUR = 3600_000;
 const DAY = 24 * HOUR;
@@ -25,6 +27,7 @@ export async function cleanup(db: D1Database, now: number): Promise<Record<strin
     db.prepare("DELETE FROM answer_shape WHERE scope <> 'all' AND at < ?").bind(now - 47 * HOUR),
     db.prepare('DELETE FROM answer_shape WHERE at < ?').bind(now - SHAPE_DAYS * DAY),
     db.prepare('DELETE FROM answer_report WHERE at < ?').bind(now - REPORT_DAYS * DAY),
+    db.prepare('DELETE FROM crash_report WHERE at < ?').bind(now - CRASH_DAYS * DAY),
     db.prepare('DELETE FROM chat_abuse WHERE day < ?').bind(ended),
     db.prepare('DELETE FROM chat_block WHERE until IS NOT NULL AND until < ?').bind(now),
     db.prepare('DELETE FROM chat_crisis WHERE flagged_at < ?').bind(now - 2 * 86_400_000),
@@ -39,6 +42,6 @@ export async function cleanup(db: D1Database, now: number): Promise<Record<strin
     db.prepare('UPDATE chat_first_private SET ip_hash = NULL WHERE day < ? AND ip_hash IS NOT NULL').bind(ended),
     db.prepare('DELETE FROM chat_first_private WHERE decided_at < ?').bind(now - FIRST_PRIVATE_KEEP_DAYS * DAY),
   ]);
-  const [device, ip, token, entitlement, memory, installShapes, shapes, reports, abuse, blocks, crisis, spend, short, reviewTries, reviewIp, reviewGrants, firstCleared, firstDeleted] = results.map(r => r.meta.changes ?? 0);
-  return { device, ip, token, entitlement, memory, shapes: installShapes + shapes, reports, abuse, blocks, crisis, spend, short, reviewTries: reviewTries + reviewIp, reviewGrants, firstCleared, firstDeleted };
+  const [device, ip, token, entitlement, memory, installShapes, shapes, reports, crashes, abuse, blocks, crisis, spend, short, reviewTries, reviewIp, reviewGrants, firstCleared, firstDeleted] = results.map(r => r.meta.changes ?? 0);
+  return { device, ip, token, entitlement, memory, shapes: installShapes + shapes, reports, crashes, abuse, blocks, crisis, spend, short, reviewTries: reviewTries + reviewIp, reviewGrants, firstCleared, firstDeleted };
 }

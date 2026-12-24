@@ -1,4 +1,5 @@
-// Peace Be Still chat Worker: POST /api/token, POST /api/chat, POST /api/report, GET and DELETE /api/memory,
+// Peace Be Still chat Worker: POST /api/token, POST /api/chat, POST /api/report, POST /api/crash,
+// GET and DELETE /api/memory,
 // POST /api/own-night/scene (Write your own night: ownNight.ts), hourly cleanup.
 // Order for a chat message: region -> signed token (age band inside) -> burst limit -> body ->
 // crisis (floor, then the model risk read on EVERY message; no read = no answer) -> paid status
@@ -11,6 +12,7 @@
 // POST /api/token/renew re-signs the SAME install id (paid status and memory follow it).
 import './env';
 import { cleanup } from './cleanup';
+import { CRASHES_DAILY, crashBody, parseCrash, saveCrash } from './crash';
 import { addUserSpend, appSpendMonth, blockFor, capAlert, openRouterHeadroom, safetyBudgetLeft, safetyMicro, spendStatus, liftBlock, resetsOn, setBlock, throttle, userCeilingUsd, userSpend } from './controls';
 import { admit, bump, logCode, refundMessage, reserve, testTraffic } from './counts';
 import { giveUpRefund } from './giveUp';
@@ -1073,6 +1075,22 @@ async function report(request: Request, env: Env, deps: Deps): Promise<Response>
   return json({ reported: true });
 }
 
+// A crash report (src/crash.ts). No token: the app sends none, so the limits are per network and per day.
+async function crash(request: Request, env: Env, deps: Deps): Promise<Response> {
+  const now = deps.now();
+  let hash: string;
+  try { hash = await ipHash(env.IP_HASH_SECRET, centralDay(now), request.headers.get('cf-connecting-ip') ?? '0.0.0.0'); } catch { return fail('IP_HASH_SECRET_MISSING', 503); }
+  if (!(await env.TOKEN_BURST.limit({ key: `crash:${hash}` })).success) return json({ error: 'SLOW_DOWN' }, 429);
+  const body = await crashBody(request);
+  if (body.tooLarge) return fail('TOO_LARGE', 413);
+  const report = parseCrash(body.value);
+  if (!report) return fail('BAD_REQUEST', 400);
+  if (!(await reserve(env.DB, centralDay(now), 'crash_reports', CRASHES_DAILY))) { logCode('CRASH_DAILY_CAP'); return json({ error: 'SLOW_DOWN' }, 429); }
+  await saveCrash(env.DB, report, now);
+  logCode('APP_CRASH', { type: report.type, os: report.os, appVersion: report.appVersion });
+  return json({ received: true });
+}
+
 export function createApp(deps: Deps = realDeps) {
   return {
     async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -1092,6 +1110,7 @@ export function createApp(deps: Deps = realDeps) {
         if (pathname === '/api/token/renew' && request.method === 'POST') return await renew(request, env, deps);
         if (pathname === '/api/chat' && request.method === 'POST') return await chat(request, env, ctx, deps);
         if (pathname === '/api/report' && request.method === 'POST') return await report(request, env, deps);
+        if (pathname === '/api/crash' && request.method === 'POST') return await crash(request, env, deps);
         if (pathname.startsWith('/api/story-art/') && request.method === 'GET') return await storyArt(pathname, env.STORY_ART);
         if (pathname.startsWith('/api/story-shorts/') && (request.method === 'GET' || request.method === 'HEAD')) return await storyShorts(request, pathname, env.STORY_ART);
         if (pathname === '/api/chat/first' && request.method === 'POST') return await first(request, env, deps);
