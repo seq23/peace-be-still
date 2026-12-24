@@ -20,6 +20,7 @@ import { trackTitle, type Track } from '../src/player/library';
 import { chapterTitles } from '../src/player/books';
 import { createPlayer } from '../src/player/player';
 import { dayKey, faithContentIssues, RAISE_WAIT_MS, type JourneyId, type Settings } from '../src/model';
+import { Text } from '../src/ui/Text';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 const quiet = console.error;
@@ -252,6 +253,9 @@ const scripture = (node: ReactTestInstance): boolean => node.props.testID === 's
 const texts = (tree: ReactTestRenderer, includeScripture = true) => tree.root.findAll(n => (n.type as unknown) === 'Text' && (includeScripture || !scripture(n))).map(n => n.children.filter(x => typeof x === 'string').join('')).filter(Boolean);
 const strings = (tree: ReactTestRenderer) => texts(tree).join(' | ');
 const host = (tree: ReactTestRenderer, type: string) => tree.root.findAll(n => (n.type as unknown) === type);
+// src/ui/Text is one component around each word: walk past it to what the screen itself put around or inside.
+const around = (node: ReactTestInstance): ReactTestInstance => ((node.parent!.type as unknown) === Text ? around(node.parent!) : node.parent!);
+const written = (node: ReactTestInstance): string => node.children.map(child => (typeof child === 'string' ? child : written(child))).join('');
 // A pill keeps its › with the last word by a non-breaking space; the words read the same.
 const textOf = (node: ReactTestInstance) => node.findAll(n => (n.type as unknown) === 'Text').map(t => t.children.filter(x => typeof x === 'string').join('')).join(' ').replace(/\u00a0/g, ' ');
 // An icon button (the player's play/pause) is found by its spoken label, like a screen reader finds it.
@@ -642,7 +646,7 @@ test('at the largest text size the journey rows put links and pictures on their 
       const row = host(today, 'View').find(n => n.props.testID === 'journey-row')!;
       assert.equal(flat(row.props.style).flexDirection, direction, `journey row at ${fontScale}`);
       const [tonight] = named(today, 'Tonight: Imagination Nights');
-      assert.equal(textOf(tonight.parent!).includes('Open  ›'), stacked, `Open link under the words at ${fontScale}`);
+      assert.equal(textOf(around(tonight)).includes('Open  ›'), stacked, `Open link under the words at ${fontScale}`);
       assert.equal(named(today, 'Open  ›').length, 1);
       for (const name of [tonight, ...named(today, 'Imagination Nights')]) assert.equal(name.props.maxFontSizeMultiplier, 2);
       const items = host(today, 'View').filter(n => n.props.testID === 'today-item');
@@ -652,7 +656,7 @@ test('at the largest text size the journey rows put links and pictures on their 
       const picker = await mount('journeys', settings, { door: 'mindset', change: '1' });
       const [name] = named(picker, 'Imagination Nights');
       assert.equal(name.props.maxFontSizeMultiplier, 2);
-      assert.equal(flat(name.parent!.parent!.parent!.props.style).flexDirection ?? flat(name.parent!.parent!.props.style).flexDirection, direction, `picker card at ${fontScale}`);
+      assert.equal(flat(around(around(around(name))).props.style).flexDirection ?? flat(around(around(name)).props.style).flexDirection, direction, `picker card at ${fontScale}`);
       const title = host(picker, 'Text').find(n => n.props.accessibilityRole === 'header')!;
       assert.equal(title.props.maxFontSizeMultiplier, 1.7);
       const [pill] = named(picker, 'Start Imagination Nights  ›');
@@ -1119,8 +1123,8 @@ test('a Bible verse link scrolls the expanded verse into view once its row is la
     const target = verses.find(node => node.props.accessibilityState.expanded);
     assert.equal(target, verses[104]);
     assert.ok(target);
-    const row = target.parent!;
-    const measured = verses.filter(node => node.parent?.props.onLayout);
+    const row = around(target);
+    const measured = verses.filter(node => around(node).props.onLayout);
     assert.equal(measured.length, 1);
     assert.equal(measured[0], target);
     assert.deepEqual(calls, []);
@@ -1645,7 +1649,7 @@ test('the canonical catalog plays Psalm 1 and disables missing or outdated uploa
           const italic = host(screen, 'Text').find(node => node.children.join('') === supplied);
           assert.equal(italic?.props.style?.fontFamily, 'LibreCaslonText_400Regular_Italic');
           assert.doesNotMatch(strings(screen), /[\[\]]/, 'no KJV bracket reaches the screen');
-          assert.equal(italic?.parent?.children.map(child => typeof child === 'string' ? child : child.children.join('')).join(''),
+          assert.equal(italic && written(around(italic)),
             [splitTitle(stored, { book: 'PSA', chapter: 4, verse: 1 }).title, splitTitle(stored, { book: 'PSA', chapter: 4, verse: 1 }).text].join('\n').replace(/[\[\]]/g, ''));
         }
       } finally {
