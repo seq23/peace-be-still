@@ -591,6 +591,8 @@ test('the tab bar is tall enough for the icon and the whole label line, and leav
   // The navigator's tab: 5 pt padding, a 28 pt icon box, the label, 5 pt padding (round 4 clipped at 66 - 16 pt).
   assert.ok(options.tabBarStyle.height >= 5 + 28 + label.lineHeight + 5, String(options.tabBarStyle.height));
   for (const key of ['paddingTop', 'paddingBottom']) assert.equal(options.tabBarStyle[key], undefined, key);
+  // The bar does not grow with her text size, so neither may its words (Android scales them unless told not to).
+  assert.equal(options.tabBarAllowFontScaling, false);
 });
 
 test('opening the tabs records today once, keeping only this week', async () => {

@@ -49,6 +49,9 @@ export default function TabsLayout() {
       tabBarInactiveTintColor: c.muted,
       tabBarStyle: { backgroundColor: c.card, borderTopColor: c.line, height: TAB_BAR_CONTENT + insets.bottom },
       tabBarLabelStyle: { fontFamily: fonts.body, ...TAB_LABEL },
+      // The bar has a set height, so its words stay this size (iOS already does; Android cut them at large text).
+      // The whole word is still what a screen reader says.
+      tabBarAllowFontScaling: false,
       sceneStyle: { backgroundColor: c.bg },
     }}>
       {ALL.map(tab => (

@@ -192,7 +192,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       await deliver([{ role: 'user', text }], overflowDay === today(), fresh);
       return;
     }
-    setEntries(list => [...list, { role: 'user', text }]);
+    // An older failure's note goes as she sends again: one note, so one help line.
+    setEntries(list => [...list.filter(e => e.role !== 'note'), { role: 'user', text }]);
     await deliver(history, overflowDay === today());
   }
 
@@ -306,10 +307,10 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     {/* While a reply is on its way the help line is already here: no waiting for a send to fail, no network needed. */}
     {sending && <View testID="chat-pending" style={{ marginTop: 12 }}><StillWriting c={c} t={t} /><NoteHelp region={phoneRegion()} c={c} t={t} /></View>}
     {left && <Text style={[s.left, { color: c.muted }]}>{t('chat.left', { count: left.remaining, limit: left.limit })}</Text>}
-    <TooLong text={input} c={c} t={t} />
+    <TooLong text={input} helpShown={sending || entries.some(e => e.role === 'note')} c={c} t={t} />
     {/* Focus shows on the pill's border (the accent), never as the browser's rectangle inside it. */}
     <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
-      <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline maxLength={Math.max(MESSAGE_MAX, input.length)} style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
+      <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
       <Pressable accessibilityRole="button" accessibilityLabel={t('chat.send')} disabled={sending || closed || input.trim().length > MESSAGE_MAX} onPress={() => void send()} style={[s.send, { backgroundColor: c.accent, opacity: sending || closed || input.trim().length > MESSAGE_MAX ? 0.5 : 1 }]}>
         <Text style={{ color: c.on, fontSize: 18 }}>↑</Text>
       </Pressable>
@@ -342,7 +343,8 @@ const s = StyleSheet.create({
   reason: { borderWidth: 1, borderRadius: 20, paddingVertical: 8, paddingHorizontal: 14, alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
   left: { textAlign: 'center', fontSize: 14, marginTop: 16 },
   input: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1.5, borderRadius: 28, paddingVertical: 6, paddingLeft: 16, paddingRight: 6, marginTop: 16 },
-  field: { flex: 1, fontFamily: 'Figtree_400Regular', fontSize: 16, minHeight: 40 },
+  // No length limit on the box (a paste is never cut); past this height it scrolls, so the too-long line stays by it.
+  field: { flex: 1, fontFamily: 'Figtree_400Regular', fontSize: 16, minHeight: 40, maxHeight: 240 },
   // React Native's types list only solid/dotted/dashed, but the web draws its focus ring as `outline-style: auto`,
   // which ignores width and colour: only 'none' removes it (react-native-web passes it through).
   noOutline: { outlineStyle: 'none' as 'solid' },

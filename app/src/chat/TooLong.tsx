@@ -10,8 +10,9 @@ export const MESSAGE_MAX = 2000;
 
 const line = { fontFamily: 'Figtree_400Regular', fontSize: 14, lineHeight: 20, textAlign: 'center', marginTop: 8 } as const;
 
-/** Counts the characters over, says so to VoiceOver, and always puts help under it: a message that cannot go may be someone in danger. */
-export function TooLong({ text, c, t }: { text: string; c: ReturnType<typeof usePalette>; t: ((key: Key, values?: Record<string, string | number>) => string) & { locale: Language } }) {
+/** Counts the characters over and says so to VoiceOver. A message that cannot go may be someone in danger, so help
+ *  is under it, unless the chat already shows its help line (a failed send's, or a reply on its way): once, never twice. */
+export function TooLong({ text, helpShown, c, t }: { text: string; helpShown: boolean; c: ReturnType<typeof usePalette>; t: ((key: Key, values?: Record<string, string | number>) => string) & { locale: Language } }) {
   const over = text.trim().length - MESSAGE_MAX;
   const why = over > 0 ? t('chat.tooLong', { count: over }) : '';
   // iOS has no live region, so VoiceOver is told once, when the line appears.
@@ -19,6 +20,6 @@ export function TooLong({ text, c, t }: { text: string; c: ReturnType<typeof use
   if (!why) return null;
   return <View>
     <Text testID="too-long" accessibilityLiveRegion="polite" style={[line, { color: c.ink }]}>{why}</Text>
-    <HelpLine testID="too-long-help" region={phoneRegion()} t={t} style={[line, { color: c.muted }]} link={c.accent} />
+    {!helpShown && <HelpLine testID="too-long-help" region={phoneRegion()} t={t} style={[line, { color: c.muted }]} link={c.accent} />}
   </View>;
 }
