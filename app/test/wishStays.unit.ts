@@ -33,14 +33,16 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
   // A new reader of the wish book is a new place her words could be sent from: look at it, then list it here.
   assert.deepEqual(files.filter(file => imports(file).includes('src/wish/phone')).sort(),
     ['app/own-night/index.tsx', 'app/pages.tsx', 'app/way/[way].tsx', 'app/ways.tsx', 'app/wish.tsx',
-      'src/wish/TodayWish.tsx', 'src/wish/gate.tsx', 'src/wish/notice.tsx', 'src/wish/quiet.tsx']);
+      'src/widget/Settings.tsx', 'src/widget/Sync.tsx', 'src/wish/TodayWish.tsx', 'src/wish/gate.tsx', 'src/wish/notice.tsx', 'src/wish/quiet.tsx']);
 
   const screens = ['app/wish.tsx', 'app/pages.tsx', 'app/ways.tsx', ...files.filter(file => /^(app\/way|src\/wish)\//.test(file))];
   const modules = new Set(['react', 'react-native', 'expo-router', 'expo-file-system', '@react-native-async-storage/async-storage',
     'src/clock', 'src/model', 'src/i18n', 'src/settings', 'src/theme/tokens', 'src/ui', 'src/chat/HelpLine',
     'src/ownNight/folder', 'src/ownNight/shelf', 'src/purchases/provider', 'src/screens/daily/Daily',
     // Notices the phone schedules for itself: they are given a time of day and on or off, never her words.
-    'src/reminders', 'src/reminders/reminder']);
+    'src/reminders', 'src/reminders/reminder',
+    // Letting go hushes the widget; the widget's own files are held to the phone by the test below.
+    'src/widget/native']);
   // react-native and expo-router also carry ways out (Share, Linking, Clipboard, Link): only these names are used.
   const names: Record<string, string[]> = {
     'react-native': ['AccessibilityInfo', 'AppState', 'KeyboardAvoidingView', 'Linking', 'Modal', 'Platform', 'Pressable', 'ScrollView', 'Text', 'TextInput', 'TextInputProps', 'View', 'useWindowDimensions'],
@@ -67,6 +69,30 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
         && !(ts.isPropertyAccessExpression(node.parent) && node.parent.name.text === 'openSettings')) found.push('Linking');
       // A wish handed to another screen as a route's parameter would leave with that screen (chat sends what it is given).
       if (ts.isStringLiteralLike(node) && node.text.startsWith('/') && !routes.includes(node.text)) found.push(node.text);
+      ts.forEachChild(node, walk);
+    };
+    walk(ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX));
+    assert.deepEqual(found, [], file);
+  }
+});
+
+// The home screen widget is the one other place her words may be written: storage on the phone, and nowhere else.
+test('the widget keeps her words on the phone: a known set of modules, no network, one fixed link', () => {
+  const widget = files.filter(file => file.startsWith('src/widget/'));
+  // A new widget file is a new place her words could go: look at it, then list it here.
+  assert.deepEqual(widget.slice().sort(), ['src/widget/PBSWish.ios.tsx', 'src/widget/PBSWish.tsx', 'src/widget/Settings.tsx',
+    'src/widget/Sync.tsx', 'src/widget/content.ts', 'src/widget/native.ts']);
+  const allowed = new Set(['react', 'react-native', 'expo-file-system', 'expo-modules-core', 'expo-widgets',
+    '@expo/ui/swift-ui', '@expo/ui/swift-ui/modifiers', '@expo/ui/jetpack-compose', '@expo/ui/jetpack-compose/modifiers',
+    'src/model', 'src/i18n', 'src/settings', 'src/ui', 'src/wish/book', 'src/wish/open', 'src/wish/phone', 'src/ownNight/folder']);
+  for (const file of widget) {
+    assert.deepEqual(imports(file).filter(name => !allowed.has(name) && !name.startsWith('src/widget/')), [], file);
+    const found: string[] = [];
+    const walk = (node: ts.Node) => {
+      if (ts.isIdentifier(node) && ['fetch', 'XMLHttpRequest', 'WebSocket', 'sendBeacon', 'Share', 'Linking', 'Clipboard'].includes(node.text)) found.push(node.text);
+      // A widget's link carries no words: the one address, written out.
+      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && /^(openURL|widgetURL)$/.test(node.expression.text)
+        && !(node.arguments[0] && ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text === 'peacebestill://wish')) found.push(node.getText());
       ts.forEachChild(node, walk);
     };
     walk(ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX));

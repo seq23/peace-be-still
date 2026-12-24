@@ -119,6 +119,7 @@ jobs:
           WANT=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).version' "$RUNNER_TEMP/config.json")
           [ "$ID" = "com.peacebestillapp.mobile" ] || { echo "NAMED STOP IPA_BUNDLE_ID $ID"; exit 3; }
           [ "$V" = "$WANT" ] || { echo "NAMED STOP IPA_VERSION $V != $WANT"; exit 3; }
+          sh scripts/ios/check-widget.sh "$P"
           security cms -D -i "$P/embedded.mobileprovision" > "$RUNNER_TEMP/profile.plist"
           [ "$(/usr/libexec/PlistBuddy -c 'Print :ProvisionsAllDevices' "$RUNNER_TEMP/profile.plist" 2>/dev/null)" != "true" ] || { echo "NAMED STOP IPA_ENTERPRISE_PROFILE"; exit 3; }
           ! /usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' "$RUNNER_TEMP/profile.plist" >/dev/null 2>&1 || { echo "NAMED STOP IPA_AD_HOC_PROFILE"; exit 3; }

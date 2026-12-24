@@ -952,5 +952,10 @@
   "quiet.pillow.dim": "어둡게 내 한 줄 보기",
   "quiet.pillow.back": "돌아오려면 아무 곳이나 누르세요",
   "quiet.pillow.paper": "종이에 썼어요",
-  "quiet.pillow.noted": "좋아요. 베개 밑에 두세요."
+  "quiet.pillow.noted": "좋아요. 베개 밑에 두세요.",
+  "widget.quiet": "고요한 한 순간.",
+  "widget.title": "홈 화면 위젯",
+  "widget.show": "위젯에 내 소원 보이기",
+  "widget.seen": "끄면 위젯에는 조용한 한 줄만 보입니다. 켜면 휴대폰을 집어 들거나 화면을 보는 사람이 소원을 읽을 수 있습니다.",
+  "widget.how": "추가하려면 홈 화면을 길게 눌러 위젯에서 Peace Be Still을 찾으세요. 없애려면 위젯을 길게 누르세요."
 }

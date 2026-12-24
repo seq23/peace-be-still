@@ -952,5 +952,10 @@
   "quiet.pillow.dim": "Show my line in the dark",
   "quiet.pillow.back": "Touch anywhere to come back",
   "quiet.pillow.paper": "I wrote it on paper",
-  "quiet.pillow.noted": "Good. Put it under your pillow."
+  "quiet.pillow.noted": "Good. Put it under your pillow.",
+  "widget.quiet": "A quiet moment.",
+  "widget.title": "Home screen widget",
+  "widget.show": "Show my wish on the widget",
+  "widget.seen": "Off, the widget shows only a quiet line. On, anyone who picks up your phone or sees its screen may be able to read your wish.",
+  "widget.how": "To add it, touch and hold your home screen and look for Peace Be Still under widgets. To remove it, touch and hold the widget."
 }

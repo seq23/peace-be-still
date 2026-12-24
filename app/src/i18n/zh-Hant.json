@@ -952,5 +952,10 @@
   "quiet.pillow.dim": "在暗屏上顯示我的話",
   "quiet.pillow.back": "輕觸任意處返回",
   "quiet.pillow.paper": "我寫在紙上了",
-  "quiet.pillow.noted": "好。把它放在枕頭下吧。"
+  "quiet.pillow.noted": "好。把它放在枕頭下吧。",
+  "widget.quiet": "片刻安靜。",
+  "widget.title": "主畫面小工具",
+  "widget.show": "在小工具上顯示我的心願",
+  "widget.seen": "關閉時，小工具只顯示一句安靜的話。開啟後，拿起你手機或看到畫面的人可能讀到你的心願。",
+  "widget.how": "要加入，請長按主畫面，在小工具中找到 Peace Be Still。要移除，請長按該小工具。"
 }

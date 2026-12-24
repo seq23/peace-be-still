@@ -68,6 +68,19 @@ test('the App Store Connect key is never in the build step\'s environment, and n
   assert.doesNotMatch(yml, /GITHUB_ENV|GITHUB_OUTPUT|GITHUB_PATH/);
 });
 
+test('a missing Apple team ID or App Store Connect key stops the run by name, before anything is built', () => {
+  const check = (missing: string) => spawnSync('bash', ['-e', '-c', stepScript('Secrets present')], {
+    env: { PATH: process.env.PATH, ...stepEnv('Secrets present', n => n === missing ? '' : n.startsWith('REVENUECAT') ? 'appl_12345678' : 'set') } as unknown as NodeJS.ProcessEnv,
+    encoding: 'utf8',
+  });
+  assert.equal(check('').status, 0);
+  for (const [missing, stop] of [['APPLE_TEAM_ID', 'APPLE_TEAM_ID_MISSING'], ['ASC_API_KEY_P8', 'ASC_API_KEY_MISSING']]) {
+    const run = check(missing);
+    assert.equal(run.status, 3, missing);
+    assert.match(run.stdout, new RegExp(`NAMED STOP ${stop}`));
+  }
+});
+
 test('the iOS workflow is manual only, one at a time, time-boxed, never uploads the .ipa, and always deletes the key file', () => {
   assert.match(yml, /^on:\n  workflow_dispatch:\n\n/m);
   assert.doesNotMatch(yml, /^\s+(?:push|pull_request|schedule):/m);

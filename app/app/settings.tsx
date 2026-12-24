@@ -10,6 +10,7 @@ import { fonts } from '../src/theme/tokens';
 import { MadeForYouSettings } from '../src/madeForYou/Settings';
 import { ReminderSettings } from '../src/reminders';
 import { PaidButton } from '../src/purchases/PaidOffer';
+import { WidgetSettings } from '../src/widget/Settings';
 
 export default function SettingsScreen() {
   const { settings, save } = useSettings();
@@ -46,6 +47,7 @@ export default function SettingsScreen() {
         </View>
       ) : null}
       <ReminderSettings />
+      <WidgetSettings />
       <View role="radiogroup" style={{ gap: 10, marginTop: 10 }}>
         <Label>{t('settings.language')}</Label>
         {LANGUAGES.map(language => radio(language, t(`language.${language}`), settings.language === language, () => save({ ...settings, language })))}
