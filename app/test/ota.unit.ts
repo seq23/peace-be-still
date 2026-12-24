@@ -51,7 +51,7 @@ test('the update script sends only landed main code, says what it fixes, and hol
 test('a hotfix goes out only from the store commit, pushed, with files under app/src exactly as they landed on main', () => {
   const script = fileURLToPath(new URL('../../scripts/ota-update.sh', import.meta.url));
   const root = mkdtempSync(join(tmpdir(), 'pbs-ota-'));
-  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_') && !k.startsWith('OTA_')));
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_') && !k.startsWith('OTA_'))) as NodeJS.ProcessEnv;
   const run = (cwd: string, ...args: string[]) => {
     const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', ...args], { cwd, env, encoding: 'utf8' });
     assert.equal(r.status, 0, `git ${args.join(' ')}: ${r.stderr}`);
