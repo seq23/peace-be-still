@@ -194,7 +194,9 @@ test('Easter Sunday tells the empty tomb, on every shelf, wherever the date fall
       }
       const past = pastStories(list, new Date(year, month, day + 1, 9));
       assert.equal(past.length, list.length - 1, `${name} after Easter ${year}: the whole shelf is reachable`);
-      assert.equal(past.find(entry => entry.story.id === RISEN)?.date.toDateString(), new Date(year, month, day).toDateString(), `${name} Easter ${year}`);
+      // Some years the shelf's own order hands the story out again on Easter Monday: today's story is never listed as past.
+      const again = inOrder(list, new Date(year, month, day + 1)) === RISEN;
+      assert.equal(past.find(entry => entry.story.id === RISEN)?.date.toDateString(), again ? undefined : new Date(year, month, day).toDateString(), `${name} Easter ${year}`);
     }
     const without = list.filter(story => story.id !== RISEN);
     const date = new Date(2027, 2, 28);
