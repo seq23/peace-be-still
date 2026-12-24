@@ -4030,7 +4030,7 @@ test('Today\'s verse card names its reference while the bundled Bible is still o
     const shown = strings(tree);
     const card = texts(tree).find(x => x.startsWith(en['reader.loading']));
     assert.ok(card, `the verse words are still loading: ${shown}`);
-    assert.match(card!, /\n[1-3]?\s?[A-Z][a-z]+ \d+:\d+(-\d+)? · KJV$/, `a reference shows under "Loading…" before the verse loads`);
+    assert.match(card!, /\n(?:[1-3] )?[A-Z][a-z]+(?: [A-Za-z]+)* \d+:\d+(-\d+)? · KJV$/, `a reference shows under "Loading…" before the verse loads`);
   } finally {
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 2000)); });
     (globalThis as any).__pbsSqlFailures = 0;
