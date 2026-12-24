@@ -56,8 +56,8 @@
   "vars": {
     // Free allowances, re-measured 20 Nov 2026 (round-2 fix). Re-check monthly against chat_counts.
     // - Workers AI: 10,000 neurons a day, reset 00:00 UTC. Measured per call on her account:
-    //   risk screen (llama-3.1-8b, ~480 tokens in) 2.7 neurons on every message; risk confirm (llama-3.3-70b)
-    //   ~19 neurons, only when the screen flags risk; an answer on llama-3.3-70b ~109 neurons.
+    //   risk screen (llama-3.1-8b, ~480 tokens in) 2.7 neurons and risk confirm (llama-3.3-70b)
+    //   ~19 neurons, both on every message that is read for danger (23 Dec 2026); an answer on llama-3.3-70b ~109 neurons.
     //   The judge (gpt-oss-120b, 1,785 in + 1,031 out per read, measured 23 Dec 2026) is ~127 neurons.
     //   Screens (400: 1,080) and confirms (100: 1,900) fit the free 10,000. The judge at its cap (250 reads:
     //   ~31,750) does not: worst case ~24,700 past free at $0.011 per 1,000 = ~$0.27 a day, ~$8 a month.
