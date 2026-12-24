@@ -437,6 +437,10 @@
     "one": "今天還剩 %{count} / %{limit} 條訊息",
     "other": "今天還剩 %{count} / %{limit} 條訊息"
   },
+  "chat.tooLong": {
+    "one": "超過 2,000 字上限 %{count} 個字元。縮短後即可傳送。",
+    "other": "超過 2,000 字上限 %{count} 個字元。縮短後即可傳送。"
+  },
   "chat.input": "寫下你心裡的話",
   "chat.send": "傳送",
   "chat.report.sent": "謝謝。你的舉報已傳送。",

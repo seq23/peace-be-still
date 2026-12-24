@@ -437,6 +437,10 @@
     "one": "Te queda %{count} de %{limit} mensajes hoy",
     "other": "Te quedan %{count} de %{limit} mensajes hoy"
   },
+  "chat.tooLong": {
+    "one": "Te pasaste %{count} carácter del límite de 2,000. Acórtalo para enviarlo.",
+    "other": "Te pasaste %{count} caracteres del límite de 2,000. Acórtalo para enviarlo."
+  },
   "chat.input": "Escribe lo que llevas en el corazón",
   "chat.send": "Enviar",
   "chat.report.sent": "Gracias. Tu reporte fue enviado.",

@@ -19,6 +19,7 @@ import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
 import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, type ReportReason } from './api';
 import { disclosureWords, type ChatResponse, type ChatTurn } from './contract';
+import { TooLong } from './TooLong';
 
 type Palette = ReturnType<typeof usePalette>;
 type T = ((key: Key, values?: Record<string, string | number>) => string) & { locale: Language };
@@ -145,14 +146,15 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       {disclosure}
       <Text style={[s.title, { color: c.ink }]}>{t('chat.free.title')}</Text>
       <Text style={[s.body, { color: c.ink }]}>{t('chat.free.body')}</Text>
-      <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private', { count })}</Text>
+      {/* A teen, or an age not yet known, is never offered a plan (PaidCard's own check). */}
+      {settings.age === 'adult' && <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private', { count })}</Text>}
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" testID="free-continue" onPress={() => { setFreeOk(true); setAccepted(true); void remember(FREE_CONSENT_KEY); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.free.continue')}</Text>
       </Pressable>
-      <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
+      {settings.age === 'adult' && <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
-      </Pressable>
+      </Pressable>}
     </View>;
   }
   if (!accepted) {
@@ -200,7 +202,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       // A plan's message count comes back only from the paid service: today's yes to free chat is used up,
       // so the next switch to free chat asks again.
       if (paid && res.remaining !== null) { setOverflowDay(null); void AsyncStorage.removeItem(OVERFLOW_KEY).catch(() => undefined); }
-      setEntries(list => [...list, { role: 'reply', res }]);
+      setEntries(list => [...list.filter(e => e.role !== 'note'), { role: 'reply', res }]);
       if (res.remaining !== null && res.limit) setLeft({ remaining: res.remaining, limit: res.limit });
       if (CLOSES.has(res.kind)) setClosed(true);
     } catch (error) {
@@ -284,6 +286,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           {e.res.ai && <ReportAnswer answer={e.res.text} c={c} t={t} />}
         </View>)}
     {left && <Text style={[s.left, { color: c.muted }]}>{t('chat.left', { count: left.remaining, limit: left.limit })}</Text>}
+    <TooLong text={input} c={c} t={t} />
     {/* Focus shows on the pill's border (the accent), never as the browser's rectangle inside it. */}
     <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
       <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline maxLength={2000} style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />

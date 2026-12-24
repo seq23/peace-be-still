@@ -437,6 +437,10 @@
     "one": "오늘 %{limit}개 중 %{count}개 남음",
     "other": "오늘 %{limit}개 중 %{count}개 남음"
   },
+  "chat.tooLong": {
+    "one": "2,000자 제한을 %{count}자 넘었어요. 줄이면 보낼 수 있어요.",
+    "other": "2,000자 제한을 %{count}자 넘었어요. 줄이면 보낼 수 있어요."
+  },
   "chat.input": "마음속 이야기를 써 보세요",
   "chat.send": "보내기",
   "chat.report.sent": "고마워요. 신고가 전달되었어요.",
