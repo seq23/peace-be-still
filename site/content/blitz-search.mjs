@@ -33,8 +33,8 @@ const L = {
   bibleChatCancel: "https://thebiblechat.com/blog/how-to-cancel-your-bible-chat-subscription",
   bibleChat: "https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666",
   haven: "https://apps.apple.com/us/app/haven-bible-chat/id6503387382",
-  prayCancel: "https://help.pray.com/hc/en-us/articles/33708967880989-How-to-Cancel-Your-Pray-com-Subscription",
-  prayGoogle: "https://help.pray.com/hc/en-us/articles/4411284912017-Cancelling-a-Pray-com-trial-or-subscription-from-Google",
+  prayCancel: "https://www.pray.com/help/how-to-cancel-your-pray-com-subscription",
+  prayGoogle: "https://www.pray.com/help/cancelling-a-pray-com-trial-or-subscription-from-google",
   youversionCeo: "https://www.crosswalk.com/headlines/contributors/guest-commentary/ais-bible-misquotes-scripture-according-to-youversion-ceo.html",
 };
 const a = (href, text) => /^https:\/\/apps\.apple\.com\//.test(href) ? `<a class="src" rel="nofollow noopener" href="${href}">${text}</a>` : `<a rel="nofollow noopener" href="${href}">${text}</a>`;
@@ -222,7 +222,7 @@ ${PLAY_STEPS}`],
 <li><strong>Apple:</strong> Settings › your name › Subscriptions › Pray.com › Cancel.</li>
 <li><strong>Google Play:</strong> Google Play Store › Menu › Subscriptions › Pray.com › Cancel.</li>
 </ul>
-<p>Pray.com warns not to delete your account before the subscription is cancelled, because deleting it often does not stop billing. If you still cannot find it, its help page asks you to contact support with your account email, the last 4 digits of the card and a screenshot of the charge. Sources: ${a(L.prayCancel, "Pray.com Help, “How to Cancel Your Pray.com Subscription”")} (3 Feb 2026) and ${a(L.prayGoogle, "“Cancelling a Pray.com trial or subscription from Google”")}, both read ${READ}.</p>`],
+<p>Pray.com warns not to delete your account before the subscription is cancelled, because deleting it often does not stop billing. If you still cannot find it, its help page asks you to contact support with your account email, the last 4 digits of the card and a screenshot of the charge. Sources: ${a(L.prayCancel, "Pray.com Help, “How to Cancel Your Pray.com Subscription”")} (updated 4 Feb 2026) and ${a(L.prayGoogle, "“Cancelling a Pray.com trial or subscription from Google”")}, both read ${READ}.</p>`],
       ["How to cancel Glorify", `<p>Glorify's help page says to cancel through the store that bills you:</p>
 <ul>
 <li><strong>iPhone:</strong> Settings › your name › Media and Purchases › View Account › Subscriptions › Glorify › Cancel Subscription. (The shorter Settings › your name › Subscriptions path above reaches the same list.)</li>
@@ -301,7 +301,7 @@ ${PLAY_STEPS}`],
 <tr><td>A Christian comfortable with Catholic prayer</td><td>Scripture, meditation and music you can use, beside Catholic devotions</td></tr>
 <tr><td>A Protestant who wants only a Protestant Bible and teaching</td><td>Much of the library will not fit; the Scripture readings may</td></tr>
 </tbody></table>`],
-      ["What does Hallow cost?", `<p>$9.99 a month or $69.99 a year in the United States, per the subscription terms in its ${a(L.hallow, "App Store description")} (checked ${READ}). Its daily prayers, including the rosary, and a 9-day intro challenge are free. See <a href="/questions/hallow-app-cost/">Hallow app cost</a> and <a href="/questions/is-hallow-app-free/">is Hallow free?</a></p>`],
+      ["What does Hallow cost?", `<p>$9.99 a month or $69.99 a year in the United States, per the subscription terms in its ${a(L.hallow, "App Store description")} (checked ${READ}). Its daily prayers, including the rosary, and a 9-day intro challenge are free. See <a href="/questions/hallow-app-cost/">Hallow app cost</a></p>`],
       ["Is there a Bible app that is not tied to one church?", `<p>Peace Be Still, {{stores.short}}, is a King James Bible app that is not tied to one denomination: the whole KJV free to read, whispered psalms for sleep, and a Bible chat that answers from the plain words of Scripture and suggests your own pastor for your own situation. It is a different kind of app from Hallow, without a Catholic library.</p>`],
     ],
     faq: [
@@ -312,7 +312,7 @@ ${PLAY_STEPS}`],
     ],
     sources: [[`Hallow Help: Frequently asked questions (read ${READ})`, L.hallowFaq], [`Hallow: Prayer & Meditation, App Store listing (US), checked ${READ}`, L.hallow]],
     notAffiliated: "Hallow",
-    related: ["/questions/hallow-app-review/", "/questions/hallow-app-cost/", "/questions/is-hallow-app-free/", "/questions/how-to-cancel-bible-app-subscription/"],
+    related: ["/questions/hallow-app-review/", "/questions/hallow-app-cost/", "/questions/how-to-cancel-bible-app-subscription/"],
   },
   // ---- 6a. Daily Bible verse app (1,900 a month)
   {

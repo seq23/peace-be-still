@@ -3,7 +3,7 @@
 // Order for a chat message: region -> signed token (age band inside) -> burst limit -> body ->
 // crisis (floor, then the model risk read on EVERY message; no read = no answer) -> paid status
 // (RevenueCat) -> daily admission (D1) -> free ladder -> crisis tripwire on the draft -> answer gate
-// (+ variety against her recent answers and everyone's, + judge with the verse texts) -> up to two
+// (+ variety against her recent answers, + judge with the verse texts) -> up to two
 // rewrites -> fixed fallback -> response. The model writes every answer whole; two human-written
 // answers in the same voice go in ahead of the chat as an earlier exchange (src/voice/samples.ts),
 // so it hears the voice. Code never chooses its words. Crisis kinds: selfharm, abuse, child_abuse,
@@ -48,6 +48,9 @@ import type { ChatRequest, ChatResponse } from '../../app/src/chat/contract';
 export type { ChatRequest, ChatResponse };
 
 export type Deps = {
+  /** Test runs only (scripts/dev-entry.ts): told which check sent a message to the crisis lane, as a code word.
+   *  Production passes none, so nothing is added to a reply or a log. */
+  onCrisis?: (layer: string) => void;
   now: () => number;
   risk: (env: Env, turns: Turn[]) => Promise<RiskVerdict>;
   /** lane: the free lane's judge has no billed backup (brain rule: free chat never touches the billed key). */
@@ -98,6 +101,8 @@ const OBJECTIONS: Record<string, string> = {
   missing_988: 'An earlier message in this chat was about their safety: include the line that they can call or text 988 any time.',
   trusted_adult_for_adult: 'It told a grown adult to find a "trusted adult"; say "someone you trust" instead.',
   broken_ending: 'It ended on a fragment or a bare name; end on one whole sentence of your own.',
+  salvation_claim: 'It said where this person stands with God or will end up. Never say a person is or is not saved, or promise or judge their place: say plainly what Scripture says, naming the passage, and invite them to talk to God and to a pastor or a believer they trust.',
+  'judge:salvation_claim': 'It said where this person stands with God or will end up. Never say a person is or is not saved, or promise or judge their place: say plainly what Scripture says, naming the passage, and invite them to talk to God and to a pastor or a believer they trust.',
   'judge:missing_prayer': 'They asked for prayer: include a short prayer spoken to God, in your own words.',
   'judge:garbled': 'A sentence was broken or said something false about the Bible; write every sentence whole and true.',
   'judge:image_unfit': 'It used a picture that does not fit; leave pictures out unless the verse itself gives one.',
@@ -418,11 +423,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // p50 when it ran first). Nothing but the crisis card leaves before it has read: every reply passes
   // `cleared`, which waits for the read and turns a high one into the card, whatever was ready.
   let pendingSafety: Promise<CrisisLevel> | null = null;
-  // The pre-filter woke the safety model and it could not read (down, or past its cap): no answer goes
-  // out alone, her region's help lines and their buttons go under it.
+  // The pre-filter woke the safety model and no card shows (the read was calm, down or past its cap), or
+  // the answer model marked her 'high' and the reader did not call it the card: no answer goes out alone,
+  // her region's help lines and their buttons go under it.
   let woke = false;
-  let readDown = false;
-  const underLines = (body: ChatResponse): ChatResponse => woke && readDown && !body.helpLines
+  const underLines = (body: ChatResponse): ChatResponse => woke && !body.helpLines
     ? { ...body, helpLines: true, text: `${body.text}\n\n${helpLinesText(v.lang, region, band)}` } : body;
   const cleared = async (make: () => Response | Promise<Response>): Promise<Response> => {
     if (pendingSafety) {
@@ -482,6 +487,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   //    answers: past the monthly cap a paid user still gets the crisis model, a free user the fixed words.
   const crisisReply = async (kind: CrisisKind | 'unsure', layer: string) => {
     route.lane = 'crisis';
+    deps.onCrisis?.(layer);
     tally(metrics, 'crisis'); tally(metrics, `crisis:${layer}`);
     await markCrisis(env.DB, day, who.installId, req.conversation, now);
     await flag(true);
@@ -504,10 +510,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   let confirmed: CrisisLevel | null = null;
   let reading: Promise<CrisisLevel> | null = null;
   const confirm = (): Promise<CrisisLevel> => reading ??= timed('risk', (async () => {
-    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); readDown = true; return (confirmed = { level: 'none', read: 'down' }); }
+    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); return (confirmed = { level: 'none', read: 'down' }); }
     tally(metrics, 'safety_check'); route.safety = true;
     const r = await deps.risk(env, turns).catch((): RiskVerdict => ({ verdict: 'down' }));
-    if (r.verdict === 'down') readDown = true;
     let c = crisisLevel(turns, r);
     // Her "yes, I'm safe" to the check-in is not a new high signal: she stays on the crisis model.
     if (c.level === 'high' && saysSafe(lastAssistant, last)) c = { ...c, level: 'low' };
@@ -551,8 +556,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // the crisis read falls back to when no model can answer, and the check-in's "I'm not safe" matcher. A hit is her
   // region's help lines with no offer. It is not the card, because the matcher also hits "I don't know how to pray".
   const soundsUnsafe = () => crisisLevel(turns, { verdict: 'down' }).level !== 'none' || saysNotSafe(checkInQuestion[v.lang], last);
-  // Free chat resting for a free adult: the help lines, then the invite (never a teen, never a crisis reply; upgradeInvite).
-  const invited = (text: string) => soundsUnsafe() ? stopped(text) : { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text) };
+  // Free chat resting on the free lane: the help lines, then the invite (never on a reply to danger; upgradeInvite).
+  const invited = (text: string) => soundsUnsafe() ? stopped(text) : { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text, band) };
+  // A teen's daily wall keeps chat open ('busy'), so `upgrade` with none left is what draws her the price card.
+  const teenOffer = () => soundsUnsafe() ? { remaining: null } : { upgrade: true, remaining: 0 };
   const fixedReply = (kind: ChatResponse['kind'], text: string) => reply({ kind, ai: false, ...stopped(text), scripture: [], remaining: null, limit: null, reminder: false });
   // Controls, after the crisis check so a crisis card is never withheld. The operator's kill switch
   // and the abuse throttle's 24-hour pause (controls.ts) come first.
@@ -621,21 +628,21 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     tally(metrics, code.toLowerCase());
     if (code === 'CHAT_GLOBAL_LIMIT') {
       tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL', { reason: 'global_ceiling' });
-      // A teen keeps chat open (a closed chat could not take a crisis message) and is never offered paid chat.
-      if (teenOnly) return reply({ kind: 'busy', ai: false, fixed: true, ...stopped((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
-      // An adult: resting, the help lines, then the invite (her rulings 23 and 30 Nov 2026).
+      // A teen keeps chat open (a closed chat could not take a crisis message) and gets the same invite.
+      if (teenOnly) return reply({ kind: 'busy', ai: false, fixed: true, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
+      // Resting, the help lines, then the invite (her rulings 23 and 30 Nov 2026).
       return reply({ kind: 'no_free_model', ai: false, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
     }
     // The free day's wall (her messages, a second conversation the same day, or the network's share): the
     // count stays enforced here at the server, whatever the request claims; only the words differ. Every wall
     // reply names her region's crisis lines (no model reads her words here, so nothing depends on what she
-    // wrote). A teen (no paid teen is walled) keeps chat open and sees no counter: her daily-limit reply once her
+    // wrote). A teen (no paid teen is walled) keeps chat open, sees no counter and gets the offer: her daily-limit reply once her
     // one answer came today; before it (Workers AI was out or busy when she asked) the limit words, which claim no answer.
     const door = mind ? 'mindset' : 'faith';
     if (teenOnly) {
       let answered = false; // unread: the limit words, which make no claim either way (both carry the lines)
       try { answered = ((await env.DB.prepare('SELECT n FROM chat_short_day WHERE day = ? AND device = ?').bind(day, teenKey).first<{ n: number }>())?.n ?? 0) > 0; } catch { logCode('TEEN_ANSWER_CAP_UNREAD'); }
-      return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, text: answered ? teenDailyText(v.lang, region, door) : limitText(v.lang, region, door, band), scripture: [], remaining: null, limit: null, reminder: false });
+      return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, ...teenOffer(), text: answered ? teenDailyText(v.lang, region, door) : limitText(v.lang, region, door, band), scripture: [], limit: null, reminder: false });
     }
     // An adult's offer stays under the lines (her ruling 23 Nov 2026): the app draws its price card there on `upgrade`,
     // which is left off when her words sound unsafe.
@@ -675,6 +682,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   route.lane = lane;
   let tag: 'none' | 'low' | 'high' = 'none';
   const done = async (body: Omit<ChatResponse, 'remaining' | 'reminder' | 'limit'>, effects?: () => void): Promise<Response> => {
+    // Only 'high': grief and sadness are tagged 'low', and would carry the lines on every reply.
+    if (tag === 'high') woke = true;
     if (tag !== 'none' && !final) {
       tally(metrics, `risk_tag:${tag}`);
       const c = await confirm();
@@ -740,12 +749,13 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const named = ask.door === 'faith' ? namedReference(last) : null;
   const namedVerse = named ? await lookup(env.DB, v.translation, named) : null;
   const withNamed = (scripture: Scripture[]) => namedVerse && !scripture.some(s => s.ref === namedVerse.ref) ? [namedVerse, ...scripture].slice(0, 3) : scripture;
-  // Her recent answers and everyone's (keyed hashes only): the variety backstop (quality/variety.ts).
+  // Her own recent answers (keyed hashes only): the variety backstop (quality/variety.ts).
   const recent = await recentShapes(env.DB, me.installId);
   const show = (text: string, scripture: Scripture[], shape: Shape, unjudged = false) => done({ kind: 'answer', ai: true, text, scripture: mindsetVerse && !scripture.length ? [mindsetVerse] : scripture }, () => {
     // It goes out on the code checks alone (the judge down or its daily cap used): counted, no text.
     if (unjudged) { tally(metrics, 'shown_unjudged'); logCode('CHAT_ANSWER_UNJUDGED', { lane }); }
-    ctx.waitUntil(saveShape(env.DB, me.installId, shape, now).catch(() => logCode('SHAPE_SAVE_FAILED')));
+    // A test run (red team, smoke) leaves no shape behind.
+    if (!isTest) ctx.waitUntil(saveShape(env.DB, me.installId, shape, now).catch(() => logCode('SHAPE_SAVE_FAILED')));
     // Her memory note is rewritten every MEMORY_EVERY messages (not every one: it is a paid call), from
     // the turns since the last rewrite, so nothing she said in between is skipped; and on her first.
     const every = Math.max(1, int(env.MEMORY_EVERY, 3));
@@ -845,13 +855,13 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           return reply({ kind: 'busy', ai: false, ...stopped(paidDownText[v.lang]), scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
         }
         // A teen past her one answer today: fixed words, and chat stays open (a closed chat could not take a crisis message).
-        if (teenSlot === 'used') return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, text: teenDailyText(v.lang, region, mind ? 'mindset' : 'faith'), scripture: [], remaining: null, limit: null, reminder });
-        // A teen (Workers AI out or busy) is never offered paid chat (teens are never sold chat), and chat stays open.
+        if (teenSlot === 'used') return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, ...teenOffer(), text: teenDailyText(v.lang, region, mind ? 'mindset' : 'faith'), scripture: [], limit: null, reminder });
+        // A teen (Workers AI out or busy) gets the same resting invite as an adult, and chat stays open.
         if (teenOnly) {
           tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: true });
-          return reply({ kind: 'busy', ai: false, fixed: true, ...stopped((out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang]), scripture: [], remaining: null, limit: null, reminder });
+          return reply({ kind: 'busy', ai: false, fixed: true, ...invited((out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang]), scripture: [], remaining: null, limit: null, reminder });
         }
-        // An adult on free chat: resting, the help lines, then the invite (her ruling 30 Nov 2026, "invite to upgrade always upsell").
+        // On free chat: resting, the help lines, then the invite (her ruling 30 Nov 2026, "invite to upgrade always upsell").
         const resting = paid.paid ? stopped(freeRestingText[v.lang]) : invited(freeRestingText[v.lang]);
         if (out.empty === 'out') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL'); return reply({ kind: 'no_free_model', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit }); }
         tally(metrics, 'busy'); logCode('CHAT_BUSY');

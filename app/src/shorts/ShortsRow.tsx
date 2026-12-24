@@ -6,6 +6,7 @@ import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { usePurchases } from '../purchases/provider';
+import { offersPlans } from '../gates';
 import { useSettings, useT } from '../settings';
 import { fonts, night } from '../theme/tokens';
 import { Label, usePalette } from '../ui';
@@ -50,7 +51,7 @@ export function ShortsRow({ todayStoryId }: { todayStoryId?: string }) {
               key={item.id}
               testID={`story-short-card-${item.id}`}
               accessibilityRole="button"
-              accessibilityLabel={`${item.title}, ${duration}${free ? '' : `, ${t('shorts.lockedLabel')}`}`}
+              accessibilityLabel={`${item.title}, ${duration}${free ? '' : `, ${t(offersPlans(settings.age) ? 'shorts.lockedLabel' : 'free.locked')}`}`}
               onPress={() => router.push({ pathname: '/shorts/[id]', params: { id: item.id } })}
               style={({ pressed }) => ({
                 width: 124,

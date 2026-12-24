@@ -341,7 +341,7 @@ export function updatedText(updated, lang) {
   if (lang === "ko") return `${y}년 ${m}월 ${d}일`;
   if (lang === "zh-Hans" || lang === "zh-Hant") return `${y}年${m}月${d}日`;
   const txt = `${d} ${MONTHS[m - 1]} ${y}`;
-  return lang === "es" ? txt.replace(/ (\w{3}) /, (x, mo) => ` ${mo.toLowerCase()} `) : txt;
+  return lang === "es" ? txt.replace(/ (\w{3}) /, (x, mo) => ` ${{ Jan: "ene", Apr: "abr", Aug: "ago", Dec: "dic" }[mo] ?? mo.toLowerCase()} `) : txt;
 }
 
 // updated: the page's own updated date (default: the static pages' 18 Nov 2026).
@@ -362,7 +362,8 @@ export function careLineHtml(lang, door = "neutral") {
 `;
 }
 
-export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral") {
+// noMindset: a neutral page that is about the Bible chat only, so it carries no link to the Mindset door.
+export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral", noMindset = false) {
   const loc = LOCAL[lang];
   if (loc) return `<footer class="site-foot">
   <div class="wrap">
@@ -382,7 +383,7 @@ ${careLineHtml(lang, door)}  </div>
     <span>Peace Be Still · una app de Spry Labs${upd}</span>
     <nav aria-label="Pie de página">
       <a href="/es/preguntas/">Preguntas</a>
-${door === "faith" ? "" : `      <a href="/es/mentalidad/">Mentalidad</a>
+${door === "faith" || noMindset ? "" : `      <a href="/es/mentalidad/">Mentalidad</a>
 `}      <a href="/about">Acerca de</a>
       <a href="/es/privacidad">Privacidad</a>
       <a href="/es/terminos">Términos</a>

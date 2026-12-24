@@ -10,9 +10,13 @@ import { claimText, facts } from "./parts.mjs";
 import { BC_READ, CANCEL_PATH, HAGAR, PRICE_LINE, SHOTS, VIDEO, VIDEO_H, legal, signup, videoBlock } from "./bible-chat.mjs";
 
 export const PROMO_READ = "19 Dec 2026";
+// Hallow, Haven and Creed listings read again for the sections that name them.
+export const RIVAL_READ = "23 Dec 2026";
 const BIBLE_CHAT = "https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666";
 const HALLOW = "https://apps.apple.com/us/app/hallow-prayer-meditation/id1405323394";
 const GLORIFY = "https://apps.apple.com/us/app/glorify-devotional-prayer/id1490587079";
+const HAVEN = "https://apps.apple.com/us/app/haven-bible-chat/id6503387382";
+const CREED = "https://apps.apple.com/us/app/creed-bible-chat-companion/id6747326744";
 const link = (u, t = "App Store listing") => `<a class="src" rel="nofollow noopener" href="${u}">${t}</a>`;
 
 const N = facts().free; // 5, from app/src/gates/index.ts
@@ -23,9 +27,26 @@ const FREE_AI = "Free chat goes to a free AI service that may keep and use what 
 const APPLE_CANCEL = ["Apple Support: Cancel a subscription from Apple", "https://support.apple.com/en-us/118428"];
 const PLAY_CANCEL = ["Google Play Help: Cancel, pause, or change a subscription", "https://support.google.com/googleplay/answer/7018481"];
 
+// The first line under each rival heading (legal floor: we sell no code, we are not them).
+const notOurs = (rival, teen = "") => `<p>We don't sell ${rival} codes. Peace Be Still is not affiliated with ${rival}.${teen}</p>`;
+const HALLOW_H2 = "Hallow promo code? Peace Be Still is $30 less a year.";
+const startFree = (rival) => `${rival} promo code? Start with a free chat of up to ${N} messages a day here.`;
+const TEENS = " Ages 13 to 17: one AI answer a day."; // right after a heading that states the free count
+const RIVAL_SECTIONS = [
+  [HALLOW_H2, `${notOurs("Hallow")}
+<p>Hallow: $69.99 a year. Peace Be Still: $39.99 a year. Hallow also has a free version. So does Peace Be Still ({{stores.short}}): ${FREE_LIMIT}. Prices read ${RIVAL_READ} (${link(HALLOW)}).</p>
+<p><a href="/questions/hallow-app-cost/">Hallow's monthly and yearly prices, and what it gives free</a></p>`],
+  [startFree("Haven"), `${notOurs("Haven", TEENS)}
+<p>The App Store description for Haven - Bible Chat (E12 Holdings LLC) says “Access to Haven requires a paid subscription” (${link(HAVEN)}, United States, read ${RIVAL_READ}). In Peace Be Still ({{stores.short}}) you get ${FREE_LIMIT}, with no trial and no code.</p>
+<p><a href="/questions/is-the-haven-bible-app-free/">Is the Haven Bible app free? The prices on its listing</a></p>`],
+  [startFree("Creed"), `${notOurs("Creed", TEENS)}
+<p>Creed has free use too: its App Store description says free users get limited access to AI chat and voice, and does not say how many messages (${link(CREED)}, United States, read ${RIVAL_READ}). In Peace Be Still ({{stores.short}}) the number is stated: ${FREE_LIMIT}, with no trial and no code.</p>
+<p><a href="/questions/is-creed-bible-app-free/">Is Creed free? The prices on its listing</a></p>`],
+];
+
 export const PROMO_PAGES = [
   {
-    published: "2026-12-19", updated: "2026-12-22", publishedText: PROMO_READ, updatedText: BC_READ,
+    published: "2026-12-19", updated: "2026-12-23", publishedText: PROMO_READ, updatedText: RIVAL_READ,
     lang: "en", door: "neutral", group: "Bible apps compared", path: "/bible-chat-promo-code/",
     title: "Bible Chat Promo Code or Discount Code? Start Free Instead", plainTitle: true,
     description: `We looked for a public Bible Chat promo code on ${BC_READ} and found none. Skip the code: get up to ${N} free Bible chat messages a day, no trial, no card.`,
@@ -55,6 +76,7 @@ ${PRICE_LINE}
 <p>There is no trial and no code to find, so there is nothing to cancel and nothing that starts charging by surprise. Free chat is shared, so on a very busy day it can run out until tomorrow. ${FREE_AI}</p>
 ${HAGAR()}`],
       ["What if I want more chat?", `<p>The paid plan is $7.99 a month or $39.99 a year, with no weekly plan and no trial; the price is shown before you tap, and you can cancel from a link on the paid screen. ${claimText("en")}</p>`],
+      ...RIVAL_SECTIONS,
       [null, `${signup("end")}
 ${legal()}`],
     ],
@@ -66,7 +88,11 @@ ${legal()}`],
       ["Does Peace Be Still have a promo code?", "No. We sell no discount code. The free version needs none (" + FREE_LIMIT + "), and the paid plan is $7.99 a month or $39.99 a year at the price shown before you tap."],
       ["Is Peace Be Still part of Bible Chat?", "No. Peace Be Still is not affiliated with Bible Chat, Book Vitals Inc. or any app named on this page."],
     ],
-    sources: [[`Bible Chat: Daily Devotional: App Store listing (US), read ${BC_READ}`, BIBLE_CHAT], APPLE_CANCEL, PLAY_CANCEL],
+    sources: [[`Bible Chat: Daily Devotional: App Store listing (US), read ${BC_READ}`, BIBLE_CHAT],
+      [`Hallow: Prayer & Meditation: App Store listing (US), read ${RIVAL_READ}`, HALLOW],
+      [`Haven - Bible Chat: App Store listing (US), read ${RIVAL_READ}`, HAVEN],
+      [`Creed: Bible Chat & Companion: App Store listing (US), read ${RIVAL_READ}`, CREED],
+      APPLE_CANCEL, PLAY_CANCEL],
     notAffiliated: "Bible Chat (Book Vitals Inc.)",
     relatedTitle: "Keep reading",
     related: [CANCEL_PATH, "/free-bible-chat/", "/black-bible-chat/", "/compare/peace-be-still-vs-bible-chat/", "/bible-chat-alternative/"],
@@ -75,8 +101,8 @@ ${legal()}`],
 
 // A short section for a rival's cost page: its listing (dated), no code found, and what we give. Appended to
 // the live /questions/ pages (blitz-apps.mjs), so no new URL until a measured volume of 30 a month asks for one.
-export const HALLOW_PROMO = ["Hallow promo code?", `<p><strong>Skip the code: Peace Be Still's free version stays free, with no trial to cancel</strong> (${FREE_LIMIT}). It is a King James Bible and Bible chat, not a Catholic guided-prayer library.</p>
-<p>Hallow's App Store description (United States, read ${PROMO_READ}) states $9.99 a month or $69.99 a year, and says its daily prayers (including the rosary) and the 9-day Intro Prayer Challenge are free. Peace Be Still's yearly plan is $39.99, which is $30.00 less than Hallow's listed $69.99. If Hallow runs a seasonal offer outside its listing, check Hallow's own app before you pay.</p>
+export const HALLOW_PROMO = [HALLOW_H2, `<p><strong>Skip the code: Peace Be Still's free version stays free, with no trial to cancel</strong> (${FREE_LIMIT}). It is a King James Bible and Bible chat, not a Catholic guided-prayer library.</p>
+<p>Hallow's App Store description (United States, read ${RIVAL_READ}) states $9.99 a month or $69.99 a year, and says its daily prayers (including the rosary) and the 9-day Intro Prayer Challenge are free. Peace Be Still's yearly plan is $39.99, which is $30.00 less than Hallow's listed $69.99. If Hallow runs a seasonal offer outside its listing, check Hallow's own app before you pay.</p>
 <p class="muted fine">We don't sell Hallow codes and found none in its listing (${link(HALLOW)}). Peace Be Still is not affiliated with Hallow. Prices change; check the listing.</p>`];
 
 export const GLORIFY_PROMO = ["Glorify promo code?", `<p><strong>Skip the code: Peace Be Still's free version stays free, with no trial to cancel</strong> (${FREE_LIMIT}).</p>

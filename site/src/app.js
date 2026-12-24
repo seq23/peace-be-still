@@ -45,6 +45,10 @@ export const MOVED = {
   "/questions/who-is-black-in-the-bible/": "/questions/who-are-black-people-in-the-bible/",
   // 23 Dec 2026: the search engine's copy of a page we had already written by hand, with Psalm 4:8 misquoted.
   "/questions/salmo-4-vers-culo-8/": "/es/preguntas/salmo-4-8/",
+  // 23 Dec 2026: one bedtime prayer page; the hand-written one covers grown-ups.
+  "/questions/bedtime-prayer-for-adults/": "/questions/bedtime-prayer/",
+  // 23 Dec 2026: one Hallow price page; "is it free" is answered on it.
+  "/questions/is-hallow-app-free/": "/questions/hallow-app-cost/",
 };
 
 const HEADERS = {

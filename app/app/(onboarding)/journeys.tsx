@@ -9,7 +9,7 @@ import { useSettings, useT } from '../../src/settings';
 import { asksForWish, wishAsk } from '../../src/wish/ask';
 import { clock } from '../../src/clock';
 import { JourneyArt } from '../../src/ui/art';
-import { BackLink, Body, Card, Label, PillButton, Screen, SwitchRow, Title, hangulWords, styles, usePalette } from '../../src/ui';
+import { BackLink, Body, Card, Label, PillButton, Screen, SwitchRow, Title, hangulWords, styles, usePalette, NAME_SCALE, useBigText } from '../../src/ui';
 
 export default function JourneysScreen() {
   const { settings, save } = useSettings();
@@ -24,6 +24,7 @@ export default function JourneysScreen() {
   const [tapped, setPicked] = useState<JourneyId>();
   const picked = [tapped, settings.journey].find(id => options.some(j => j.id === id));
   const [scripture, setScripture] = useState(!!settings.scripture);
+  const bigText = useBigText();
   const chosen = options.find(j => j.id === picked);
 
   // Start only saves. On a first run the onboarding layout then moves her to Today (a replace, so back never
@@ -46,9 +47,9 @@ export default function JourneysScreen() {
       <View role="radiogroup" style={{ gap: 12 }}>
         {options.map(journey => (
           <Card key={journey.id} role="radio" selected={journey.id === picked} onPress={() => setPicked(journey.id)} style={{ padding: 14 }}>
-            <View style={styles.row}>
+            <View style={[styles.row, bigText && styles.stack]}>
               <JourneyArt id={journey.id} door={door} />
-              <View style={styles.grow}>
+              <View style={!bigText && styles.grow}>
                 <JourneyName>{journey.subtitle ? `${t(journey.name)} · ${t(journey.subtitle)}` : t(journey.name)}</JourneyName>
                 <Body size={14}>{t(journey.purpose)}</Body>
               </View>
@@ -66,5 +67,5 @@ export default function JourneysScreen() {
 function JourneyName({ children }: { children: string }) {
   const c = usePalette();
   const words = hangulWords(children);
-  return <Text lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[styles.t3, { color: c.ink }, words.style]}>{children}</Text>;
+  return <Text maxFontSizeMultiplier={NAME_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[styles.t3, { color: c.ink }, words.style]}>{children}</Text>;
 }

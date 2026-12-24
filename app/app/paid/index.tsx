@@ -7,10 +7,11 @@ import { PAID_CHAT_MESSAGES } from '../../src/gates';
 import { onboarded, startRoute } from '../../src/model';
 import { usePurchases } from '../../src/purchases/provider';
 import { plansFrom, type Plan } from '../../src/purchases/revenuecat';
+import { APPLE_SUBSCRIPTIONS, PLAY_SUBSCRIPTIONS } from '../../src/purchases/subscriptions';
 import type { Key } from '../../src/i18n';
 import { useSettings, useT } from '../../src/settings';
 import { fonts } from '../../src/theme/tokens';
-import { Body, Card, PillButton, Screen, TextLink, Title, styles, usePalette } from '../../src/ui';
+import { Body, Card, NAME_SCALE, PillButton, Screen, TextLink, Title, styles, usePalette } from '../../src/ui';
 import { showsOwnNight } from '../../src/ownNight/Entry';
 
 const planOrder = ['yearly', 'monthly'] as const;
@@ -22,13 +23,13 @@ const planCopy = {
 const appleCopy = {
   renew: { yearly: 'paid.renew.yearly', monthly: 'paid.renew.monthly' }, charge: 'paid.apple', loading: 'paid.loading',
   unavailable: 'paid.unavailable', buying: 'paid.buying', restoring: 'paid.restoring', pending: 'paid.pending',
-  nothingToRestore: 'paid.nothingToRestore', subscriptions: 'https://apps.apple.com/account/subscriptions',
+  nothingToRestore: 'paid.nothingToRestore', subscriptions: APPLE_SUBSCRIPTIONS,
 } as const;
 const playCopy = {
   renew: { yearly: 'paid.play.renew.yearly', monthly: 'paid.play.renew.monthly' }, charge: 'paid.play.charge', loading: 'paid.play.loading',
   unavailable: 'paid.play.unavailable', buying: 'paid.play.buying', restoring: 'paid.play.restoring', pending: 'paid.play.pending',
   nothingToRestore: 'paid.play.nothingToRestore',
-  subscriptions: 'https://play.google.com/store/account/subscriptions?package=com.peacebestillapp.mobile',
+  subscriptions: PLAY_SUBSCRIPTIONS,
 } as const;
 type Shop = typeof appleCopy | typeof playCopy;
 const statusCopy = {
@@ -134,11 +135,11 @@ export default function PaidScreen() {
               <Card key={plan} role="radio" selected={plan === selected} onPress={() => select(plan)}
                 label={`${name}, ${product.priceString} ${period}${equivalent ? `, ${equivalent}` : ''}`}
                 style={styles.row}>
-                <Text aria-hidden style={{ color: plan === selected ? c.accent : c.muted }}>{plan === selected ? '●' : '○'}</Text>
+                <Text aria-hidden maxFontSizeMultiplier={NAME_SCALE} style={{ color: plan === selected ? c.accent : c.muted }}>{plan === selected ? '●' : '○'}</Text>
                 <View style={styles.grow}>
-                  <Body size={15} muted={false}>{name}</Body>
-                  <Body size={14}>
-                    <Text style={{ fontFamily: fonts.mono, fontSize: 17, color: c.ink }}>{product.priceString}</Text>
+                  <Body capped size={15} muted={false}>{name}</Body>
+                  <Body capped size={14}>
+                    <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.mono, fontSize: 17, color: c.ink }}>{product.priceString}</Text>
                     {` ${period}${equivalent ? `, ${equivalent}` : ''}`}
                   </Body>
                 </View>

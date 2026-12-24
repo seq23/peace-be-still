@@ -85,9 +85,10 @@ test('the upgrade card states the free count the gate really uses, in every lang
   // The screen fills the number from the gate itself, so the copy cannot drift from FREE_SHORTS_LIMIT again
   // (#204 cut the free Shorts from 10 to 3 and every language still said ten).
   const screen = readFileSync(join(__dirname, '../app/shorts/[id].tsx'), 'utf8');
-  assert.match(screen, /t\('shorts\.upgradeBody', \{ count: FREE_SHORTS_LIMIT \}\)/);
-  for (const locale of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant']) {
-    const body = t('shorts.upgradeBody', { count: FREE_SHORTS_LIMIT, locale });
+  assert.match(screen, /t\(offers \? 'shorts\.upgradeBody' : 'free\.shorts', \{ count: FREE_SHORTS_LIMIT \}\)/);
+  const keys = ['shorts.upgradeBody', 'free.shorts'] as const;
+  for (const [key, locale] of keys.flatMap(k => ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => [k, l] as const))) {
+    const body = t(key, { count: FREE_SHORTS_LIMIT, locale });
     assert.ok(body.includes(String(FREE_SHORTS_LIMIT)), `${locale}: "${body}" does not state ${FREE_SHORTS_LIMIT}`);
     assert.doesNotMatch(body, /%\{|missing|\b10\b|\bten\b|\bdiez\b|열 편|十/, `${locale}: "${body}"`);
   }

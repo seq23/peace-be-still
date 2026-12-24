@@ -172,11 +172,64 @@ test('words given back beside new ones are never cut: over 2,000 they wait for h
   await type(tree, 'bb');
   await act(async () => t.mock.timers.tick(90_000));
   assert.equal(boxOf(tree).props.value.length, 2002);
-  assert.equal(boxOf(tree).props.maxLength, 2002);
+  assert.equal(boxOf(tree).props.maxLength, undefined);
   assert.equal(sendButton(tree).props.disabled, true);
   const before = sent.length;
   await press(tree);
   assert.equal(sent.length, before);
   await type(tree, 'a'.repeat(2000));
   assert.equal(sendButton(tree).props.disabled, false);
+});
+
+// Every help line on the screen, whichever part of the chat put it there.
+const allHelp = (tree: ReactTestRenderer) => tree.root.findAll(n => (n.type as unknown) === 'Text' && ['note-help', 'too-long-help'].includes(n.props.testID)).map(whole);
+
+test('a long paste is kept whole: the count over at once, send off until it fits, no limit on the box', async () => {
+  fresh();
+  const tree = await mount();
+  assert.equal(boxOf(tree).props.maxLength, undefined, 'a limit on the box cuts a paste without a word');
+  await type(tree, 'a'.repeat(2350));
+  assert.equal(boxOf(tree).props.value.length, 2350);
+  assert.match(texts(tree), /350/);
+  assert.equal(sendButton(tree).props.disabled, true);
+  assert.ok([boxOf(tree).props.style].flat().some((x: any) => x?.maxHeight), 'the box scrolls instead of pushing the line off the screen');
+});
+
+test('help once, send failed only: under the note', async () => {
+  fresh();
+  const tree = await mount();
+  replies.push(500);
+  await say(tree, 'short words');
+  assert.deepEqual(allHelp(tree), [HELP]);
+});
+
+test('help once, too long only: under the too-long line', async () => {
+  fresh();
+  const tree = await mount();
+  await type(tree, 'a'.repeat(2001));
+  assert.deepEqual(allHelp(tree), [HELP]);
+});
+
+test('help once, send failed and too long together, and while a reply is on its way', async t => {
+  fresh();
+  const tree = await mount();
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  replies.push('never');
+  await say(tree, 'a'.repeat(1999));
+  await type(tree, 'b'.repeat(2001));
+  assert.deepEqual(allHelp(tree), [HELP], 'on its way, and too long in the box');
+  await act(async () => t.mock.timers.tick(90_000));
+  assert.ok(boxOf(tree).props.value.length > 2000);
+  assert.match(texts(tree), /No answer came back/);
+  assert.deepEqual(allHelp(tree), [HELP], 'the note and the too-long line');
+});
+
+test('help once after failing again: the old note goes when she sends', async () => {
+  fresh();
+  const tree = await mount();
+  replies.push(500, 500);
+  await say(tree, 'short words');
+  await press(tree);
+  assert.deepEqual(allHelp(tree), [HELP]);
+  assert.equal(tree.root.findAll(n => (n.type as unknown) === 'View' && n.props.testID === 'chat-note').length, 1);
 });

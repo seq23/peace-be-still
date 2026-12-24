@@ -541,7 +541,7 @@ ${v("JAM 1:5")}`],
 ${v("JOS 1:9")}`],
       ["¿Qué versículo leer cuando estoy triste?", `${v("PSA 34:18")}
 <p>Si la tristeza no se va o piensas en hacerte daño, habla con un adulto de confianza y llama o escribe al 988 (oprime 2 para español).</p>`],
-      ["Young Faith en Peace Be Still", `<p>Peace Be Still, {{stores.short}}, tiene Young Faith · Bible for Teens para jóvenes de 13 a 17 años: una historia bíblica de 3 minutos, una declaración y respuestas claras a preguntas reales. Las compras pasan por “Solicitar la compra” (Ask to Buy) de Apple. Para menores de 13 no hay chat.</p>`],
+      ["Young Faith en Peace Be Still", `<p>Peace Be Still, {{stores.short}}, tiene Young Faith · Bible for Teens para jóvenes de 13 a 17 años: una historia bíblica de 3 minutos, una declaración y respuestas claras a preguntas reales. Si en tu familia está activada “Solicitar la compra” de Apple o la aprobación de compras de Google Play, cada compra espera la aprobación del padre, madre o tutor. Para menores de 13 no hay chat.</p>`],
     ],
     faq: [
       ["¿Qué versículo es bueno para un joven?", "1 Timoteo 4:12, que anima a ser ejemplo en palabra, conducta, amor, espíritu, fe y pureza, sin importar la edad."],

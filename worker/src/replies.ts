@@ -248,14 +248,14 @@ export const busyText = say('busy', 'Chat is busy for a moment. Give it a minute
 export const noFreeModelText = say('noFreeModel', 'Chat is resting until tomorrow. Your Bible, today\'s story and the night sessions are all still here.', 'El chat descansa hasta mañana. Tu Biblia, la historia de hoy y las sesiones de la noche siguen aquí.');
 export const noFreeModelMindsetText = say('noFreeModelMindset', 'Chat is resting until tomorrow. Your night sessions are all still here.', 'El chat descansa hasta mañana. Tus sesiones de la noche siguen aquí.');
 // Two rulings that fit together. 23 Nov 2026 ("keep the $7.99 offer"): the adult daily-limit message keeps the offer
-// UNDER the crisis lines. 30 Nov 2026 ("invite to upgrade always upsell"): when free chat runs out an adult is always
-// invited to upgrade, never a teen, and never on a crisis reply. So a resting or limit reply to an adult has the help
-// lines and then the invite. A reply given because HER message was read as danger (self-harm, partner danger, any crisis
-// verdict) has the lines and no invite, ever; a teen never gets the invite.
+// UNDER the crisis lines. 30 Nov 2026 ("invite to upgrade always upsell") and 24 Dec 2026 (teens can pay): when free
+// chat runs out, a teen or an adult is invited to upgrade, never on a crisis reply. So a resting or limit reply has the
+// help lines and then the invite. A reply given because HER message was read as danger (self-harm, partner danger, any
+// crisis verdict) has the lines and no invite, ever.
 export const upgradeInvite = say('upgradeInvite', "If you'd like to keep talking now, you can see the paid plans.", 'Si quieres seguir conversando ahora, puedes ver los planes de pago.');
-/** Free chat resting for a free ADULT (the caller decides): the resting words, her region's help lines, then the invite. */
-export function restingInviteText(lang: ReplyLang, region: Region, resting: string): string {
-  return [resting, helpLinesText(lang, region, 'adult'), upgradeInvite[lang]].join('\n\n');
+/** Free chat resting (the caller decides who): the resting words, her region's help lines for her age, then the invite. */
+export function restingInviteText(lang: ReplyLang, region: Region, resting: string, band: Band = 'adult'): string {
+  return [resting, helpLinesText(lang, region, band), upgradeInvite[lang]].join('\n\n');
 }
 // The free day's wall (its messages used, a second conversation the same day, or the network's share). No
 // model reads her words there, so the reply never depends on what she wrote: it always ends on her region's

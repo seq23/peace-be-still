@@ -302,5 +302,72 @@
       "built": "paid-stories:past-story"
     }
   ],
-  "native_only": []
+  "native_only": [],
+  "route_storage_for": {
+    "/pages": {
+      "peace-be-still-settings": {
+        "door": "mindset",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "plain",
+        "language": "en",
+        "journey": "living-in-the-end"
+      },
+      "pbs-preview-hour": "21"
+    },
+    "/way/[way]": {
+      "peace-be-still-settings": {
+        "door": "mindset",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "plain",
+        "language": "en",
+        "journey": "living-in-the-end"
+      },
+      "pbs-preview-hour": "21"
+    },
+    "/ways": {
+      "peace-be-still-settings": {
+        "door": "mindset",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "plain",
+        "language": "en",
+        "journey": "living-in-the-end"
+      },
+      "pbs-preview-hour": "21"
+    },
+    "/wish": {
+      "peace-be-still-settings": {
+        "door": "mindset",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "plain",
+        "language": "en",
+        "journey": "living-in-the-end"
+      },
+      "pbs-preview-hour": "21"
+    },
+    "/own-night": {
+      "peace-be-still-settings": {
+        "door": "mindset",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "plain",
+        "language": "en",
+        "journey": "living-in-the-end"
+      },
+      "pbs-preview-hour": "21"
+    },
+    "/journeys": {
+      "peace-be-still-settings": {
+        "door": "faith",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "church",
+        "language": "en"
+      },
+      "pbs-preview-hour": "21"
+    }
+  }
 }

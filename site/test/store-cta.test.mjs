@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { appStoreHref, claimHtml, claimKind, facts, fillStores, storeCtaHtml, storeConfig, storeHeroHtml, storeWords, langOf, sourceOf, signupHtml } from "../content/parts.mjs";
+import { customPage, goHref } from "../content/store-links.mjs";
 import { homeHtml } from "../content/home.mjs";
 import { check, launchFindings } from "../scripts/check-site.mjs";
 import { doorOf, storefrontOf } from "../scripts/apply-cta.mjs";
@@ -185,7 +186,8 @@ test("every custom product page mapping lands on a real page", () => {
     for (const path of c.paths) { assert.ok(existsSync(join(pub, path, "index.html")), `${c.page}: ${path} is not a page`); checked++; }
     for (const pre of c.prefixes || []) { assert.ok(statSync(join(pub, pre)).isDirectory(), `${c.page}: ${pre}`); checked++; }
     const rel = c.paths[0] ? `${c.paths[0]}index.html` : null;
-    if (rel) assert.match(appStoreHref({ ...storeConfig(), app_store_url: "https://apps.apple.com/app/id1" }, rel), new RegExp(`ppid=${c.ppid}$`), c.page);
+    // The mapping itself, without app_store_default_pages: a page listed there opens the normal page (tested below).
+    if (rel) assert.match(appStoreHref({ ...storeConfig(), app_store_default_pages: [], app_store_url: "https://apps.apple.com/app/id1" }, rel), new RegExp(`ppid=${c.ppid}$`), c.page);
   }
   assert.ok(checked >= 20, `only ${checked} mappings checked`);
 });
@@ -329,4 +331,27 @@ test("the home page's structured data names only the stores that are live (promi
   assert.equal(os({ app_store_url: "https://apps.apple.com/us/app/x/id1", play_url: null }), "iOS");
   assert.equal(os({ app_store_url: null, play_url: "https://play.google.com/store/apps/details?id=x" }), "Android");
   assert.equal(os({ app_store_url: "https://apps.apple.com/us/app/x/id1", play_url: "https://play.google.com/store/apps/details?id=x" }), "iOS, Android");
+});
+
+// Her ruling 24 Dec 2026: teens can pay for things, so a page for or about teens sells like every other page.
+test("the pages for and about teens show the paid-plan block; a page listed as default opens the normal App Store page", () => {
+  const store = storeConfig();
+  for (const rel of ["bible-app-for-teens/index.html", "es/preguntas/versiculos-para-jovenes/index.html"]) {
+    const lang = rel.startsWith("es/") ? "es" : "en";
+    const html = readFileSync(new URL(`../public/${rel}`, import.meta.url), "utf8");
+    assert.match(storeCtaHtml(lang, store, "x", rel, "faith"), /cta-privacy/, rel);
+    if (html.includes('id="get-the-app"')) assert.match(html, /cta-privacy/, `${rel}: the built page carries the block`);
+    assert.match(html, /\/api\/go\/app-store\?ct=/, `${rel}: the App Store button is there`);
+  }
+  // The English page: the public Young Faith custom page is still the old version, so it opens the normal page.
+  const en = "bible-app-for-teens/index.html";
+  assert.ok(customPage(store, en, "faith")?.ppid, "the teen page is mapped to a custom product page");
+  assert.equal(appStoreHref(store, en, "faith"), store.app_store_url);
+  assert.doesNotMatch(goHref("ios", store, "x", en, "faith"), /ppid=/);
+  assert.doesNotMatch(readFileSync(new URL(`../public/${en}`, import.meta.url), "utf8"), /app-store\?[^"]*ppid=/);
+  // The Spanish page is not listed: it opens its custom page like other Spanish pages.
+  const es = "es/preguntas/versiculos-para-jovenes/index.html";
+  const ppid = customPage(store, es, "faith")?.ppid;
+  assert.ok(ppid, "the Spanish teen page is mapped to a custom product page");
+  assert.match(goHref("ios", store, "x", es, "faith"), new RegExp(`ppid=${ppid}`));
 });

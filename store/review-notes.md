@@ -39,7 +39,7 @@ CRISIS SAFETY
 - A message with clear self-harm or suicide wording gets a fixed reply with the crisis line for the phone's region and never reaches an AI model. Other safety messages are read first by a safety model on Cloudflare Workers AI; a high reading gets the same card and line (adults also get two or three sentences from the paid crisis model; teens get fixed words only). Lines: US 988 with Call and Text, Mexico, Spain, Korea, Taiwan, Hong Kong, mainland China.
 
 AGE
-- Birth year first. Under 13: no chat, no made-for-you. 13 to 17: Young Faith; free chat gives one AI answer a day (the 5-message count is 18 and over); purchases through Ask to Buy.
+- Birth year first. Under 13: no chat, no made-for-you. 13 to 17: Young Faith; free chat: one AI answer a day (the 5-message count is 18 and over); same plans; Ask to Buy applies.
 
 PURCHASES
 - Auto-renewable subscriptions only (StoreKit). No trial, no introductory offer.

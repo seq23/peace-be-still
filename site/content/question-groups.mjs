@@ -4,7 +4,7 @@ export const ENGINE_GROUPS = {
   "Sleep, prayer and Bible verses": [
     "bible-verses-for-sleepless-nights", "bible-verses-for-sleep-8-hours", "psalms-for-sleep-and-comfort",
     "psalm-91-prayer-for-sleep", "psalm-23-sleep-meditation", "kjv-audio-bible-psalm-91",
-    "bedtime-prayer-for-adults", "what-is-the-bible-verse-for-sleep-prayer", "prayer-for-sleep-and-healing-abide-8-hr",
+    "what-is-the-bible-verse-for-sleep-prayer", "prayer-for-sleep-and-healing-abide-8-hr",
     "free-bedtime-scripture-audio-no-credit-card-or-trial", "christian-guided-breathing-with-bible-verses-for-overthinking",
   ],
   "Bible apps": [
@@ -30,7 +30,6 @@ export const ENGINE_NOTES = {
   "psalm-91-prayer-for-sleep": "Psalm 91 as a bedtime prayer.",
   "psalm-23-sleep-meditation": "Psalm 23, slowly, before sleep.",
   "kjv-audio-bible-psalm-91": "Hearing Psalm 91 in the King James Version.",
-  "bedtime-prayer-for-adults": "A quiet prayer to end the day.",
   "what-is-the-bible-verse-for-sleep-prayer": "A verse to pray before sleep.",
   "prayer-for-sleep-and-healing-abide-8-hr": "Scripture and prayer at the end of the day.",
   "free-bedtime-scripture-audio-no-credit-card-or-trial": "What to check before paying for bedtime audio.",

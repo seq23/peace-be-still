@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
-import { FREE_CHAT_MESSAGES, FREE_FEATURES, PAID_CHAT_MESSAGES, PAID_FEATURES, canUse, chatMessagesLeft, type User } from '../src/gates';
+import { FREE_CHAT_MESSAGES, FREE_FEATURES, PAID_CHAT_MESSAGES, PAID_FEATURES, canUse, chatMessagesLeft, offersPlans, type User } from '../src/gates';
 
 const adult: User = { paid: false, age: 'adult' };
 const everyone: User[] = (['child', 'teen', 'adult', null] as const).flatMap(age => [{ paid: false, age }, { paid: true, age }]);
@@ -55,4 +55,9 @@ test('sleep nights: the first free, then one a week; paid every night', () => {
   assert.equal(canUse('sleepSession', { ...adult, firstSleepUsed: true, sleepSessionsThisWeek: 0 }), true);
   assert.equal(canUse('sleepSession', { ...adult, firstSleepUsed: true, sleepSessionsThisWeek: 1 }), false);
   assert.equal(canUse('sleepSession', { ...adult, paid: true, firstSleepUsed: true, sleepSessionsThisWeek: 6 }), true);
+});
+
+test('a plan is offered to a teen and an adult alike: never to a child or an age not yet known', () => {
+  for (const age of ['teen', 'adult'] as const) assert.equal(offersPlans(age), true, age);
+  for (const age of ['child', null, undefined] as const) assert.equal(offersPlans(age), false, String(age));
 });

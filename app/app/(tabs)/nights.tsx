@@ -8,11 +8,11 @@ import { useSettings, useT } from '../../src/settings';
 import { isPreviewSample, listenTracks } from '../../src/screens/listen/preview';
 import { onePerScript, trackTitle, type Track } from '../../src/player/library';
 import { byChapter, groupBible, shelfOf, trackBelongsToDoor } from '../../src/screens/listen/catalog';
-import { usePublishedAudio } from '../../src/screens/listen/availability';
+import { useAudioList } from '../../src/screens/listen/availability';
 import { downloadAvailable, useOffline } from '../../src/screens/listen/offline';
-import { Body, Card, Chevron, Label, Screen, styles, Title } from '../../src/ui';
+import { Body, Card, Chevron, Label, Screen, styles, TextLink, Title } from '../../src/ui';
 import { HomeLink } from '../../src/ui/home';
-import { BackToSleep, useSmallHours } from '../../src/screens/listen/HushScreen';
+import { BackToSleep, useHushHold, useSmallHours } from '../../src/screens/listen/HushScreen';
 import { backToSleepTrack } from '../../src/screens/listen/hush';
 import { clock } from '../../src/clock';
 
@@ -20,7 +20,7 @@ export default function Nights() {
   const { settings } = useSettings();
   const t = useT('journey');
   const router = useRouter();
-  const published = usePublishedAudio();
+  const { published, failed, loading, retry } = useAudioList();
   const user = useOffline(settings.age);
   const playable = (track: Track) => isPreviewSample(track) || published?.get(track.file) === track.sha256 || downloadAvailable(track, user);
   // One row per script: a re-voiced night or story shows its newest playable file, falling back to the older one.
@@ -38,18 +38,18 @@ export default function Nights() {
   const grief = visible.filter(track => shelfOf(track) === 'grief' && playable(track));
   // In the small hours the tab is only the one back-to-sleep button (until she asks for everything).
   const smallHours = useSmallHours();
-  const [showAll, setShowAll] = useState(false);
+  const [held, hold] = useHushHold(loading);
   const hush = smallHours ? backToSleepTrack(listenTracks(), contentLanguage(t.locale), settings.door, clock.now(), playable) : null;
 
   function row(track: Track) {
     const canPlay = playable(track);
-    const open = canPlay ? () => router.push({ pathname: '/listen/[track]', params: { track: track.sha256 } }) : undefined;
+    const open = canPlay ? () => { hold(); router.push({ pathname: '/listen/[track]', params: { track: track.sha256 } }); } : undefined;
     return (
       <Card key={track.file} onPress={open}>
         <View style={styles.row}>
           <View style={styles.grow}>
-            <Body muted={false}>{trackTitle(track, contentLanguage(t.locale))}</Body>
-            {!canPlay && <Body size={14}>{t('listen.notReady')}</Body>}
+            <Body capped muted={false}>{trackTitle(track, contentLanguage(t.locale))}</Body>
+            {!canPlay && !failed && <Body capped size={14}>{t(loading ? 'listen.loading' : 'listen.notReady')}</Body>}
           </View>
           {canPlay && <Chevron />}
         </View>
@@ -57,51 +57,52 @@ export default function Nights() {
     );
   }
 
-  if (hush && !showAll) return <BackToSleep track={hush} showAll={() => setShowAll(true)} />;
+  if (hush && !held) return <BackToSleep track={hush} showAll={hold} />;
 
   return (
-    <Screen edges={['top']}>
+    <Screen edges={['top']} onTouch={hold}>
       <HomeLink />
       <Title>{t('tabs.nights')}</Title>
       {isCjk(t.locale) && <Body>{t('content.audioInEnglish')}</Body>}
+      {failed && <View style={{ marginTop: 8 }}><Body>{t('listen.listFailed')}</Body><TextLink onPress={retry}>{t('listen.retry')}</TextLink></View>}
       <MadeForYouEntry />
       <OwnNightEntry />
       {settings.door === 'mindset' ?
-        <Shelf title={t('journey.imaginationNights.name')} detail={t('listen.nights', { count: imagination.length })}>{imagination.map(row)}</Shelf> : <>
-          <Shelf title={t('journey.psalmNights.name')} detail={t('listen.whisperedNights', { count: psalms.length })}>{psalms.map(row)}</Shelf>
+        <Shelf onOpen={hold} title={t('journey.imaginationNights.name')} detail={t('listen.nights', { count: imagination.length })}>{imagination.map(row)}</Shelf> : <>
+          <Shelf onOpen={hold} title={t('journey.psalmNights.name')} detail={t('listen.whisperedNights', { count: psalms.length })}>{psalms.map(row)}</Shelf>
           {grief.length > 0 &&
-            <Shelf title={t('moment.grief.title')} detail={t('listen.nights', { count: grief.length })}>{grief.map(row)}</Shelf>}
-          <Shelf title={t('listen.bibleByBook')} detail={t('listen.books', { count: bible.length })}>{bible.map(book => (
+            <Shelf onOpen={hold} title={t('moment.grief.title')} detail={t('listen.nights', { count: grief.length })}>{grief.map(row)}</Shelf>}
+          <Shelf onOpen={hold} title={t('listen.bibleByBook')} detail={t('listen.books', { count: bible.length })}>{bible.map(book => (
             <Disclosure key={book.code} title={book.title} detail={t('listen.chapters', { count: book.chapters.length })}>{book.chapters.map(row)}</Disclosure>
           ))}</Shelf>
           {plainStories.length > 0 &&
-            <Shelf title={t('listen.bibleStories')} detail={t('listen.stories', { count: plainStories.length })}>{plainStories.map(row)}</Shelf>}
-          <Shelf title={t.locale === 'es' ? t('journey.miRefugio.name') :
+            <Shelf onOpen={hold} title={t('listen.bibleStories')} detail={t('listen.stories', { count: plainStories.length })}>{plainStories.map(row)}</Shelf>}
+          <Shelf onOpen={hold} title={t.locale === 'es' ? t('journey.miRefugio.name') :
             [t('journey.hushHarbor.name'), t('journey.hushHarbor.subtitle')].join(' · ')} detail={t('listen.stories', { count: stories.length })}>{stories.map(row)}</Shelf>
         </>}
     </Screen>
   );
 }
 
-function Shelf({ title, detail, children }: { title: string; detail: string; children: React.ReactNode[] }) {
+function Shelf({ title, detail, children, onOpen }: { title: string; detail: string; children: React.ReactNode[]; onOpen: () => void }) {
   const t = useT('journey');
   return (
     <View style={{ gap: 8, marginTop: 20 }}>
-      {children.length ? <Disclosure title={title} detail={detail}>{children}</Disclosure> :
+      {children.length ? <Disclosure onOpen={onOpen} title={title} detail={detail}>{children}</Disclosure> :
         <><Label>{title}</Label><Body>{t('listen.emptyShelf')}</Body></>}
     </View>
   );
 }
 
-function Disclosure({ title, detail, children }: { title: string; detail: string; children: React.ReactNode }) {
+function Disclosure({ title, detail, children, onOpen }: { title: string; detail: string; children: React.ReactNode; onOpen?: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <View style={{ gap: 8 }}>
-      <Card onPress={() => setOpen(!open)} expanded={open}>
+      <Card onPress={() => { onOpen?.(); setOpen(!open); }} expanded={open}>
         <View style={styles.row}>
           <View style={styles.grow}>
-            <Body muted={false}>{title}</Body>
-            <Body size={14}>{detail}</Body>
+            <Body capped muted={false}>{title}</Body>
+            <Body capped size={14}>{detail}</Body>
           </View>
           <View style={{ transform: [{ rotate: open ? '90deg' : '0deg' }] }}><Chevron /></View>
         </View>

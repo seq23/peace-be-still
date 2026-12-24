@@ -1,12 +1,12 @@
 import { contentLanguage, isCjk } from '../../i18n';
-import { noTracking } from '../../ui';
+import { NAME_SCALE, noTracking } from '../../ui';
 import { useIsFocused, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { bible, formatReference, parseReference, type Verse } from '../../bible';
-import { canUse } from '../../gates';
+import { canUse, offersPlans } from '../../gates';
 import { hasCallAndResponse, trackTitle, type Track } from '../../player/library';
 import { SLEEP_MINUTES, type SleepMinutes } from '../../player/player';
 import { useDimmer, usePlayer } from '../../player/usePlayer';
@@ -24,9 +24,9 @@ import { isBackToSleep } from './hush';
 /** The 3 AM back-to-sleep night goes dark 3 s after the last touch, not 15. */
 const HUSH_DIM_AFTER_MS = 3_000;
 
-/** "Friday, November 28" / "viernes 28 de noviembre" (Spanish takes no comma after the weekday). */
+/** The date in the app's language: "Friday, November 28" / "viernes 28 de noviembre" (Spanish takes no comma after the weekday). */
 function freeNightLabel(date: Date, locale: string) {
-  if (locale !== 'es') return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(date);
+  if (locale !== 'es') return new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric' }).format(date);
   const part = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('es-MX', o).format(date);
   return `${part({ weekday: 'long' })} ${part({ day: 'numeric', month: 'long' })}`;
 }
@@ -97,7 +97,7 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
   const nightAllowed = !sleep || (nightsKnown && canUse('sleepSession', { ...user, ...usage }));
   const nightLocked = sleep && nightsKnown && !nightAllowed && !current;
   const nextNight = freeNightLabel(nextFreeNight(nights.log, new Date()), t.locale);
-  const child = settings.age === 'child';
+  const offers = offersPlans(settings.age);
   const protectedPauses = hasCallAndResponse(track);
   const untimedResponses = protectedPauses && !track.responsePauses;
   const translation = track.lang === 'es' ? 'RV1909' : 'KJV';
@@ -231,9 +231,12 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
         {!unavailable && (sourceFailed || (current && state.error === 'play-failed')) &&
           <Text accessibilityRole="alert" style={styles.note}>{t(saved ? 'listen.playFailed' : 'listen.playFailedNetwork')}</Text>}
         {nightLocked ? <View style={styles.locked}>
-          <Text accessibilityRole="text" style={styles.lockedLine}>{t('listen.nextFreeNight', { day: nextNight })}</Text>
-          {!child && <Text style={styles.note}>{t('listen.everyNight')}</Text>}
-          {!child && <Pressable accessibilityRole="button" style={styles.pill} onPress={() => router.push('/paid')}>
+          {/* A headline, so it stops growing with the other names: larger, one word was wider than the screen. */}
+          <Text accessibilityRole="text" maxFontSizeMultiplier={NAME_SCALE} style={styles.lockedLine}>{t('listen.nextFreeNight', { day: nextNight })}</Text>
+          {offers
+            ? <Text style={styles.note}>{t('listen.everyNight')}</Text>
+            : <Text style={styles.note}>{t(shelf === 'psalms' ? 'listen.psalmWeekly' : 'listen.nightWeekly')}</Text>}
+          {offers && <Pressable accessibilityRole="button" style={styles.pill} onPress={() => router.push('/paid')}>
             <Text style={styles.pillText}>{t('listen.seePlans')}</Text>
           </Pressable>}
         </View> : <>
@@ -275,7 +278,7 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
             disabled={downloading || !canStream || saved} onPress={() => void download()}>
             <Text style={styles.link}>{saved ? t('listen.downloaded') : downloading ? t('listen.downloading') : t('listen.download')}</Text>
           </Pressable>
-        ) : !child && !nightLocked && <Text style={styles.note}>{t('listen.paidDownload')}</Text>)}
+        ) : offers && !nightLocked && <Text style={styles.note}>{t('listen.paidDownload')}</Text>)}
         {downloadFailed && <Text accessibilityRole="alert" style={styles.note}>{t('listen.downloadFailed')}</Text>}
         {privateStream?.footer}
       </ScrollView>
@@ -335,7 +338,7 @@ const styles = StyleSheet.create({
   allowance: { color: night.muted, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, textAlign: 'center' },
   cue: { minHeight: 30 },
   locked: { gap: 14, alignItems: 'center', paddingVertical: 8 },
-  lockedLine: { color: night.ink, fontFamily: fonts.serif, fontSize: 21, lineHeight: 28, textAlign: 'center' },
+  lockedLine: { alignSelf: 'stretch', color: night.ink, fontFamily: fonts.serif, fontSize: 21, lineHeight: 28, textAlign: 'center' },
   pill: { minHeight: 48, borderRadius: 24, paddingHorizontal: 24, justifyContent: 'center', backgroundColor: night.glow },
   pillText: { color: night.bg, fontFamily: fonts.strong, fontSize: 16 },
   responses: { gap: 8, marginBottom: 16 },

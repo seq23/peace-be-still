@@ -4,7 +4,7 @@ import { TextInput, View } from 'react-native';
 import { formatReference, parseReference } from '../../bible/core';
 import { mindsetVerseFor } from '../../mindsetVerses';
 import { byTopic, dailyDeclaration, dawnFor, dawnWords, pastStories, shelf, storyFor, tellingFor, topics as faithTopics, type Story } from '../../content';
-import type { Feature } from '../../gates';
+import { offersPlans, type Feature } from '../../gates';
 import { usePurchases, useCanUse } from '../../purchases/provider';
 import { useSettings, useT } from '../../settings';
 import { fonts } from '../../theme/tokens';
@@ -117,6 +117,7 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
     return ref && <TextLink onPress={() => read(ref.book, ref.chapter, ref.verse)}>{label ?? formatReference(ref, t.locale)}</TextLink>;
   };
   const faith = settings.door === 'faith';
+  const offers = offersPlans(settings.age);
   if (!faith && faithOnly.includes(page)) return null;
   if (page !== 'stories' && !canUse(pages[page].feature)) return null;
 
@@ -168,15 +169,15 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
           {item.passage && link(item.passage)}
         </Card>)}
       </>}
-    </View> : !paid && <TextLink onPress={upgrade}>{t('declaration.topicsPaid')}</TextLink>)}
+    </View> : !paid && (offers ? <TextLink onPress={upgrade}>{t('declaration.topicsPaid')}</TextLink> : <Body>{t('free.declaration')}</Body>))}
     {page === 'story' && <>
       {story && <StoryArt ids={artIds(story)} title={story.title} />}
       {story ? <StoryText story={story} /> : <Body>{t('story.none')}</Body>}
       {story && link(story.refs[0], t('daily.readBible'))}
       {canUse('pastStories') ? <TextLink onPress={() => open('stories')}>{t('story.past')}</TextLink>
-        : <TextLink onPress={upgrade}>{t('story.pastPaid')}</TextLink>}
+        : offers ? <TextLink onPress={upgrade}>{t('story.pastPaid')}</TextLink> : <Body>{t('free.story')}</Body>}
     </>}
-    {page === 'stories' && <Body>{t('story.pastIntro')}</Body>}
+    {page === 'stories' && (canUse('pastStories') || offers) && <Body>{t('story.pastIntro')}</Body>}
     {page === 'stories' && (canUse('pastStories') ? <>
       {stories.today && <Card onPress={() => open('story', stories.today!.id)} label={`${t('story.today')}, ${stories.today.title}`}>
         <Label>{t('story.today')}</Label>
@@ -188,7 +189,7 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
         <Body muted={false}>{item.title}</Body>
       </Card>)}
       {!stories.list.length && <Body>{t('story.none')}</Body>}
-    </> : <TextLink onPress={upgrade}>{t('story.pastPaid')}</TextLink>)}
+    </> : offers ? <TextLink onPress={upgrade}>{t('story.pastPaid')}</TextLink> : <Body>{t('free.story')}</Body>)}
     {page === 'journal' && state.ready && <>
       <TextInput
         accessibilityLabel={t('daily.note')}
@@ -230,10 +231,12 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
       <Label>{t('plan.basic')}</Label>
       {plans.filter(item => !item.paid).map(item => <PlanCard key={item.id} title={t(item.title)}
         progress={t('daily.plan.count', { count: state.value.plans[item.id]?.length ?? 0, total: item.readings.length })} onPress={() => setPlan(item.id)} />)}
-      <Label>{t('plan.longer')}</Label>
-      {plans.filter(item => item.paid).map(item => <PlanCard key={item.id} title={t(item.title)} detail={item.detail && t(item.detail)}
-        progress={canUse('longPlans') ? t('daily.plan.count', { count: state.value.plans[item.id]?.length ?? 0, total: item.readings.length }) : t('plan.paidNote')}
-        onPress={() => canUse('longPlans') ? setPlan(item.id) : upgrade()} />)}
+      {canUse('longPlans') || offers ? <>
+        <Label>{t('plan.longer')}</Label>
+        {plans.filter(item => item.paid).map(item => <PlanCard key={item.id} title={t(item.title)} detail={item.detail && t(item.detail)}
+          progress={canUse('longPlans') ? t('daily.plan.count', { count: state.value.plans[item.id]?.length ?? 0, total: item.readings.length }) : t('plan.paidNote')}
+          onPress={() => canUse('longPlans') ? setPlan(item.id) : upgrade()} />)}
+      </> : <Body>{t('free.plans')}</Body>}
     </>)}
   </Screen>;
 }

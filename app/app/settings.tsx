@@ -5,7 +5,7 @@ import { Text, View } from 'react-native';
 import { LANGUAGES } from '../src/i18n';
 import { onboarded, startRoute, voicesFor, type Language, type Voice } from '../src/model';
 import { useSettings, useT } from '../src/settings';
-import { BackLink, Card, Label, LinkRow, Screen, SwitchRow, Title, usePalette } from '../src/ui';
+import { BackLink, Card, Label, LinkRow, NAME_SCALE, Screen, SwitchRow, Title, usePalette } from '../src/ui';
 import { fonts } from '../src/theme/tokens';
 import { MadeForYouSettings } from '../src/madeForYou/Settings';
 import { ReminderSettings } from '../src/reminders';
@@ -23,7 +23,7 @@ export default function SettingsScreen() {
 
   const radio = (key: string, text: string, selected: boolean, onPress: () => void) => (
     <Card key={key} role="radio" selected={selected} onPress={onPress} label={text} style={{ paddingVertical: 14 }}>
-      <Text style={{ fontFamily: selected ? fonts.strong : fonts.body, fontSize: 17, color: c.ink }}>{text}</Text>
+      <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: selected ? fonts.strong : fonts.body, fontSize: 17, color: c.ink }}>{text}</Text>
     </Card>
   );
 
