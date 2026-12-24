@@ -81,7 +81,8 @@ function read() {
 const find = pattern => elements().find(element => says(element, pattern)) ?? read().find(element => says(element, pattern));
 
 // The widget's own frame on the glass (an app icon carries the same name but is small).
-const widgetOnGlass = () => elements().some(element => element.width > 100 && element.height > 100 && element.words.some(word => /^Peace Be Still/.test(word)));
+const widget = () => elements().find(element => element.width > 100 && element.height > 100 && element.words.some(word => /^Peace Be Still/.test(word)));
+const widgetOnGlass = () => widget() !== undefined;
 
 async function press(hit) {
   axe('tap', '-x', String(hit.x), '-y', String(hit.y));
@@ -145,6 +146,12 @@ async function show(lang, state) {
   await sleep(3000);
   home();
   await sleep(6000);
+  // Opening the app can leave her on the page that holds its icon; Home again goes to the first
+  // page, where the widget is.
+  if (!widgetOnGlass()) {
+    home();
+    await sleep(3000);
+  }
 }
 
 sim('install', udid, app);
@@ -196,4 +203,13 @@ if (!widgetOnGlass()) fail('widget-gone-after-letting-go');
 await until('after-letting-go-drawn', () => !GLIMPSE.test(drawn()), 30);
 picture('ios-after-letting-go');
 writeFileSync(join(out, 'storage-after-letting-go.txt'), stored());
-console.log('OUTPUT ios: hidden and shown, light and dark, en and es; her words absent from the App Group while hidden and after letting go');
+// Her tap: with the app closed, the quiet widget opens the app on her wish.
+await show('en', 'hidden');
+quietly(() => sim('terminate', udid, PKG));
+await sleep(3000);
+await until('before-tap-quiet', () => widgetOnGlass() && !GLIMPSE.test(drawn()), 30);
+picture('ios-tap-before');
+await press(widget() ?? fail('widget-gone-before-tap'));
+await until('tap-opened-her-wish', () => GLIMPSE.test(drawn()), 60);
+picture('ios-tap-opened');
+console.log('OUTPUT ios: hidden and shown, light and dark, en and es; her words absent from the App Group while hidden and after letting go; a tap on the hidden widget opened her wish');
