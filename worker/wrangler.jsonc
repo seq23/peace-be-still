@@ -68,6 +68,8 @@
     //   free Gemini and OpenRouter rungs drop AND backs up paid chat if both paid models are down (one counter,
     //   calls:workers-ai, shared across free, teens, crisis teen lane, and paid backup).
     //   220 x 109 = ~24,000 neurons past the free 10,000 at $0.011 per 1,000 = ~$0.26 a day at worst, ~$8-9 a month.
+    //   The free 10,000 counts once: answers AND the judge both at their caps come to ~$17 a month, over
+    //   that $9 line (told to her 24 Dec 2026; no cap changed).
     // - Gemini free (PBS_GEMINI_API_KEY project), one rung per model, each with its own daily quota
     //   (resets midnight Pacific). The per-model RPD is shown only in AI Studio (aistudio.google.com/rate-limit):
     //   200 per model is a floor, SUSPECTED until read there. A 429 that names a PerDay quota marks the rung
