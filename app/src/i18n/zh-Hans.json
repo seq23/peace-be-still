@@ -422,6 +422,8 @@
   "chat.error.slow": "请稍等，然后再发送一次。",
   "chat.error.network": "今天无法在这个网络上开始聊天。请换一个网络再试。",
   "chat.error.offline": "聊天暂时连不上。请检查网络后重试。",
+  "chat.error.noAnswer": "没有收到回答。你写的话已经回到输入框里，可以再发一次。",
+  "chat.stillWriting": "还在写。这一次需要多一点时间。",
   "chat.ai.mindset": "AI · 不是真人",
   "chat.ai.rv": "AI · 经文出自 Reina-Valera 1909",
   "chat.ai.kjv": "AI 回答",

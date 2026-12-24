@@ -422,6 +422,8 @@
   "chat.error.slow": "Espera un momento y vuelve a enviarlo.",
   "chat.error.network": "El chat no puede empezar en esta red hoy. Inténtalo con otra conexión.",
   "chat.error.offline": "El chat no pudo conectarse. Revisa tu conexión e inténtalo de nuevo.",
+  "chat.error.noAnswer": "No llegó ninguna respuesta. Tus palabras están de nuevo en el cuadro, así que puedes enviarlas otra vez.",
+  "chat.stillWriting": "Sigo escribiendo. Esta respuesta está tardando un poco más.",
   "chat.ai.mindset": "IA · no es una persona",
   "chat.ai.rv": "IA · versículos de la Reina-Valera 1909",
   "chat.ai.kjv": "IA · versículos de la King James",

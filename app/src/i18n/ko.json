@@ -422,6 +422,8 @@
   "chat.error.slow": "잠시 후에 다시 보내 주세요.",
   "chat.error.network": "오늘은 이 네트워크에서 채팅을 시작할 수 없어요. 다른 와이파이나 모바일 데이터로 다시 해 보세요.",
   "chat.error.offline": "지금은 대화가 연결되지 않았어요. 연결을 확인하고 다시 시도하세요.",
+  "chat.error.noAnswer": "답이 오지 않았어요. 쓰신 말은 입력란에 다시 있으니 다시 보내실 수 있어요.",
+  "chat.stillWriting": "아직 답을 쓰고 있어요. 이번에는 조금 더 걸리고 있어요.",
   "chat.ai.mindset": "AI · 사람이 아니에요",
   "chat.ai.rv": "AI · Reina-Valera 1909 구절",
   "chat.ai.kjv": "AI 답변",
