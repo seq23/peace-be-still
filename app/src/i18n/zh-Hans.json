@@ -872,5 +872,10 @@
   "wish.today.way.repeat": "一分钟：说三遍",
   "wish.today.way.mirror": "对着镜子说三遍",
   "wish.today.way.whisper": "轻声说三遍",
-  "wish.today.way.scene": "在你的画面里入睡"
+  "wish.today.way.scene": "在你的画面里入睡",
+  "widget.quiet": "片刻安静。",
+  "widget.title": "主屏幕小组件",
+  "widget.show": "在小组件上显示我的心愿",
+  "widget.seen": "关闭时，小组件只显示一句安静的话。开启后，拿起你手机或看到屏幕的人可能读到你的心愿。",
+  "widget.how": "要添加，请长按主屏幕，在小组件中找到 Peace Be Still。要移除，请长按该小组件。"
 }

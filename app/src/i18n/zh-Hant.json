@@ -872,5 +872,10 @@
   "wish.today.way.repeat": "一分鐘：說三遍",
   "wish.today.way.mirror": "對著鏡子說三遍",
   "wish.today.way.whisper": "輕聲說三遍",
-  "wish.today.way.scene": "在你的畫面裡入睡"
+  "wish.today.way.scene": "在你的畫面裡入睡",
+  "widget.quiet": "片刻安靜。",
+  "widget.title": "主畫面小工具",
+  "widget.show": "在小工具上顯示我的心願",
+  "widget.seen": "關閉時，小工具只顯示一句安靜的話。開啟後，拿起你手機或看到畫面的人可能讀到你的心願。",
+  "widget.how": "要加入，請長按主畫面，在小工具中找到 Peace Be Still。要移除，請長按該小工具。"
 }

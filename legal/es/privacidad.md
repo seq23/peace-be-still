@@ -2,7 +2,7 @@
 
 > Esta es una traducción al español. Si esta versión y la [versión en inglés](https://peacebestillapp.com/privacy) no dicen lo mismo, prevalece la versión en inglés.
 
-Vigente desde: 23 de diciembre de 2026
+Vigente desde: 24 de diciembre de 2026
 
 Esta política cubre la app Peace Be Still y el sitio web peacebestillapp.com. Peace Be Still es una app de Spry Labs, el nombre comercial de Redwood Reserve Holdings LLC, una compañía de responsabilidad limitada de Wyoming. Escriba a info@peacebestillapp.com con cualquier pregunta o solicitud sobre privacidad.
 
@@ -12,7 +12,7 @@ En pocas palabras: no hay cuenta, nunca le pedimos su nombre, no hay anuncios y 
 
 Su año de nacimiento, los versículos guardados, los resaltados, las entradas del diario y su racha se quedan en su teléfono, y también su configuración, salvo los pocos datos que se envían con cada mensaje del chat (más abajo). Nunca los recibimos. Si borra la app, se borran de su teléfono; una copia de seguridad de su teléfono que usted haya hecho puede conservar una copia.
 
-El deseo y las páginas que escriba en My wish (Mi deseo) también se quedan en su teléfono, junto con sus conteos, una línea que no haya terminado, lo que haya notado y su cosa pequeña del día. La app los deja fuera de las copias de seguridad de iPhone y Android, igual que sus noches propias, así que un teléfono nuevo empieza de cero. La app también anota el día en que vio su deseo por última vez, para darle la bienvenida cuando vuelva; ese día también se guarda en su teléfono, aunque una copia de seguridad de Android de su teléfono puede incluirlo. Nunca recibimos nada de esto. La única excepción es su propia noche: si usa su deseo en una noche que escriba, se envía como se describe en la sección de abajo sobre escribir su propia noche. Dejar ir un deseo borra el deseo de su teléfono; sus páginas se quedan hasta que usted las borre, y una noche que guardó conserva sus palabras.
+El deseo y las páginas que escriba en My wish (Mi deseo) también se quedan en su teléfono, junto con sus conteos, una línea que no haya terminado, lo que haya notado y su cosa pequeña del día. La app los deja fuera de las copias de seguridad de iPhone y Android, igual que sus noches propias, así que un teléfono nuevo empieza de cero. La app también anota el día en que vio su deseo por última vez, para darle la bienvenida cuando vuelva; ese día también se guarda en su teléfono, aunque una copia de seguridad de Android de su teléfono puede incluirlo. Nunca recibimos nada de esto. La única excepción es su propia noche: si usa su deseo en una noche que escriba, se envía como se describe en la sección de abajo sobre escribir su propia noche. Dejar ir un deseo borra el deseo de su teléfono; sus páginas se quedan hasta que usted las borre, y una noche que guardó conserva sus palabras. Si añade el widget a la pantalla de inicio, su teléfono guarda una copia de la única línea que muestra el widget, en su teléfono y fuera de las copias de seguridad. Esa línea es una frase serena, salvo que usted active en Ajustes la opción de mostrar su deseo; mientras esté activada, quien tome su teléfono o vea la pantalla podrá leerlo. Desactivarla o dejar ir el deseo quita sus palabras del widget.
 
 ## El chat
 

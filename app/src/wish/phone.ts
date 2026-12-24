@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { File } from 'expo-file-system';
 import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
+import { hushWidget } from '../widget/native';
 import { ensureKeptFolder, excludeKeptFolder, keptFolder, WAYS_FILE, WISH_FILE } from '../ownNight/folder';
 import { safeFile } from '../ownNight/shelf';
 import { createVisit } from './back';
@@ -76,5 +77,7 @@ export function useWishWays(wishId: string | null | undefined) {
 
 /** She lets this one go: the wish, then its counts (the line she was typing is in them). False: still here. */
 export async function letWishGo() {
+  // Her words leave the home screen before anything else; a phone with no widget, or a failed write, never stops this.
+  hushWidget();
   return wishWays.clear(() => wishBook.letGo());
 }

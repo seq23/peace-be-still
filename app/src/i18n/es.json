@@ -872,5 +872,10 @@
   "wish.today.way.repeat": "Un minuto: dila tres veces",
   "wish.today.way.mirror": "Dila tres veces frente al espejo",
   "wish.today.way.whisper": "Susúrrala tres veces",
-  "wish.today.way.scene": "Duérmete dentro de tu escena"
+  "wish.today.way.scene": "Duérmete dentro de tu escena",
+  "widget.quiet": "Un momento de calma.",
+  "widget.title": "Widget de la pantalla de inicio",
+  "widget.show": "Mostrar mi deseo en el widget",
+  "widget.seen": "Desactivado, el widget muestra solo una frase serena. Activado, quien tome tu teléfono o vea la pantalla podrá leer tu deseo.",
+  "widget.how": "Para añadirlo, mantén presionada la pantalla de inicio y busca Peace Be Still entre los widgets. Para quitarlo, mantén presionado el widget."
 }

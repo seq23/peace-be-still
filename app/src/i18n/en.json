@@ -872,5 +872,10 @@
   "wish.today.way.repeat": "One minute: say it three times",
   "wish.today.way.mirror": "Say it to the mirror, three times",
   "wish.today.way.whisper": "Whisper it, three times",
-  "wish.today.way.scene": "Fall asleep inside your scene"
+  "wish.today.way.scene": "Fall asleep inside your scene",
+  "widget.quiet": "A quiet moment.",
+  "widget.title": "Home screen widget",
+  "widget.show": "Show my wish on the widget",
+  "widget.seen": "Off, the widget shows only a quiet line. On, anyone who picks up your phone or sees its screen may be able to read your wish.",
+  "widget.how": "To add it, touch and hold your home screen and look for Peace Be Still under widgets. To remove it, touch and hold the widget."
 }
