@@ -3,7 +3,7 @@
 Name: Peace Be Still
 Subtitle: Whispered sleep & daily words
 Keywords: bible,black,women,stories,psalms,asmr,kjv,teen,chat,prayer,manifest,assumption,shorts,video,adults
-Unassigned keywords: bible,chat,prayer,shorts,video,adults
+Unassigned keywords: bible,chat,shorts,video,adults
 Promotional text: Whispered Bible ASMR sleep sessions, KJV Psalms, a morning word, and calm chat. Free forever tier. No trial. No ads, ever.
 Category: Reference (primary), Health & Fitness (secondary)
 Age rating: 13+ (questionnaire answers in store/privacy-label.md)

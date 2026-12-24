@@ -60,7 +60,8 @@ test('every English string has a Spanish, Korean, Simplified and Traditional Chi
 });
 
 test('every string in the files is used by a screen or the model', () => {
-  const code = [...walk('app'), ...walk('src')].filter(file => /\.tsx?$/.test(file)).map(file => readFileSync(file, 'utf8')).join('\n');
+  // The website reads some of these strings too (site/content/parts.mjs, the paid claim), so it counts as a reader.
+  const code = [...walk('app'), ...walk('src'), '../site/content/parts.mjs'].filter(file => /\.(tsx?|mjs)$/.test(file)).map(file => readFileSync(file, 'utf8')).join('\n');
   const en = JSON.parse(readFileSync('src/i18n/en.json', 'utf8')) as Record<string, unknown>;
   // A key is used when it is written out, or built from a known prefix (`door.${id}.title`).
   const unused = Object.keys(en).filter(key => !code.includes(`'${key}'`) && !code.includes(`"${key}"`) &&

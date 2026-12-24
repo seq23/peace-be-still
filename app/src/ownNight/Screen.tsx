@@ -166,7 +166,7 @@ function Choices<T extends string | number>({ label, options, value, onChange }:
   </View>;
 }
 
-function Editor({ draft: start, hope, write, report, consent, saved, drafts, count, done }: { draft: Draft; hope?: string; write: Write; report: Props['report']; consent: OwnNightConsent; saved: SavedNights; count: number; done: (list?: SavedNight[]) => void }) {
+function Editor({ draft: start, hope, write, report, consent, saved, drafts, count, done }: { draft: Draft; hope?: string; write: Write; report: Props['report']; consent: OwnNightConsent; saved: SavedNights; drafts?: DraftShelf; count: number; done: (list?: SavedNight[]) => void }) {
   const t = useT('journey');
   const wishT = useWishT();
   const c = usePalette();
