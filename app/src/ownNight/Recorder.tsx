@@ -2,7 +2,8 @@
 // microphone, so it offers the marked TEST recording instead; a store build never has that file or that button.
 import { RecordingPresets, requestRecordingPermissionsAsync, useAudioRecorder } from 'expo-audio';
 import React, { useEffect, useRef, useState } from 'react';
-import { AppState, Linking, Text, View } from 'react-native';
+import { AppState, Linking, View } from 'react-native';
+import { Text } from '../ui/Text';
 import { useT } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, TextLink, styles, usePalette } from '../ui';

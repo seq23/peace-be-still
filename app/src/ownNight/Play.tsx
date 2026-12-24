@@ -2,7 +2,8 @@
 // gaps, quieter each time, then the bed fades out at the chosen length. It is a sleep session through the one gate.
 import { useIsFocused } from 'expo-router';
 import React, { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AppState, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { canUse } from '../gates';
 import { noTracking, NightStatusBar } from '../ui';

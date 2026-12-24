@@ -2,7 +2,8 @@
 import { contentLanguage, isCjk } from '../../src/i18n';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from '../../src/ui/Text';
 import { dayKey, journeyById } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { Body, Card, Chevron, Label, NAME_SCALE, Screen, TextLink, hangulWords, styles, useBigText, usePalette } from '../../src/ui';

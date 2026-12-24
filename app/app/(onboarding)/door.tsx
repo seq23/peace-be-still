@@ -1,7 +1,8 @@
 // Screen 1: the front door. One question, two doors, one tap moves on.
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../../src/ui/Text';
 import { partOfDay, type Door } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { DoorArt } from '../../src/ui/art';

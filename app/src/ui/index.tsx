@@ -1,6 +1,7 @@
 // The few building blocks every screen uses, so type, colour and spacing are decided once.
 import React from 'react';
-import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StatusBar, StyleSheet, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
+import { Text } from './Text';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { useIsFocused } from 'expo-router';
 import Svg, { Path, Rect } from 'react-native-svg';

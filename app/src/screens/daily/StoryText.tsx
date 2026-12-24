@@ -1,7 +1,8 @@
 // One story as it reads on the page: retelling apart from scripture (QUALITY.md S02), scripture in Caslon with its
 // reference and translation, the AI label (S13), and Hush Harbor's "Say it with me" with the listener's lines.
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../../ui/Text';
 import { formatReference, parseReference } from '../../bible/core';
 import { useStoredVerses, VerseText } from './DeclarationVerse';
 import type { Block, Story } from '../../content';

@@ -6303,3 +6303,25 @@ wishTest('A12: the wish note names a night she writes only where she can write o
     await act(async () => tree.unmount());
   }
 });
+
+// Android 14 grows a large line height less than small text: at her largest text the tails of g and y were cut off.
+test('Android with its text turned up draws no line too short for its letters; normal size keeps the design', async () => {
+  (globalThis as any).__pbsPlatform = 'android';
+  try {
+    for (const [name, params] of [['door', { change: '1' }], ['journeys', { change: '1' }], ['today', {}]] as const) {
+      const lines = async () => {
+        const tree = await mount(name, { ...base, journey: 'psalm-nights' }, params);
+        await settle();
+        const found = host(tree, 'Text').map(n => styleOf(n.props.style)).filter(s => typeof s.lineHeight === 'number');
+        await act(async () => tree.unmount());
+        return found;
+      };
+      assert.ok((await lines()).length > 0, `${name} sets no line at normal size: this test reads nothing`);
+      await atScale(2, async () => {
+        assert.deepEqual((await lines()).filter(s => (s.lineHeight as number) < 2 * ((s.fontSize as number | undefined) ?? 14)), [], name);
+      });
+    }
+  } finally {
+    (globalThis as any).__pbsPlatform = undefined;
+  }
+});

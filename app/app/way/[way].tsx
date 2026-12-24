@@ -3,7 +3,8 @@
 // rest are in src/wish/notice. No model reads anything here.
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Linking, Text, View } from 'react-native';
+import { AppState, Linking, View } from 'react-native';
+import { Text } from '../../src/ui/Text';
 import { clock, inSmallHours } from '../../src/clock';
 import { formatTime, useReminder } from '../../src/reminders';
 import { TIMES_369 } from '../../src/reminders/reminder';

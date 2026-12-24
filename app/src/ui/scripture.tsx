@@ -1,5 +1,6 @@
 import React from 'react';
-import { Text, type StyleProp, type TextStyle } from 'react-native';
+import { type StyleProp, type TextStyle } from 'react-native';
+import { Text } from './Text';
 import { displayRuns, splitTitle } from '../bible/core';
 import { fonts } from '../theme/tokens';
 

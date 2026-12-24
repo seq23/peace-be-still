@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Text, type StyleProp, type TextStyle } from 'react-native';
+import { type StyleProp, type TextStyle } from 'react-native';
+import { Text } from '../../ui/Text';
 import { bible, citation, displayRuns, formatReference, keepReading, parseReference, splitTitle, translationFor, type Translation, type Verse } from '../../bible';
 import { psalmTitle } from '../../ui/scripture';
 import { useT } from '../../settings';

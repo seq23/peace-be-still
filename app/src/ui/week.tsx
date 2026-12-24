@@ -1,7 +1,8 @@
 // The top of Today: the date, how many days she opened the app this week, and the week's dots with those
 // days filled. The count comes from the saved days (the tabs layout records each day she opens the app).
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from './Text';
 import { dayKey, openedThisWeek, weekOf } from '../model';
 import { useSettings, useT } from '../settings';
 import { fonts } from '../theme/tokens';
