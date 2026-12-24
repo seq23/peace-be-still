@@ -588,14 +588,14 @@ test('screenshots: both iPhone sizes in every store language, exact pixels, no a
   const isAnswer = (l: (typeof record.log)[number]) => l.answer ? l.answer.kind === 'answer' && l.answer.ai
     : merged.some(p => l.id.startsWith(`${p}-`)) && /^AI · .+\n(?!\s*$).{40,}/mu.test(l.text);
   // The paywall is never a default-page shot, and every chat shot is a real AI answer, marked AI.
-  assert.ok(record.log.every(l => !/\/paid/.test(l.url ?? '')), 'a price screen is in the default set');
+  assert.ok(record.log.filter(l => !pages.some(p => l.id.startsWith(`${p.slug}-`))).every(l => !/\/paid/.test(l.url ?? '')), 'a price screen is in the default set');
   for (const l of record.log.filter(x => /-(?:chat|ask)$/.test(x.id))) assert.ok(isAnswer(l), `${l.id}: the chat shot is not a real AI answer`);
   const titles = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
   // A custom page's entries start with its slug; every other entry is a default-page shot.
   const defaults = record.log.filter(l => !pages.some(p => l.id.startsWith(`${p.slug}-`)));
   assert.equal(defaults.length, sets.flat().length, 'shots.json covers every default-page shot');
   for (const l of defaults) for (const title of titles) assert.ok(!l.text.includes(title) && !l.caption.includes(title), `${l.id} shows ${title} on a default page`);
-  const own = record.log.filter(l => l.id.startsWith('imagination-nights-'));
+  const own = record.log.filter(l => l.id.startsWith('imagination-nights-') && !l.id.endsWith('-paywall'));
   assert.ok(own.length === 1 && own[0].text.includes(titles[0]), 'the Imagination Nights page has the own-night shot');
   // Own night is adults only (the worker refuses anyone else) and the custom page is reachable from a 13+ listing.
   assert.match(own[0].caption, /\(paid, 18\+\)/, 'the own-night caption says it is paid and 18+');

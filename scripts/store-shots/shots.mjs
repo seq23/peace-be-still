@@ -244,12 +244,12 @@ const PLAY_CUSTOM = {
     ['04', 'today', '/today', 'light', 'Everything for today on one screen', 'Today’s verse, story and reading plans', 'Open declaration', { hour: '7' }],
     ['05', 'plans', '/today/plans', 'light', 'Seven-day plans, free', 'A week of rest, of courage, of mercy', 'A week of rest'],
     ['06', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to a whispered Psalm', 'Your first night is free, then one a week', 'my shepherd', night],
-    ['07', 'stories', '/nights', 'dark', 'Bible stories to read or hear', 'Read aloud, every verse King James', 'Bible Stories', { tap: ['Bible Stories'] }],
+    ['07', 'stories', '/nights', 'dark', 'Bible stories to read or hear', 'Read aloud, every verse King James', 'Bible Stories', { tap: ['Bible Stories'], scroll: 'Bible Stories', gap: 58 }],
     ['08', 'grief', '/grief', 'light', 'For when you’ve lost someone', 'Verses and a few quiet words to say', "For when you've lost someone"],
   ]),
   'imagination-nights en-US': shots(S.mindset, [
     ['01', 'night', NIGHT.drowsy, 'dark', 'Fall asleep inside the scene you hope for', 'Whispered scenes to rest in as you drift off', 'The Drowsy Moment', night],
-    ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { wish: 'my son calling to tell me about his new hospital job', noRecording: true }],
+    ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { wish: 'my son calling to tell me about his new hospital job', noRecording: true, scroll: 'YOUR MOMENT', gap: 8 }],
     ['03', 'nights', '/nights', 'dark', 'A new scene for each night', 'Imagination Nights, whispered', 'The Drowsy Moment', { tap: ['Imagination Nights'] }],
     ['04', 'walk', NIGHT.walk, 'dark', 'Settle in. Breathe slower.', 'Every scene is read softly, with a sleep timer', 'Sleep timer', night],
     ['05', 'today', '/today', 'light', 'A calm start, every morning', 'One line for the day and a scene to write', 'Open declaration', { hour: '7' }],
@@ -332,15 +332,35 @@ const PLAY_CUSTOM = {
 };
 
 const fromPlay = (key, keep, page, locale) => PLAY_CUSTOM[key].filter(s => keep.includes(s.n)).map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), page, locale }));
+// Each adult custom product page's paywall, its LAST picture (24 Dec 2026: someone looking for Psalms sees Psalms first).
+// Headline only, like the pictures on those pages; the screen must show the chat's own headline. Young Faith has none:
+// teens are sold nothing. Each row: page, store language, its place on the page, headline, the Play set whose settings it uses.
+const PAYWALLS = [
+  ['grief', 'en-US', '04', 'Talk it through, any hour', 'grief en-US'],
+  ['grief', 'es-MX', '04', 'Habla de lo que sientes, a cualquier hora', 'grief es-US'],
+  ['hush-harbor', 'en-US', '04', 'Unlimited Bible chat', 'hush-harbor en-US'],
+  ['mi-refugio', 'en-US', '04', 'Chat bíblico ilimitado', 'mi-refugio es-US'],
+  ['mi-refugio', 'es-MX', '04', 'Chat bíblico ilimitado', 'mi-refugio es-US'],
+  ['imagination-nights', 'en-US', '04', 'Unlimited chat', 'imagination-nights en-US'],
+  ['morning-word', 'en-US', '03', 'Unlimited Bible chat', 'morning-word en-US'],
+  ['psalm-nights', 'en-US', '03', 'Unlimited Bible chat', 'psalm-nights en-US'],
+  ['psalm-nights', 'es-MX', '03', 'Chat bíblico ilimitado', 'psalm-nights es-US'],
+  ['whispered-bible', 'en-US', '03', 'Unlimited Bible chat', 'whispered-bible en-US'],
+].map(([page, locale, n, caption, from]) => {
+  const { settings } = PLAY_CUSTOM[from][0];
+  const must = I18N[settings.language][settings.door === 'mindset' ? 'paid.chatHeadlineMindset' : 'paid.chatHeadline'];
+  return { settings, n, key: 'paywall', route: '/paid', scheme: 'light', caption, sub: '', must, page, locale };
+});
 // Imagination Nights custom product page, screenshot 2 (store/custom/imagination-nights.md): adults on the Mindset door only.
 const APPLE_CUSTOM = [...shots(S.mindset, [
-  ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { page: 'imagination-nights', locale: 'en-US', wish: 'my son calling to tell me about his new hospital job', scroll: 'YOUR MOMENT', gap: 16 }],
+  ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { page: 'imagination-nights', locale: 'en-US', wish: 'my son calling to tell me about his new hospital job', scroll: 'YOUR MOMENT', gap: 8 }],
 ]),
   // The Korean and Chinese community product pages (store/custom/saebyeok.md, chinese-bible.md): 5 shots each, the
   // same screens and captions as their Google Play listings, so the whole store/ set comes from one proven run.
   ...fromPlay('saebyeok ko-KR', ['01', '02', '03', '05', '06'], 'saebyeok', 'ko'),
   ...fromPlay('chinese-bible zh-CN', ['01', '02', '03', '05', '06'], 'chinese-bible', 'zh-Hans'),
   ...fromPlay('chinese-bible zh-TW', ['01', '02', '03', '05', '06'], 'chinese-bible', 'zh-Hant'),
+  ...PAYWALLS,
 ];
 
 // Each Play listing's 1024x500 feature graphic: its name and one line, on the night tile of the app icon. God's Word
