@@ -591,6 +591,8 @@ test('the tab bar is tall enough for the icon and the whole label line, and leav
   // The navigator's tab: 5 pt padding, a 28 pt icon box, the label, 5 pt padding (round 4 clipped at 66 - 16 pt).
   assert.ok(options.tabBarStyle.height >= 5 + 28 + label.lineHeight + 5, String(options.tabBarStyle.height));
   for (const key of ['paddingTop', 'paddingBottom']) assert.equal(options.tabBarStyle[key], undefined, key);
+  // The bar does not grow with her text size, so neither may its words (Android scales them unless told not to).
+  assert.equal(options.tabBarAllowFontScaling, false);
 });
 
 test('opening the tabs records today once, keeping only this week', async () => {
@@ -619,6 +621,38 @@ test('Today has the date, the week and the three items for the door, with no wel
   assert.match(mindset, /My wish.*Tonight: Imagination Nights/);
   assert.doesNotMatch(mindset, /Your scene/);
   assert.doesNotMatch(mindset, /Psalm|Bible/);
+});
+
+test('at the largest text size the journey rows put links and pictures on their own line, and names stop growing', async () => {
+  const flat = (style: unknown) => Object.assign({}, ...[style].flat(5).filter(Boolean)) as Record<string, unknown>;
+  const settings = { ...base, door: 'mindset', journey: 'imagination-nights' };
+  const named = (tree: ReactTestRenderer, words: string) => host(tree, 'Text').filter(n => n.children.join('') === words);
+  try {
+    for (const [fontScale, direction, stacked] of [[1, 'row', false], [3.571, 'column', true]] as const) {
+      (globalThis as any).__pbsFontScale = fontScale;
+      const today = await mount('today', settings);
+      const row = host(today, 'View').find(n => n.props.testID === 'journey-row')!;
+      assert.equal(flat(row.props.style).flexDirection, direction, `journey row at ${fontScale}`);
+      const [tonight] = named(today, 'Tonight: Imagination Nights');
+      assert.equal(textOf(tonight.parent!).includes('Open  ›'), stacked, `Open link under the words at ${fontScale}`);
+      assert.equal(named(today, 'Open  ›').length, 1);
+      for (const name of [tonight, ...named(today, 'Imagination Nights')]) assert.equal(name.props.maxFontSizeMultiplier, 2);
+      const items = host(today, 'View').filter(n => n.props.testID === 'today-item');
+      assert.ok(items.length > 0);
+      for (const item of items) assert.equal(flat(item.props.style).flexDirection, direction, `a Today card at ${fontScale}`);
+      assert.equal(named(today, en['today.declaration.label'])[0]!.props.maxFontSizeMultiplier, 2, 'small labels stop growing');
+      const picker = await mount('journeys', settings, { door: 'mindset', change: '1' });
+      const [name] = named(picker, 'Imagination Nights');
+      assert.equal(name.props.maxFontSizeMultiplier, 2);
+      assert.equal(flat(name.parent!.parent!.parent!.props.style).flexDirection ?? flat(name.parent!.parent!.props.style).flexDirection, direction, `picker card at ${fontScale}`);
+      const title = host(picker, 'Text').find(n => n.props.accessibilityRole === 'header')!;
+      assert.equal(title.props.maxFontSizeMultiplier, 1.7);
+      const [pill] = named(picker, 'Start Imagination Nights  ›');
+      assert.equal(pill.props.maxFontSizeMultiplier, 2);
+    }
+  } finally {
+    (globalThis as any).__pbsFontScale = undefined;
+  }
 });
 
 test('the week count is the days she opened the app this week, with those dots filled', async () => {
@@ -3141,6 +3175,105 @@ test('새벽기도 at dawn: from her picked dawn time before 5:00, Today is her 
   local.delete(REMINDER_KEY);
 });
 
+/** Holds the published audio list back until called, or fails it. */
+function lateList(fail = false) {
+  const real = globalThis.fetch;
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  globalThis.fetch = (async (input: any, init?: any) => {
+    if (String(input) === audioBase + 'manifest.jsonl') {
+      await gate;
+      if (fail) throw new TypeError('Network request failed');
+    }
+    return real(input, init);
+  }) as typeof fetch;
+  return { arrive: async () => { release(); await settle(); await settle(); }, restore: () => { globalThis.fetch = real; } };
+}
+/** A finger on the screen: what React Native asks the screen's root before the thing under the finger. */
+const touch = async (tree: ReactTestRenderer) => {
+  let took: unknown;
+  await act(async () => { took = host(tree, 'SafeAreaView')[0]!.props.onStartShouldSetResponderCapture(); });
+  assert.equal(took, false, 'the screen never takes the touch from what is under it');
+};
+
+test('3 AM with an audio list that arrives late: untouched, the calm button appears; touched, her screen stays', async () => {
+  const person = { ...base, journey: 'psalm-nights' };
+  const back = hushTrack();
+  await withTracks([back], [back], async () => {
+    for (const [name, how] of [['nights', 'untouched'], ['nights', 'a touch'], ['nights', 'the shelf opened'], ['today', 'untouched'], ['today', 'a touch']] as const) {
+      setHour(3);
+      const list = lateList();
+      const tree = await mount(name, person);
+      try {
+        await settle();
+        const where = `${name}, ${how}`;
+        assert.ok(!texts(tree).includes(en['hush.play']), `${where}: no button before the list`);
+        if (how === 'a touch') await touch(tree);
+        // VoiceOver opens a shelf with a press and no touch.
+        if (how === 'the shelf opened') await press(tree, en['journey.psalmNights.name']);
+        await list.arrive();
+        assert.equal(texts(tree).includes(en['hush.play']), how === 'untouched', where);
+        assert.equal(texts(tree).includes(en['hush.showAll']), how === 'untouched', where);
+      } finally { list.restore(); await act(async () => tree.unmount()); }
+    }
+  });
+});
+
+test('Nights says "Loading…" until the list is here, "Not ready yet" only after, and offers Try again when it cannot load', async () => {
+  const person = { ...base, journey: 'psalm-nights' };
+  let list = lateList();
+  let tree = await mount('nights', person);
+  try {
+    await press(tree, en['journey.psalmNights.name']);
+    assert.ok(strings(tree).includes(en['listen.loading']));
+    assert.ok(!strings(tree).includes(en['listen.notReady']), 'nothing is "not ready" while the list is on its way');
+    publishedTracks = [];
+    await list.arrive();
+    assert.ok(strings(tree).includes(en['listen.notReady']));
+    assert.ok(!strings(tree).includes(en['listen.loading']));
+  } finally { list.restore(); await act(async () => tree.unmount()); }
+
+  list = lateList(true);
+  tree = await mount('nights', person);
+  try {
+    await press(tree, en['journey.psalmNights.name']);
+    await list.arrive();
+    assert.ok(strings(tree).includes(en['listen.listFailed']));
+    assert.ok(!strings(tree).includes(en['listen.notReady']) && !strings(tree).includes(en['listen.loading']), 'a list that failed says neither');
+    list.restore();
+    await press(tree, en['listen.retry']);
+    await settle(); await settle();
+    assert.ok(!strings(tree).includes(en['listen.listFailed']));
+    assert.ok(strings(tree).includes(en['listen.notReady']), 'the second read arrived, with nothing published');
+  } finally { list.restore(); await act(async () => tree.unmount()); }
+});
+
+test('leaving the tab while the list is loading keeps the calm button away that night, and only that night', async () => {
+  const { useHushHold } = require('../src/screens/listen/HushScreen') as typeof import('../src/screens/listen/HushScreen');
+  const realClock = clock.now;
+  try {
+    for (const loading of [true, false]) {
+      setHour(3);
+      let held: boolean | undefined;
+      const Probe = () => { [held] = useHushHold(loading); return null; };
+      (globalThis as any).__pbsFocused = true;
+      let tree!: ReactTestRenderer;
+      await act(async () => { tree = create(<Probe />); });
+      assert.equal(held, false);
+      (globalThis as any).__pbsFocused = false;
+      await act(async () => { tree.update(<Probe />); });
+      (globalThis as any).__pbsFocused = true;
+      await act(async () => { tree.update(<Probe />); });
+      assert.equal(held, loading, `left while ${loading ? 'loading' : 'the list was there'}`);
+      const tonight = clock.now();
+      clock.now = () => new Date(tonight.getTime() + 24 * 60 * 60 * 1000);
+      await act(async () => { tree.update(<Probe />); });
+      assert.equal(held, false, 'the next night starts fresh');
+      await act(async () => tree.unmount());
+    }
+  } finally { (globalThis as any).__pbsFocused = undefined; clock.now = realClock; }
+});
+
 test('3 AM: Nights and Today are one calm button on night; 10 PM and 6 AM never show it', async () => {
   const person = { ...base, journey: 'psalm-nights' };
   const back = hushTrack();
@@ -4946,7 +5079,8 @@ wishTest('ways: 55x5 and the mirror count, and nothing on a way screen is clippe
     }
     const fixed = ['Text', 'TextInput', 'Pressable'].flatMap(type => host(tree, type)).filter(n => {
       const style = Object.assign({}, ...[typeof n.props.style === 'function' ? n.props.style({ pressed: false }) : n.props.style].flat(5).filter(Boolean));
-      return style.height !== undefined || style.maxHeight !== undefined || n.props.allowFontScaling === false || n.props.maxFontSizeMultiplier !== undefined;
+      // Names, titles and labels stop growing at 1.7 times or more (they wrap, never clip); nothing may stop sooner.
+      return style.height !== undefined || style.maxHeight !== undefined || n.props.allowFontScaling === false || n.props.maxFontSizeMultiplier < 1.7;
     }).map(n => n.props.accessibilityLabel ?? n.children.join(''));
     assert.deepEqual(fixed, [], way);
     // At rest her wish wraps in full, however large her text is.

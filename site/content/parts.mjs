@@ -230,6 +230,8 @@ function storeListHtml(t, lang, store, source, page, door, liveOnly = false, sf 
 ${[ios, play].filter(Boolean).map((x) => `      <li>${x}</li>`).join("\n")}
     </ul>`;
 }
+// Pages written for parents of teens or read by teens (13 to 17): no paid-plan block under the store buttons.
+export const TEEN_PAGES = new Set(["bible-app-for-teens/index.html", "es/preguntas/versiculos-para-jovenes/index.html"]);
 // sf: the page's storefront (store-links.mjs STOREFRONTS; the country pages), so its badges open that country's store.
 export function storeCtaHtml(lang, store = storeConfig(), source = "", page = "", door = "neutral", sf = "") {
   const t = CTA[PAGE_LANGS.includes(lang) ? lang : "en"];
@@ -237,7 +239,7 @@ export function storeCtaHtml(lang, store = storeConfig(), source = "", page = ""
   return `<!-- cta:start --><section class="wrap" id="get-the-app" aria-labelledby="cta-h">
   <div class="card cta-card">
     <h2 id="cta-h">${h}</h2>
-    <p>${t.p}</p>${ctaClaimHtml(lang, claimKind(page, door))}
+    <p>${t.p}</p>${TEEN_PAGES.has(page) ? "" : ctaClaimHtml(lang, claimKind(page, door))}
     ${storeListHtml(t, lang, store, source, page, door, false, sf)}
   </div>
 </section><!-- cta:end -->`;
@@ -362,7 +364,8 @@ export function careLineHtml(lang, door = "neutral") {
 `;
 }
 
-export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral") {
+// noMindset: a neutral page that is about the Bible chat only, so it carries no link to the Mindset door.
+export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral", noMindset = false) {
   const loc = LOCAL[lang];
   if (loc) return `<footer class="site-foot">
   <div class="wrap">
@@ -382,7 +385,7 @@ ${careLineHtml(lang, door)}  </div>
     <span>Peace Be Still · una app de Spry Labs${upd}</span>
     <nav aria-label="Pie de página">
       <a href="/es/preguntas/">Preguntas</a>
-${door === "faith" ? "" : `      <a href="/es/mentalidad/">Mentalidad</a>
+${door === "faith" || noMindset ? "" : `      <a href="/es/mentalidad/">Mentalidad</a>
 `}      <a href="/about">Acerca de</a>
       <a href="/es/privacidad">Privacidad</a>
       <a href="/es/terminos">Términos</a>

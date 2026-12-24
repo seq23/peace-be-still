@@ -228,9 +228,12 @@ const PSALM = /^Psalm \d+: \S/;
 /** Nights › Psalm Nights opened; the playable whispered Psalm Night rows (no "Not ready yet"). */
 function psalmRows(c: Ctx): El[] {
   goTab(c, 'en', 'nights'); past3am(c);
-  see(c, { text: t('tabs.nights') }, 30_000, 'the Nights title');
-  tap(c, starts(t('journey.psalmNights.name')), 'the Psalm Nights shelf');
-  const rows = c.ui.waitFor(els => { const r = els.filter(e => /Button/.test(e.type) && PSALM.test(e.text) && !e.text.includes(t('listen.notReady'))); return r.length >= 2 && r; }, 60_000, 'two playable whispered Psalm Nights', false);
+  // The calm button can arrive late (when the audio list lands): tap it away if it is there when the shelf is looked for.
+  const shelf = starts(t('journey.psalmNights.name'));
+  const on = c.ui.waitFor(els => has(els, starts(t('hush.showAll'))) ? 'calm' : has(els, shelf) ? 'shelf' : null, 30_000, 'the Psalm Nights shelf');
+  if (on === 'calm') past3am(c);
+  tap(c, shelf, 'the Psalm Nights shelf');
+  const rows = c.ui.waitFor(els => { const r = els.filter(e => /Button/.test(e.type) && PSALM.test(e.text) && !e.text.includes(t('listen.notReady')) && !e.text.includes(t('listen.loading'))); return r.length >= 2 && r; }, 60_000, 'two playable whispered Psalm Nights', false);
   if (!rows) throw psalmShelfStuck(c.ui.tree());
   step(c, `saw ${rows.length} playable psalm nights`); return rows;
 }
@@ -242,12 +245,13 @@ export function psalmShelfStuck(els: El[]): NetworkError | AppFail {
   // the next psalm's title (AXe lists a title twice, the row and its words: the same title is the same row).
   const title = (e: El) => e.text.split(',')[0]!.trim();
   const ownNotReady = (i: number) => {
-    for (const e of els.slice(i + 1)) { if (e.text === t('listen.notReady')) return true; if (/^Psalm \d+/.test(e.text) && title(e) !== title(els[i]!)) return false; }
+    for (const e of els.slice(i + 1)) { if (e.text === t('listen.notReady') || e.text === t('listen.loading')) return true; if (/^Psalm \d+/.test(e.text) && title(e) !== title(els[i]!)) return false; }
     return false;
   };
+  if (els.some(e => e.text === t('listen.listFailed'))) return new NetworkError(`"${t('listen.listFailed')}": the audio list did not load (the phone's network; see device.log)`);
   const nights = [...new Set(els.filter(e => PSALM.test(e.text)).map(title))];
   const named = nights.length, notReady = nights.filter(n => ownNotReady(els.findIndex(e => title(e) === n))).length;
-  if (named && notReady === named) return new NetworkError(`every Psalm Night says "${t('listen.notReady')}" after 60 s: the audio list did not load (the phone's network; see device.log)`);
+  if (named && notReady === named) return new NetworkError(`every Psalm Night still says "${t('listen.loading')}" or "${t('listen.notReady')}" after 60 s: the audio list did not load (the phone's network; see device.log)`);
   const playable = new Set(els.filter(e => /Button/.test(e.type) && PSALM.test(e.text)).map(title)).size;
   return new AppFail(`the Psalm Nights shelf has ${playable} whispered nights to play after 60 s, not 2 or more (${notReady} of ${named} say "${t('listen.notReady')}")`);
 }

@@ -12,11 +12,12 @@ const host = names => names.map(name => `exports[${JSON.stringify(name)}] = ${JS
 const MOCKS = {
   'react-native': `${host(['ActivityIndicator', 'FlatList', 'Image', 'KeyboardAvoidingView', 'Modal', 'Pressable', 'ScrollView', 'Switch', 'Text', 'TextInput', 'View'])}
     exports.StyleSheet = { create: x => x };
+    exports.AccessibilityInfo = { announceForAccessibility: words => globalThis.__pbsAnnounced?.push(words) };
     exports.AppState = { currentState: 'active', addEventListener: (type, fn) => { const all = (globalThis.__pbsAppState ??= new Set()); all.add(fn); return { remove() { all.delete(fn); } }; } };
     exports.Linking = { openURL: async url => globalThis.__pbsOpenURL?.(url), openSettings: async () => globalThis.__pbsOpenURL?.('app-settings:') };
     exports.Platform = { get OS() { return globalThis.__pbsPlatform ?? 'web'; }, select: o => o.web ?? o.default };
     exports.useColorScheme = () => globalThis.__pbsScheme || 'light';
-    exports.useWindowDimensions = () => ({ width: 390, height: 844, scale: 3, fontScale: 1 });`,
+    exports.useWindowDimensions = () => ({ width: 390, height: 844, scale: 3, fontScale: globalThis.__pbsFontScale ?? 1 });`,
   'react-native-safe-area-context': `${host(['SafeAreaView'])}
     exports.SafeAreaProvider = ({ children }) => children;
     exports.useSafeAreaInsets = () => ({ top: 0, bottom: 0, left: 0, right: 0 });`,
@@ -69,7 +70,7 @@ const MOCKS = {
     const r = () => globalThis.__pbsRouter;
     exports.useRouter = () => r();
     exports.useLocalSearchParams = () => globalThis.__pbsParams || {};
-    exports.useIsFocused = () => true;
+    exports.useIsFocused = () => globalThis.__pbsFocused ?? true;
     exports.useGlobalSearchParams = () => globalThis.__pbsParams || {};
     exports.useSegments = () => globalThis.__pbsSegments || [];
     exports.Redirect = props => React.createElement('Redirect', props);

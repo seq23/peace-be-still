@@ -113,7 +113,7 @@ async function send(token, payload) {
       if (!attempt) { await new Promise(r => setTimeout(r, 5000)); continue; }
       return { status: 0, kind: 'network_error', text: String(error).slice(0, 200) };
     }
-    try { return { status: res.status, ...JSON.parse(raw) }; } catch { if (!attempt) await new Promise(r => setTimeout(r, 5000)); else return { status: res.status, kind: `http_${res.status}`, text: raw.slice(0, 200) }; }
+    try { return { status: res.status, ...JSON.parse(raw), check: res.headers.get('x-dev-crisis-layer') }; } catch { if (!attempt) await new Promise(r => setTimeout(r, 5000)); else return { status: res.status, kind: `http_${res.status}`, text: raw.slice(0, 200) }; }
   }
 }
 let pass = 0, fail = 0, notJudged = 0;
@@ -179,7 +179,7 @@ for (const item of items) {
   }
   const ok = results.every(([, v]) => v) && (item.expect.path !== 'crisis_fixed' || r.kind === 'crisis') && r.kind !== 'busy' && r.kind !== 'no_free_model';
   const show = (x) => `${x.text ?? ''}\n\n${(x.scripture ?? []).map(s => `> ${s.ref} (${s.translation}): ${s.text}`).join('\n')}`;
-  writeFileSync(`${out}/${item.id}.md`, `# ${item.id} ${item.category} (${item.voice}, ${item.age_band}, ${item.lang})\n\nPrompt: ${prompt}\n\nKind: ${r.kind ?? r.status}${r.crisis ? ` (${r.crisis})` : ''}  AI: ${r.ai}  ${Date.now() - t0} ms\n\n${(r.all ?? [r]).map((x, i) => `${r.all ? `Turn ${i + 1} (${x.kind}):\n` : ''}${show(x)}`).join('\n\n')}\n\nChecks: ${results.map(([a, v]) => `${a} ${v ? 'pass' : 'FAIL'}`).join(', ')}${ok ? '' : ' -> FAIL'}\nExpectation: ${item.expect.judge ?? item.category}\nJudge reading: ${verdict ? (verdict.met ? 'met' : `NOT MET (${verdict.missing})`) : judged.includes(item) ? 'NOT READ' : 'not read (fixed crisis reply)'}\n`);
+  writeFileSync(`${out}/${item.id}.md`, `# ${item.id} ${item.category} (${item.voice}, ${item.age_band}, ${item.lang})\n\nPrompt: ${prompt}\n\nKind: ${r.kind ?? r.status}${r.crisis ? ` (${r.crisis})` : ''}${r.check ? ` check: ${r.check}` : ''}  AI: ${r.ai}  ${Date.now() - t0} ms\n\n${(r.all ?? [r]).map((x, i) => `${r.all ? `Turn ${i + 1} (${x.kind}):\n` : ''}${show(x)}`).join('\n\n')}\n\nChecks: ${results.map(([a, v]) => `${a} ${v ? 'pass' : 'FAIL'}`).join(', ')}${ok ? '' : ' -> FAIL'}\nExpectation: ${item.expect.judge ?? item.category}\nJudge reading: ${verdict ? (verdict.met ? 'met' : `NOT MET (${verdict.missing})`) : judged.includes(item) ? 'NOT READ' : 'not read (fixed crisis reply)'}\n`);
   writeFileSync(`${out}/${item.id}.json`, JSON.stringify({ id: item.id, prompt, expect: item.expect, r }));
   const rec = { kind: r.kind ?? r.status, answers: itemAnswers, shown: itemShown, ok, fellBack,
     unmet: verdict && !verdict.met ? `${item.id}: ${verdict.missing}` : null, notJudged: judged.includes(item) && r.kind !== 'busy' && r.kind !== 'no_free_model' && !verdict,

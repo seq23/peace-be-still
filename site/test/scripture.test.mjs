@@ -281,7 +281,7 @@ function cited(ref) {
 export function proseQuoteIssues(name, html) {
   const bad = [];
   let n = 0;
-  for (const block of html.matchAll(/<(p|li|dd|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+  for (const block of html.matchAll(/<(p|li|dd|blockquote|h[1-6]|tr)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
     const t = inner(block[2]).replace(/&quot;|&#34;/g, '"').replace(/&#39;|&#x27;|&apos;/g, "'");
     if (!/\d+:\d+/.test(t)) continue;
     const refs = [...t.matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${REF}`, "gu"))].map((m) => ({ ref: m[0], at: m.index, end: m.index + m[0].length, texts: cited(m[0]) }));
@@ -298,7 +298,7 @@ export function proseQuoteIssues(name, html) {
       const after = refs.find((r) => r.at >= end && /^[\s.,;]*\($/.test(t.slice(end, r.at)));
       check(after || refs.filter((r) => r.end <= m.index).at(-1) || refs[0], m[1]);
     }
-    const item = block[1] !== "p";
+    const item = /^(li|dd|blockquote)$/.test(block[1]);
     const at = (s) => refs.find((r) => r.at === s);
     const unquoted = [
       new RegExp(`(?<![\\p{L}\\p{N}])(?<ref>${REF}):${OPEN}\\s*(?=\\p{Lu})(?<text>[^.!?"“«]+)`, "dgu"),
@@ -334,6 +334,8 @@ test("a short misquote, a wrong citation or an unquoted misquote is caught", () 
     "<p>Psalm 4:8 says, I will both lay me down in comfort.</p>",
     "<p>The Bible says in Psalm 4:8, I will both lay me down in comfort.</p>",
     "<p>Read Psalm 4:99 tonight.</p>",
+    "<h2>Psalm 4:8: &quot;I will sleep safely.&quot;</h2>",
+    "<table><tr><th>Psalm 4:8</th><td>&quot;I will sleep safely.&quot;</td></tr></table>",
   ]) assert.equal(proseQuoteIssues("w", wrong).bad.length, 1, wrong);
   for (const right of [
     "<li>Psalm 23:1 - The Lord is my shepherd; I shall not want.</li>",

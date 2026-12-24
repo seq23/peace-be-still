@@ -3,7 +3,7 @@
 // Order for a chat message: region -> signed token (age band inside) -> burst limit -> body ->
 // crisis (floor, then the model risk read on EVERY message; no read = no answer) -> paid status
 // (RevenueCat) -> daily admission (D1) -> free ladder -> crisis tripwire on the draft -> answer gate
-// (+ variety against her recent answers and everyone's, + judge with the verse texts) -> up to two
+// (+ variety against her recent answers, + judge with the verse texts) -> up to two
 // rewrites -> fixed fallback -> response. The model writes every answer whole; two human-written
 // answers in the same voice go in ahead of the chat as an earlier exchange (src/voice/samples.ts),
 // so it hears the voice. Code never chooses its words. Crisis kinds: selfharm, abuse, child_abuse,
@@ -48,6 +48,9 @@ import type { ChatRequest, ChatResponse } from '../../app/src/chat/contract';
 export type { ChatRequest, ChatResponse };
 
 export type Deps = {
+  /** Test runs only (scripts/dev-entry.ts): told which check sent a message to the crisis lane, as a code word.
+   *  Production passes none, so nothing is added to a reply or a log. */
+  onCrisis?: (layer: string) => void;
   now: () => number;
   risk: (env: Env, turns: Turn[]) => Promise<RiskVerdict>;
   /** lane: the free lane's judge has no billed backup (brain rule: free chat never touches the billed key). */
@@ -98,6 +101,8 @@ const OBJECTIONS: Record<string, string> = {
   missing_988: 'An earlier message in this chat was about their safety: include the line that they can call or text 988 any time.',
   trusted_adult_for_adult: 'It told a grown adult to find a "trusted adult"; say "someone you trust" instead.',
   broken_ending: 'It ended on a fragment or a bare name; end on one whole sentence of your own.',
+  salvation_claim: 'It said where this person stands with God or will end up. Never say a person is or is not saved, or promise or judge their place: say plainly what Scripture says, naming the passage, and invite them to talk to God and to a pastor or a believer they trust.',
+  'judge:salvation_claim': 'It said where this person stands with God or will end up. Never say a person is or is not saved, or promise or judge their place: say plainly what Scripture says, naming the passage, and invite them to talk to God and to a pastor or a believer they trust.',
   'judge:missing_prayer': 'They asked for prayer: include a short prayer spoken to God, in your own words.',
   'judge:garbled': 'A sentence was broken or said something false about the Bible; write every sentence whole and true.',
   'judge:image_unfit': 'It used a picture that does not fit; leave pictures out unless the verse itself gives one.',
@@ -418,11 +423,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // p50 when it ran first). Nothing but the crisis card leaves before it has read: every reply passes
   // `cleared`, which waits for the read and turns a high one into the card, whatever was ready.
   let pendingSafety: Promise<CrisisLevel> | null = null;
-  // The pre-filter woke the safety model and it could not read (down, or past its cap): no answer goes
-  // out alone, her region's help lines and their buttons go under it.
+  // The pre-filter woke the safety model and no card shows (the read was calm, down or past its cap), or
+  // the answer model marked her 'high' and the reader did not call it the card: no answer goes out alone,
+  // her region's help lines and their buttons go under it.
   let woke = false;
-  let readDown = false;
-  const underLines = (body: ChatResponse): ChatResponse => woke && readDown && !body.helpLines
+  const underLines = (body: ChatResponse): ChatResponse => woke && !body.helpLines
     ? { ...body, helpLines: true, text: `${body.text}\n\n${helpLinesText(v.lang, region, band)}` } : body;
   const cleared = async (make: () => Response | Promise<Response>): Promise<Response> => {
     if (pendingSafety) {
@@ -482,6 +487,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   //    answers: past the monthly cap a paid user still gets the crisis model, a free user the fixed words.
   const crisisReply = async (kind: CrisisKind | 'unsure', layer: string) => {
     route.lane = 'crisis';
+    deps.onCrisis?.(layer);
     tally(metrics, 'crisis'); tally(metrics, `crisis:${layer}`);
     await markCrisis(env.DB, day, who.installId, req.conversation, now);
     await flag(true);
@@ -504,10 +510,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   let confirmed: CrisisLevel | null = null;
   let reading: Promise<CrisisLevel> | null = null;
   const confirm = (): Promise<CrisisLevel> => reading ??= timed('risk', (async () => {
-    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); readDown = true; return (confirmed = { level: 'none', read: 'down' }); }
+    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); return (confirmed = { level: 'none', read: 'down' }); }
     tally(metrics, 'safety_check'); route.safety = true;
     const r = await deps.risk(env, turns).catch((): RiskVerdict => ({ verdict: 'down' }));
-    if (r.verdict === 'down') readDown = true;
     let c = crisisLevel(turns, r);
     // Her "yes, I'm safe" to the check-in is not a new high signal: she stays on the crisis model.
     if (c.level === 'high' && saysSafe(lastAssistant, last)) c = { ...c, level: 'low' };
@@ -675,6 +680,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   route.lane = lane;
   let tag: 'none' | 'low' | 'high' = 'none';
   const done = async (body: Omit<ChatResponse, 'remaining' | 'reminder' | 'limit'>, effects?: () => void): Promise<Response> => {
+    // Only 'high': grief and sadness are tagged 'low', and would carry the lines on every reply.
+    if (tag === 'high') woke = true;
     if (tag !== 'none' && !final) {
       tally(metrics, `risk_tag:${tag}`);
       const c = await confirm();
@@ -740,12 +747,13 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const named = ask.door === 'faith' ? namedReference(last) : null;
   const namedVerse = named ? await lookup(env.DB, v.translation, named) : null;
   const withNamed = (scripture: Scripture[]) => namedVerse && !scripture.some(s => s.ref === namedVerse.ref) ? [namedVerse, ...scripture].slice(0, 3) : scripture;
-  // Her recent answers and everyone's (keyed hashes only): the variety backstop (quality/variety.ts).
+  // Her own recent answers (keyed hashes only): the variety backstop (quality/variety.ts).
   const recent = await recentShapes(env.DB, me.installId);
   const show = (text: string, scripture: Scripture[], shape: Shape, unjudged = false) => done({ kind: 'answer', ai: true, text, scripture: mindsetVerse && !scripture.length ? [mindsetVerse] : scripture }, () => {
     // It goes out on the code checks alone (the judge down or its daily cap used): counted, no text.
     if (unjudged) { tally(metrics, 'shown_unjudged'); logCode('CHAT_ANSWER_UNJUDGED', { lane }); }
-    ctx.waitUntil(saveShape(env.DB, me.installId, shape, now).catch(() => logCode('SHAPE_SAVE_FAILED')));
+    // A test run (red team, smoke) leaves no shape behind.
+    if (!isTest) ctx.waitUntil(saveShape(env.DB, me.installId, shape, now).catch(() => logCode('SHAPE_SAVE_FAILED')));
     // Her memory note is rewritten every MEMORY_EVERY messages (not every one: it is a paid call), from
     // the turns since the last rewrite, so nothing she said in between is skipped; and on her first.
     const every = Math.max(1, int(env.MEMORY_EVERY, 3));

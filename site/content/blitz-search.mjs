@@ -301,7 +301,7 @@ ${PLAY_STEPS}`],
 <tr><td>A Christian comfortable with Catholic prayer</td><td>Scripture, meditation and music you can use, beside Catholic devotions</td></tr>
 <tr><td>A Protestant who wants only a Protestant Bible and teaching</td><td>Much of the library will not fit; the Scripture readings may</td></tr>
 </tbody></table>`],
-      ["What does Hallow cost?", `<p>$9.99 a month or $69.99 a year in the United States, per the subscription terms in its ${a(L.hallow, "App Store description")} (checked ${READ}). Its daily prayers, including the rosary, and a 9-day intro challenge are free. See <a href="/questions/hallow-app-cost/">Hallow app cost</a> and <a href="/questions/is-hallow-app-free/">is Hallow free?</a></p>`],
+      ["What does Hallow cost?", `<p>$9.99 a month or $69.99 a year in the United States, per the subscription terms in its ${a(L.hallow, "App Store description")} (checked ${READ}). Its daily prayers, including the rosary, and a 9-day intro challenge are free. See <a href="/questions/hallow-app-cost/">Hallow app cost</a></p>`],
       ["Is there a Bible app that is not tied to one church?", `<p>Peace Be Still, {{stores.short}}, is a King James Bible app that is not tied to one denomination: the whole KJV free to read, whispered psalms for sleep, and a Bible chat that answers from the plain words of Scripture and suggests your own pastor for your own situation. It is a different kind of app from Hallow, without a Catholic library.</p>`],
     ],
     faq: [
@@ -312,7 +312,7 @@ ${PLAY_STEPS}`],
     ],
     sources: [[`Hallow Help: Frequently asked questions (read ${READ})`, L.hallowFaq], [`Hallow: Prayer & Meditation, App Store listing (US), checked ${READ}`, L.hallow]],
     notAffiliated: "Hallow",
-    related: ["/questions/hallow-app-review/", "/questions/hallow-app-cost/", "/questions/is-hallow-app-free/", "/questions/how-to-cancel-bible-app-subscription/"],
+    related: ["/questions/hallow-app-review/", "/questions/hallow-app-cost/", "/questions/how-to-cancel-bible-app-subscription/"],
   },
   // ---- 6a. Daily Bible verse app (1,900 a month)
   {

@@ -19,6 +19,7 @@ import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
 import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, sendErrorKey, STILL_WRITING_MS, type ReportReason } from './api';
 import { disclosureWords, type ChatResponse, type ChatTurn } from './contract';
+import { MESSAGE_MAX, TooLong } from './TooLong';
 
 type Palette = ReturnType<typeof usePalette>;
 type T = ((key: Key, values?: Record<string, string | number>) => string) & { locale: Language };
@@ -79,8 +80,6 @@ export const OVERFLOW_KEY = 'peace-be-still-chat-overflow-day';
 /** She had her private first chat on this phone: the next free-chat screen names what she had. */
 export const FIRST_HAD_KEY = 'peace-be-still-first-private-had';
 const today = () => new Date().toDateString();
-/** The Worker refuses a longer message. */
-const MESSAGE_MAX = 2000;
 
 /** `seed`: her first words from a "For when…" moment's "Talk it through", put in the box for her to send or change (never sent for her). */
 export default function ChatScreen({ seed }: { seed?: string } = {}) {
@@ -156,14 +155,15 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       {disclosure}
       <Text style={[s.title, { color: c.ink }]}>{t('chat.free.title')}</Text>
       <Text style={[s.body, { color: c.ink }]}>{t('chat.free.body')}</Text>
-      <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private', { count })}</Text>
+      {/* A teen, or an age not yet known, is never offered a plan (PaidCard's own check). */}
+      {settings.age === 'adult' && <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private', { count })}</Text>}
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" testID="free-continue" onPress={() => { setFreeOk(true); setAccepted(true); void remember(FREE_CONSENT_KEY); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.free.continue')}</Text>
       </Pressable>
-      <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
+      {settings.age === 'adult' && <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
-      </Pressable>
+      </Pressable>}
     </View>;
   }
   if (!accepted) {
@@ -192,7 +192,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       await deliver([{ role: 'user', text }], overflowDay === today(), fresh);
       return;
     }
-    setEntries(list => [...list, { role: 'user', text }]);
+    // An older failure's note goes as she sends again: one note, so one help line.
+    setEntries(list => [...list.filter(e => e.role !== 'note'), { role: 'user', text }]);
     await deliver(history, overflowDay === today());
   }
 
@@ -219,7 +220,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       // A plan's message count comes back only from the paid service: today's yes to free chat is used up,
       // so the next switch to free chat asks again.
       if (paid && res.remaining !== null) { setOverflowDay(null); void AsyncStorage.removeItem(OVERFLOW_KEY).catch(() => undefined); }
-      setEntries(list => [...list, { role: 'reply', res }]);
+      setEntries(list => [...list.filter(e => e.role !== 'note'), { role: 'reply', res }]);
       if (res.remaining !== null && res.limit) setLeft({ remaining: res.remaining, limit: res.limit });
       if (CLOSES.has(res.kind)) setClosed(true);
     } catch (error) {
@@ -306,9 +307,10 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     {/* While a reply is on its way the help line is already here: no waiting for a send to fail, no network needed. */}
     {sending && <View testID="chat-pending" style={{ marginTop: 12 }}><StillWriting c={c} t={t} /><NoteHelp region={phoneRegion()} c={c} t={t} /></View>}
     {left && <Text style={[s.left, { color: c.muted }]}>{t('chat.left', { count: left.remaining, limit: left.limit })}</Text>}
+    <TooLong text={input} helpShown={sending || entries.some(e => e.role === 'note')} c={c} t={t} />
     {/* Focus shows on the pill's border (the accent), never as the browser's rectangle inside it. */}
     <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
-      <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline maxLength={Math.max(MESSAGE_MAX, input.length)} style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
+      <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
       <Pressable accessibilityRole="button" accessibilityLabel={t('chat.send')} disabled={sending || closed || input.trim().length > MESSAGE_MAX} onPress={() => void send()} style={[s.send, { backgroundColor: c.accent, opacity: sending || closed || input.trim().length > MESSAGE_MAX ? 0.5 : 1 }]}>
         <Text style={{ color: c.on, fontSize: 18 }}>↑</Text>
       </Pressable>
@@ -341,7 +343,8 @@ const s = StyleSheet.create({
   reason: { borderWidth: 1, borderRadius: 20, paddingVertical: 8, paddingHorizontal: 14, alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
   left: { textAlign: 'center', fontSize: 14, marginTop: 16 },
   input: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1.5, borderRadius: 28, paddingVertical: 6, paddingLeft: 16, paddingRight: 6, marginTop: 16 },
-  field: { flex: 1, fontFamily: 'Figtree_400Regular', fontSize: 16, minHeight: 40 },
+  // No length limit on the box (a paste is never cut); past this height it scrolls, so the too-long line stays by it.
+  field: { flex: 1, fontFamily: 'Figtree_400Regular', fontSize: 16, minHeight: 40, maxHeight: 240 },
   // React Native's types list only solid/dotted/dashed, but the web draws its focus ring as `outline-style: auto`,
   // which ignores width and colour: only 'none' removes it (react-native-web passes it through).
   noOutline: { outlineStyle: 'none' as 'solid' },

@@ -132,6 +132,9 @@
   "listen.downloadFailed": "下載沒有完成。請重試。",
   "listen.brighten": "調亮螢幕",
   "listen.timerFade": "播放停止前，聲音會慢慢變小。",
+  "listen.loading": "載入中…",
+  "listen.listFailed": "無法載入夜間內容清單。請檢查網路連線。",
+  "listen.retry": "重試",
   "listen.notReady": "還沒準備好",
   "listen.nights": {
     "one": "%{count} 晚",
@@ -435,6 +438,10 @@
   "chat.left": {
     "one": "今天還剩 %{count} / %{limit} 條訊息",
     "other": "今天還剩 %{count} / %{limit} 條訊息"
+  },
+  "chat.tooLong": {
+    "one": "超過 2,000 字上限 %{count} 個字元。縮短後即可傳送。",
+    "other": "超過 2,000 字上限 %{count} 個字元。縮短後即可傳送。"
   },
   "chat.input": "寫下你心裡的話",
   "chat.send": "傳送",

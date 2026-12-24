@@ -132,6 +132,9 @@
   "listen.downloadFailed": "The download did not finish. Try again.",
   "listen.brighten": "Brighten screen",
   "listen.timerFade": "The sound fades out before playback stops.",
+  "listen.loading": "Loading…",
+  "listen.listFailed": "The list of nights could not load. Check your connection.",
+  "listen.retry": "Try again",
   "listen.notReady": "Not ready yet",
   "listen.nights": {
     "one": "%{count} night",
@@ -435,6 +438,10 @@
   "chat.left": {
     "one": "%{count} of %{limit} messages left today",
     "other": "%{count} of %{limit} messages left today"
+  },
+  "chat.tooLong": {
+    "one": "%{count} character over the 2,000 limit. Make it shorter to send it.",
+    "other": "%{count} characters over the 2,000 limit. Make it shorter to send it."
   },
   "chat.input": "Type what's on your heart",
   "chat.send": "Send",
