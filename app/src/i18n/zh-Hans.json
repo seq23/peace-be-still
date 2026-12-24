@@ -1023,7 +1023,7 @@
   "board.removeAllAsk": "要移除画板上的所有图片吗？原图仍保留在你的相册中。",
   "board.removeAllYes": "是的，全部移除",
   "board.removeAllNo": "保留我的画板",
-  "board.full": "未订阅方案时，画板可放 %{count} 张图片。订阅方案可添加更多。",
+  "board.full": "没有付费方案时，画板可放 %{count} 张图片。有付费方案可添加更多。",
   "board.plans": "查看方案",
   "board.pickFailed": "无法打开你的图片。没有任何更改。",
   "board.missed": {

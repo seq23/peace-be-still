@@ -149,7 +149,8 @@ test('the board is offered to nobody while it is held, and pictures already on i
     boardRelease.boardWordsPublic = true;
     assert.equal(boardOffered(settings(), true), true);
     assert.equal(boardOffered(settings(), false), false);
-    assert.equal(boardOffered(settings({ language: 'ko' }), true), false);
+    // No language is held since 23 Dec 2026 (src/wish/open.ts), so the board follows My wish to Korean phones.
+    assert.equal(boardOffered(settings({ language: 'ko' }), true), true);
     release.privacyWordsPublic = false;
     assert.equal(boardOffered(settings(), true), false);
   } finally {
