@@ -1,6 +1,6 @@
 import { getLocales } from 'expo-localization';
 import React from 'react';
-import { Linking, Platform, Text, type TextStyle } from 'react-native';
+import { Linking, Platform, Text, View, type TextStyle } from 'react-native';
 import type { Key, Language } from '../i18n';
 import { regionHelp } from './regionHelp';
 
@@ -21,17 +21,17 @@ export function phoneRegion(): string | null {
 }
 
 /**
- * The one crisis help line for the phone's region, with its [bracketed] words as links (chat error notes, the
- * chat disclosure, the grief card). A Korean phone in the US gets 988; the language never picks the line.
+ * The one crisis help line for the phone's region (chat error notes, the chat disclosure, the grief card): the
+ * sentence, then one quiet link per way to reach it, each 44 high (words inside a sentence are only as tall as
+ * the line, too small to hit with a shaking hand). A Korean phone in the US gets 988; the language never picks the line.
  */
 export function HelpLine({ region, t, style, link, testID }: { region: string | null; t: ((key: Key, values?: Record<string, string>) => string) & { locale?: Language }; style: TextStyle | TextStyle[]; link: string; testID?: string }) {
   const help = regionHelp(region, t.locale);
-  const parts = t(help.text, help.values).split(/\[([^\]]+)\]/);
-  return <Text testID={testID} style={style}>
-    {parts.map((part, j) => {
-      if (j % 2 === 0) return part;
-      const to = help.links[(j - 1) / 2];
-      return <Text key={j} accessibilityRole="link" accessibilityLabel={t(to.label, to.values)} {...lineLinkProps(to.url)} style={{ color: link, textDecorationLine: 'underline' }}>{part}</Text>;
-    })}
-  </Text>;
+  // The catalog brackets the words that used to be the links; the sentence reads the same without the brackets.
+  return <View>
+    <Text testID={testID} style={style}>{t(help.text, help.values).replace(/[\[\]]/g, '')}</Text>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 24 }}>
+      {help.links.map(to => <Text key={to.url} accessibilityRole="link" accessibilityLabel={t(to.label, to.values)} {...lineLinkProps(to.url)} style={[style, { color: link, textDecorationLine: 'underline', lineHeight: 44, minWidth: 44, marginTop: 0, marginBottom: 0 }]}>{t(to.label, to.values)}</Text>)}
+    </View>
+  </View>;
 }

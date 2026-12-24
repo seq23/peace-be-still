@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync } from 'node:zlib';
-import { displayRuns, formatReference, parseReference, TRANSLATION_CREDIT, translationFor } from '../src/bible/core';
+import { displayRuns, formatReference, parseReference, splitTitle, TRANSLATION_CREDIT, translationFor } from '../src/bible/core';
 import { mindsetDeclarations, mindsetTopics, plans } from '../src/screens/daily/content';
 import { byTopic, dailyDeclaration, momentLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
 import type { DailyPage } from '../src/screens/daily/Daily';
@@ -1516,7 +1516,7 @@ test('the canonical catalog plays Psalm 1 and disables missing or outdated uploa
           assert.equal(italic?.props.style?.fontFamily, 'LibreCaslonText_400Regular_Italic');
           assert.doesNotMatch(strings(screen), /[\[\]]/, 'no KJV bracket reaches the screen');
           assert.equal(italic?.parent?.children.map(child => typeof child === 'string' ? child : child.children.join('')).join(''),
-            stored.replace(/^¶\s*/, '').replace(/[\[\]]/g, ''));
+            [splitTitle(stored, { book: 'PSA', chapter: 4, verse: 1 }).title, splitTitle(stored, { book: 'PSA', chapter: 4, verse: 1 }).text].join('\n').replace(/[\[\]]/g, ''));
         }
       } finally {
         await act(async () => screen.unmount());
