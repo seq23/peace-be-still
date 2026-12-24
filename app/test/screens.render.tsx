@@ -6063,3 +6063,18 @@ test('the yearly card reads "a year, about ..." in lower case, in English and Sp
     } finally { await closePaid(tree); }
   }
 });
+
+// A12: "a night you write" is said only where Write your own night exists (an adult, English or Spanish).
+wishTest('A12: the wish note names a night she writes only where she can write one', async () => {
+  for (const [value, key] of [
+    [wishMindset, 'wish.hope.note'],
+    [{ ...wishMindset, age: 'teen' }, 'wish.hope.noteOnly'],
+    [{ ...wishMindset, language: 'ko' }, 'wish.hope.noteOnly'],
+  ] as const) {
+    await freshWish();
+    const tree = await wishMount('wish', value as Settings);
+    const words = value.language === 'ko' ? require('../src/i18n/ko.json') : en;
+    assert.ok(strings(tree).includes(words[key]), `${key}: ${strings(tree)}`);
+    await act(async () => tree.unmount());
+  }
+});
