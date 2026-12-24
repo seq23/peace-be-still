@@ -422,6 +422,8 @@
   "chat.error.slow": "One moment, then send that again.",
   "chat.error.network": "Chat can't start on this network today. Try again on another connection.",
   "chat.error.offline": "Chat couldn't reach us just now. Check your connection and try again.",
+  "chat.error.noAnswer": "No answer came back. Your words are back in the box, so you can send them again.",
+  "chat.stillWriting": "Still writing. This one is taking a little longer.",
   "chat.ai.mindset": "AI · not a person",
   "chat.ai.rv": "AI · verses from Reina-Valera 1909",
   "chat.ai.kjv": "AI · verses from KJV",
@@ -521,10 +523,10 @@
   "ownNight.writtenWithAi": "Written with AI. Every word is yours to change.",
   "ownNight.busy": "I couldn't write it right now. You can write it yourself below.",
   "ownNight.offline": "You're offline, so I can't write it now. You can write it yourself below.",
-  "ownNight.limit": "You've used today's %{count} messages that don't improve the AI, so I can't write it now. You can write it yourself below.",
+  "ownNight.limit": "You've used today's %{count} paid chat messages, so I can't write it now. You can write it yourself below.",
   "ownNight.remaining": {
-    "one": "%{count} message left today that doesn't improve the AI.",
-    "other": "%{count} messages left today that don't improve the AI."
+    "one": "%{count} paid chat message left today.",
+    "other": "%{count} paid chat messages left today."
   },
   "ownNight.crisisNothingSaved": "Nothing you wrote was kept.",
   "ownNight.writeAgain": "Write something else",

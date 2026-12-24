@@ -54,6 +54,13 @@ Local HTTPS for the red team and the crisis eval: the Worker refuses plain HTTP,
 | `CHAT_PAID_DOWN` | The paid model gave nothing | "Paid chat is down for a moment"; never a free model |
 | `CHAT_CRISIS_MODEL_DOWN` | The crisis model gave nothing on an adult's high signal | The card and the fixed check-in still show (a teen never calls the crisis model, so never logs this) |
 | `CHAT_NO_FREE_MODEL` | Every free allowance is used up today | "Free chat is resting" |
+| `CHAT_ANSWER_UNJUDGED` (log, with `lane`) / `shown_unjudged` (chat_counts) | The judge was down or its daily cap was used, so a draft that passed every code check (crisis checks included) was shown unread by the judge | The person gets the answer (her ruling: no busy reply). Count per day: `SELECT day, n FROM chat_counts WHERE metric = 'shown_unjudged'` |
+
+## Answer clock and time per step
+
+- One answer has a clock (`DRAFT_BY_MS` 25 s, `ANSWER_BY_MS` 40 s in `worker/src/index.ts`): no retry draft starts after 25 s and no retry draft or judge read is waited for past 40 s. The app's own give-up limit must stay longer than 40 s. A draft the judge has not read in time is never shown. With nothing safe to show, today's fallback words are sent and the message is not counted.
+- When the first draft repeats her recent answers, the judge reads it while the second is written. If the second also repeats and the first passed, the first is shown; there is no third draft.
+- `chat_counts` holds numbers only: `ms:<step>` and `n:<step>` (steps `before_draft`, `risk`, `draft`, `judge`, `total`; average = `ms` / `n`), `answer_secs:under15|15to25|25to40|40up`, and what the clock or the early read did: `spare_early`, `budget_no_draft`, `budget_draft_late`, `budget_judge_late`, `budget_fallback`.
 
 ## Lanes and models (env, `worker/wrangler.jsonc`)
 

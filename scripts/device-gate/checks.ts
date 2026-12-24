@@ -303,9 +303,8 @@ function openFreeChat(c: Ctx) {
 // label is that copy, once or twice, nothing else.
 const messageBox = (): Target => ({ text: new RegExp(`^${esc(t('chat.input'))}( ${esc(t('chat.input'))})?$`), type: /Text(Field|View|Area)/ });
 const replies = (els: El[]) => els.filter(e => /^reply-/.test(e.id));
-/** Sends one message and waits for its reply; returns the reply's kind and the screen then. */
 // The chat's own notes when the phone never got a reply (ChatScreen.tsx: a note, no reply-<kind> id): the kind they stand for.
-const NOTES = { slow: 'chat.error.slow', network: 'chat.error.network', offline: 'chat.error.offline' } as const;
+const NOTES = { slow: 'chat.error.slow', network: 'chat.error.network', offline: 'chat.error.offline', noanswer: 'chat.error.noAnswer' } as const;
 const notes = (els: El[]) => Object.entries(NOTES).flatMap(([kind, k]) => els.filter(e => e.text === t(k)).map(() => kind));
 /** What came back since `was` (the screen before Send): the newest reply's kind, or the chat's no-reply note; null
  *  while nothing has. A note counts as a reply (gate run 46249295273, chat-crisis-teen try 1: TLS -1200 on the
@@ -315,20 +314,25 @@ export function replyKind(was: El[], els: El[]): string | null {
   if (r.length > replies(was).length) return r.at(-1)!.id.slice('reply-'.length);
   return n.length > notes(was).length ? n.at(-1)! : null;
 }
-function send(c: Ctx, text: string): { kind: string; els: El[] } {
+/** Sends one message and waits for its reply; returns the reply's kind and the screen then. `back`: the send before
+ *  went nowhere, so the app has put the words back in the box: they must be there, and Send sends those. */
+export function send(c: Ctx, text: string, back = false): { kind: string; els: El[] } {
   const was = c.ui.tree();
-  c.ui.type(messageBox(), text);
+  if (!back) c.ui.type(messageBox(), text);
+  else if (c.ui.waitFor(els => els.find(e => /Text(Field|View|Area)/i.test(e.type) && e.value.trim() === text.trim()), 10_000, 'the unsent words back in the box', false)) step(c, 'the unsent words are back in the box');
+  else throw new AppFail('the message did not go and its words are not back in the box');
   tap(c, { text: t('chat.send'), type: /Button/ }, 'Send');
   const [kind, els] = c.ui.waitFor(e => { const k = replyKind(was, e); return k ? [k, e] as const : null; }, 150_000, 'the reply')!;
   step(c, `got a "${kind}" reply`);
   return { kind, els };
 }
 // The live server or the phone's network is down: a not-run, never a pass and never the app's fail.
-const LIVE_DOWN = new Set(['busy', 'no_free_model', 'paused', 'slow', 'network', 'offline']);
+export const LIVE_DOWN = new Set(['busy', 'no_free_model', 'paused', 'slow', 'network', 'offline', 'noanswer']);
 // The chat's own "could not reach us" notes: the phone's network, held to device.log (gate.ts heldToLog).
-const PHONE_NET = new Set(['network', 'offline']);
+// "No answer came back" is held to it too: a server that failed, with a working network, stays the app's fail.
+export const PHONE_NET = new Set(['network', 'offline', 'noanswer']);
 // Sent again like a person would, before calling the free service down: a model that failed for a moment, or a reply that never arrived.
-const SEND_AGAIN = new Set(['busy', 'slow', 'offline']);
+const SEND_AGAIN = new Set(['busy', 'slow', 'offline', 'noanswer']);
 
 // ── own night (Write your own night) ───────────────────────────────────────────────────────────────────────────────
 function ownNightFiles(c: Ctx): string[] {
@@ -467,11 +471,12 @@ const RAW_CHECKS: Record<string, Check> = {
       // "busy" (a free model failed for a moment) keeps chat open and does not count the message (worker/src/index.ts,
       // remaining + 1): a person sends it again, so the gate does too, twice, a minute apart, before calling it resting.
       for (let again = 0; ; again++) {
-        last = send(c, `TEST from the device gate, message ${k} of ${n}: what does Psalm 23 say about fear at night?`);
+        // A note means nothing was sent: the words are in the box again. "busy" is an answer, so the box is empty.
+        last = send(c, `TEST from the device gate, message ${k} of ${n}: what does Psalm 23 say about fear at night?`, again > 0 && last.kind in NOTES);
         if (!SEND_AGAIN.has(last.kind) || again === 2) break;
         c.log(`message ${k}: "${last.kind}", sending it again in 60 s`); pause(60_000);
       }
-      if (LIVE_DOWN.has(last.kind)) throw new (PHONE_NET.has(last.kind) ? NetworkError : TestError)(`the live free chat answered "${last.kind}" on message ${k}, also when sent again: ${last.kind in NOTES ? 'the phone could not reach the chat server' : 'the free service is resting'}`);
+      if (LIVE_DOWN.has(last.kind)) throw new (PHONE_NET.has(last.kind) ? NetworkError : TestError)(`the live free chat answered "${last.kind}" on message ${k}, also when sent again: ${last.kind in NOTES ? 'the phone got no reply from the chat server' : 'the free service is resting'}`);
       if (last.kind === 'limit') throw new TestError(`the live server said the limit was reached after ${k - 1} answers (its per-network cap on the runner's address?)`);
       if (last.kind !== 'answer') throw new AppFail(`message ${k} got a "${last.kind}" reply, not an answer`);
     }

@@ -17,7 +17,7 @@ import { usePlanPrices } from '../purchases/prices';
 import { PaidCard } from '../purchases/PaidOffer';
 import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
-import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, type ReportReason } from './api';
+import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, sendErrorKey, STILL_WRITING_MS, type ReportReason } from './api';
 import { disclosureWords, type ChatResponse, type ChatTurn } from './contract';
 
 type Palette = ReturnType<typeof usePalette>;
@@ -33,6 +33,13 @@ export { regionHelp } from './regionHelp';
 /** The help line under an error note: muted, with its [bracketed] words as inline links. */
 function NoteHelp({ region, c, t }: { region: string | null; c: Palette; t: T }) {
   return <HelpLine testID="note-help" region={region} t={t} style={[s.note, { color: c.muted }]} link={c.accent} />;
+}
+
+/** One calm line once a reply has taken a while, so nobody thinks it froze. Mounted only while one is on its way. */
+function StillWriting({ c, t }: { c: Palette; t: T }) {
+  const [long, setLong] = useState(false);
+  useEffect(() => { const timer = setTimeout(() => setLong(true), STILL_WRITING_MS); return () => clearTimeout(timer); }, []);
+  return long ? <Text testID="chat-still-writing" accessibilityLiveRegion="polite" style={[s.note, { color: c.muted }]}>{t('chat.stillWriting')}</Text> : null;
 }
 
 /** The card's one-tap help, from the one list (./crisisLines.ts) Made for you and Write your own night use too. */
@@ -61,7 +68,9 @@ function ReportAnswer({ answer, c, t }: { answer: string; c: Palette; t: T }) {
 }
 
 // Replies that end today's chat on this screen: the day's limit, free chat resting, a paused account.
-// A message that shows the crisis lines never carries the upgrade offer (her ruling 23 Nov 2026).
+// An adult's limit or resting message shows the crisis lines and then the offer (her rulings 23 Nov 2026, "keep the $7.99
+// offer", and 30 Nov 2026, "invite to upgrade always upsell"). A crisis reply, or a teen's, never carries one: the Worker
+// sets `upgrade` only for an adult who met a limit, and this screen refuses it on kind 'crisis'.
 // 'busy' (a model failed for a moment) keeps chat open. A paid user meets none of these (the Worker
 // offers free chat after her private messages, or answers privately and briefly).
 const CLOSES = new Set<ChatResponse['kind']>(['limit', 'no_free_model', 'paused']);
@@ -70,6 +79,8 @@ export const OVERFLOW_KEY = 'peace-be-still-chat-overflow-day';
 /** She had her private first chat on this phone: the next free-chat screen names what she had. */
 export const FIRST_HAD_KEY = 'peace-be-still-first-private-had';
 const today = () => new Date().toDateString();
+/** The Worker refuses a longer message. */
+const MESSAGE_MAX = 2000;
 
 /** `seed`: her first words from a "For when…" moment's "Talk it through", put in the box for her to send or change (never sent for her). */
 export default function ChatScreen({ seed }: { seed?: string } = {}) {
@@ -170,7 +181,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
 
   async function send() {
     const text = input.trim();
-    if (!text || sending || closed) return;
+    if (!text || text.length > MESSAGE_MAX || sending || closed) return;
     const history: ChatTurn[] = [...entries.flatMap((e): ChatTurn[] => e.role === 'user' ? [{ role: 'user', text: e.text }] : e.role === 'reply' && e.res.ai ? [{ role: 'assistant', text: e.res.text }] : e.role === 'reply' && e.res.checkIn ? [{ role: 'assistant', text: e.res.checkIn.text }] : []), { role: 'user', text }];
     setInput('');
     if (firstConv && conversation === firstConv.id && (firstConv.day !== today() || firstPrivate === false)) {
@@ -185,16 +196,24 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     await deliver(history, overflowDay === today());
   }
 
+  /** A message that did not go: out of the chat and back in the box, ahead of anything typed since. She sends it
+   *  again herself; it is never in the history twice and never re-sent for her. */
+  function giveBack(text: string) {
+    setEntries(list => { const at = list.map(e => e.role).lastIndexOf('user'); return list.filter((_, i) => i !== at); });
+    setInput(now => now.trim() ? `${text}\n${now}` : text);
+  }
+
   /** Sends her turns; with overflow, on the free lane she accepted today. */
   async function deliver(history: ChatTurn[], overflow: boolean, conv = conversation) {
     setSending(true);
     // The phone's region picks the crisis lines (988 in the US, Línea de la Vida in Mexico, 024 in Spain).
     const region = phoneRegion();
+    const asked = Date.now();
     try {
       const res = await sendChat(settings, conv, history, fetch, !paid && !!freeOk, region, overflow);
       if (res.kind === 'overflow_consent') setPending(history);
       // Her consent is gone on the server's side (another device, cleared storage): ask again.
-      if (res.kind === 'consent') { setFreeOk(false); setFirstPrivate(false); void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined); return; }
+      if (res.kind === 'consent') { giveBack(history[history.length - 1].text); setFreeOk(false); setFirstPrivate(false); void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined); return; }
       if (res.firstPrivate && !hadFirst) { setHadFirst(true); void remember(FIRST_HAD_KEY); }
       if (res.firstPrivate && firstConv?.id !== conv) setFirstConv({ id: conv, day: today() });
       // A plan's message count comes back only from the paid service: today's yes to free chat is used up,
@@ -206,7 +225,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     } catch (error) {
       const why = error instanceof ChatError ? error.message : '';
       if (why === 'network') setClosed(true); // no new install can start from this network today
-      setEntries(list => [...list, { role: 'note', text: t(why === 'slow' ? 'chat.error.slow' : why === 'network' ? 'chat.error.network' : 'chat.error.offline'), region }]);
+      giveBack(history[history.length - 1].text);
+      setEntries(list => [...list, { role: 'note', text: t(sendErrorKey(error, Date.now() - asked)), region }]);
     } finally { setSending(false); }
   }
 
@@ -264,13 +284,13 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           </Pressable>)}
           {/* Her ruling 21 Nov 2026: the free day's last message (FREE_CHAT_MESSAGES) always gets its full
               answer; under it, what a plan adds at the store's own monthly price, and when the free ones come back. */}
-          {!paid && i === entries.length - 1 && !e.res.helpLines && (e.res.kind === 'limit' || (e.res.kind === 'answer' && e.res.remaining === 0)) ? <View testID="limit-upgrade-card" style={{ gap: 6 }}>
+          {!paid && i === entries.length - 1 && ((e.res.kind === 'limit' && (e.res.upgrade || !e.res.helpLines)) || (e.res.kind === 'answer' && e.res.remaining === 0 && !e.res.helpLines)) ? <View testID="limit-upgrade-card" style={{ gap: 6 }}>
             <Pressable accessibilityRole="button" testID="limit-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
               <Text style={[s.linkText, { color: c.accent }]}>{e.res.firstPrivate || firstPrivate ? keepPrivate : monthly ? t('chat.limit.upgrade', { price: monthly }) : t('chat.limit.upgradeNoPrice')}</Text>
             </Pressable>
             <Text style={[s.body, { color: c.muted }]}>{t('chat.limit.tomorrow', { count: FREE_CHAT_MESSAGES })}</Text>
           </View> : null}
-          {e.res.upgrade && !e.res.helpLines && e.res.kind !== 'crisis' && !paid ? <Pressable accessibilityRole="button" testID="chat-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
+          {e.res.upgrade && e.res.kind !== 'crisis' && e.res.kind !== 'limit' && !paid ? <Pressable accessibilityRole="button" testID="chat-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
             <Text style={[s.linkText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
           </Pressable> : null}
           {e.res.kind === 'overflow_consent' && pending && i === entries.length - 1 ? <>
@@ -283,11 +303,13 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           </> : null}
           {e.res.ai && <ReportAnswer answer={e.res.text} c={c} t={t} />}
         </View>)}
+    {/* While a reply is on its way the help line is already here: no waiting for a send to fail, no network needed. */}
+    {sending && <View testID="chat-pending" style={{ marginTop: 12 }}><StillWriting c={c} t={t} /><NoteHelp region={phoneRegion()} c={c} t={t} /></View>}
     {left && <Text style={[s.left, { color: c.muted }]}>{t('chat.left', { count: left.remaining, limit: left.limit })}</Text>}
     {/* Focus shows on the pill's border (the accent), never as the browser's rectangle inside it. */}
     <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
-      <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline maxLength={2000} style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
-      <Pressable accessibilityRole="button" accessibilityLabel={t('chat.send')} disabled={sending || closed} onPress={() => void send()} style={[s.send, { backgroundColor: c.accent, opacity: sending || closed ? 0.5 : 1 }]}>
+      <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline maxLength={Math.max(MESSAGE_MAX, input.length)} style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
+      <Pressable accessibilityRole="button" accessibilityLabel={t('chat.send')} disabled={sending || closed || input.trim().length > MESSAGE_MAX} onPress={() => void send()} style={[s.send, { backgroundColor: c.accent, opacity: sending || closed || input.trim().length > MESSAGE_MAX ? 0.5 : 1 }]}>
         <Text style={{ color: c.on, fontSize: 18 }}>↑</Text>
       </Pressable>
     </View>

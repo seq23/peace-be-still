@@ -161,7 +161,8 @@ export class Ui {
     let seen = '';
     for (let k = 1; k <= 3; k++) {
       const had = (box(this.tree())?.value.length ?? 0);
-      if (had) this.act(`erase ${name(t)}`, ['key-sequence', '--keycodes', Array(had + 10).fill('42').join(',')]); // 42 = Delete
+      // 42 = Delete. AXe takes 100 keys at most, so a longer box is erased in pieces.
+      for (let left = had ? had + 10 : 0; left > 0; left -= 100) this.act(`erase ${name(t)}`, ['key-sequence', '--keycodes', Array(Math.min(left, 100)).fill('42').join(',')]);
       const piece = k === 1 ? text.length : text.length <= 12 ? 1 : 8;
       for (let i = 0; i < text.length; i += piece) { this.act(`type ${name(t)}`, ['type', text.slice(i, i + piece)]); if (k > 1) this.settle(250); }
       this.settle(400);

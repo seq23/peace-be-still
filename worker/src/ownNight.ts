@@ -8,7 +8,7 @@
 // or "write it yourself". A write that ends without a model answer gives the message back.
 import { addUserSpend, appSpendMonth, blockFor, safetyBudgetLeft } from './controls';
 import { admit, bump, logCode, refundMessage, testTraffic } from './counts';
-import { crisisLevel, phraseHit, type CrisisKind, type RiskVerdict, type Turn } from './crisis';
+import { crisisLevel, phraseHit, wireKind, type CrisisKind, type RiskVerdict, type Turn } from './crisis';
 import { centralDay } from './day';
 import { ipHash } from './iphash';
 import { runLadder, type Metrics } from './ladder';
@@ -120,7 +120,7 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
   };
   let hashed = '';
   const region = regionOf(req.region ?? (request as unknown as { cf?: { country?: string } }).cf?.country);
-  const crisis = (kind: CrisisKind, refund: boolean) => outcome({ kind: 'crisis', crisis: kind, text: crisisText(kind, req.lang, 'adult', req.wish, 'mindset', region) }, refund);
+  const crisis = (kind: CrisisKind, refund: boolean) => outcome({ kind: 'crisis', crisis: wireKind(kind), text: crisisText(kind, req.lang, 'adult', req.wish, 'mindset', region) }, refund);
   const turns: Turn[] = [{ role: 'user', text: req.who ? `${req.wish}\n${req.who}` : req.wish }];
 
   // 1. Intent phrases (code): the crisis card, and no AI model ever reads these words (the privacy policy's promise).

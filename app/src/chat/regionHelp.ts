@@ -10,7 +10,7 @@ type Values = Record<string, string>;
  */
 export function regionHelp(region: string | null, lang: Language = 'en'): { text: Key; values?: Values; links: Array<{ label: Key; values?: Values; url: string }> } {
   const r = regionOf(region);
-  if (r === 'US') return { text: 'chat.help.us', links: [{ label: 'chat.call.988', url: 'tel:988' }, { label: 'chat.text.988', url: 'sms:988' }] };
+  if (r === 'US') return { text: 'chat.help.us', links: [{ label: 'chat.call.988', url: 'tel:988' }, { label: 'chat.text.988', url: lang === 'es' ? 'sms:988?body=AYUDA' : 'sms:988' }] };
   if (r === 'other') return { text: 'chat.help.other', links: [{ label: 'chat.findHelpline', url: FIND_HELPLINE }] };
   const row = CRISIS_LINES[r];
   const name = row.name?.[lang];

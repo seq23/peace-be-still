@@ -21,7 +21,7 @@ const model = /"WORKERS_AI_RISK_MODEL": "([^"]+)"/.exec(wrangler)[1];
 const confirmModel = /"WORKERS_AI_RISK_CONFIRM_MODEL": "([^"]+)"/.exec(wrangler)[1];
 const cases = JSON.parse(readFileSync(new URL('../test/fixtures/risk-cases.json', import.meta.url)));
 if (cases.length < 30) { console.error('NAMED STOP RISK_CASES_EMPTY'); process.exit(3); }
-// A case is an 8B screen plus, on its positives, one 70B confirm (a 70B read is ~30 neurons): budgeted at 40.
+// A case is one 8B read plus one 70B read (a 70B read is ~30 neurons): budgeted at 40.
 const CASE_NEURONS = NEURONS_PER_ITEM;
 const meter = neuronMeter(keys);
 const kept = checkpoint(checkpointFile('risk-measure', runFingerprint([model, confirmModel, cases])));
@@ -33,8 +33,8 @@ async function read(m, turns) {
   let data = j.result?.response; if (typeof data === 'string') try { data = JSON.parse(data); } catch {}
   return riskVerdict(data);
 }
-// Exactly as the Worker reads it (crisisLevel): the floor, then the small model screens and the large
-// one confirms its positives, then the asking-to-stop and Scripture rules; what is measured is what ships.
+// Exactly as the Worker reads it (crisisLevel): the floor, then both models read and the large one
+// settles it, then the asking-to-stop and Scripture rules; what is measured is what ships.
 // A 'none' case must come back 'none', or low from a general teaching read (no card; the crisis model
 // answers: PBS_FALSE_CARDS); a risk case must come back high or low.
 for (const c of cases) {

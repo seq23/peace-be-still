@@ -422,6 +422,8 @@
   "chat.error.slow": "Espera un momento y vuelve a enviarlo.",
   "chat.error.network": "El chat no puede empezar en esta red hoy. Inténtalo con otra conexión.",
   "chat.error.offline": "El chat no pudo conectarse. Revisa tu conexión e inténtalo de nuevo.",
+  "chat.error.noAnswer": "No llegó ninguna respuesta. Tus palabras están de nuevo en el cuadro, así que puedes enviarlas otra vez.",
+  "chat.stillWriting": "Sigo escribiendo. Esta respuesta está tardando un poco más.",
   "chat.ai.mindset": "IA · no es una persona",
   "chat.ai.rv": "IA · versículos de la Reina-Valera 1909",
   "chat.ai.kjv": "IA · versículos de la King James",
@@ -521,10 +523,10 @@
   "ownNight.writtenWithAi": "Escrito con IA. Puedes cambiar cada palabra.",
   "ownNight.busy": "No pude escribirlo ahora. Puedes escribirlo tú abajo.",
   "ownNight.offline": "No tienes conexión, así que no puedo escribirlo ahora. Puedes escribirlo tú abajo.",
-  "ownNight.limit": "Ya usaste los %{count} mensajes de hoy que no mejoran la IA, así que no puedo escribirlo ahora. Puedes escribirlo tú abajo.",
+  "ownNight.limit": "Ya usaste los %{count} mensajes de chat de pago de hoy, así que no puedo escribirlo ahora. Puedes escribirlo tú abajo.",
   "ownNight.remaining": {
-    "one": "Te queda %{count} mensaje hoy que no mejora la IA.",
-    "other": "Te quedan %{count} mensajes hoy que no mejoran la IA."
+    "one": "Te queda %{count} mensaje de chat de pago hoy.",
+    "other": "Te quedan %{count} mensajes de chat de pago hoy."
   },
   "ownNight.crisisNothingSaved": "No se guardó nada de lo que escribiste.",
   "ownNight.writeAgain": "Escribir otra cosa",

@@ -422,6 +422,8 @@
   "chat.error.slow": "请稍等，然后再发送一次。",
   "chat.error.network": "今天无法在这个网络上开始聊天。请换一个网络再试。",
   "chat.error.offline": "聊天暂时连不上。请检查网络后重试。",
+  "chat.error.noAnswer": "没有收到回答。你写的话已经回到输入框里，可以再发一次。",
+  "chat.stillWriting": "还在写。这一次需要多一点时间。",
   "chat.ai.mindset": "AI · 不是真人",
   "chat.ai.rv": "AI · 经文出自 Reina-Valera 1909",
   "chat.ai.kjv": "AI 回答",
@@ -521,10 +523,10 @@
   "ownNight.writtenWithAi": "由 AI 撰写。每个字都可以由你修改。",
   "ownNight.busy": "现在写不出来。你可以在下面自己写。",
   "ownNight.offline": "你现在离线，所以写不出来。你可以在下面自己写。",
-  "ownNight.limit": "今天 %{count} 条不用于改进 AI 的消息已经用完，所以现在写不出来。你可以在下面自己写。",
+  "ownNight.limit": "今天的 %{count} 条付费聊天消息已经用完，所以现在写不出来。你可以在下面自己写。",
   "ownNight.remaining": {
-    "one": "今天还剩 %{count} 条不用于改进 AI 的消息。",
-    "other": "今天还剩 %{count} 条不用于改进 AI 的消息。"
+    "one": "今天还剩 %{count} 条付费聊天消息。",
+    "other": "今天还剩 %{count} 条付费聊天消息。"
   },
   "ownNight.crisisNothingSaved": "你写的内容都没有被保留。",
   "ownNight.writeAgain": "写点别的",

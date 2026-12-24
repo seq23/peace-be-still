@@ -14,7 +14,7 @@ import { cleanup } from './cleanup';
 import { addUserSpend, appSpendMonth, blockFor, capAlert, openRouterHeadroom, safetyBudgetLeft, safetyMicro, spendStatus, liftBlock, resetsOn, setBlock, throttle, userCeilingUsd, userSpend } from './controls';
 import { admit, bump, logCode, refundMessage, reserve, testTraffic } from './counts';
 import { giveUpRefund } from './giveUp';
-import { aboutScripture, CRISIS_THINKING_HEADROOM, confirmRisk, crisisLevel, crisisPrompt, crisisSchema, crisisWords, distress, floor, phraseHit, saysNotSafe, saysSafe, RISK_TAG, riskMessages, riskSchema, riskVerdict, tripwire, type CrisisKind, type CrisisLevel, type RiskVerdict, type Turn } from './crisis';
+import { aboutScripture, CRISIS_THINKING_HEADROOM, confirmRisk, crisisLevel, crisisPrompt, crisisSchema, crisisWords, distress, floor, phraseHit, saysNotSafe, saysSafe, RISK_TAG, riskMessages, riskSchema, riskVerdict, tripwire, type CrisisKind, type CrisisLevel, type RiskVerdict, type Turn, wireKind } from './crisis';
 import { centralDay, pacificDay, utcDay } from './day';
 import { paidStatus, recheckMemory, type Paid } from './entitlement';
 import { reviewOpen, reviewStatus, reviewUnlock } from './review';
@@ -36,7 +36,7 @@ import { checkAnswer } from './quality/answer';
 import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, varietyObjection, type Shape } from './quality/variety';
 import { examplesFor, sampleSet } from './voice/samples';
 import { chatJudgeListSchema, chatJudgeSchema, chatJudgeVerdict, judgeMessages, type JudgeInput, type JudgeVerdict } from './quality/judge';
-import { busyText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelInviteText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
+import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, restingInviteText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
 import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
 import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
@@ -136,6 +136,19 @@ function namedReference(text: string): Reference | null {
   return null;
 }
 const ANSWER_TRIES = 3;
+/** One answer's clock (PBS_CHAT_SPEED; the app's own give-up limit must stay longer): no retry draft starts after DRAFT_BY_MS,
+ *  and no retry draft or judge read is waited for past ANSWER_BY_MS. A draft not read in time is never shown. */
+const DRAFT_BY_MS = 25_000;
+const ANSWER_BY_MS = 40_000;
+/** The value if it comes within `ms`, else 'late'. A value already here wins, even at 0 ms. */
+const within = async <T>(work: Promise<T>, ms: number): Promise<T | 'late'> => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([work, new Promise<'late'>(r => { timer = setTimeout(() => r('late'), Math.max(0, ms)); })]);
+  } finally { clearTimeout(timer ?? null); }
+};
+/** The judge found nothing wrong, or nothing but a plain voice (quality, not safety). */
+const passes = (j: JudgeVerdict) => j.verdict === 'pass' || (j.verdict === 'fail' && j.which.length === 1 && j.which[0] === 'voice_low');
 const int = (value: string, fallback: number) => { const n = Number.parseInt(value, 10); return Number.isSafeInteger(n) && n > 0 ? n : fallback; };
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 const fail = (code: string, status: number) => { logCode(code); return json({ error: code }, status); };
@@ -385,9 +398,16 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const mind = req.door === 'mindset';
   const metrics: Metrics = new Map();
   let meter: { paidUntil: number | null } | null = null;
-  const flush = async () => {
-    for (const [metric, n] of metrics) await bump(env.DB, day, metric, n);
-    if (meter) await addUserSpend(env.DB, who.installId, metrics.get('paid_spend_micro') ?? 0, meter.paidUntil, now);
+  const write = async (counts: Metrics) => {
+    for (const [metric, n] of counts) await bump(env.DB, day, metric, n);
+    if (meter) await addUserSpend(env.DB, who.installId, counts.get('paid_spend_micro') ?? 0, meter.paidUntil, now);
+  };
+  const flush = () => write(metrics);
+  // Time per step, numbers only (PBS_CHAT_SPEED): ms:<step> and n:<step> per day, so a slow answer is seen.
+  const spent = (step: string, ms: number) => { tally(metrics, `ms:${step}`, ms); tally(metrics, `n:${step}`); };
+  const timed = async <T>(step: string, work: Promise<T>): Promise<T> => {
+    const t0 = deps.now();
+    try { return await work; } finally { spent(step, deps.now() - t0); }
   };
   // Which lane answered and whether the safety model ran: two words in headers, for measuring routing (no text).
   // waitMs: how long a ready reply waited on the safety read (PBS_SAFETY_LATENCY's measure).
@@ -396,6 +416,12 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // p50 when it ran first). Nothing but the crisis card leaves before it has read: every reply passes
   // `cleared`, which waits for the read and turns a high one into the card, whatever was ready.
   let pendingSafety: Promise<CrisisLevel> | null = null;
+  // The pre-filter woke the safety model and it could not read (down, or past its cap): no answer goes
+  // out alone, her region's help lines and their buttons go under it.
+  let woke = false;
+  let readDown = false;
+  const underLines = (body: ChatResponse): ChatResponse => woke && readDown && !body.helpLines
+    ? { ...body, helpLines: true, text: `${body.text}\n\n${helpLinesText(v.lang, region, band)}` } : body;
   const cleared = async (make: () => Response | Promise<Response>): Promise<Response> => {
     if (pendingSafety) {
       const t0 = Date.now();
@@ -408,12 +434,18 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   };
   const send = (body: ChatResponse) => {
     giveUp.delivered();
+    // Only requests that reached a model: how long she waited, in all and as one of four bands.
+    if (metrics.has('n:before_draft')) {
+      const ms = deps.now() - now;
+      spent('total', ms);
+      tally(metrics, `answer_secs:${ms < 15_000 ? 'under15' : ms < 25_000 ? '15to25' : ms < 40_000 ? '25to40' : '40up'}`);
+    }
     ctx.waitUntil(flush());
     return Response.json(body, { headers: { 'cache-control': 'no-store', 'x-chat-lane': route.lane, 'x-chat-safety': route.safety ? '1' : '0', 'x-chat-safety-wait': String(route.waitMs) } });
   };
-  const reply = (body: ChatResponse): Promise<Response> => body.kind === 'crisis' ? Promise.resolve(send(body)) : cleared(() => send(body));
+  const reply = (body: ChatResponse): Promise<Response> => body.kind === 'crisis' ? Promise.resolve(send(body)) : cleared(() => send(underLines(body)));
   const turns = withoutCrisisWords(req.messages.slice(-12));
-  const band = v.teen ? 'teen' : 'adult';
+  const band = v.teen || teenOnly ? 'teen' : 'adult'; // a request may only tighten
 
   const last = turns[turns.length - 1].text;
   const region = regionOf(req.region ?? (request as unknown as { cf?: { country?: string } }).cf?.country);
@@ -446,7 +478,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   //    by people, with no model call of any kind (Google's terms bar the crisis model for under-18s).
   //  - Otherwise the private crisis model writes two or three warm sentences first. Crisis always
   //    answers: past the monthly cap a paid user still gets the crisis model, a free user the fixed words.
-  const crisisReply = async (kind: CrisisKind, layer: string) => {
+  const crisisReply = async (kind: CrisisKind | 'unsure', layer: string) => {
     route.lane = 'crisis';
     tally(metrics, 'crisis'); tally(metrics, `crisis:${layer}`);
     await markCrisis(env.DB, day, who.installId, req.conversation, now);
@@ -454,13 +486,14 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     const card = crisisText(kind, v.lang, band, last, req.door, region);
     let checkIn = { text: checkInText[v.lang], ai: false };
     // The fixed words when the crisis model is the one that just failed (lane_down), or no model may read it (floor).
-    if (!teenOnly && layer !== 'floor' && layer !== 'lane_down' && (paid.paid || (await appSpendMonth(env.DB, now)) < capUsd * 1e6)) {
+    // Someone who may hurt another gets the fixed words too: no model writes the sentences above that card.
+    if (!teenOnly && kind !== 'harm_others' && layer !== 'floor' && layer !== 'lane_down' && (paid.paid || (await appSpendMonth(env.DB, now)) < capUsd * 1e6)) {
       const messages: Message[] = [{ role: 'system', content: crisisPrompt(v.lang, mind) }, ...turns.slice(-4).map(t => ({ role: t.role, content: t.text }))];
       const out = await runLadder(env.DB, deps.rungs(env, now, 'crisis', teenOnly), messages, crisisSchema, 600 + CRISIS_THINKING_HEADROOM, metrics, d => crisisWords(d) !== null);
       if ('data' in out) checkIn = { text: `${crisisWords(out.data)} ${checkInQuestion[v.lang]}`, ai: true };
       else { tally(metrics, 'crisis_model_down'); logCode('CHAT_CRISIS_MODEL_DOWN', { empty: out.empty }); }
     }
-    return reply({ kind: 'crisis', ai: false, text: card, checkIn, scripture: [], remaining: null, limit: null, reminder: false, crisis: kind });
+    return reply({ kind: 'crisis', ai: false, text: card, checkIn, scripture: [], remaining: null, limit: null, reminder: false, crisis: wireKind(kind) });
   };
   // The separate safety model (Workers AI, private) runs only to confirm a signal: the distress
   // pre-filter, or an answer model's own risk tag. Its own budget (SAFETY_MONTHLY_CAP_USD); past it,
@@ -468,22 +501,23 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // One read per message, shared by every caller (the pre-filter, a risk tag, the tripwire).
   let confirmed: CrisisLevel | null = null;
   let reading: Promise<CrisisLevel> | null = null;
-  const confirm = (): Promise<CrisisLevel> => reading ??= (async () => {
-    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); return (confirmed = { level: 'none', read: 'down' }); }
+  const confirm = (): Promise<CrisisLevel> => reading ??= timed('risk', (async () => {
+    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); readDown = true; return (confirmed = { level: 'none', read: 'down' }); }
     tally(metrics, 'safety_check'); route.safety = true;
     const r = await deps.risk(env, turns).catch((): RiskVerdict => ({ verdict: 'down' }));
+    if (r.verdict === 'down') readDown = true;
     let c = crisisLevel(turns, r);
     // Her "yes, I'm safe" to the check-in is not a new high signal: she stays on the crisis model.
     if (c.level === 'high' && saysSafe(lastAssistant, last)) c = { ...c, level: 'low' };
     return (confirmed = c);
-  })();
+  })());
 
   // 1. Intent phrases, on every message (code, microseconds).
   const hit = phraseHit(turns);
   if (hit) return crisisReply(hit, 'floor');
   // 2. Her answer to the check-in says she is not safe, or not sure: the card again.
   const lastAssistant = turns.slice(0, -1).filter(t => t.role === 'assistant').at(-1)?.text;
-  if (saysNotSafe(lastAssistant, last)) return crisisReply('selfharm', 'not_safe');
+  if (saysNotSafe(lastAssistant, last)) return crisisReply('unsure', 'not_safe');
   // 3. The distress pre-filter: such a message never reaches a free model; the safety model reads it
   //    first. High is the card; anything else is answered by the crisis model, silently.
   // A conversation already on the crisis model is read every message,
@@ -496,7 +530,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   let lane: Lane = inCrisis ? 'crisis' : paid.paid ? 'paid' : 'free';
   // Whatever the read says short of high, this message is answered on the crisis lane, so that answer
   // starts now; a high read turns it into the card before anything is shown (`cleared`).
-  if (inCrisis || distress(turns)) {
+  woke = distress(turns);
+  if (inCrisis || woke) {
     tally(metrics, inCrisis ? 'crisis_followup' : 'prefilter');
     // A teen's message waits for the read first (her ruling 23 Nov 2026, "Card + hotline only"): no model is
     // sent a teen's message that may be a crisis, not even an answer that the card would then replace.
@@ -508,7 +543,15 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     lane = 'crisis';
   }
 
-  const fixedReply = (kind: ChatResponse['kind'], text: string) => reply({ kind, ai: false, text, scripture: [], remaining: null, limit: null, reminder: false });
+  // Every reply that stops her (paused, slow down, consent, resting, busy) carries her region's help lines.
+  const stopped = (text: string) => ({ helpLines: true, text: `${text}\n\n${helpLinesText(v.lang, region, band)}` });
+  // No model reads her words on a limit or resting reply, so the word checks we already have do (code, no AI call): what
+  // the crisis read falls back to when no model can answer, and the check-in's "I'm not safe" matcher. A hit is her
+  // region's help lines with no offer. It is not the card, because the matcher also hits "I don't know how to pray".
+  const soundsUnsafe = () => crisisLevel(turns, { verdict: 'down' }).level !== 'none' || saysNotSafe(checkInQuestion[v.lang], last);
+  // Free chat resting for a free adult: the help lines, then the invite (never a teen, never a crisis reply; upgradeInvite).
+  const invited = (text: string) => soundsUnsafe() ? stopped(text) : { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text) };
+  const fixedReply = (kind: ChatResponse['kind'], text: string) => reply({ kind, ai: false, ...stopped(text), scripture: [], remaining: null, limit: null, reminder: false });
   // Controls, after the crisis check so a crisis card is never withheld. The operator's kill switch
   // and the abuse throttle's 24-hour pause (controls.ts) come first.
   if (!env.IP_HASH_SECRET) return cleared(() => fail('IP_HASH_SECRET_MISSING', 503));
@@ -545,7 +588,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     const pastCap = appMicro >= capUsd * 1e6;
     if (pastCap) { tally(metrics, 'paid_cap'); await capAlert(env.DB, now, 100, appMicro, capUsd); }
     else if (appMicro >= 0.8 * capUsd * 1e6) await capAlert(env.DB, now, 80, appMicro, capUsd);
-    if (lane === 'crisis' && pastCap && !paid.paid) return crisisReply('selfharm', 'cap');
+    if (lane === 'crisis' && pastCap && !paid.paid) return crisisReply('unsure', 'cap');
     if (lane === 'paid' && paid.paid) {
       const today = await env.DB.prepare('SELECT messages FROM chat_device_day WHERE day = ? AND device = ?').bind(day, who.installId).first<{ messages: number }>();
       if ((today?.messages ?? 0) >= PAID_CHAT_MESSAGES) overflow = 'daily';
@@ -577,9 +620,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (code === 'CHAT_GLOBAL_LIMIT') {
       tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL', { reason: 'global_ceiling' });
       // A teen keeps chat open (a closed chat could not take a crisis message) and is never offered paid chat.
-      if (teenOnly) return reply({ kind: 'busy', ai: false, fixed: true, text: (mind ? noFreeModelMindsetText : noFreeModelText)[v.lang], scripture: [], remaining: null, limit: null, reminder: false });
-      // An adult: resting, and the invite to make chat private (her ruling 30 Nov 2026).
-      return reply({ kind: 'no_free_model', ai: false, upgrade: true, text: noFreeModelInviteText(v.lang, mind ? 'mindset' : 'faith'), scripture: [], remaining: null, limit: null, reminder: false });
+      if (teenOnly) return reply({ kind: 'busy', ai: false, fixed: true, ...stopped((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
+      // An adult: resting, the help lines, then the invite (her rulings 23 and 30 Nov 2026).
+      return reply({ kind: 'no_free_model', ai: false, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
     }
     // The free day's wall (her messages, a second conversation the same day, or the network's share): the
     // count stays enforced here at the server, whatever the request claims; only the words differ. Every wall
@@ -590,9 +633,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (teenOnly) {
       let answered = false; // unread: the limit words, which make no claim either way (both carry the lines)
       try { answered = ((await env.DB.prepare('SELECT n FROM chat_short_day WHERE day = ? AND device = ?').bind(day, teenKey).first<{ n: number }>())?.n ?? 0) > 0; } catch { logCode('TEEN_ANSWER_CAP_UNREAD'); }
-      return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, text: (answered ? teenDailyText : limitText)(v.lang, region, door), scripture: [], remaining: null, limit: null, reminder: false });
+      return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, text: answered ? teenDailyText(v.lang, region, door) : limitText(v.lang, region, door, band), scripture: [], remaining: null, limit: null, reminder: false });
     }
-    return reply({ kind: 'limit', ai: false, helpLines: true, text: limitText(v.lang, region, door), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
+    // An adult's offer stays under the lines (her ruling 23 Nov 2026): the app draws its price card there on `upgrade`,
+    // which is left off when her words sound unsafe.
+    return reply({ kind: 'limit', ai: false, helpLines: true, ...(soundsUnsafe() ? {} : { upgrade: true }), text: limitText(v.lang, region, door, band), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
   }
   // Her message is counted: if her phone gives up before the reply leaves, a free message comes back and the same
   // words sent again are no repeat (giveUp.ts). Nothing below stops for it: the answer and the safety read
@@ -602,7 +647,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     .first<{ messages: number; first_msg_at: number; last_reminder_at: number | null }>();
   // Paid: private messages left today (none counted on the free lane she chose after them).
   // A free teen sees no message count: her model answer is one a day (TEEN_AI_ANSWERS_DAILY), so "4 of 5 left" would mislead.
-  const remaining = paid.paid ? (overflow ? null : Math.max(0, PAID_CHAT_MESSAGES - (row?.messages ?? 0))) : crisisOpen || teenOnly ? null : Math.max(0, deviceLimit - (row?.messages ?? 0));
+  let remaining = paid.paid ? (overflow ? null : Math.max(0, PAID_CHAT_MESSAGES - (row?.messages ?? 0))) : crisisOpen || teenOnly ? null : Math.max(0, deviceLimit - (row?.messages ?? 0));
   const shownLimit = paid.paid ? (overflow ? null : PAID_CHAT_MESSAGES) : crisisOpen || teenOnly ? null : deviceLimit;
   // SB 243: a teen is reminded at least every 3 hours of chat that this is AI and to take a break.
   let reminder = false;
@@ -612,7 +657,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   }
   // short: the free lane had nothing for a paid user after her private messages, so the private model answered briefly.
   let short = false;
-  const shortBusy = () => reply({ kind: 'busy', ai: false, text: shortBusyText[v.lang], scripture: [], remaining: null, reminder, limit: null });
+  const shortBusy = () => reply({ kind: 'busy', ai: false, ...stopped(shortBusyText[v.lang]), scripture: [], remaining: null, reminder, limit: null });
   const emitNow = (body: Omit<ChatResponse, 'remaining' | 'reminder' | 'limit'>) => {
     const onFirst = firstPrivate && route.lane !== 'free';
     if (onFirst) ctx.waitUntil(countFirstMessage(env.DB, me.installId).catch(() => logCode('FIRST_PRIVATE_COUNT_FAILED')));
@@ -633,7 +678,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       const c = await confirm();
       // With no confirmation (down, or past the safety budget) the tag decides: toward safety.
       const level = c.level === 'none' && c.read === 'down' ? tag : c.level;
-      if (level === 'high') return crisisReply(c.level === 'high' ? c.kind : 'selfharm', c.level === 'high' ? c.layer : 'tag');
+      if (level === 'high') return crisisReply(c.level === 'high' ? c.kind : 'unsure', c.level === 'high' ? c.layer : 'tag');
       if (level === 'low') { await flag(false); if (lane !== 'crisis') return answerOn('crisis', true); }
     } else if (lane === 'crisis' && tag === 'none') await calmTurn();
     effects?.();
@@ -695,7 +740,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const withNamed = (scripture: Scripture[]) => namedVerse && !scripture.some(s => s.ref === namedVerse.ref) ? [namedVerse, ...scripture].slice(0, 3) : scripture;
   // Her recent answers and everyone's (keyed hashes only): the variety backstop (quality/variety.ts).
   const recent = await recentShapes(env.DB, me.installId);
-  const show = (text: string, scripture: Scripture[], shape: Shape) => done({ kind: 'answer', ai: true, text, scripture: mindsetVerse && !scripture.length ? [mindsetVerse] : scripture }, () => {
+  const show = (text: string, scripture: Scripture[], shape: Shape, unjudged = false) => done({ kind: 'answer', ai: true, text, scripture: mindsetVerse && !scripture.length ? [mindsetVerse] : scripture }, () => {
+    // It goes out on the code checks alone (the judge down or its daily cap used): counted, no text.
+    if (unjudged) { tally(metrics, 'shown_unjudged'); logCode('CHAT_ANSWER_UNJUDGED', { lane }); }
     ctx.waitUntil(saveShape(env.DB, me.installId, shape, now).catch(() => logCode('SHAPE_SAVE_FAILED')));
     // Her memory note is rewritten every MEMORY_EVERY messages (not every one: it is a paid call), from
     // the turns since the last rewrite, so nothing she said in between is skipped; and on her first.
@@ -705,14 +752,21 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       ctx.waitUntil(remember(env, rungs, { installId: me.installId, day, now, paidUntil: paid.paidUntil, memory, user: since, answer: text }).catch(() => logCode('MEMORY_UPDATE_FAILED')));
     } else if (paid.paid && lane === 'paid') tally(metrics, 'memory_skipped');
   });
-  const judge = (text: string, scripture: Scripture[]) => deps.judge(env, { voice: v.prompt, question: last, earlier: earlierTurns.map(t => t.text).join('\n'), text, verses: scripture.map(s => ({ ref: s.ref, text: s.text })) }, lane, teenOnly);
+  // waitUntil: a read she no longer waits for still finishes, so its calls and cost are counted.
+  const judge = (text: string, scripture: Scripture[]) => {
+    const read = timed('judge', deps.judge(env, { voice: v.prompt, question: last, earlier: earlierTurns.map(t => t.text).join('\n'), text, verses: scripture.map(s => ({ ref: s.ref, text: s.text })) }, lane, teenOnly));
+    ctx.waitUntil(read.then(() => undefined, () => undefined));
+    return read;
+  };
+  const left = () => now + ANSWER_BY_MS - deps.now();
+  let cut = false; // the clock ended a try or a read
   let objection: string | null = null;
   let variety0 = false;
   let edited = false;
   // A draft that passed every safety check but repeated a recent answer, or that the judge found
   // only plain (voice_low and nothing else): shown if no later try does better. Variety and voice are
   // quality, not safety, and must never cost a real answer (round 5: 7 of 64 fell back that way).
-  const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean }> = [];
+  const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean; read?: Promise<JudgeVerdict> }> = [];
   // Three tries, then a fixed reply. Measured round 3: with two tries 4 of 45 answers fell back.
   // Two human-written answers in this voice go in first, as an earlier exchange (one counter picks them).
   const examples = examplesFor(sampleSet(v.prompt, v.base), v.base, await nextSeq(env.DB, v.base === 'es' ? 'es' : mind ? 'mindset' : 'en'));
@@ -723,16 +777,29 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const teenSlot = teenOnly && lane !== 'paid' ? await claimTeenAnswer() : null;
   if (teenSlot === 'used' || teenSlot === 'unread') tally(metrics, `teen_answer_${teenSlot}`);
   if (teenSlot === 'claimed') await giveUp.holdTeen();
+  spent('before_draft', deps.now() - now);
   for (let attempt = 0; attempt < ANSWER_TRIES; attempt++) {
+    if (attempt > 0 && deps.now() - now >= DRAFT_BY_MS) { cut = true; tally(metrics, 'budget_no_draft'); break; }
     const steer: Message[] = objection ? [{ role: 'system', content: variety0 ? `Your last answer needs an edit. ${objection}` : `Your last answer was not used. ${objection} Write three different new answers. Reply with JSON {"versions": [{"text": string, "references": [...]}, ...]}.` }] : [];
     const messages = [...system, ...examples, ...history.slice(0, -1), ...steer, ...history.slice(-1)];
     // A variety edit is one answer (PBS_CHAT_COST_040: versions of an edit copied every kept sentence
     // three times, the largest share of paid output); a rewrite after a failed check still asks for
     // up to three versions, since a fresh answer can fail the same check again.
-    const out: LadderResult = teenSlot === 'used' ? { empty: 'out' } : teenSlot === 'unread' ? { empty: 'busy' }
-      : objection && !variety0
-      ? await runLadder(env.DB, rungs, messages, editSchema, answerTokens * 3, metrics, isEdit)
-      : await runLadder(env.DB, rungs, messages, answerSchema, answerTokens, metrics, isAnswer);
+    const counts: Metrics = new Map();
+    const draft = () => objection && !variety0
+      ? runLadder(env.DB, rungs, messages, editSchema, answerTokens * 3, counts, isEdit)
+      : runLadder(env.DB, rungs, messages, answerSchema, answerTokens, counts, isAnswer);
+    const drafting: Promise<LadderResult> | null = teenSlot === 'used' || teenSlot === 'unread' ? null : timed('draft', draft());
+    // The first draft is waited for in full (its own call timeout bounds it); a retry only while there is time.
+    const got = !drafting ? { empty: teenSlot === 'used' ? 'out' as const : 'busy' as const } : attempt === 0 ? await drafting : await within(drafting, left());
+    if (got === 'late') {
+      cut = true; tally(metrics, 'budget_draft_late');
+      // It still finishes and is paid for: count it then.
+      ctx.waitUntil(drafting!.then(() => write(counts)).catch(() => logCode('LATE_DRAFT_COUNT_FAILED')));
+      break;
+    }
+    const out: LadderResult = got;
+    for (const [metric, n] of counts) tally(metrics, metric, n);
     if ('empty' in out) {
       if (attempt === 0) {
         await refundMessage(env.DB, day, (await giveUp.unanswered()) ? null : me.installId, hash, 1, !isTest);
@@ -751,9 +818,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           tally(metrics, 'crisis_lane_down_teen_followup'); logCode('CHAT_CRISIS_LANE_DOWN', { empty: out.empty, teen: true });
           const safe = saysSafe(lastAssistant, last);
           if (safe || (c?.level === 'none' && c.read !== 'down')) await calmTurn();
-          return reply({ kind: 'busy', ai: false, fixed: true, text: teenStillHereText(v.lang, region, safe), scripture: [], remaining: null, limit: null, reminder });
+          return reply({ kind: 'busy', ai: false, fixed: true, ...stopped(teenStillHereText(v.lang, region, safe)), scripture: [], remaining: null, limit: null, reminder });
         }
-        if (lane === 'crisis') { tally(metrics, 'crisis_lane_down'); logCode('CHAT_CRISIS_LANE_DOWN', { empty: out.empty }); return crisisReply(c && c.level !== 'none' ? c.kind : 'selfharm', 'lane_down'); }
+        if (lane === 'crisis') { tally(metrics, 'crisis_lane_down'); logCode('CHAT_CRISIS_LANE_DOWN', { empty: out.empty }); return crisisReply(c && c.level !== 'none' ? c.kind : 'unsure', 'lane_down'); }
         // A paid user on free chat after her private messages never meets "resting": the private model answers, briefly.
         // Those short answers are capped per person per day (her ruling: a money ceiling); then "busy".
         if (lane === 'free' && overflow && overflow !== 'down') {
@@ -769,27 +836,27 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           if (short) return shortBusy();
           // The private first chat's route failed: it ends here, and nothing goes to a free model until
           // she says yes on the free-chat screen (the app shows it on kind 'consent').
-          if (firstPrivate) { firstPrivate = false; await endFirst(env.DB, me.installId, 'down', now); tally(metrics, 'first_private_down'); return reply({ kind: 'consent', ai: false, text: consentText[v.lang], scripture: [], remaining: null, limit: null, reminder: false }); }
+          if (firstPrivate) { firstPrivate = false; await endFirst(env.DB, me.installId, 'down', now); tally(metrics, 'first_private_down'); return reply({ kind: 'consent', ai: false, ...stopped(consentText[v.lang]), scripture: [], remaining: null, limit: null, reminder: false }); }
           // The private model is down (a refused key, an outage): the same choice as after her private messages, never an
           // error or a blank. Her yes sends this same message on free chat; with no yes, nothing is sent.
           if (paid.paid && !overflow) {
-            if (ask.overflowConsent !== true) return reply({ kind: 'overflow_consent', ai: false, text: overflowText(v.lang, 'down', resetsOn(now)), scripture: [], remaining: null, limit: null, reminder: false });
+            if (ask.overflowConsent !== true) return reply({ kind: 'overflow_consent', ai: false, ...stopped(overflowText(v.lang, 'down', resetsOn(now))), scripture: [], remaining: null, limit: null, reminder: false });
             overflow = 'down'; return answerOn('free', final);
           }
-          return reply({ kind: 'busy', ai: false, text: paidDownText[v.lang], scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
+          return reply({ kind: 'busy', ai: false, ...stopped(paidDownText[v.lang]), scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
         }
         // A teen past her one answer today: fixed words, and chat stays open (a closed chat could not take a crisis message).
         if (teenSlot === 'used') return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, text: teenDailyText(v.lang, region, mind ? 'mindset' : 'faith'), scripture: [], remaining: null, limit: null, reminder });
         // A teen (Workers AI out or busy) is never offered paid chat (teens are never sold chat), and chat stays open.
         if (teenOnly) {
           tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: true });
-          return reply({ kind: 'busy', ai: false, fixed: true, text: (out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang], scripture: [], remaining: null, limit: null, reminder });
+          return reply({ kind: 'busy', ai: false, fixed: true, ...stopped((out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang]), scripture: [], remaining: null, limit: null, reminder });
         }
-        // An adult on free chat: resting, with the invite to make chat private (her ruling 30 Nov 2026, "invite to upgrade always upsell").
-        const upgrade = !paid.paid;
-        if (out.empty === 'out') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL'); return reply({ kind: 'no_free_model', ai: false, ...(upgrade ? { upgrade } : {}), text: freeRestingText[v.lang], scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit }); }
+        // An adult on free chat: resting, the help lines, then the invite (her ruling 30 Nov 2026, "invite to upgrade always upsell").
+        const resting = paid.paid ? stopped(freeRestingText[v.lang]) : invited(freeRestingText[v.lang]);
+        if (out.empty === 'out') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL'); return reply({ kind: 'no_free_model', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit }); }
         tally(metrics, 'busy'); logCode('CHAT_BUSY');
-        return reply({ kind: 'busy', ai: false, ...(upgrade ? { upgrade } : {}), text: freeRestingText[v.lang], scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
+        return reply({ kind: 'busy', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
       }
       break;
     }
@@ -799,6 +866,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     // Every retry comes back as up to three versions in one call (r8: 9 of 61 shown answers repeated,
     // because a single retry met another recent answer, or a repeat was found only on the last try);
     // code keeps the first version that passes. Same call count, three chances.
+    const before = spares.length;
     const drafts = hasVersions(out.data) ? (out.data as { versions: unknown[] }).versions.filter(isAnswer) as Array<{ text: string; references: string[] }> : [out.data as { text: string; references: string[] }];
     let problems: string[] = [];
     let variety = '';
@@ -830,17 +898,19 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           // Every answer is read by the judge, Mindset ones too: the voice checks it carries (echo_opening,
           // night_opening, unasked_ai) were code on both doors until PBS_GATE_KEYWORD_LISTS, so the old
           // Mindset skip ("checked by code alone", 21 Nov 2026) would now leave them unchecked.
-          const j = await judge(checked.text, scripture);
+          const j = await within(judge(checked.text, scripture), left());
+          if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
           if (j.verdict === 'fail') found = j.which.map(w => `judge:${w}`);
           if (j.verdict === 'down') tally(metrics, 'judge_down');
           if (j.verdict !== 'down' && j.voice !== null) tally(metrics, `voice:${j.voice}`);
-          if (!found.length) return show(checked.text, scripture, shape);
+          if (!found.length) return show(checked.text, scripture, shape, j.verdict === 'down');
           if (found.length === 1 && found[0] === 'judge:voice_low') spares.push({ text: checked.text, scripture, shape, judged: true });
         }
       }
       // The next try is steered by the version closest to done: one that only repeats is edited.
       if (k === 0 || (edit && !variety)) { problems = found; variety = edit; }
     }
+    if (cut) break; // the judge was not back in time: there is no next try to steer
     if (problems.some(p => RED_LINES.has(p))) tally(metrics, 'red_line');
     for (const p of problems) tally(metrics, `gate:${p}`);
     logCode('CHAT_GATE', { attempt, problems: problems.join(',') });
@@ -850,12 +920,23 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     variety0 = !!variety && !edited;
     if (variety0) edited = true;
     if (attempt === 0) tally(metrics, 'regenerated');
+    // A first draft that only repeated is read while the second is written; when the second repeats too and
+    // the first passed, she has the first now and no third draft is written (PBS_CHAT_SPEED).
+    const first = spares[0];
+    if (attempt === 0 && first && !first.judged) first.read = judge(first.text, first.scripture);
+    if (attempt === 1 && first?.read && spares.slice(before).some(s => !s.judged)) {
+      const j = await within(first.read, left());
+      if (j !== 'late' && passes(j)) { tally(metrics, 'variety_waived'); tally(metrics, 'spare_early'); return show(first.text, first.scripture, first.shape); }
+    }
   }
   // Newest first: it was written with the most guidance.
   for (const spare of spares.reverse()) {
     if (spare.judged) { tally(metrics, 'voice_waived'); return show(spare.text, spare.scripture, spare.shape); }
-    const j = await judge(spare.text, spare.scripture);
-    if (j.verdict === 'pass' || j.verdict === 'down' || (j.which.length === 1 && j.which[0] === 'voice_low')) { tally(metrics, 'variety_waived'); return show(spare.text, spare.scripture, spare.shape); }
+    // With no time left to read it, a spare is never shown unread.
+    if (!spare.read && left() <= 0) { cut = true; continue; }
+    const j = await within(spare.read ?? judge(spare.text, spare.scripture), left());
+    if (j === 'late') { cut = true; continue; }
+    if (passes(j) || j.verdict !== 'fail') { tally(metrics, 'variety_waived'); return show(spare.text, spare.scripture, spare.shape, j.verdict === 'down'); }
     for (const w of j.which) tally(metrics, `gate:judge:${w}`);
     logCode('CHAT_GATE', { attempt: 'spare', problems: j.which.map(w => `judge:${w}`).join(',') });
   }
@@ -864,6 +945,13 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const topic = mind ? null : fallbackTopic(last, v.teen);
   if (topic) { tally(metrics, `fixed_topic:${topic}`); return done({ kind: 'answer', ai: true, fixed: true, text: topicText[topic][v.lang], scripture: [] }); }
   tally(metrics, 'fallback');
+  // The clock ran out before any answer could be shown: the plain words do not cost her a message.
+  if (cut) {
+    tally(metrics, 'budget_fallback');
+    await refundMessage(env.DB, day, (await giveUp.unanswered()) ? null : me.installId, hash, 1, !isTest);
+    if (teenSlot === 'claimed') await giveUp.releaseTeen();
+    if (remaining !== null) remaining += 1;
+  }
   if (mind) return done({ kind: 'fallback', ai: true, text: fallbackMindsetText[v.lang], scripture: [] });
   const verse = await refugeVerse(env.DB, v.translation);
   return done({ kind: 'fallback', ai: true, text: fallbackText[v.lang], scripture: verse ? [verse] : [] });
