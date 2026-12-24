@@ -2,7 +2,7 @@
 
 Paste into Play Console > Grow users > Store presence > Main store listing > Manage translations > Spanish (US).
 The Spanish twin of listing-en.md: the same promises, the same numbers (app/test/releaseGate.unit.ts checks both
-files), and the Android facts: Google Play Billing, no private first chat, Google Play's cancel path.
+files), and the Android facts: Google Play Billing, no first chat on the paid AI service, Google Play's cancel path.
 
 Title: Peace Be Still
 Short description: Sesiones susurradas para dormir, una palabra para la mañana y un chat sereno.
@@ -16,7 +16,7 @@ Elige tu camino: la Palabra de Dios, o meditación y creando tu realidad. Cada u
 
 Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana. Planes básicos de 7 días, versículos guardados, un diario, una racha que nunca regaña, tarjetas para compartir y, si lo quieres, un recordatorio suave al día.
 
-Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, sesiones hechas para ti, una noche que escribes tú para dormirte escuchándola (mayores de 18), todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Chat bíblico ilimitado. Privado en los primeros 50 mensajes de cada día; después, el chat sigue, pero ya no es privado. Los chats privados nunca se usan para entrenar IA.
+Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, sesiones hechas para ti, una noche que escribes tú para dormirte escuchándola (mayores de 18), todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Chat bíblico ilimitado. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
 
 Las Escrituras se citan palabra por palabra de la Reina-Valera 1909; en inglés, de la King James; en coreano, de la 개역한글 (1961); y en chino, de la Versión de la Unión China de 1919. Las pantallas y el chat también están en coreano y en chino; el audio susurrado y las historias están en español y en inglés.
 

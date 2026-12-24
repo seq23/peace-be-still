@@ -3,6 +3,11 @@
 import type { Translation } from '../bible/core';
 import type { Settings } from '../model';
 
+/** The privacy words on the first "answers are AI" card, true for who reads it: a plan, the private first
+ *  chat, or the free chat already agreed to. */
+export const disclosureWords = (paid: boolean, freeOk: boolean) =>
+  paid ? 'chat.paid.private' : freeOk ? 'chat.free.body' : 'chat.first.private';
+
 export type ChatTurn = { role: 'user' | 'assistant'; text: string };
 export type ChatRequest = {
   conversation: string;

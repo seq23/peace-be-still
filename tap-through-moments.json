@@ -173,7 +173,7 @@
       },
       "steps": [
         {
-          "see": "Your chat is private: the paid AI service does not use what you type to improve its AI.",
+          "see": "For up to 50 messages a day, the paid AI service does not use what you type to improve its AI. After that, chat is free, the free AI services may use what you type, and we ask before you use it.",
           "id": "private"
         }
       ]

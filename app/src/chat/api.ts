@@ -8,7 +8,7 @@ import { deviceCheckToken } from './devicecheck';
 
 export const CHAT_API = process.env.EXPO_PUBLIC_CHAT_API ?? 'https://peacebestillapp.com/api';
 const TOKEN_KEY = 'peace-be-still-chat-token';
-export const DISCLOSURE_KEY = 'peace-be-still-chat-disclosure';
+export const DISCLOSURE_KEY = 'peace-be-still-chat-disclosure-v2';
 
 export class ChatError extends Error {}
 

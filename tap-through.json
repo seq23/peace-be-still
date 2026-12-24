@@ -320,7 +320,7 @@
       },
       "steps": [
         {
-          "see": "Your chat is private: the paid AI service does not use what you type to improve its AI.",
+          "see": "For up to 50 messages a day, the paid AI service does not use what you type to improve its AI. After that, chat is free, the free AI services may use what you type, and we ask before you use it.",
           "id": "private"
         }
       ]
@@ -519,17 +519,17 @@
       "built": "paid-chat:private"
     },
     {
-      "text": "Private for your first 50 messages each day",
+      "text": "Up to 50 messages a day that the AI service does not use to improve its AI.",
       "on": "paywall:plans",
       "built": "paid-chat:private"
     },
     {
-      "text": "after that, chat keeps going, just not private.",
+      "text": "After that, chat keeps going on free AI services that may use what you type.",
       "on": "paywall:plans",
-      "native_only": "paid chat past the day's private messages"
+      "native_only": "paid chat past the day's 50 paid-service messages"
     },
     {
-      "text": "Your private chats are never used to train AI.",
+      "text": "What you type in messages the paid AI service answers is not used to improve its AI.",
       "on": "paywall:plans",
       "built": "paid-chat:private"
     },
@@ -591,8 +591,8 @@
       "simulator": "the simulator build"
     },
     {
-      "feature": "paid chat past the day's private messages",
-      "why": "the preview run never sends a chat, so the server's offer to keep chatting (not private) after the private messages never appears; guarded by worker/test/controls.test.ts and app/test/chat.render.tsx"
+      "feature": "paid chat past the day's 50 paid-service messages",
+      "why": "the preview run never sends a chat, so the server's offer to keep chatting (not private) after those messages never appears; guarded by worker/test/controls.test.ts and app/test/chat.render.tsx"
     }
   ]
 }

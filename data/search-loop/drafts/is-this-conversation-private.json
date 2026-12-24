@@ -1,21 +1,21 @@
 {
   "h1": "Is your conversation in Peace Be Still private?",
   "title_lead": "Is your conversation private?",
-  "meta_description": "Not always. Free chat goes to AI providers that may keep and learn from what you type. Paid chat is private for the first 50 messages each day.",
-  "direct_answer": "Not always. Free chat goes to free AI providers, which may keep what you type and learn from it. Paid chat is private for your first 50 messages each day: it goes to a paid AI service that does not use it to improve its AI. After that, the app asks before it moves you to free chat.",
+  "meta_description": "Not always. Free chat goes to AI providers that may keep and learn from what you type. A paid plan gives 50 messages a day that the AI does not use to improve.",
+  "direct_answer": "Not always. Free chat goes to free AI providers, which may keep what you type and learn from it. A paid plan gives up to 50 messages a day that go to a paid AI service, which does not use what you type to improve its AI. After that, the app asks before it moves you to free chat.",
   "sections": [
     {
       "heading": "Free chat is not private",
       "paragraphs": [
         "Each free message travels through our service to an AI provider, which writes the answer: Cloudflare Workers AI, Google Gemini's free tier or a free model reached through OpenRouter. These providers may keep and use what you type to improve their services, and people at those companies may read it. Leave out names and anything that identifies you or someone else.",
-        "Two cases are different. For ages 13 to 17, free chat is answered only by Cloudflare Workers AI, which does not train on it; when a conversation shows signs of danger, our private paid AI also checks the answers. And your first chat on an iPhone is private: that one conversation, up to the free day's messages, goes to the same private paid service as a paid plan. On Android and the web, the first chat is the normal free chat, with its own notice first."
+        "Two cases are different. For ages 13 to 17, free chat is answered only by Cloudflare Workers AI, which does not train on it; when a conversation shows signs of danger, the paid AI service also checks the answers. And your first chat on an iPhone is not used to improve the AI: that one conversation, up to the free day's messages, goes to the same paid service as a paid plan. On Android and the web, the first chat is the normal free chat, with its own notice first."
       ],
       "bullets": []
     },
     {
-      "heading": "What paid chat keeps private",
+      "heading": "What paid chat changes",
       "paragraphs": [
-        "With a paid plan, your first 50 messages each day go to a paid AI service under terms that do not let it use what you type to train or improve its AI. After that, or while the paid service is down, you can choose free chat, and the app always asks first.",
+        "With a paid plan, up to 50 messages each day go to a paid AI service under terms that do not let it use what you type to train or improve its AI. After that, or while the paid service is down, you can choose free chat, and the app always asks first.",
         "A session made for you is different. Free AI providers write the session script from your words, and they may keep what you write and learn from it. The request form says so before you send. For ages 13 to 17, no free provider that may learn from it is used."
       ],
       "bullets": []
@@ -35,8 +35,8 @@
       "a": "No. Free chat goes to free AI providers, which may keep and use what you type to improve their services, and people at those companies may read it. For ages 13 to 17, free chat is answered only by Cloudflare Workers AI, which does not train on it."
     },
     {
-      "q": "Is paid chat private?",
-      "a": "With a paid plan, yes, for your first 50 messages each day. Those go to a paid AI service that does not use them to train or improve its AI. After that, chat keeps going, just not private, and the app asks before it uses free chat."
+      "q": "What does paid chat change?",
+      "a": "With a paid plan, up to 50 messages a day go to a paid AI service that does not use them to train or improve its AI. After that, chat keeps going on free AI services that may use what you type, and the app asks before it uses free chat."
     },
     {
       "q": "Do you know who I am?",

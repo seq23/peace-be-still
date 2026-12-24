@@ -72,7 +72,7 @@ export const pages = {
     faq: [
       ["Who created the law of assumption?", "It is the name people give to the teaching of Neville Goddard, a lecturer and author who taught in the United States from the 1930s to the 1970s."],
       ["Is the law of assumption the same as the law of attraction?", "No. The law of attraction is about matching what you want with how you feel; the law of assumption is about assuming you already have it and persisting in that assumption. Many people use both."],
-      ["Is there an app for the law of assumption?", "Peace Be Still has whispered Imagination Nights for living in the end, the drowsy state and revision, a daily line to say out loud and a private journal, on the App Store and Google Play."],
+      ["Is there an app for the law of assumption?", "Peace Be Still has whispered Imagination Nights for living in the end, the drowsy state and revision, a daily line to say out loud and a journal kept on your phone, on the App Store and Google Play."],
     ],
   },
   "sats-method": {
@@ -303,7 +303,7 @@ export const pages = {
     faq: [
       ["What is a morning rampage?", "A rampage of appreciation done right after waking: naming one good thing after another until the feeling builds."],
       ["How long should a rampage of appreciation be?", "A minute or two is enough for most people; some go longer."],
-      ["Is there an app for a morning rampage?", "Peace Be Still has a daily morning line to say out loud and a private journal for your lists, on the App Store and Google Play."],
+      ["Is there an app for a morning rampage?", "Peace Be Still has a daily morning line to say out loud and a journal kept on your phone for your lists, on the App Store and Google Play."],
     ],
   },
   "focus-wheel": {
@@ -416,7 +416,7 @@ export const pages = {
     faq: [
       ["Can you manifest a specific person?", "You can picture a relationship going well and change how you feel and act. No method can make another person choose you."],
       ["What is the best method to manifest a specific person?", "Most people start with SATS: a short, warm scene with them, looped as they fall asleep."],
-      ["Is there an app to help?", "Peace Be Still has whispered relationship scenes for bedtime, a private journal and a calm chat, on the App Store and Google Play."],
+      ["Is there an app to help?", "Peace Be Still has whispered relationship scenes for bedtime, a journal kept on your phone and a calm chat, on the App Store and Google Play."],
     ],
   },
   "sock-method": {
@@ -442,7 +442,7 @@ export const pages = {
     faq: [
       ["What is the sock method manifestation?", "A social-media manifesting ritual: write one wish, keep it close (in a sock), and feel it as done each day. Versions differ."],
       ["How long do you do the sock method?", "Most versions say until the wish feels settled, then let it go."],
-      ["Can an app help with the sock method?", "Peace Be Still keeps your wish in a private journal with a daily line and night sessions, on the App Store and Google Play."],
+      ["Can an app help with the sock method?", "Peace Be Still keeps your wish in a journal kept on your phone with a daily line and night sessions, on the App Store and Google Play."],
     ],
   },
   "lotus-method": {
@@ -541,7 +541,7 @@ export const pages = {
 {{V:HEB 11:1}}
 {{HONEST}}`],
     ],
-    app: ["Put his books into practice with Peace Be Still", "Reading is the start; practice is nightly. Peace Be Still turns his methods into whispered Imagination Nights, with a morning line and a private journal."],
+    app: ["Put his books into practice with Peace Be Still", "Reading is the start; practice is nightly. Peace Be Still turns his methods into whispered Imagination Nights, with a morning line and a journal kept on your phone."],
     faq: [
       ["Which Neville Goddard book should I read first?", "Feeling Is the Secret: it is short and practical."],
       ["How many books did Neville Goddard write?", "About ten short books, from At Your Command (1939) to Resurrection (1966), plus many published lectures."],

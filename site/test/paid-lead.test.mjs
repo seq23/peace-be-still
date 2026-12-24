@@ -1,5 +1,6 @@
-// Her yes (21 Nov 2026): on the site, the private-chat claim always says it is the paid plan's.
-// Any "unlimited ... private" / "ilimitado ... privado" line in site/public must open with the lead.
+// Her yes (21 Nov 2026): on the site, the paid-chat claim always says it is the paid plan's.
+// Any "unlimited ... private" / "ilimitado ... privado" line in site/public must open with the lead. Since the
+// legal read of 23 Dec 2026 no page promises private chat at all (claims.test.mjs); this stays as the second guard.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -33,7 +34,7 @@ test("no page in site/public states unlimited private chat without 'With a paid 
 // print. So wherever a page sells unlimited chat, the training promise and the small print (from PAID_CHAT_MESSAGES) follow it.
 const UNLIMITED = /\bunlimited (?:Bible )?chat\b|\bchat (?:bíblico )?ilimitado\b/gi;
 export function unsmall(text, paid) {
-  const small = [`Private for your first ${paid} messages each day`, `Privado en los primeros ${paid} mensajes de cada día`];
+  const small = [`Up to ${paid} messages a day that the AI service does not use to improve its AI`, `Hasta ${paid} mensajes al día que el servicio de IA no usa para mejorar su IA`];
   const promise = [privacyClaim("en").promise, privacyClaim("es").promise];
   const has = (near, list) => list.some((s) => near.includes(s));
   return [...text.matchAll(UNLIMITED)].filter((m) => { const near = text.slice(m.index, m.index + 700); return !has(near, small) || !has(near, promise); })
@@ -42,10 +43,10 @@ export function unsmall(text, paid) {
 
 test("the small-print check catches an unlimited claim with no small print, and passes one with it", () => {
   const paid = facts().paid;
-  assert.equal(unsmall("<b>With a paid plan: unlimited Bible chat.</b> Your private chats are never used to train AI.", paid).length, 1);
-  assert.equal(unsmall(`<b>With a paid plan: unlimited Bible chat.</b> <small>Your private chats are never used to train AI. Private for your first ${paid} messages each day; after that</small>`, paid).length, 0);
-  assert.equal(unsmall(`Unlimited Bible chat. Private for your first ${paid} messages each day`, paid).length, 1);
-  assert.equal(unsmall(`Chat bíblico ilimitado. Privado en los primeros ${paid + 1} mensajes de cada día`, paid).length, 1);
+  assert.equal(unsmall("<b>With a paid plan: unlimited Bible chat.</b> What you type is not used to improve its AI.", paid).length, 1);
+  assert.equal(unsmall(`<b>With a paid plan: unlimited Bible chat.</b> <small>${privacyClaim("en").promise} Up to ${paid} messages a day that the AI service does not use to improve its AI. After that</small>`, paid).length, 0);
+  assert.equal(unsmall(`Unlimited Bible chat. Up to ${paid} messages a day that the AI service does not use to improve its AI`, paid).length, 1);
+  assert.equal(unsmall(`Chat bíblico ilimitado. ${privacyClaim("es").promise} Hasta ${paid + 1} mensajes al día que el servicio de IA no usa para mejorar su IA`, paid).length, 1, "a wrong count in the small print");
 });
 
 test("every page in site/public that sells unlimited chat carries the promise and the small print right after it", () => {

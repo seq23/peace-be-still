@@ -11,20 +11,20 @@ import { displayRuns, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core
 import { noTracking } from '../ui';
 import type { Key, Language } from '../i18n';
 import { crisisLinks as linksFor, type HelpLink } from './crisisLines';
-import { FREE_CHAT_MESSAGES } from '../gates';
+import { FREE_CHAT_MESSAGES, PAID_CHAT_MESSAGES } from '../gates';
 import { usePurchases } from '../purchases/provider';
 import { usePlanPrices } from '../purchases/prices';
 import { PaidCard } from '../purchases/PaidOffer';
 import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
 import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, type ReportReason } from './api';
-import type { ChatResponse, ChatTurn } from './contract';
+import { disclosureWords, type ChatResponse, type ChatTurn } from './contract';
 
 type Palette = ReturnType<typeof usePalette>;
 type T = ((key: Key, values?: Record<string, string | number>) => string) & { locale: Language };
 type Entry = { role: 'user'; text: string } | { role: 'reply'; res: ChatResponse } | { role: 'note'; text: string; region: string | null };
 /** Her one-time yes that free chat goes to a free AI service that may keep what she types (two lanes, 21 Nov 2026). */
-export const FREE_CONSENT_KEY = 'peace-be-still-free-chat-consent';
+export const FREE_CONSENT_KEY = 'peace-be-still-free-chat-consent-v2';
 
 /** Tappable lines for a crisis reply: 988 always; the hotline the reply names (Poison Control and 911 first for medical danger). */
 import { HelpLine, lineLinkProps, phoneRegion } from './HelpLine';
@@ -90,7 +90,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const [left, setLeft] = useState<{ remaining: number; limit: number } | null>(null);
   const [closed, setClosed] = useState(false);
   const [conversation, setConversation] = useState(() => randomUUID());
-  // overflowDay: the day she accepted free chat after her private messages (asked again each day).
+  // overflowDay: the day she accepted free chat after her plan's messages; forgotten when the paid service
+  // answers again, and asked again each day.
   // pending: what she sent when the Worker asked, kept so it goes on the lane she picks, never retyped.
   const [overflowDay, setOverflowDay] = useState<string | null>(null);
   const [pending, setPending] = useState<ChatTurn[] | null>(null);
@@ -117,6 +118,12 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     return () => { live = false; };
   }, [paid, conversation]);
   useEffect(() => { if (seed) setInput(seed); }, [seed]);
+  // A plan drops her earlier yes to free chat, so the end of the plan asks again before the first free message.
+  useEffect(() => {
+    if (!paid || !freeOk) return;
+    setFreeOk(false);
+    void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined);
+  }, [paid, freeOk]);
   if (accepted === null || freeOk === null) return null;
   // Waiting for the Worker's word before the free-chat screen: a private first chat never shows it.
   if (!paid && !freeOk && firstPrivate === null) return null;
@@ -127,7 +134,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   </>;
   const remember = (key: string) => AsyncStorage.setItem(key, 'yes').catch(() => undefined);
   // What she just had, at the store's monthly price.
-  const keepPrivate = monthly ? t('chat.limit.firstPrivate', { price: monthly }) : t('chat.limit.firstPrivateNoPrice');
+  const count = PAID_CHAT_MESSAGES;
+  const keepPrivate = monthly ? t('chat.limit.firstPrivate', { price: monthly, count }) : t('chat.limit.firstPrivateNoPrice', { count });
 
   // Free chat: one screen, once, before the first free chat: what free chat does with her words, and
   // the private way. No free chat without it (the Worker refuses one too: kind 'consent').
@@ -137,7 +145,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       {disclosure}
       <Text style={[s.title, { color: c.ink }]}>{t('chat.free.title')}</Text>
       <Text style={[s.body, { color: c.ink }]}>{t('chat.free.body')}</Text>
-      <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private')}</Text>
+      <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private', { count })}</Text>
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" testID="free-continue" onPress={() => { setFreeOk(true); setAccepted(true); void remember(FREE_CONSENT_KEY); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.free.continue')}</Text>
@@ -151,7 +159,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     return <View style={[s.card, { backgroundColor: c.card, borderColor: c.line }]}>
       <Text style={[s.label, { color: c.muted }, noTracking(t('chat.disclosure.label'))]}>{t('chat.disclosure.label')}</Text>
       {disclosure}
-      <Text style={[s.body, { color: c.ink }]}>{t('chat.paid.private')}</Text>
+      {/* What is true for her now: a plan, a private first chat, or free chat she already said yes to. */}
+      <Text style={[s.body, { color: c.ink }]}>{t(disclosureWords(paid, freeOk), { count })}</Text>
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" onPress={() => { setAccepted(true); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.disclosure.ok')}</Text>
@@ -188,6 +197,9 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       if (res.kind === 'consent') { setFreeOk(false); setFirstPrivate(false); void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined); return; }
       if (res.firstPrivate && !hadFirst) { setHadFirst(true); void remember(FIRST_HAD_KEY); }
       if (res.firstPrivate && firstConv?.id !== conv) setFirstConv({ id: conv, day: today() });
+      // A plan's message count comes back only from the paid service: today's yes to free chat is used up,
+      // so the next switch to free chat asks again.
+      if (paid && res.remaining !== null) { setOverflowDay(null); void AsyncStorage.removeItem(OVERFLOW_KEY).catch(() => undefined); }
       setEntries(list => [...list, { role: 'reply', res }]);
       if (res.remaining !== null && res.limit) setLeft({ remaining: res.remaining, limit: res.limit });
       if (CLOSES.has(res.kind)) setClosed(true);

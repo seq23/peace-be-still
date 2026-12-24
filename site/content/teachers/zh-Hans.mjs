@@ -14,7 +14,7 @@ export const words = ({ F, NIGHTS, app, say, topics }) => {
     feat: {
       words: `<li><strong>Morning Word（早晨的一句话）：</strong>每天早上给你一句可以大声说出来的话，比如${say("mindset.begin.1")}App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（${topics}）。</li>`,
       nights: `<li><strong>${app("journey.imaginationNights.name")}（Imagination Nights）：</strong>${NIGHTS}个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。<strong>语音目前只有英文和西班牙文。</strong>第一晚免费，之后每周一个；订阅后每晚都能打开一个。</li>`,
-      chat: `<li><strong>心态聊天：</strong>说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 ${F.free} 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天前 ${F.paid} 条消息是私密的，绝不会用来训练 AI。</li>`,
+      chat: `<li><strong>心态聊天：</strong>说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 ${F.free} 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天最多 ${F.paid} 条消息，AI 服务不会用来改进它的 AI。</li>`,
       journal: `<li><strong>只留在你手机上的日记：</strong>你写的内容不会传给 Peace Be Still（<a href="/privacy" hreflang="en">隐私政策，英文</a>）。</li>`,
       own: `<li><strong>${app("ownNight.title")}</strong>（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。</li>`,
     },
@@ -78,7 +78,7 @@ export const pages = {
     faq: [
       ["假设法则是谁提出的？", "这是人们对内维尔·戈达德教导的称呼。他是一位讲师和作者，从1930年代到1970年代在美国讲课。"],
       ["假设法则和吸引力法则是一回事吗？", "不是。吸引力法则讲的是让感受和想要的东西对上；假设法则讲的是认定自己已经拥有，并坚持这个假设。很多人两者都用。"],
-      ["有练假设法则的应用吗？", "Peace Be Still 有活在结局里、入睡状态和修正法的轻声夜间练习，每天一句可以大声说出来的话，还有私密日记，在 App Store 和 Google Play 都有。夜间语音目前是英文和西班牙文。"],
+      ["有练假设法则的应用吗？", "Peace Be Still 有活在结局里、入睡状态和修正法的轻声夜间练习，每天一句可以大声说出来的话，还有存在手机上的日记，在 App Store 和 Google Play 都有。夜间语音目前是英文和西班牙文。"],
     ],
   },
   "sats-method": {
@@ -309,7 +309,7 @@ export const pages = {
     faq: [
       ["什么是早晨狂潮（morning rampage）？", "一醒来就做的欣赏狂潮：一件接一件说出好事，直到好感觉涌上来。"],
       ["欣赏狂潮要做多久？", "大多数人一两分钟就够；也有人做得更久。"],
-      ["有做早晨狂潮的应用吗？", "Peace Be Still 有每天早上可以大声说的一句话，还有记清单的私密日记，在 App Store 和 Google Play 都有。"],
+      ["有做早晨狂潮的应用吗？", "Peace Be Still 有每天早上可以大声说的一句话，还有记清单的存在手机上的日记，在 App Store 和 Google Play 都有。"],
     ],
   },
   "focus-wheel": {
@@ -362,11 +362,11 @@ export const pages = {
 </ul>
 {{HONEST}}`],
     ],
-    app: ["用 Peace Be Still 做369法则", "把3、6、9遍的句子写进 Peace Be Still 的私密日记，用 Morning Word 把你的句子大声说出来，晚上听一个想象之夜，在场景里睡着。"],
+    app: ["用 Peace Be Still 做369法则", "把3、6、9遍的句子写进 Peace Be Still 的存在手机上的日记，用 Morning Word 把你的句子大声说出来，晚上听一个想象之夜，在场景里睡着。"],
     faq: [
       ["369法则是特斯拉发明的吗？", "没有可靠记录。网上流传着特斯拉谈3、6、9的话，但这个方法本身是2020年前后在社交媒体上流行起来的。"],
       ["369法则要做多少天？", "大多数版本说33天或45天。"],
-      ["有369法则的应用吗？", "Peace Be Still 有写句子的私密日记、每天可以大声说的一句话和夜间练习，在 App Store 和 Google Play 都有。"],
+      ["有369法则的应用吗？", "Peace Be Still 有写句子的存在手机上的日记、每天可以大声说的一句话和夜间练习，在 App Store 和 Google Play 都有。"],
     ],
   },
   "whisper-method": {
@@ -422,7 +422,7 @@ export const pages = {
     faq: [
       ["能显化一个特定的人吗？", "你可以想象一段关系往好处走，也可以改变自己的感受和行动。没有任何方法能让另一个人选择你。"],
       ["显化特定的人，最好的方法是什么？", "大多数人从 SATS 开始：和对方的一个短短的、温暖的场景，在入睡时反复回放。"],
-      ["有能帮上忙的应用吗？", "Peace Be Still 有睡前听的关系场景、私密日记和平静的聊天，在 App Store 和 Google Play 都有。"],
+      ["有能帮上忙的应用吗？", "Peace Be Still 有睡前听的关系场景、存在手机上的日记和平静的聊天，在 App Store 和 Google Play 都有。"],
     ],
   },
   "sock-method": {
@@ -448,7 +448,7 @@ export const pages = {
     faq: [
       ["袜子法显化是什么？", "社交媒体上的一种显化仪式：写下一个愿望，放在身边（放进袜子里），每天把它当成已经实现去感受。版本各不相同。"],
       ["袜子法要做多久？", "大多数版本说，做到愿望在心里安定下来，然后放下。"],
-      ["有能帮忙做袜子法的应用吗？", "Peace Be Still 把你的愿望存在私密日记里，还有每天一句话和夜间练习，在 App Store 和 Google Play 都有。"],
+      ["有能帮忙做袜子法的应用吗？", "Peace Be Still 把你的愿望存在存在手机上的日记里，还有每天一句话和夜间练习，在 App Store 和 Google Play 都有。"],
     ],
   },
   "lotus-method": {
@@ -547,7 +547,7 @@ export const pages = {
 {{V:HEB 11:1}}
 {{HONEST}}`],
     ],
-    app: ["用 Peace Be Still 把他的书付诸实践", "读书是开始，练习在每个晚上。Peace Be Still 把他的方法做成轻声的想象之夜，还有早上的一句话和私密日记。"],
+    app: ["用 Peace Be Still 把他的书付诸实践", "读书是开始，练习在每个晚上。Peace Be Still 把他的方法做成轻声的想象之夜，还有早上的一句话和存在手机上的日记。"],
     faq: [
       ["内维尔·戈达德的书先读哪本？", "《Feeling Is the Secret》：短而实用。"],
       ["内维尔·戈达德写了多少本书？", "大约十本短书，从《At Your Command》（1939）到《Resurrection》（1966），另有许多出版的讲稿。"],

@@ -71,7 +71,7 @@ export const pages = {
     faq: [
       ["¿Quién creó la ley de la asunción?", "Es el nombre que la gente le da a la enseñanza de Neville Goddard, un conferencista y autor que enseñó en Estados Unidos desde los años treinta hasta los setenta."],
       ["¿La ley de la asunción es lo mismo que la ley de la atracción?", "No. La ley de la atracción trata de sintonizar lo que quieres con cómo te sientes; la ley de la asunción trata de dar por hecho que ya lo tienes y persistir en esa asunción. Mucha gente usa las dos."],
-      ["¿Hay una app para la ley de la asunción?", "Peace Be Still tiene Imagination Nights susurradas para vivir en el final, el estado de somnolencia y la revisión, una frase diaria para decir en voz alta y un diario privado, en el App Store y en Google Play."],
+      ["¿Hay una app para la ley de la asunción?", "Peace Be Still tiene Imagination Nights susurradas para vivir en el final, el estado de somnolencia y la revisión, una frase diaria para decir en voz alta y un diario guardado en tu teléfono, en el App Store y en Google Play."],
     ],
   },
   "sats-method": {
@@ -310,7 +310,7 @@ export const pages = {
     faq: [
       ["¿Qué es el «morning rampage»?", "Una racha de apreciación hecha justo al despertar: nombrar una cosa buena tras otra hasta que el sentimiento crece."],
       ["¿Cuánto debe durar una racha de apreciación?", "Un minuto o dos le basta a la mayoría; algunos siguen más."],
-      ["¿Hay una app para la racha de la mañana?", "Peace Be Still tiene una frase diaria para decir en voz alta por la mañana y un diario privado para tus listas, en el App Store y en Google Play."],
+      ["¿Hay una app para la racha de la mañana?", "Peace Be Still tiene una frase diaria para decir en voz alta por la mañana y un diario guardado en tu teléfono para tus listas, en el App Store y en Google Play."],
     ],
   },
   "focus-wheel": {
@@ -427,7 +427,7 @@ export const pages = {
     faq: [
       ["¿Se puede manifestar a una persona específica?", "Puedes imaginar que una relación va bien y cambiar cómo te sientes y cómo actúas. Ningún método puede hacer que otra persona te elija."],
       ["¿Cuál es el mejor método para manifestar a una persona específica?", "La mayoría empieza con SATS: una escena corta y cálida con esa persona, repetida mientras se duermen."],
-      ["¿Hay una app que ayude?", "Peace Be Still tiene escenas susurradas sobre relaciones para la hora de dormir, un diario privado y un chat tranquilo, en el App Store y en Google Play."],
+      ["¿Hay una app que ayude?", "Peace Be Still tiene escenas susurradas sobre relaciones para la hora de dormir, un diario guardado en tu teléfono y un chat tranquilo, en el App Store y en Google Play."],
     ],
   },
   "sock-method": {
@@ -454,7 +454,7 @@ export const pages = {
     faq: [
       ["¿Qué es el método del calcetín para manifestar?", "Un ritual de redes sociales para manifestar: escribes un deseo, lo tienes cerca (en un calcetín) y lo sientes como hecho cada día. Hay varias versiones."],
       ["¿Cuánto tiempo se hace el método del calcetín?", "La mayoría de las versiones dicen que hasta que el deseo se sienta en paz, y luego lo sueltas."],
-      ["¿Una app puede ayudar con el método del calcetín?", "Peace Be Still guarda tu deseo en un diario privado, con una frase diaria y sesiones nocturnas, en el App Store y en Google Play."],
+      ["¿Una app puede ayudar con el método del calcetín?", "Peace Be Still guarda tu deseo en un diario guardado en tu teléfono, con una frase diaria y sesiones nocturnas, en el App Store y en Google Play."],
     ],
   },
   "lotus-method": {
@@ -557,7 +557,7 @@ export const pages = {
 {{V:HEB 11:1}}
 {{HONEST}}`],
     ],
-    app: ["Lleva sus libros a la práctica con Peace Be Still", "Leer es el comienzo; la práctica es de cada noche. Peace Be Still convierte sus métodos en Imagination Nights susurradas, con una frase para la mañana y un diario privado."],
+    app: ["Lleva sus libros a la práctica con Peace Be Still", "Leer es el comienzo; la práctica es de cada noche. Peace Be Still convierte sus métodos en Imagination Nights susurradas, con una frase para la mañana y un diario guardado en tu teléfono."],
     faq: [
       ["¿Qué libro de Neville Goddard leo primero?", "Feeling Is the Secret: es corto y práctico."],
       ["¿Cuántos libros escribió Neville Goddard?", "Unos diez libros cortos, de At Your Command (1939) a Resurrection (1966), además de muchas conferencias publicadas."],
