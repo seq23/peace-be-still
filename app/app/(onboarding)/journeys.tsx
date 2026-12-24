@@ -6,6 +6,8 @@ import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { chooseJourney, journeysFor, type Door, type JourneyId } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
+import { asksForWish, wishAsk } from '../../src/wish/ask';
+import { clock } from '../../src/clock';
 import { JourneyArt } from '../../src/ui/art';
 import { BackLink, Body, Card, Label, PillButton, Screen, SwitchRow, Title, hangulWords, styles, usePalette } from '../../src/ui';
 
@@ -28,6 +30,7 @@ export default function JourneysScreen() {
   // shows the door); from Settings she goes back to the tabs she came from.
   function start() {
     if (!chosen) return;
+    wishAsk.pending = asksForWish(door, !changing, clock.now());
     save({ ...chooseJourney(settings, chosen.id), ...(door === 'mindset' ? { scripture: scripture || undefined } : {}) });
     if (changing) router.dismissTo('/today');
   }

@@ -1,7 +1,7 @@
 // The app's product rules as data and pure functions: doors, age bands, journeys, chat voices,
 // where a returning person lands. Screens read these; nothing here knows about a page or a string.
 import banned from './quality/banned.json';
-import { isLanguage, type Key, type Language } from './i18n';
+import { isCjk, isLanguage, type Key, type Language } from './i18n';
 
 export type { Language };
 
@@ -204,6 +204,11 @@ export function tabsFor(settings: Settings): Tab[] {
   return (['today', 'chat', 'bible', 'nights', 'more'] as const).filter(tab =>
     !(tab === 'chat' && settings.age === 'child') && !(tab === 'bible' && settings.door === 'mindset'));
 }
+
+/** Who may see "Write your own night", the one screen that can send her saved wish off the phone: adults on the Mindset
+ *  door, and never a Korean or Chinese phone, which has no notice of that in its language (test/wishStays.unit.ts). */
+export const mayWriteOwnNight = (settings: { age: string | null; door: string | null; language?: string }) =>
+  settings.age === 'adult' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
 
 /** Screens inside a journey speak its language (Mi Refugio is Spanish); the rest follow the app language. */
 export function journeyLanguage(settings: Settings): Language {

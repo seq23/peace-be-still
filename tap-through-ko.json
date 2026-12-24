@@ -19,7 +19,8 @@
     "/listen/[track]": "/listen/preview-psalm-night-en",
     "/moment/[id]": "/moment/anxious",
     "/shorts/[id]": "/shorts/hh-core-001-peace-be-still",
-    "/today/[page]": "/today/stories"
+    "/today/[page]": "/today/stories",
+    "/way/[way]": "/way/369"
   },
   "journeys": [
     {

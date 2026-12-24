@@ -141,6 +141,18 @@ test('saved nights: up to SAVED_NIGHTS_MAX; the next new one is refused (never p
   assert.equal((await s.list())!.length, SAVED_NIGHTS_MAX);
 });
 
+test('a new night keeps no copy of what she hoped for; a night already saved keeps what it has', async () => {
+  const { s, data } = shelf();
+  const saved = await s.save(night(1, { wish: 'TEST a blue door on Larkspur Street' }));
+  assert.equal(saved.ok && saved.nights[0].wish, '');
+  assert.equal((await s.list())![0].scene, 'I am home. Night 1 is quiet.');
+  assert.ok(!data.get(SAVED_NIGHTS_KEY)!.includes('Larkspur'), data.get(SAVED_NIGHTS_KEY));
+  // A night saved by an older version: editing it drops nothing that was stored.
+  data.set(SAVED_NIGHTS_KEY, JSON.stringify([night(2)]));
+  assert.equal((await s.save(night(2, { scene: 'I am home. It is done.' }))).ok, true);
+  assert.equal((await s.list())![0].wish, 'TEST wish');
+});
+
 test('deleting a night deletes its recording file first; a file that will not delete keeps the night listed', async () => {
   const ok = shelf();
   await ok.s.save(night(1, { voice: 'mine', recording: 'file:///docs/own-nights/n1.m4a', recordingSeconds: 9 }));
