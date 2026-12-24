@@ -421,8 +421,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // p50 when it ran first). Nothing but the crisis card leaves before it has read: every reply passes
   // `cleared`, which waits for the read and turns a high one into the card, whatever was ready.
   let pendingSafety: Promise<CrisisLevel> | null = null;
-  // The pre-filter woke the safety model and no card shows (the read was calm, down or past its cap):
-  // no answer goes out alone, her region's help lines and their buttons go under it.
+  // The pre-filter woke the safety model and no card shows (the read was calm, down or past its cap), or
+  // the answer model marked her 'high' and the reader did not call it the card: no answer goes out alone,
+  // her region's help lines and their buttons go under it.
   let woke = false;
   const underLines = (body: ChatResponse): ChatResponse => woke && !body.helpLines
     ? { ...body, helpLines: true, text: `${body.text}\n\n${helpLinesText(v.lang, region, band)}` } : body;
@@ -677,6 +678,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   route.lane = lane;
   let tag: 'none' | 'low' | 'high' = 'none';
   const done = async (body: Omit<ChatResponse, 'remaining' | 'reminder' | 'limit'>, effects?: () => void): Promise<Response> => {
+    // Only 'high': grief and sadness are tagged 'low', and would carry the lines on every reply.
+    if (tag === 'high') woke = true;
     if (tag !== 'none' && !final) {
       tally(metrics, `risk_tag:${tag}`);
       const c = await confirm();
