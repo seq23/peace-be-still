@@ -6366,6 +6366,31 @@ boardTest('board: with the hold on, on the faith door, to a child and in an olde
   }
 });
 
+boardTest('board: an empty place is built to the size of a filled one, with the + centred, at normal and largest text', async () => {
+  try {
+    for (const fontScale of [undefined, 3.1]) {
+      (globalThis as any).__pbsFontScale = fontScale;
+      const label = fontScale ? 'largest text' : 'normal text';
+      const tree = await boardMount();
+      if (!boardPictures(tree).length) { gallery().uris = chosen(1); await press(tree, en['board.add']); }
+      const [filled] = host(tree, 'Pressable').filter(n => n.findAll(c => (c.type as unknown) === 'ExpoImage' && c.props.testID === 'board-picture').length);
+      const picture = styleOf(boardPictures(tree)[0]!.props.style);
+      assert.equal(emptyPlaces(tree).length, 5, label);
+      for (const place of emptyPlaces(tree)) {
+        // The tile she taps takes only its width, as a filled one does; its shape comes from what is inside it.
+        assert.deepEqual(styleOf(place.props.style), styleOf(filled!.props.style), label);
+        const inside = place.findAll(n => (n.type as unknown) === 'View');
+        assert.equal(inside.length, 1, label);
+        const shape = styleOf(inside[0]!.props.style);
+        for (const key of ['width', 'aspectRatio', 'borderRadius']) assert.equal(shape[key], picture[key], `${label}: ${key}`);
+        assert.deepEqual([shape.alignItems, shape.justifyContent], ['center', 'center'], label);
+        assert.equal(written(inside[0]!), '+', label);
+      }
+      await act(async () => tree.unmount());
+    }
+  } finally { (globalThis as any).__pbsFontScale = undefined; }
+});
+
 boardTest('board: without a plan six pictures are kept, small and left out of backups, and the picked originals are dropped', async () => {
   const tree = await boardMount();
   assert.equal(emptyPlaces(tree).length, 6);

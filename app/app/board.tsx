@@ -125,9 +125,11 @@ function BoardScreen() {
       {photos.map(photo => <Pressable key={photo.file} accessibilityRole="button" accessibilityLabel={say(photo)} onPress={() => { setOpen(photo.file); setAsking(null); setProblem(null); }} style={{ width }}>
         <Picture file={photo.file} />
       </Pressable>)}
-      {Array.from({ length: slots }, (_, i) => <Pressable key={`slot-${i}`} testID="board-slot" accessibilityRole="button" accessibilityLabel={t('board.add')} disabled={adding} onPress={() => void add()}
-        style={{ width, aspectRatio: 0.8, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', borderColor: c.line, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ fontFamily: fonts.body, fontSize: 28, color: c.muted }}>+</Text>
+      {/* An empty place is built like a filled one, so the two are the same size: the width outside, the shape inside. */}
+      {Array.from({ length: slots }, (_, i) => <Pressable key={`slot-${i}`} testID="board-slot" accessibilityRole="button" accessibilityLabel={t('board.add')} disabled={adding} onPress={() => void add()} style={{ width }}>
+        <View style={{ width: '100%', aspectRatio: 0.8, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', borderColor: c.line, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontFamily: fonts.body, fontSize: 28, color: c.muted }}>+</Text>
+        </View>
       </Pressable>)}
     </View>
     {full && canAdd ? <View style={{ gap: 2 }}>
