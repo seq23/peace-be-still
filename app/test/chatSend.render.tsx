@@ -23,6 +23,7 @@ const { SettingsProvider, useSettings } = require('../src/settings');
 const { PurchasesProvider } = require('../src/purchases/provider');
 const Chat = require('../app/(tabs)/chat').default;
 const { FREE_CONSENT_KEY } = require('../src/chat/ChatScreen');
+const { DISCLOSURE_KEY } = require('../src/chat/api');
 
 const replies: Array<ChatResponse | 'offline' | 'never' | 'drops-late' | 500> = [];
 const sent: any[] = [];
@@ -49,7 +50,7 @@ async function mount() {
   await act(async () => { tree = create(<SettingsProvider><Ready /></SettingsProvider>); });
   return tree;
 }
-const fresh = (paid = false) => { store.clear(); storePaid = paid; store.set('peace-be-still-chat-disclosure', 'yes'); if (!paid) store.set(FREE_CONSENT_KEY, 'yes'); };
+const fresh = (paid = false) => { store.clear(); storePaid = paid; store.set(DISCLOSURE_KEY, 'yes'); if (!paid) store.set(FREE_CONSENT_KEY, 'yes'); };
 const reply = (over: Partial<ChatResponse> = {}): ChatResponse => ({ kind: 'answer', ai: true, text: 'A made-up reply.', scripture: [], remaining: 9, limit: 10, reminder: false, ...over });
 const bare = (kind: ChatResponse['kind'], text = ''): ChatResponse => ({ kind, ai: false, text, scripture: [], remaining: null, limit: null, reminder: false });
 const boxOf = (tree: ReactTestRenderer) => tree.root.findByType('TextInput' as any);
