@@ -4,10 +4,10 @@
 // day, and 55x5 moves on only when a set of 55 is complete, however many days that takes.
 import { cut, type BookState, type BookStorage } from './book';
 
-export const WAY_IDS = ['pages', '369', '55x5', 'thanks', 'declaration', 'repeat', 'mirror', 'whisper', 'one', 'scene', 'showing', 'letgo', 'letter'] as const;
+export const WAY_IDS = ['pages', '369', '55x5', 'thanks', 'declaration', 'repeat', 'mirror', 'whisper', 'one', 'scene', 'showing', 'letgo', 'letter', 'rewrite'] as const;
 export type WayId = (typeof WAY_IDS)[number];
 /** The quiet ways: their words are under quiet.* (the others are under wish.*). */
-export const QUIET_WAYS = ['letter'] as const;
+export const QUIET_WAYS = ['letter', 'rewrite'] as const;
 export type QuietWay = (typeof QUIET_WAYS)[number];
 export const isQuiet = (way: string): way is QuietWay => (QUIET_WAYS as readonly string[]).includes(way);
 

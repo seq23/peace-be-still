@@ -12,7 +12,7 @@ import { useWide, useWishT } from '../src/wish/ui';
 import { isQuiet, type WayId } from '../src/wish/ways';
 
 const VERBS = {
-  write: ['pages', '369', '55x5', 'thanks', 'letter'],
+  write: ['pages', '369', '55x5', 'thanks', 'letter', 'rewrite'],
   say: ['declaration', 'repeat', 'mirror', 'whisper'],
   see: ['one'],
   sleep: ['scene'],

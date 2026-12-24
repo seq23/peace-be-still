@@ -897,5 +897,15 @@
   "quiet.letter.delete": "Borrar esta carta",
   "quiet.letter.deleteYes": "Borrarla para siempre",
   "quiet.letter.keep": "Conservarla",
-  "quiet.letter.private": "Las cartas se quedan en este teléfono y fuera de sus copias de seguridad. No se envía ningún aviso: cuando llega el día, te espera aquí y en Hoy. Borra una aquí; si borras la app, se borran todas."
+  "quiet.letter.private": "Las cartas se quedan en este teléfono y fuera de sus copias de seguridad. No se envía ningún aviso: cuando llega el día, te espera aquí y en Hoy. Borra una aquí; si borras la app, se borran todas.",
+  "quiet.rewrite.name": "Reescribir hoy",
+  "quiet.rewrite.hint": "Un momento, como te habría gustado que fuera",
+  "quiet.rewrite.today": "Reescribe un momento de hoy.",
+  "quiet.rewrite.title": "Reescribir hoy",
+  "quiet.rewrite.body": "Elige un momento que se te quedó. Escríbelo de nuevo, como te habría gustado que fuera.",
+  "quiet.rewrite.box": "El momento, escrito de nuevo",
+  "quiet.rewrite.placeholder": "Cuando me dijo eso, yo…",
+  "quiet.rewrite.done": "Así queda",
+  "quiet.rewrite.private": "Se guarda mientras escribes, con tus páginas en este teléfono. Bórralo ahí cuando quieras.",
+  "quiet.rewrite.pages": "Tus páginas"
 }

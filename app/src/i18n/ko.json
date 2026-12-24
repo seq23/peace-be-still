@@ -897,5 +897,15 @@
   "quiet.letter.delete": "이 편지 삭제",
   "quiet.letter.deleteYes": "완전히 삭제",
   "quiet.letter.keep": "그대로 두기",
-  "quiet.letter.private": "편지는 이 휴대폰에만 남고 백업에도 들어가지 않아요. 알림은 보내지 않아요. 열 날이 되면 여기와 오늘 화면에서 기다려요. 하나씩 여기서 지울 수 있고, 앱을 지우면 모두 지워져요."
+  "quiet.letter.private": "편지는 이 휴대폰에만 남고 백업에도 들어가지 않아요. 알림은 보내지 않아요. 열 날이 되면 여기와 오늘 화면에서 기다려요. 하나씩 여기서 지울 수 있고, 앱을 지우면 모두 지워져요.",
+  "quiet.rewrite.name": "오늘 다시 쓰기",
+  "quiet.rewrite.hint": "한 순간을 바랐던 모습으로",
+  "quiet.rewrite.today": "오늘의 한 순간을 다시 써 보세요.",
+  "quiet.rewrite.title": "오늘 다시 쓰기",
+  "quiet.rewrite.body": "마음에 남은 한 순간을 골라, 바랐던 모습으로 다시 써 보세요.",
+  "quiet.rewrite.box": "다시 쓴 순간",
+  "quiet.rewrite.placeholder": "그 말을 들었을 때, 나는…",
+  "quiet.rewrite.done": "이렇게 남길게요",
+  "quiet.rewrite.private": "쓰는 동안 저장되며, 이 휴대폰의 내 글에 남아요. 언제든 거기서 지울 수 있어요.",
+  "quiet.rewrite.pages": "내 글"
 }

@@ -12,7 +12,7 @@ import { BackLink, Body, Card, PillButton, Screen, SwitchRow, TextLink, Title, s
 import { WishGate } from '../../src/wish/gate';
 import { LetGo, OneThing, Showing, Thanks } from '../../src/wish/notice';
 import { isOn } from '../../src/wish/open';
-import { Letter } from '../../src/wish/quiet';
+import { Letter, Rewrite } from '../../src/wish/quiet';
 import { useWishBook, useWishWays, wishWays } from '../../src/wish/phone';
 import { AboveKeyboard, Alert, Grid, HerLine, NeedPerson, Unreadable, useWishT, WritingBox } from '../../src/wish/ui';
 import {
@@ -20,7 +20,7 @@ import {
   todayOf, type Ways,
 } from '../../src/wish/ways';
 
-const SCREENS = ['369', '55x5', 'repeat', 'mirror', 'whisper', 'thanks', 'one', 'showing', 'letgo', 'letter'] as const;
+const SCREENS = ['369', '55x5', 'repeat', 'mirror', 'whisper', 'thanks', 'one', 'showing', 'letgo', 'letter', 'rewrite'] as const;
 type Way = (typeof SCREENS)[number];
 /** The line she is typing is on the phone within this long. */
 const DRAFT_EVERY_MS = 400;
@@ -54,6 +54,8 @@ function WayScreen({ way }: { way: Way }) {
   else if (way === 'showing') body = book ? <Showing book={book} onTyping={setTyping} /> : null;
   // A sealed letter outlives a wish let go, so this never asks for one.
   else if (way === 'letter') body = book ? <Letter book={book} onTyping={setTyping} /> : null;
+  // A moment of today needs no wish either: it is a page like any other.
+  else if (way === 'rewrite') body = <Rewrite onTyping={setTyping} onDone={close} />;
   else if (book && !wish) body = <View style={{ gap: 6 }}>
     <Body muted={false}>{t('wish.ways.needsWish')}</Body>
     {/* The question is never put to her in the small hours. */}

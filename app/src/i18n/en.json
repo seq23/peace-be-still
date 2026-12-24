@@ -897,5 +897,15 @@
   "quiet.letter.delete": "Delete this letter",
   "quiet.letter.deleteYes": "Delete it for good",
   "quiet.letter.keep": "Keep it",
-  "quiet.letter.private": "Letters stay on this phone and out of its backups. No reminder is sent: a ready one waits here and on Today. Delete one here; deleting the app deletes them all."
+  "quiet.letter.private": "Letters stay on this phone and out of its backups. No reminder is sent: a ready one waits here and on Today. Delete one here; deleting the app deletes them all.",
+  "quiet.rewrite.name": "Rewrite today",
+  "quiet.rewrite.hint": "One moment, the way you wish it had gone",
+  "quiet.rewrite.today": "Rewrite one moment from today.",
+  "quiet.rewrite.title": "Rewrite today",
+  "quiet.rewrite.body": "Pick one moment that stayed with you. Write it again, the way you wish it had gone.",
+  "quiet.rewrite.box": "The moment, written again",
+  "quiet.rewrite.placeholder": "When she said that, I…",
+  "quiet.rewrite.done": "That's how it goes",
+  "quiet.rewrite.private": "It saves as you write, with your pages on this phone. Delete it there whenever you like.",
+  "quiet.rewrite.pages": "Your pages"
 }

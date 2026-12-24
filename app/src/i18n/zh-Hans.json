@@ -897,5 +897,15 @@
   "quiet.letter.delete": "删除这封信",
   "quiet.letter.deleteYes": "永久删除",
   "quiet.letter.keep": "保留",
-  "quiet.letter.private": "信只留在这部手机里，也不进手机备份。不会发提醒：到了日子，它会在这里和“今天”页面等你。可以在这里逐封删除；删除应用，信也会一起删掉。"
+  "quiet.letter.private": "信只留在这部手机里，也不进手机备份。不会发提醒：到了日子，它会在这里和“今天”页面等你。可以在这里逐封删除；删除应用，信也会一起删掉。",
+  "quiet.rewrite.name": "改写今天",
+  "quiet.rewrite.hint": "把一个瞬间写成你希望的样子",
+  "quiet.rewrite.today": "改写今天的一个瞬间。",
+  "quiet.rewrite.title": "改写今天",
+  "quiet.rewrite.body": "挑一个让你放不下的瞬间，把它重写成你希望的样子。",
+  "quiet.rewrite.box": "重新写下的瞬间",
+  "quiet.rewrite.placeholder": "当她那样说的时候，我……",
+  "quiet.rewrite.done": "就这样吧",
+  "quiet.rewrite.private": "边写边保存，和你的手记一起留在这部手机上。想删时到那里删掉就好。",
+  "quiet.rewrite.pages": "你的手记"
 }

@@ -1,5 +1,6 @@
 // The quiet ways. Each says what it is for, keeps what it keeps on this phone, and says how to erase it.
 // No model reads anything here, and nothing here sends anything anywhere.
+import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { clock } from '../clock';
@@ -86,6 +87,42 @@ export function Letter({ book, onTyping }: { book: Book; onTyping: Typing }) {
 
     <Body size={13}>{t('quiet.letter.private')}</Body>
   </View>;
+}
+
+/** One moment of today, written the way she wishes it had gone. It is kept with her pages, and deleted there. */
+export function Rewrite({ onTyping, onDone }: { onTyping: Typing; onDone: () => void }) {
+  const t = useWishT();
+  const router = useRouter();
+  const [id] = useState(() => newId());
+  const [text, setText] = useState('');
+  const box = useAutosave(words => wishBook.savePage({ id, prompt: 0, text: words }));
+  const [warned, setWarned] = useState(false);
+
+  async function done() {
+    // A failed save keeps her here with the words; a second tap is her choice to leave.
+    if (await box.flush() || warned) onDone();
+    else setWarned(true);
+  }
+
+  return <View style={{ gap: 14 }}>
+    <WritingBox height={200} accessibilityLabel={t('quiet.rewrite.box')} placeholder={t('quiet.rewrite.placeholder')} maxLength={PAGE_MAX}
+      value={text} onChangeText={words => { setText(words); box.change(words); }} onFocus={() => onTyping(true)}
+      onBlur={() => { onTyping(false); void box.flush(); }} />
+    <Saved box={box} text={text} />
+    <PillButton disabled={!text.trim()} onPress={() => void done()}>{t('quiet.rewrite.done')}</PillButton>
+    <Body size={13}>{t('quiet.rewrite.private')}</Body>
+    <TextLink onPress={() => router.push('/pages')}>{`${t('quiet.rewrite.pages')}  ›`}</TextLink>
+  </View>;
+}
+
+/** What became of her words: kept, or said plainly that they were not. */
+function Saved({ box, text }: { box: ReturnType<typeof useAutosave>; text: string }) {
+  const t = useWishT();
+  if (box.notSaved) return <View style={{ gap: 4 }}>
+    <Alert>{t('wish.notSaved')}</Alert>
+    <TextLink onPress={() => void box.flush()}>{t('reader.retry')}</TextLink>
+  </View>;
+  return text.trim() && box.saved === text ? <Label>{t('wish.pages.saved')}</Label> : null;
 }
 
 function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
