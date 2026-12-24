@@ -834,6 +834,34 @@ test('status bar icons are dark on a cream screen and light on a dark or night o
   }
 });
 
+test('settings has help, privacy, terms and the version; a child gets no page that shows prices', async () => {
+  (globalThis as any).__pbsExpoConfig = { version: '9.8.7' };
+  const opened: string[] = [];
+  const openURL = (globalThis as any).__pbsOpenURL;
+  (globalThis as any).__pbsOpenURL = (url: string) => { opened.push(url); };
+  try {
+    for (const [language, words, help, privacy, terms] of [
+      ['en', en, '/support', '/privacy', '/terms'],
+      ['es', es, '/es/soporte', '/es/privacidad', '/es/terminos'],
+      ['ko', ko, '/support', '/privacy', '/terms'],
+    ] as const) {
+      opened.length = 0;
+      const tree = await mount('settings', { ...base, language, journey: 'psalm-nights' });
+      for (const label of [words['settings.help'], words['paid.privacy'], words['paid.terms']]) await press(tree, label);
+      assert.deepEqual(opened, [help, privacy, terms].map(path => 'https://peacebestillapp.com' + path), language);
+      assert.ok(texts(tree).includes(words['settings.version'].replace('%{version}', '9.8.7')), language);
+    }
+    const child = await mount('settings', { ...base, age: 'child', journey: 'psalm-nights' });
+    const rows = host(child, 'Pressable').map(n => n.props['aria-label']);
+    assert.ok(rows.includes(en['paid.privacy']));
+    assert.ok(!rows.includes(en['settings.help']));
+    assert.ok(!rows.includes(en['paid.terms']));
+  } finally {
+    delete (globalThis as any).__pbsExpoConfig;
+    (globalThis as any).__pbsOpenURL = openURL;
+  }
+});
+
 // Every screen a God's Word person can reach, for a language and an age band.
 async function faithWalk(language: 'en' | 'es', age: 'child' | 'teen' | 'adult') {
   const person = { ...base, age, language, voice: age === 'teen' ? 'teen' : 'plain', journey: 'psalm-nights' };

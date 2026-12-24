@@ -9,6 +9,7 @@ import { usePurchases } from '../../src/purchases/provider';
 import { plansFrom, type Plan } from '../../src/purchases/revenuecat';
 import { APPLE_SUBSCRIPTIONS, PLAY_SUBSCRIPTIONS } from '../../src/purchases/subscriptions';
 import type { Key } from '../../src/i18n';
+import { siteLinks } from '../../src/links';
 import { useSettings, useT } from '../../src/settings';
 import { fonts } from '../../src/theme/tokens';
 import { Body, Card, NAME_SCALE, PillButton, Screen, TextLink, Title, styles, usePalette } from '../../src/ui';
@@ -93,8 +94,7 @@ export default function PaidScreen() {
     setLinkFailed(false);
     void Linking.openURL(url).catch(() => setLinkFailed(true));
   };
-  const site = 'https://peacebestillapp.com';
-  const spanish = t.locale === 'es';
+  const links = siteLinks(t.locale);
   const shop = Platform.OS === 'android' ? playCopy : appleCopy;
   const message = status === 'pending' && settings.age === 'teen' ? 'paid.askToBuy' : statusCopy[status](shop);
 
@@ -180,8 +180,8 @@ export default function PaidScreen() {
       </Card>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 20 }}>
         <TextLink disabled={!store || busy} onPress={() => { void restore(); }}>{t('paid.restore')}</TextLink>
-        <TextLink onPress={() => open(site + (spanish ? '/es/terminos' : '/terms'))}>{t('paid.terms')}</TextLink>
-        <TextLink onPress={() => open(site + (spanish ? '/es/privacidad' : '/privacy'))}>{t('paid.privacy')}</TextLink>
+        <TextLink onPress={() => open(links.terms)}>{t('paid.terms')}</TextLink>
+        <TextLink onPress={() => open(links.privacy)}>{t('paid.privacy')}</TextLink>
       </View>
       {linkFailed ? <Body size={14}>{t('paid.linkFailed')}</Body> : null}
       {/* Google Play's reviewer only: App Review buys in the sandbox, and Apple forbids an own unlock (3.1.1). */}
