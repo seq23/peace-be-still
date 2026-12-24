@@ -51,7 +51,13 @@ function elements() {
     if (frame && frame.width > 0 && frame.height > 0) found.push({ words, x: Math.round(frame.x + frame.width / 2), y: Math.round(frame.y + frame.height / 2), width: frame.width, height: frame.height });
     (node.children ?? []).forEach(walk);
   };
-  const tree = quietly(() => JSON.parse(axe('describe-ui')));
+  // describe-ui now and then answers "No translation object" for a moment (run 51641731278): ask again, and only
+  // after half a minute of that is the screen unreadable.
+  let tree = '';
+  for (let tries = 1; !tree && tries <= 15; tries++) {
+    if (tries > 1) run('sleep', ['2']);
+    tree = quietly(() => JSON.parse(axe('describe-ui')));
+  }
   [tree].flat().filter(Boolean).forEach(walk);
   // Icons on the other home screen pages are listed too: keep only what is on the glass.
   const glass = found[0];
