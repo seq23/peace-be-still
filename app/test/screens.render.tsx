@@ -5241,7 +5241,7 @@ const quietDay = () => Object.values(JSON.parse(phoneFiles().get(WAYS_FILE) ?? '
 const say = (key: string, fill: Record<string, string>) => Object.entries(fill).reduce((words, [name, value]) => words.replace(`{${name}}`, value), (en as Record<string, string>)[key]);
 
 wishTest('wheel: a numbered list that never passes twelve lines, kept on the phone as one of her pages', async () => {
-  await freshWish(seedWish()); setHour(12);
+  await phoneWithWish(); setHour(12);
   const way = await wayMount('wheel');
   assert.equal(host(way, 'TextInput').length, 1);
   for (let i = 0; i < 12; i++) await act(async () => host(way, 'TextInput')[i].props.onChangeText(`TEST line ${i + 1}`));
@@ -5255,7 +5255,7 @@ wishTest('wheel: a numbered list that never passes twelve lines, kept on the pho
 });
 
 wishTest('quiet minute: the count follows the clock, Stop marks nothing, and the full minute marks today', async () => {
-  await freshWish(seedWish()); setHour(12);
+  await phoneWithWish(); setHour(12);
   const start = clock.now().getTime();
   let gone = 0;
   clock.now = () => new Date(start + gone);
@@ -5280,7 +5280,7 @@ wishTest('quiet minute: the count follows the clock, Stop marks nothing, and the
 });
 
 wishTest('two cups: one step at a time, and today is marked only when she says she drank it', async () => {
-  await freshWish(seedWish()); setHour(12);
+  await phoneWithWish(); setHour(12);
   const way = await wayMount('cups');
   for (const [step, next] of [[1, 'quiet.cups.next'], [2, 'quiet.cups.next'], [3, 'quiet.cups.next']] as const) {
     assert.ok(strings(way).includes(say('quiet.cups.count', { n: String(step), total: '4' })), strings(way));
@@ -5296,7 +5296,7 @@ wishTest('two cups: one step at a time, and today is marked only when she says s
 });
 
 wishTest('pillow: her line alone on a black screen, gone on a press; a day that could not be saved is said', async () => {
-  await freshWish(seedWish()); setHour(12);
+  await phoneWithWish(); setHour(12);
   const way = await wayMount('pillow');
   assert.equal(host(way, 'Modal').length, 0);
   await press(way, en['quiet.pillow.dim']);
