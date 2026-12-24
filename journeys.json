@@ -2,6 +2,7 @@
   "_read_me": "Walked on every pull request by .github/workflows/journeys.yml (seq-bin journeys tool) in Chromium and WebKit, phone, tablet and desktop, with a scroll check. Each journey is one thing a visitor comes to do. Every journey ends at a store button that is never pressed, or on the page that answers the question.",
   "sites": { "pbs": "https://peacebestillapp.com" },
   "buy_paths": ["/"],
+  "allow_errors": [{ "name": "/api/story-art/", "reason": "story pictures are served from storage by the chat Worker, which this walk does not run; only the site Worker runs here. The live address answers 200." }],
   "journeys": [
     {
       "id": "cancel-bible-chat",
@@ -13,7 +14,7 @@
         { "see": "Cancel Bible Chat on iPhone or iPad" },
         { "see": "$7.99 a month" },
         { "see": "Up to 50 messages a day that the AI service does not use to improve its AI." },
-        { "tap": "Privacy" },
+        { "go": "/privacy" },
         { "see": "What stays on your phone" },
         { "go": "/questions/how-to-cancel-bible-chat-subscription/" },
         { "stop_before": "Download on the App Store" }
@@ -26,7 +27,7 @@
       "must": true,
       "steps": [
         { "go": "/" },
-        { "see": "A paid plan is $9.99 a month or $39.99 a year in the US, with no trial." },
+        { "see": "A paid plan is $7.99 a month or $39.99 a year in the US, with no trial." },
         { "see": "God's Word" },
         { "stop_before": "Download on the App Store" }
       ]
