@@ -5,7 +5,7 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { dayKey, journeyById } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
-import { Body, Card, Chevron, Label, Screen, TextLink, hangulWords, styles, usePalette } from '../../src/ui';
+import { Body, Card, Chevron, Label, NAME_SCALE, Screen, TextLink, hangulWords, styles, useBigText, usePalette } from '../../src/ui';
 import { fonts } from '../../src/theme/tokens';
 import { useCanUse } from '../../src/purchases/provider';
 import { daily, pages, useDeclaration, useStories, type DailyPage } from '../../src/screens/daily/Daily';
@@ -47,14 +47,16 @@ export default function Today() {
   const smallHours = useSmallHours(settings.journey === 'saebyeok' ? reminder.time : undefined);
   const { published, loading } = useAudioList(smallHours && faith);
   const [held, hold] = useHushHold(smallHours && faith && loading);
+  const bigText = useBigText();
   const playable = (track: Track) => isPreviewSample(track) || published?.get(track.file) === track.sha256;
   const hush = smallHours ? backToSleepTrack(listenTracks(), contentLanguage(t.locale), settings.door, clock.now(), playable) : null;
 
   const item = (label: string, text: string, extra?: React.ReactNode, done = false) => (
     <Card>
-      <View style={[styles.row, { alignItems: 'flex-start' }]}>
+      {/* At big text the circle sits above the words: beside them a long word broke in two. */}
+      <View testID="today-item" style={[styles.row, { alignItems: 'flex-start' }, bigText && styles.stack]}>
         <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: done ? c.accent : c.line, backgroundColor: done ? c.accent : undefined, marginTop: 2 }} />
-        <View style={[styles.grow, { gap: 6 }]}>
+        <View style={[bigText ? { alignSelf: 'stretch' } : styles.grow, { gap: 6 }]}>
           <Label>{label}</Label>
           <Text lineBreakStrategyIOS={hangulWords(text).lineBreakStrategyIOS} style={[{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }, hangulWords(text).style]}>{text}</Text>
           {extra}
@@ -62,6 +64,8 @@ export default function Today() {
       </View>
     </Card>
   );
+
+  const openNights = <TextLink onPress={() => router.navigate('/nights')}>{`${t('today.open')}  ›`}</TextLink>;
 
   if (hush && !held) return <BackToSleep track={hush} showAll={hold} />;
 
@@ -87,10 +91,11 @@ export default function Today() {
         <View style={styles.row}>
           <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: c.line }} />
           <View style={styles.grow}>
-            <Text style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{t('today.tonight', { name: t(nights.name) })}</Text>
+            <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{t('today.tonight', { name: t(nights.name) })}</Text>
             <Body size={14}>{t(faith ? 'today.tonight.faith' : 'today.tonight.mindset')}</Body>
+            {bigText && openNights}
           </View>
-          <TextLink onPress={() => router.navigate('/nights')}>{`${t('today.open')}  ›`}</TextLink>
+          {!bigText && openNights}
         </View>
       </Card>
       {/* The paid card sits under today's own items, never above them, and waits while the reminder asks (one pill a screen). */}
@@ -113,17 +118,18 @@ function JourneyRow() {
   const c = usePalette();
   const router = useRouter();
   const journey = settings.journey ? journeyById(settings.journey) : undefined;
+  const bigText = useBigText();
   if (!journey) return null;
   return (
-    <View testID="journey-row" style={[styles.row, { alignItems: 'center', marginTop: -6 }]}>
-      <View style={[styles.grow, { gap: 2 }]}>
+    <View testID="journey-row" style={[styles.row, { alignItems: 'center', marginTop: -6 }, bigText && [styles.stack, { gap: 2 }]]}>
+      <View style={[!bigText && styles.grow, { gap: 2 }]}>
         <Label>{t('today.journey.label')}</Label>
-        <Text style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{t(journey.name)}</Text>
+        <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{t(journey.name)}</Text>
         {journey.subtitle && <Body size={14}>{t(journey.subtitle)}</Body>}
       </View>
       <Pressable testID="journey-change" accessibilityRole="link" accessibilityLabel={t('today.journey.changeA11y')} hitSlop={10}
         onPress={() => router.push({ pathname: '/journeys', params: { change: '1', door: settings.door ?? 'faith' } })}
-        style={{ minHeight: 44, justifyContent: 'center', paddingLeft: 12 }}>
+        style={{ minHeight: 44, justifyContent: 'center', paddingLeft: bigText ? 0 : 12 }}>
         <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: c.accent }}>{`${t('today.journey.change')}  ›`}</Text>
       </Pressable>
     </View>

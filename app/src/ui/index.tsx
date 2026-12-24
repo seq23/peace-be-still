@@ -1,6 +1,6 @@
 // The few building blocks every screen uses, so type, colour and spacing are decided once.
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { colors, dawn, fonts, MARK, night, type Palette } from '../theme/tokens';
@@ -33,7 +33,7 @@ export function Screen({ children, footer, edges = ['top', 'bottom'], scrollRef,
 /** Every small label: Spline Sans Mono 12, uppercase, letter-spaced. */
 export function Label({ children, style }: { children: React.ReactNode; style?: StyleProp<TextStyle> }) {
   const c = usePalette();
-  return <Text style={[styles.label, { color: c.muted }, style, noTracking(children)]}>{children}</Text>;
+  return <Text maxFontSizeMultiplier={NAME_SCALE} style={[styles.label, { color: c.muted }, style, noTracking(children)]}>{children}</Text>;
 }
 
 /** No letter-spacing on Korean or Chinese text (a label's tracking spreads "새벽 말씀" into single letters). */
@@ -53,10 +53,17 @@ export function hangulWords(children: React.ReactNode): { lineBreakStrategyIOS?:
     ? { lineBreakStrategyIOS: 'hangul-word', style: { wordBreak: 'keep-all' } as TextStyle } : {};
 }
 
+// Her text size on an iPhone goes up to 3.5 times. Past about 1.35, words beside a link or a picture get too narrow
+// a column and break, so those rows stack (useBigText). Names, titles and the pill also stop growing at a size where
+// their longest word still fits the narrowest phone; body text and Scripture keep growing with her setting.
+export const NAME_SCALE = 2;
+const TITLE_SCALE = 1.7; // Apple's own large title grows about this far.
+export function useBigText(): boolean { return useWindowDimensions().fontScale > 1.35; }
+
 export function Title({ children }: { children: React.ReactNode }) {
   const c = usePalette();
   const words = hangulWords(children);
-  return <Text accessibilityRole="header" lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[styles.title, { color: c.ink }, words.style]}>{children}</Text>;
+  return <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[styles.title, { color: c.ink }, words.style]}>{children}</Text>;
 }
 
 export function Body({ children, muted = true, size = 16, style }: { children: React.ReactNode; muted?: boolean; size?: number; style?: StyleProp<TextStyle> }) {
@@ -105,7 +112,7 @@ export function PillButton({ children, onPress, disabled = false }: { children: 
   return (
     // Its name is the words alone: the › is drawn, never read ("Write my moment", not "Write my moment, right angle quote").
     <Pressable accessibilityRole="button" accessibilityLabel={children} disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} style={({ pressed }) => [styles.pill, { backgroundColor: c.accent }, disabled && { opacity: 0.45 }, pressed && !disabled && { opacity: 0.85 }]}>
-      <Text style={[styles.pillText, { color: c.on }]}>{disabled ? children : `${children}  ›`}</Text>
+      <Text maxFontSizeMultiplier={NAME_SCALE} style={[styles.pillText, { color: c.on }]}>{disabled ? children : `${children}  ›`}</Text>
     </Pressable>
   );
 }
@@ -175,11 +182,12 @@ export const styles = StyleSheet.create({
   label: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase' },
   title: { fontFamily: fonts.serif, fontSize: 30, lineHeight: 36 },
   card: { borderRadius: 18, padding: 16, gap: 8 },
-  pill: { minHeight: 52, borderRadius: 999, paddingHorizontal: 22, alignItems: 'center', justifyContent: 'center' },
-  pillText: { fontFamily: fonts.strong, fontSize: 16 },
+  pill: { minHeight: 52, borderRadius: 999, paddingHorizontal: 22, paddingVertical: 10, alignItems: 'center', justifyContent: 'center' },
+  pillText: { fontFamily: fonts.strong, fontSize: 16, textAlign: 'center' },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   grow: { flex: 1, minWidth: 0, gap: 3 },
+  stack: { flexDirection: 'column', alignItems: 'flex-start' },
   t2: { fontFamily: fonts.serif, fontSize: 21, lineHeight: 27 },
   t3: { fontFamily: fonts.serif, fontSize: 17, lineHeight: 23 },
 });

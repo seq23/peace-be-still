@@ -621,6 +621,38 @@ test('Today has the date, the week and the three items for the door, with no wel
   assert.doesNotMatch(mindset, /Psalm|Bible/);
 });
 
+test('at the largest text size the journey rows put links and pictures on their own line, and names stop growing', async () => {
+  const flat = (style: unknown) => Object.assign({}, ...[style].flat(5).filter(Boolean)) as Record<string, unknown>;
+  const settings = { ...base, door: 'mindset', journey: 'imagination-nights' };
+  const named = (tree: ReactTestRenderer, words: string) => host(tree, 'Text').filter(n => n.children.join('') === words);
+  try {
+    for (const [fontScale, direction, stacked] of [[1, 'row', false], [3.571, 'column', true]] as const) {
+      (globalThis as any).__pbsFontScale = fontScale;
+      const today = await mount('today', settings);
+      const row = host(today, 'View').find(n => n.props.testID === 'journey-row')!;
+      assert.equal(flat(row.props.style).flexDirection, direction, `journey row at ${fontScale}`);
+      const [tonight] = named(today, 'Tonight: Imagination Nights');
+      assert.equal(textOf(tonight.parent!).includes('Open  ›'), stacked, `Open link under the words at ${fontScale}`);
+      assert.equal(named(today, 'Open  ›').length, 1);
+      for (const name of [tonight, ...named(today, 'Imagination Nights')]) assert.equal(name.props.maxFontSizeMultiplier, 2);
+      const items = host(today, 'View').filter(n => n.props.testID === 'today-item');
+      assert.ok(items.length > 0);
+      for (const item of items) assert.equal(flat(item.props.style).flexDirection, direction, `a Today card at ${fontScale}`);
+      assert.equal(named(today, en['today.declaration.label'])[0]!.props.maxFontSizeMultiplier, 2, 'small labels stop growing');
+      const picker = await mount('journeys', settings, { door: 'mindset', change: '1' });
+      const [name] = named(picker, 'Imagination Nights');
+      assert.equal(name.props.maxFontSizeMultiplier, 2);
+      assert.equal(flat(name.parent!.parent!.parent!.props.style).flexDirection ?? flat(name.parent!.parent!.props.style).flexDirection, direction, `picker card at ${fontScale}`);
+      const title = host(picker, 'Text').find(n => n.props.accessibilityRole === 'header')!;
+      assert.equal(title.props.maxFontSizeMultiplier, 1.7);
+      const [pill] = named(picker, 'Start Imagination Nights  ›');
+      assert.equal(pill.props.maxFontSizeMultiplier, 2);
+    }
+  } finally {
+    (globalThis as any).__pbsFontScale = undefined;
+  }
+});
+
 test('the week count is the days she opened the app this week, with those dots filled', async () => {
   const day = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const now = new Date();
@@ -5045,7 +5077,8 @@ wishTest('ways: 55x5 and the mirror count, and nothing on a way screen is clippe
     }
     const fixed = ['Text', 'TextInput', 'Pressable'].flatMap(type => host(tree, type)).filter(n => {
       const style = Object.assign({}, ...[typeof n.props.style === 'function' ? n.props.style({ pressed: false }) : n.props.style].flat(5).filter(Boolean));
-      return style.height !== undefined || style.maxHeight !== undefined || n.props.allowFontScaling === false || n.props.maxFontSizeMultiplier !== undefined;
+      // Names, titles and labels stop growing at 1.7 times or more (they wrap, never clip); nothing may stop sooner.
+      return style.height !== undefined || style.maxHeight !== undefined || n.props.allowFontScaling === false || n.props.maxFontSizeMultiplier < 1.7;
     }).map(n => n.props.accessibilityLabel ?? n.children.join(''));
     assert.deepEqual(fixed, [], way);
     // At rest her wish wraps in full, however large her text is.
