@@ -1066,6 +1066,13 @@ test('Korean and Chinese screens never show English silently: English audio and 
     const card = texts(await mount('dailyPage', { ...base, language, journey: 'psalm-nights' }, { page: 'declaration' }));
     assert.equal(card.filter(text => text === prayer).length, 1, `${language}: the prayer is shown ${card.filter(text => text === prayer).length} times`);
     assert.ok(card.length > 4, `${language}: declaration card read`);
+    if (language === 'en' || language === 'es') continue;
+    // And it is called a prayer, on the page and on Today, never a declaration.
+    const own = (language === 'ko' ? ko : files[language]) as Record<string, string>;
+    assert.ok(card.includes(own['daily.title.prayer']) && !card.includes(own['daily.title.declaration']), `${language}: page title`);
+    const today = texts(await mount('today', { ...base, language, journey: 'psalm-nights' })).join(' | ');
+    assert.ok(today.includes(own['daily.title.prayer']) && today.includes(own['daily.openPrayer']), `${language}: Today card`);
+    assert.ok(!today.includes(own['today.declaration.label']) && !today.includes(own['daily.openDeclaration']), `${language}: Today card`);
   }
   // Psalm Nights on a Korean phone: the shelf holds the English Psalms, and a row opens the player.
   const korean = await mount('nights', { ...base, language: 'ko', journey: 'psalm-nights' });
@@ -1076,6 +1083,11 @@ test('Korean and Chinese screens never show English silently: English audio and 
   const word = await asPaid(() => mount('dailyPage', { ...base, language: 'ko', journey: 'psalm-nights' }, { page: 'declaration' }));
   try {
     await press(word, ko['declaration.topic.workMoney']);
+    assert.ok(strings(word).includes(ko['daily.prayerTopicsHint']) && !strings(word).includes(ko['declaration.topicsHint']), 'the topics pick the verse');
+    // The share card is signed as a prayer too.
+    await press(word, ko['share.title']);
+    const signed = host(word, 'SvgText').map(node => node.children.join(''));
+    assert.ok(signed.some(words => words.includes(ko['daily.title.prayer'])) && !signed.some(words => words.includes(ko['daily.title.declaration'])), signed.join(' | '));
     const inTopic = byTopic('ko', 'work-money');
     assert.ok(inTopic.length > 0);
     for (const item of inTopic) assert.ok(!strings(word).includes(item.text), item.id);
@@ -1295,6 +1307,12 @@ for (const locale of ['en', 'es'] as const) {
     const yesterday = pastStories(shelfNow, now)[0].story;
     const deepLink = await renderDaily('story', now, person, yesterday.id);
     assert.ok(strings(deepLink).includes(story.title) && !strings(deepLink).includes(yesterday.title));
+  });
+
+  test(`Daily ${locale}: a written declaration is never renamed a prayer`, async () => {
+    const today = await mount('today', person);
+    assert.ok(strings(today).includes(copy['today.declaration.label']) && strings(today).includes(copy['daily.openDeclaration']));
+    assert.ok(!strings(today).includes(copy['daily.title.prayer']));
   });
 
   test(`Daily ${locale}: the free declaration is the day's line with its stored verse; topics and longer plans lead to the paid lane`, async () => {

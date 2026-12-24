@@ -105,6 +105,8 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
   const stories = useStories(now);
   const word = useDeclaration(now);
   const line = word.key ? t(word.key) : word.text!;
+  // A Korean or Chinese card's line is a prayer, so it is never named a declaration.
+  const prayer = word.key === 'daily.prayer';
   const [note, edit] = useState<string>();
   const [share, setShare] = useState(false);
   const [selectedPlan, setPlan] = useState<string | undefined>(page === 'plans' ? id : undefined);
@@ -134,7 +136,7 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
 
   return <Screen>
     <TextLink onPress={back}>{t('common.back')}</TextLink>
-    <Title>{page === 'story' && story ? story.title : page === 'plans' && plan ? t(plan.title) : page === 'declaration' && word.dawn ? t('dawn.title') : t(pages[page].title)}</Title>
+    <Title>{page === 'story' && story ? story.title : page === 'plans' && plan ? t(plan.title) : page === 'declaration' && word.dawn ? t('dawn.title') : page === 'declaration' && prayer ? t('daily.title.prayer') : t(pages[page].title)}</Title>
     {(page === 'story' || page === 'stories') && isCjk(t.locale) && <Body>{t('content.storyInEnglish')}</Body>}
     {state.failed && <Body>{t('reader.storageError')}</Body>}
     {state.failed && !state.ready && <TextLink onPress={() => void state.retry()}>{t('reader.retry')}</TextLink>}
@@ -144,15 +146,15 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
       {word.passage && <>
         <DeclarationVerse passage={word.passage} />
         {/* A Korean or Chinese card's line already is the prayer: it is said once, never twice. */}
-        {faith && word.key !== 'daily.prayer' && <Body>{t('daily.prayer')}</Body>}
+        {faith && !prayer && <Body>{t('daily.prayer')}</Body>}
       </>}
       {state.value.declarations.includes(today) ? <Label>{t('daily.done')}</Label> : state.ready && <PillButton onPress={said}>{t('daily.said')}</PillButton>}
       {canUse('shareCards') && !share && <TextLink onPress={() => setShare(true)}>{t('share.title')}</TextLink>}
     </Card>}
-    {page === 'declaration' && share && <ShareCard text={line} credit={t('daily.title.declaration')} close={() => setShare(false)} />}
+    {page === 'declaration' && share && <ShareCard text={line} credit={t(prayer ? 'daily.title.prayer' : 'daily.title.declaration')} close={() => setShare(false)} />}
     {page === 'declaration' && !word.dawn && (canUse('declarationTopics') ? <View style={{ gap: 10 }}>
       <Label>{t('declaration.topics')}</Label>
-      <Body size={14}>{t('declaration.topicsHint')}</Body>
+      <Body size={14}>{t(prayer ? 'daily.prayerTopicsHint' : 'declaration.topicsHint')}</Body>
       <View role="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         {[undefined, ...topicList].map(id => <Card key={id ?? 'any'} role="radio" selected={word.topic === id}
           label={t(id ? topicNames[id] : 'declaration.anyTopic')}

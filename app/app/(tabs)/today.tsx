@@ -38,6 +38,7 @@ export default function Today() {
   const record = daily.useRecord();
   const { today: story } = useStories(now);
   const word = useDeclaration(now);
+  const prayer = word.key === 'daily.prayer';
   const open = (page: DailyPage) => router.push({ pathname: '/today/[page]', params: { page } });
   const faith = settings.door !== 'mindset';
   const nights = faith ? journeyById('psalm-nights')! : journeyById('imagination-nights')!;
@@ -75,9 +76,9 @@ export default function Today() {
       <JourneyRow />
       {canUse('streak') && <WeekStrip />}
       <ReminderOffer />
-      {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t('today.declaration.label'), word.key ? t(word.key) : word.text!, <>
+      {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t(prayer ? 'daily.title.prayer' : 'today.declaration.label'), word.key ? t(word.key) : word.text!, <>
         {word.passage && <DeclarationVerse passage={word.passage} />}
-        <TextLink onPress={() => open('declaration')}>{t(word.dawn ? 'dawn.open' : 'daily.openDeclaration')}</TextLink>
+        <TextLink onPress={() => open('declaration')}>{t(word.dawn ? 'dawn.open' : prayer ? 'daily.openPrayer' : 'daily.openDeclaration')}</TextLink>
       </>, record.value.declarations.includes(dayKey(now)))}
       {faith && canUse(pages.story.feature) && story && item(t('today.story.label'), story.title, <>
         {isCjk(t.locale) && <Body size={14}>{t('content.storyInEnglish')}</Body>}
