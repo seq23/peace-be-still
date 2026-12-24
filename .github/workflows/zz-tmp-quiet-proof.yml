@@ -1,0 +1,77 @@
+name: tmp quiet ways proof
+# One-off: the quiet ways' checks, each guard undone and its test seen red, and a letter walked on a moved clock. Never merged.
+on:
+  push:
+    branches: ['tmp/quiet-proof*']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+        working-directory: app
+      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: node ../scripts/leave-out-locked.mjs
+        working-directory: app
+      - run: npm run typecheck && npm test
+        working-directory: app
+  mutant:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        label:
+          - 'letter opens before its day'
+          - 'letter opens twice'
+          - 'deleting a letter keeps its words'
+          - 'letters stop holding the screens open'
+          - 'a quiet day is not kept'
+          - 'a quiet day is written for a let-go wish'
+          - 'the wheel passes twelve lines'
+          - 'Stop marks the minute'
+          - 'cups marked before she drinks'
+          - 'pillow hides a failed save'
+          - 'a sealed letter draws its words'
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+        working-directory: app
+      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: node ../scripts/leave-out-locked.mjs
+        working-directory: app
+      - run: python3 proof/mutate.py "$LABEL"
+        env:
+          LABEL: ${{ matrix.label }}
+  letter-walk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+        working-directory: app
+      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: node ../scripts/leave-out-locked.mjs
+        working-directory: app
+      - run: npm run -s preview:web -- --output-dir ../proof/web
+        working-directory: app
+        env:
+          EXPO_PUBLIC_PBS_PREVIEW: '1'
+          EXPO_NO_TELEMETRY: '1'
+      - run: npm i --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1 && "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - run: PW="$RUNNER_TEMP/pw/node_modules/playwright" node proof/shots.cjs letter
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: letter-on-a-moved-clock, path: proof/pictures }
