@@ -89,23 +89,20 @@ async function press(hit) {
   await sleep(2500);
 }
 
-// Hold an empty part of the home screen until the icons jiggle, then Edit, Add Widget. iOS leaves this mode on its
-// own after a while, so Edit is tapped from the same look that found it, and the accessibility tree is not asked in
-// between (one slow look on a runner outlasted it: run 51631604969).
+// Hold an empty part of the home screen until the icons jiggle, then Edit, Add Widget. Edit is tapped at its own
+// place (top left) straight after the hold, with no look in between: the text reader misses the pale word on the
+// light wallpaper, and iOS leaves this mode on its own while it reads (run 51648297885). Outside this mode a tap
+// there lands on the clock and does nothing.
 async function openWidgetGallery() {
   read(); // The first text recognition loads slowly; take that hit before the icons jiggle.
   const x = String(Math.round(glassSize.width / 2));
   const y = String(Math.round(glassSize.height * 0.68));
-  let edit;
+  const edit = { x: Math.round(glassSize.width * 0.175), y: Math.round(glassSize.height * 0.037) };
   for (let tries = 1; tries <= 5; tries++) {
     home();
     await sleep(2000);
     axe('touch', '-x', x, '-y', y, '--down', '--up', '--delay', String(2 + Math.min(tries, 4) / 2));
-    await sleep(2000);
-    picture(`ios-step-edit-${tries}`);
-    // Edit stays where it is: once seen, a later try taps it at once.
-    edit ??= read().find(element => says(element, /^Edit$/));
-    if (!edit) continue;
+    await sleep(500);
     await press(edit);
     picture(`ios-step-edit-menu-${tries}`);
     const menu = read();
