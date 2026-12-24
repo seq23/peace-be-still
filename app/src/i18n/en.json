@@ -1032,6 +1032,6 @@
   },
   "board.notSaved": "That did not save. Try again.",
   "board.unreadable": "We couldn't read your board just now. Nothing was deleted.",
-  "board.private": "Kept on this phone and never uploaded. Your pictures stay through app updates. They are left out of phone backups, so deleting the app or moving to a new phone can lose them. Your photo library keeps the originals.",
+  "board.private": "Kept on this phone and never uploaded. Your pictures stay through app updates. They are left out of phone backups, so deleting the app removes them, and restoring a backup onto a new phone does not bring them back. Your photo library keeps the originals.",
   "board.practice": "This is a practice, not a promise."
 }

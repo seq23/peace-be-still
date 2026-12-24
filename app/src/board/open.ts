@@ -4,13 +4,13 @@ import type { Settings } from '../model';
 import { wishOffered } from '../wish/open';
 import type { BoardState } from './book';
 
-/** The hold on the board: off until the public privacy words say what a board keeps on the phone (a separate change
- *  to legal/, waiting for the owner's yes). Off, nobody is offered it. */
-export const boardRelease = { boardWordsPublic: false };
+/** The hold on the board. On since the public privacy words say what a board keeps on the phone (legal/privacy.md,
+ *  "Pictures you put on My board"). Off, nobody is offered it. */
+export const boardRelease = { boardWordsPublic: true };
 
-/** Whether someone with no pictures yet is offered it. */
+/** Whether someone with no pictures yet is offered it: a teen or an adult, never a child or an age not yet given. */
 export const boardOffered = (settings: Settings, canRun: boolean) =>
-  boardRelease.boardWordsPublic && wishOffered(settings) && canRun;
+  boardRelease.boardWordsPublic && (settings.age === 'teen' || settings.age === 'adult') && wishOffered(settings) && canRun;
 
 /** null: not offered, and what is on her phone has not been read yet. Unreadable counts as saved. */
 export function boardShown(settings: Settings, { photos, failed }: Pick<BoardState, 'photos' | 'failed'>, canRun: boolean): boolean | null {

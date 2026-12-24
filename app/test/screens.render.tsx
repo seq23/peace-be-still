@@ -6328,11 +6328,11 @@ function boardTest(name: string, run: () => Promise<void>) {
     local.delete(BOARD_KEY);
     await freshWish();
     await board.load();
-    try { await run(); } finally { boardRelease.boardWordsPublic = false; (globalThis as any).__pbsPicker = undefined; }
+    try { await run(); } finally { boardRelease.boardWordsPublic = true; (globalThis as any).__pbsPicker = undefined; }
   });
 }
 
-boardTest('board: held until its privacy words are public, on the faith door and in an older build, nobody is offered it', async () => {
+boardTest('board: with the hold on, on the faith door, to a child and in an older build, nobody is offered it', async () => {
   const closed = async (label: string, value: Settings = mindsetAdult) => {
     for (const name of ['more', 'today'] as const) {
       const tree = await mount(name, value);
@@ -6347,6 +6347,7 @@ boardTest('board: held until its privacy words are public, on the faith door and
   await closed('held');
   boardRelease.boardWordsPublic = true;
   await closed('faith door', { ...mindsetAdult, door: 'faith', journey: 'psalm-nights' });
+  await closed('a child', { ...mindsetAdult, age: 'child' });
   (globalThis as any).__pbsNative = nativeOwnNight();
   await closed('a build without the picker');
   (globalThis as any).__pbsNative = boardPhone();

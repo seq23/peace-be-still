@@ -1032,6 +1032,6 @@
   },
   "board.notSaved": "No se guardó. Inténtalo de nuevo.",
   "board.unreadable": "No pudimos leer tu tablero en este momento. No se borró nada.",
-  "board.private": "Se guarda en este teléfono y nunca se sube. Tus fotos se mantienen al actualizar la app. Quedan fuera de las copias de seguridad del teléfono, así que si borras la app o cambias de teléfono puedes perderlas. Tu galería conserva las originales.",
+  "board.private": "Se guarda en este teléfono y nunca se sube. Tus fotos se mantienen al actualizar la app. Quedan fuera de las copias de seguridad del teléfono, así que si borras la app se borran, y al restaurar una copia en un teléfono nuevo no vuelven. Tu galería conserva las originales.",
   "board.practice": "Esto es una práctica, no una promesa."
 }

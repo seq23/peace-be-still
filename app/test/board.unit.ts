@@ -163,4 +163,18 @@ test('more than six pictures is inside the paid plans', () => {
   assert.equal(canUse('bigBoard', { paid: true, age: 'adult' }), true);
 });
 
-test('the board ships held', () => assert.equal(boardRelease.boardWordsPublic, false));
+test('the board ships on', () => assert.equal(boardRelease.boardWordsPublic, true));
+
+test('a child, and an age not yet given, is never offered the board; a picture already kept still shows', () => {
+  const was = release.privacyWordsPublic;
+  try {
+    release.privacyWordsPublic = true;
+    assert.equal(boardOffered(settings({ age: 'adult' }), true), true);
+    assert.equal(boardOffered(settings({ age: 'teen' }), true), true);
+    for (const age of ['child', null] as const) {
+      assert.equal(boardOffered(settings({ age }), true), false, String(age));
+      assert.equal(boardShown(settings({ age }), { photos: [], failed: false }, true), false, String(age));
+      assert.equal(boardShown(settings({ age }), { photos: [{ file: 'p-a.jpg', at: 1 }], failed: false }, true), true, String(age));
+    }
+  } finally { release.privacyWordsPublic = was; }
+});
