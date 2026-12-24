@@ -183,3 +183,18 @@ test('a sleep session is 助眠音频 / 音频 in Chinese, never 时段 ("time s
   assert.equal(hans['paid.nights'], '每晚一段助眠音频，还有为你定制的音频（均为英语朗读）。');
   assert.equal(hans['madeForYou.shelf'], '你的音频');
 });
+
+test('the Living in the end scene is said to be kept on this phone in every language, never in a diary', () => {
+  const thisPhone = { en: /on this phone/, es: /en este teléfono/, ko: /이 휴대폰에/, 'zh-Hans': /存在这部手机里/, 'zh-Hant': /存在這支手機裡/ };
+  for (const [language, words] of Object.entries(thisPhone))
+    assert.match(t('journey.livingInTheEnd.purpose', { locale: language }), words, language);
+});
+
+test('a privacy link that opens the English page says so where the site has no page in that language', () => {
+  assert.equal(t('paid.privacy', { locale: 'ko' }), '개인정보 (영문)');
+  assert.equal(t('paid.privacy', { locale: 'zh-Hans' }), '隐私（英文）');
+  assert.equal(t('paid.privacy', { locale: 'zh-Hant' }), '隱私（英文）');
+  // Spanish has its own page (/es/privacidad) and English is the page itself.
+  assert.equal(t('paid.privacy', { locale: 'es' }), 'Privacidad');
+  assert.equal(t('paid.privacy', { locale: 'en' }), 'Privacy');
+});

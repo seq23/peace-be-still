@@ -613,7 +613,8 @@ test('Today has the date, the week and the three items for the door, with no wel
   await press(faith, /^Open  ›$/);
   assert.deepEqual(calls, [['navigate', '/nights']]);
   const mindset = strings(await mount('today', { ...base, door: 'mindset', journey: 'imagination-nights' }));
-  assert.match(mindset, /Your scene.*Tonight: Imagination Nights/);
+  assert.match(mindset, /My wish.*Tonight: Imagination Nights/);
+  assert.doesNotMatch(mindset, /Your scene/);
   assert.doesNotMatch(mindset, /Psalm|Bible/);
 });
 
@@ -4367,7 +4368,7 @@ test('the night sound reports a pause it did not ask for, and her recording neve
 // ---- One wish (Mindset door): the question, her line, Today, pages and the own-night hand-off. ----
 const { wishBook, WISH_KEY } = require('../src/wish/phone') as typeof import('../src/wish/phone');
 const { wishAsk } = require('../src/wish/ask') as typeof import('../src/wish/ask');
-const { release } = require('../src/wish/open') as typeof import('../src/wish/open');
+const { release, HELD_LANGUAGES } = require('../src/wish/open') as typeof import('../src/wish/open');
 const { SAVE_EVERY_MS } = require('../app/pages') as typeof import('../app/pages');
 const { daily } = require('../src/screens/daily/Daily') as typeof import('../src/screens/daily/Daily');
 const wishScreens = { wish: require('../app/wish').default, pages: require('../app/pages').default };
@@ -4393,9 +4394,10 @@ function wishTest(name: string, run: () => Promise<void>) {
   const { Worker } = require('node:worker_threads') as typeof import('node:worker_threads');
   test(name, { timeout: 30_000 }, async () => {
     const watch = new Worker(`setTimeout(() => { require('node:fs').writeSync(2, ${JSON.stringify(`still running after 30 s: ${name}\n`)}); process.kill(process.pid, 'SIGKILL'); }, 30_000)`, { eval: true });
-    // The wish screens are tested with the release hold off; what ships (on) has its own test.
+    // The wish screens are tested with the release hold off; the hold has its own test below.
+    const shipped = release.privacyWordsPublic, shippedHeld = [...HELD_LANGUAGES];
     release.privacyWordsPublic = true;
-    try { await run(); } finally { release.privacyWordsPublic = false; await watch.terminate(); }
+    try { await run(); } finally { release.privacyWordsPublic = shipped; HELD_LANGUAGES.splice(0, HELD_LANGUAGES.length, ...shippedHeld); await watch.terminate(); }
   });
 }
 
@@ -4765,7 +4767,26 @@ wishTest('wish: nothing she writes leaves the phone before her yes: no request, 
   assert.deepEqual(out.filter(line => /Larkspur|kettle is on/.test(line)), []);
 });
 
-wishTest('wish: a language waiting for a native reader sees none of it, and a wish already saved stays on the phone', async () => {
+wishTest('wish: every language is asked and shown the wish in its own words', async () => {
+  for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
+    const theirs = require(`../src/i18n/${language}.json`) as typeof en;
+    const person: Settings = { ...wishMindset, language };
+    await freshWish(); setHour(22);
+    wishAsk.pending = true;
+    (globalThis as any).__pbsSegments = ['(onboarding)', 'journeys'];
+    assert.equal(host(await mount('onboarding', person), 'Redirect')[0]?.props.href, '/wish', language);
+    (globalThis as any).__pbsSegments = [];
+    const asked = await asPaid(() => wishMount('wish', person));
+    assert.ok(strings(asked).includes(theirs['wish.hope.title']), `${language}: ${strings(asked)}`);
+    await act(async () => asked.unmount());
+    const today = await asPaid(() => mount('today', person));
+    assert.ok(strings(today).includes(theirs['wish.today.add']), `${language}: ${strings(today)}`);
+    await act(async () => today.unmount());
+  }
+});
+
+wishTest('wish: a held language is not offered it, and a wish already saved still shows, all in English', async () => {
+  HELD_LANGUAGES.push('es', 'ko', 'zh-Hans', 'zh-Hant');
   for (const language of ['es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
     const theirs = require(`../src/i18n/${language}.json`) as typeof en;
     const waiting: Settings = { ...wishMindset, language };

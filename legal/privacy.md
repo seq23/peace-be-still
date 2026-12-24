@@ -1,6 +1,6 @@
 # Privacy policy
 
-Effective: December 2, 2026
+Effective: December 23, 2026
 
 This policy covers the Peace Be Still app and the website peacebestillapp.com. Peace Be Still is made by Spry Labs, the trade name of Redwood Reserve Holdings LLC, a Wyoming limited liability company. Write to info@peacebestillapp.com with any privacy question or request.
 
@@ -9,6 +9,8 @@ The short version: there is no account, we never ask for your name, there are no
 ## What stays on your phone
 
 Your birth year, saved verses, highlights, journal entries and your streak stay on your phone, and so do your settings, apart from the few sent with each chat message (below). We never receive them. Deleting the app deletes them from your phone; a backup of your phone that you made may still hold a copy.
+
+The wish and the pages you write in My wish also stay on your phone. The app keeps them out of iPhone and Android backups, the same way as your own nights, so a new phone starts fresh. The one exception is your own night: if you use your wish in a night you write, it is sent as described in the section below about writing your own night. If you let a wish go, the wish is deleted from your phone; your pages stay until you delete them, and a night you saved keeps its words.
 
 ## Chat
 

@@ -1,16 +1,15 @@
 # check: teen-no-own-night
 # build: gate
 # breaks: a teen on the Mindset door is shown and sold Write your own night
-diff --git a/app/src/ownNight/Entry.tsx b/app/src/ownNight/Entry.tsx
-index 8d1fa4a0..a34f771a 100644
---- a/app/src/ownNight/Entry.tsx
-+++ b/app/src/ownNight/Entry.tsx
-@@ -13,7 +13,7 @@ import { ownNightSupported } from './adapters';
- // Korean and Chinese phones never see it in 1.0.1: the moment is written and read in English or Spanish only
- // (store/review notes say so). The route redirects on the same check.
- export const showsOwnNight = (settings: { age: string | null; door: string | null; language?: string }) =>
--  settings.age === 'adult' && settings.door === 'mindset' && ownNightSupported() && (settings.language === undefined || !isCjk(settings.language as Language));
-+  settings.age !== 'child' && settings.door === 'mindset' && ownNightSupported() && (settings.language === undefined || !isCjk(settings.language as Language));
- 
- export function OwnNightEntry() {
-   const { settings } = useSettings();
+diff --git a/app/src/model.ts b/app/src/model.ts
+--- a/app/src/model.ts
++++ b/app/src/model.ts
+@@ -208,7 +208,7 @@
+ /** Who may see "Write your own night", the one screen that can send her saved wish off the phone: adults on the Mindset
+  *  door, and never a Korean or Chinese phone, which has no notice of that in its language (test/wishStays.unit.ts). */
+ export const mayWriteOwnNight = (settings: { age: string | null; door: string | null; language?: string }) =>
+-  settings.age === 'adult' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
++  settings.age !== 'child' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
+
+ /** Screens inside a journey speak its language (Mi Refugio is Spanish); the rest follow the app language. */
+ export function journeyLanguage(settings: Settings): Language {

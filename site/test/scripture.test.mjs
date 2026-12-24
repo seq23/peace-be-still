@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { extractHtmlText } from "../../scripts/lib/html-text.mjs";
-import { verses, bible, joinVerses } from "../../scripts/content/lib.mjs";
+import { verses, bible, joinVerses, BOOK } from "../../scripts/content/lib.mjs";
 const bibleLines = (tr) => bible(tr).entries();
 
 const pub = new URL("../public/", import.meta.url).pathname;
@@ -244,3 +244,116 @@ test("the 和合本 importer keeps the printed words and nothing else", async ()
   // Leftover markup is a stop, never stored.
   assert.throws(() => bookLines("PSA", parseBook("{{verse|1|1}}文字{{unknown|x}}", "t")), /CUV_TEMPLATE/);
 });
+
+// Search-engine pages quote Scripture as plain prose, with no data-ref. Where a paragraph names a chapter
+// and verse, what it quotes must be word for word from the verse it names (KJV, or Reina-Valera 1909 under
+// the Spanish book name). That is every quoted passage of two words or more, and these unquoted shapes:
+// "Ref: text", a list item "Ref - text" or "text (Ref)", and "Ref says, text". A verse written into a
+// sentence with none of those shapes cannot be told from commentary and is not checked.
+const bare = (s) => " " + (s.replace(/[\[\]¶]/g, "").replace(/’/g, "'").toLowerCase().match(/[\p{L}\p{N}]+(?:'\p{L}+)*/gu) || []).join(" ") + " ";
+let chapters;
+function inBible(quote) {
+  if (!chapters) {
+    const byChapter = new Map();
+    for (const tr of ["KJV", "RV1909"]) for (const [ref, t] of bibleLines(tr)) {
+      const key = `${tr} ${ref.split(":")[0]}`;
+      byChapter.set(key, `${byChapter.get(key) || ""} ${t}`);
+    }
+    chapters = [...byChapter.values()].map(bare);
+  }
+  return chapters.some((c) => c.includes(bare(quote)));
+}
+const NAMES = [
+  ...Object.entries(BOOK).flatMap(([code, b]) => [[b.en, code, "KJV"], [b.es, code, "RV1909"]]),
+  ["Psalms", "PSA", "KJV"], ["Salmo", "PSA", "RV1909"],
+];
+const REF = `(?:${[...new Set(NAMES.map((n) => n[0]))].sort((a, b) => b.length - a.length).join("|")}) \\d+:\\d+(?:[-–]\\d+)?`;
+const OPEN = `(?!\\s*["“«'])`;
+const SAYS = "(?:says|reads|dice)";
+// The verses a reference names, in each translation its book name belongs to. None means there is no such verse.
+function cited(ref) {
+  const [, name, where] = ref.match(/^(.+) (\d+:\d+(?:[-–]\d+)?)$/);
+  return NAMES.filter((n) => n[0] === name).flatMap(([, code, tr]) => {
+    try { return [bare(verses(`${code} ${where.replace("–", "-")}`, tr).map((v) => v.text).join(" "))]; }
+    catch { return []; }
+  });
+}
+export function proseQuoteIssues(name, html) {
+  const bad = [];
+  let n = 0;
+  for (const block of html.matchAll(/<(p|li|dd|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+    const t = inner(block[2]).replace(/&quot;|&#34;/g, '"').replace(/&#39;|&#x27;|&apos;/g, "'");
+    if (!/\d+:\d+/.test(t)) continue;
+    const refs = [...t.matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${REF}`, "gu"))].map((m) => ({ ref: m[0], at: m.index, end: m.index + m[0].length, texts: cited(m[0]) }));
+    for (const r of refs) if (!r.texts.length) bad.push(`${name}: no such verse: ${r.ref}`);
+    const check = (ref, passage) => {
+      n++;
+      if (!ref) { if (!inBible(passage)) bad.push(`${name}: not word for word: ${passage}`); }
+      else if (!ref.texts.some((v) => v.includes(bare(passage)))) bad.push(`${name}: not in ${ref.ref}: ${passage}`);
+    };
+    for (const m of t.matchAll(/(?:["“«]|(?<!\p{L})'(?=\p{Lu}))([^"“”«»]{1,400}?)(?:["”»]|[.!?,]'(?!\p{L})|'(?=\s*\())/gu)) {
+      if (bare(m[1]).trim().split(" ").length < 2) continue;
+      const end = m.index + m[0].length;
+      // The verse named in brackets right after the quote, else the last one named before it.
+      const after = refs.find((r) => r.at >= end && /^[\s.,;]*\($/.test(t.slice(end, r.at)));
+      check(after || refs.filter((r) => r.end <= m.index).at(-1) || refs[0], m[1]);
+    }
+    const item = block[1] !== "p";
+    const at = (s) => refs.find((r) => r.at === s);
+    const unquoted = [
+      new RegExp(`(?<![\\p{L}\\p{N}])(?<ref>${REF}):${OPEN}\\s*(?=\\p{Lu})(?<text>[^.!?"“«]+)`, "dgu"),
+      new RegExp(`(?<![\\p{L}\\p{N}])(?<ref>${REF}),?(?: which)? ${SAYS}[,:]${OPEN}\\s*(?<text>[^.!?"“«]+)`, "dgu"),
+      new RegExp(`${SAYS} (?:in|en) (?<ref>${REF})[,:]${OPEN}\\s*(?<text>[^.!?"“«]+)`, "dgu"),
+      ...(item ? [
+        new RegExp(`^(?<ref>${REF}) [-–—]${OPEN}\\s*(?<text>[^"“«]+)$`, "dgu"),
+        new RegExp(`^(?<text>[^"“«]+?)\\s*\\((?<ref>${REF})\\)\\.?$`, "dgu"),
+      ] : []),
+    ];
+    for (const shape of unquoted) for (const m of t.matchAll(shape)) check(at(m.indices.groups.ref[0]), m.groups.text);
+  }
+  return { n, bad };
+}
+
+test("a misquote in a search-engine page's prose is caught", () => {
+  for (const wrong of [
+    '<p>Salmos 4:8 says, &quot;En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me haces estar confiado.&quot;</p>',
+    "<p>Salmo 4:8: 'En paz me acostaré, y asimismo dormiré; porque tú solo, Jehová, me harás estar confiado.'</p>",
+  ]) assert.equal(proseQuoteIssues("w", wrong).bad.length, 1, wrong);
+  assert.deepEqual(proseQuoteIssues("r", "<p>Psalm 4:8 says, &quot;I will both lay me down in peace, and sleep.&quot;</p>"), { n: 1, bad: [] });
+});
+
+test("a short misquote, a wrong citation or an unquoted misquote is caught", () => {
+  for (const wrong of [
+    "<p>Psalm 4:8 says, &quot;I will sleep safely.&quot;</p>",
+    "<p>Psalm 121:4 says, &quot;I will both lay me down in peace, and sleep.&quot;</p>",
+    "<p>&quot;The Lord is my shepherd; I shall not want.&quot; (Psalm 4:8)</p>",
+    "<li>Psalm 91:1 - The Lord is my shepherd; I shall not want.</li>",
+    "<li>Psalm 4:8: I will both lie down in peace and sleep.</li>",
+    "<li>Salmo 4:8: En paz me acostaré y descansaré.</li>",
+    "<li>The Lord is thy keeper: the Lord is thy shade upon thy left hand. (Psalm 121:5)</li>",
+    "<p>Psalm 4:8 says, I will both lay me down in comfort.</p>",
+    "<p>The Bible says in Psalm 4:8, I will both lay me down in comfort.</p>",
+    "<p>Read Psalm 4:99 tonight.</p>",
+  ]) assert.equal(proseQuoteIssues("w", wrong).bad.length, 1, wrong);
+  for (const right of [
+    "<li>Psalm 23:1 - The Lord is my shepherd; I shall not want.</li>",
+    "<li>The Lord is thy keeper: the Lord is thy shade upon thy right hand. (Psalm 121:5)</li>",
+    "<p>&quot;Jehová es mi pastor; nada me faltará&quot; (Salmos 23:1).</p>",
+    "<p>Psalm 4:8 says that rest comes from God.</p>",
+    "<li>Ebed-melech is described as an Ethiopian in Jeremiah 38:7.</li>",
+  ]) assert.deepEqual(proseQuoteIssues("r", right).bad, [], right);
+});
+
+test("every quotation on a search-engine page is word for word", () => {
+  const rows = JSON.parse(readFileSync(new URL("../../data/search-loop/pages.json", import.meta.url), "utf8")).pages.filter((r) => r.status === "live");
+  let n = 0;
+  const bad = [];
+  for (const row of rows) {
+    const r = proseQuoteIssues(row.route, readFileSync(new URL(`../../${row.rel}`, import.meta.url), "utf8"));
+    n += r.n;
+    bad.push(...r.bad);
+  }
+  assert.ok(n >= 10, `only ${n} quotations read on ${rows.length} pages`);
+  assert.deepEqual(bad, []);
+});
+
