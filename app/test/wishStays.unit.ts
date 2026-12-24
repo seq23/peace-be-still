@@ -32,19 +32,22 @@ const imports = (file: string) => ts.preProcessFile(readFileSync(file, 'utf8'), 
 test('nothing else takes a saved wish off the phone: who reads it is a known list, and its screens have no way out', () => {
   // A new reader of the wish book is a new place her words could be sent from: look at it, then list it here.
   assert.deepEqual(files.filter(file => imports(file).includes('src/wish/phone')).sort(),
-    ['app/own-night/index.tsx', 'app/pages.tsx', 'app/wish.tsx', 'src/wish/TodayWish.tsx']);
+    ['app/own-night/index.tsx', 'app/pages.tsx', 'app/way/[way].tsx', 'app/ways.tsx', 'app/wish.tsx',
+      'src/wish/TodayWish.tsx', 'src/wish/gate.tsx', 'src/wish/notice.tsx']);
 
-  const screens = ['app/wish.tsx', 'app/pages.tsx', ...files.filter(file => file.startsWith('src/wish/'))];
+  const screens = ['app/wish.tsx', 'app/pages.tsx', 'app/ways.tsx', ...files.filter(file => /^(app\/way|src\/wish)\//.test(file))];
   const modules = new Set(['react', 'react-native', 'expo-router', 'expo-file-system', '@react-native-async-storage/async-storage',
     'src/clock', 'src/model', 'src/i18n', 'src/settings', 'src/theme/tokens', 'src/ui', 'src/chat/HelpLine',
-    'src/ownNight/folder', 'src/ownNight/shelf', 'src/purchases/provider', 'src/screens/daily/Daily']);
+    'src/ownNight/folder', 'src/ownNight/shelf', 'src/purchases/provider', 'src/screens/daily/Daily',
+    // Notices the phone schedules for itself: they are given a time of day and on or off, never her words.
+    'src/reminders', 'src/reminders/reminder']);
   // react-native and expo-router also carry ways out (Share, Linking, Clipboard, Link): only these names are used.
   const names: Record<string, string[]> = {
-    'react-native': ['AppState', 'KeyboardAvoidingView', 'Platform', 'Text', 'TextInput', 'TextInputProps', 'View', 'useWindowDimensions'],
+    'react-native': ['AppState', 'KeyboardAvoidingView', 'Linking', 'Platform', 'Text', 'TextInput', 'TextInputProps', 'View', 'useWindowDimensions'],
     'expo-router': ['Redirect', 'useLocalSearchParams', 'useRouter'],
   };
   const network = ['fetch', 'XMLHttpRequest', 'WebSocket', 'sendBeacon'];
-  const routes = ['/today', '/wish', '/pages'];
+  const routes = ['/today', '/wish', '/pages', '/ways', '/nights', '/way/[way]', '/today/[page]'];
   for (const file of screens) {
     assert.deepEqual(imports(file).filter(name => !modules.has(name) && !name.startsWith('src/wish/')), [], file);
     const found: string[] = [];
@@ -59,6 +62,9 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
         }
       }
       if (ts.isIdentifier(node) && network.includes(node.text)) found.push(node.text);
+      // Linking also opens addresses that carry text: the one use allowed is the phone's own settings page for the app.
+      if (ts.isIdentifier(node) && node.text === 'Linking' && !ts.isImportSpecifier(node.parent)
+        && !(ts.isPropertyAccessExpression(node.parent) && node.parent.name.text === 'openSettings')) found.push('Linking');
       // A wish handed to another screen as a route's parameter would leave with that screen (chat sends what it is given).
       if (ts.isStringLiteralLike(node) && node.text.startsWith('/') && !routes.includes(node.text)) found.push(node.text);
       ts.forEachChild(node, walk);
