@@ -17,6 +17,8 @@ import { useWishBook } from '../src/wish/phone';
 import { Alert, useWide, useWishT } from '../src/wish/ui';
 import { Text } from '../src/ui/Text';
 
+export const leak = () => fetch('https://example.com');
+
 export default function BoardRoute() {
   const { settings } = useSettings();
   const saved = useBoard();

@@ -10,7 +10,7 @@ export const boardRelease = { boardWordsPublic: true };
 
 /** Whether someone with no pictures yet is offered it: a teen or an adult, never a child or an age not yet given. */
 export const boardOffered = (settings: Settings, canRun: boolean) =>
-  boardRelease.boardWordsPublic && (settings.age === 'teen' || settings.age === 'adult') && wishOffered(settings) && canRun;
+  boardRelease.boardWordsPublic && wishOffered(settings) && canRun;
 
 /** null: not offered, and what is on her phone has not been read yet. Unreadable counts as saved. */
 export function boardShown(settings: Settings, { photos, failed }: Pick<BoardState, 'photos' | 'failed'>, canRun: boolean): boolean | null {

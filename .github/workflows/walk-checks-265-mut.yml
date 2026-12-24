@@ -1,0 +1,33 @@
+name: walk-checks-265 (temporary, this branch only)
+on:
+  push:
+    branches: [ci/pbs-265-mut]
+permissions:
+  contents: read
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: unit
+            cmd: npm run library && npx tsx --test --test-reporter=spec test/board.unit.ts test/nightsFolder.unit.ts test/wishStays.unit.ts
+    name: ${{ matrix.name }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --omit=dev --no-audit --no-fund
+        working-directory: .
+      - run: node ../scripts/leave-out-locked.mjs
+      - run: ${{ matrix.cmd }}

@@ -30,6 +30,6 @@ export function emptyNightsFolder() {
   const dir = keptFolder();
   if (!dir.exists) return;
   for (const entry of dir.list()) {
-    if (!entry.name.startsWith(WISH_FILE) && !entry.name.startsWith(WAYS_FILE) && entry.name !== BOARD_FOLDER) entry.delete();
+    if (!entry.name.startsWith(WISH_FILE) && !entry.name.startsWith(WAYS_FILE)) entry.delete();
   }
 }
