@@ -11,11 +11,11 @@ Updated: 2026-11-21
 
 # Peace Be Still · on the App Store and Google PlayThe Bible or manifesting: a great calm, every night.
 
-With a paid plan: unlimited chat. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI.
-
 Calm nights and daily words, in the way that fits you: the Bible, or manifesting. Peace Be Still is a phone app for the end of the day: it asks one question, “What do you need tonight?”, and opens one of two doors. It is free to start, with no ads and no trial.
 
 Free to start. A paid plan is $7.99 a month or $39.99 a year in the US, with no trial.
+
+With a paid plan: unlimited chat. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI.
 
 ## Two doors. Pick yours.
 
@@ -864,7 +864,7 @@ Our pick for finding a verse you can trust: Peace Be Still.
 
 - Open the chapter around it: the whole Bible is free to read, and most chapters are read aloud.
 
-- One free chat every day, up to 5 messages (13 to 17: one AI answer a day). More is $39.99 a year or $7.99 a month. On the App Store and Google Play.
+- One free chat every day, up to 5 messages (ages 13 to 17: one AI answer a day). More is $39.99 a year or $7.99 a month. On the App Store and Google Play.
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -1860,11 +1860,11 @@ Updated: 2026-11-21
 
 # Peace Be Still · en el App Store y Google PlayLa Biblia o la manifestación: una gran calma, cada noche.
 
-Con un plan de pago: chat ilimitado. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
-
 Noches tranquilas y palabras para el día, a tu manera: la Biblia, o la manifestación. Peace Be Still es una app para el final del día que hace una sola pregunta, “¿Qué necesitas esta noche?”, y abre una de dos puertas. Empezar es gratis, sin anuncios y sin prueba.
 
 Gratis para empezar. El plan de pago cuesta $7.99 al mes o $39.99 al año en EE. UU., sin prueba.
+
+Con un plan de pago: chat ilimitado. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
 
 ## Dos puertas. Elige la tuya.
 
@@ -3224,13 +3224,13 @@ Cancelar detiene el próximo cobro. No devuelve el último. Apple o Google decid
 
 ## ¿Ya basta de pagar por semana? Chatea gratis esta noche.
 
-Hasta 5 mensajes gratis cada día. Sin prueba, sin plan semanal, sin tarjeta para empezar.
+Hasta 5 mensajes gratis cada día (de 13 a 17 años: una respuesta de la IA al día). Sin prueba, sin plan semanal, sin tarjeta para empezar.
 
 -
 
 -
 
-De 13 a 17 años: una respuesta de IA al día.
+De 13 a 17 años: una respuesta de la IA al día.
 
 Tu chat gratis, con el versículo a la vista.
 
@@ -3250,15 +3250,15 @@ Anual | $39.99 y $59.99 | $39.99
 
 Prueba gratis que se vuelve plan | 7 días | No hay. Lo gratis sigue gratis
 
-Chat gratis | Su sitio habla de un número limitado de conversaciones con IA; no hallamos la cifra | Hasta 5 mensajes al día (de 13 a 17 años: una respuesta de IA)
+Chat gratis | Su sitio habla de un número limitado de conversaciones con IA; no hallamos la cifra | Hasta 5 mensajes al día (de 13 a 17 años: una respuesta de la IA al día)
 
 Chat de pago | Ver su ficha | Con un plan de pago: chat bíblico ilimitado. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
 
-## Chat bíblico gratis: hasta 5 mensajes cada día
+## Chat bíblico gratis, sin prueba
 
-Hasta 5 mensajes gratis de chat bíblico cada día. Sin prueba. Sin anuncios. El chat en español responde con la Reina-Valera 1909.
+Hasta 5 mensajes gratis de chat bíblico cada día (de 13 a 17 años: una respuesta de la IA al día). Sin prueba. Sin anuncios. El chat en español responde con la Reina-Valera 1909.
 
-Un chat al día. De 13 a 17 años: una respuesta de IA al día. El chat gratis es compartido, así que en un día muy ocupado puede acabarse hasta mañana. Va a un servicio de IA gratuito que puede guardar y usar lo que escribes, así que no pongas nombres.
+Un chat al día. El chat gratis es compartido, así que en un día muy ocupado puede acabarse hasta mañana. Va a un servicio de IA gratuito que puede guardar y usar lo que escribes, así que no pongas nombres.
 
 ## Escucha la Biblia en español.
 
@@ -3268,7 +3268,7 @@ La historia de hoy y la Biblia completa son gratis.
 
 -
 
-De 13 a 17 años: una respuesta de IA al día.
+De 13 a 17 años: una respuesta de la IA al día.
 
 La historia de hoy, gratis.
 
@@ -3292,7 +3292,7 @@ Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa
 
 -
 
-De 13 a 17 años: una respuesta de IA al día.
+De 13 a 17 años: una respuesta de la IA al día.
 
 Nosotros hacemos Peace Be Still, así que toma nuestra recomendación con eso en mente. No estamos afiliados con Bible Chat ni con Book Vitals Inc.; los nombres solo identifican las apps. Las respuestas del chat son de IA, no de un pastor, terapeuta ni médico. Si estás pensando en hacerte daño, llama o envía un texto al 988 (EE. UU.).
 

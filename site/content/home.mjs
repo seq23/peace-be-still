@@ -217,10 +217,10 @@ ${headerHtml(lang, null)}
   <div class="wrap hero solo">
     <div class="hero-text">
       <h1><span class="name">${t.name}</span>${t.h1}</h1>
-      <!-- claim:start --><!-- claim:end -->
       <p class="lead" id="what">${t.lead}</p>
       <!-- hero-cta:start --><!-- hero-cta:end -->
       ${priceLine(lang)}
+      <!-- claim:start --><!-- claim:end -->
     </div>
   </div>
   <section class="wrap" aria-labelledby="doors-h">

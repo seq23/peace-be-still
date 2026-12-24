@@ -265,8 +265,8 @@ const SIGNUP = {
   },
   // The Spanish cancel draft: store badges only (the /open/ page it would point to is the English one).
   es: {
-    age: "De 13 a 17 a\u00f1os: una respuesta de IA al d\u00eda.",
-    top: () => ({ h: "\u00bfYa basta de pagar por semana? Chatea gratis esta noche.", p: `Hasta ${facts().free} mensajes gratis cada d\u00eda. Sin prueba, sin plan semanal, sin tarjeta para empezar.` }),
+    age: "De 13 a 17 a\u00f1os: una respuesta de la IA al d\u00eda.",
+    top: () => ({ h: "\u00bfYa basta de pagar por semana? Chatea gratis esta noche.", p: `Hasta ${facts().free} mensajes gratis cada d\u00eda (de 13 a 17 a\u00f1os: una respuesta de la IA al d\u00eda). Sin prueba, sin plan semanal, sin tarjeta para empezar.` }),
     middle: () => ({ h: "Escucha la Biblia en espa\u00f1ol.", p: "La historia de hoy y la Biblia completa son gratis." }),
     end: () => ({ h: "Qu\u00e9date con tus $4.99 esta semana.", p: `Empieza gratis y sigue gratis. \u00bfQuieres chat b\u00edblico sin l\u00edmite? ${facts().monthly} al mes o ${facts().yearly} al a\u00f1o, con el precio a la vista antes de tocar.`, small: paidSmallPrint("es") }),
   },

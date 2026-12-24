@@ -268,7 +268,8 @@ if (PAGES.length === 0) { console.error("NAMED STOP [NO_SEED_PAGES] content/ques
 }
 // Every {{stores.*}} token (the launch state, from store.json) is filled here, per page language.
 for (const p of PAGES) write(p.path, fillStores(render(p), p.lang));
-write("/es/preguntas/", fillStores(renderIndex("es", [...PAGES.filter((p) => p.lang === "es" && p.listed !== false), ...enginePages("es")]), "es"));
+write("/questions/", fillStores(renderIndex("en", [...PAGES.filter((p) => p.lang === "en" && p.listed !== false), ...enginePages("en")]), "en"));
+write("/es/preguntas/", fillStores(renderIndex("es",[...PAGES.filter((p) => p.lang === "es" && p.listed !== false), ...enginePages("es")]), "es"));
 // The two home pages (two equal doors), from site/content/home.mjs.
 writeFileSync(join(pub, "index.html"), homeHtml("en"));
 writeFileSync(join(pub, "es/index.html"), homeHtml("es"));

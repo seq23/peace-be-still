@@ -85,7 +85,7 @@ test("every built page carries the CTA only from the component, up to date with 
   assert.ok(pages.length > 0 && withCta >= 10, `only ${withCta} of ${pages.length} pages carry the store CTA`);
 });
 
-test("privacy leads (her ruling 21 Nov 2026): the home hero and the Bible chat pages open with the app's approved claim, and every EN/ES store CTA carries the training promise", () => {
+test("privacy leads (her ruling 21 Nov 2026): the Bible chat pages open with the app's approved claim, the home hero carries it under the buttons, and every EN/ES store CTA carries the training promise", () => {
   const pub = new URL("../public/", import.meta.url).pathname;
   // The two-door home pages carry the claim with no faith words (21 Nov 2026); the Bible chat pages keep "Bible chat".
   for (const [f, lang, kind, want] of [
@@ -101,7 +101,12 @@ test("privacy leads (her ruling 21 Nov 2026): the home hero and the Bible chat p
     // Her yes 21 Nov 2026: the lead says it is the paid plan's, on the page and in the CTA box.
     assert.match(claim, want, f);
     const at = s.indexOf(claim);
-    assert.ok(at > 0 && at - s.indexOf("</h1>") < 80, `${f}: the claim is not the lead under the heading`);
+    // The home pages say what the app is first (O4, 24 Dec 2026): the same claim, after the store buttons and price.
+    if (f === "index.html" || f === "es/index.html") {
+      const price = s.indexOf('class="muted store-price"');
+      assert.ok(price > 0 && at > price && s.indexOf('id="what"') - s.indexOf("</h1>") < 80, `${f}: what the app is, the buttons and the price come before the claim`);
+      assert.ok(at < s.indexOf('class="doors"'), `${f}: the claim stays in the hero`);
+    } else assert.ok(at > 0 && at - s.indexOf("</h1>") < 80, `${f}: the claim is not the lead under the heading`);
   }
   const store = storeConfig();
   for (const lang of ["en", "es"]) for (const door of ["faith", "neutral", "mindset"]) assert.match(storeCtaHtml(lang, store, "", "", door), lang === "es" ? /class="cta-privacy"><b>Con un plan de pago: / : /class="cta-privacy"><b>With a paid plan: /);

@@ -389,7 +389,7 @@ ${pbsRow(`No end date: the whole King James Bible, most chapters read aloud, tod
       `<ul>
 <li>Ask where a line comes from and read the reference with the exact King James text under it.</li>
 <li>Open the chapter around it: the whole Bible is free to read, and most chapters are read aloud.</li>
-<li>One free chat every day, up to ${P.free} messages (13 to 17: one AI answer a day). More is ${P.yearly} a year or ${P.monthly} a month. {{stores.line}}</li>
+<li>One free chat every day, up to ${P.free} messages (ages 13 to 17: one AI answer a day). More is ${P.yearly} a year or ${P.monthly} a month. {{stores.line}}</li>
 </ul>`),
     sections: [
       ["Verses an AI might offer, by situation", `<table class="t"><thead><tr><th>You say</th><th>A verse that fits (KJV)</th></tr></thead><tbody>

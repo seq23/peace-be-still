@@ -219,11 +219,11 @@ ${row("Semanal", "$4.99 después de su prueba. Su lista también muestra de $2.9
 ${row("Mensual", "De $4.99 a $19.99", monthly)}
 ${row("Anual", "$39.99 y $59.99", yearly)}
 ${row("Prueba gratis que se vuelve plan", "7 días", "No hay. Lo gratis sigue gratis")}
-${row("Chat gratis", `Su sitio habla de un número limitado de conversaciones con IA; no hallamos la cifra`, `Hasta ${N} mensajes al día (de 13 a 17 años: una respuesta de IA)`)}
+${row("Chat gratis", `Su sitio habla de un número limitado de conversaciones con IA; no hallamos la cifra`, `Hasta ${N} mensajes al día (de 13 a 17 años: una respuesta de la IA al día)`)}
 ${row("Chat de pago", "Ver su ficha", claimText("es"))}
 </tbody></table>`],
-    [`Chat bíblico gratis: hasta ${N} mensajes cada día`, `<p><strong>Hasta ${N} mensajes gratis de chat bíblico cada día. Sin prueba. Sin anuncios.</strong> El chat en español responde con la Reina-Valera 1909.</p>
-<p class="fine">Un chat al día. De 13 a 17 años: una respuesta de IA al día. El chat gratis es compartido, así que en un día muy ocupado puede acabarse hasta mañana. Va a un servicio de IA gratuito que puede guardar y usar lo que escribes, así que no pongas nombres.</p>`],
+    [`Chat bíblico gratis, sin prueba`, `<p><strong>Hasta ${N} mensajes gratis de chat bíblico cada día (de 13 a 17 años: una respuesta de la IA al día). Sin prueba. Sin anuncios.</strong> El chat en español responde con la Reina-Valera 1909.</p>
+<p class="fine">Un chat al día. El chat gratis es compartido, así que en un día muy ocupado puede acabarse hasta mañana. Va a un servicio de IA gratuito que puede guardar y usar lo que escribes, así que no pongas nombres.</p>`],
     [null, `<section class="qa">${signup("middle")}
 ${shot("app-screen-es-story", "Una historia de Peace Be Still en español, La hija de Jairo, con su pintura y el versículo de la Reina-Valera 1909", "La historia de hoy, gratis.", false, 650)}
 </section>`],
