@@ -1,10 +1,10 @@
 // How the encryption breaks, each proven on a fresh clone of this commit (CI: ci.yml `encrypted`):
 // a missing key is a named stop (never empty prompts), a plain-text commit or copy fails the check,
 // and the real key decrypts the real prompts.
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { check, HEADER } from '../check-encrypted.mjs';
@@ -15,8 +15,12 @@ const KEY = env.PBS_GIT_CRYPT_KEY;
 delete env.PBS_GIT_CRYPT_KEY;
 
 /** A clone with no key and no filter: what anyone reading the public repo gets. */
+const made = [];
+// Each clone is hundreds of MB, and one may hold decrypted files: remove the ones this run made, pass or fail.
+after(() => { for (const dir of made) rmSync(dir, { recursive: true, force: true }); });
 function lockedClone() {
   const dir = mkdtempSync(join(tmpdir(), 'pbs-crypt-'));
+  made.push(dir);
   execFileSync('git', ['clone', '-q', '--no-local', root, dir], { env });
   return dir;
 }
