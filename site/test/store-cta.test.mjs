@@ -3,8 +3,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { appStoreHref, claimHtml, claimKind, facts, fillStores, storeCtaHtml, TEEN_PAGES, storeConfig, storeHeroHtml, storeWords, langOf, sourceOf, signupHtml } from "../content/parts.mjs";
-import { goHref } from "../content/store-links.mjs";
+import { appStoreHref, claimHtml, claimKind, facts, fillStores, storeCtaHtml, storeConfig, storeHeroHtml, storeWords, langOf, sourceOf, signupHtml } from "../content/parts.mjs";
+import { customPage, goHref } from "../content/store-links.mjs";
 import { homeHtml } from "../content/home.mjs";
 import { check, launchFindings } from "../scripts/check-site.mjs";
 import { doorOf, storefrontOf } from "../scripts/apply-cta.mjs";
@@ -186,8 +186,7 @@ test("every custom product page mapping lands on a real page", () => {
     for (const path of c.paths) { assert.ok(existsSync(join(pub, path, "index.html")), `${c.page}: ${path} is not a page`); checked++; }
     for (const pre of c.prefixes || []) { assert.ok(statSync(join(pub, pre)).isDirectory(), `${c.page}: ${pre}`); checked++; }
     const rel = c.paths[0] ? `${c.paths[0]}index.html` : null;
-    // The mapping itself, without app_store_default_pages: a teen page listed there opens the normal page (tested below).
-    if (rel) assert.match(appStoreHref({ ...storeConfig(), app_store_default_pages: [], app_store_url: "https://apps.apple.com/app/id1" }, rel), new RegExp(`ppid=${c.ppid}$`), c.page);
+    if (rel) assert.match(appStoreHref({ ...storeConfig(), app_store_url: "https://apps.apple.com/app/id1" }, rel), new RegExp(`ppid=${c.ppid}$`), c.page);
   }
   assert.ok(checked >= 20, `only ${checked} mappings checked`);
 });
@@ -333,18 +332,17 @@ test("the home page's structured data names only the stores that are live (promi
   assert.equal(os({ app_store_url: "https://apps.apple.com/us/app/x/id1", play_url: "https://play.google.com/store/apps/details?id=x" }), "iOS, Android");
 });
 
-test("the pages for and about teens carry no paid-plan block and open the normal App Store page", () => {
+// Her ruling 24 Dec 2026: teens can pay for things, so a page for or about teens sells like every other page.
+test("the pages for and about teens show the paid-plan block and the same App Store page as any other", () => {
   const store = storeConfig();
-  for (const rel of TEEN_PAGES) {
+  for (const rel of ["bible-app-for-teens/index.html", "es/preguntas/versiculos-para-jovenes/index.html"]) {
+    const lang = rel.startsWith("es/") ? "es" : "en";
     const html = readFileSync(new URL(`../public/${rel}`, import.meta.url), "utf8");
-    assert.doesNotMatch(html, /cta-privacy|With a paid plan|Con un plan de pago/, rel);
-    assert.doesNotMatch(storeCtaHtml(rel.startsWith("es/") ? "es" : "en", store, "x", rel, "neutral"), /cta-privacy/, rel);
-    assert.equal(appStoreHref(store, rel, "faith"), store.app_store_url, rel);
-    assert.doesNotMatch(goHref("ios", store, "x", rel, "faith"), /ppid=/, rel);
-    assert.match(html, /\/api\/go\/app-store\?ct=/, `${rel}: the App Store button is still there`);
-    assert.doesNotMatch(html, /app-store\?[^"]*ppid=/, rel);
+    assert.match(storeCtaHtml(lang, store, "x", rel, "faith"), /cta-privacy/, rel);
+    if (html.includes('id="get-the-app"')) assert.match(html, /cta-privacy/, `${rel}: the built page carries the block`);
+    const ppid = customPage(store, rel, "faith")?.ppid;
+    if (ppid) assert.match(appStoreHref(store, rel, "faith"), new RegExp(`ppid=${ppid}$`), rel);
+    assert.equal(/ppid=/.test(goHref("ios", store, "x", rel, "faith")), Boolean(ppid), rel);
   }
-  // Every other page keeps the block.
-  assert.match(storeCtaHtml("en", store, "x", "bible-app-for-women/index.html", "faith"), /cta-privacy/);
-  assert.match(goHref("ios", store, "x", "es/preguntas/salmos-para-dormir/index.html", "faith"), /ppid=/, "other Spanish pages keep their custom page");
+  assert.ok(customPage(store, "bible-app-for-teens/index.html", "faith")?.ppid, "the teen page is mapped to a custom product page");
 });

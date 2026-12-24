@@ -57,7 +57,7 @@ test('sleep nights: the first free, then one a week; paid every night', () => {
   assert.equal(canUse('sleepSession', { ...adult, paid: true, firstSleepUsed: true, sleepSessionsThisWeek: 6 }), true);
 });
 
-test('a plan is offered to an adult only: never a teen, a child or an age not yet known', () => {
-  assert.equal(offersPlans('adult'), true);
-  for (const age of ['teen', 'child', null, undefined] as const) assert.equal(offersPlans(age), false, String(age));
+test('a plan is offered to a teen and an adult alike: never to a child or an age not yet known', () => {
+  for (const age of ['teen', 'adult'] as const) assert.equal(offersPlans(age), true, age);
+  for (const age of ['child', null, undefined] as const) assert.equal(offersPlans(age), false, String(age));
 });

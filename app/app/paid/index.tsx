@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, Platform, Text, TextInput, View } from 'react-native';
 import type { PurchasesPackage } from 'react-native-purchases';
 import { reviewOpen, type ReviewResult } from '../../src/chat/api';
-import { offersPlans, PAID_CHAT_MESSAGES } from '../../src/gates';
+import { PAID_CHAT_MESSAGES } from '../../src/gates';
 import { onboarded, startRoute } from '../../src/model';
 import { usePurchases } from '../../src/purchases/provider';
 import { plansFrom, type Plan } from '../../src/purchases/revenuecat';
@@ -54,7 +54,7 @@ export default function PaidScreen() {
   const t = useT('journey');
   const c = usePalette();
   const router = useRouter();
-  const { store, preview, paid, known, status, buy, restore, redeem } = usePurchases();
+  const { store, preview, paid, status, buy, restore, redeem } = usePurchases();
   const [plans, setPlans] = useState<{
     live: ReturnType<typeof plansFrom<PurchasesPackage>>;
     preview: ReturnType<typeof plansFrom>;
@@ -84,10 +84,6 @@ export default function PaidScreen() {
 
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
   if (settings.age === 'child') return <Redirect href="/settings" />;
-  // Nothing is sold to a teen: a link that opens this screen goes back to Today. A teen who already has a plan keeps
-  // it (its benefits, cancel and restore). Until the store has answered, neither is assumed; a store call that never
-  // settles must not hold a teen on a spinner, so Close is there while it waits.
-  if (!offersPlans(settings.age) && !paid) return known ? <Redirect href="/today" /> : <Screen><TextLink onPress={() => router.replace('/today')}>{t('paid.close')}</TextLink><ActivityIndicator /></Screen>;
 
   const busy = status === 'buying' || status === 'restoring';
   const offers = plans?.preview ?? plans?.live;
@@ -100,7 +96,7 @@ export default function PaidScreen() {
   const site = 'https://peacebestillapp.com';
   const spanish = t.locale === 'es';
   const shop = Platform.OS === 'android' ? playCopy : appleCopy;
-  const message = statusCopy[status](shop);
+  const message = status === 'pending' && settings.age === 'teen' ? 'paid.askToBuy' : statusCopy[status](shop);
 
   return (
     <Screen>

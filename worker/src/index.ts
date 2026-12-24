@@ -41,7 +41,7 @@ import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
 import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
 import { fold, mindsetVerseFor, parseReference, TRANSLATION_OF, type Reference } from './shared';
-import { excludedTerritories, FREE_CHAT_MESSAGES, PAID_CHAT_MESSAGES, PAID_SHORT_ANSWERS_DAILY, providers, teenProviders, type Translation } from './shared';
+import { excludedTerritories, FREE_CHAT_MESSAGES, PAID_CHAT_MESSAGES, PAID_SHORT_ANSWERS_DAILY, providers, TEEN_AI_ANSWERS_DAILY, teenProviders, type Translation } from './shared';
 import { issueToken, RENEW_GRACE_DAYS, verifyToken, type Install } from './token';
 
 import type { ChatRequest, ChatResponse } from '../../app/src/chat/contract';
@@ -204,8 +204,6 @@ const offGoogle = (rungs: LadderRung[]) => rungs.filter(r => !r.google);
 
 /** A paid install meets no device, IP or app-wide message count (it is only counted). */
 const PAID_UNCAPPED = 1_000_000;
-/** A teen's model answers a day off the paid lane (her ruling 23 Nov 2026: "it should just be 1 free answer a day then for each"). */
-const TEEN_AI_ANSWERS_DAILY = 1;
 const SHORT_ANSWER = { en: 'Keep this answer brief: three or four short sentences.', es: 'Responde breve: tres o cuatro frases cortas.' } as const;
 const BIBLE_NAME: Partial<Record<Translation, string>> = { KRV: 'the Korean Revised Version (개역한글, 1961)', CUVS: 'the 1919 Chinese Union Version (和合本), in Simplified characters', CUVT: 'the 1919 Chinese Union Version (和合本), in Traditional characters' };
 /** A Korean or Chinese phone: the voice prompt stays, the answer is written in her language and her Bible is printed. */
@@ -556,8 +554,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // the crisis read falls back to when no model can answer, and the check-in's "I'm not safe" matcher. A hit is her
   // region's help lines with no offer. It is not the card, because the matcher also hits "I don't know how to pray".
   const soundsUnsafe = () => crisisLevel(turns, { verdict: 'down' }).level !== 'none' || saysNotSafe(checkInQuestion[v.lang], last);
-  // Free chat resting for a free adult: the help lines, then the invite (never a teen, never a crisis reply; upgradeInvite).
-  const invited = (text: string) => soundsUnsafe() ? stopped(text) : { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text) };
+  // Free chat resting on the free lane: the help lines, then the invite (never on a reply to danger; upgradeInvite).
+  const invited = (text: string) => soundsUnsafe() ? stopped(text) : { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text, band) };
+  // A teen's daily wall keeps chat open ('busy'), so `upgrade` with none left is what draws her the price card.
+  const teenOffer = () => soundsUnsafe() ? { remaining: null } : { upgrade: true, remaining: 0 };
   const fixedReply = (kind: ChatResponse['kind'], text: string) => reply({ kind, ai: false, ...stopped(text), scripture: [], remaining: null, limit: null, reminder: false });
   // Controls, after the crisis check so a crisis card is never withheld. The operator's kill switch
   // and the abuse throttle's 24-hour pause (controls.ts) come first.
@@ -626,21 +626,21 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     tally(metrics, code.toLowerCase());
     if (code === 'CHAT_GLOBAL_LIMIT') {
       tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL', { reason: 'global_ceiling' });
-      // A teen keeps chat open (a closed chat could not take a crisis message) and is never offered paid chat.
-      if (teenOnly) return reply({ kind: 'busy', ai: false, fixed: true, ...stopped((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
-      // An adult: resting, the help lines, then the invite (her rulings 23 and 30 Nov 2026).
+      // A teen keeps chat open (a closed chat could not take a crisis message) and gets the same invite.
+      if (teenOnly) return reply({ kind: 'busy', ai: false, fixed: true, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
+      // Resting, the help lines, then the invite (her rulings 23 and 30 Nov 2026).
       return reply({ kind: 'no_free_model', ai: false, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
     }
     // The free day's wall (her messages, a second conversation the same day, or the network's share): the
     // count stays enforced here at the server, whatever the request claims; only the words differ. Every wall
     // reply names her region's crisis lines (no model reads her words here, so nothing depends on what she
-    // wrote). A teen (no paid teen is walled) keeps chat open and sees no counter: her daily-limit reply once her
+    // wrote). A teen (no paid teen is walled) keeps chat open, sees no counter and gets the offer: her daily-limit reply once her
     // one answer came today; before it (Workers AI was out or busy when she asked) the limit words, which claim no answer.
     const door = mind ? 'mindset' : 'faith';
     if (teenOnly) {
       let answered = false; // unread: the limit words, which make no claim either way (both carry the lines)
       try { answered = ((await env.DB.prepare('SELECT n FROM chat_short_day WHERE day = ? AND device = ?').bind(day, teenKey).first<{ n: number }>())?.n ?? 0) > 0; } catch { logCode('TEEN_ANSWER_CAP_UNREAD'); }
-      return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, text: answered ? teenDailyText(v.lang, region, door) : limitText(v.lang, region, door, band), scripture: [], remaining: null, limit: null, reminder: false });
+      return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, ...teenOffer(), text: answered ? teenDailyText(v.lang, region, door) : limitText(v.lang, region, door, band), scripture: [], limit: null, reminder: false });
     }
     // An adult's offer stays under the lines (her ruling 23 Nov 2026): the app draws its price card there on `upgrade`,
     // which is left off when her words sound unsafe.
@@ -853,13 +853,13 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           return reply({ kind: 'busy', ai: false, ...stopped(paidDownText[v.lang]), scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
         }
         // A teen past her one answer today: fixed words, and chat stays open (a closed chat could not take a crisis message).
-        if (teenSlot === 'used') return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, text: teenDailyText(v.lang, region, mind ? 'mindset' : 'faith'), scripture: [], remaining: null, limit: null, reminder });
-        // A teen (Workers AI out or busy) is never offered paid chat (teens are never sold chat), and chat stays open.
+        if (teenSlot === 'used') return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, ...teenOffer(), text: teenDailyText(v.lang, region, mind ? 'mindset' : 'faith'), scripture: [], limit: null, reminder });
+        // A teen (Workers AI out or busy) gets the same resting invite as an adult, and chat stays open.
         if (teenOnly) {
           tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: true });
-          return reply({ kind: 'busy', ai: false, fixed: true, ...stopped((out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang]), scripture: [], remaining: null, limit: null, reminder });
+          return reply({ kind: 'busy', ai: false, fixed: true, ...invited((out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang]), scripture: [], remaining: null, limit: null, reminder });
         }
-        // An adult on free chat: resting, the help lines, then the invite (her ruling 30 Nov 2026, "invite to upgrade always upsell").
+        // On free chat: resting, the help lines, then the invite (her ruling 30 Nov 2026, "invite to upgrade always upsell").
         const resting = paid.paid ? stopped(freeRestingText[v.lang]) : invited(freeRestingText[v.lang]);
         if (out.empty === 'out') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL'); return reply({ kind: 'no_free_model', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit }); }
         tally(metrics, 'busy'); logCode('CHAT_BUSY');

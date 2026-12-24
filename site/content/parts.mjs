@@ -230,8 +230,6 @@ function storeListHtml(t, lang, store, source, page, door, liveOnly = false, sf 
 ${[ios, play].filter(Boolean).map((x) => `      <li>${x}</li>`).join("\n")}
     </ul>`;
 }
-// Pages written for parents of teens or read by teens (13 to 17): no paid-plan block under the store buttons.
-export const TEEN_PAGES = new Set(["bible-app-for-teens/index.html", "es/preguntas/versiculos-para-jovenes/index.html"]);
 // sf: the page's storefront (store-links.mjs STOREFRONTS; the country pages), so its badges open that country's store.
 export function storeCtaHtml(lang, store = storeConfig(), source = "", page = "", door = "neutral", sf = "") {
   const t = CTA[PAGE_LANGS.includes(lang) ? lang : "en"];
@@ -239,7 +237,7 @@ export function storeCtaHtml(lang, store = storeConfig(), source = "", page = ""
   return `<!-- cta:start --><section class="wrap" id="get-the-app" aria-labelledby="cta-h">
   <div class="card cta-card">
     <h2 id="cta-h">${h}</h2>
-    <p>${t.p}</p>${TEEN_PAGES.has(page) ? "" : ctaClaimHtml(lang, claimKind(page, door))}
+    <p>${t.p}</p>${ctaClaimHtml(lang, claimKind(page, door))}
     ${storeListHtml(t, lang, store, source, page, door, false, sf)}
   </div>
 </section><!-- cta:end -->`;

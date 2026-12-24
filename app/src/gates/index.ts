@@ -3,6 +3,9 @@
 import type { Age } from '../model';
 
 export const FREE_CHAT_MESSAGES = 5;
+/** A free teen's model answers a day (her ruling 23 Nov 2026: "it should just be 1 free answer a day then for each"). The one
+ * setting: the worker counts with it and her limit card says it. */
+export const TEEN_AI_ANSWERS_DAILY = 1;
 /** Fair use for every paid subscriber, monthly and yearly (her ruling 21 Nov 2026). The one setting: the worker's
  * daily limit and every user-facing line (price screen, terms, privacy, store listing, site) say this number. */
 export const PAID_CHAT_MESSAGES = 50;
@@ -34,11 +37,11 @@ export type User = {
 
 const count = (value: number | undefined) => (Number.isInteger(value) && value! >= 0 ? value! : null);
 /**
- * Who is ever shown a plan: adults only (owner's ruling: upgrades are never shown to a teen). A teen, a child, or an
- * age not yet given sees no plan link, no price and no upgrade; a locked thing says what is free and when the next one
- * opens. Managing, restoring and cancelling a plan someone already has stays for them (Settings).
+ * Who is shown a plan: anyone 13 and over (owner's ruling 24 Dec 2026: teens can pay for things; a teen gets the same
+ * plan screens, prices, buttons, limit message and upgrade invitation as an adult). A child, or an age not yet given,
+ * sees none. No reply to danger carries an offer for anyone (the Worker leaves `upgrade` off it).
  */
-export const offersPlans = (age: Age | null | undefined) => age === 'adult';
+export const offersPlans = (age: Age | null | undefined) => age === 'teen' || age === 'adult';
 
 /** Under 13 (or age not yet given): no chat at all. 13 and over: chat. */
 const mayChat = (user: User) => user.age === 'teen' || user.age === 'adult';

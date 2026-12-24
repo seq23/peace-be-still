@@ -817,8 +817,7 @@ async function faithWalk(language: 'en' | 'es', age: 'child' | 'teen' | 'adult')
     ...['declaration', 'story', 'stories', 'plans', 'journal'].map(page => ['dailyPage', person, { page }] as [Name, object, Record<string, string>]),
     ['nights', person], ['more', person], ['settings', person], ['notFound', person],
   ];
-  if (age !== 'child') pages.push(['chat', person]);
-  if (age === 'adult') pages.push(['paid', person]);
+  if (age !== 'child') pages.push(['chat', person], ['paid', person]);
   const out: Array<[string, string]> = [];
   // The front door names both doors. Canonical verses are covered by the exact-source tests:
   // the KJV uses “manifest” in John 3:21 and it must remain in the displayed verse.
@@ -862,44 +861,44 @@ test('Spanish screens show no English: no rendered text is an English string tha
   assert.deepEqual(leaks, []);
 });
 
-// Every word a screen uses to offer a plan. A teen's screens carry none of them, and no price.
+// Every word a screen uses to offer a plan. Her ruling 24 Dec 2026: a teen sees what an adult sees; a child sees none.
 const PLAN_OFFERS = ['declaration.topicsPaid', 'story.pastPaid', 'plan.paidNote', 'plan.longer', 'paid.offer.cta.faith', 'paid.offer.cta.mindset',
   'listen.everyNight', 'listen.paidDownload', 'shorts.upgradeCta', 'shorts.upgradeBody', 'shorts.lockedLabel', 'madeForYou.plans', 'madeForYou.locked',
   'memory.intro.free', 'chat.free.makePrivate', 'chat.limit.upgradeNoPrice'] as const;
 
-test('Teen screens in English and Spanish offer no plan and show no price, and say what is free; the adult control still offers one', async () => {
+test('A teen\'s screens in English and Spanish carry the same plan offers and prices as an adult\'s; a child\'s carry none', async () => {
   for (const [language, words] of [['en', en], ['es', es]] as const) {
     const teen = { ...base, language, age: 'teen', voice: 'plain', journey: 'psalm-nights' };
-    const pages: Array<[Name, Record<string, string>, string?]> = [
-      ['dailyPage', { page: 'declaration' }, words['free.declaration']], ['dailyPage', { page: 'story' }, words['free.story']],
-      ['dailyPage', { page: 'stories' }, words['free.story']], ['dailyPage', { page: 'plans' }, words['free.plans']],
-      ['settings', {}, words['paid.cancel']], ['today', {}], ['nights', {}], ['chat', {}], ['more', {}],
-      ['madeForYou', {}, words['madeForYou.free']], ['chatMemory', {}, words['memory.intro.freeOnly']],
-    ];
-    for (const [name, params, free] of pages) {
-      const tree = await mount(name, teen, params);
+    const offered = async (name: Name, person: object, params: Record<string, string>) => {
+      const tree = await mount(name, person, params);
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
       try {
         const shown = strings(tree);
-        for (const key of PLAN_OFFERS) assert.ok(!shown.includes(words[key].replace(/ ›$/, '')), `${language} ${name} ${params.page ?? ''}: ${key} in ${shown}`);
-        assert.doesNotMatch(shown, /\$\s?\d/, `${language} ${name}`);
-        if (free) assert.ok(shown.includes(free), `${language} ${name} ${params.page ?? ''}: should say ${free}, shows ${shown}`);
+        return { keys: PLAN_OFFERS.filter(key => shown.includes(words[key].replace(/ ›$/, ''))), prices: shown.match(/\$\s?\d[\d.,]*/g) ?? [] };
       } finally { await act(async () => tree.unmount()); }
-    }
-    const adult = { ...teen, age: 'adult' };
-    for (const [name, params, key] of [['dailyPage', { page: 'declaration' }, 'declaration.topicsPaid'], ['dailyPage', { page: 'story' }, 'story.pastPaid'],
-      ['dailyPage', { page: 'plans' }, 'plan.paidNote'], ['madeForYou', {}, 'madeForYou.plans']] as const) {
-      const tree = await mount(name, adult, params);
-      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
-      try { assert.ok(strings(tree).includes(words[key]), `${language} adult ${name}: ${key}`); } finally { await act(async () => tree.unmount()); }
+    };
+    const pages: Array<[Name, Record<string, string>, (typeof PLAN_OFFERS)[number]?]> = [
+      ['dailyPage', { page: 'declaration' }, 'declaration.topicsPaid'], ['dailyPage', { page: 'story' }, 'story.pastPaid'],
+      ['dailyPage', { page: 'stories' }, 'story.pastPaid'], ['dailyPage', { page: 'plans' }, 'plan.paidNote'], ['madeForYou', {}, 'madeForYou.plans'],
+      ['settings', {}], ['today', {}], ['nights', {}], ['chat', {}], ['more', {}], ['chatMemory', {}],
+    ];
+    for (const [name, params, must] of pages) {
+      const say = `${language} ${name} ${params.page ?? ''}`;
+      const grown = await offered(name, { ...teen, age: 'adult' }, params);
+      if (must) assert.ok(grown.keys.includes(must), `${say}: the adult control offers ${must}, got ${grown.keys}`);
+      assert.deepEqual(await offered(name, teen, params), grown, `${say}: a teen is offered what an adult is`);
+      if (name !== 'chat' && name !== 'chatMemory') {
+        const child = await offered(name, { ...teen, age: 'child' }, params);
+        assert.deepEqual(child, { keys: [], prices: [] }, `${say}: a child`);
+      }
     }
   }
 });
 
-test('Teen Story Shorts: a locked Short says what is free, with no button and no price; an adult gets the plan button', async () => {
+test('Story Shorts: a locked Short gives a teen the same plan button and label as an adult; a child is told what is free', async () => {
   const items = [0, 1, 2, 3, 4].map(n => ({ id: `short-${n}`, storyId: `story-${n}`, posterId: `short-${n}`, title: `Short ${n}`, lang: 'en' }));
   const Shorts = require('../app/shorts/[id]').default;
-  for (const age of ['teen', 'adult'] as const) {
+  for (const age of ['teen', 'adult', 'child'] as const) {
     await (globalThis as any).__pbsStorage.setItem('peace-be-still-story-shorts-manifest', JSON.stringify({ at: Date.now(), manifest: { version: 1, items } }));
     const tree = await mount('notFound', { ...base, age, journey: 'psalm-nights' }, { id: 'short-4' }, Shorts);
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
@@ -911,41 +910,43 @@ test('Teen Story Shorts: a locked Short says what is free, with no button and no
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
       try {
         const shown = strings(slide);
-        if (age === 'teen') {
+        if (age === 'child') {
           assert.ok(shown.includes(en['free.shorts'].replace('%{count}', '3')) && shown.includes(en['free.locked']), shown);
           assert.ok(!shown.includes(en['shorts.upgradeCta']) && !shown.includes(en['shorts.lockedLabel']) && !/\$\d/.test(shown), shown);
-          assert.ok(!host(slide, 'Pressable').some(n => textOf(n).includes(en['shorts.upgradeCta'])));
-        } else assert.ok(shown.includes(en['shorts.upgradeCta']) && shown.includes(en['shorts.lockedLabel']), shown);
+        } else {
+          assert.ok(shown.includes(en['shorts.upgradeCta']) && shown.includes(en['shorts.lockedLabel']), `${age}: ${shown}`);
+          assert.ok(host(slide, 'Pressable').some(n => textOf(n).includes(en['shorts.upgradeCta'])), age);
+        }
       } finally { await act(async () => slide.unmount()); }
     } finally { await act(async () => tree.unmount()); }
   }
   await (globalThis as any).__pbsStorage.removeItem('peace-be-still-story-shorts-manifest');
 });
 
-test('Teen Short covers on Today are labelled free, not by plan; an adult hears the plan label', async () => {
+test('Short covers on Today: a teen hears the same plan label as an adult; a child hears what is free', async () => {
   const items = [0, 1, 2, 3, 4].map(n => ({ id: `short-${n}`, storyId: `story-${n}`, posterId: `short-${n}`, title: `Short ${n}`, lang: 'en' }));
   const { ShortsRow } = require('../src/shorts/ShortsRow');
-  for (const age of ['teen', 'adult'] as const) {
+  for (const age of ['teen', 'adult', 'child'] as const) {
     await (globalThis as any).__pbsStorage.setItem('peace-be-still-story-shorts-manifest', JSON.stringify({ at: Date.now(), manifest: { version: 1, items } }));
     const tree = await mount('notFound', { ...base, age, journey: 'psalm-nights' }, {}, () => <ShortsRow />);
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
     try {
       const labels = host(tree, 'Pressable').map(n => String(n.props.accessibilityLabel ?? '')).join(' | ');
-      assert.ok(labels.includes(en[age === 'teen' ? 'free.locked' : 'shorts.lockedLabel']), labels);
-      assert.ok(!labels.includes(en[age === 'teen' ? 'shorts.lockedLabel' : 'free.locked']), labels);
+      assert.ok(labels.includes(en[age === 'child' ? 'free.locked' : 'shorts.lockedLabel']), `${age}: ${labels}`);
+      assert.ok(!labels.includes(en[age === 'child' ? 'shorts.lockedLabel' : 'free.locked']), `${age}: ${labels}`);
     } finally { await act(async () => tree.unmount()); }
   }
   await (globalThis as any).__pbsStorage.removeItem('peace-be-still-story-shorts-manifest');
 });
 
-test('A teen on a locked Made for you session is told what is free, never that a subscription includes it', async () => {
+test('A locked Made for you session tells a teen what it tells an adult: a subscription includes it', async () => {
   for (const age of ['teen', 'adult'] as const) {
     const player = testPlayer(audioTracks[0], null);
     const tree = await mount('listen', { ...base, age, journey: 'psalm-nights' }, { track: 'made-for-you-preview-session' });
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
     try {
       const shown = strings(tree);
-      assert.ok(shown.includes(en[age === 'teen' ? 'madeForYou.free' : 'madeForYou.locked']), `${age}: ${shown}`);
+      assert.ok(shown.includes(en['madeForYou.locked']), `${age}: ${shown}`);
     } finally { await act(async () => tree.unmount()); await player.dispose(); }
   }
 });
@@ -2254,42 +2255,34 @@ test('restore checks the store and grants access only when paid is active', asyn
   } finally { await closePaid(tree); }
 });
 
-test('a teen who opens the paywall by a link goes back to Today with nothing on sale; an adult stays; a teen with a plan keeps the screen', async () => {
-  const tree = await mountPaid({ ...readyForPaid, age: 'teen' });
-  try {
-    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
-    assert.equal(host(tree, 'Redirect')[0]?.props.href, '/today');
-    assert.doesNotMatch(strings(tree), /Join |\$\d/);
-    assert.deepEqual(fakePurchaseCalls.filter(call => call === products.products.yearly.id), [], 'nothing bought');
-  } finally { await closePaid(tree); }
-  const grown = await mountPaid(readyForPaid);
-  try {
-    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
-    assert.equal(host(grown, 'Redirect').length, 0);
-    assert.match(strings(grown), /\$\d/);
-  } finally { await closePaid(grown); }
-  try {
-    const member = await asPaid(() => mount('paid', { ...readyForPaid, age: 'teen' }));
-    try {
-      assert.equal(host(member, 'Redirect').length, 0);
-      assert.ok(strings(member).includes(en['paid.cancel']), strings(member));
-    } finally { await act(async () => member.unmount()); }
-  } finally { storePaid = false; (globalThis as any).__pbsPlatform = 'web'; (globalThis as any).__pbsExpoConfig = undefined; }
-});
-
-test('a teen on the paywall while the store never answers has Close to Today, not a bare spinner', async () => {
-  const answering = (globalThis as any).__pbsPurchases.getCustomerInfo;
-  (globalThis as any).__pbsPurchases.getCustomerInfo = () => new Promise(() => {});
-  try {
-    const tree = await mountPaid({ ...readyForPaid, age: 'teen' });
+test('a teen on the paywall sees each plan and price and reaches the store\'s purchase sheet; Write your own night is never promised to her', async () => {
+  for (const door of ['faith', 'mindset'] as const) {
+    const person = { ...readyForPaid, age: 'teen', voice: 'plain', ...(door === 'mindset' ? { door, journey: 'imagination-nights' } : {}) } as const;
+    const tree = await mountPaid(person);
     try {
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
-      assert.equal(host(tree, 'Redirect').length, 0, 'the store has not answered');
-      assert.doesNotMatch(strings(tree), /Join |\$\d/);
-      await press(tree, en['paid.close']);
-      assert.deepEqual(calls.at(-1), ['replace', '/today']);
+      assert.equal(host(tree, 'Redirect').length, 0, `${door}: she stays`);
+      assert.match(strings(tree), /\$\d/, `${door}: the price`);
+      assert.ok(!strings(tree).includes(en['paid.ownNight']), `${door}: ${strings(tree)}`);
+      await press(tree, /Join /);
+      assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id], `${door}: the store is asked to sell it`);
     } finally { await closePaid(tree); }
-  } finally { (globalThis as any).__pbsPurchases.getCustomerInfo = answering; (globalThis as any).__pbsExpoConfig = undefined; }
+  }
+});
+
+
+test('Ask to Buy leaves paid access locked until the RevenueCat listener reports approval', async () => {
+  const tree = await mountPaid({ ...readyForPaid, age: 'teen' }, () => { purchaseError = '20'; });
+  try {
+    await press(tree, /Join /);
+    assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id]);
+    assert.match(strings(tree), /waiting for a parent or guardian/);
+    assert.equal(gate(tree), 'false true');
+    assert.equal(paidControls(tree).length, 0);
+    await act(async () => listeners.forEach(fn => fn(customerInfo(true))));
+    assert.equal(gate(tree), 'true true');
+    assert.doesNotMatch(strings(tree), /waiting for a parent or guardian/);
+  } finally { await closePaid(tree); }
 });
 
 test('a pending purchase leaves paid access locked until the RevenueCat listener reports approval', async () => {
@@ -2567,13 +2560,13 @@ async function nightPlayer(track: Track, value: Settings, baseUrl: string | null
 }
 const daysAgo = (n: number) => nightOf(new Date(Date.now() - n * 86_400_000));
 
-test('an open night shows a teen no download-with-a-plan note; the same night shows an adult the note', async () => {
+test('an open night shows a teen the download-with-a-plan note an adult sees', async () => {
   for (const age of ['teen', 'adult'] as const) {
     nightsRecord = null;
     const s = await nightPlayer(sleepTrack('psalm-night', 'en'), { ...base, journey: 'psalm-nights', age, voice: 'plain' });
     try {
       assert.ok(button(s.tree, en['listen.play']), `${age}: the first night is open`);
-      assert.equal(strings(s.tree).includes(en['listen.paidDownload']), age === 'adult', `${age}: ${strings(s.tree)}`);
+      assert.ok(strings(s.tree).includes(en['listen.paidDownload']), `${age}: ${strings(s.tree)}`);
     } finally { await s.close(); }
   }
 });
@@ -2617,20 +2610,21 @@ test('a free listener gets the first night, then one a week, and a used week sho
   try { assert.ok(button(s.tree, en['listen.play'])); } finally { await s.close(); }
 });
 
-test('a teen who has used this week\'s night is told when the next one opens, never a price', async () => {
-  nightsRecord = JSON.stringify([daysAgo(10), daysAgo(3)]);
-  const s = await nightPlayer(sleepTrack('psalm-night', 'en'), { ...base, journey: 'psalm-nights', age: 'teen', voice: 'plain' });
-  try {
-    // ok(), not equal(): printing a whole screen node on failure runs the machine out of memory.
-    assert.ok(!button(s.tree, en['listen.play']), 'the week is used');
-    assert.ok(!button(s.tree, en['listen.seePlans']), 'a teen is never offered plans');
-    const [y, m, d] = nightOf(new Date()).split('-').map(Number);
-    const next = new Date(y, m - 1, d + 4);
-    const day = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(next.getFullYear(), next.getMonth(), next.getDate()));
-    assert.ok(texts(s.tree).includes(i18n.t('listen.nextFreeNight', { locale: 'en', day })), strings(s.tree));
-    assert.ok(texts(s.tree).includes(en['listen.psalmWeekly']));
-    for (const k of ['listen.everyNight', 'listen.paidDownload', 'listen.psalmAllowance'] as const) assert.ok(!strings(s.tree).includes(en[k]), k);
-  } finally { await s.close(); }
+test('a teen who has used this week\'s night is told when the next one opens and offered the plan, like an adult', async () => {
+  for (const age of ['teen', 'adult'] as const) {
+    nightsRecord = JSON.stringify([daysAgo(10), daysAgo(3)]);
+    const s = await nightPlayer(sleepTrack('psalm-night', 'en'), { ...base, journey: 'psalm-nights', age, voice: 'plain' });
+    try {
+      // ok(), not equal(): printing a whole screen node on failure runs the machine out of memory.
+      assert.ok(!button(s.tree, en['listen.play']), 'the week is used');
+      assert.ok(button(s.tree, en['listen.seePlans']), `${age}: the way to the plans`);
+      const [y, m, d] = nightOf(new Date()).split('-').map(Number);
+      const next = new Date(y, m - 1, d + 4);
+      const day = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(next.getFullYear(), next.getMonth(), next.getDate()));
+      assert.ok(texts(s.tree).includes(i18n.t('listen.nextFreeNight', { locale: 'en', day })), strings(s.tree));
+      assert.ok(texts(s.tree).includes(en['listen.everyNight']), `${age}: ${strings(s.tree)}`);
+    } finally { await s.close(); }
+  }
 });
 
 test('the locked night names the next free date in the app language, not in English', async () => {
@@ -4308,24 +4302,13 @@ test('Settings: the free lane gets the one still-water button, verb first, with 
     } finally { await act(async () => free.unmount()); }
     const mind = await mount('settings', { ...base, door: 'mindset', journey: 'imagination-nights' });
     try { assert.equal(pills(mind)[0]?.props.accessibilityLabel, en['paid.offer.cta.mindset']); } finally { await act(async () => mind.unmount()); }
-    // A teen is offered nothing: no button and no price, only the way to restore or cancel a plan already bought.
-    chatRecord = JSON.stringify({ age: 'teen', token: 'render-token', installId: 'render-install' });
+    // A teen gets the same button (her ruling 24 Dec 2026).
     const teen = await mount('settings', { ...base, age: 'teen', journey: 'young-faith' });
-    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
     try {
-      assert.equal(pills(teen).length, 0);
-      assert.doesNotMatch(strings(teen), /\$\d/);
-      assert.ok(!host(teen, 'Text').some(n => n.props.testID === 'offer-price'));
-      assert.ok(strings(teen).includes(en['paid.restore']) && strings(teen).includes(en['paid.cancel']), strings(teen));
-      const opened: string[] = [];
-      (globalThis as any).__pbsOpenURL = async (url: string) => { opened.push(url); };
-      await press(teen, en['paid.cancel']);
-      assert.equal(opened.length, 1);
-      assert.match(opened[0], /subscriptions/);
-      await press(teen, en['paid.restore']);
-      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
-      assert.ok(strings(teen).includes(en['paid.nothingToRestore']), strings(teen));
-    } finally { (globalThis as any).__pbsOpenURL = undefined; await act(async () => teen.unmount()); }
+      assert.equal(pills(teen)[0]?.props.accessibilityLabel, en['paid.offer.cta.faith']);
+      await press(teen, en['paid.offer.cta.faith']);
+      assert.deepEqual(calls.pop(), ['push', '/paid']);
+    } finally { await act(async () => teen.unmount()); }
     asSubscriber(true);
     const member = await mount('settings', readyForPaid);
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
@@ -4339,11 +4322,11 @@ test('Settings: the free lane gets the one still-water button, verb first, with 
   const child = await mount('settings', { ...base, age: 'child', journey: 'psalm-nights' });
   try {
     assert.equal(pills(child).length, 0);
-    for (const key of ['paid.offer.cta.faith', 'paid.yours', 'paid.title', 'paid.restore', 'paid.cancel'] as const) assert.ok(!texts(child).includes(en[key]), key);
+    for (const key of ['paid.offer.cta.faith', 'paid.yours', 'paid.title'] as const) assert.ok(!texts(child).includes(en[key]), key);
   } finally { await act(async () => child.unmount()); }
 });
 
-test('Today and the empty chat: an adult on the free lane sees one calm paid card under today\'s items (door words, store prices, Not now for two weeks); a member, a teen or a child never does', async () => {
+test('Today and the empty chat: an adult or a teen on the free lane sees one calm paid card under today\'s items (door words, store prices, Not now for two weeks); a member or a child never does', async () => {
   local.delete(OFFER_HIDDEN_KEY);
   const card = (tree: ReactTestRenderer) => tree.root.findAll(n => n.props.testID === 'paid-card' && (n.type as unknown) === 'View');
   try {
@@ -4379,8 +4362,22 @@ test('Today and the empty chat: an adult on the free lane sees one calm paid car
       const words = textOf(card(mind)[0]);
       assert.ok(words.includes(en['paid.offer.head.mindset']) && !words.includes(en['paid.offer.head.faith']) && !/Bible/.test(words), words);
     } finally { await act(async () => mind.unmount()); }
-    for (const person of [{ ...base, age: 'teen', journey: 'young-faith' }, { ...readyForPaid }] as Settings[]) {
-      if (person.age === 'adult') asSubscriber(true);
+    local.delete(OFFER_HIDDEN_KEY);
+    for (const door of ['faith', 'mindset'] as const) {
+      const teen = await mount('today', { ...base, age: 'teen', voice: 'plain', door, journey: door === 'faith' ? 'young-faith' : 'imagination-nights' });
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      try {
+        assert.equal(card(teen).length, 1, `${door}: ${strings(teen)}`);
+        const words = textOf(card(teen)[0]);
+        assert.ok(words.includes(en[door === 'faith' ? 'paid.offer.head.faith' : 'paid.offer.head.mindset']), words);
+        assert.ok(words.includes(en['paid.offer.price'].replace('%{monthly}', '$6.29').replace('%{yearly}', '$38.49')), words);
+        assert.ok(!words.includes(en['paid.offer.body.mindsetOwnNight']), words);
+        await press(teen, en[door === 'faith' ? 'paid.offer.cta.faith' : 'paid.offer.cta.mindset']);
+        assert.deepEqual(calls.pop(), ['push', '/paid']);
+      } finally { await act(async () => teen.unmount()); }
+    }
+    for (const person of [{ ...readyForPaid }] as Settings[]) {
+      asSubscriber(true);
       const tree = await mount('today', person);
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
       try { assert.equal(card(tree).length, 0, `${person.age} ${storePaid ? 'member' : 'free'}`); } finally { await act(async () => tree.unmount()); }
