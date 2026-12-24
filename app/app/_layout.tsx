@@ -6,8 +6,10 @@ import { SplineSansMono_500Medium } from '@expo-google-fonts/spline-sans-mono';
 import { useFonts } from 'expo-font';
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import React from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, StatusBar, View } from 'react-native';
+import { Text } from '../src/ui/Text';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { crashes } from '../src/crash';
 import { PurchasesProvider } from '../src/purchases/provider';
 import { ReminderSync } from '../src/reminders';
 import { SettingsProvider, useSettings, useT } from '../src/settings';
@@ -17,8 +19,14 @@ import { ErrorScreen } from '../src/ui/ErrorScreen';
 import { fonts } from '../src/theme/tokens';
 
 /** Any screen that throws lands here (expo-router's route error boundary), never on a white screen. */
-export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
-  return <ErrorScreen retry={() => void retry()} />;
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  return <Caught error={error} retry={() => void retry()} />;
+}
+
+/** The error screen, and the crash report that goes with it (adult phones only: src/crash). */
+function Caught({ error, retry }: { error: Error; retry: () => void }) {
+  React.useEffect(() => { void crashes.report(error, false); }, [error]);
+  return <ErrorScreen retry={retry} />;
 }
 
 export default function RootLayout() {
@@ -35,7 +43,10 @@ export default function RootLayout() {
 }
 
 export function Root({ fontsLoaded }: { fontsLoaded: boolean }) {
-  const { ready, readFailed, saveFailed } = useSettings();
+  const { settings, ready, readFailed, saveFailed } = useSettings();
+  // Unknown until the settings are read, and unknown sends nothing.
+  const age = ready && !readFailed ? settings.age ?? null : null;
+  React.useEffect(() => { if (ready) void crashes.setAge(age); }, [ready, age]);
   const t = useT();
   const c = usePalette();
   if (!ready || !fontsLoaded) return <View style={{ flex: 1, backgroundColor: c.bg, justifyContent: 'center' }}><ActivityIndicator color={c.accent} /></View>;
@@ -43,6 +54,8 @@ export function Root({ fontsLoaded }: { fontsLoaded: boolean }) {
   if (readFailed) return <Screen><Body muted={false} style={{ marginTop: 40 }}><Text accessibilityRole="alert">{t('error.read')}</Text></Body></Screen>;
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
+      {/* Android draws the status bar icons white unless told: invisible on cream. */}
+      <StatusBar barStyle={c.dark || saveFailed ? 'light-content' : 'dark-content'} />
       <ReminderSync />
       {saveFailed ? (
         <SafeAreaView edges={['top']} style={{ backgroundColor: c.wine }}>

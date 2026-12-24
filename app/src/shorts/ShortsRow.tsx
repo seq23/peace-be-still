@@ -3,7 +3,8 @@
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
+import { Text } from '../ui/Text';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { usePurchases } from '../purchases/provider';
 import { offersPlans } from '../gates';

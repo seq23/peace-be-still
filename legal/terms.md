@@ -16,7 +16,7 @@ You must be at least 13 to use chat. If you are 13 to 17, a parent or guardian m
 
 The free version is free with no time limit: the whole Bible in text and most chapters in audio, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day; on an iPhone, your very first chat goes to the paid AI service, which does not use what you type to improve its AI), the first sleep night and then one a week, a daily declaration, basic 7-day plans, saved verses, the journal, the streak and share cards.
 
-A paid plan adds unlimited Bible chat, chat that remembers, a session every night, sessions made for you, every past story, longer plans, declaration topics and offline downloads. With a paid plan: unlimited Bible chat. Up to 50 messages a day that the AI service does not use to improve its AI. After that, chat keeps going on free AI services that may use what you type. What you type in messages the paid AI service answers is not used to improve its AI. It is sold monthly or yearly.
+A paid plan adds unlimited Bible chat, chat that remembers, a session every night, sessions made for you, every past story, longer plans, declaration topics and offline downloads. With a paid plan: unlimited Bible chat. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI. It is sold monthly or yearly.
 
 What is free stays free. While you stay subscribed, your price does not go up.
 

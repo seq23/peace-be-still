@@ -168,7 +168,8 @@ export function createWays(storage: WaysStorage, wishNow: () => Promise<string |
     /** A round of five on paper; near the end of a set it fills what is left. */
     paper55: (wishId: string, day: string) => change(wishId, raw => add55(raw, day, ROUND_55)),
     restart55: (wishId: string) => change(wishId, raw => ({ ...raw, run: { sets: 0, lines: 0, last: null } })),
-    tap: (wishId: string, day: string, tap: Tap) => change(wishId, raw => onDay(raw, day, d => ({ ...d, [tap]: d[tap] + 1 }))),
+    /** Repeating has no ceiling; the mirror and the whisper stop at three, however fast she taps. */
+    tap: (wishId: string, day: string, tap: Tap) => change(wishId, raw => onDay(raw, day, d => ({ ...d, [tap]: tap === 'repeat' ? d[tap] + 1 : Math.min(d[tap] + 1, SAY_TIMES) }))),
     /** Kept as she types, empty included: clearing the box is her choice. */
     thing: (wishId: string, day: string, field: 'thing' | 'then', text: string) => change(wishId, raw => onDay(raw, day, d => ({ ...d, [field]: cut(text, LINE_MAX) }))),
     did: (wishId: string, day: string) => change(wishId, raw => onDay(raw, day, d => ({ ...d, did: 1 }))),

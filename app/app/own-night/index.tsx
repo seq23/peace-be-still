@@ -4,7 +4,7 @@ import React from 'react';
 import { onboarded, startRoute } from '../../src/model';
 import { useCanUse } from '../../src/purchases/provider';
 import { useSettings, useT } from '../../src/settings';
-import { savedNights } from '../../src/ownNight/adapters';
+import { nightDrafts, savedNights } from '../../src/ownNight/adapters';
 import { isOwnNightPreview, previewWrite, reportMoment, writeScene } from '../../src/ownNight/api';
 import { showsOwnNight } from '../../src/ownNight/Entry';
 import { OwnNightScreen, type OwnNightConsent } from '../../src/ownNight/Screen';
@@ -35,7 +35,7 @@ export default function OwnNightRoute() {
   return <OwnNightScreen key={`${settings.age}:${locale}:${previewState ?? ''}`} lang={lang}
     paid={canUse('ownNight') && previewState !== 'locked'} saved={savedNights}
     write={input => write(settings.age, input)}
-    consent={consent} hope={hope}
+    consent={consent} hope={hope} drafts={previewState === undefined ? nightDrafts : undefined}
     report={reason => previewState !== undefined ? Promise.resolve(true) : reportMoment(settings.age, reason)} startEditing={!!previewState && previewState !== 'locked'}
     close={() => router.canGoBack() ? router.back() : router.replace('/nights')}
     plans={() => router.push('/paid')}

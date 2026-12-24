@@ -1,5 +1,6 @@
 import type { Language } from '../i18n';
 import type { Age, Door } from '../model';
+import { CALL_WAIT_MS, CHAT_WAIT_MS, within } from '../net';
 import { madeForYouToken } from './paidStub';
 
 export type Kind = 'psalm' | 'imagination';
@@ -25,6 +26,7 @@ export type SessionContext = { age: Age; door: Door; lang: 'en' | 'es'; kind: Ki
 export type ReportReason = 'hurtful' | 'wrong' | 'unsafe' | 'other';
 
 export class SessionError extends Error {
+  override name = 'SessionError';
   constructor(readonly code: string) { super(code); }
 }
 
@@ -34,7 +36,7 @@ export const madeForYouApi = {
   list: (context: SessionContext, signal?: AbortSignal) => request<Shelf>(context, { signal }),
   submit: (context: SessionContext, text: string) => request<Submission>(context, {
     method: 'POST', body: JSON.stringify({ kind: context.kind, lang: context.lang, door: context.door, text, ...(context.shown ? { shown: context.shown } : {}) }),
-  }),
+  }, {}, CHAT_WAIT_MS),
   play: (context: SessionContext, id: string, signal?: AbortSignal) => request<{ url: string }>(context, { signal }, { play: id }),
   /** One session, or every session she has when no id is given. */
   remove: (context: Pick<SessionContext, 'age'>, id?: string) =>
@@ -43,15 +45,17 @@ export const madeForYouApi = {
     call<{ reported: true }>(context.age, '/report', { method: 'POST', body: JSON.stringify({ session: id, reason }) }),
 };
 
-function request<T>({ age, kind, lang }: SessionContext, init: RequestInit, extra: Record<string, string> = {}): Promise<T> {
-  return call<T>(age, `/made-for-you?${new URLSearchParams({ kind, lang, ...extra })}`, init);
+function request<T>({ age, kind, lang }: SessionContext, init: RequestInit, extra: Record<string, string> = {}, waitMs = CALL_WAIT_MS): Promise<T> {
+  return call<T>(age, `/made-for-you?${new URLSearchParams({ kind, lang, ...extra })}`, init, waitMs);
 }
 
-async function call<T>(age: Age, path: string, init: RequestInit): Promise<T> {
-  const response = await fetch(`${base()}${path}`, {
-    ...init, headers: { 'content-type': 'application/json', authorization: `Bearer ${await madeForYouToken(age)}` },
-  });
-  const result = await response.json();
-  if (!response.ok) throw new SessionError(result.error ?? 'UNAVAILABLE');
-  return result as T;
+async function call<T>(age: Age, path: string, init: RequestInit, waitMs = CALL_WAIT_MS): Promise<T> {
+  return within(waitMs, async signal => {
+    const response = await fetch(`${base()}${path}`, {
+      ...init, signal, headers: { 'content-type': 'application/json', authorization: `Bearer ${await madeForYouToken(age)}` },
+    });
+    const result = await response.json();
+    if (!response.ok) throw new SessionError(result.error ?? 'UNAVAILABLE');
+    return result as T;
+  }, init.signal);
 }

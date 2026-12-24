@@ -154,6 +154,13 @@ test('saying it three times makes the day done; twice does not', async () => {
   assert.equal(wayDoneToday(p.ways.state().ways!, DAY), true);
 });
 
+test('a fast double tap never takes the mirror or the whisper past three; repeating has no ceiling', async () => {
+  const p = await withWish();
+  for (const way of ['mirror', 'whisper', 'repeat'] as const) await Promise.all([1, 2, 3, 4, 5].map(() => p.ways.tap(p.id, DAY, way)));
+  const counts = JSON.parse(p.files.get('ways.json')!).days[DAY];
+  assert.deepEqual([counts.mirror, counts.whisper, counts.repeat], [3, 3, 5]);
+});
+
 test('a damaged count never locks her wish or pages, is never written over, and can be started again', async () => {
   const p = await withWish();
   assert.ok(await p.ways.paper369(p.id, DAY, 0));

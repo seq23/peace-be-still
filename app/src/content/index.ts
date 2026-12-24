@@ -44,10 +44,23 @@ const FEAST_STORIES: Record<string, string> = {
   '12-25': 'core-050-wise-men',
 };
 
+/** Easter Sunday of a year, as `month-day`. The date moves, so it is worked out: the Gregorian computus
+ * (Meeus, Jones and Butcher), https://en.wikipedia.org/wiki/Date_of_Easter#Anonymous_Gregorian_algorithm */
+export function easterDay(year: number): string {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  return `${Math.floor(n / 31)}-${(n % 31) + 1}`;
+}
+
 /** Today's story: the day's own story when it has one on this person's shelf, else the shelf in order, one a day, round and round. */
 export function storyFor(list: readonly Story[], date: Date): Story | undefined {
   if (!list.length) return undefined;
-  const feast = FEAST_STORIES[`${date.getMonth() + 1}-${date.getDate()}`];
+  const day = `${date.getMonth() + 1}-${date.getDate()}`;
+  const feast = day === easterDay(date.getFullYear()) ? 'core-059-he-is-risen' : FEAST_STORIES[day];
   return list.find(story => story.id === feast) ?? at(list, dayNumber(date));
 }
 

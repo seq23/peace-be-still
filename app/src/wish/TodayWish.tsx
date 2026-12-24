@@ -1,9 +1,9 @@
 // Today's Mindset card: "My wish", or `before` (the "Your scene" card) while her language waits and nothing is saved.
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../ui/Text';
 import { clock, inSmallHours } from '../clock';
-import { dayKey } from '../model';
 import { useReminder } from '../reminders';
 import { useSettings } from '../settings';
 import { fonts } from '../theme/tokens';
@@ -15,7 +15,7 @@ import { letWishGo, useCameBack, useWishBook, useWishWays, wishVisit } from './p
 import { Alert, Unreadable, useWishT } from './ui';
 import { isQuiet, offeredDone, practiceDay } from './ways';
 
-export function TodayWish({ now, before }: { now: Date; before: React.ReactNode }) {
+export function TodayWish({ before }: { before: React.ReactNode }) {
   const { settings } = useSettings();
   const t = useWishT();
   const c = usePalette();
@@ -59,7 +59,7 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
   const day = practiceDay(clock.now());
   // On her monthly day Today offers the begin and let go, whatever else she chose.
   const way = isMonthly(book.monthly, clock.now()) && isOn('letgo') ? 'letgo' : wayFor(ways?.chosen, day);
-  const onDay = (at: number) => dayKey(new Date(at)) === dayKey(now);
+  const onDay = (at: number) => practiceDay(new Date(at)) === day;
   // A page written today counts, except for 3-6-9, which comes back for each part of the day. A line she noticed
   // today is what "It's showing up" asks for.
   const wrote = way !== '369' && book.pages.some(page => onDay(page.savedAt));

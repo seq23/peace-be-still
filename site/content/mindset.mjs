@@ -1256,7 +1256,7 @@ const HUB_EN = {
     ["What does the Mindset chat do?", `<p>Say what is on your mind and get a short, calm answer. Every answer is marked AI; it is not a counselor or a person. If you mention self-harm or abuse, it shows the 988 Lifeline and other help straight away.</p>
 <ul>
 <li><strong>Free chat</strong> is one chat a day, up to ${F.free} messages (ages 13 to 17: one AI answer a day). It uses a free AI service that may keep what you type, so the app asks before your first free chat.</li>
-<li><strong>With a paid plan</strong>, up to ${F.paid} messages a day that the AI service does not use to improve its AI. After that, chat keeps going on free AI services that may use what you type.</li>
+<li><strong>With a paid plan</strong>, up to ${F.paid} messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available.</li>
 </ul>`],
     ["What is free, and what does a plan add?", `<ul>
 <li><strong>Free, for good:</strong> the daily declaration, your first Imagination Night then one a week, one chat a day, and a journal that stays on your phone. No ads.</li>
@@ -1265,7 +1265,7 @@ const HUB_EN = {
   ],
   faq: [
     ["Is the Mindset door religious?", "Only if you choose. It has no religious content unless you turn it on in Settings. It is daily declarations, imagination at night and a calm chat."],
-    ["Is the Mindset chat private?", `Free chat uses a free AI service that may keep what you type, and the app asks before your first one. A paid plan gives you up to ${F.paid} messages a day that the AI service does not use to improve its AI. After that, chat keeps going on free AI services that may use what you type.`],
+    ["Is the Mindset chat private?", `Free chat uses a free AI service that may keep what you type, and the app asks before your first one. A paid plan gives you up to ${F.paid} messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available.`],
     ["Is the chat a therapist?", "No. It is AI, it says so on every answer, and it is not a counselor or a person. If you mention self-harm, it shows the 988 Lifeline straight away."],
     ["Can teenagers use it?", "Chat is for ages 13 and up. Under 13, the app sends no chat to our service."],
   ],
@@ -1295,7 +1295,7 @@ const HUB_ES = {
     ["¿Qué hace el chat de Mentalidad?", `<p>Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada respuesta está marcada como IA; no es un consejero ni una persona. Si mencionas hacerte daño o abuso, muestra la línea 988 y otras ayudas de inmediato.</p>
 <ul>
 <li><strong>El chat gratis</strong> es un chat al día, hasta ${F.free} mensajes (de 13 a 17 años: una respuesta de la IA al día). Usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero.</li>
-<li><strong>Con un plan de pago</strong>, hasta ${F.paid} mensajes al día que el servicio de IA no usa para mejorar su IA. Después, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes.</li>
+<li><strong>Con un plan de pago</strong>, hasta ${F.paid} mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles.</li>
 </ul>`],
     ["¿Qué es gratis y qué suma un plan?", `<ul>
 <li><strong>Gratis, para siempre:</strong> la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario que se queda en tu teléfono. Sin anuncios.</li>
@@ -1304,7 +1304,7 @@ const HUB_ES = {
   ],
   faq: [
     ["¿La puerta de Mentalidad es religiosa?", "Solo si tú quieres. No tiene contenido religioso salvo que lo actives en Ajustes. Son declaraciones diarias, imaginación en la noche y un chat tranquilo."],
-    ["¿El chat de Mentalidad es privado?", `El chat gratis usa un servicio de IA gratis que puede guardar lo que escribes, y la app pregunta antes del primero. Con un plan de pago tienes hasta ${F.paid} mensajes al día que el servicio de IA no usa para mejorar su IA. Después, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes.`],
+    ["¿El chat de Mentalidad es privado?", `El chat gratis usa un servicio de IA gratis que puede guardar lo que escribes, y la app pregunta antes del primero. Con un plan de pago tienes hasta ${F.paid} mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles.`],
     ["¿El chat es un terapeuta?", "No. Es IA, lo dice en cada respuesta, y no es un consejero ni una persona."],
     ["¿Pueden usarlo adolescentes?", "El chat es para mayores de 13 años."],
   ],

@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync } from 'node:zlib';
-import { displayRuns, formatReference, parseReference, TRANSLATION_CREDIT, translationFor } from '../src/bible/core';
+import { BOOKS, displayRuns, formatReference, parseReference, splitTitle, TRANSLATION_CREDIT, translationFor } from '../src/bible/core';
 import { mindsetDeclarations, mindsetTopics, plans } from '../src/screens/daily/content';
 import { byTopic, dailyDeclaration, momentLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
 import type { DailyPage } from '../src/screens/daily/Daily';
@@ -14,6 +14,7 @@ import { test, beforeEach, mock } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { create, act, type ReactTestRenderer, type ReactTestInstance } from 'react-test-renderer';
 import products from '../src/config/products.json';
+import { fonts } from '../src/theme/tokens';
 import { createDownloads } from '../src/player/downloads';
 import { trackTitle, type Track } from '../src/player/library';
 import { chapterTitles } from '../src/player/books';
@@ -40,12 +41,16 @@ let purchaseError: string | undefined;
 let restorePaid = false;
 let restoreWait: Promise<void> | undefined;
 let introPrice: object | null = null;
+// The store's number for each price; a test takes one away to see the saving line go.
+let yearlyPrice: number | undefined = 38.49;
+let monthlyPrice: number | undefined = 6.29;
 const packageFor = (plan: 'yearly' | 'monthly') => ({
   identifier: plan === 'yearly' ? '$rc_annual' : '$rc_monthly',
   product: {
     // RevenueCat names a Play subscription's base plan `<subscription id>:<base plan id>`.
     identifier: (globalThis as any).__pbsPlatform === 'android' ? `${products.products[plan].id}:${products.products[plan].playBasePlan}` : products.products[plan].id,
     subscriptionPeriod: plan === 'yearly' ? 'P1Y' : 'P1M',
+    price: plan === 'yearly' ? yearlyPrice : monthlyPrice,
     priceString: plan === 'yearly' ? '$38.49' : '$6.29',
     pricePerMonthString: plan === 'yearly' ? '$3.21' : null,
     introPrice,
@@ -126,6 +131,8 @@ const { i18n } = require('../src/i18n');
 const en = require('../src/i18n/en.json');
 const es = require('../src/i18n/es.json');
 const ko = require('../src/i18n/ko.json');
+const { madeForYouCopy } = require('../src/madeForYou/copy') as typeof import('../src/madeForYou/copy');
+const { colors } = require('../src/theme/tokens') as typeof import('../src/theme/tokens');
 const screens = {
   root: require('../app/_layout'),
   onboarding: require('../app/(onboarding)/_layout').default,
@@ -758,6 +765,11 @@ test('Saved verses and the journal, opened from More with nothing in them, say w
     const journal = await mount('dailyPage', value, { page: 'journal' });
     assert.ok(strings(journal).includes(copy['daily.title.journal']));
     assert.equal(host(journal, 'TextInput')[0].props.placeholder, copy['daily.note']);
+    // A14: before she types, the page says which day this is and where it goes; Back has the arrow.
+    const day = new Intl.DateTimeFormat(value.language, { dateStyle: 'medium' }).format(new Date());
+    assert.ok(strings(journal).includes(day), `today's date (${day}): ${strings(journal)}`);
+    assert.ok(strings(journal).includes(copy['daily.journalWhere']), strings(journal));
+    assert.ok(strings(journal).includes(`←  ${copy['common.back']}`), strings(journal));
   }
 });
 
@@ -805,6 +817,74 @@ test('a settings read failure shows only the message: nothing can be tapped, so 
   assert.match(strings(tree), /saved settings could not be read/);
   assert.equal(host(tree, 'Pressable').length, 0);
   assert.equal(host(tree, 'Stack').length, 0);
+});
+
+test('status bar icons are dark on a cream screen and light on a dark or night one', async () => {
+  const bars = (tree: ReactTestRenderer) => host(tree, 'StatusBar').map(n => n.props.barStyle);
+  const root = async () => {
+    let tree!: ReactTestRenderer;
+    await act(async () => { tree = create(<SettingsProvider><screens.root.Root fontsLoaded /></SettingsProvider>); });
+    return bars(tree);
+  };
+  assert.deepEqual(await root(), ['dark-content']);
+  (globalThis as any).__pbsScheme = 'dark';
+  assert.deepEqual(await root(), ['light-content']);
+  (globalThis as any).__pbsScheme = 'light';
+  setHour(3);
+  assert.deepEqual(await root(), ['light-content']);
+  setHour(14);
+  // The player is night even on a light phone, and only speaks for the bar while it is the screen in front.
+  const psalm = audioTracks.find(track => track.kind === 'psalms')!;
+  testPlayer(psalm, null);
+  const player = () => mount('listen', { ...base, journey: 'psalm-nights' }, { track: psalm.sha256 });
+  assert.deepEqual(bars(await player()), ['light-content']);
+  (globalThis as any).__pbsFocused = false;
+  try {
+    assert.deepEqual(bars(await player()), []);
+  } finally {
+    delete (globalThis as any).__pbsFocused;
+  }
+});
+
+test('settings has help, privacy, terms and the version; a child gets no page that shows prices', async () => {
+  (globalThis as any).__pbsExpoConfig = { version: '9.8.7' };
+  const opened: string[] = [];
+  const openURL = (globalThis as any).__pbsOpenURL;
+  (globalThis as any).__pbsOpenURL = (url: string) => { opened.push(url); };
+  try {
+    for (const [language, words, help, privacy, terms] of [
+      ['en', en, '/support', '/privacy', '/terms'],
+      ['es', es, '/es/soporte', '/es/privacidad', '/es/terminos'],
+      ['ko', ko, '/support', '/privacy', '/terms'],
+    ] as const) {
+      opened.length = 0;
+      const tree = await mount('settings', { ...base, language, journey: 'psalm-nights' });
+      for (const label of [words['settings.help'], words['paid.privacy'], words['paid.terms']]) await press(tree, label);
+      assert.deepEqual(opened, [help, privacy, terms].map(path => 'https://peacebestillapp.com' + path), language);
+      assert.ok(texts(tree).includes(words['settings.version'].replace('%{version}', '9.8.7')), language);
+    }
+    const child = await mount('settings', { ...base, age: 'child', journey: 'psalm-nights' });
+    const rows = host(child, 'Pressable').map(n => n.props['aria-label']);
+    assert.ok(rows.includes(en['paid.privacy']));
+    assert.ok(!rows.includes(en['settings.help']));
+    assert.ok(!rows.includes(en['paid.terms']));
+  } finally {
+    delete (globalThis as any).__pbsExpoConfig;
+    (globalThis as any).__pbsOpenURL = openURL;
+  }
+});
+
+test('in Settings, the tap that deletes the sessions does not look like the one that keeps them', async () => {
+  const tree = await mount('settings', { ...base, journey: 'psalm-nights' });
+  const copy = madeForYouCopy('en');
+  await press(tree, copy('settingsDelete'));
+  const look = (label: string) => {
+    const link = host(tree, 'Pressable').find(n => textOf(n) === label)!;
+    const flat = (style: unknown) => Object.assign({}, ...[style].flat(3).filter(Boolean));
+    return { border: flat(link.props.style).borderWidth ?? 0, color: flat(link.findByType('Text' as any).props.style).color };
+  };
+  assert.deepEqual(look(copy('deleteYes')), { border: 1.5, color: colors.light.wine });
+  assert.deepEqual(look(copy('deleteNo')), { border: 0, color: colors.light.accent });
 });
 
 // Every screen a God's Word person can reach, for a language and an age band.
@@ -995,6 +1075,13 @@ test('Korean and Chinese screens never show English silently: English audio and 
     const card = texts(await mount('dailyPage', { ...base, language, journey: 'psalm-nights' }, { page: 'declaration' }));
     assert.equal(card.filter(text => text === prayer).length, 1, `${language}: the prayer is shown ${card.filter(text => text === prayer).length} times`);
     assert.ok(card.length > 4, `${language}: declaration card read`);
+    if (language === 'en' || language === 'es') continue;
+    // And it is called a prayer, on the page and on Today, never a declaration.
+    const own = (language === 'ko' ? ko : files[language]) as Record<string, string>;
+    assert.ok(card.includes(own['daily.title.prayer']) && !card.includes(own['daily.title.declaration']), `${language}: page title`);
+    const today = texts(await mount('today', { ...base, language, journey: 'psalm-nights' })).join(' | ');
+    assert.ok(today.includes(own['daily.title.prayer']) && today.includes(own['daily.openPrayer']), `${language}: Today card`);
+    assert.ok(!today.includes(own['today.declaration.label']) && !today.includes(own['daily.openDeclaration']), `${language}: Today card`);
   }
   // Psalm Nights on a Korean phone: the shelf holds the English Psalms, and a row opens the player.
   const korean = await mount('nights', { ...base, language: 'ko', journey: 'psalm-nights' });
@@ -1005,6 +1092,11 @@ test('Korean and Chinese screens never show English silently: English audio and 
   const word = await asPaid(() => mount('dailyPage', { ...base, language: 'ko', journey: 'psalm-nights' }, { page: 'declaration' }));
   try {
     await press(word, ko['declaration.topic.workMoney']);
+    assert.ok(strings(word).includes(ko['daily.prayerTopicsHint']) && !strings(word).includes(ko['declaration.topicsHint']), 'the topics pick the verse');
+    // The share card is signed as a prayer too.
+    await press(word, ko['share.title']);
+    const signed = host(word, 'SvgText').map(node => node.children.join(''));
+    assert.ok(signed.some(words => words.includes(ko['daily.title.prayer'])) && !signed.some(words => words.includes(ko['daily.title.declaration'])), signed.join(' | '));
     const inTopic = byTopic('ko', 'work-money');
     assert.ok(inTopic.length > 0);
     for (const item of inTopic) assert.ok(!strings(word).includes(item.text), item.id);
@@ -1038,6 +1130,23 @@ test('a Bible verse link scrolls the expanded verse into view once its row is la
     // A highlight or a font change can lay out the row again after the reader has moved on.
     await act(async () => row.props.onLayout(event));
     assert.equal(calls.length, 1);
+  }
+});
+
+test("a psalm's heading is its own small line in the reader, and stays off its share card", async () => {
+  for (const [journey, heading, opening, copy] of [['psalm-nights', 'A Psalm of David, when he fled from Absalom his son.', 'LORD, how are they increased', en], ['mi-refugio', 'Salmo de David, cuando huía', '¡OH Jehová', es]] as const) {
+    const tree = await mount('biblePage', { ...base, journey }, { page: 'chapter', book: 'PSA', chapter: '3', verse: '1' });
+    const headings = host(tree, 'Text').filter(node => node.props.testID === 'psalm-title');
+    assert.equal(headings.length, 1, 'one heading, at verse 1');
+    assert.ok(textOf(headings[0]).startsWith(heading), textOf(headings[0]));
+    assert.match(textOf(headings[0]), /\n$/, 'on its own line');
+    assert.equal(headings[0].props.style.fontSize, 13, 'small');
+    const first = host(tree, 'Text').find(node => node.props.testID === 'scripture-text')!;
+    assert.ok(textOf(first).replace(/\s+/g, ' ').includes(`1 ${opening}`), textOf(first));
+    await press(tree, copy['share.title']);
+    const card = host(tree, 'SvgText').map(node => node.children.join('')).join(' ');
+    assert.ok(card.includes(opening.split(' ')[0]), card);
+    assert.doesNotMatch(card, /Psalm of David|Salmo de David|Absal/);
   }
 });
 
@@ -1180,18 +1289,23 @@ for (const locale of ['en', 'es'] as const) {
     assert.deepEqual(calls.at(-1), ['push', { pathname: '/today/[page]', params: { page: 'story' } }]);
     // Seven days in a row: seven different stories, each one's scripture exactly the stored text, each labelled.
     const seen = new Set<string>();
+    let broken = 0;
     for (let day = 0; day < 7; day++) {
       const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + day);
       const expected = storyFor(shelfNow, date)!;
       seen.add(expected.id);
       const page = await renderDaily('story', date);
       const text = strings(page);
-      assert.ok(text.includes(expected.title) && text.includes(copy['story.ai']) && text.includes(copy['daily.retelling']), expected.id);
+      assert.ok(text.includes(expected.title) && text.includes(copy['story.ai']), expected.id);
+      // Retold paragraphs are named once a story, however many runs of them scripture breaks up.
+      assert.equal(texts(page).filter(words => words === copy['daily.retelling']).length, 1, expected.id);
+      if (expected.blocks.filter((b, i) => b.type === 'retelling' && expected.blocks[i - 1]?.type !== 'retelling').length > 1) broken++;
       const scripture = expected.blocks.filter(block => block.type === 'scripture');
       assert.deepEqual(shown(page), scripture.map(block => stored(data, block.ref)), expected.id);
       assert.deepEqual(faithContentIssues(texts(page, false).join(' | ')), [], expected.id);
     }
     assert.equal(seen.size, 7);
+    assert.ok(broken > 0, 'no story in the week had two runs, so the once-only check proved nothing');
     // The free lane reads today's story only: the archive and a past story's link lead to the paid lane.
     const free = await renderDaily('story', now);
     await press(free, copy['story.pastPaid']);
@@ -1202,6 +1316,12 @@ for (const locale of ['en', 'es'] as const) {
     const yesterday = pastStories(shelfNow, now)[0].story;
     const deepLink = await renderDaily('story', now, person, yesterday.id);
     assert.ok(strings(deepLink).includes(story.title) && !strings(deepLink).includes(yesterday.title));
+  });
+
+  test(`Daily ${locale}: a written declaration is never renamed a prayer`, async () => {
+    const today = await mount('today', person);
+    assert.ok(strings(today).includes(copy['today.declaration.label']) && strings(today).includes(copy['daily.openDeclaration']));
+    assert.ok(!strings(today).includes(copy['daily.title.prayer']));
   });
 
   test(`Daily ${locale}: the free declaration is the day's line with its stored verse; topics and longer plans lead to the paid lane`, async () => {
@@ -1413,6 +1533,33 @@ async function assertShelvesFollowLibrary(tree: ReactTestRenderer, locale: 'en' 
   assert.deepEqual(got, want, say());
 }
 
+test('Psalm Nights run in psalm order, the Bible in Bible order, and a number finds one psalm', async () => {
+  const psalms = audioTracks.filter(track => shelfOf(track) === 'psalms' && track.lang === 'en');
+  const numberOf = (track: Track) => Number((track.scriptureRef ?? track.ref).split(' ')[1].split(':')[0]);
+  const numbers = new Map(psalms.map(track => [trackTitle(track, 'en'), numberOf(track)]));
+  assert.ok(psalms.some(track => track.kind === 'psalm-night') && psalms.some(track => track.kind === 'psalms'));
+  const tree = await mount('nights', { ...base, journey: 'psalm-nights' });
+  const listed = () => texts(tree).filter(text => numbers.has(text)).map(text => numbers.get(text)!);
+  await press(tree, en['journey.psalmNights.name']);
+  const all = listed();
+  assert.equal(all.length, new Set(psalms.map(track => `${track.kind}|${track.ref}`)).size);
+  assert.deepEqual(all, [...all].sort((a, b) => a - b), 'psalms in number order, whispered nights among them');
+  await type(tree, '121');
+  assert.ok(listed().length >= 2 && listed().every(n => n === 121), `only Psalm 121: ${listed()}`);
+  await type(tree, '999');
+  assert.deepEqual(listed(), []);
+  assert.ok(texts(tree).includes(en['listen.noPsalm']));
+  await type(tree, '');
+  assert.equal(listed().length, all.length);
+  await press(tree, en['journey.psalmNights.name']);
+  await press(tree, en['listen.bibleByBook']);
+  const codes = [...new Set(audioTracks.filter(track => track.kind === 'bible' && track.lang === 'en').map(track => track.ref.split(' ')[0]))];
+  const inOrder = BOOKS.map(book => book.code).filter(code => codes.includes(code)).map(code => chapterTitles(code + ' 1')!.en.slice(0, -2));
+  assert.ok(inOrder.length > 3 && inOrder.length === codes.length);
+  assert.deepEqual(texts(tree).filter(text => inOrder.includes(text)), inOrder, 'books in Bible order');
+  await act(async () => tree.unmount());
+});
+
 test('a Korean or Chinese phone that taps a night gets the English audio it was listed, never "not ready"', async () => {
   const track = audioTracks.find(item => item.ref === 'PSA 23' && item.lang === 'en')!;
   assert.ok(track);
@@ -1499,7 +1646,7 @@ test('the canonical catalog plays Psalm 1 and disables missing or outdated uploa
           assert.equal(italic?.props.style?.fontFamily, 'LibreCaslonText_400Regular_Italic');
           assert.doesNotMatch(strings(screen), /[\[\]]/, 'no KJV bracket reaches the screen');
           assert.equal(italic?.parent?.children.map(child => typeof child === 'string' ? child : child.children.join('')).join(''),
-            stored.replace(/^¶\s*/, '').replace(/[\[\]]/g, ''));
+            [splitTitle(stored, { book: 'PSA', chapter: 4, verse: 1 }).title, splitTitle(stored, { book: 'PSA', chapter: 4, verse: 1 }).text].join('\n').replace(/[\[\]]/g, ''));
         }
       } finally {
         await act(async () => screen.unmount());
@@ -1772,14 +1919,14 @@ test('the Nights entry leads to the subscription gate, and children cannot open 
   await press(nights, 'Made for you');
   assert.deepEqual(calls.pop(), ['push', '/made-for-you']);
   const locked = await mount('madeForYou', person);
-  assert.match(strings(locked), /subscription/i);
+  assert.match(strings(locked), /paid plan/i);
   assert.equal(host(locked, 'TextInput').length, 0);
-  await press(locked, /subscription plans/i);
+  await press(locked, /See plans/);
   assert.deepEqual(calls.pop(), ['push', '/paid']);
   const child = await mount('madeForYou', { ...person, age: 'child' });
   assert.equal(host(child, 'Redirect')[0]?.props.href, '/nights');
   const spanish = await mount('madeForYou', { ...person, journey: 'mi-refugio' });
-  assert.match(strings(spanish), /suscripción/i);
+  assert.match(strings(spanish), /plan de pago/i);
   assert.equal(host(spanish, 'TextInput').length, 0);
 });
 
@@ -1870,6 +2017,8 @@ test('paid sessions render every state, then play, report and delete in the shar
     assert.match(strings(tree), copy.promise, 'the form says when a request sent now will be ready');
     if (faith) assert.match(strings(tree), /entrenar sus modelos/);
     const note = faith ? 'La lluvia' : 'Rain at the window';
+    const waiting = host(tree, 'Pressable').find(n => w.request.test(String(n.props.accessibilityLabel)));
+    assert.equal(waiting?.props.disabled, true, 'Send is on the screen before a word is typed, and waits');
     await type(tree, note);
     await press(tree, w.request);
     assert.deepEqual(posted, [context, note]);
@@ -2073,13 +2222,13 @@ test('web preview: Made for you is locked until the preview\'s ?paid=1, then ren
   // A free visitor to the preview gets the locked screen, like a free phone: the preview is not paid by itself.
   for (const state of [undefined, 'ready', 'form']) {
     const free = await mount('madeForYou', person, state ? { state } : {});
-    assert.match(strings(free), /Incluida con una suscripción/, `preview ${state ?? 'plain'} is locked without ?paid=1`);
+    assert.match(strings(free), /Incluida con un plan de pago/, `preview ${state ?? 'plain'} is locked without ?paid=1`);
     assert.doesNotMatch(strings(free), /Puedes pedir otra mañana|preparar mi sesión/i);
     await act(async () => free.unmount());
   }
   const player = testPlayer(audioTracks[0], null);
   const lockedListen = await mount('listen', person, { track: 'made-for-you-preview-session' });
-  assert.match(strings(lockedListen), /Incluida con una suscripción/);
+  assert.match(strings(lockedListen), /Incluida con un plan de pago/);
   await act(async () => lockedListen.unmount());
   page.search = '?paid=1';
   const seen = new Map<string, string>();
@@ -2199,8 +2348,8 @@ test('the rendered paid lane discloses benefits, actual store prices, renewal te
       assert.ok(renewal.length > 0);
       for (const n of renewal) assert.ok([n.props.style].flat(9).filter(Boolean).every((x: any) => x.fontSize === undefined || x.fontSize <= 12));
       for (const meaning of es
-        ? [/memoria/, /cada noche/, /historias anteriores/, /sin conexión/, /sin período de prueba/i, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes\\.`), /Lo que escribes en los mensajes que responde el servicio de IA de pago/, /servicios de IA gratis, que pueden usarlo para entrenar/, /24 horas/]
-        : [/remembers/, /every night/, /past story/, /offline/, /no trial/i, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, chat keeps going on free AI services that may use what you type\\.`), /What you type in messages the paid AI service answers is not used to improve its AI\./, /free AI services first, and they may use it for training/, /24 hours/]) {
+        ? [/recuerda/, /cada noche/, /historias anteriores/, /sin señal/, /cancela cuando quieras/, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles\\.`), /servicios de IA gratis, que pueden usarlo para mejorar su IA/, /24 horas/]
+        : [/remembers/, /every night/, /past story/, /no signal/, /cancel any time/, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available\\.`), /free AI services first, and they may use it to improve their AI/, /24 hours/]) {
         assert.match(strings(tree), meaning);
       }
       await press(tree, /\$6\.29/);
@@ -2227,7 +2376,7 @@ test('checkout uses the existing install identity and selected package and switc
   try {
     assert.equal(gate(tree), 'false true');
     await press(tree, /\$6\.29/);
-    await press(tree, /Join /);
+    await press(tree, /Start tonight: /);
     assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.monthly.id]);
     assert.equal(gate(tree), 'true true');
     assert.match(strings(tree), /paid access is active/);
@@ -2264,17 +2413,67 @@ test('a teen on the paywall sees each plan and price and reaches the store\'s pu
       assert.equal(host(tree, 'Redirect').length, 0, `${door}: she stays`);
       assert.match(strings(tree), /\$\d/, `${door}: the price`);
       assert.ok(!strings(tree).includes(en['paid.ownNight']), `${door}: ${strings(tree)}`);
-      await press(tree, /Join /);
+      // No route that takes her words may train on them: her plan screen says so, and never the adult words.
+      for (const key of ['paid.noTrainingTeen', 'paid.madeForYouNoteTeen'] as const) assert.ok(strings(tree).includes(en[key]), `${door}: ${key}`);
+      assert.ok(strings(tree).includes(en['paid.fairUseTeen'].replace('%{count}', '50')), `${door}: the teen limit line`);
+      assert.doesNotMatch(strings(tree), /may use|use what you type to improve/, `${door}: ${strings(tree)}`);
+      await press(tree, /Start tonight: /);
       assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id], `${door}: the store is asked to sell it`);
     } finally { await closePaid(tree); }
   }
 });
 
 
+test('an adult on the paywall reads the owner\'s sentence about training in every state the screen opens in', async () => {
+  const store = (globalThis as any).__pbsPurchases;
+  const real = store.getOfferings;
+  // Prices loaded, still loading, and never loaded.
+  const states = { loaded: real, loading: () => new Promise(() => {}), failed: async () => { throw new Error('offline'); } };
+  try {
+    for (const door of ['faith', 'mindset'] as const) {
+      for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
+        for (const [state, offerings] of Object.entries(states)) {
+          const where = `${door} ${language} ${state}`;
+          const line = (key: string) => i18n.t(key as 'paid.fairUse', { locale: language, count: 50 });
+          store.getOfferings = offerings;
+          const journey = door === 'mindset' ? 'imagination-nights' : 'psalm-nights';
+          const tree = await mountPaid({ ...readyForPaid, age: 'adult', door, language, journey });
+          try {
+            await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+            const shown = texts(tree);
+            assert.equal(strings(tree).includes('$38.49'), state === 'loaded', `${where}: the prices`);
+            assert.ok(shown.includes(line('paid.fairUse')), `${where}: the owner's sentence`);
+            assert.ok(shown.includes(line('paid.madeForYouNote')), `${where}: the own-words note`);
+            assert.equal(shown.indexOf(line('paid.madeForYouNote')), shown.indexOf(line('paid.nights')) + 1, `${where}: under its bullet`);
+            for (const gone of ['paid.noTraining', 'paid.noTrainingTeen', 'paid.fairUseTeen', 'paid.madeForYouNoteTeen']) {
+              assert.ok(!strings(tree).includes(line(gone)), `${where}: ${gone}`);
+            }
+          } finally { await closePaid(tree); }
+        }
+      }
+    }
+  } finally { store.getOfferings = real; }
+});
+
+test('Made for you: the line under a teen\'s note says AI services do not train on it; an adult\'s is unchanged', async () => {
+  const { MadeForYouScreen } = require('../src/madeForYou/Screen') as typeof import('../src/madeForYou/Screen');
+  type Api = NonNullable<React.ComponentProps<typeof MadeForYouScreen>['api']>;
+  const api = { async list() { return { ready: [], pending: null, ended: null, requestedToday: false, next: Date.now() + 3_600_000 }; } } as unknown as Api;
+  for (const age of ['teen', 'adult'] as const) {
+    let tree!: ReactTestRenderer;
+    const props = { paid: true, context: { age, lang: 'en', door: 'mindset', kind: 'imagination' } as const, close: () => {}, plans: () => {}, play: () => {}, api };
+    await act(async () => { tree = create(<MadeForYouScreen {...props} />); });
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    assert.ok(strings(tree).includes(en[age === 'teen' ? 'madeForYou.privacyTeen' : 'madeForYou.privacy']), `${age}: ${strings(tree)}`);
+    if (age === 'teen') assert.ok(!strings(tree).includes(en['madeForYou.privacy']));
+    await act(async () => tree.unmount());
+  }
+});
+
 test('Ask to Buy leaves paid access locked until the RevenueCat listener reports approval', async () => {
   const tree = await mountPaid({ ...readyForPaid, age: 'teen' }, () => { purchaseError = '20'; });
   try {
-    await press(tree, /Join /);
+    await press(tree, /Start tonight: /);
     assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id]);
     assert.ok(strings(tree).includes(en['paid.askToBuy']), strings(tree));
     assert.equal(gate(tree), 'false true');
@@ -2288,7 +2487,7 @@ test('Ask to Buy leaves paid access locked until the RevenueCat listener reports
 test('a pending purchase leaves paid access locked until the RevenueCat listener reports approval', async () => {
   const tree = await mountPaid(readyForPaid, () => { purchaseError = '20'; });
   try {
-    await press(tree, /Join /);
+    await press(tree, /Start tonight: /);
     assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id]);
     assert.match(strings(tree), /still confirming your purchase/);
     assert.equal(gate(tree), 'false true');
@@ -2302,11 +2501,11 @@ test('a pending purchase leaves paid access locked until the RevenueCat listener
 test('failure leaves the free lane in place and makes checkout available again', async () => {
   const tree = await mountPaid({ ...readyForPaid, language: 'es' }, () => { purchaseError = '2'; });
   try {
-    await press(tree, /Suscríbete/);
+    await press(tree, /Empieza esta noche: /);
     assert.match(strings(tree), /completar la compra/i);
     assert.equal(gate(tree), 'false true');
     purchaseError = undefined;
-    await press(tree, /Suscríbete/);
+    await press(tree, /Empieza esta noche: /);
     assert.equal(gate(tree), 'true true');
   } finally { await closePaid(tree); }
 });
@@ -2336,7 +2535,7 @@ test('on Android the paid lane sells the Google Play plans with Google Play\'s o
     try {
       assert.match(textOf(radios(tree)[0]), /\$38\.49/);
       assert.match(textOf(radios(tree)[1]), /\$6\.29/);
-      assert.match(strings(tree), es ? /Google Play cobra \$38\.49.*cada año/ : /Google Play charges \$38\.49.*renews yearly/);
+      assert.match(strings(tree), es ? /Google Play cobra \$38\.49.*cada año/ : /Google Play charges \$38\.49.*Renews yearly/);
       assert.match(strings(tree), es ? /cuenta de Google Play/ : /Google Play account/);
       assert.doesNotMatch(strings(tree), /Apple|App Store/);
       const links: string[] = [];
@@ -2344,7 +2543,7 @@ test('on Android the paid lane sells the Google Play plans with Google Play\'s o
       await press(tree, es ? /dos toques/ : /two taps/);
       assert.deepEqual(links, [PLAY_SUBSCRIPTIONS]);
       await press(tree, /\$6\.29/);
-      await press(tree, es ? /Suscríbete/ : /Join /);
+      await press(tree, es ? /Empieza esta noche: / : /Start tonight: /);
       assert.deepEqual(fakePurchaseCalls, ['render-install', `${products.products.monthly.id}:${products.products.monthly.playBasePlan}`]);
       assert.equal(gate(tree), 'true true');
     } finally { await closePaid(tree); }
@@ -2445,7 +2644,7 @@ test('a first purchase provisions and persists the shared install identity befor
   try {
     assert.deepEqual(requests, []);
     assert.equal(chatRecord, null, 'opening the price screen makes no install identity');
-    await press(tree, /Join /);
+    await press(tree, /Start tonight: /);
     assert.match(requests[0], /\/token$/);
     assert.equal(requests.length, 1);
     assert.deepEqual(JSON.parse(chatRecord!), { token: 'new-token', age: 'adult', installId: 'new-install' });
@@ -2474,8 +2673,8 @@ test('the web preview shows configured prices and renewal terms without opening 
         assert.match(textOf(paidControls(tree)[0]), previewLabel);
         assert.match(textOf(paidControls(tree)[0]), /\$39\.99/);
         const yearlyDisclosure = es
-          ? /sin período de prueba.*cada año por \$39\.99/i
-          : /no trial.*renews yearly at \$39\.99/i;
+          ? /cobra \$39\.99 al confirmar\. Se renueva cada año por \$39\.99; cancela/i
+          : /charges \$39\.99 when you confirm\. Renews yearly at \$39\.99; cancel any time/i;
         assert.ok(texts(tree).some(line => yearlyDisclosure.test(line)));
         const note = es ? /no se cobra nada/i : /nothing is charged/i;
         assert.ok(!texts(tree).some(line => note.test(line)), 'no note before the tap');
@@ -2491,8 +2690,8 @@ test('the web preview shows configured prices and renewal terms without opening 
         await press(tree, /\$7\.99/);
         assert.match(textOf(paidControls(tree)[0]), /\$7\.99/);
         const monthlyDisclosure = es
-          ? /sin período de prueba.*cada mes por \$7\.99/i
-          : /no trial.*renews monthly at \$7\.99/i;
+          ? /cobra \$7\.99 al confirmar\. Se renueva cada mes por \$7\.99; cancela cuando quieras/i
+          : /charges \$7\.99 when you confirm\. Renews monthly at \$7\.99; cancel any time/i;
         assert.ok(texts(tree).some(line => monthlyDisclosure.test(line)));
       } finally { await closePaid(tree); }
     }
@@ -3743,7 +3942,7 @@ test('free, never chatted: nothing is stored, so nothing is asked of the server 
   const server = memoryServer(() => { throw new Error('no request expected'); });
   t.after(() => server.restore());
   const tree = await mount('chatMemory', memoryOpts);
-  assert.match(strings(tree), /Only a paid plan keeps a note like this\./);
+  assert.match(strings(tree), /With a paid plan, the chat keeps a short note like this/);
   assert.match(strings(tree), /Nothing is remembered right now\./);
   assert.deepEqual(server.seen.filter(r => r.path.startsWith('/api/memory')), []);
   await act(async () => tree.unmount());
@@ -3853,7 +4052,7 @@ test('Write your own night: a free adult sees the entry marked for a paid plan, 
   await act(async () => locked.unmount());
   // The price screen names it on the Mindset door for an adult, and never for a teen or on the faith door.
   const adultPrice = await mountPaid(mindsetAdult);
-  assert.match(strings(adultPrice), /Write your own night: your moment, read softly as you fall asleep\./);
+  assert.match(strings(adultPrice), /Write your own night: hear the moment you hope for, read softly as you fall asleep\./);
   await act(async () => adultPrice.unmount());
   for (const value of [{ ...mindsetAdult, age: 'teen' }, { ...base, journey: 'psalm-nights' }] as Settings[]) {
     const price = await mountPaid(value);
@@ -4037,6 +4236,71 @@ test('Write your own night: a crisis reply shows the card and one-tap lines, kee
   await act(async () => refused.unmount());
 });
 
+// A5: her saved nights are never silently gone. A door or language that hides Write your own night says where they are.
+test('A5: a door or language that hides Write your own night says where her saved nights are; a teen, or no nights, sees nothing', async () => {
+  const words = (lang: 'en' | 'ko') => (require(`../src/i18n/${lang}.json`) as Record<string, string>)['ownNight.kept'];
+  const night = JSON.stringify([{ id: 'n0', scene: 'I am home.', wish: 'TEST', who: '', lang: 'en', minutes: 20, voice: 'phone', savedAt: 1 }]);
+  const faith: Settings = { ...mindsetAdult, door: 'faith', journey: 'hush-harbor' };
+  const cases: Array<[string, Settings, string, boolean]> = [
+    ['faith door', faith, night, true],
+    ['Korean', { ...mindsetAdult, language: 'ko' }, night, true],
+    ['nothing saved', faith, '[]', false],
+    ['teen', { ...faith, age: 'teen' }, night, false],
+    ['the entry itself shows', mindsetAdult, night, false],
+  ];
+  for (const [name, settings, nights, shown] of cases) {
+    clearNights();
+    setNights(nights);
+    const tree = await mount('nights', settings);
+    const lang = settings.language === 'ko' ? 'ko' : 'en';
+    assert.equal(strings(tree).includes(words(lang)), shown, `${name}: ${strings(tree)}`);
+    await act(async () => tree.unmount());
+  }
+});
+
+// A9: what she typed for a new night is still there if the app closed before she saved it.
+test('A9: the words of an unsaved new night come back; cancel, save and a crisis reply drop them', async () => {
+  clearNights();
+  const HOPE = 'What do you hope for?';
+  const hoped = (tree: ReactTestRenderer) => inputs(tree).find(n => n.props.accessibilityLabel === HOPE)?.props.value;
+  const open = async () => {
+    const tree = await asPaid(() => mount('ownNight', mindsetAdult));
+    await press(tree, 'Write a new night');
+    return tree;
+  };
+  const leave = (tree: ReactTestRenderer) => act(async () => tree.unmount());
+
+  let tree = await open();
+  await typeInto(tree, HOPE, 'TEST a garden of my own');
+  await leave(tree);
+  tree = await open();
+  assert.equal(hoped(tree), 'TEST a garden of my own', 'her words were lost when she left');
+  await press(tree, 'Cancel');
+  await press(tree, 'Write a new night');
+  assert.equal(hoped(tree), '', 'cancel kept the words');
+
+  // Saved: the night is kept, the draft is not.
+  sceneAnswer = () => Response.json({ kind: 'scene', scene: sceneText, remaining: 49 });
+  await typeInto(tree, HOPE, 'TEST a cabin by the lake');
+  await press(tree, 'Write my moment');
+  await leave(tree);
+  tree = await open();
+  const moment = () => inputs(tree).find(n => n.props.accessibilityLabel === 'Your moment')?.props.value;
+  assert.equal(moment(), sceneText, 'a written scene comes back on its own step');
+  await press(tree, 'Save this night');
+  assert.equal(ownNightsSaved().length, 1);
+  await press(tree, 'Write a new night');
+  assert.equal(hoped(tree), '', 'the saved night is still in the draft');
+
+  // Words that brought up the crisis line are never kept.
+  sceneAnswer = () => Response.json({ kind: 'crisis', crisis: 'selfharm', text: 'Please reach out right now. Call or text 988.' });
+  await typeInto(tree, HOPE, 'TEST crisis words');
+  await press(tree, 'Write my moment');
+  assert.match(strings(tree), /988/);
+  assert.ok(![...phoneFiles().values(), ...local.values()].some(v => String(v).includes('TEST crisis words')), 'crisis words are stored on the phone');
+  await leave(tree);
+});
+
 test('Write your own night: 20 saved nights is the limit; the 21st cannot be started', async () => {
   const nights = Array.from({ length: 20 }, (_, i) => ({ id: `n${i}`, scene: `I am home. Night ${i} is calm.`, wish: 'TEST', who: '', lang: 'en', minutes: 20, voice: 'phone', savedAt: i }));
   setNights(JSON.stringify(nights));
@@ -4052,6 +4316,7 @@ test('Write your own night in Spanish, light and dark: every line Spanish, no fa
   sceneAnswer = () => Response.json({ kind: 'scene', scene: 'Estoy en mi propia cocina. Las llaves están en mi mano. Todo está en calma.', remaining: 10 });
   for (const scheme of ['light', 'dark']) {
     (globalThis as any).__pbsScheme = scheme;
+    clearNights(); // the light pass left an unsaved night, which would come back on its own step
     const spanish = { ...mindsetAdult, language: 'es' as const };
     const tree = await asPaid(() => mount('ownNight', spanish));
     await press(tree, 'Escribir una noche nueva');
@@ -4326,6 +4591,32 @@ test('Settings: the free lane gets the one still-water button, verb first, with 
   } finally { await act(async () => child.unmount()); }
 });
 
+test('"Unlimited" never shows without the whole line beside it: card, Settings button and plan screen, adult and teen, five languages', async () => {
+  const UNLIMITED = /unlimited|ilimitad|무제한|无限|無限/i;
+  local.delete(OFFER_HIDDEN_KEY);
+  asSubscriber(false);
+  for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
+    const words = require(`../src/i18n/${language}.json`) as Record<string, string>;
+    for (const age of ['adult', 'teen'] as const) for (const door of ['faith', 'mindset'] as const) {
+      const person = { ...readyForPaid, language, age, voice: age === 'teen' ? 'plain' : readyForPaid.voice, ...(door === 'mindset' ? { door, journey: 'imagination-nights' } : {}) } as Settings;
+      const note = words[age === 'teen' ? 'paid.fairUseTeen' : 'paid.fairUse']!.replace('%{count}', '50');
+      let claimed = 0;
+      for (const screen of ['today', 'settings', 'paid'] as const) {
+        const tree = screen === 'paid' ? await mountPaid(person) : await mount(screen, person);
+        try {
+          await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+          const seen = strings(tree);
+          if (!UNLIMITED.test(seen)) continue;
+          claimed++;
+          assert.ok(seen.includes(note), `${language} ${age} ${door} ${screen}: "Unlimited" without its line: ${seen}`);
+          if (age === 'teen') assert.ok(!seen.includes(words['paid.fairUse']!.replace('%{count}', '50')), `${language} ${door} ${screen}: the adult line on a teen's phone`);
+        } finally { if (screen === 'paid') await closePaid(tree); else await act(async () => tree.unmount()); }
+      }
+      assert.ok(claimed >= 2, `${language} ${age} ${door}: only ${claimed} screens said the word, so this test watched almost nothing`);
+    }
+  }
+});
+
 test('Today and the empty chat: an adult or a teen on the free lane sees one calm paid card under today\'s items (door words, store prices, Not now for two weeks); a member or a child never does', async () => {
   local.delete(OFFER_HIDDEN_KEY);
   const card = (tree: ReactTestRenderer) => tree.root.findAll(n => n.props.testID === 'paid-card' && (n.type as unknown) === 'View');
@@ -4361,6 +4652,8 @@ test('Today and the empty chat: an adult or a teen on the free lane sees one cal
       assert.equal(card(mind).length, 1);
       const words = textOf(card(mind)[0]);
       assert.ok(words.includes(en['paid.offer.head.mindset']) && !words.includes(en['paid.offer.head.faith']) && !/Bible/.test(words), words);
+      // The word "unlimited" has its whole line on the same card, small, under the button.
+      assert.ok(words.indexOf(en['paid.fairUse'].replace('%{count}', '50')) > words.indexOf(en['paid.offer.cta.mindset']), words);
     } finally { await act(async () => mind.unmount()); }
     local.delete(OFFER_HIDDEN_KEY);
     for (const door of ['faith', 'mindset'] as const) {
@@ -4387,6 +4680,33 @@ test('Today and the empty chat: an adult or a teen on the free lane sees one cal
   try { assert.equal(card(child).length, 0); } finally { await act(async () => child.unmount()); }
 });
 
+
+test('The price screen says what the yearly plan saves against paying monthly, from the two live prices, smaller than the billed price; hidden without both or under 10%', async () => {
+  asSubscriber(false);
+  const line = (percent: number) => en['paid.save'].replace('%{percent}', String(percent));
+  try {
+    // $38.49 against 12 x $6.29 is 49.004%; $38 is 49.7%, which stays 49.
+    for (const [yearly, monthly, percent] of [[38.49, 6.29, 49], [38, 6.29, 49], [70, 6.29, null], [undefined, 6.29, null], [38.49, undefined, null]] as const) {
+      yearlyPrice = yearly;
+      monthlyPrice = monthly;
+      const tree = await mountPaid(readyForPaid);
+      try {
+        await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+        const shown = tree.root.findAll(n => n.props.testID === 'yearly-saving' && (n.type as unknown) === 'Text');
+        assert.equal(shown.length, percent === null ? 0 : 1, `${yearly} against ${monthly}: ${strings(tree)}`);
+        const cards = tree.root.findAll(n => n.props.accessibilityRole === 'radio' || n.props.role === 'radio').map(n => String(n.props.accessibilityLabel ?? n.props.label));
+        if (percent === null) {
+          assert.ok(cards.every(label => !label.includes('%')), cards.join(' | '));
+          continue;
+        }
+        assert.equal(textOf(shown[0]!), line(percent));
+        assert.ok(cards.some(label => label.includes(line(percent))), cards.join(' | '));
+        const billed = tree.root.findAll(n => (n.type as unknown) === 'Text' && n.children[0] === '$38.49')[0]!;
+        assert.ok([shown[0]!.props.style].flat()[0].fontSize < [billed.props.style].flat()[0].fontSize, 'the billed amount stays the largest');
+      } finally { await closePaid(tree); }
+    }
+  } finally { yearlyPrice = 38.49; monthlyPrice = 6.29; storePaid = false; (globalThis as any).__pbsPlatform = 'web'; (globalThis as any).__pbsExpoConfig = undefined; }
+});
 
 test('Today\'s verse card names its reference while the bundled Bible is still opening (fresh install, slow first open)', async () => {
   (globalThis as any).__pbsSqlFailures = 3;
@@ -4649,7 +4969,51 @@ test('leaving the app while recording ends the recording and keeps it, instead o
   await finishUp(tree);
 });
 
-test('an empty recording is not kept and says it failed; the one already there stays', async () => {
+test('A2: a very quiet recording is kept and she is told to play it back; a normal one says nothing', async () => {
+  for (const [db, warned] of [[-70, true], [-20, false]] as const) {
+    clearNights();
+    const audio = fakeAudio();
+    const real = audio.recorder.getStatus.bind(audio.recorder);
+    audio.recorder.getStatus = () => ({ ...real(), metering: db });
+    const { tree, kept } = await recorderOn();
+    await press(tree, en['ownNight.stop']);
+    await tick();
+    assert.equal(strings(tree).includes(en['ownNight.recordQuiet']), warned, `${db} dB: ${strings(tree)}`);
+    assert.equal(kept.length, 1, 'a quiet recording is still hers');
+    await finishUp(tree);
+  }
+});
+
+test('A2: a phone with no room says so before recording; a microphone that is off offers phone Settings', async t => {
+  clearNights();
+  const { Recorder } = require('../src/ownNight/Recorder') as typeof import('../src/ownNight/Recorder');
+  const Screen = () => <Recorder nightId="n9" lang="en" onRecorded={() => undefined} />;
+  t.after(() => { delete (globalThis as any).__pbsDiskFree; });
+  const audio = fakeAudio();
+  (globalThis as any).__pbsDiskFree = 1_000_000;
+  let tree = await asPaid(() => mount('today', mindsetAdult, {}, Screen));
+  await press(tree, en['ownNight.record']);
+  await tick();
+  assert.ok(strings(tree).includes(en['ownNight.phoneFull']), strings(tree));
+  assert.equal(audio.mic.on, false, 'it recorded anyway');
+  await act(async () => tree.unmount());
+
+  delete (globalThis as any).__pbsDiskFree;
+  audio.granted = false;
+  const opened: string[] = [];
+  const openURL = (globalThis as any).__pbsOpenURL;
+  t.after(() => { (globalThis as any).__pbsOpenURL = openURL; });
+  tree = await asPaid(() => mount('today', mindsetAdult, {}, Screen));
+  (globalThis as any).__pbsOpenURL = (url: string) => { opened.push(url); };
+  await press(tree, en['ownNight.record']);
+  await tick();
+  assert.ok(strings(tree).includes(en['ownNight.micDenied']), strings(tree));
+  await press(tree, en['reminder.settings.openPhone']);
+  assert.deepEqual(opened, ['app-settings:']);
+  await finishUp(tree);
+});
+
+test('an empty recording is not kept and says it was too short; the one already there stays', async () => {
   clearNights();
   const audio = fakeAudio();
   putFile('n1-1700.m4a');
@@ -4662,7 +5026,8 @@ test('an empty recording is not kept and says it failed; the one already there s
     await tick();
   } finally { Date.now = now; }
   assert.ok(!phoneFiles().has('file:///cache/rec.m4a'), 'the unkept audio is not left in the cache');
-  assert.ok(strings(tree).includes(en['ownNight.recordFailed']), strings(tree));
+  assert.ok(strings(tree).includes(en['ownNight.recordShort']), strings(tree));
+  assert.ok(!strings(tree).includes(en['ownNight.recordFailed']), 'a too-short try is not called a failed save');
   assert.deepEqual(kept, []);
   assert.ok(phoneFiles().has(DOCS + 'n1-1700.m4a'));
   await finishUp(tree);
@@ -5040,6 +5405,10 @@ wishTest('wish: old journal notes stay readable under her pages, and nothing rew
   await daily.update(value => ({ ...value, journal: {} }));
 });
 
+/** Where the phone keeps a night she has not saved (ownNight/shelf; a paid render is an iPhone). */
+const NIGHT_DRAFT = 'file:///doc/own-nights/draft.json';
+const dropNightDraft = () => { phoneFiles().delete(NIGHT_DRAFT); phoneFiles().delete(`${NIGHT_DRAFT}.tmp`); };
+
 wishTest('wish: own night sends nothing of her wish before her yes, then her yes sends it', async () => {
   // A paid phone: the wish is read from its file.
   await freshWish();
@@ -5060,12 +5429,38 @@ wishTest('wish: own night sends nothing of her wish before her yes, then her yes
 
   // Once she has said yes, a new night starts with her wish already there, and still sends nothing by itself.
   sceneRequests.length = 0;
+  dropNightDraft(); // the written night above was not saved, and would come back on its own step
   const next = await asPaid(() => mount('ownNight', mindsetAdult));
   await press(next, 'Write a new night');
   await act(async () => { await Promise.resolve(); });
   assert.equal(inputs(next).find(n => n.props.accessibilityLabel === 'What do you hope for?')!.props.value, SECRET_WISH);
   assert.equal(sceneRequests.length, 0);
   await act(async () => next.unmount());
+});
+
+wishTest('wish: letting it go takes the unsaved night that holds her words, and leaves a draft of other words', async () => {
+  for (const [typed, stays] of [[null, false], ['TEST a garden of my own', true]] as const) {
+    await freshWish();
+    phoneFiles().set(WISH_FILE, seedWish());
+    local.delete(OWN_NIGHTS);
+    local.set(OWN_NIGHT_CONSENT, 'yes');
+    const night = await asPaid(() => mount('ownNight', mindsetAdult));
+    await press(night, 'Write a new night');
+    await act(async () => { await Promise.resolve(); });
+    if (typed) await typeInto(night, 'What do you hope for?', typed);
+    else { sceneAnswer = () => Response.json({ kind: 'scene', scene: sceneText, remaining: 49 }); await press(night, 'Write my moment'); }
+    await act(async () => night.unmount());
+    assert.ok(phoneFiles().has(NIGHT_DRAFT), 'the unsaved night is kept');
+    const today = await asPaid(() => mount('today', wishMindset));
+    await press(today, en['wish.today.letGo']);
+    await press(today, en['wish.today.letGoYes']);
+    await act(async () => today.unmount());
+    assert.equal(storedWish().wish, null);
+    assert.equal(phoneFiles().has(NIGHT_DRAFT), stays);
+    assert.deepEqual([...phoneFiles().values(), ...local.values()].filter(x => String(x).includes('Larkspur')), [], 'her wish is in no file');
+  }
+  dropNightDraft();
+  local.delete(OWN_NIGHT_CONSENT);
 });
 
 wishTest('wish: a night written by hand from a filled box, then the wish let go: her wish is in no file', async () => {
@@ -5458,6 +5853,40 @@ wishTest('ways: counting is free, on a phone that has never paid', async () => {
   await act(async () => tree.unmount());
 });
 
+wishTest('ways: two 3-6-9 reminder switches flipped at once both stay on', async () => {
+  await phoneWithWish(); setHour(9);
+  const phone = notificationPhone('granted');
+  local.delete(REMINDER_KEY);
+  reminders.resetReminderForTests();
+  const tree = await wayMount('369');
+  await press(tree, en['wish.369.remind']);
+  await later(20);
+  const toggle = (part: 'morning' | 'night') => host(tree, 'Pressable').find(n => n.props.role === 'switch' && n.props['aria-label'] === en[`wish.369.${part}`])!;
+  const [morning, night] = [toggle('morning'), toggle('night')];
+  await act(async () => { morning.props.onPress(); night.props.onPress(); });
+  await later(20);
+  assert.deepEqual([...phone.schedule.keys()].sort(), [IDS_369[0], IDS_369[2]].sort());
+  assert.deepEqual([toggle('morning').props['aria-checked'], toggle('night').props['aria-checked']], [true, true]);
+  await closePaid(tree);
+});
+
+wishTest('wish: Today marks a written day by the day that turns at 4 a.m., as the ways do', async () => {
+  const page = (at: number) => seedWish(SECRET_WISH, [{ id: 'p1', prompt: 0, text: SECRET_PAGE, at, savedAt: at, wishId: 'w1' }]);
+  const todayAt = (hour: number, daysBack = 0) => { const d = new Date(); d.setDate(d.getDate() - daysBack); d.setHours(hour, 12, 0, 0); return d.getTime(); };
+  const marked = async () => {
+    const card = await mount('today', wishMindset);
+    const found = [en['wish.today.done'], en['wish.today.doneNight']].some(line => strings(card).includes(line));
+    await act(async () => card.unmount());
+    return found;
+  };
+  // Written at 1 a.m., read at 9: the same date on the calendar, but that line belonged to the night before.
+  setHour(9); await freshWish(page(todayAt(1)));
+  assert.equal(await marked(), false);
+  // Written last night at 11, read at 1 a.m.: the date has changed and the day has not.
+  setHour(1); await freshWish(page(todayAt(23, 1)));
+  assert.equal(await marked(), true);
+});
+
 // ---- Notice and return: what showed up, thank you, one small thing, letting go, and coming back. ----
 const { VISIT_KEY } = require('../src/wish/phone') as typeof import('../src/wish/phone');
 const everythingStored = () => JSON.stringify([...phoneFiles(), ...local]);
@@ -5831,3 +6260,68 @@ test('the › on a pill never goes to a second line by itself', async () => {
   assert.match(drawn!.children.join(''), /\S\u00a0\u00a0›$/);
 });
 
+
+test('the plan screen at the largest text: "A paid plan" grows at least as large as the body under it', async () => {
+  const tree = await mountPaid({ ...readyForPaid, age: 'adult' });
+  try {
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    // iOS grows uncapped text up to 3.571 times; a cap stops it sooner.
+    const largest = (node: ReactTestInstance) => (flatStyle(node.props.style).fontSize as number) * Math.min(3.571, (node.props.maxFontSizeMultiplier as number | undefined) ?? 3.571);
+    const texts = host(tree, 'Text');
+    const title = texts.find(node => node.props.accessibilityRole === 'header' && textOf(node) === en['paid.title']);
+    assert.ok(title, 'the title is on screen');
+    const body = texts.filter(node => flatStyle(node.props.style).fontFamily === fonts.body);
+    assert.ok(body.length > 3, 'the body under it is on screen');
+    for (const node of body) assert.ok(largest(title) >= largest(node), `${largest(title)} < ${largest(node)}: ${textOf(node)}`);
+    assert.equal(title.props.numberOfLines, undefined, 'and it wraps, never cut');
+  } finally { await closePaid(tree); }
+});
+
+test('the yearly card reads "a year, just ..." in lower case, in English and Spanish', async () => {
+  for (const [language, words] of [['en', en], ['es', es]] as const) {
+    const tree = await mountPaid({ ...readyForPaid, age: 'adult', language });
+    try {
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      const joined = `, ${words['paid.equivalent'].replace('%{price}', '$3.21')}`;
+      assert.ok(strings(tree).includes(joined), strings(tree));
+      assert.match(joined, /^, (just|solo) /, 'it continues the sentence, so no capital');
+    } finally { await closePaid(tree); }
+  }
+});
+
+// A12: "a night you write" is said only where Write your own night exists (an adult, English or Spanish).
+wishTest('A12: the wish note names a night she writes only where she can write one', async () => {
+  for (const [value, key] of [
+    [wishMindset, 'wish.hope.note'],
+    [{ ...wishMindset, age: 'teen' }, 'wish.hope.noteOnly'],
+    [{ ...wishMindset, language: 'ko' }, 'wish.hope.noteOnly'],
+  ] as const) {
+    await freshWish();
+    const tree = await wishMount('wish', value as Settings);
+    const words = value.language === 'ko' ? require('../src/i18n/ko.json') : en;
+    assert.ok(strings(tree).includes(words[key]), `${key}: ${strings(tree)}`);
+    await act(async () => tree.unmount());
+  }
+});
+
+// Android 14 grows a large line height less than small text: at her largest text the tails of g and y were cut off.
+test('Android with its text turned up draws no line too short for its letters; normal size keeps the design', async () => {
+  (globalThis as any).__pbsPlatform = 'android';
+  try {
+    for (const [name, params] of [['door', { change: '1' }], ['journeys', { change: '1' }], ['today', {}]] as const) {
+      const lines = async () => {
+        const tree = await mount(name, { ...base, journey: 'psalm-nights' }, params);
+        await settle();
+        const found = host(tree, 'Text').map(n => styleOf(n.props.style)).filter(s => typeof s.lineHeight === 'number');
+        await act(async () => tree.unmount());
+        return found;
+      };
+      assert.ok((await lines()).length > 0, `${name} sets no line at normal size: this test reads nothing`);
+      await atScale(2, async () => {
+        assert.deepEqual((await lines()).filter(s => (s.lineHeight as number) < 2 * ((s.fontSize as number | undefined) ?? 14)), [], name);
+      });
+    }
+  } finally {
+    (globalThis as any).__pbsPlatform = undefined;
+  }
+});

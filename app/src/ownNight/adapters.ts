@@ -2,7 +2,7 @@
 // screen can lock), the phone's own voice through expo-speech (on-device, $0, no server voice), and the recording
 // files kept under the app's documents folder. Kept apart from night.ts and saved.ts so the tests run those with fakes.
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
-import { File } from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
@@ -12,7 +12,7 @@ import { RECORDING_MAX_SECONDS } from './limits';
 import type { BedOutput, VoiceOutput } from './night';
 import { backupExclude, emptyNightsFolder, ensureKeptFolder, excludeKeptFolder, keptFolder } from './folder';
 import { createSavedNights, recordingRef, type RemoveFile, SAVED_NIGHTS_KEY } from './saved';
-import { createShelf } from './shelf';
+import { createShelf, type DraftShelf } from './shelf';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const BED = require('../../assets/audio/night-bed.mp3');
@@ -99,6 +99,13 @@ export function recordingVoice(ref: string): VoiceOutput {
   };
 }
 
+/** A minute of her voice is about 1 MB; with less room than this the phone is as good as full. */
+const ROOM_BYTES = 20_000_000;
+/** False when the space cannot be read: the recording is tried, and a failed one still says so. */
+export function lowOnSpace(): boolean {
+  try { return Paths.availableDiskSpace < ROOM_BYTES; } catch { return false; }
+}
+
 /** Recording only on iPhone: Android keeps RECORD_AUDIO blocked (app.config.ts), so it offers the phone voice. */
 export const canRecord = () => Platform.OS === 'ios';
 
@@ -177,6 +184,13 @@ export const recordingSession = (on: boolean) => on
   ? setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true })
   : setAudioModeAsync({ allowsRecording: false }).then(prepareAudioSession);
 
+const DRAFT_KEY = 'peace-be-still-own-night-draft';
+/** What was typed and not saved yet, so closing the app does not lose it. */
+export const nightDrafts: DraftShelf = {
+  load: () => (Platform.OS === 'web' ? AsyncStorage.getItem(DRAFT_KEY) : shelf.drafts.load()),
+  keep: async text => { await (Platform.OS === 'web' ? AsyncStorage.setItem(DRAFT_KEY, text) : shelf.drafts.keep(text)); },
+};
+
 /** The phone's one shelf of saved nights. */
 const nightStorage = () => (Platform.OS === 'web' ? AsyncStorage : shelf.storage);
 export const savedNights = createSavedNights({
@@ -185,7 +199,7 @@ export const savedNights = createSavedNights({
 }, removeRecording, listRecordings, {
   fullPath: ref => (ref.includes('/') || !ref.endsWith('.m4a') ? ref : new File(folder(), ref).uri),
   async removeAll() {
-    if (Platform.OS === 'web') return AsyncStorage.removeItem(SAVED_NIGHTS_KEY);
+    if (Platform.OS === 'web') { await AsyncStorage.removeItem(DRAFT_KEY); return AsyncStorage.removeItem(SAVED_NIGHTS_KEY); }
     emptyNightsFolder();
     madeNow.clear();
   },

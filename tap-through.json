@@ -568,52 +568,47 @@
       "built": "paid-chat:private"
     },
     {
-      "text": "After that, chat keeps going on free AI services that may use what you type.",
+      "text": "After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available.",
       "on": "paywall:plans",
       "native_only": "paid chat past the day's 50 paid-service messages"
     },
     {
-      "text": "What you type in messages the paid AI service answers is not used to improve its AI.",
-      "on": "paywall:plans",
-      "built": "paid-chat:private"
-    },
-    {
-      "text": "The chat remembers what you share.",
+      "text": "A chat that picks up where you left off, because it remembers what you share.",
       "on": "paywall:plans",
       "built": "chat-memory:memory"
     },
     {
-      "text": "A sleep session every night, plus ones made for you.",
+      "text": "A sleep session every night, plus sessions made from your own words.",
       "on": "paywall:plans",
       "built": "paid-night:open"
     },
     {
-      "text": "A sleep session every night, plus ones made for you.",
+      "text": "A sleep session every night, plus sessions made from your own words.",
       "on": "paywall:plans",
       "built": "made-for-you:form"
     },
     {
-      "text": "What you write for a session made for you goes to free AI services first, and they may use it for training.",
+      "text": "To make a session from your own words, what you write goes to free AI services first, and they may use it to improve their AI.",
       "on": "paywall:plans",
       "built": "made-for-you:form"
     },
     {
-      "text": "Every past story, and reading plans of 30 days and more.",
+      "text": "Every past story, ready to play, plus reading plans of 30 days and longer.",
       "on": "paywall:plans",
       "built": "paid-stories:past-story"
     },
     {
-      "text": "Every past story, and reading plans of 30 days and more.",
+      "text": "Every past story, ready to play, plus reading plans of 30 days and longer.",
       "on": "paywall:plans",
       "built": "paid-plan:day-30"
     },
     {
-      "text": "Declaration topics and offline downloads.",
+      "text": "Declarations on the topic you choose, and downloads that play with no signal.",
       "on": "paywall:plans",
       "built": "paid-topics:topics"
     },
     {
-      "text": "Declaration topics and offline downloads.",
+      "text": "Declarations on the topic you choose, and downloads that play with no signal.",
       "on": "paywall:plans",
       "built": "paid-download:download"
     }

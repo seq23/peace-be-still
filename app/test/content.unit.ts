@@ -11,6 +11,9 @@ import { canUse, PAID_FEATURES } from '../src/gates';
 
 const en = JSON.parse(readFileSync('src/i18n/en.json', 'utf8')) as Record<string, string>;
 const es = JSON.parse(readFileSync('src/i18n/es.json', 'utf8')) as Record<string, string>;
+const ko = JSON.parse(readFileSync('src/i18n/ko.json', 'utf8')) as Record<string, string>;
+const zhHans = JSON.parse(readFileSync('src/i18n/zh-Hans.json', 'utf8')) as Record<string, string>;
+const zhHant = JSON.parse(readFileSync('src/i18n/zh-Hant.json', 'utf8')) as Record<string, string>;
 const source = (name: 'kjv' | 'rv1909') => new Set(gunzipSync(readFileSync(`../content/bible/${name}_vpl.txt.gz`)).toString()
   .split('\n').map(line => line.match(/^(\S+ \d+:\d+) /)?.[1]).filter(Boolean) as string[]);
 
@@ -71,7 +74,7 @@ test('today\'s story turns daily; the past stories are every other story on the 
   const list = shelf('hush-harbor', 'adult');
   const now = new Date(2026, 11, 3);
   // A stretch of ordinary days (no day with its own story) shows every story once.
-  const seen = new Set(Array.from({ length: list.length }, (_, d) => storyFor(list, new Date(2026, 2, 1 + d))!.id));
+  const seen = new Set(Array.from({ length: list.length }, (_, d) => storyFor(list, new Date(2026, 3, 6 + d))!.id));
   assert.equal(seen.size, list.length);
   const past = pastStories(list, now);
   assert.equal(past[0].story.id, storyFor(list, new Date(2026, 11, 2))!.id);
@@ -133,11 +136,26 @@ test('the Mindset door\'s declarations carry no scripture and cover every Mindse
   assert.ok(mindsetTopics.every(topic => !(topics as string[]).includes(topic)));
 });
 
+test('Mindset has its own Love and Money topics, twelve lines each in every language; "Work and money" is now "Work"', () => {
+  const words = [en, es, ko, zhHans, zhHant] as Record<string, string>[];
+  for (const [topic, prefix, name] of [['mindset-love', 'mindset.love.', 'Love'], ['money', 'mindset.money.', 'Money']] as const) {
+    assert.ok(mindsetTopics.includes(topic), topic);
+    assert.equal(en[topicNames[topic]], name);
+    const lines = mindsetDeclarations.filter(d => d.topic === topic).map(d => d.line);
+    assert.deepEqual(lines, Array.from({ length: 12 }, (_, n) => `${prefix}${n + 1}`));
+    for (const file of words) assert.ok([topicNames[topic], ...lines].every(key => file[key]), topic);
+    // Never a promised result.
+    for (const line of lines) assert.doesNotMatch(en[line], /\b(will|guarantee|always|never)\b/i, line);
+  }
+  assert.equal(en[topicNames.work], 'Work');
+  assert.equal(mindsetDeclarations.filter(d => d.topic === 'work').length >= 5, true);
+});
+
 const SHEPHERDS = 'core-025-shepherds';
 const WISE_MEN = 'core-050-wise-men';
 const everyShelf = () => (['plain', 'hush-harbor', 'mi-refugio'] as const).flatMap(telling =>
   (['child', 'teen', 'adult'] as const).map(age => ({ name: `${telling} ${age}`, list: shelf(telling, age) })));
-const inOrder = (list: ReturnType<typeof shelf>, date: Date) => list[dayNumber(date) % list.length].id;
+const inOrder = (list: ReturnType<typeof shelf>, date: Date) => list[((dayNumber(date) % list.length) + list.length) % list.length].id;
 
 test('Christmas Eve tells the shepherds and Christmas Day the wise men, every year, on every shelf, by the phone\'s own date', () => {
   for (const { name, list } of everyShelf()) {
@@ -157,6 +175,32 @@ test('Christmas Eve tells the shepherds and Christmas Day the wise men, every ye
       const date = new Date(2026, 11, day);
       assert.equal(storyFor(without, date)?.id, inOrder(without, date), `${name} without its own story, ${day} Dec`);
     }
+  }
+});
+
+test('Easter Sunday tells the empty tomb, on every shelf, wherever the date falls that year', () => {
+  // Published Easter Sundays: the near-earliest (23 Mar 2008) and the latest possible (25 Apr 2038) among them.
+  const easters = [[2008, 2, 23], [2026, 3, 5], [2027, 2, 28], [2028, 3, 16], [2029, 3, 1], [2030, 3, 21], [2038, 3, 25]];
+  const RISEN = 'core-059-he-is-risen';
+  for (const { name, list } of everyShelf()) {
+    for (const [year, month, day] of easters) {
+      for (const [hour, minute] of [[0, 0], [23, 59]]) {
+        assert.equal(storyFor(list, new Date(year, month, day, hour, minute))?.id, RISEN, `${name} Easter ${year}`);
+      }
+      // Good Friday and Easter Monday keep the shelf's own order.
+      for (const off of [-2, 1]) {
+        const date = new Date(year, month, day + off);
+        assert.equal(storyFor(list, date)?.id, inOrder(list, date), `${name} ${off} days from Easter ${year}`);
+      }
+      const past = pastStories(list, new Date(year, month, day + 1, 9));
+      assert.equal(past.length, list.length - 1, `${name} after Easter ${year}: the whole shelf is reachable`);
+      // Some years the shelf's own order hands the story out again on Easter Monday: today's story is never listed as past.
+      const again = inOrder(list, new Date(year, month, day + 1)) === RISEN;
+      assert.equal(past.find(entry => entry.story.id === RISEN)?.date.toDateString(), again ? undefined : new Date(year, month, day).toDateString(), `${name} Easter ${year}`);
+    }
+    const without = list.filter(story => story.id !== RISEN);
+    const date = new Date(2027, 2, 28);
+    assert.equal(storyFor(without, date)?.id, inOrder(without, date), `${name} without its own story, Easter`);
   }
 });
 

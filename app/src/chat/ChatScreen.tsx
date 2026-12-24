@@ -6,15 +6,17 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { randomUUID } from 'expo-crypto';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { displayRuns, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core';
+import { AccessibilityInfo, ActivityIndicator, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '../ui/Text';
+import { parseReference, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core';
+import { ScriptureText } from '../ui/scripture';
 import { NAME_SCALE, noTracking, useBigText } from '../ui';
 import type { Key, Language } from '../i18n';
 import { crisisLinks as linksFor, type HelpLink } from './crisisLines';
 import { FREE_CHAT_MESSAGES, offersPlans, PAID_CHAT_MESSAGES, TEEN_AI_ANSWERS_DAILY } from '../gates';
 import { usePurchases } from '../purchases/provider';
 import { usePlanPrices } from '../purchases/prices';
-import { PaidCard } from '../purchases/PaidOffer';
+import { PaidCard, UnlimitedNote } from '../purchases/PaidOffer';
 import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
 import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, sendErrorKey, STILL_WRITING_MS, type ReportReason } from './api';
@@ -139,17 +141,24 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined);
   }, [paid, freeOk]);
   if (accepted === null || freeOk === null) return null;
-  // Waiting for the Worker's word before the free-chat screen: a private first chat never shows it.
-  if (!paid && !freeOk && firstPrivate === null) return null;
-
   const disclosure = <>
     <Text style={[s.title, { color: c.ink }]}>{t('chat.disclosure.title')}</Text>
     <Text style={[s.body, { color: c.ink }]}>{t(mind ? 'chat.disclosure.mindset' : 'chat.disclosure.faith')}</Text>
   </>;
+  // Waiting for the Worker's word before the free-chat screen: a private first chat never shows it.
+  // What chat is stays up while it answers, so opening chat is never blank.
+  if (!paid && !freeOk && firstPrivate === null) {
+    return <View testID="chat-loading" style={[s.card, { backgroundColor: c.card, borderColor: c.line }]}>
+      {disclosure}
+      <ActivityIndicator color={c.accent} />
+    </View>;
+  }
   const remember = (key: string) => AsyncStorage.setItem(key, 'yes').catch(() => undefined);
   // What she just had, at the store's monthly price.
   const count = PAID_CHAT_MESSAGES;
-  const keepPrivate = monthly ? t('chat.limit.firstPrivate', { price: monthly, count }) : t('chat.limit.firstPrivateNoPrice', { count });
+  const teen = settings.age === 'teen';
+  // A teen's words are never training data on any route, so her card never says a free service may use them.
+  const keepPrivate = monthly ? t(teen ? 'chat.teen.plan' : 'chat.limit.firstPrivate', { price: monthly, count }) : t(teen ? 'chat.teen.planNoPrice' : 'chat.limit.firstPrivateNoPrice', { count });
 
   // Free chat: one screen, once, before the first free chat: what free chat does with her words, and
   // the private way. No free chat without it (the Worker refuses one too: kind 'consent').
@@ -158,16 +167,19 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       <Text style={[s.label, { color: c.muted }, noTracking(t('chat.free.label'))]}>{t('chat.free.label')}</Text>
       {disclosure}
       <Text style={[s.title, { color: c.ink }]}>{t('chat.free.title')}</Text>
-      <Text style={[s.body, { color: c.ink }]}>{t('chat.free.body')}</Text>
-      {/* A child, or an age not yet known, is not offered a plan (gates offersPlans). */}
-      {offersPlans(settings.age) && <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private', { count })}</Text>}
+      <Text style={[s.body, { color: c.ink }]}>{t(teen ? 'chat.free.bodyTeen' : 'chat.free.body')}</Text>
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" testID="free-continue" onPress={() => { setFreeOk(true); setAccepted(true); void remember(FREE_CONSENT_KEY); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.free.continue')}</Text>
       </Pressable>
-      {offersPlans(settings.age) && <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
-        <Text style={[s.buttonText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
-      </Pressable>}
+      {/* The plan sits apart, under a line, with its own button: what she is agreeing to reads first and
+          on its own. A child, or an age not yet known, is not offered a plan (gates offersPlans). */}
+      {offersPlans(settings.age) && <View testID="free-plan" style={{ borderTopWidth: 1, borderColor: c.line, paddingTop: 16, marginTop: 8, gap: 12 }}>
+        <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : (teen ? t('chat.teen.planNoPrice', { count }) : t('chat.free.private', { line: t('paid.fairUse', { count }) }))}</Text>
+        <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
+          <Text style={[s.buttonText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
+        </Pressable>
+      </View>}
     </View>;
   }
   if (!accepted) {
@@ -175,7 +187,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       <Text style={[s.label, { color: c.muted }, noTracking(t('chat.disclosure.label'))]}>{t('chat.disclosure.label')}</Text>
       {disclosure}
       {/* What is true for her now: a plan, a private first chat, or free chat she already said yes to. */}
-      <Text style={[s.body, { color: c.ink }]}>{t(disclosureWords(paid, freeOk), { count })}</Text>
+      <Text style={[s.body, { color: c.ink }]}>{t(disclosureWords(paid, freeOk, teen), { count })}</Text>
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" onPress={() => { setAccepted(true); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.disclosure.ok')}</Text>
@@ -225,13 +237,17 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       // so the next switch to free chat asks again.
       if (paid && res.remaining !== null) { setOverflowDay(null); void AsyncStorage.removeItem(OVERFLOW_KEY).catch(() => undefined); }
       setEntries(list => [...list.filter(e => e.role !== 'note'), { role: 'reply', res }]);
+      // Someone who cannot see the screen hears the answer arrive.
+      if (res.text) AccessibilityInfo.announceForAccessibility(res.text);
       if (res.remaining !== null && res.limit) setLeft({ remaining: res.remaining, limit: res.limit });
       if (CLOSES.has(res.kind)) setClosed(true);
     } catch (error) {
       const why = error instanceof ChatError ? error.message : '';
       if (why === 'network') setClosed(true); // no new install can start from this network today
       giveBack(history[history.length - 1].text);
-      setEntries(list => [...list, { role: 'note', text: t(sendErrorKey(error, Date.now() - asked)), region }]);
+      const said = t(sendErrorKey(error, Date.now() - asked));
+      setEntries(list => [...list, { role: 'note', text: said, region }]);
+      AccessibilityInfo.announceForAccessibility(said);
     } finally { setSending(false); }
   }
 
@@ -257,7 +273,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
         {notPrivateNow && <Text testID="not-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.free.notPrivate'))]}>{t('chat.free.notPrivate')}</Text>}
         {!paid && firstPrivate && <Text testID="first-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.firstPrivate'))]}>{t('chat.firstPrivate')}</Text>}
       </View>
-      <Pressable accessibilityRole="button" onPress={() => { setConversation(randomUUID()); setEntries([]); }}><Text maxFontSizeMultiplier={NAME_SCALE} style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>
+      <Pressable accessibilityRole="button" testID="chat-new" onPress={() => { setConversation(randomUUID()); setEntries([]); }} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' }}><Text maxFontSizeMultiplier={NAME_SCALE} style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>
     </View>
     {entries.length === 0 && <Text style={[s.body, { color: c.muted, marginTop: 16 }]}>{t(mind ? 'chat.empty.mindset' : 'chat.empty.faith')}</Text>}
     {/* The paid card waits under the empty chat only: once she writes, the conversation is all there is. */}
@@ -281,7 +297,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           {e.res.scripture.map(v => <View key={v.ref} style={s.verse}>
             {/* A translation with a credit line names itself once, in the credit under the verse. */}
             <Text style={[s.ref, noTracking(v.ref)]}>{TRANSLATION_CREDIT[v.translation] ? v.ref : `${v.ref} · ${TRANSLATION_NAME[v.translation]}`}</Text>
-            <Text style={s.verseText}>{displayRuns(v.text).map((r, j) => <Text key={j} style={r.italic ? { fontStyle: 'italic' } : undefined}>{r.text}</Text>)}</Text>
+            <ScriptureText text={v.text} at={parseReference(v.ref)} style={s.verseText} />
             {TRANSLATION_CREDIT[v.translation] ? <Text style={[s.ref, noTracking(TRANSLATION_CREDIT[v.translation])]}>{TRANSLATION_CREDIT[v.translation]}</Text> : null}
           </View>)}
           {(e.res.kind === 'crisis' || e.res.helpLines) && crisisLinks(e.res, t.locale).map(l => <Pressable key={l.url} accessibilityRole="link" {...lineLinkProps(l.url)} style={[s.link, { borderColor: c.accent }]}>
@@ -293,6 +309,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
             <Pressable accessibilityRole="button" testID="limit-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
               <Text style={[s.linkText, { color: c.accent }]}>{e.res.firstPrivate || firstPrivate ? keepPrivate : monthly ? t('chat.limit.upgrade', { price: monthly }) : t('chat.limit.upgradeNoPrice')}</Text>
             </Pressable>
+            {!(e.res.firstPrivate || firstPrivate) && <UnlimitedNote age={settings.age} t={t} />}
             <Text style={[s.body, { color: c.muted }]}>{t('chat.limit.tomorrow', { count: teenWall(e.res) ? TEEN_AI_ANSWERS_DAILY : FREE_CHAT_MESSAGES })}</Text>
           </View> : null}
           {e.res.upgrade && e.res.kind !== 'crisis' && e.res.kind !== 'limit' && !teenWall(e.res) && !paid && offersPlans(settings.age) ? <Pressable accessibilityRole="button" testID="chat-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
@@ -352,5 +369,5 @@ const s = StyleSheet.create({
   // React Native's types list only solid/dotted/dashed, but the web draws its focus ring as `outline-style: auto`,
   // which ignores width and colour: only 'none' removes it (react-native-web passes it through).
   noOutline: { outlineStyle: 'none' as 'solid' },
-  send: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  send: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

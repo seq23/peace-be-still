@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Text, TextInput, View, type LayoutChangeEvent, type ScrollView } from 'react-native';
-import { BOOKS, TRANSLATION_CREDIT, citation, displayRuns, formatReference, parseReference, startsParagraph, translationFor, type Bible, type Translation, type Verse } from '../../bible/core';
+import { View, type LayoutChangeEvent, type ScrollView } from 'react-native';
+import { Text, TextInput } from '../../ui/Text';
+import { BOOKS, TRANSLATION_CREDIT, citation, displayRuns, formatReference, parseReference, splitTitle, startsParagraph, translationFor, type Bible, type Translation, type Verse } from '../../bible/core';
+import { psalmTitle } from '../../ui/scripture';
 import { canUse } from '../../gates';
 import { useSettings, useT } from '../../settings';
 import { fonts } from '../../theme/tokens';
@@ -125,18 +127,20 @@ export function Reader({ page, location = home, open, go, back }: {
         const key = keyOf(translation, verse);
         const mark = data.value[key];
         const expanded = page === 'chapter' && (selected ?? target) === verse.verse;
+        const shown = splitTitle(verse.text, verse);
         return <View key={key} onLayout={page === 'chapter' && verse.verse === target ? scrollToVerse : undefined} style={{ paddingTop: startsParagraph(verse.text) ? 8 : 0, backgroundColor: mark?.highlight ? c.card : undefined, borderLeftWidth: mark?.highlight ? 3 : 0, borderColor: c.accent, paddingLeft: mark?.highlight ? 8 : 0 }}>
           {page !== 'chapter' && <TextLink onPress={() => go('chapter', verse)}>{formatReference(verse, t.locale)}</TextLink>}
           <Text testID="scripture-text" onPress={page === 'chapter' ? () => select(expanded ? 0 : verse.verse) : undefined} accessibilityRole={page === 'chapter' ? 'button' : undefined} accessibilityState={page === 'chapter' ? { expanded, selected: expanded } : undefined} aria-expanded={page === 'chapter' ? expanded : undefined} style={{ fontFamily: fonts.serif, fontSize: 18, lineHeight: 30, color: c.ink }}>
+            {psalmTitle(shown.title)}
             {page === 'chapter' && <Text style={{ fontFamily: fonts.mono, fontSize: 12, color: c.accent }}>{verse.verse}{'  '}</Text>}
-            {displayRuns(verse.text).map((run, index) => <Text key={index} style={run.italic ? { fontStyle: "italic" } : undefined}>{run.text}</Text>)}
+            {displayRuns(shown.text).map((run, index) => <Text key={index} style={run.italic ? { fontStyle: "italic" } : undefined}>{run.text}</Text>)}
           </Text>
           {(expanded || page === 'saved') && <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 18 }}>
             {savedAllowed && data.ready && <TextLink onPress={() => update(verse, 'saved')}>{t(mark?.saved ? 'reader.unsave' : 'reader.save')}</TextLink>}
             {savedAllowed && data.ready && <TextLink onPress={() => update(verse, 'highlight')}>{t(mark?.highlight ? 'reader.unhighlight' : 'reader.highlight')}</TextLink>}
             {canUse('shareCards', user) && <TextLink onPress={() => setShare(verse)}>{t('share.title')}</TextLink>}
           </View>}
-          {share === verse && <ShareCard text={displayRuns(verse.text).map(run => run.text).join('')} credit={citation(formatReference(verse, t.locale), translation)} close={() => setShare(undefined)} />}
+          {share === verse && <ShareCard text={displayRuns(shown.text).map(run => run.text).join('')} credit={citation(formatReference(verse, t.locale), translation)} close={() => setShare(undefined)} />}
         </View>;
       })}
       {page === 'chapter' && <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>

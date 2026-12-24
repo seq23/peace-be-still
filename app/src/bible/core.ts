@@ -2,6 +2,7 @@
 // The app opens the bundled files with expo-sqlite (index.ts); the tests use node:sqlite on the
 // same files. Stored text is never changed: displayRuns only splits it for the reader.
 import books from '../../../content/bible/books.json';
+import psalmTitles from '../../../content/bible/psalm_titles.json';
 import type { Language } from '../i18n';
 
 export type { Language };
@@ -117,6 +118,19 @@ export function displayRuns(text: string): Run[] {
   return runs;
 }
 
+const TITLES: Record<string, string[]> = psalmTitles;
+
+/**
+ * A psalm's heading ("A Psalm of David, when he fled from Absalom his son.") is printed by these stores inside the
+ * verse under it. This hands the two back apart, so the heading is drawn on its own line and left off share cards.
+ * Stored text never changes; content/bible/psalm_titles.json lists each heading exactly as each translation has it.
+ */
+export function splitTitle(text: string, at: { book: string; chapter: number; verse?: number } | null): { title: string; text: string } {
+  const body = text.replace(/^¶\s*/, '');
+  const title = at?.book === 'PSA' ? TITLES[`${at.chapter}:${at.verse}`]?.find(heading => body.startsWith(heading)) : undefined;
+  return title ? { title, text: body.slice(title.length).trim() } : { title: '', text };
+}
+
 /** Search words as an FTS5 query: every word must appear, the last one may be the start of a word. */
 export function ftsQuery(query: string): string | null {
   const words = fold(query).split(' ').filter(Boolean).slice(0, 12);
@@ -230,12 +244,14 @@ export function createBible(driver: Driver) {
   async function scan(query: string, limit: number): Promise<Verse[]> {
     const words = fold(query).split(' ').filter(Boolean);
     const needles = words.map((word, i) => (i === words.length - 1 ? ` ${word}` : ` ${word} `));
-    const found: Verse[] = [];
+    const phrase = ` ${words.join(' ')}`;
+    const exact: Verse[] = [];
+    const other: Verse[] = [];
     for (const row of await foldedRows()) {
-      if (needles.every(needle => row.text.includes(needle))) found.push(row.verse);
-      if (found.length === limit) break;
+      if (needles.every(needle => row.text.includes(needle))) (row.text.includes(phrase) ? exact : other).push(row.verse);
+      if (exact.length === limit) break;
     }
-    return found;
+    return [...exact, ...other].slice(0, limit);
   }
   return {
     async verse(book: string, chapter: number, verse: number): Promise<Verse | null> {
@@ -256,16 +272,19 @@ export function createBible(driver: Driver) {
       const last = reference.endVerse ?? reference.verse ?? 999;
       return driver.all<Verse>(`SELECT ${columns} FROM verses v WHERE book = ? AND chapter = ? AND verse BETWEEN ? AND ? ORDER BY verse`, [reference.book, reference.chapter, first, last]);
     },
-    /** Best matches first (bm25); accents and case are ignored, so "corazon" finds "corazón". */
+    /** Verses with the words as typed, side by side, come first, then the rest by bm25, so "peace be still"
+     *  opens on Mark 4:39. Accents and case are ignored, so "corazon" finds "corazón". */
     async search(query: string, limit = 50): Promise<Verse[]> {
       const match = ftsQuery(query);
       if (!match) return [];
       const count = Math.max(1, Math.min(200, Math.floor(limit) || 1));
       if (!(await fts())) return scan(query, count);
-      return driver.all<Verse>(
+      const ranked = (fts5: string) => driver.all<Verse>(
         `SELECT ${columns} FROM verses_fts f JOIN verses v ON v.id = f.rowid WHERE verses_fts MATCH ? ORDER BY bm25(verses_fts), v.id LIMIT ?`,
-        [match, count],
+        [fts5, count],
       );
+      const [exact, any] = await Promise.all([ranked(`"${fold(query).split(' ').filter(Boolean).slice(0, 12).join(' ')}"*`), ranked(match)]);
+      return [...new Map([...exact, ...any].map(row => [`${row.book} ${row.chapter}:${row.verse}`, row])).values()].slice(0, count);
     },
   };
 }

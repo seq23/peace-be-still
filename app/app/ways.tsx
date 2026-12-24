@@ -1,7 +1,8 @@
 // "Choose another way": one row per verb, each opening its short list. No badges, no counts of what she has not tried.
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../src/ui/Text';
 import { BackLink, Body, Card, Chevron, Screen, Title, styles, usePalette } from '../src/ui';
 import { fonts } from '../src/theme/tokens';
 import { WishGate } from '../src/wish/gate';

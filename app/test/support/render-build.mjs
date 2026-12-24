@@ -10,8 +10,8 @@ import { spawnSync } from 'node:child_process';
 
 const host = names => names.map(name => `exports[${JSON.stringify(name)}] = ${JSON.stringify(name)};`).join('\n');
 const MOCKS = {
-  'react-native': `${host(['ActivityIndicator', 'FlatList', 'Image', 'KeyboardAvoidingView', 'Modal', 'Pressable', 'ScrollView', 'Switch', 'Text', 'TextInput', 'View'])}
-    exports.StyleSheet = { create: x => x };
+  'react-native': `${host(['ActivityIndicator', 'FlatList', 'Image', 'KeyboardAvoidingView', 'Modal', 'Pressable', 'ScrollView', 'StatusBar', 'Switch', 'Text', 'TextInput', 'View'])}
+    exports.StyleSheet = { create: x => x, flatten: function flatten(s) { return Array.isArray(s) ? Object.assign({}, ...s.map(flatten)) : s || {}; } };
     exports.AccessibilityInfo = { announceForAccessibility: words => globalThis.__pbsAnnounced?.push(words) };
     exports.AppState = { currentState: 'active', addEventListener: (type, fn) => { const all = (globalThis.__pbsAppState ??= new Set()); all.add(fn); return { remove() { all.delete(fn); } }; } };
     exports.Linking = { openURL: async url => globalThis.__pbsOpenURL?.(url), openSettings: async () => globalThis.__pbsOpenURL?.('app-settings:') };
@@ -51,7 +51,7 @@ const MOCKS = {
       moveSync(target) { files().set(target.uri, files().get(this.uri) ?? ''); files().delete(this.uri); this.uri = target.uri; }
       async move(target) { await null; this.moveSync(target); }
     }
-    exports.Paths = { document: { uri: 'file:///doc' }, cache: { uri: 'file:///cache' } };
+    exports.Paths = { document: { uri: 'file:///doc' }, cache: { uri: 'file:///cache' }, get availableDiskSpace() { return globalThis.__pbsDiskFree; } };
     exports.Directory = Directory; exports.File = File;`,
   // The web Bible's real engine (src/bible/open.web.ts), with one switch: a test may make the next N reads fail,
   // like a cold start whose first open or read fails.
@@ -82,6 +82,7 @@ const MOCKS = {
   'expo-video': `exports.VideoView = 'ExpoVideoView';
     exports.useVideoPlayer = (source, setup) => { const p = { source, loop: false, muted: false, play() {}, pause() {} }; setup?.(p); return p; };`,
   'expo-modules-core': `exports.requireOptionalNativeModule = name => globalThis.__pbsNative?.[name] ?? null;`,
+  'expo-updates': `exports.__esModule = true; exports.updateId = undefined;`,
   'expo-font': `exports.useFonts = () => globalThis.__pbsFonts || [true, null];`,
   'expo-localization': `exports.getLocales = () => [{ languageCode: globalThis.__pbsLocale || 'en', regionCode: globalThis.__pbsRegion ?? 'US' }];`,
   '@react-native-async-storage/async-storage': `module.exports = { __esModule: true, default: globalThis.__pbsStorage };`,
@@ -136,7 +137,7 @@ for (const file of files) await build({
     b.onResolve({ filter: /\/player\/usePlayer$/ }, () => ({ path: 'player-hook', namespace: 'mock' }));
     b.onResolve({ filter: /\.(db|wasm|mp3)$/ }, args => ({ path: args.path.split('/').at(-1), namespace: 'bible-asset' }));
     b.onLoad({ filter: /.*/, namespace: 'bible-asset' }, args => ({ contents: `module.exports = ${JSON.stringify(args.path)}` }));
-    b.onResolve({ filter: /^(expo-image|expo-video|expo-modules-core|@react-native-community\/datetimepicker|expo-notifications|expo-audio|expo-speech|expo-brightness|expo-sharing|expo-store-review|expo-asset|expo-file-system|sql\.js|react-native|react-native-safe-area-context|react-native-svg|expo-router|expo-constants|expo-font|expo-localization|expo-crypto|@react-native-async-storage\/async-storage|react-native-purchases|@expo-google-fonts\/.*)$/ }, args => ({ path: args.path, namespace: 'mock' }));
+    b.onResolve({ filter: /^(expo-image|expo-video|expo-updates|expo-modules-core|@react-native-community\/datetimepicker|expo-notifications|expo-audio|expo-speech|expo-brightness|expo-sharing|expo-store-review|expo-asset|expo-file-system|sql\.js|react-native|react-native-safe-area-context|react-native-svg|expo-router|expo-constants|expo-font|expo-localization|expo-crypto|@react-native-async-storage\/async-storage|react-native-purchases|@expo-google-fonts\/.*)$/ }, args => ({ path: args.path, namespace: 'mock' }));
     b.onLoad({ filter: /.*/, namespace: 'mock' }, args => ({
       contents: MOCKS[args.path] ?? `module.exports = new Proxy({}, { get: (_, key) => key === '__esModule' ? false : String(key) });`,
       loader: 'js', resolveDir: process.cwd(),

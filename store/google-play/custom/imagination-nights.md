@@ -18,7 +18,7 @@ Write your own night (paid, 18 and over): write what you hope for, and AI turns 
 
 Free, and it stays free: one chat a day, up to 5 messages (ages 13 to 17: one AI answer a day), a word for each morning, a journal, and your first night, then one a week.
 
-A paid plan adds unlimited chat, chat that remembers what you share, a session every night, sessions made for you, Write your own night (18 and over), declaration topics and offline listening. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services when they are available; they may use what you type.
+A paid plan adds unlimited chat, chat that remembers what you share, a session every night, sessions made for you, Write your own night (18 and over), declaration topics and offline listening. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI.
 
 Chat answers and moments are written by AI and marked AI; what you type in free chat goes to free AI providers that may learn from it. The voices are made with AI. There are no ads, and the app never asks for your name.
 

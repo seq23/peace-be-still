@@ -3,7 +3,7 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { onboarded, startRoute } from '../src/model';
+import { mayWriteOwnNight, onboarded, startRoute } from '../src/model';
 import { useSettings } from '../src/settings';
 import { BackLink, Body, Card, PillButton, Screen, TextLink, Title } from '../src/ui';
 import { wishAsk } from '../src/wish/ask';
@@ -91,7 +91,7 @@ function WishScreens({ mode }: { mode: Mode }) {
         {mode === 'add' ? <BackLink onPress={leave}>{t('common.back')}</BackLink> : null}
         <Title>{t('wish.hope.title')}</Title>
         {box(t('wish.hope.title'))}
-        <Body size={14}>{t('wish.hope.note')}</Body>
+        <Body size={14}>{t(mayWriteOwnNight(settings) ? 'wish.hope.note' : 'wish.hope.noteOnly')}</Body>
         <Grid role="radiogroup" label={t('wish.hope.title')}>
           {chips.map(chip => <Card key={chip} role="radio" selected={text === t(`wish.example.${chip}`)} label={t(`wish.chip.${chip}`)}
             // An example fills an empty box or takes another example's place; it never takes her own words.

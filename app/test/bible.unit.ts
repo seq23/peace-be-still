@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { DatabaseSync } from 'node:sqlite';
 import versions from '../src/bible/data/versions.json';
-import { BOOKS, bookCode, createBible, displayRuns, formatReference, parseReference, startsParagraph, type Translation, type Verse } from '../src/bible/core';
+import { BOOKS, bookCode, createBible, displayRuns, formatReference, parseReference, splitTitle, startsParagraph, type Translation, type Verse } from '../src/bible/core';
 
 // The committed eBible files are the one source; the app's SQLite files must hold them exactly.
 const sources: Record<Translation, string> = { KJV: 'kjv', RV1909: 'rv1909', KRV: 'krv', CUVS: 'cuvs', CUVT: 'cuv' };
@@ -75,6 +75,10 @@ test('search ignores accents and case and ranks the closest verses first', async
   assert.ok((await rv.search('Senor Jehova', 5)).every(v => /Señor/.test(v.text) && /Jehová/.test(v.text)));
   const kjv = open('KJV').bible;
   assert.equal((await kjv.search('loved world begotten', 1))[0]?.verse, 16);
+  const still = await kjv.search('peace be still', 5);
+  assert.deepEqual([still[0]?.book, still[0]?.chapter, still[0]?.verse], ['MAR', 4, 39], 'the words as typed come first');
+  assert.equal(still.length, new Set(still.map(v => `${v.book} ${v.chapter}:${v.verse}`)).size, 'no verse twice');
+  assert.ok(still.length > 1, 'verses with the words apart still follow');
   assert.deepEqual(await kjv.search('  "*()  '), []);
   await assert.doesNotReject(kjv.search('NEAR( OR NOT " ^', 3)); // typed text is never FTS5 syntax
 });
@@ -97,6 +101,13 @@ test('without FTS5 (the web build) search scans text folded once per translation
   assert.equal(calls.length, before, 'a second search reads nothing from SQLite');
   assert.ok(again.length === 5 && again.every(v => /señor/i.test(v.text) && /jehová/i.test(v.text)));
   console.log(`web fallback: second search ${ms.toFixed(1)} ms`);
+  const king = open('KJV').db;
+  const web = createBible({ all: async <T>(sql: string, params: (string | number)[]) => {
+    if (sql.includes('verses_fts')) throw new Error('no such module: fts5');
+    return king.prepare(sql).all(...params) as T[];
+  } });
+  const [first] = await web.search('peace be still', 5);
+  assert.deepEqual([first.book, first.chapter, first.verse], ['MAR', 4, 39], 'the web build puts the typed words first too');
 });
 
 test('every book is found by its English name, Spanish name and USFM code, and no name is shared', () => {
@@ -140,4 +151,38 @@ test("the translators' supplied words show in italics without changing the store
   const john = (await open('KJV').bible.verse('John', 3, 16))!.text;
   assert.equal(startsParagraph(john), true);
   assert.match(displayRuns(john)[0].text, /^For God so loved/);
+});
+
+test('psalm headings: each listed one opens its stored verse with words after it, the same psalms in every translation that prints them', () => {
+  const list: Record<string, string[]> = JSON.parse(readFileSync('../content/bible/psalm_titles.json', 'utf8'));
+  const headed: Record<string, string[]> = {};
+  for (const translation of ['KJV', 'RV1909', 'CUVS', 'CUVT', 'KRV'] as const) {
+    headed[translation] = [];
+    for (const [ref, text] of source(translation)) {
+      const [, chapter, verse] = ref.match(/^PSA (\d+):(\d+)$/) ?? [];
+      if (!chapter) continue;
+      const shown = splitTitle(text, { book: 'PSA', chapter: Number(chapter), verse: Number(verse) });
+      if (!shown.title) { assert.equal(shown.text, text, `${translation} ${ref}`); continue; }
+      headed[translation].push(ref.slice(4));
+      assert.ok(shown.text.length > 0, `${translation} ${ref} has words after its heading`);
+      assert.equal(`${shown.title}${shown.text}`.replace(/\s/g, ''), text.replace(/^¶/, '').replace(/\s/g, ''), `${translation} ${ref}: nothing lost or added`);
+    }
+  }
+  const psalms = (translation: string) => headed[translation].filter(ref => ref.endsWith(':1') && ref !== '119:1');
+  assert.equal(psalms('KJV').length, 116);
+  for (const translation of ['RV1909', 'CUVS', 'CUVT']) assert.deepEqual(psalms(translation), psalms('KJV'), translation);
+  assert.deepEqual(headed.KRV, [], 'this Korean edition prints no headings');
+  // Every listed heading is used: a string that stopped matching its verse would leave the heading inside the verse.
+  assert.equal(Object.values(headed).flat().length, Object.values(list).reduce((n, row) => n + row.length, 0));
+  // RV1909 also prints a Hebrew letter at each of Psalm 119's 22 sections.
+  assert.equal(headed.RV1909.filter(ref => ref.startsWith('119:')).length, 22);
+  const at = (translation: Translation, ref: string) => { const [chapter, verse] = ref.split(':').map(Number); return splitTitle(source(translation).get(`PSA ${ref}`)!, { book: 'PSA', chapter, verse }); };
+  assert.match(at('KJV', '54:1').title, /hide himself with us\?$/);
+  assert.match(at('KJV', '54:1').text, /^Save me/);
+  assert.match(at('KJV', '3:1').text, /^LORD, how are they increased/);
+  assert.match(at('CUVS', '18:1').title, /说、$/);
+  assert.match(at('RV1909', '119:9').text, /^¿Con qué/);
+  // Only a psalm: the same words in another book stay where they are.
+  assert.equal(splitTitle('A Psalm of David. More.', { book: 'JOH', chapter: 3, verse: 1 }).title, '');
+  assert.equal(splitTitle('A Psalm of David. More.', null).title, '');
 });

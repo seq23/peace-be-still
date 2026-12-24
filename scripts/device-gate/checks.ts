@@ -406,6 +406,26 @@ export function checkShortsCutoff(
   };
 }
 
+/** The largest text size a phone offers (Settings › Accessibility), as `simctl ui <udid> content_size` names it. */
+export const LARGEST_TEXT = 'accessibility-extra-extra-extra-large';
+/** Pictures of Today and Chat at the largest text size, saved with the try's evidence for a person to look at. A picture
+ *  that was not written is not-run, never a pass; the size is put back whatever happens (a group shares one phone). */
+export function largestTextPictures(c: Ctx): void {
+  const size = (v: string, ok: boolean) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v], ok);
+  size(LARGEST_TEXT, true);
+  try {
+    relaunch(c); past3am(c);
+    for (const k of ['today', 'chat'] as const) {
+      if (k === 'chat') goTab(c, 'en', k);
+      pause(1500); // the screen is still drawing
+      const file = join(c.work, `largest-text-${k}.png`);
+      c.sim.screenshot(file);
+      if (!existsSync(file) || !statSync(file).size) throw new TestError(`no picture of ${k} at the largest text size`);
+      step(c, `pictured ${k} at the largest text size`);
+    }
+  } finally { size('large', false); }
+}
+
 const RAW_CHECKS: Record<string, Check> = {
   // tap-through.json first-open + today: the door, the age, Morning Word, and Today's verse with its reference.
   'first-open-morning-word': { build: 'store', minSteps: 12, run: c => {
@@ -424,7 +444,8 @@ const RAW_CHECKS: Record<string, Check> = {
     const page = c.ui.waitFor(els => els.filter(e => /StaticText/.test(e.type) && e.text.length > 40).length >= 1 && els, 30_000, 'the declaration page', false);
     if (!page) miss(c, 'the declaration page has no line of 40+ characters (30 s)');
     else step(c, 'the declaration page has its words');
-    return `Morning Word: Today shows "${ref?.text}"; the declaration page has ${page ? page.filter(e => e.text.length > 40).length : 0} lines of 40+ characters`;
+    largestTextPictures(c);
+    return `Morning Word: Today shows "${ref?.text}"; the declaration page has ${page ? page.filter(e => e.text.length > 40).length : 0} lines of 40+ characters; Today and Chat pictured at the largest text size`;
   } },
   // tap-through.json settings: every row a person uses is there, and a language change sticks across a relaunch.
   'settings': { build: 'store', minSteps: 14, run: c => {

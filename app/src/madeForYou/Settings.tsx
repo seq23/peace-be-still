@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text } from 'react-native';
+import { Text } from '../ui/Text';
 import { useSettings, useT } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, Label, TextLink, usePalette } from '../ui';
@@ -30,7 +30,7 @@ export function MadeForYouSettings({ api = madeForYouApi }: { api?: Pick<typeof 
         {step === 'failed'
           ? <Text accessibilityRole="alert" style={{ color: palette.wine, fontFamily: fonts.body }}>{copy('deleteFailed')}</Text>
           : <Body>{copy('settingsAsk')}</Body>}
-        {step !== 'deleting' && <TextLink onPress={() => void erase()}>{copy('deleteYes')}</TextLink>}
+        {step !== 'deleting' && <TextLink danger onPress={() => void erase()}>{copy('deleteYes')}</TextLink>}
         {step !== 'deleting' && <TextLink onPress={() => setStep('idle')}>{copy('deleteNo')}</TextLink>}
       </>}
   </>;

@@ -3,6 +3,7 @@
 // and the Chat tab is hidden), so no install id is made for a child.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Age, Settings } from '../model';
+import { CALL_WAIT_MS, CHAT_WAIT_MS, ChatError, within } from '../net';
 import { buildChatRequest, type ChatResponse, type ChatTurn } from './contract';
 import { deviceCheckToken } from './devicecheck';
 
@@ -10,11 +11,8 @@ export const CHAT_API = process.env.EXPO_PUBLIC_CHAT_API ?? 'https://peacebestil
 const TOKEN_KEY = 'peace-be-still-chat-token';
 export const DISCLOSURE_KEY = 'peace-be-still-chat-disclosure-v2';
 
-export class ChatError extends Error {}
+export { CALL_WAIT_MS, CHAT_WAIT_MS, ChatError };
 
-/** How long a send waits before it gives up. The server has no limit of its own: one model try is 25 s (worker
- *  CHAT_TIMEOUT_MS) with up to 3 tries, and a real answer took 52 s, so this is that with room to spare. */
-export const CHAT_WAIT_MS = 90_000;
 /** The token request has no model in it: it gives up sooner, and every other signed call shares this limit. */
 export const TOKEN_WAIT_MS = 45_000;
 /** From here a wait shows the "still writing" line, and a failure is no longer called a connection problem. */
@@ -26,15 +24,6 @@ export function sendErrorKey(error: unknown, waitedMs: number) {
   if (error instanceof ChatError) return error.message === 'slow' ? 'chat.error.slow' as const : error.message === 'network' ? 'chat.error.network' as const : 'chat.error.noAnswer' as const;
   // A SyntaxError means something answered, so the connection did not fail.
   return waitedMs < STILL_WRITING_MS && !(error instanceof SyntaxError) ? 'chat.error.offline' as const : 'chat.error.noAnswer' as const;
-}
-
-/** Runs `run` for at most `waitMs`, then gives up with ChatError('timeout'); the signal stops its requests. React
- *  Native's fetch has no limit of its own on Android, so a server that never answers would otherwise hold it for good. */
-async function within<R>(waitMs: number, run: (signal: AbortSignal) => Promise<R>): Promise<R> {
-  const stop = new AbortController();
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<never>((_, fail) => { timer = setTimeout(() => { fail(new ChatError('timeout')); stop.abort(); }, waitMs); });
-  try { return await Promise.race([run(stop.signal), late]); } finally { clearTimeout(timer); }
 }
 
 type Saved = { token: string; age: Age; installId?: string };
@@ -108,19 +97,23 @@ export async function sendChat(settings: Settings, conversation: string, message
 }
 
 /** A signed POST to another Worker route with her install token (Write your own night), renewed once on a 401
- *  for the same install id. Throws on a network failure; the caller reads the status. */
-export async function authorizedPost(age: Age, path: string, body: unknown, fetcher: typeof fetch = fetch): Promise<Response> {
+ *  for the same install id. Throws on a network failure or after waitMs; the caller reads the status. */
+export async function authorizedPost(age: Age, path: string, body: unknown, fetcher: typeof fetch = fetch, waitMs = CHAT_WAIT_MS): Promise<Response> {
   if (age === 'child') throw new ChatError('closed');
-  for (const refresh of [false, true]) {
-    const res = await fetcher(`${CHAT_API}${path}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${await token(age, fetcher, refresh)}` },
-      body: JSON.stringify(body),
-    });
-    if (res.status === 401 && !refresh) continue;
-    return res;
-  }
-  throw new ChatError('unauthorized');
+  return within(waitMs, async signal => {
+    for (const refresh of [false, true]) {
+      const res = await fetcher(`${CHAT_API}${path}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${await token(age, fetcher, refresh, Math.min(waitMs, TOKEN_WAIT_MS), signal)}` },
+        body: JSON.stringify(body),
+        signal,
+      });
+      if (res.status === 401 && !refresh) continue;
+      // The body is read inside the limit too: a reply that never finishes must not hold the screen.
+      return new Response((await res.text()) || null, { status: res.status });
+    }
+    throw new ChatError('unauthorized');
+  });
 }
 
 /** Whether this conversation is the install's private first chat. The Worker decides (Apple DeviceCheck,
@@ -144,8 +137,10 @@ export type ReportReason = 'hurtful' | 'wrong' | 'unsafe' | 'other';
 export async function reportAnswer(answer: string, reason: ReportReason, fetcher: typeof fetch = fetch): Promise<void> {
   const old = await saved();
   if (!old?.token) throw new ChatError('no token'); // an answer on screen means she has one
-  const res = await fetcher(`${CHAT_API}/report`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${old.token}` }, body: JSON.stringify({ answer, reason }) });
-  if (res.status !== 200) throw new ChatError(`report ${res.status}`);
+  await within(CALL_WAIT_MS, async signal => {
+    const res = await fetcher(`${CHAT_API}/report`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${old.token}` }, body: JSON.stringify({ answer, reason }), signal });
+    if (res.status !== 200) throw new ChatError(`report ${res.status}`);
+  });
 }
 
 /** Resolves only when the server confirmed the delete (200), or when she never chatted (nothing stored).
@@ -157,28 +152,32 @@ export async function reportAnswer(answer: string, reason: ReportReason, fetcher
 export async function readChatMemory(fetcher: typeof fetch = fetch): Promise<{ summary: string | null }> {
   const old = await saved();
   if (!old?.token) return { summary: null };
-  const read = (value: string) => fetcher(`${CHAT_API}/memory`, { headers: { authorization: `Bearer ${value}` } });
-  let res = await read(old.token);
-  if (res.status === 401) {
-    const renew = await fetcher(`${CHAT_API}/token/renew`, { method: 'POST', headers: { authorization: `Bearer ${old.token}` } });
-    if (!renew.ok) throw new ChatError(`renew ${renew.status}`);
-    const { token: value, installId } = (await renew.json()) as { token: string; installId: string };
-    await AsyncStorage.setItem(TOKEN_KEY, JSON.stringify({ token: value, age: old.age, installId }));
-    res = await read(value);
-  }
-  if (res.status !== 200) throw new ChatError(`memory ${res.status}`);
-  const body = (await res.json().catch(() => null)) as { summary?: unknown } | null;
-  if (!body || !('summary' in body) || (body.summary !== null && typeof body.summary !== 'string')) throw new ChatError('memory unreadable');
-  return { summary: body.summary || null };
+  return within(CALL_WAIT_MS, async signal => {
+    const read = (value: string) => fetcher(`${CHAT_API}/memory`, { headers: { authorization: `Bearer ${value}` }, signal });
+    let res = await read(old.token);
+    if (res.status === 401) {
+      const renew = await fetcher(`${CHAT_API}/token/renew`, { method: 'POST', headers: { authorization: `Bearer ${old.token}` }, signal });
+      if (!renew.ok) throw new ChatError(`renew ${renew.status}`);
+      const { token: value, installId } = (await renew.json()) as { token: string; installId: string };
+      await AsyncStorage.setItem(TOKEN_KEY, JSON.stringify({ token: value, age: old.age, installId }));
+      res = await read(value);
+    }
+    if (res.status !== 200) throw new ChatError(`memory ${res.status}`);
+    const body = (await res.json().catch(() => null)) as { summary?: unknown } | null;
+    if (!body || !('summary' in body) || (body.summary !== null && typeof body.summary !== 'string')) throw new ChatError('memory unreadable');
+    return { summary: body.summary || null };
+  });
 }
 
 export async function deleteChatMemory(fetcher: typeof fetch = fetch): Promise<void> {
   const old = await saved();
   if (!old?.token) return; // never chatted: nothing is stored
-  const res = await fetcher(`${CHAT_API}/memory`, { method: 'DELETE', headers: { authorization: `Bearer ${old.token}` } });
-  if (res.status !== 200) throw new ChatError(`memory ${res.status}`);
-  const body = (await res.json().catch(() => null)) as { deleted?: boolean } | null;
-  if (body?.deleted !== true) throw new ChatError('memory not confirmed');
+  await within(CALL_WAIT_MS, async signal => {
+    const res = await fetcher(`${CHAT_API}/memory`, { method: 'DELETE', headers: { authorization: `Bearer ${old.token}` }, signal });
+    if (res.status !== 200) throw new ChatError(`memory ${res.status}`);
+    const body = (await res.json().catch(() => null)) as { deleted?: boolean } | null;
+    if (body?.deleted !== true) throw new ChatError('memory not confirmed');
+  });
 }
 
 /** Checkout and chat use the same server-issued identity, including when checkout comes first. */

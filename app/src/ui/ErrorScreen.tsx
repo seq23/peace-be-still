@@ -2,7 +2,8 @@
 // screen throws, instead of a white screen or a crash: one calm line, one way forward. It reads nothing from the
 // saved settings (they may be what failed); the language is whatever the app last used, else the phone's.
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from './Text';
 import { t } from '../i18n';
 import { fonts } from '../theme/tokens';
 import { usePalette } from './index';

@@ -238,6 +238,27 @@ test('own nights are kept out of backups before anything is written, and nothing
   await assert.rejects(ok.storage.setItem('peace-be-still-settings', '{}'), /NOT_A_NIGHTS_KEY/);
 });
 
+test('A9: the unsaved words live in their own file in the folder kept out of backups, never in the nights list', async () => {
+  const { createShelf, NIGHTS_FILE, DRAFT_FILE } = await import('../src/ownNight/shelf');
+  const log: string[] = [];
+  const disk = new Map<string, string>();
+  const files = (marks: boolean) => ({
+    ensureFolder: () => undefined,
+    excludeFolder: () => marks,
+    read: (name: string) => disk.get(name) ?? null,
+    write: (name: string, text: string) => { log.push(`write:${name}`); disk.set(name, text); },
+    move: (from: string, to: string) => { disk.set(to, disk.get(from)!); disk.delete(from); },
+  });
+  const ok = createShelf(files(true));
+  await ok.drafts.keep(JSON.stringify({ wish: 'TEST draft' }));
+  assert.equal(await ok.drafts.load(), JSON.stringify({ wish: 'TEST draft' }));
+  assert.ok(disk.get(DRAFT_FILE)?.includes('TEST draft'));
+  assert.equal(disk.get(NIGHTS_FILE), undefined);
+  log.length = 0;
+  await assert.rejects(createShelf(files(false)).drafts.keep(JSON.stringify({ wish: 'TEST no mark' })), /BACKUP_EXCLUDE_FAILED/);
+  assert.deepEqual(log, [], 'wrote while not out of backups');
+});
+
 test('the phone build keeps own nights in the excluded folder, and Android leaves that folder out of backup', async () => {
   const adapters = readFileSync(new URL('../src/ownNight/adapters.ts', import.meta.url), 'utf8');
   // Saved nights on a phone go through the shelf; the browser store is for the web preview only.

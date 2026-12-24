@@ -56,7 +56,8 @@ test('where recording is promised (App Store text, legal pages, app strings), th
   assert.match(config, /'android\.permission\.RECORD_AUDIO'/);
   assert.match(config, /recordAudioAndroid: false/);
   assert.match(readFileSync('src/ownNight/adapters.ts', 'utf8'), /export const canRecord = \(\) => Platform\.OS === 'ios';/);
-  assert.match(readFileSync('src/ownNight/Recorder.tsx', 'utf8'), /useAudioRecorder\(RecordingPresets\.HIGH_QUALITY\)/);
+  assert.match(readFileSync('src/ownNight/Recorder.tsx', 'utf8'), /const OPTIONS = \{ \.\.\.RecordingPresets\.HIGH_QUALITY, isMeteringEnabled: true \};/);
+  assert.match(readFileSync('src/ownNight/Recorder.tsx', 'utf8'), /useAudioRecorder\(OPTIONS\)/);
 });
 
 // The journey picker shows a journey's purpose line to every age band it is offered to, teens

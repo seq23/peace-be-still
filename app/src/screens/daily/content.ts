@@ -21,6 +21,8 @@ export const topicNames = {
   people: 'declaration.topic.people',
   home: 'declaration.topic.home',
   begin: 'declaration.topic.begin',
+  'mindset-love': 'declaration.topic.mindsetLove',
+  money: 'declaration.topic.money',
 } as const satisfies Record<string, Key>;
 export type TopicId = keyof typeof topicNames;
 
@@ -65,6 +67,30 @@ export const mindsetDeclarations: readonly { line: Key; topic: TopicId }[] = [
   { line: 'mindset.begin.2', topic: 'begin' },
   { line: 'mindset.begin.3', topic: 'begin' },
   { line: 'mindset.begin.4', topic: 'begin' },
+  { line: 'mindset.love.1', topic: 'mindset-love' },
+  { line: 'mindset.love.2', topic: 'mindset-love' },
+  { line: 'mindset.love.3', topic: 'mindset-love' },
+  { line: 'mindset.love.4', topic: 'mindset-love' },
+  { line: 'mindset.love.5', topic: 'mindset-love' },
+  { line: 'mindset.love.6', topic: 'mindset-love' },
+  { line: 'mindset.love.7', topic: 'mindset-love' },
+  { line: 'mindset.love.8', topic: 'mindset-love' },
+  { line: 'mindset.love.9', topic: 'mindset-love' },
+  { line: 'mindset.love.10', topic: 'mindset-love' },
+  { line: 'mindset.love.11', topic: 'mindset-love' },
+  { line: 'mindset.love.12', topic: 'mindset-love' },
+  { line: 'mindset.money.1', topic: 'money' },
+  { line: 'mindset.money.2', topic: 'money' },
+  { line: 'mindset.money.3', topic: 'money' },
+  { line: 'mindset.money.4', topic: 'money' },
+  { line: 'mindset.money.5', topic: 'money' },
+  { line: 'mindset.money.6', topic: 'money' },
+  { line: 'mindset.money.7', topic: 'money' },
+  { line: 'mindset.money.8', topic: 'money' },
+  { line: 'mindset.money.9', topic: 'money' },
+  { line: 'mindset.money.10', topic: 'money' },
+  { line: 'mindset.money.11', topic: 'money' },
+  { line: 'mindset.money.12', topic: 'money' },
 ];
 export const mindsetTopics = [...new Set(mindsetDeclarations.map(item => item.topic))];
 

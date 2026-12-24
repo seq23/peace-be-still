@@ -1,12 +1,19 @@
 // The few building blocks every screen uses, so type, colour and spacing are decided once.
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StatusBar, StyleSheet, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
+import { Text } from './Text';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import { useIsFocused } from 'expo-router';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { colors, dawn, fonts, MARK, night, type Palette } from '../theme/tokens';
 import type { Door } from '../model';
 import { clock, inSmallHours } from '../clock';
 import { hasCjk } from '../bible/core';
+
+/** A screen that is night whatever the phone says needs light status bar icons while it is in front. */
+export function NightStatusBar() {
+  return useIsFocused() ? <StatusBar barStyle="light-content" /> : null;
+}
 
 export function usePalette(): Palette & { dark: boolean } {
   // In the small hours the whole app is night, whatever the phone's setting: no bright screen at 3 AM.
@@ -60,10 +67,11 @@ export const NAME_SCALE = 2;
 const TITLE_SCALE = 1.7; // Apple's own large title grows about this far.
 export function useBigText(): boolean { return useWindowDimensions().fontScale > 1.35; }
 
-export function Title({ children }: { children: React.ReactNode }) {
+/** `maxScale`: how far this title may grow; a screen whose own words would outgrow TITLE_SCALE passes NAME_SCALE. */
+export function Title({ children, maxScale = TITLE_SCALE }: { children: React.ReactNode; maxScale?: number }) {
   const c = usePalette();
   const words = hangulWords(children);
-  return <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[styles.title, { color: c.ink }, words.style]}>{children}</Text>;
+  return <Text accessibilityRole="header" maxFontSizeMultiplier={maxScale} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[styles.title, { color: c.ink }, words.style]}>{children}</Text>;
 }
 
 /** `capped`: the words name a card or a row, so they stop growing with the other names (NAME_SCALE). */
@@ -121,12 +129,13 @@ export function PillButton({ children, onPress, disabled = false }: { children: 
   );
 }
 
-export function TextLink({ children, onPress, style, disabled = false }: { children: string; onPress: () => void; style?: StyleProp<ViewStyle>; disabled?: boolean }) {
+/** `danger` is for the tap that destroys something: wine, in an outline, so it never looks like the way out. */
+export function TextLink({ children, onPress, style, disabled = false, danger = false }: { children: string; onPress: () => void; style?: StyleProp<ViewStyle>; disabled?: boolean; danger?: boolean }) {
   const c = usePalette();
   const words = hangulWords(children);
   return (
-    <Pressable accessibilityRole="link" disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} hitSlop={10} style={[{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', maxWidth: '100%' }, style]}>
-      <Text maxFontSizeMultiplier={NAME_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.strong, fontSize: 15, color: disabled ? c.muted : c.accent }, words.style]}>{children}</Text>
+    <Pressable accessibilityRole="link" disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} hitSlop={10} style={[{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', maxWidth: '100%' }, danger && { borderWidth: 1.5, borderColor: c.wine, borderRadius: 22, paddingHorizontal: 18 }, style]}>
+      <Text maxFontSizeMultiplier={NAME_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.strong, fontSize: 15, color: disabled ? c.muted : danger ? c.wine : c.accent }, words.style]}>{children}</Text>
     </Pressable>
   );
 }
