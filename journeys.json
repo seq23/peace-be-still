@@ -1,0 +1,81 @@
+{
+  "_read_me": "Walked on every pull request by .github/workflows/journeys.yml (seq-bin journeys tool) in Chromium and WebKit, phone, tablet and desktop, with a scroll check. Each journey is one thing a visitor comes to do. Every journey ends at a store button that is never pressed, or on the page that answers the question.",
+  "sites": { "pbs": "https://peacebestillapp.com" },
+  "buy_paths": ["/"],
+  "journeys": [
+    {
+      "id": "cancel-bible-chat",
+      "site": "pbs",
+      "who": "A woman awake at 1am on her phone, worried about money, who searched how to cancel Bible Chat",
+      "must": true,
+      "steps": [
+        { "go": "/questions/how-to-cancel-bible-chat-subscription/" },
+        { "see": "Cancel Bible Chat on iPhone or iPad" },
+        { "see": "$7.99 a month" },
+        { "see": "Up to 50 messages a day that the AI service does not use to improve its AI." },
+        { "tap": "Privacy" },
+        { "see": "What stays on your phone" },
+        { "go": "/questions/how-to-cancel-bible-chat-subscription/" },
+        { "stop_before": "Download on the App Store" }
+      ]
+    },
+    {
+      "id": "home-price-before-store",
+      "site": "pbs",
+      "who": "A woman on her phone at night who wants the price before she taps a store button",
+      "must": true,
+      "steps": [
+        { "go": "/" },
+        { "see": "A paid plan is $9.99 a month or $39.99 a year in the US, with no trial." },
+        { "see": "God's Word" },
+        { "stop_before": "Download on the App Store" }
+      ]
+    },
+    {
+      "id": "cancelar-bible-chat",
+      "site": "pbs",
+      "who": "Una mujer despierta a la 1 de la madrugada que busca como cancelar Bible Chat",
+      "must": true,
+      "steps": [
+        { "go": "/es/preguntas/como-cancelar-bible-chat/" },
+        { "see": "Cancelar Bible Chat en iPhone o iPad" },
+        { "see": "Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA." },
+        { "see": "$7.99 al mes" },
+        { "stop_before": "Descárgalo en el App Store" }
+      ]
+    },
+    {
+      "id": "korean-privacy",
+      "site": "pbs",
+      "who": "A Korean-speaking mother checking what the app keeps before she installs it",
+      "must": true,
+      "steps": [
+        { "go": "/ko/" },
+        { "tap": "개인정보 처리방침" },
+        { "see": "휴대폰에 저장되는 것" }
+      ]
+    },
+    {
+      "id": "chinese-privacy",
+      "site": "pbs",
+      "who": "A Chinese-speaking woman who cannot sleep and wants to know if her words are kept",
+      "must": true,
+      "steps": [
+        { "go": "/zh/" },
+        { "tap": "隐私政策" },
+        { "see": "保存在您手机上的内容" }
+      ]
+    },
+    {
+      "id": "support-recordings",
+      "site": "pbs",
+      "who": "A woman who recorded her own night and wants to know where the recording goes",
+      "must": true,
+      "steps": [
+        { "go": "/support" },
+        { "see": "Your recordings" },
+        { "see": "stays on that" }
+      ]
+    }
+  ]
+}
