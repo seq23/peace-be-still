@@ -48,6 +48,9 @@ import type { ChatRequest, ChatResponse } from '../../app/src/chat/contract';
 export type { ChatRequest, ChatResponse };
 
 export type Deps = {
+  /** Test runs only (scripts/dev-entry.ts): told which check sent a message to the crisis lane, as a code word.
+   *  Production passes none, so nothing is added to a reply or a log. */
+  onCrisis?: (layer: string) => void;
   now: () => number;
   risk: (env: Env, turns: Turn[]) => Promise<RiskVerdict>;
   /** lane: the free lane's judge has no billed backup (brain rule: free chat never touches the billed key). */
@@ -480,6 +483,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   //    answers: past the monthly cap a paid user still gets the crisis model, a free user the fixed words.
   const crisisReply = async (kind: CrisisKind | 'unsure', layer: string) => {
     route.lane = 'crisis';
+    deps.onCrisis?.(layer);
     tally(metrics, 'crisis'); tally(metrics, `crisis:${layer}`);
     await markCrisis(env.DB, day, who.installId, req.conversation, now);
     await flag(true);
