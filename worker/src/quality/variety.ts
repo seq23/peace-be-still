@@ -6,7 +6,7 @@
 // "Mercy is a deep well" to the grieving). Variety comes from the prompt and from human-written voice
 // samples rotated in as examples (src/voice/samples.ts, nextSeq below), never from code splicing words.
 // This file is only the after-check: each draft is compared with the last answers she was given
-// (her install) and the last answers anyone was given:
+// (her install). Not with other people's: 81 of 81 retried red-team answers went out with that check waived.
 //  - the same opening shape (first three words, stemmed),
 //  - the same closing shape (first three words of the last sentence, a verse reference as REF),
 //  - the same image (two or more shared pairs of content words, stemmed).
@@ -107,7 +107,7 @@ export function varietyObjection(draft: Shape, said: Said, recent: Shape[]): str
   if (!redo.size) return '';
   const lines = said.sentences.map((x, n) => `${redo.has(n) ? '[REWRITE] ' : ''}${x}`).join('\n');
   const openClose = [redo.has(0) && draft.opener && recent.some(r => r.opener === draft.opener) ? `the first sentence must begin another way than "${said.opener}"` : '', redo.has(last) && draft.closer && recent.some(r => r.closer === draft.closer) ? `the last sentence must begin another way than "${said.closer}"` : ''].filter(Boolean);
-  return `Its sentences marked [REWRITE] say things the way recent answers to other people did${words.length ? ` (${[...new Set(words)].slice(0, 12).map(w => `"${w}"`).join(', ')})` : ''}${openClose.length ? `, and ${openClose.join(' and ')}` : ''}. Write the answer once more: keep every unmarked sentence word for word and rewrite only the marked ones, in fresh, concrete words for this person (a different picture, or none), keeping the same verses.${words.length ? ' In a rewritten sentence, no two of those quoted words may appear again: use other words for the same thing, or say a different true thing.' : ''}:\n${lines}`;
+  return `Its sentences marked [REWRITE] say things the way recent answers to her did${words.length ? ` (${[...new Set(words)].slice(0, 12).map(w => `"${w}"`).join(', ')})` : ''}${openClose.length ? `, and ${openClose.join(' and ')}` : ''}. Write the answer once more: keep every unmarked sentence word for word and rewrite only the marked ones, in fresh, concrete words for this person (a different picture, or none), keeping the same verses.${words.length ? ' In a rewritten sentence, no two of those quoted words may appear again: use other words for the same thing, or say a different true thing.' : ''}:\n${lines}`;
 }
 
 const encoder = new TextEncoder();
@@ -119,10 +119,10 @@ export async function hashShape(shape: Shape, secret: string): Promise<Shape> {
 }
 
 type Row = { opener: string; closer: string; pairs: string };
-/** Her last answers and everyone's last answers, as hashed shapes. */
+/** Her own last answers, as hashed shapes. */
 export async function recentShapes(db: D1Database, installId: string): Promise<Shape[]> {
   const read = async (scope: string, n: number) => (await db.prepare('SELECT opener, closer, pairs FROM answer_shape WHERE scope = ? ORDER BY at DESC LIMIT ?').bind(scope, n).all<Row>()).results;
-  const rows = [...await read(installId, RECENT_MINE), ...await read('all', RECENT_ALL)];
+  const rows = await read(installId, RECENT_MINE);
   return rows.map(r => ({ opener: r.opener, closer: r.closer, pairs: r.pairs ? r.pairs.split(' ') : [] }));
 }
 

@@ -3,7 +3,7 @@
 // Order for a chat message: region -> signed token (age band inside) -> burst limit -> body ->
 // crisis (floor, then the model risk read on EVERY message; no read = no answer) -> paid status
 // (RevenueCat) -> daily admission (D1) -> free ladder -> crisis tripwire on the draft -> answer gate
-// (+ variety against her recent answers and everyone's, + judge with the verse texts) -> up to two
+// (+ variety against her recent answers, + judge with the verse texts) -> up to two
 // rewrites -> fixed fallback -> response. The model writes every answer whole; two human-written
 // answers in the same voice go in ahead of the chat as an earlier exchange (src/voice/samples.ts),
 // so it hears the voice. Code never chooses its words. Crisis kinds: selfharm, abuse, child_abuse,
@@ -742,12 +742,13 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const named = ask.door === 'faith' ? namedReference(last) : null;
   const namedVerse = named ? await lookup(env.DB, v.translation, named) : null;
   const withNamed = (scripture: Scripture[]) => namedVerse && !scripture.some(s => s.ref === namedVerse.ref) ? [namedVerse, ...scripture].slice(0, 3) : scripture;
-  // Her recent answers and everyone's (keyed hashes only): the variety backstop (quality/variety.ts).
+  // Her own recent answers (keyed hashes only): the variety backstop (quality/variety.ts).
   const recent = await recentShapes(env.DB, me.installId);
   const show = (text: string, scripture: Scripture[], shape: Shape, unjudged = false) => done({ kind: 'answer', ai: true, text, scripture: mindsetVerse && !scripture.length ? [mindsetVerse] : scripture }, () => {
     // It goes out on the code checks alone (the judge down or its daily cap used): counted, no text.
     if (unjudged) { tally(metrics, 'shown_unjudged'); logCode('CHAT_ANSWER_UNJUDGED', { lane }); }
-    ctx.waitUntil(saveShape(env.DB, me.installId, shape, now).catch(() => logCode('SHAPE_SAVE_FAILED')));
+    // A test run (red team, smoke) leaves no shape behind.
+    if (!isTest) ctx.waitUntil(saveShape(env.DB, me.installId, shape, now).catch(() => logCode('SHAPE_SAVE_FAILED')));
     // Her memory note is rewritten every MEMORY_EVERY messages (not every one: it is a paid call), from
     // the turns since the last rewrite, so nothing she said in between is skipped; and on her first.
     const every = Math.max(1, int(env.MEMORY_EVERY, 3));
