@@ -137,17 +137,15 @@ export function allowanceBooks(chat: Record<string, string>) {
   const judgeNeurons = n('WORKERS_AI_JUDGE_CALLS_DAILY') * per.judge;
   const mfyNeurons = config.draft['workers-ai'] * config.draftNeuronsWorstCase + config.judge['workers-ai'] * config.judgeNeuronsWorstCase;
   const a = config.allowance;
-  // Chat's Workers AI answers are billed past the free neurons, inside her monthly ceiling (her ruling 30 Nov 2026,
-  // "yes 220 cloudflare catching everything ---worst case $9"): a full day of every capped call, a 31-day month.
+  // Past the free neurons a day, Workers AI is billed, inside one monthly ceiling for every capped call together
+  // (her rulings 30 Nov 2026, "yes 220 cloudflare catching everything ---worst case $9", and 24 Dec 2026,
+  // "ok $17 is fine do what needs to be done; Yes"): a full day of every cap, the judge's included, a 31-day month.
   const answerNeurons = n('WORKERS_AI_ANSWER_CALLS_DAILY') * per.answer;
-  const billedNeurons = Math.max(0, chatNeurons + mfyNeurons + answerNeurons - a.workersAiNeurons);
-  const usd = (neurons: number) => neurons * 31 * config.workersAiBilled.usdPerThousandNeurons / 1000;
-  // Every capped call in one day, the judge's included: what the caps could cost at the very worst.
-  const everyCallNeurons = Math.max(0, chatNeurons + judgeNeurons + mfyNeurons + answerNeurons - a.workersAiNeurons);
+  const billedNeurons = Math.max(0, chatNeurons + judgeNeurons + mfyNeurons + answerNeurons - a.workersAiNeurons);
+  const usdPerMonth = billedNeurons * 31 * config.workersAiBilled.usdPerThousandNeurons / 1000;
   return {
     workersAiNeurons: { chat: chatNeurons, madeForYou: mfyNeurons, allowance: a.workersAiNeurons },
-    workersAiAnswersBilled: { answerNeurons, billedNeurons, usdPerMonth: usd(billedNeurons), ceilingUsdPerMonth: config.workersAiBilled.ceilingUsdPerMonth },
-    workersAiEveryCall: { judgeNeurons, usdPerMonth: usd(everyCallNeurons) },
+    workersAiBilled: { answerNeurons, judgeNeurons, billedNeurons, usdPerMonth, ceilingUsdPerMonth: config.workersAiBilled.ceilingUsdPerMonth },
     geminiPerModel: { chat: n('GEMINI_CALLS_DAILY'), madeForYou: config.draft['gemini-free'] + config.judge['gemini-free'], allowance: a.geminiRequestsPerModel },
     openRouter: {
       chat: n('OPENROUTER_CALLS_DAILY') + a.openRouterRotationMargin,

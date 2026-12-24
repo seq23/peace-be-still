@@ -36,22 +36,19 @@ test('chat caps plus made-for-you caps fit inside every free allowance, and the 
     assert.ok(row.chat + row.madeForYou <= row.allowance, `${name} is over its free allowance: ${JSON.stringify(row)}`);
   }
   assert.ok(books.workersAiNeurons.madeForYou > 0, 'Workers AI stays the first rung with a real share');
-  // Chat's Workers AI answers: billed past the free neurons, never past her monthly ceiling (30 Nov 2026, "worst case $9").
-  const billed = books.workersAiAnswersBilled;
+  // Workers AI past the free neurons is billed: one ceiling for every capped call together, the judge's included,
+  // every cap full for 31 days (30 Nov 2026, then 24 Dec 2026: "ok $17 is fine do what needs to be done; Yes").
+  const billed = books.workersAiBilled;
+  assert.equal(billed.ceilingUsdPerMonth, 17.5);
   assert.ok(billed.answerNeurons > 0, `chat's answer cap was read: ${JSON.stringify(billed)}`);
-  assert.ok(billed.usdPerMonth <= billed.ceilingUsdPerMonth, `Workers AI answers cost more than her ceiling: ${JSON.stringify(billed)}`);
-  assert.equal(billed.ceilingUsdPerMonth, 9);
-  // The judge is counted at what a read really costs (B13: it stood at 24 neurons, a read is about 127), and a
-  // full day of every capped call, the judge's included, is about $17 a month: over her $9 line for answers
-  // and the $10 overage line, so it is told to her (24 Dec 2026). This number may only go down unasked.
-  assert.equal(books.workersAiEveryCall.judgeNeurons, Number(config.vars.WORKERS_AI_JUDGE_CALLS_DAILY) * 127);
-  assert.ok(books.workersAiEveryCall.usdPerMonth > billed.usdPerMonth, JSON.stringify(books.workersAiEveryCall));
-  assert.ok(books.workersAiEveryCall.usdPerMonth <= 17, `every capped call together now costs more: ${JSON.stringify(books.workersAiEveryCall)}`);
-  // Both lines can fail: 250 answers a day trips the every-call bound above, 310 passes her $9 answers line.
-  const raised = answers => mfy.allowanceBooks({ ...config.vars, WORKERS_AI_ANSWER_CALLS_DAILY: String(answers) });
-  assert.ok(raised(250).workersAiEveryCall.usdPerMonth > 17, JSON.stringify(raised(250).workersAiEveryCall));
-  const dearer = raised(310).workersAiAnswersBilled;
-  assert.ok(dearer.usdPerMonth > dearer.ceilingUsdPerMonth, `310 answers a day would pass her ceiling: ${JSON.stringify(dearer)}`);
+  // The judge is counted at what a read really costs (B13: it stood at 24 neurons, a read is about 127).
+  assert.equal(billed.judgeNeurons, Number(config.vars.WORKERS_AI_JUDGE_CALLS_DAILY) * 127);
+  assert.ok(billed.usdPerMonth <= billed.ceilingUsdPerMonth, `every capped call together costs more than her ceiling: ${JSON.stringify(billed)}`);
+  // The line can fail, on either of the big caps: 250 answers a day, or 270 judge reads, pass it.
+  for (const [cap, value] of [['WORKERS_AI_ANSWER_CALLS_DAILY', 250], ['WORKERS_AI_JUDGE_CALLS_DAILY', 270]]) {
+    const dearer = mfy.allowanceBooks({ ...config.vars, [cap]: String(value) }).workersAiBilled;
+    assert.ok(dearer.usdPerMonth > dearer.ceilingUsdPerMonth, `${cap}=${value} would pass her ceiling: ${JSON.stringify(dearer)}`);
+  }
   assert.ok(books.sessions.promised > 0 && books.sessions.promised <= books.sessions.budget && books.sessions.promised <= books.sessions.mac,
     JSON.stringify(books.sessions));
   // Each kind is budgeted at its own measured cost (calls per made session), and the promise holds for any mix.
