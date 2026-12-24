@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { AccessibilityInfo, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { clock } from '../clock';
-import { Body, Card, Label, PillButton, TextLink, usePalette } from '../ui';
+import { Body, Card, hangulWords, Label, PillButton, TextLink, usePalette } from '../ui';
 import { fonts, night } from '../theme/tokens';
 import { useAutosave } from './autosave';
 import { isSealed, lettersReady, newId, opensOn, PAGE_MAX, SEEN_MAX, SPANS, type Book, type Letter as Sealed, type Span } from './book';
@@ -233,6 +233,7 @@ export function Pillow({ wishId, wish }: { wishId: string; wish: string }) {
   const [noted, setNoted] = useState(false);
   const [notSaved, setNotSaved] = useState(false);
   const did = () => void wishWays.quiet(wishId, today()).then(ok => setNotSaved(!ok));
+  const words = hangulWords(wish);
 
   return <View style={{ gap: 14 }}>
     <PillButton onPress={() => { setDim(true); setNoted(false); did(); }}>{t('quiet.pillow.dim')}</PillButton>
@@ -244,7 +245,8 @@ export function Pillow({ wishId, wish }: { wishId: string; wish: string }) {
       <Pressable accessibilityRole="button" accessibilityLabel={`${wish}. ${t('quiet.pillow.back')}`} onPress={() => setDim(false)}
         style={{ flex: 1, backgroundColor: '#000000' }}>
         <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', gap: 24, padding: 32 }}>
-          <Text style={{ fontFamily: fonts.serif, fontSize: 24, lineHeight: 34, color: night.muted, textAlign: 'center' }}>{wish}</Text>
+          <Text lineBreakStrategyIOS={words.lineBreakStrategyIOS}
+            style={[{ fontFamily: fonts.serif, fontSize: 24, lineHeight: 34, color: night.muted, textAlign: 'center' }, words.style]}>{wish}</Text>
           <Text style={{ fontFamily: fonts.body, fontSize: 13, color: night.muted, opacity: 0.75, textAlign: 'center' }}>{t('quiet.pillow.back')}</Text>
         </ScrollView>
       </Pressable>
