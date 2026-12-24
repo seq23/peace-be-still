@@ -85,7 +85,7 @@ export default function Today() {
         <TextLink onPress={() => open('story')}>{t('daily.openStory')}</TextLink>
       </>)}
       {faith && canUse(pages.story.feature) && <ShortsRow todayStoryId={story?.id} />}
-      {!faith && canUse(pages.journal.feature) && <TodayWish now={now}
+      {!faith && canUse(pages.journal.feature) && <TodayWish
         before={item(t('today.scene.label'), t('today.scene.text'), <TextLink onPress={() => open('journal')}>{t('daily.title.journal')}</TextLink>)} />}
       {settings.journey === 'living-in-the-end' && <OwnNightEntry />}
       <Card style={{ paddingVertical: 12 }}>

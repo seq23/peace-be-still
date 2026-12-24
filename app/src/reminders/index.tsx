@@ -1,7 +1,7 @@
 // The daily reminder wired to the phone: the saved state (its own small record, so a player finishing outside React
 // can mark first value), the expo-notifications adapter, the calm pre-ask card and the Settings section.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { Linking, Platform, Text, View } from 'react-native';
 import { useSettings, useT } from '../settings';
 import { Body, Card, Label, PillButton, SwitchRow, TextLink, styles, usePalette } from '../ui';
@@ -63,6 +63,16 @@ function publish(next: ReminderState) {
   for (const l of listeners) l();
   void AsyncStorage.setItem(REMINDER_KEY, JSON.stringify(next)).catch(() => undefined);
 }
+/** Every change waits for the one before it, so two switches flipped at once each start from the other's result. */
+let line: Promise<unknown> = Promise.resolve();
+function apply(change: (s: ReminderState) => Promise<ReminderState> | ReminderState): Promise<void> {
+  const done = line.then(async () => {
+    const next = await change(current);
+    if (next !== current) publish(next);
+  });
+  line = done.catch(() => undefined);
+  return done;
+}
 function load(): Promise<void> {
   loaded ??= AsyncStorage.getItem(REMINDER_KEY)
     .then(value => { current = value ? parseReminder(JSON.parse(value)) : initialReminder; for (const l of listeners) l(); })
@@ -70,12 +80,12 @@ function load(): Promise<void> {
   return loaded;
 }
 /** Tests start each case from a clean phone. */
-export function resetReminderForTests() { current = initialReminder; loaded = null; syncedFor = null; previewPermission = 'undetermined'; }
+export function resetReminderForTests() { current = initialReminder; loaded = null; syncedFor = null; line = Promise.resolve(); previewPermission = 'undetermined'; }
 
 /** A finished session: a night played to the end, or the day's declaration said. Safe to call from anywhere. */
 export async function markFirstValue(now = Date.now()) {
   await load();
-  if (current.firstValueAt === undefined) publish(withFirstValue(current, now));
+  await apply(s => s.firstValueAt === undefined ? withFirstValue(s, now) : s);
 }
 
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
@@ -106,25 +116,24 @@ export function useReminder() {
       // Once per app open, and again when the journey's kind, language or door changes (Psalm Nights' 8:30 PM to
       // 새벽기도's 5:00): the phone's schedule is made to match (clears anything stale, books what the state asks).
       const key = `${kind}|${t.locale}|${door}`;
-      if (api && syncedFor !== key) { syncedFor = key; const next = await sync(api, current, content); if (next !== current) publish(next); }
+      if (api && syncedFor !== key) { syncedFor = key; await apply(s => sync(api, s, content)); }
       if (live) setReady(true);
     });
     return () => { live = false; };
   }, [kind, t.locale, door]); // eslint-disable-line react-hooks/exhaustive-deps
-  const run = useCallback(async (change: (s: ReminderState) => Promise<ReminderState> | ReminderState) => publish(await change(current)), []);
   return {
     state, time, kind, ready, available: !!api,
-    turnOn: () => api && run(s => turnOn(api, s, content)),
-    turnOff: () => api && run(s => turnOff(api, s, content)),
-    set369: (part: number, on: boolean) => api && run(s => set369(api, s, content, part, on)),
+    turnOn: () => api && apply(s => turnOn(api, s, content)),
+    turnOff: () => api && apply(s => turnOff(api, s, content)),
+    set369: (part: number, on: boolean) => api && apply(s => set369(api, s, content, part, on)),
     /** Her wish is let go: no 3-6-9 reminder rings for it, whether or not this screen has read the state yet. */
-    off369: () => api && load().then(() => run(s => off369(api, s, content))),
+    off369: () => api && load().then(() => apply(s => off369(api, s, content))),
     /** One reschedule per closed picker; an unchanged time books nothing new. */
-    setTime: (next: Time | null) => api && next && run(s => {
+    setTime: (next: Time | null) => api && next && apply(s => {
       const now = timeOf(s, kind);
       return now.hour === next.hour && now.minute === next.minute ? s : sync(api, withTime(s, next.hour, next.minute), content);
     }),
-    notNow: () => run(s => withNotNow(s)),
+    notNow: () => apply(s => withNotNow(s)),
   };
 }
 

@@ -163,7 +163,7 @@ function Sessions({ context, close, play, api, crisis: shownCrisis, ui }: Pick<P
         <Body size={14}>{copy(age === 'teen' ? 'privacyTeen' : 'privacy')}</Body>
         <Body size={14}>{copy('formPromise', { when: readyWhen(shelf!.next!, ui) })}</Body>
         {notice === 'preview' ? <Body>{copy(notice)}</Body> : notice && alert(copy(notice))}
-        {sending ? <Body>{copy('sending')}</Body> : !!text.trim() && <PillButton onPress={() => void submit()}>{copy('submit')}</PillButton>}
+        {sending ? <Body>{copy('sending')}</Body> : <PillButton disabled={!text.trim()} onPress={() => void submit()}>{copy('submit')}</PillButton>}
       </React.Fragment>}
   </Screen>;
 }

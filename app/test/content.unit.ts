@@ -171,6 +171,30 @@ test('Christmas Eve tells the shepherds and Christmas Day the wise men, every ye
   }
 });
 
+test('Easter Sunday tells the empty tomb, on every shelf, wherever the date falls that year', () => {
+  // Published Easter Sundays: the near-earliest (23 Mar 2008) and the latest possible (25 Apr 2038) among them.
+  const easters = [[2008, 2, 23], [2026, 3, 5], [2027, 2, 28], [2028, 3, 16], [2029, 3, 1], [2030, 3, 21], [2038, 3, 25]];
+  const RISEN = 'core-059-he-is-risen';
+  for (const { name, list } of everyShelf()) {
+    for (const [year, month, day] of easters) {
+      for (const [hour, minute] of [[0, 0], [23, 59]]) {
+        assert.equal(storyFor(list, new Date(year, month, day, hour, minute))?.id, RISEN, `${name} Easter ${year}`);
+      }
+      // Good Friday and Easter Monday keep the shelf's own order.
+      for (const off of [-2, 1]) {
+        const date = new Date(year, month, day + off);
+        assert.equal(storyFor(list, date)?.id, inOrder(list, date), `${name} ${off} days from Easter ${year}`);
+      }
+      const past = pastStories(list, new Date(year, month, day + 1, 9));
+      assert.equal(past.length, list.length - 1, `${name} after Easter ${year}: the whole shelf is reachable`);
+      assert.equal(past.find(entry => entry.story.id === RISEN)?.date.toDateString(), new Date(year, month, day).toDateString(), `${name} Easter ${year}`);
+    }
+    const without = list.filter(story => story.id !== RISEN);
+    const date = new Date(2027, 2, 28);
+    assert.equal(storyFor(without, date)?.id, inOrder(without, date), `${name} without its own story, Easter`);
+  }
+});
+
 test('past stories after Christmas: each once, each with the last day it really was the day\'s story, all still there', () => {
   for (const { name, list } of everyShelf()) {
     for (const year of [2026, 2027]) {
