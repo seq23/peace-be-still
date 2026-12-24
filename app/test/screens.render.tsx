@@ -4207,6 +4207,71 @@ test('Write your own night: a crisis reply shows the card and one-tap lines, kee
   await act(async () => refused.unmount());
 });
 
+// A5: her saved nights are never silently gone. A door or language that hides Write your own night says where they are.
+test('A5: a door or language that hides Write your own night says where her saved nights are; a teen, or no nights, sees nothing', async () => {
+  const words = (lang: 'en' | 'ko') => (require(`../src/i18n/${lang}.json`) as Record<string, string>)['ownNight.kept'];
+  const night = JSON.stringify([{ id: 'n0', scene: 'I am home.', wish: 'TEST', who: '', lang: 'en', minutes: 20, voice: 'phone', savedAt: 1 }]);
+  const faith: Settings = { ...mindsetAdult, door: 'faith', journey: 'hush-harbor' };
+  const cases: Array<[string, Settings, string, boolean]> = [
+    ['faith door', faith, night, true],
+    ['Korean', { ...mindsetAdult, language: 'ko' }, night, true],
+    ['nothing saved', faith, '[]', false],
+    ['teen', { ...faith, age: 'teen' }, night, false],
+    ['the entry itself shows', mindsetAdult, night, false],
+  ];
+  for (const [name, settings, nights, shown] of cases) {
+    clearNights();
+    setNights(nights);
+    const tree = await mount('nights', settings);
+    const lang = settings.language === 'ko' ? 'ko' : 'en';
+    assert.equal(strings(tree).includes(words(lang)), shown, `${name}: ${strings(tree)}`);
+    await act(async () => tree.unmount());
+  }
+});
+
+// A9: what she typed for a new night is still there if the app closed before she saved it.
+test('A9: the words of an unsaved new night come back; cancel, save and a crisis reply drop them', async () => {
+  clearNights();
+  const HOPE = 'What do you hope for?';
+  const hoped = (tree: ReactTestRenderer) => inputs(tree).find(n => n.props.accessibilityLabel === HOPE)?.props.value;
+  const open = async () => {
+    const tree = await asPaid(() => mount('ownNight', mindsetAdult));
+    await press(tree, 'Write a new night');
+    return tree;
+  };
+  const leave = (tree: ReactTestRenderer) => act(async () => tree.unmount());
+
+  let tree = await open();
+  await typeInto(tree, HOPE, 'TEST a garden of my own');
+  await leave(tree);
+  tree = await open();
+  assert.equal(hoped(tree), 'TEST a garden of my own', 'her words were lost when she left');
+  await press(tree, 'Cancel');
+  await press(tree, 'Write a new night');
+  assert.equal(hoped(tree), '', 'cancel kept the words');
+
+  // Saved: the night is kept, the draft is not.
+  sceneAnswer = () => Response.json({ kind: 'scene', scene: sceneText, remaining: 49 });
+  await typeInto(tree, HOPE, 'TEST a cabin by the lake');
+  await press(tree, 'Write my moment');
+  await leave(tree);
+  tree = await open();
+  const moment = () => inputs(tree).find(n => n.props.accessibilityLabel === 'Your moment')?.props.value;
+  assert.equal(moment(), sceneText, 'a written scene comes back on its own step');
+  await press(tree, 'Save this night');
+  assert.equal(ownNightsSaved().length, 1);
+  await press(tree, 'Write a new night');
+  assert.equal(hoped(tree), '', 'the saved night is still in the draft');
+
+  // Words that brought up the crisis line are never kept.
+  sceneAnswer = () => Response.json({ kind: 'crisis', crisis: 'selfharm', text: 'Please reach out right now. Call or text 988.' });
+  await typeInto(tree, HOPE, 'TEST crisis words');
+  await press(tree, 'Write my moment');
+  assert.match(strings(tree), /988/);
+  assert.ok(![...phoneFiles().values(), ...local.values()].some(v => String(v).includes('TEST crisis words')), 'crisis words are stored on the phone');
+  await leave(tree);
+});
+
 test('Write your own night: 20 saved nights is the limit; the 21st cannot be started', async () => {
   const nights = Array.from({ length: 20 }, (_, i) => ({ id: `n${i}`, scene: `I am home. Night ${i} is calm.`, wish: 'TEST', who: '', lang: 'en', minutes: 20, voice: 'phone', savedAt: i }));
   setNights(JSON.stringify(nights));
@@ -4874,7 +4939,51 @@ test('leaving the app while recording ends the recording and keeps it, instead o
   await finishUp(tree);
 });
 
-test('an empty recording is not kept and says it failed; the one already there stays', async () => {
+test('A2: a very quiet recording is kept and she is told to play it back; a normal one says nothing', async () => {
+  for (const [db, warned] of [[-70, true], [-20, false]] as const) {
+    clearNights();
+    const audio = fakeAudio();
+    const real = audio.recorder.getStatus.bind(audio.recorder);
+    audio.recorder.getStatus = () => ({ ...real(), metering: db });
+    const { tree, kept } = await recorderOn();
+    await press(tree, en['ownNight.stop']);
+    await tick();
+    assert.equal(strings(tree).includes(en['ownNight.recordQuiet']), warned, `${db} dB: ${strings(tree)}`);
+    assert.equal(kept.length, 1, 'a quiet recording is still hers');
+    await finishUp(tree);
+  }
+});
+
+test('A2: a phone with no room says so before recording; a microphone that is off offers phone Settings', async t => {
+  clearNights();
+  const { Recorder } = require('../src/ownNight/Recorder') as typeof import('../src/ownNight/Recorder');
+  const Screen = () => <Recorder nightId="n9" lang="en" onRecorded={() => undefined} />;
+  t.after(() => { delete (globalThis as any).__pbsDiskFree; });
+  const audio = fakeAudio();
+  (globalThis as any).__pbsDiskFree = 1_000_000;
+  let tree = await asPaid(() => mount('today', mindsetAdult, {}, Screen));
+  await press(tree, en['ownNight.record']);
+  await tick();
+  assert.ok(strings(tree).includes(en['ownNight.phoneFull']), strings(tree));
+  assert.equal(audio.mic.on, false, 'it recorded anyway');
+  await act(async () => tree.unmount());
+
+  delete (globalThis as any).__pbsDiskFree;
+  audio.granted = false;
+  const opened: string[] = [];
+  const openURL = (globalThis as any).__pbsOpenURL;
+  t.after(() => { (globalThis as any).__pbsOpenURL = openURL; });
+  tree = await asPaid(() => mount('today', mindsetAdult, {}, Screen));
+  (globalThis as any).__pbsOpenURL = (url: string) => { opened.push(url); };
+  await press(tree, en['ownNight.record']);
+  await tick();
+  assert.ok(strings(tree).includes(en['ownNight.micDenied']), strings(tree));
+  await press(tree, en['reminder.settings.openPhone']);
+  assert.deepEqual(opened, ['app-settings:']);
+  await finishUp(tree);
+});
+
+test('an empty recording is not kept and says it was too short; the one already there stays', async () => {
   clearNights();
   const audio = fakeAudio();
   putFile('n1-1700.m4a');
@@ -4887,7 +4996,8 @@ test('an empty recording is not kept and says it failed; the one already there s
     await tick();
   } finally { Date.now = now; }
   assert.ok(!phoneFiles().has('file:///cache/rec.m4a'), 'the unkept audio is not left in the cache');
-  assert.ok(strings(tree).includes(en['ownNight.recordFailed']), strings(tree));
+  assert.ok(strings(tree).includes(en['ownNight.recordShort']), strings(tree));
+  assert.ok(!strings(tree).includes(en['ownNight.recordFailed']), 'a too-short try is not called a failed save');
   assert.deepEqual(kept, []);
   assert.ok(phoneFiles().has(DOCS + 'n1-1700.m4a'));
   await finishUp(tree);

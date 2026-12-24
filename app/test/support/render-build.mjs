@@ -51,7 +51,7 @@ const MOCKS = {
       moveSync(target) { files().set(target.uri, files().get(this.uri) ?? ''); files().delete(this.uri); this.uri = target.uri; }
       async move(target) { await null; this.moveSync(target); }
     }
-    exports.Paths = { document: { uri: 'file:///doc' }, cache: { uri: 'file:///cache' } };
+    exports.Paths = { document: { uri: 'file:///doc' }, cache: { uri: 'file:///cache' }, get availableDiskSpace() { return globalThis.__pbsDiskFree; } };
     exports.Directory = Directory; exports.File = File;`,
   // The web Bible's real engine (src/bible/open.web.ts), with one switch: a test may make the next N reads fail,
   // like a cold start whose first open or read fails.

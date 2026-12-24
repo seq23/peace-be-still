@@ -11,6 +11,9 @@ import { canUse, PAID_FEATURES } from '../src/gates';
 
 const en = JSON.parse(readFileSync('src/i18n/en.json', 'utf8')) as Record<string, string>;
 const es = JSON.parse(readFileSync('src/i18n/es.json', 'utf8')) as Record<string, string>;
+const ko = JSON.parse(readFileSync('src/i18n/ko.json', 'utf8')) as Record<string, string>;
+const zhHans = JSON.parse(readFileSync('src/i18n/zh-Hans.json', 'utf8')) as Record<string, string>;
+const zhHant = JSON.parse(readFileSync('src/i18n/zh-Hant.json', 'utf8')) as Record<string, string>;
 const source = (name: 'kjv' | 'rv1909') => new Set(gunzipSync(readFileSync(`../content/bible/${name}_vpl.txt.gz`)).toString()
   .split('\n').map(line => line.match(/^(\S+ \d+:\d+) /)?.[1]).filter(Boolean) as string[]);
 
@@ -124,6 +127,21 @@ test('the Mindset door\'s declarations carry no scripture and cover every Mindse
     assert.ok(!/\b(God|Lord|Jesus|Dios|Señor|Jesús)\b/.test(`${en[line]} ${es[line]}`), line);
   }
   assert.ok(mindsetTopics.every(topic => !(topics as string[]).includes(topic)));
+});
+
+test('Mindset has its own Love and Money topics, twelve lines each in every language; "Work and money" is now "Work"', () => {
+  const words = [en, es, ko, zhHans, zhHant] as Record<string, string>[];
+  for (const [topic, prefix, name] of [['mindset-love', 'mindset.love.', 'Love'], ['money', 'mindset.money.', 'Money']] as const) {
+    assert.ok(mindsetTopics.includes(topic), topic);
+    assert.equal(en[topicNames[topic]], name);
+    const lines = mindsetDeclarations.filter(d => d.topic === topic).map(d => d.line);
+    assert.deepEqual(lines, Array.from({ length: 12 }, (_, n) => `${prefix}${n + 1}`));
+    for (const file of words) assert.ok([topicNames[topic], ...lines].every(key => file[key]), topic);
+    // Never a promised result.
+    for (const line of lines) assert.doesNotMatch(en[line], /\b(will|guarantee|always|never)\b/i, line);
+  }
+  assert.equal(en[topicNames.work], 'Work');
+  assert.equal(mindsetDeclarations.filter(d => d.topic === 'work').length >= 5, true);
 });
 
 const SHEPHERDS = 'core-025-shepherds';

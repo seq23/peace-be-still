@@ -17,6 +17,7 @@ import { canRecord, previewRecording, recordingExists } from './adapters';
 import { OWN_NIGHT_MINUTES, SAVED_NIGHTS_MAX, SCENE_MAX, WHO_MAX, WISH_MAX, type OwnNightMinutes } from './limits';
 import { PlayBack, Recorder } from './Recorder';
 import type { NightVoice, SavedNight, SavedNights } from './saved';
+import type { DraftShelf } from './shelf';
 
 type Write = (input: { wish: string; who?: string; lang: 'en' | 'es'; region?: string }) => Promise<SceneResult>;
 /** Her one-time yes (Apple 5.1.2(i)) to the services that read her wish, asked before the first one is sent. */
@@ -38,14 +39,26 @@ type Props = {
   startEditing?: boolean;
   /** Her saved wish, on this phone. It fills a new night's hope only once she has said yes to the services above. */
   hope?: string;
+  /** Keeps what is typed and not saved yet. Absent in the preview. */
+  drafts?: DraftShelf;
 };
 type Draft = Omit<SavedNight, 'savedAt' | 'ai'> & { ai: boolean; isNew: boolean };
 type Notice = 'busy' | 'offline' | 'limit' | 'saveFailed' | 'needRecording' | 'full';
 
+/** The words kept from an editor that was closed before saving; null when there are none, or they are not words. */
+function readDraft(text: string | null): Partial<Draft> | null {
+  let value: Record<string, unknown>;
+  try { value = JSON.parse(text ?? 'null') as Record<string, unknown>; } catch { return null; }
+  if (!value || (!value.wish && !value.who && !value.scene)) return null;
+  const words = (v: unknown) => (typeof v === 'string' ? v : '');
+  return { wish: words(value.wish), who: words(value.who), scene: words(value.scene), ai: value.ai === true,
+    ...(value.lang === 'en' || value.lang === 'es' ? { lang: value.lang } : {}) };
+}
+
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 const blank = (lang: 'en' | 'es'): Draft => ({ id: newId(), wish: '', who: '', scene: '', lang, minutes: 45, voice: 'phone', ai: false, isNew: true });
 
-export function OwnNightScreen({ paid, lang, saved, write, report, consent, close, plans, play, startEditing, hope }: Props) {
+export function OwnNightScreen({ paid, lang, saved, write, report, consent, close, plans, play, startEditing, hope, drafts }: Props) {
   const t = useT('journey');
   const c = usePalette();
   const [nights, setNights] = useState<SavedNight[] | null>(null);
@@ -71,7 +84,7 @@ export function OwnNightScreen({ paid, lang, saved, write, report, consent, clos
     if (result.ok) { setNights(result.nights); setConfirming(null); } else setDeleteFailed(true);
   }
 
-  if (draft && paid) return <Editor draft={draft} hope={draft.isNew ? hope : undefined} write={write} report={report} consent={consent} saved={saved} count={nights?.length ?? 0}
+  if (draft && paid) return <Editor draft={draft} hope={draft.isNew ? hope : undefined} write={write} report={report} consent={consent} saved={saved} drafts={drafts} count={nights?.length ?? 0}
     done={list => { if (list) setNights(list); setDraft(null); }} />;
 
   const full = (nights?.length ?? 0) >= SAVED_NIGHTS_MAX;
@@ -153,7 +166,7 @@ function Choices<T extends string | number>({ label, options, value, onChange }:
   </View>;
 }
 
-function Editor({ draft: start, hope, write, report, consent, saved, count, done }: { draft: Draft; hope?: string; write: Write; report: Props['report']; consent: OwnNightConsent; saved: SavedNights; count: number; done: (list?: SavedNight[]) => void }) {
+function Editor({ draft: start, hope, write, report, consent, saved, drafts, count, done }: { draft: Draft; hope?: string; write: Write; report: Props['report']; consent: OwnNightConsent; saved: SavedNights; count: number; done: (list?: SavedNight[]) => void }) {
   const t = useT('journey');
   const wishT = useWishT();
   const c = usePalette();
@@ -178,6 +191,29 @@ function Editor({ draft: start, hope, write, report, consent, saved, count, done
     filled.current = true;
     setD(current => (current.wish ? current : { ...current, wish: hope }));
   }, [given, hope]);
+  // A new night's words are kept as she types and put back if the app closed before she saved. Nothing is
+  // written until the old ones are read, so an empty box never covers them.
+  const restored = useRef(false);
+  useEffect(() => {
+    if (!start.isNew || !drafts) return;
+    let live = true;
+    void drafts.load().then(text => {
+      if (!live) return;
+      restored.current = true;
+      const old = readDraft(text);
+      if (!old) return;
+      setD(current => (current.who || current.scene || (current.wish && current.wish !== hope) ? current : { ...current, ...old }));
+      if (old.scene) setStep('scene');
+    }, () => { restored.current = true; });
+    return () => { live = false; };
+  }, [drafts]);
+  // Words that brought up the crisis line are never kept.
+  useEffect(() => {
+    if (!start.isNew || !restored.current) return;
+    const words = crisis ? {} : { wish: d.wish, who: d.who, scene: d.scene, ai: d.ai, lang: d.lang };
+    void drafts?.keep(JSON.stringify(words)).catch(() => undefined);
+  }, [d.wish, d.who, d.scene, d.ai, d.lang, crisis]);
+  const dropDraft = () => { restored.current = false; if (start.isNew) void drafts?.keep('{}').catch(() => undefined); };
   // A recording made here and not saved is deleted when she leaves (only the saved night's own file is kept).
   const unsaved = useRef<string | null>(null);
   const set = (patch: Partial<Draft>) => setD(current => ({ ...current, ...patch }));
@@ -212,11 +248,13 @@ function Editor({ draft: start, hope, write, report, consent, saved, count, done
     // A recording she made, then switched to the phone voice before saving, is not kept.
     if (unsaved.current && unsaved.current !== result.nights.find(n => n.id === d.id)?.recording) await saved.discard(unsaved.current);
     unsaved.current = null;
+    dropDraft();
     done(result.nights);
   }
   async function cancel() {
     if (unsaved.current && unsaved.current !== start.recording) await saved.discard(unsaved.current);
     unsaved.current = null;
+    dropDraft();
     done();
   }
 

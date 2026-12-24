@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { randomUUID } from 'expo-crypto';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { parseReference, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core';
 import { ScriptureText } from '../ui/scripture';
 import { NAME_SCALE, noTracking, useBigText } from '../ui';
@@ -140,13 +140,18 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined);
   }, [paid, freeOk]);
   if (accepted === null || freeOk === null) return null;
-  // Waiting for the Worker's word before the free-chat screen: a private first chat never shows it.
-  if (!paid && !freeOk && firstPrivate === null) return null;
-
   const disclosure = <>
     <Text style={[s.title, { color: c.ink }]}>{t('chat.disclosure.title')}</Text>
     <Text style={[s.body, { color: c.ink }]}>{t(mind ? 'chat.disclosure.mindset' : 'chat.disclosure.faith')}</Text>
   </>;
+  // Waiting for the Worker's word before the free-chat screen: a private first chat never shows it.
+  // What chat is stays up while it answers, so opening chat is never blank.
+  if (!paid && !freeOk && firstPrivate === null) {
+    return <View testID="chat-loading" style={[s.card, { backgroundColor: c.card, borderColor: c.line }]}>
+      {disclosure}
+      <ActivityIndicator color={c.accent} />
+    </View>;
+  }
   const remember = (key: string) => AsyncStorage.setItem(key, 'yes').catch(() => undefined);
   // What she just had, at the store's monthly price.
   const count = PAID_CHAT_MESSAGES;
@@ -228,13 +233,17 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       // so the next switch to free chat asks again.
       if (paid && res.remaining !== null) { setOverflowDay(null); void AsyncStorage.removeItem(OVERFLOW_KEY).catch(() => undefined); }
       setEntries(list => [...list.filter(e => e.role !== 'note'), { role: 'reply', res }]);
+      // Someone who cannot see the screen hears the answer arrive.
+      if (res.text) AccessibilityInfo.announceForAccessibility(res.text);
       if (res.remaining !== null && res.limit) setLeft({ remaining: res.remaining, limit: res.limit });
       if (CLOSES.has(res.kind)) setClosed(true);
     } catch (error) {
       const why = error instanceof ChatError ? error.message : '';
       if (why === 'network') setClosed(true); // no new install can start from this network today
       giveBack(history[history.length - 1].text);
-      setEntries(list => [...list, { role: 'note', text: t(sendErrorKey(error, Date.now() - asked)), region }]);
+      const said = t(sendErrorKey(error, Date.now() - asked));
+      setEntries(list => [...list, { role: 'note', text: said, region }]);
+      AccessibilityInfo.announceForAccessibility(said);
     } finally { setSending(false); }
   }
 
@@ -356,5 +365,5 @@ const s = StyleSheet.create({
   // React Native's types list only solid/dotted/dashed, but the web draws its focus ring as `outline-style: auto`,
   // which ignores width and colour: only 'none' removes it (react-native-web passes it through).
   noOutline: { outlineStyle: 'none' as 'solid' },
-  send: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  send: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

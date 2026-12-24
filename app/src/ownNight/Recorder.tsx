@@ -2,17 +2,24 @@
 // microphone, so it offers the marked TEST recording instead; a store build never has that file or that button.
 import { RecordingPresets, requestRecordingPermissionsAsync, useAudioRecorder } from 'expo-audio';
 import React, { useEffect, useRef, useState } from 'react';
-import { AppState, Text, View } from 'react-native';
+import { AppState, Linking, Text, View } from 'react-native';
 import { useT } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, TextLink, styles, usePalette } from '../ui';
-import { canRecord, dropCapture, keepRecording, previewRecording, recordingExists, recordingSession, recordingVoice } from './adapters';
+import { canRecord, dropCapture, keepRecording, lowOnSpace, previewRecording, recordingExists, recordingSession, recordingVoice } from './adapters';
 import { RECORDING_MAX_SECONDS } from './limits';
 
 /** How often the screen asks the recorder whether it is still recording. */
 export const RECORDER_POLL_MS = 500;
 /** Shorter than this is nothing: the recording already kept stays. */
 const MIN_KEPT_MS = 500;
+/** Nothing louder than this was picked up (dBFS, 0 is the loudest), so she is told to play it back. */
+const QUIET_DB = -45;
+// Metering is what lets the screen say a recording came out very quiet.
+const OPTIONS = { ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true };
+/** Words shown under the recorder after a try; a too-short or quiet one is not called a failure. */
+const NOTES = { stopped: 'ownNight.recordingStopped', quiet: 'ownNight.recordQuiet' } as const;
+const PROBLEMS = { denied: 'ownNight.micDenied', failed: 'ownNight.recordFailed', short: 'ownNight.recordShort', full: 'ownNight.phoneFull' } as const;
 
 type Props = { nightId: string; lang: 'en' | 'es'; recording?: string; onRecorded: (uri: string, seconds: number) => void;
   /** Told while the microphone is on, so the night is not saved without what she is saying. */
@@ -36,8 +43,10 @@ function PreviewRecorder({ lang, recording, onRecorded }: Props) {
 function PhoneRecorder({ nightId, recording, onRecorded, onBusy }: Props) {
   const t = useT('journey');
   const c = usePalette();
-  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
-  const [state, setState] = useState<'idle' | 'recording' | 'stopped' | 'denied' | 'failed'>('idle');
+  const recorder = useAudioRecorder(OPTIONS);
+  const [state, setState] = useState<'idle' | 'recording' | keyof typeof NOTES | keyof typeof PROBLEMS>('idle');
+  const loudest = useRef<number | null>(null);
+  const hear = (db?: number) => { if (typeof db === 'number') loudest.current = Math.max(loudest.current ?? db, db); };
   const active = useRef(false);
   const starting = useRef(false);
   const mounted = useRef(true);
@@ -57,22 +66,27 @@ function PhoneRecorder({ nightId, recording, onRecorded, onBusy }: Props) {
     try {
       const permission = await requestRecordingPermissionsAsync();
       if (!permission.granted) { setState('denied'); return; }
+      if (lowOnSpace()) { setState('full'); return; }
       await recordingSession(true);
       await recorder.prepareToRecordAsync();
       captured.current = recorder.uri;
       if (!mounted.current) { dropCapture(captured.current); await recordingSession(false); return; }
       recorder.record();
+      loudest.current = null;
       startedAt.current = Date.now();
       active.current = true;
       setState('recording');
       timers.current = {
         limit: setTimeout(() => void finish.current(false), RECORDING_MAX_SECONDS * 1000),
         // A call or another app stops the recorder without telling the screen.
-        poll: setInterval(() => { if (!recorder.getStatus().isRecording) void finish.current(true); }, RECORDER_POLL_MS),
+        poll: setInterval(() => {
+          const status = recorder.getStatus();
+          if (!status.isRecording) void finish.current(true); else hear(status.metering);
+        }, RECORDER_POLL_MS),
       };
     } catch {
       dropCapture(captured.current);
-      setState('failed');
+      setState(lowOnSpace() ? 'full' : 'failed');
       await recordingSession(false).catch(() => undefined);
     } finally {
       starting.current = false;
@@ -86,15 +100,18 @@ function PhoneRecorder({ nightId, recording, onRecorded, onBusy }: Props) {
     try {
       // Read before stopping: a stopped recorder says zero.
       // A recorder that reports nothing after an interruption is timed by the clock instead.
-      const ms = recorder.getStatus().durationMillis || Date.now() - startedAt.current;
+      const status = recorder.getStatus();
+      hear(status.metering);
+      const ms = status.durationMillis || Date.now() - startedAt.current;
       await recorder.stop();
       const uri = recorder.uri;
-      if (!uri || ms < MIN_KEPT_MS) throw new Error('NO_RECORDING');
+      if (ms < MIN_KEPT_MS) { dropCapture(captured.current); setState('short'); return; }
+      if (!uri) throw new Error('NO_RECORDING');
       onRecorded(keepRecording(uri, nightId), Math.min(Math.max(1, Math.round(ms / 1000)), RECORDING_MAX_SECONDS));
-      setState(interrupted ? 'stopped' : 'idle');
+      setState(interrupted ? 'stopped' : loudest.current !== null && loudest.current < QUIET_DB ? 'quiet' : 'idle');
     } catch {
       dropCapture(captured.current);
-      setState('failed');
+      setState(lowOnSpace() ? 'full' : 'failed');
     } finally {
       await recordingSession(false).catch(() => undefined);
     }
@@ -127,10 +144,11 @@ function PhoneRecorder({ nightId, recording, onRecorded, onBusy }: Props) {
       <TextLink onPress={() => void start()}>{t(recording ? 'ownNight.recordAgain' : 'ownNight.record')}</TextLink>
       {recording ? <PlayBack uri={recording} /> : null}
     </View>}
-    {state === 'stopped' ? <Text accessibilityLiveRegion="polite" style={{ color: c.ink, fontFamily: fonts.body, fontSize: 16 }}>{t('ownNight.recordingStopped')}</Text> : null}
+    {state === 'stopped' || state === 'quiet' ? <Text accessibilityLiveRegion="polite" style={{ color: c.ink, fontFamily: fonts.body, fontSize: 16 }}>{t(NOTES[state])}</Text> : null}
     {recording && state !== 'recording' ? <Body size={14}>{t(recordingExists(recording) ? 'ownNight.recordingNote' : 'ownNight.recordingMissing')}</Body> : null}
-    {state === 'denied' || state === 'failed'
-      ? <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body }}>{t(state === 'denied' ? 'ownNight.micDenied' : 'ownNight.recordFailed')}</Text> : null}
+    {state === 'denied' || state === 'failed' || state === 'short' || state === 'full'
+      ? <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body }}>{t(PROBLEMS[state])}</Text> : null}
+    {state === 'denied' ? <TextLink onPress={() => void Linking.openSettings()}>{t('reminder.settings.openPhone')}</TextLink> : null}
   </View>;
 }
 
