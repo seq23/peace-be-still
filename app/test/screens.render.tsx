@@ -126,6 +126,8 @@ const { i18n } = require('../src/i18n');
 const en = require('../src/i18n/en.json');
 const es = require('../src/i18n/es.json');
 const ko = require('../src/i18n/ko.json');
+const { madeForYouCopy } = require('../src/madeForYou/copy') as typeof import('../src/madeForYou/copy');
+const { colors } = require('../src/theme/tokens') as typeof import('../src/theme/tokens');
 const screens = {
   root: require('../app/_layout'),
   onboarding: require('../app/(onboarding)/_layout').default,
@@ -860,6 +862,19 @@ test('settings has help, privacy, terms and the version; a child gets no page th
     delete (globalThis as any).__pbsExpoConfig;
     (globalThis as any).__pbsOpenURL = openURL;
   }
+});
+
+test('in Settings, the tap that deletes the sessions does not look like the one that keeps them', async () => {
+  const tree = await mount('settings', { ...base, journey: 'psalm-nights' });
+  const copy = madeForYouCopy('en');
+  await press(tree, copy('settingsDelete'));
+  const look = (label: string) => {
+    const link = host(tree, 'Pressable').find(n => textOf(n) === label)!;
+    const flat = (style: unknown) => Object.assign({}, ...[style].flat(3).filter(Boolean));
+    return { border: flat(link.props.style).borderWidth ?? 0, color: flat(link.findByType('Text' as any).props.style).color };
+  };
+  assert.deepEqual(look(copy('deleteYes')), { border: 1.5, color: colors.light.wine });
+  assert.deepEqual(look(copy('deleteNo')), { border: 0, color: colors.light.accent });
 });
 
 // Every screen a God's Word person can reach, for a language and an age band.

@@ -127,12 +127,13 @@ export function PillButton({ children, onPress, disabled = false }: { children: 
   );
 }
 
-export function TextLink({ children, onPress, style, disabled = false }: { children: string; onPress: () => void; style?: StyleProp<ViewStyle>; disabled?: boolean }) {
+/** `danger` is for the tap that destroys something: wine, in an outline, so it never looks like the way out. */
+export function TextLink({ children, onPress, style, disabled = false, danger = false }: { children: string; onPress: () => void; style?: StyleProp<ViewStyle>; disabled?: boolean; danger?: boolean }) {
   const c = usePalette();
   const words = hangulWords(children);
   return (
-    <Pressable accessibilityRole="link" disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} hitSlop={10} style={[{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', maxWidth: '100%' }, style]}>
-      <Text maxFontSizeMultiplier={NAME_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.strong, fontSize: 15, color: disabled ? c.muted : c.accent }, words.style]}>{children}</Text>
+    <Pressable accessibilityRole="link" disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} hitSlop={10} style={[{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', maxWidth: '100%' }, danger && { borderWidth: 1.5, borderColor: c.wine, borderRadius: 22, paddingHorizontal: 18 }, style]}>
+      <Text maxFontSizeMultiplier={NAME_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.strong, fontSize: 15, color: disabled ? c.muted : danger ? c.wine : c.accent }, words.style]}>{children}</Text>
     </Pressable>
   );
 }
