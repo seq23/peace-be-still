@@ -99,7 +99,8 @@ export function SwitchRow({ title, detail, value, onChange }: { title: string; d
       style={({ pressed }) => [styles.card, styles.row, { gap: 12, minHeight: 44, backgroundColor: c.card, borderColor: c.line, borderWidth: 1 }, big && styles.stack, pressed && { opacity: 0.85 }]}>
       <View testID="row-words" style={big ? styles.under : styles.grow}>
         <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{title}</Text>
-        {detail ? <Body size={14}>{detail}</Body> : null}
+        {/* The status line stops growing with its title, so it never draws larger than it. */}
+        {detail ? <Body size={14} capped>{detail}</Body> : null}
       </View>
       <View testID="switch-track" aria-hidden importantForAccessibility="no-hide-descendants"
         style={{ width: 51, height: 31, borderRadius: 16, padding: 2, justifyContent: 'center', alignItems: value ? 'flex-end' : 'flex-start', backgroundColor: value ? c.accent : c.muted }}>

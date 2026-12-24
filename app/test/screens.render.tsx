@@ -2277,6 +2277,21 @@ test('a teen who opens the paywall by a link goes back to Today with nothing on 
   } finally { storePaid = false; (globalThis as any).__pbsPlatform = 'web'; (globalThis as any).__pbsExpoConfig = undefined; }
 });
 
+test('a teen on the paywall while the store never answers has Close to Today, not a bare spinner', async () => {
+  const answering = (globalThis as any).__pbsPurchases.getCustomerInfo;
+  (globalThis as any).__pbsPurchases.getCustomerInfo = () => new Promise(() => {});
+  try {
+    const tree = await mountPaid({ ...readyForPaid, age: 'teen' });
+    try {
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      assert.equal(host(tree, 'Redirect').length, 0, 'the store has not answered');
+      assert.doesNotMatch(strings(tree), /Join |\$\d/);
+      await press(tree, en['paid.close']);
+      assert.deepEqual(calls.at(-1), ['replace', '/today']);
+    } finally { await closePaid(tree); }
+  } finally { (globalThis as any).__pbsPurchases.getCustomerInfo = answering; (globalThis as any).__pbsExpoConfig = undefined; }
+});
+
 test('a pending purchase leaves paid access locked until the RevenueCat listener reports approval', async () => {
   const tree = await mountPaid(readyForPaid, () => { purchaseError = '20'; });
   try {
@@ -2616,6 +2631,18 @@ test('a teen who has used this week\'s night is told when the next one opens, ne
     assert.ok(texts(s.tree).includes(en['listen.psalmWeekly']));
     for (const k of ['listen.everyNight', 'listen.paidDownload', 'listen.psalmAllowance'] as const) assert.ok(!strings(s.tree).includes(en[k]), k);
   } finally { await s.close(); }
+});
+
+test('the locked night names the next free date in the app language, not in English', async () => {
+  for (const language of ['ko', 'zh-Hans', 'zh-Hant'] as const) {
+    nightsRecord = JSON.stringify([daysAgo(10), daysAgo(3)]);
+    const s = await nightPlayer(sleepTrack('psalm-night', 'en'), { ...base, language, journey: 'psalm-nights', age: 'teen', voice: 'plain' });
+    try {
+      const [y, m, d] = nightOf(new Date()).split('-').map(Number);
+      const day = new Intl.DateTimeFormat(language, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(y!, m! - 1, d! + 4));
+      assert.ok(texts(s.tree).includes(i18n.t('listen.nextFreeNight', { locale: language, day })), `${language}: ${strings(s.tree)}`);
+    } finally { await s.close(); }
+  }
 });
 
 test('a subscriber plays every night without spending free nights; after the plan ends tonight is still free; Bible chapters never count', async () => {
@@ -5607,6 +5634,8 @@ test('at the largest text size a Settings switch goes under its words', async ()
         assert.equal(styleOf(row.props.style({ pressed: false })).flexDirection, direction, `switch row at ${fontScale}`);
         const [title] = row.findAll(n => (n.type as unknown) === 'Text' && n.children.join('') === en['journeys.scripture.title']);
         assert.equal(title!.props.maxFontSizeMultiplier, 2);
+        // The grey status line under a title stops growing with it (the daily reminder's too).
+        for (const each of switches(tree)) assert.deepEqual(uncapped(each), [], String(each.props['aria-label']));
       } finally { await act(async () => tree.unmount()); }
     });
   }

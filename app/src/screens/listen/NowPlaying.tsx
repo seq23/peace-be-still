@@ -24,9 +24,9 @@ import { isBackToSleep } from './hush';
 /** The 3 AM back-to-sleep night goes dark 3 s after the last touch, not 15. */
 const HUSH_DIM_AFTER_MS = 3_000;
 
-/** "Friday, November 28" / "viernes 28 de noviembre" (Spanish takes no comma after the weekday). */
+/** The date in the app's language: "Friday, November 28" / "viernes 28 de noviembre" (Spanish takes no comma after the weekday). */
 function freeNightLabel(date: Date, locale: string) {
-  if (locale !== 'es') return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(date);
+  if (locale !== 'es') return new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric' }).format(date);
   const part = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('es-MX', o).format(date);
   return `${part({ weekday: 'long' })} ${part({ day: 'numeric', month: 'long' })}`;
 }

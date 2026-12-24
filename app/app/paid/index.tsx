@@ -85,8 +85,9 @@ export default function PaidScreen() {
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
   if (settings.age === 'child') return <Redirect href="/settings" />;
   // Nothing is sold to a teen: a link that opens this screen goes back to Today. A teen who already has a plan keeps
-  // it (its benefits, cancel and restore). Until the store has answered, neither is assumed.
-  if (!offersPlans(settings.age) && !paid) return known ? <Redirect href="/today" /> : <Screen><ActivityIndicator /></Screen>;
+  // it (its benefits, cancel and restore). Until the store has answered, neither is assumed; a store call that never
+  // settles must not hold a teen on a spinner, so Close is there while it waits.
+  if (!offersPlans(settings.age) && !paid) return known ? <Redirect href="/today" /> : <Screen><TextLink onPress={() => router.replace('/today')}>{t('paid.close')}</TextLink><ActivityIndicator /></Screen>;
 
   const busy = status === 'buying' || status === 'restoring';
   const offers = plans?.preview ?? plans?.live;
