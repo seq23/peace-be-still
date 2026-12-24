@@ -1887,14 +1887,14 @@ test('the Nights entry leads to the subscription gate, and children cannot open 
   await press(nights, 'Made for you');
   assert.deepEqual(calls.pop(), ['push', '/made-for-you']);
   const locked = await mount('madeForYou', person);
-  assert.match(strings(locked), /subscription/i);
+  assert.match(strings(locked), /paid plan/i);
   assert.equal(host(locked, 'TextInput').length, 0);
-  await press(locked, /subscription plans/i);
+  await press(locked, /See plans/);
   assert.deepEqual(calls.pop(), ['push', '/paid']);
   const child = await mount('madeForYou', { ...person, age: 'child' });
   assert.equal(host(child, 'Redirect')[0]?.props.href, '/nights');
   const spanish = await mount('madeForYou', { ...person, journey: 'mi-refugio' });
-  assert.match(strings(spanish), /suscripción/i);
+  assert.match(strings(spanish), /plan de pago/i);
   assert.equal(host(spanish, 'TextInput').length, 0);
 });
 
@@ -2188,13 +2188,13 @@ test('web preview: Made for you is locked until the preview\'s ?paid=1, then ren
   // A free visitor to the preview gets the locked screen, like a free phone: the preview is not paid by itself.
   for (const state of [undefined, 'ready', 'form']) {
     const free = await mount('madeForYou', person, state ? { state } : {});
-    assert.match(strings(free), /Incluida con una suscripción/, `preview ${state ?? 'plain'} is locked without ?paid=1`);
+    assert.match(strings(free), /Incluida con un plan de pago/, `preview ${state ?? 'plain'} is locked without ?paid=1`);
     assert.doesNotMatch(strings(free), /Puedes pedir otra mañana|preparar mi sesión/i);
     await act(async () => free.unmount());
   }
   const player = testPlayer(audioTracks[0], null);
   const lockedListen = await mount('listen', person, { track: 'made-for-you-preview-session' });
-  assert.match(strings(lockedListen), /Incluida con una suscripción/);
+  assert.match(strings(lockedListen), /Incluida con un plan de pago/);
   await act(async () => lockedListen.unmount());
   page.search = '?paid=1';
   const seen = new Map<string, string>();

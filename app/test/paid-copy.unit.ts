@@ -311,3 +311,15 @@ test('the price screen, legal pages and site say "up to" the paid count, never a
   assert.ok(read('legal/terms.md').includes(line), 'terms');
   assert.ok(read('site/public/llms-full.txt').includes(line), 'the built site');
 });
+
+test('one word for the paid plan in each language; only the store\'s own lines say "subscription"', () => {
+  // paid.apple and paid.play.* quote the stores' terms; the night consent names Google's own paid tier.
+  const theirs = /^paid\.(apple|play\.)|nothingToRestore$|^ownNight\.consent\.body$/;
+  const other: Record<string, RegExp> = { en: /subscri|\bmembers?\b/i, es: /suscri|membres/i, ko: /구독|요금제|멤버십/, 'zh-Hans': /订阅|会员/, 'zh-Hant': /訂閱|會員/ };
+  for (const [lang, word] of Object.entries(other)) {
+    // A counted line is an object (one, other): read all of its words.
+    const lines = Object.entries(JSON.parse(read(`app/src/i18n/${lang}.json`)) as Record<string, string | object>).filter(([key]) => !theirs.test(key)).map(([key, v]) => [key, typeof v === 'string' ? v : Object.values(v).join(' ')] as const);
+    assert.ok(lines.length > 300, `${lang}: ${lines.length} lines read`);
+    for (const [key, line] of lines) assert.doesNotMatch(line, word, `${lang} ${key}`);
+  }
+});
