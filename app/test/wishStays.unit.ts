@@ -40,7 +40,9 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
     'src/clock', 'src/model', 'src/i18n', 'src/settings', 'src/theme/tokens', 'src/ui', 'src/chat/HelpLine',
     'src/ownNight/folder', 'src/ownNight/shelf', 'src/purchases/provider', 'src/screens/daily/Daily',
     // Notices the phone schedules for itself: they are given a time of day and on or off, never her words.
-    'src/reminders', 'src/reminders/reminder']);
+    'src/reminders', 'src/reminders/reminder',
+    // Letting go hushes the widget; the widget's own files are held to the phone by the test below.
+    'src/widget/native']);
   // react-native and expo-router also carry ways out (Share, Linking, Clipboard, Link): only these names are used.
   const names: Record<string, string[]> = {
     'react-native': ['AppState', 'KeyboardAvoidingView', 'Linking', 'Platform', 'Text', 'TextInput', 'TextInputProps', 'View', 'useWindowDimensions'],
