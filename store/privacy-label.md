@@ -50,6 +50,6 @@ None. Tracking: No for every row below.
 | Unrestricted web access | No |
 | Dating and Relationships | No |
 | Shared Location | No |
-| Parental controls | No. Purchases by teens go through Apple's Ask to Buy. |
+| Parental controls | No. Teen accounts see no plan offers in the app. |
 | Age assurance | Yes: a birth-year step right after the door choice, before any reading, story or chat. Under 13 has no chat. |
 | Override to higher age rating | 13+ |

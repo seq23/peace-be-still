@@ -5,6 +5,7 @@ import { Redirect, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Text } from 'react-native';
 import { deleteChatMemory, readChatMemory } from '../src/chat/api';
+import { offersPlans } from '../src/gates';
 import { onboarded, startRoute } from '../src/model';
 import { usePurchases } from '../src/purchases/provider';
 import { useSettings, useT } from '../src/settings';
@@ -49,7 +50,7 @@ export default function ChatMemoryScreen() {
     <Screen>
       <BackLink onPress={() => (router.canGoBack() ? router.back() : router.replace('/settings'))}>{t('settings.title')}</BackLink>
       <Title>{t('memory.title')}</Title>
-      <Body>{t(paid ? 'memory.intro.paid' : 'memory.intro.free')}</Body>
+      <Body>{t(paid ? 'memory.intro.paid' : offersPlans(settings.age) ? 'memory.intro.free' : 'memory.intro.freeOnly')}</Body>
       {read.state === 'loading' ? <ActivityIndicator color={c.accent} accessibilityLabel={t('memory.loading')} style={{ alignSelf: 'flex-start', marginTop: 8 }} />
         : read.state === 'failed' ? <>
           {alert(t('memory.failed'))}

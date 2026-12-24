@@ -3,14 +3,15 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, Platform, Text, TextInput, View } from 'react-native';
 import type { PurchasesPackage } from 'react-native-purchases';
 import { reviewOpen, type ReviewResult } from '../../src/chat/api';
-import { PAID_CHAT_MESSAGES } from '../../src/gates';
+import { offersPlans, PAID_CHAT_MESSAGES } from '../../src/gates';
 import { onboarded, startRoute } from '../../src/model';
 import { usePurchases } from '../../src/purchases/provider';
 import { plansFrom, type Plan } from '../../src/purchases/revenuecat';
+import { APPLE_SUBSCRIPTIONS, PLAY_SUBSCRIPTIONS } from '../../src/purchases/subscriptions';
 import type { Key } from '../../src/i18n';
 import { useSettings, useT } from '../../src/settings';
 import { fonts } from '../../src/theme/tokens';
-import { Body, Card, PillButton, Screen, TextLink, Title, styles, usePalette } from '../../src/ui';
+import { Body, Card, NAME_SCALE, PillButton, Screen, TextLink, Title, styles, usePalette } from '../../src/ui';
 import { showsOwnNight } from '../../src/ownNight/Entry';
 
 const planOrder = ['yearly', 'monthly'] as const;
@@ -22,13 +23,13 @@ const planCopy = {
 const appleCopy = {
   renew: { yearly: 'paid.renew.yearly', monthly: 'paid.renew.monthly' }, charge: 'paid.apple', loading: 'paid.loading',
   unavailable: 'paid.unavailable', buying: 'paid.buying', restoring: 'paid.restoring', pending: 'paid.pending',
-  nothingToRestore: 'paid.nothingToRestore', subscriptions: 'https://apps.apple.com/account/subscriptions',
+  nothingToRestore: 'paid.nothingToRestore', subscriptions: APPLE_SUBSCRIPTIONS,
 } as const;
 const playCopy = {
   renew: { yearly: 'paid.play.renew.yearly', monthly: 'paid.play.renew.monthly' }, charge: 'paid.play.charge', loading: 'paid.play.loading',
   unavailable: 'paid.play.unavailable', buying: 'paid.play.buying', restoring: 'paid.play.restoring', pending: 'paid.play.pending',
   nothingToRestore: 'paid.play.nothingToRestore',
-  subscriptions: 'https://play.google.com/store/account/subscriptions?package=com.peacebestillapp.mobile',
+  subscriptions: PLAY_SUBSCRIPTIONS,
 } as const;
 type Shop = typeof appleCopy | typeof playCopy;
 const statusCopy = {
@@ -53,7 +54,7 @@ export default function PaidScreen() {
   const t = useT('journey');
   const c = usePalette();
   const router = useRouter();
-  const { store, preview, paid, status, buy, restore, redeem } = usePurchases();
+  const { store, preview, paid, known, status, buy, restore, redeem } = usePurchases();
   const [plans, setPlans] = useState<{
     live: ReturnType<typeof plansFrom<PurchasesPackage>>;
     preview: ReturnType<typeof plansFrom>;
@@ -83,6 +84,9 @@ export default function PaidScreen() {
 
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
   if (settings.age === 'child') return <Redirect href="/settings" />;
+  // Nothing is sold to a teen: a link that opens this screen goes back to Today. A teen who already has a plan keeps
+  // it (its benefits, cancel and restore). Until the store has answered, neither is assumed.
+  if (!offersPlans(settings.age) && !paid) return known ? <Redirect href="/today" /> : <Screen><ActivityIndicator /></Screen>;
 
   const busy = status === 'buying' || status === 'restoring';
   const offers = plans?.preview ?? plans?.live;
@@ -95,7 +99,7 @@ export default function PaidScreen() {
   const site = 'https://peacebestillapp.com';
   const spanish = t.locale === 'es';
   const shop = Platform.OS === 'android' ? playCopy : appleCopy;
-  const message = status === 'pending' && settings.age === 'teen' ? 'paid.askToBuy' : statusCopy[status](shop);
+  const message = statusCopy[status](shop);
 
   return (
     <Screen>
@@ -134,11 +138,11 @@ export default function PaidScreen() {
               <Card key={plan} role="radio" selected={plan === selected} onPress={() => select(plan)}
                 label={`${name}, ${product.priceString} ${period}${equivalent ? `, ${equivalent}` : ''}`}
                 style={styles.row}>
-                <Text aria-hidden style={{ color: plan === selected ? c.accent : c.muted }}>{plan === selected ? '●' : '○'}</Text>
+                <Text aria-hidden maxFontSizeMultiplier={NAME_SCALE} style={{ color: plan === selected ? c.accent : c.muted }}>{plan === selected ? '●' : '○'}</Text>
                 <View style={styles.grow}>
-                  <Body size={15} muted={false}>{name}</Body>
-                  <Body size={14}>
-                    <Text style={{ fontFamily: fonts.mono, fontSize: 17, color: c.ink }}>{product.priceString}</Text>
+                  <Body capped size={15} muted={false}>{name}</Body>
+                  <Body capped size={14}>
+                    <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.mono, fontSize: 17, color: c.ink }}>{product.priceString}</Text>
                     {` ${period}${equivalent ? `, ${equivalent}` : ''}`}
                   </Body>
                 </View>

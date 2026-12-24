@@ -12,7 +12,7 @@ export function MadeForYouEntry() {
   if (!settings.age || settings.age === 'child') return null;
   return <Card onPress={() => router.push('/made-for-you')}>
     <View style={styles.row}>
-      <View style={styles.grow}><Body muted={false}>{madeForYouCopy(locale)('title')}</Body></View>
+      <View style={styles.grow}><Body capped muted={false}>{madeForYouCopy(locale)('title')}</Body></View>
       <Chevron />
     </View>
   </Card>;

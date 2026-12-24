@@ -48,8 +48,8 @@ export default function Nights() {
       <Card key={track.file} onPress={open}>
         <View style={styles.row}>
           <View style={styles.grow}>
-            <Body muted={false}>{trackTitle(track, contentLanguage(t.locale))}</Body>
-            {!canPlay && !failed && <Body size={14}>{t(loading ? 'listen.loading' : 'listen.notReady')}</Body>}
+            <Body capped muted={false}>{trackTitle(track, contentLanguage(t.locale))}</Body>
+            {!canPlay && !failed && <Body capped size={14}>{t(loading ? 'listen.loading' : 'listen.notReady')}</Body>}
           </View>
           {canPlay && <Chevron />}
         </View>
@@ -101,8 +101,8 @@ function Disclosure({ title, detail, children, onOpen }: { title: string; detail
       <Card onPress={() => { onOpen?.(); setOpen(!open); }} expanded={open}>
         <View style={styles.row}>
           <View style={styles.grow}>
-            <Body muted={false}>{title}</Body>
-            <Body size={14}>{detail}</Body>
+            <Body capped muted={false}>{title}</Body>
+            <Body capped size={14}>{detail}</Body>
           </View>
           <View style={{ transform: [{ rotate: open ? '90deg' : '0deg' }] }}><Chevron /></View>
         </View>

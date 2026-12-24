@@ -33,6 +33,13 @@ export type User = {
 };
 
 const count = (value: number | undefined) => (Number.isInteger(value) && value! >= 0 ? value! : null);
+/**
+ * Who is ever shown a plan: adults only (owner's ruling: upgrades are never shown to a teen). A teen, a child, or an
+ * age not yet given sees no plan link, no price and no upgrade; a locked thing says what is free and when the next one
+ * opens. Managing, restoring and cancelling a plan someone already has stays for them (Settings).
+ */
+export const offersPlans = (age: Age | null | undefined) => age === 'adult';
+
 /** Under 13 (or age not yet given): no chat at all. 13 and over: chat. */
 const mayChat = (user: User) => user.age === 'teen' || user.age === 'adult';
 

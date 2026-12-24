@@ -1,5 +1,6 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
+import { contentLanguage } from '../../src/i18n';
 import { listenTracks } from '../../src/screens/listen/preview';
 import { onboarded, startRoute } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
@@ -18,7 +19,8 @@ export default function Listen() {
     return <MadeForYouListen key={`${id}:${settings.age}:${settings.door}:${t.locale}`}
       id={id.slice('made-for-you-'.length)} age={settings.age} door={settings.door} />;
   }
-  const track = listenTracks().find(item => item.sha256 === id && item.lang === t.locale && trackBelongsToDoor(item, settings.door));
+  // The lists offer contentLanguage audio (English on a Korean or Chinese phone), so the player takes the same.
+  const track = listenTracks().find(item => item.sha256 === id && item.lang === contentLanguage(t.locale) && trackBelongsToDoor(item, settings.door));
   function close() {
     if (router.canGoBack()) router.back();
     else router.replace('/nights');

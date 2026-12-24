@@ -26,8 +26,8 @@ export function OwnNightEntry() {
     <View style={styles.row}>
       <View style={[styles.grow, { gap: 4 }]}>
         {!open && <Label>{t('ownNight.paidLabel')}</Label>}
-        <Body muted={false}>{t('ownNight.title')}</Body>
-        <Body size={14}>{t('ownNight.entry')}</Body>
+        <Body capped muted={false}>{t('ownNight.title')}</Body>
+        <Body capped size={14}>{t('ownNight.entry')}</Body>
       </View>
       <Chevron />
     </View>

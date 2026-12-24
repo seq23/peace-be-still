@@ -15,7 +15,8 @@ type Props = {
   paid: boolean;
   context: SessionContext;
   close: () => void;
-  plans: () => void;
+  /** The way to the plans screen, for an adult only. Without it the locked screen says what is free and offers nothing. */
+  plans?: () => void;
   play: (row: Ready) => void;
   api?: typeof madeForYouApi;
   /** The crisis reply to show at once (the web preview's ?state=crisis). */
@@ -30,8 +31,8 @@ export function MadeForYouScreen({ paid, context, close, plans, play, api = made
   if (!paid) return <Screen>
     <BackLink onPress={close}>{back}</BackLink>
     <Title>{copy('title')}</Title>
-    <Body>{copy('locked')}</Body>
-    <PillButton onPress={plans}>{copy('plans')}</PillButton>
+    <Body>{copy(plans ? 'locked' : 'free')}</Body>
+    {plans && <PillButton onPress={plans}>{copy('plans')}</PillButton>}
   </Screen>;
   return <Sessions context={context} close={close} play={play} api={api} crisis={crisis} ui={ui} />;
 }
