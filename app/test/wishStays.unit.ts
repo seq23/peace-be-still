@@ -43,7 +43,7 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
     'src/reminders', 'src/reminders/reminder']);
   // react-native and expo-router also carry ways out (Share, Linking, Clipboard, Link): only these names are used.
   const names: Record<string, string[]> = {
-    'react-native': ['AppState', 'KeyboardAvoidingView', 'Linking', 'Platform', 'Text', 'TextInput', 'TextInputProps', 'View', 'useWindowDimensions'],
+    'react-native': ['AccessibilityInfo', 'AppState', 'KeyboardAvoidingView', 'Linking', 'Modal', 'Platform', 'Pressable', 'ScrollView', 'Text', 'TextInput', 'TextInputProps', 'View', 'useWindowDimensions'],
     'expo-router': ['Redirect', 'useLocalSearchParams', 'useRouter'],
   };
   const network = ['fetch', 'XMLHttpRequest', 'WebSocket', 'sendBeacon'];

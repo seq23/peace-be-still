@@ -7,6 +7,7 @@ import { release, wishShown } from '../src/wish/open';
 import { practiceDay } from '../src/clock';
 import { safeFile } from '../src/ownNight/shelf';
 import { initial } from '../src/model';
+import { WAY_IDS, createWays, isQuiet, wayDoneToday } from '../src/wish/ways';
 
 /** A phone's files: `full` throws on write (no space), `cut` writes half and dies. */
 function phone() {
@@ -135,4 +136,27 @@ test('with My wish not offered, a letter or an unfinished one still keeps its sc
     assert.equal(wishShown(settings, { book: none, failed: false }), false, language);
   }
   release.privacyWordsPublic = shipped;
+});
+
+test('a quiet day counts once, only for the wish she still has, and survives the app closing', async () => {
+  const files = new Map<string, string>();
+  let wish: string | null = 'w1';
+  const open = () => createWays({ read: async () => files.get('ways') ?? null, write: async text => { files.set('ways', text); }, remove: async () => { files.delete('ways'); } }, async () => wish);
+  const ways = open();
+  assert.equal(await ways.quiet('w1', '2026-12-24'), true);
+  assert.equal(await ways.quiet('w1', '2026-12-24'), true);
+  const again = open();
+  await again.load('w1');
+  const kept = again.state().ways!;
+  assert.equal(kept.days['2026-12-24'].quiet, 1);
+  assert.equal(wayDoneToday(kept, '2026-12-24'), true);
+  assert.equal(wayDoneToday(kept, '2026-12-25'), false);
+  wish = 'w2';
+  assert.equal(await again.quiet('w1', '2026-12-25'), false, 'not saved for a wish that is gone');
+  assert.ok(!JSON.parse(files.get('ways')!).days['2026-12-25']);
+});
+
+test('the six quiet ways are all ways she can choose', () => {
+  const quiet = WAY_IDS.filter(isQuiet);
+  assert.deepEqual(quiet, ['letter', 'rewrite', 'wheel', 'minute', 'cups', 'pillow']);
 });
