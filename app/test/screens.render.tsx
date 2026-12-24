@@ -5272,9 +5272,9 @@ wishTest('quiet minute on Android: the polite region reads each prompt, and noth
   await phoneWithWish(); setHour(12);
   const heard: string[] = [];
   (globalThis as any).__pbsAnnounced = heard;
-  (globalThis as any).__pbsPlatform = 'android';
   try {
     const way = await wayMount('minute');
+    (globalThis as any).__pbsPlatform = 'android';  // wayMount's paid stand-in is an iPhone
     await press(way, en['quiet.minute.start']);
     const polite = way.root.findAll(n => (n.type as unknown) === 'View' && n.props.accessibilityLiveRegion === 'polite');
     assert.ok(polite.some(n => textOf(n).includes(en['quiet.minute.prompt1'])), strings(way));
