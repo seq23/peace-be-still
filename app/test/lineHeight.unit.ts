@@ -28,7 +28,7 @@ test('every word on every screen is drawn through src/ui/Text, so no screen can 
   let through = 0;
   for (const file of files) {
     for (const [, names, from] of readFileSync(join(root, file), 'utf8').matchAll(/import\s+(?:type\s+)?([^;]*?)\s+from\s+'([^']+)'/g)) {
-      if (from === 'react-native' && /\*\s+as\s|\b(Text|TextInput)\b(?!\s*as\b)/.test(names!.replace(/\btype\s+\w+/g, ''))) direct.push(file);
+      if (from === 'react-native' && /\*\s+as\s|\b(Text|TextInput)\b/.test(names!.replace(/\btype\s+\w+/g, ''))) direct.push(file);
       if (/(^\.\/Text$|ui\/Text$)/.test(from!)) through += 1;
     }
   }
