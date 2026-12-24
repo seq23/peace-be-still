@@ -2348,7 +2348,7 @@ test('the rendered paid lane discloses benefits, actual store prices, renewal te
       assert.ok(renewal.length > 0);
       for (const n of renewal) assert.ok([n.props.style].flat(9).filter(Boolean).every((x: any) => x.fontSize === undefined || x.fontSize <= 12));
       for (const meaning of es
-        ? [/memoria/, /cada noche/, /historias anteriores/, /sin señal/, /cancela cuando quieras/, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles\\.`), /servicios de IA gratis, que pueden usarlo para mejorar su IA/, /24 horas/]
+        ? [/recuerda/, /cada noche/, /historias anteriores/, /sin señal/, /cancela cuando quieras/, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles\\.`), /servicios de IA gratis, que pueden usarlo para mejorar su IA/, /24 horas/]
         : [/remembers/, /every night/, /past story/, /no signal/, /cancel any time/, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available\\.`), /free AI services first, and they may use it to improve their AI/, /24 hours/]) {
         assert.match(strings(tree), meaning);
       }
@@ -2690,8 +2690,8 @@ test('the web preview shows configured prices and renewal terms without opening 
         await press(tree, /\$7\.99/);
         assert.match(textOf(paidControls(tree)[0]), /\$7\.99/);
         const monthlyDisclosure = es
-          ? /sin período de prueba.*cada mes por \$7\.99/i
-          : /no trial.*renews monthly at \$7\.99/i;
+          ? /cobra \$7\.99 al confirmar\. Se renueva cada mes por \$7\.99; cancela cuando quieras/i
+          : /charges \$7\.99 when you confirm\. Renews monthly at \$7\.99; cancel any time/i;
         assert.ok(texts(tree).some(line => monthlyDisclosure.test(line)));
       } finally { await closePaid(tree); }
     }
@@ -5405,6 +5405,9 @@ wishTest('wish: old journal notes stay readable under her pages, and nothing rew
   await daily.update(value => ({ ...value, journal: {} }));
 });
 
+/** Where the web build keeps a night she has not saved (ownNight/adapters). */
+const NIGHT_DRAFT = 'peace-be-still-own-night-draft';
+
 wishTest('wish: own night sends nothing of her wish before her yes, then her yes sends it', async () => {
   // A paid phone: the wish is read from its file.
   await freshWish();
@@ -5425,7 +5428,7 @@ wishTest('wish: own night sends nothing of her wish before her yes, then her yes
 
   // Once she has said yes, a new night starts with her wish already there, and still sends nothing by itself.
   sceneRequests.length = 0;
-  phoneFiles().delete('draft.json'); // the written night above was not saved, and would come back on its own step
+  local.delete(NIGHT_DRAFT); // the written night above was not saved, and would come back on its own step
   const next = await asPaid(() => mount('ownNight', mindsetAdult));
   await press(next, 'Write a new night');
   await act(async () => { await Promise.resolve(); });
@@ -5446,16 +5449,16 @@ wishTest('wish: letting it go takes the unsaved night that holds her words, and 
     if (typed) await typeInto(night, 'What do you hope for?', typed);
     else { sceneAnswer = () => Response.json({ kind: 'scene', scene: sceneText, remaining: 49 }); await press(night, 'Write my moment'); }
     await act(async () => night.unmount());
-    assert.ok(phoneFiles().has('draft.json'), 'the unsaved night is kept');
+    assert.ok(local.has(NIGHT_DRAFT), 'the unsaved night is kept');
     const today = await asPaid(() => mount('today', wishMindset));
     await press(today, en['wish.today.letGo']);
     await press(today, en['wish.today.letGoYes']);
     await act(async () => today.unmount());
     assert.equal(storedWish().wish, null);
-    assert.equal(phoneFiles().has('draft.json'), stays);
+    assert.equal(local.has(NIGHT_DRAFT), stays);
     assert.deepEqual([...phoneFiles().values(), ...local.values()].filter(x => String(x).includes('Larkspur')), [], 'her wish is in no file');
   }
-  phoneFiles().delete('draft.json');
+  local.delete(NIGHT_DRAFT);
   local.delete(OWN_NIGHT_CONSENT);
 });
 
