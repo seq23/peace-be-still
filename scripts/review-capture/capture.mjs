@@ -24,6 +24,9 @@ export const VIEWS = [
   { name: '390-light', viewport: { width: 390, height: 844 }, colorScheme: 'light', mobile: true },
   { name: '390-dark', viewport: { width: 390, height: 844 }, colorScheme: 'dark', mobile: true },
   { name: '1280-light', viewport: { width: 1280, height: 800 }, colorScheme: 'light', mobile: false },
+  { name: '1280-dark', viewport: { width: 1280, height: 800 }, colorScheme: 'dark', mobile: false },
+  { name: '820-light', viewport: { width: 820, height: 1180 }, colorScheme: 'light', mobile: true },
+  { name: '820-dark', viewport: { width: 820, height: 1180 }, colorScheme: 'dark', mobile: true },
 ];
 
 export function slug(route) {
