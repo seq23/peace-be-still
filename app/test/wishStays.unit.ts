@@ -77,7 +77,9 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
 // The home screen widget is the one other place her words may be written: storage on the phone, and nowhere else.
 test('the widget keeps her words on the phone: a known set of modules, no network, one fixed link', () => {
   const widget = files.filter(file => file.startsWith('src/widget/'));
-  assert.ok(widget.length >= 7, 'the widget files were not found');
+  // A new widget file is a new place her words could go: look at it, then list it here.
+  assert.deepEqual(widget.slice().sort(), ['src/widget/PBSWish.ios.tsx', 'src/widget/PBSWish.tsx', 'src/widget/Settings.tsx',
+    'src/widget/Sync.tsx', 'src/widget/content.ts', 'src/widget/native.ts']);
   const allowed = new Set(['react', 'react-native', 'expo-file-system', 'expo-modules-core', 'expo-widgets',
     '@expo/ui/swift-ui', '@expo/ui/swift-ui/modifiers', '@expo/ui/jetpack-compose', '@expo/ui/jetpack-compose/modifiers',
     'src/model', 'src/i18n', 'src/settings', 'src/ui', 'src/wish/book', 'src/wish/open', 'src/wish/phone', 'src/ownNight/folder']);
