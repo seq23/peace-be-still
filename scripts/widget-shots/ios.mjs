@@ -145,6 +145,12 @@ async function show(lang, state) {
   await sleep(3000);
   home();
   await sleep(6000);
+  // Opening the app can leave her on the page that holds its icon; Home again goes to the first
+  // page, where the widget is.
+  if (!widgetOnGlass()) {
+    home();
+    await sleep(3000);
+  }
 }
 
 sim('install', udid, app);
