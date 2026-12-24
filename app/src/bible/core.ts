@@ -244,12 +244,14 @@ export function createBible(driver: Driver) {
   async function scan(query: string, limit: number): Promise<Verse[]> {
     const words = fold(query).split(' ').filter(Boolean);
     const needles = words.map((word, i) => (i === words.length - 1 ? ` ${word}` : ` ${word} `));
-    const found: Verse[] = [];
+    const phrase = ` ${words.join(' ')}`;
+    const exact: Verse[] = [];
+    const other: Verse[] = [];
     for (const row of await foldedRows()) {
-      if (needles.every(needle => row.text.includes(needle))) found.push(row.verse);
-      if (found.length === limit) break;
+      if (needles.every(needle => row.text.includes(needle))) (row.text.includes(phrase) ? exact : other).push(row.verse);
+      if (exact.length === limit) break;
     }
-    return found;
+    return [...exact, ...other].slice(0, limit);
   }
   return {
     async verse(book: string, chapter: number, verse: number): Promise<Verse | null> {
@@ -270,16 +272,19 @@ export function createBible(driver: Driver) {
       const last = reference.endVerse ?? reference.verse ?? 999;
       return driver.all<Verse>(`SELECT ${columns} FROM verses v WHERE book = ? AND chapter = ? AND verse BETWEEN ? AND ? ORDER BY verse`, [reference.book, reference.chapter, first, last]);
     },
-    /** Best matches first (bm25); accents and case are ignored, so "corazon" finds "corazón". */
+    /** Verses with the words as typed, side by side, come first, then the rest by bm25, so "peace be still"
+     *  opens on Mark 4:39. Accents and case are ignored, so "corazon" finds "corazón". */
     async search(query: string, limit = 50): Promise<Verse[]> {
       const match = ftsQuery(query);
       if (!match) return [];
       const count = Math.max(1, Math.min(200, Math.floor(limit) || 1));
       if (!(await fts())) return scan(query, count);
-      return driver.all<Verse>(
+      const ranked = (fts5: string) => driver.all<Verse>(
         `SELECT ${columns} FROM verses_fts f JOIN verses v ON v.id = f.rowid WHERE verses_fts MATCH ? ORDER BY bm25(verses_fts), v.id LIMIT ?`,
-        [match, count],
+        [fts5, count],
       );
+      const [exact, any] = await Promise.all([ranked(`"${fold(query).split(' ').filter(Boolean).slice(0, 12).join(' ')}"*`), ranked(match)]);
+      return [...new Map([...exact, ...any].map(row => [`${row.book} ${row.chapter}:${row.verse}`, row])).values()].slice(0, count);
     },
   };
 }

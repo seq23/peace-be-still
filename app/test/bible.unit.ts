@@ -75,6 +75,10 @@ test('search ignores accents and case and ranks the closest verses first', async
   assert.ok((await rv.search('Senor Jehova', 5)).every(v => /Señor/.test(v.text) && /Jehová/.test(v.text)));
   const kjv = open('KJV').bible;
   assert.equal((await kjv.search('loved world begotten', 1))[0]?.verse, 16);
+  const still = await kjv.search('peace be still', 5);
+  assert.deepEqual([still[0]?.book, still[0]?.chapter, still[0]?.verse], ['MAR', 4, 39], 'the words as typed come first');
+  assert.equal(still.length, new Set(still.map(v => `${v.book} ${v.chapter}:${v.verse}`)).size, 'no verse twice');
+  assert.ok(still.length > 1, 'verses with the words apart still follow');
   assert.deepEqual(await kjv.search('  "*()  '), []);
   await assert.doesNotReject(kjv.search('NEAR( OR NOT " ^', 3)); // typed text is never FTS5 syntax
 });
@@ -97,6 +101,13 @@ test('without FTS5 (the web build) search scans text folded once per translation
   assert.equal(calls.length, before, 'a second search reads nothing from SQLite');
   assert.ok(again.length === 5 && again.every(v => /señor/i.test(v.text) && /jehová/i.test(v.text)));
   console.log(`web fallback: second search ${ms.toFixed(1)} ms`);
+  const king = open('KJV').db;
+  const web = createBible({ all: async <T>(sql: string, params: (string | number)[]) => {
+    if (sql.includes('verses_fts')) throw new Error('no such module: fts5');
+    return king.prepare(sql).all(...params) as T[];
+  } });
+  const [first] = await web.search('peace be still', 5);
+  assert.deepEqual([first.book, first.chapter, first.verse], ['MAR', 4, 39], 'the web build puts the typed words first too');
 });
 
 test('every book is found by its English name, Spanish name and USFM code, and no name is shared', () => {
