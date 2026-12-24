@@ -33,7 +33,7 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
   // A new reader of the wish book is a new place her words could be sent from: look at it, then list it here.
   assert.deepEqual(files.filter(file => imports(file).includes('src/wish/phone')).sort(),
     ['app/own-night/index.tsx', 'app/pages.tsx', 'app/way/[way].tsx', 'app/ways.tsx', 'app/wish.tsx',
-      'src/wish/TodayWish.tsx', 'src/wish/gate.tsx', 'src/wish/notice.tsx', 'src/widget/Settings.tsx', 'src/widget/Sync.tsx']);
+      'src/widget/Settings.tsx', 'src/widget/Sync.tsx', 'src/wish/TodayWish.tsx', 'src/wish/gate.tsx', 'src/wish/notice.tsx']);
 
   const screens = ['app/wish.tsx', 'app/pages.tsx', 'app/ways.tsx', ...files.filter(file => /^(app\/way|src\/wish)\//.test(file))];
   const modules = new Set(['react', 'react-native', 'expo-router', 'expo-file-system', '@react-native-async-storage/async-storage',
