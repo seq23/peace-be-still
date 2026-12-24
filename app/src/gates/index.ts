@@ -3,8 +3,8 @@
 import type { Age } from '../model';
 
 export const FREE_CHAT_MESSAGES = 5;
-/** A free teen's model answers a day (her ruling 23 Nov 2026: "it should just be 1 free answer a day then for each"). The one
- * setting: the worker counts with it and her limit card says it. */
+/** A free teen's model answers a day, for her limit card. The worker counts with its own line in worker/src/index.ts, which the
+ * site and content checks read; app/test/releaseGate.unit.ts holds the two equal. */
 export const TEEN_AI_ANSWERS_DAILY = 1;
 /** Fair use for every paid subscriber, monthly and yearly (her ruling 21 Nov 2026). The one setting: the worker's
  * daily limit and every user-facing line (price screen, terms, privacy, store listing, site) say this number. */

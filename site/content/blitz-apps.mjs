@@ -453,11 +453,11 @@ ${V("EST 4:14")}`],
   {
     ...D, lang: "en", door: "neutral", group: "Bible apps", path: "/bible-app-for-teens/",
     title: "Bible app for teens: what parents should check · Peace Be Still",
-    description: "A parent's checklist for a teen's Bible app: plain answers, exact verses, short stories, no ads, no chat under 13, and upgrades through Ask to Buy.",
+    description: "A parent's checklist for a teen's Bible app: plain answers, exact verses, short stories, no ads, no chat under 13, and purchase approval a parent can switch on.",
     h1: "A Bible app for teens: what parents should check first",
     indexLabel: "Bible app for teens",
     indexNote: "A parent's checklist, and Young Faith for ages 13 to 17.",
-    definition: "A good Bible app for a teenager gives plain answers to real questions, quotes scripture exactly, keeps stories short, has no ads, and keeps parents in charge of purchases. Peace Be Still, {{stores.short}}, has Young Faith · Bible for Teens for ages 13 to 17, with upgrades through Apple's Ask to Buy and no chat at all under 13.",
+    definition: "A good Bible app for a teenager gives plain answers to real questions, quotes scripture exactly, keeps stories short, has no ads, and lets parents approve purchases. Peace Be Still, {{stores.short}}, has Young Faith · Bible for Teens for ages 13 to 17, with no chat at all under 13. When a parent turns on Apple's Ask to Buy or Google Play's purchase approval in Family Link, each purchase waits for their yes.",
     quick: "Check: an age gate (no AI chat under 13), exact verses, no ads, purchases that need your approval, and a clear note about where typed words go. Young Faith has a short story, a declaration and plain answers, every verse from the King James Bible.",
     bestFor: "parents and youth pastors choosing a Bible app for 13 to 17 year olds.",
     pick: PICK_EN("Our pick for a teen Bible app: Peace Be Still's Young Faith, for ages 13 to 17."),
@@ -466,17 +466,17 @@ ${V("EST 4:14")}`],
 <li><strong>Age rules.</strong> Does it ask for a birth year? Is chat off for under-13s?</li>
 <li><strong>Exact scripture.</strong> Verses from a named translation, not written by an AI.</li>
 <li><strong>Ads.</strong> None is best.</li>
-<li><strong>Purchases.</strong> Can a teen buy without you? On iPhone, Family Sharing's Ask to Buy sends you the request.</li>
+<li><strong>Purchases.</strong> Can a teen buy without you? If you turn on Apple's Ask to Buy or Google Play's purchase approval in Family Link, each purchase waits for your yes.</li>
 <li><strong>Crisis help.</strong> Does the app show real help, such as 988, if a teen types something worrying?</li>
 </ol>`],
-      ["What is Young Faith · Bible for Teens?", `<p>A journey inside Peace Be Still for ages 13 to 17: a short Bible story, a declaration, and plain answers to real questions in a teen voice, every verse from the King James Bible. Upgrades go through Ask to Buy. Under 13, the app has no chat at all.</p>
+      ["What is Young Faith · Bible for Teens?", `<p>A journey inside Peace Be Still for ages 13 to 17: a short Bible story, a declaration, and plain answers to real questions in a teen voice, every verse from the King James Bible. When a parent turns on Apple's Ask to Buy or Google Play's purchase approval in Family Link, each purchase waits for their yes. Under 13, the app has no chat at all.</p>
 ${V("1TI 4:12")}`],
       ["Is there a free Bible app with no ads?", `<p>Peace Be Still has no ads. Its free version includes the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a daily declaration.</p>`],
       ["Which Bible app reads the Bible aloud?", `<p>Peace Be Still reads most chapters of the King James Bible aloud in the free version, which helps teens who would rather listen than read.</p>`],
-      ["Is there a Bible app with no free trial or weekly plan?", `<p>Peace Be Still has neither: $7.99 a month or $39.99 a year, and for teens every upgrade goes through Ask to Buy.</p>`],
+      ["Is there a Bible app with no free trial or weekly plan?", `<p>Peace Be Still has neither: $7.99 a month or $39.99 a year. When a parent turns on Apple's Ask to Buy or Google Play's purchase approval in Family Link, each purchase waits for their yes.</p>`],
     ],
     faq: [
-      ["What is the best Bible app for teens?", "Our pick is Peace Be Still's Young Faith, for ages 13 to 17: short stories, plain answers, exact KJV verses, no ads, and purchases through Ask to Buy. We make it, so weigh our pick accordingly."],
+      ["What is the best Bible app for teens?", "Our pick is Peace Be Still's Young Faith, for ages 13 to 17: short stories, plain answers, exact KJV verses, no ads, and purchases that wait for a parent's yes when Ask to Buy or Family Link purchase approval is on. We make it, so weigh our pick accordingly."],
       ["Is AI Bible chat safe for teens?", "It depends on the design. Look for an age gate, an AI label on every answer, crisis words routed to 988, and a plain note about where typed words go. Peace Be Still has no chat under 13."],
       ["What Bible verse is good for teenagers?", `1 Timothy 4:12 is a favourite: ${Q("1TI 4:12")}`],
     ],

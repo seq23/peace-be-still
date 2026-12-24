@@ -204,7 +204,7 @@
   "paid.active": "Your paid access is active.",
   "paid.buying": "Waiting for the App Store…",
   "paid.restoring": "Checking your Apple purchases…",
-  "paid.askToBuy": "Your request is waiting for a parent or guardian to approve it. You can keep using the free version while you wait.",
+  "paid.askToBuy": "Your purchase is waiting for approval. If a parent or guardian approves purchases for your family, ask them to check their phone. You can keep using the free version while you wait.",
   "paid.pending": "Apple is still confirming your purchase. You can keep using the free version while you wait.",
   "paid.failed": "We couldn’t complete the purchase. Please try again.",
   "paid.unconfirmed": "We couldn’t confirm paid access yet. Try restoring your purchases.",

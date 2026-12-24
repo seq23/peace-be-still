@@ -204,7 +204,7 @@
   "paid.active": "你的付费权限已启用。",
   "paid.buying": "正在等待 App Store…",
   "paid.restoring": "正在查看你的 Apple 购买记录…",
-  "paid.askToBuy": "你的请求正在等待父母或监护人批准。等待期间可以继续使用免费版。",
+  "paid.askToBuy": "你的购买正在等待批准。如果家里的购买需要父母或监护人批准，请让他们看一下手机。等待期间可以继续使用免费版。",
   "paid.pending": "Apple 仍在确认你的购买。等待期间可以继续使用免费版。",
   "paid.failed": "无法完成购买。请重试。",
   "paid.unconfirmed": "还无法确认付费权限。请尝试恢复购买。",

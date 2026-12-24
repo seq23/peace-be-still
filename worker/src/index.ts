@@ -41,7 +41,7 @@ import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
 import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
 import { fold, mindsetVerseFor, parseReference, TRANSLATION_OF, type Reference } from './shared';
-import { excludedTerritories, FREE_CHAT_MESSAGES, PAID_CHAT_MESSAGES, PAID_SHORT_ANSWERS_DAILY, providers, TEEN_AI_ANSWERS_DAILY, teenProviders, type Translation } from './shared';
+import { excludedTerritories, FREE_CHAT_MESSAGES, PAID_CHAT_MESSAGES, PAID_SHORT_ANSWERS_DAILY, providers, teenProviders, type Translation } from './shared';
 import { issueToken, RENEW_GRACE_DAYS, verifyToken, type Install } from './token';
 
 import type { ChatRequest, ChatResponse } from '../../app/src/chat/contract';
@@ -204,6 +204,8 @@ const offGoogle = (rungs: LadderRung[]) => rungs.filter(r => !r.google);
 
 /** A paid install meets no device, IP or app-wide message count (it is only counted). */
 const PAID_UNCAPPED = 1_000_000;
+/** A teen's model answers a day off the paid lane (her ruling 23 Nov 2026: "it should just be 1 free answer a day then for each"). */
+const TEEN_AI_ANSWERS_DAILY = 1;
 const SHORT_ANSWER = { en: 'Keep this answer brief: three or four short sentences.', es: 'Responde breve: tres o cuatro frases cortas.' } as const;
 const BIBLE_NAME: Partial<Record<Translation, string>> = { KRV: 'the Korean Revised Version (개역한글, 1961)', CUVS: 'the 1919 Chinese Union Version (和合本), in Simplified characters', CUVT: 'the 1919 Chinese Union Version (和合本), in Traditional characters' };
 /** A Korean or Chinese phone: the voice prompt stays, the answer is written in her language and her Bible is printed. */

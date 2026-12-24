@@ -33,10 +33,16 @@ export function tagged(url, store, kind, source) {
   return `${url}${sep}referrer=${encodeURIComponent(`utm_source=peacebestillapp.com&utm_medium=site&utm_campaign=${source}`)}`;
 }
 
+const pagePath = (page) => String(page).replace(/^\/+/, "").replace(/(?:^|\/)index\.html$/, (m) => (m.startsWith("/") ? "/" : ""));
+
+/** The App Store custom page (ppid) a page's badge opens. None for a page in store.json app_store_default_pages: that
+ *  page opens the normal app page (the reason is in store.json). */
+const appStorePpid = (store, page, door) => ((store.app_store_default_pages || []).includes(pagePath(page)) ? undefined : customPage(store, page, door)?.ppid);
+
 /** The custom product page a page opens (store.json custom_pages: an exact path first, then the page's
  *  door, then the longest folder prefix), or null for the default product page. */
 export function customPage(store, page = "", door = "neutral") {
-  const path = String(page).replace(/^\/+/, "").replace(/(?:^|\/)index\.html$/, (m) => (m.startsWith("/") ? "/" : ""));
+  const path = pagePath(page);
   const pages = store.custom_pages || [];
   const exact = pages.find((c) => [...(c.paths || []), ...(c.waiting_on_pr85 || [])].includes(path));
   const byDoor = exact ? null : pages.find((c) => (c.doors || []).includes(door));
@@ -53,7 +59,7 @@ const withListing = withParam("listing");
 /** The App Store link for a page (its path under site/public), before the ct= tag; null while the App Store has no URL. */
 export function appStoreHref(store, page = "", door = "neutral") {
   if (!store.app_store_url) return null;
-  return withPpid(store.app_store_url, customPage(store, page, door)?.ppid);
+  return withPpid(store.app_store_url, appStorePpid(store, page, door));
 }
 
 /** The Google Play link for a page, before the referrer tag: its custom store listing when it has one; null while Play has no URL. */
@@ -75,7 +81,8 @@ export function goHref(kind, store, source = "", page = "", door = "neutral", sf
   if (source) q.set("ct", source);
   if (sfOf(sf)) q.set("sf", sf);
   const custom = customPage(store, page, door);
-  if (kind === "ios" && custom?.ppid) q.set("ppid", custom.ppid);
+  const ppid = kind === "ios" ? appStorePpid(store, page, door) : undefined;
+  if (ppid) q.set("ppid", ppid);
   if (kind === "play" && custom?.play_listing) q.set("listing", custom.play_listing);
   const s = q.toString();
   return `${GO[kind]}${s ? `?${s.replace(/&/g, "&amp;")}` : ""}`;
