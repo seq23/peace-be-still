@@ -131,6 +131,12 @@ test('a Psalm Nights shelf with nothing to play: every night "Not ready yet" is 
   const one = psalmShelfStuck(shelf([row('Psalm 1', false, 300), row('Psalm 23: The Lord Is My Shepherd', true, 400), row('Psalm 4: In Peace I Will Lie Down', false, 500)]));
   assert.ok(one instanceof AppFail, one.message);
   assert.match(one.message, /has 1 whispered nights to play/);
+  // The list failed (the app's own line) or is still loading on every night: the network, never the app's fail.
+  const words = (label: string, y: number): AxNode => ({ type: 'StaticText', AXLabel: label, frame: { x: 0, y, width: 300, height: 20 } });
+  assert.ok(psalmShelfStuck(shelf([words(tr('en', 'listen.listFailed'), 100), row('Psalm 23: The Lord Is My Shepherd', true, 300)])) instanceof TestError);
+  const loading = (title: string, y: number): AxNode => ({ type: 'Group', frame: f(16, y, 370, 60), children: [{ type: 'StaticText', AXLabel: title, frame: f(37, y, 328, 23) }, words(tr('en', 'listen.loading'), y + 26)] });
+  const still = psalmShelfStuck(shelf([loading('Psalm 23: The Lord Is My Shepherd', 300), loading('Psalm 4: In Peace I Will Lie Down', 400)]));
+  assert.ok(still instanceof TestError, still.message);
   // No whispered night listed at all: the app's fault.
   assert.ok(psalmShelfStuck(shelf([row('Psalm 1', false, 300)])) instanceof AppFail);
 });

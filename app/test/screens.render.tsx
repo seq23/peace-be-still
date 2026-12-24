@@ -3141,6 +3141,105 @@ test('새벽기도 at dawn: from her picked dawn time before 5:00, Today is her 
   local.delete(REMINDER_KEY);
 });
 
+/** Holds the published audio list back until called, or fails it. */
+function lateList(fail = false) {
+  const real = globalThis.fetch;
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  globalThis.fetch = (async (input: any, init?: any) => {
+    if (String(input) === audioBase + 'manifest.jsonl') {
+      await gate;
+      if (fail) throw new TypeError('Network request failed');
+    }
+    return real(input, init);
+  }) as typeof fetch;
+  return { arrive: async () => { release(); await settle(); await settle(); }, restore: () => { globalThis.fetch = real; } };
+}
+/** A finger on the screen: what React Native asks the screen's root before the thing under the finger. */
+const touch = async (tree: ReactTestRenderer) => {
+  let took: unknown;
+  await act(async () => { took = host(tree, 'SafeAreaView')[0]!.props.onStartShouldSetResponderCapture(); });
+  assert.equal(took, false, 'the screen never takes the touch from what is under it');
+};
+
+test('3 AM with an audio list that arrives late: untouched, the calm button appears; touched, her screen stays', async () => {
+  const person = { ...base, journey: 'psalm-nights' };
+  const back = hushTrack();
+  await withTracks([back], [back], async () => {
+    for (const [name, how] of [['nights', 'untouched'], ['nights', 'a touch'], ['nights', 'the shelf opened'], ['today', 'untouched'], ['today', 'a touch']] as const) {
+      setHour(3);
+      const list = lateList();
+      const tree = await mount(name, person);
+      try {
+        await settle();
+        const where = `${name}, ${how}`;
+        assert.ok(!texts(tree).includes(en['hush.play']), `${where}: no button before the list`);
+        if (how === 'a touch') await touch(tree);
+        // VoiceOver opens a shelf with a press and no touch.
+        if (how === 'the shelf opened') await press(tree, en['journey.psalmNights.name']);
+        await list.arrive();
+        assert.equal(texts(tree).includes(en['hush.play']), how === 'untouched', where);
+        assert.equal(texts(tree).includes(en['hush.showAll']), how === 'untouched', where);
+      } finally { list.restore(); await act(async () => tree.unmount()); }
+    }
+  });
+});
+
+test('Nights says "Loading…" until the list is here, "Not ready yet" only after, and offers Try again when it cannot load', async () => {
+  const person = { ...base, journey: 'psalm-nights' };
+  let list = lateList();
+  let tree = await mount('nights', person);
+  try {
+    await press(tree, en['journey.psalmNights.name']);
+    assert.ok(strings(tree).includes(en['listen.loading']));
+    assert.ok(!strings(tree).includes(en['listen.notReady']), 'nothing is "not ready" while the list is on its way');
+    publishedTracks = [];
+    await list.arrive();
+    assert.ok(strings(tree).includes(en['listen.notReady']));
+    assert.ok(!strings(tree).includes(en['listen.loading']));
+  } finally { list.restore(); await act(async () => tree.unmount()); }
+
+  list = lateList(true);
+  tree = await mount('nights', person);
+  try {
+    await press(tree, en['journey.psalmNights.name']);
+    await list.arrive();
+    assert.ok(strings(tree).includes(en['listen.listFailed']));
+    assert.ok(!strings(tree).includes(en['listen.notReady']) && !strings(tree).includes(en['listen.loading']), 'a list that failed says neither');
+    list.restore();
+    await press(tree, en['listen.retry']);
+    await settle(); await settle();
+    assert.ok(!strings(tree).includes(en['listen.listFailed']));
+    assert.ok(strings(tree).includes(en['listen.notReady']), 'the second read arrived, with nothing published');
+  } finally { list.restore(); await act(async () => tree.unmount()); }
+});
+
+test('leaving the tab while the list is loading keeps the calm button away that night, and only that night', async () => {
+  const { useHushHold } = require('../src/screens/listen/HushScreen') as typeof import('../src/screens/listen/HushScreen');
+  const realClock = clock.now;
+  try {
+    for (const loading of [true, false]) {
+      setHour(3);
+      let held: boolean | undefined;
+      const Probe = () => { [held] = useHushHold(loading); return null; };
+      (globalThis as any).__pbsFocused = true;
+      let tree!: ReactTestRenderer;
+      await act(async () => { tree = create(<Probe />); });
+      assert.equal(held, false);
+      (globalThis as any).__pbsFocused = false;
+      await act(async () => { tree.update(<Probe />); });
+      (globalThis as any).__pbsFocused = true;
+      await act(async () => { tree.update(<Probe />); });
+      assert.equal(held, loading, `left while ${loading ? 'loading' : 'the list was there'}`);
+      const tonight = clock.now();
+      clock.now = () => new Date(tonight.getTime() + 24 * 60 * 60 * 1000);
+      await act(async () => { tree.update(<Probe />); });
+      assert.equal(held, false, 'the next night starts fresh');
+      await act(async () => tree.unmount());
+    }
+  } finally { (globalThis as any).__pbsFocused = undefined; clock.now = realClock; }
+});
+
 test('3 AM: Nights and Today are one calm button on night; 10 PM and 6 AM never show it', async () => {
   const person = { ...base, journey: 'psalm-nights' };
   const back = hushTrack();

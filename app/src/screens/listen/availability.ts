@@ -15,6 +15,13 @@ AsyncStorage.getItem(LIVE_KEY).then(text => { if (text && !readLive) setLiveTrac
 
 /** The published files (R2 manifest), read on focus; its rows also add every track published after this build. `enabled` false skips the request (Today outside the small hours). */
 export function usePublishedAudio(enabled = true) {
+  return useAudioList(enabled).published;
+}
+
+/** The same list with what a screen must say while it has none: still `loading`, or `failed` with a `retry`. */
+export function useAudioList(enabled = true) {
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const focused = useIsFocused();
   const [published, setPublished] = useState<ReadonlyMap<string, string> | null>(null);
 
@@ -44,9 +51,10 @@ export function usePublishedAudio(enabled = true) {
             AsyncStorage.setItem(LIVE_KEY, asManifestRows(setLiveTracks(live))).catch(() => {});
           }
           setPublished(rows);
+          setFailed(false);
         }
       } catch {
-        if (active) setPublished(null);
+        if (active) { setPublished(null); setFailed(true); }
       } finally {
         clearTimeout(timeout);
       }
@@ -58,7 +66,8 @@ export function usePublishedAudio(enabled = true) {
       clearTimeout(timeout);
       request.abort();
     };
-  }, [focused, enabled]);
+  }, [focused, enabled, attempt]);
 
-  return published;
+  const retry = () => { setFailed(false); setAttempt(n => n + 1); };
+  return { published, failed, loading: !!base && !published && !failed, retry };
 }

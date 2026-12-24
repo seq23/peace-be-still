@@ -69,7 +69,7 @@ const MOCKS = {
     const r = () => globalThis.__pbsRouter;
     exports.useRouter = () => r();
     exports.useLocalSearchParams = () => globalThis.__pbsParams || {};
-    exports.useIsFocused = () => true;
+    exports.useIsFocused = () => globalThis.__pbsFocused ?? true;
     exports.useGlobalSearchParams = () => globalThis.__pbsParams || {};
     exports.useSegments = () => globalThis.__pbsSegments || [];
     exports.Redirect = props => React.createElement('Redirect', props);

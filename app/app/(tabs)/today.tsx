@@ -1,7 +1,7 @@
 // Today keeps the date, week dots and the three daily cards in the shell's order.
 import { contentLanguage, isCjk } from '../../src/i18n';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { dayKey, journeyById } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
@@ -16,8 +16,8 @@ import { HomeLink } from '../../src/ui/home';
 import { offersReminder, ReminderOffer, useReminder } from '../../src/reminders';
 import { clock } from '../../src/clock';
 import { listenTracks, isPreviewSample } from '../../src/screens/listen/preview';
-import { usePublishedAudio } from '../../src/screens/listen/availability';
-import { BackToSleep, useSmallHours } from '../../src/screens/listen/HushScreen';
+import { useAudioList } from '../../src/screens/listen/availability';
+import { BackToSleep, useHushHold, useSmallHours } from '../../src/screens/listen/HushScreen';
 import { backToSleepTrack } from '../../src/screens/listen/hush';
 import type { Track } from '../../src/player/library';
 import { OwnNightEntry } from '../../src/ownNight/Entry';
@@ -45,8 +45,8 @@ export default function Today() {
   // 새벽기도: the small hours end at her dawn time when she picked one before 5:00 (src/clock.ts inSmallHours).
   const reminder = useReminder();
   const smallHours = useSmallHours(settings.journey === 'saebyeok' ? reminder.time : undefined);
-  const published = usePublishedAudio(smallHours && faith);
-  const [showAll, setShowAll] = useState(false);
+  const { published, loading } = useAudioList(smallHours && faith);
+  const [held, hold] = useHushHold(smallHours && faith && loading);
   const playable = (track: Track) => isPreviewSample(track) || published?.get(track.file) === track.sha256;
   const hush = smallHours ? backToSleepTrack(listenTracks(), contentLanguage(t.locale), settings.door, clock.now(), playable) : null;
 
@@ -63,10 +63,10 @@ export default function Today() {
     </Card>
   );
 
-  if (hush && !showAll) return <BackToSleep track={hush} showAll={() => setShowAll(true)} />;
+  if (hush && !held) return <BackToSleep track={hush} showAll={hold} />;
 
   return (
-    <Screen edges={['top']}>
+    <Screen onTouch={hold} edges={['top']}>
       <HomeLink />
       <JourneyRow />
       {canUse('streak') && <WeekStrip />}

@@ -132,6 +132,9 @@
   "listen.downloadFailed": "La descarga no terminó. Inténtalo de nuevo.",
   "listen.brighten": "Iluminar la pantalla",
   "listen.timerFade": "El volumen baja poco a poco antes de que se detenga el audio.",
+  "listen.loading": "Cargando…",
+  "listen.listFailed": "No se pudo cargar la lista de noches. Revisa tu conexión.",
+  "listen.retry": "Intentar de nuevo",
   "listen.notReady": "Aún no está disponible",
   "listen.nights": {
     "one": "%{count} noche",

@@ -132,6 +132,9 @@
   "listen.downloadFailed": "下載沒有完成。請重試。",
   "listen.brighten": "調亮螢幕",
   "listen.timerFade": "播放停止前，聲音會慢慢變小。",
+  "listen.loading": "載入中…",
+  "listen.listFailed": "無法載入夜間內容清單。請檢查網路連線。",
+  "listen.retry": "重試",
   "listen.notReady": "還沒準備好",
   "listen.nights": {
     "one": "%{count} 晚",
