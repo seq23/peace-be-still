@@ -15,6 +15,8 @@ import { useSettings, useT } from '../../src/settings';
 import { fonts } from '../../src/theme/tokens';
 import { Body, Card, NAME_SCALE, PillButton, Screen, TextLink, Title, styles, usePalette } from '../../src/ui';
 import { showsOwnNight } from '../../src/ownNight/Entry';
+import { boardOffered } from '../../src/board/open';
+import { boardCanRun } from '../../src/board/phone';
 
 const planOrder = ['yearly', 'monthly'] as const;
 const planCopy = {
@@ -130,6 +132,7 @@ export default function PaidScreen() {
         ))}
         {/* Write your own night: Mindset door, 18 and over, on a binary that has it (a teen is never sold what a teen never gets). */}
         {showsOwnNight(settings) && <Body size={15} muted={false}>{t('paid.ownNight')}</Body>}
+        {settings.door === 'mindset' && boardOffered(settings, boardCanRun()) && <Body size={15} muted={false}>{t('paid.board')}</Body>}
       </View>
       {paid ? <Body muted={false}>{t('paid.active')}</Body> : null}
       {!paid && offers ? (

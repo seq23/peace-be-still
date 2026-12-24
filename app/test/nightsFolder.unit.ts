@@ -28,10 +28,10 @@ Module._load = function (request: string, ...rest: unknown[]) {
   return load.call(this, request, ...rest);
 };
 
-const { emptyNightsFolder, WAYS_FILE, WISH_FILE } = require('../src/ownNight/folder') as typeof import('../src/ownNight/folder');
+const { BOARD_FOLDER, emptyNightsFolder, WAYS_FILE, WISH_FILE } = require('../src/ownNight/folder') as typeof import('../src/ownNight/folder');
 
-test('clearing saved nights deletes nights and recordings, never her wish or her counts', () => {
-  const kept = [WISH_FILE, `${WISH_FILE}.tmp`, WAYS_FILE, `${WAYS_FILE}.tmp`];
+test('clearing saved nights deletes nights and recordings, never her wish, her counts or her board', () => {
+  const kept = [WISH_FILE, `${WISH_FILE}.tmp`, WAYS_FILE, `${WAYS_FILE}.tmp`, BOARD_FOLDER];
   entries = ['nights.json', 'night-2026-12-23.m4a', 'own-take.caf', ...kept];
   emptyNightsFolder();
   assert.deepEqual(entries, kept);

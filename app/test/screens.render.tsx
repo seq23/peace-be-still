@@ -6303,3 +6303,150 @@ wishTest('A12: the wish note names a night she writes only where she can write o
     await act(async () => tree.unmount());
   }
 });
+
+// ---- My board (Mindset door): her own pictures, kept on the phone. -------------------------------------------------
+const { board, BOARD_KEY } = require('../src/board/phone') as typeof import('../src/board/phone');
+const { boardRelease } = require('../src/board/open') as typeof import('../src/board/open');
+const { emptyNightsFolder } = require('../src/ownNight/folder') as typeof import('../src/ownNight/folder');
+const BoardRoute = require('../app/board').default;
+const BOARD_DIR = 'file:///doc/own-nights/board';
+const boardPhone = () => ({ ...nativeOwnNight(), ExponentImagePicker: {}, ExpoImageManipulator: {} });
+type FakeGallery = { uris: string[]; fail?: boolean; asked: Array<Record<string, unknown>>; kept?: Array<{ size: object }> };
+const gallery = () => (globalThis as any).__pbsPicker as FakeGallery;
+const chosen = (count: number) => Array.from({ length: count }, (_, i) => `file:///cache/ImagePicker/${i + 1}.jpg`);
+const boardFiles = () => [...phoneFiles().keys()].filter(key => key.startsWith(`${BOARD_DIR}/`) && !key.endsWith('.json'));
+const listed = () => (JSON.parse(phoneFiles().get(`${BOARD_DIR}/board.json`) ?? '{"photos":[]}') as { photos: Array<{ file: string }> }).photos.map(photo => photo.file);
+const boardMount = (value: Settings = mindsetAdult) => mount('today', value, {}, BoardRoute);
+const boardPictures = (tree: ReactTestRenderer) => host(tree, 'ExpoImage').filter(n => n.props.testID === 'board-picture');
+const emptyPlaces = (tree: ReactTestRenderer) => host(tree, 'Pressable').filter(n => n.props.testID === 'board-slot');
+
+/** A board test: both holds off, an iPhone with the picker, an empty phone. */
+function boardTest(name: string, run: () => Promise<void>) {
+  wishTest(name, async () => {
+    boardRelease.boardWordsPublic = true;
+    Object.assign(globalThis, { __pbsPlatform: 'ios', __pbsNative: boardPhone(), __pbsPicker: { uris: [], asked: [] } });
+    local.delete(BOARD_KEY);
+    await freshWish();
+    await board.load();
+    try { await run(); } finally { boardRelease.boardWordsPublic = false; (globalThis as any).__pbsPicker = undefined; }
+  });
+}
+
+boardTest('board: held until its privacy words are public, on the faith door and in an older build, nobody is offered it', async () => {
+  const closed = async (label: string, value: Settings = mindsetAdult) => {
+    for (const name of ['more', 'today'] as const) {
+      const tree = await mount(name, value);
+      assert.doesNotMatch(strings(tree), /My board/, `${label}: ${name}`);
+      await act(async () => tree.unmount());
+    }
+    const route = await boardMount(value);
+    assert.equal(host(route, 'Redirect')[0]?.props.href, '/today', label);
+    await act(async () => route.unmount());
+  };
+  boardRelease.boardWordsPublic = false;
+  await closed('held');
+  boardRelease.boardWordsPublic = true;
+  await closed('faith door', { ...mindsetAdult, door: 'faith', journey: 'psalm-nights' });
+  (globalThis as any).__pbsNative = nativeOwnNight();
+  await closed('a build without the picker');
+  (globalThis as any).__pbsNative = boardPhone();
+  for (const name of ['more', 'today'] as const) {
+    const tree = await mount(name, mindsetAdult);
+    assert.match(strings(tree), /My board/, name);
+    await act(async () => tree.unmount());
+  }
+});
+
+boardTest('board: without a plan six pictures are kept, small and left out of backups, and the picked originals are dropped', async () => {
+  const tree = await boardMount();
+  assert.equal(emptyPlaces(tree).length, 6);
+  assert.deepEqual(gallery().asked, [], 'the phone is asked for pictures only when she taps');
+  // More than were asked for: a picker that ignores the limit never gets more than six kept.
+  gallery().uris = chosen(8);
+  await press(tree, en['board.add']);
+  await later(20);
+  assert.equal(gallery().asked[0].selectionLimit, 6);
+  assert.equal(gallery().asked[0].exif, false);
+  assert.equal(boardPictures(tree).length, 6);
+  assert.equal(emptyPlaces(tree).length, 0);
+  assert.equal(button(tree, en['board.add']), undefined);
+  assert.ok(strings(tree).includes(en['board.full'].replace('%{count}', '6')), strings(tree));
+  assert.match(strings(tree), /See the plans/);
+  assert.equal(boardFiles().length, 6);
+  assert.deepEqual(gallery().kept?.map(k => k.size), Array(6).fill({ maxWidth: 1400, maxHeight: 1400 }));
+  assert.ok(excludedFromBackup.includes('file:///doc/own-nights'));
+  assert.equal((globalThis as any).__pbsDirs.has('file:///cache/ImagePicker'), false);
+  assert.equal([...phoneFiles().keys()].some(key => key.startsWith('file:///cache/ImagePicker/')), false);
+  // Deleting her nights leaves the board where it is.
+  emptyNightsFolder();
+  assert.equal(boardFiles().length, 6);
+  await act(async () => tree.unmount());
+});
+
+boardTest('board: a plan keeps more than six', async () => {
+  const tree = await asPaid(() => boardMount());
+  gallery().uris = chosen(8);
+  await press(tree, en['board.add']);
+  await later(20);
+  assert.equal(gallery().asked[0].selectionLimit, 0);
+  assert.equal(boardPictures(tree).length, 8);
+  assert.doesNotMatch(strings(tree), /See the plans/);
+  await act(async () => tree.unmount());
+});
+
+boardTest('board: she moves a picture and removes it only after saying yes', async () => {
+  const tree = await boardMount();
+  gallery().uris = chosen(3);
+  await press(tree, en['board.add']);
+  await later(20);
+  const [first, second, third] = listed();
+  await press(tree, 'Picture 2 of 3');
+  await press(tree, en['board.earlier']);
+  await later(20);
+  assert.deepEqual(listed(), [second, first, third]);
+  await press(tree, en['board.remove']);
+  assert.equal(listed().length, 3, 'nothing goes before the yes');
+  await press(tree, en['board.removeYes']);
+  await later(20);
+  assert.deepEqual(listed(), [first, third]);
+  assert.deepEqual(boardFiles().sort(), [first, third].map(file => `${BOARD_DIR}/${file}`).sort());
+  await press(tree, en['board.removeAll']);
+  await press(tree, en['board.removeAllYes']);
+  await later(20);
+  assert.deepEqual(listed(), []);
+  assert.deepEqual(boardFiles(), []);
+  await act(async () => tree.unmount());
+});
+
+boardTest('board: what fails is said, and nothing is kept outside a folder left out of backups', async () => {
+  const tree = await boardMount();
+  gallery().fail = true;
+  await press(tree, en['board.add']);
+  await later(20);
+  assert.ok(strings(tree).includes(en['board.pickFailed']), strings(tree));
+  gallery().fail = false;
+  backupMarks = false;
+  gallery().uris = chosen(2);
+  await press(tree, en['board.add']);
+  await later(20);
+  assert.ok(strings(tree).includes(en['board.notSaved']), strings(tree));
+  assert.deepEqual(boardFiles(), []);
+  assert.equal(boardPictures(tree).length, 0);
+  backupMarks = true;
+  gallery().uris = ['file:///cache/ImagePicker/1.jpg', 'file:///cache/ImagePicker/broken.jpg'];
+  await press(tree, en['board.add']);
+  await later(20);
+  assert.equal(boardPictures(tree).length, 1);
+  assert.ok(strings(tree).includes(en['board.missed'].one.replace('%{count}', '1')), strings(tree));
+  await act(async () => tree.unmount());
+});
+
+boardTest('board: a list that cannot be read is said, and nothing is deleted', async () => {
+  phoneFiles().set(`${BOARD_DIR}/board.json`, 'not a list');
+  phoneFiles().set(`${BOARD_DIR}/p-kept.jpg`, 'her picture');
+  await board.load();
+  const tree = await boardMount();
+  assert.ok(strings(tree).includes(en['board.unreadable']), strings(tree));
+  assert.equal(phoneFiles().get(`${BOARD_DIR}/p-kept.jpg`), 'her picture');
+  await act(async () => tree.unmount());
+});

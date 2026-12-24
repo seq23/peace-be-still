@@ -6,7 +6,7 @@ import { LANGUAGES, i18n, languageOf, setLanguage, t } from '../src/i18n';
 import { TRANSLATION_CREDIT, TRANSLATION_OF, citation } from '../src/bible/core';
 import { faithContentIssues, migrateSettings } from '../src/model';
 import { regionHelp } from '../src/chat/regionHelp';
-import { MICROPHONE } from '../app.config';
+import { MICROPHONE, PHOTOS } from '../app.config';
 
 test('phone locales map to Spanish, Korean, Simplified or Traditional Chinese, everything else to English', () => {
   for (const tag of ['es', 'es-MX', 'es_419', 'ES-us']) assert.equal(languageOf(tag), 'es', tag);
@@ -156,6 +156,13 @@ test('the iPhone microphone question is written in every app language and each l
   for (const lang of ['es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
     const file = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'));
     assert.equal(file.ios.NSMicrophoneUsageDescription, MICROPHONE[lang], lang);
+  }
+});
+
+test('the iPhone photo words are written in every app language and each locale file says exactly that', () => {
+  for (const lang of ['es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
+    const file = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'));
+    assert.equal(file.ios.NSPhotoLibraryUsageDescription, PHOTOS[lang], lang);
   }
 });
 

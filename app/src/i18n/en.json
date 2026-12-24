@@ -1006,5 +1006,32 @@
   "widget.title": "Home screen widget",
   "widget.show": "Show my wish on the widget",
   "widget.seen": "Off, the widget shows only a quiet line. On, anyone who picks up your phone or sees its screen may be able to read your wish.",
-  "widget.how": "To add it, touch and hold your home screen and look for Peace Be Still under widgets. To remove it, touch and hold the widget."
+  "widget.how": "To add it, touch and hold your home screen and look for Peace Be Still under widgets. To remove it, touch and hold the widget.",
+  "paid.board": "More than six pictures on your board.",
+  "board.title": "My board",
+  "board.empty": "Add pictures of what you wish for, and look at them often.",
+  "board.add": "Add pictures",
+  "board.adding": "Adding your pictures",
+  "board.picture": "Picture %{n} of %{total}",
+  "board.earlier": "Move earlier",
+  "board.later": "Move later",
+  "board.remove": "Remove from board",
+  "board.removeAsk": "Remove this picture from your board? Your photo library keeps the original.",
+  "board.removeYes": "Yes, remove it",
+  "board.removeNo": "Keep it",
+  "board.removeAll": "Remove all pictures",
+  "board.removeAllAsk": "Remove every picture from your board? Your photo library keeps the originals.",
+  "board.removeAllYes": "Yes, remove them all",
+  "board.removeAllNo": "Keep my board",
+  "board.full": "Without a plan, a board holds %{count} pictures. A plan adds more.",
+  "board.plans": "See the plans",
+  "board.pickFailed": "Your pictures couldn't be opened. Nothing was changed.",
+  "board.missed": {
+    "one": "One picture could not be added.",
+    "other": "%{count} pictures could not be added."
+  },
+  "board.notSaved": "That did not save. Try again.",
+  "board.unreadable": "We couldn't read your board just now. Nothing was deleted.",
+  "board.private": "Kept on this phone and never uploaded. Your pictures stay through app updates. They are left out of phone backups, so deleting the app or moving to a new phone can lose them. Your photo library keeps the originals.",
+  "board.practice": "This is a practice, not a promise."
 }

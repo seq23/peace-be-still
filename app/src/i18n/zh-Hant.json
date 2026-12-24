@@ -1006,5 +1006,32 @@
   "widget.title": "主畫面小工具",
   "widget.show": "在小工具上顯示我的心願",
   "widget.seen": "關閉時，小工具只顯示一句安靜的話。開啟後，拿起你手機或看到畫面的人可能讀到你的心願。",
-  "widget.how": "要加入，請長按主畫面，在小工具中找到 Peace Be Still。要移除，請長按該小工具。"
+  "widget.how": "要加入，請長按主畫面，在小工具中找到 Peace Be Still。要移除，請長按該小工具。",
+  "paid.board": "畫板上可放六張以上的圖片。",
+  "board.title": "我的畫板",
+  "board.empty": "新增你所期望事物的圖片，常常看一看。",
+  "board.add": "新增圖片",
+  "board.adding": "正在新增圖片",
+  "board.picture": "第 %{n} 張，共 %{total} 張",
+  "board.earlier": "前移",
+  "board.later": "後移",
+  "board.remove": "從畫板移除",
+  "board.removeAsk": "要從畫板移除這張圖片嗎？原圖仍保留在你的相簿中。",
+  "board.removeYes": "是的，移除",
+  "board.removeNo": "保留",
+  "board.removeAll": "移除全部圖片",
+  "board.removeAllAsk": "要移除畫板上的所有圖片嗎？原圖仍保留在你的相簿中。",
+  "board.removeAllYes": "是的，全部移除",
+  "board.removeAllNo": "保留我的畫板",
+  "board.full": "未訂閱方案時，畫板可放 %{count} 張圖片。訂閱方案可新增更多。",
+  "board.plans": "檢視方案",
+  "board.pickFailed": "無法開啟你的圖片。沒有任何更改。",
+  "board.missed": {
+    "one": "有 1 張圖片未能新增。",
+    "other": "有 %{count} 張圖片未能新增。"
+  },
+  "board.notSaved": "未能儲存。請再試一次。",
+  "board.unreadable": "暫時無法讀取你的畫板。沒有刪除任何內容。",
+  "board.private": "圖片儲存在這部手機上，絕不上傳。更新應用後圖片仍在。它們不包含在手機備份中，因此刪除應用或換新手機後可能會丟失。原圖仍保留在你的相簿中。",
+  "board.practice": "這是一種練習，並不是承諾。"
 }

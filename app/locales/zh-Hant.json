@@ -1,5 +1,6 @@
 {
   "ios": {
-    "NSMicrophoneUsageDescription": "Peace Be Still 只在你為「寫下你自己的夜晚」錄下你的片刻時使用麥克風。錄音留在這支手機上，永遠不會上傳。"
+    "NSMicrophoneUsageDescription": "Peace Be Still 只在你為「寫下你自己的夜晚」錄下你的片刻時使用麥克風。錄音留在這支手機上，永遠不會上傳。",
+    "NSPhotoLibraryUsageDescription": "Peace Be Still 只會把你選擇的圖片複製到畫板上。圖片保存在這支手機上，永遠不會上傳。"
   }
 }
