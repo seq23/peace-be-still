@@ -1,0 +1,59 @@
+// The pages that name other apps (site/content/blitz-apps.mjs) must each read as their own page:
+// search engines drop near-copies (24 Dec 2026). Reads the built HTML, as a person gets it.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { APPS } from "../content/blitz-apps.mjs";
+import { facts } from "../content/parts.mjs";
+
+const html = (path) => readFileSync(new URL(`../public${path}index.html`, import.meta.url), "utf8");
+const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+// Sentences and table cells of the page body, in reading order. Very short cells ("No trial") are skipped.
+const sentences = (path) =>
+  (html(path).match(/<main[\s\S]*?<\/main>/) || [""])[0]
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<\/(p|li|h1|h2|h3|td|th|summary|div|a|dd|dt)>/g, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .split(/\n|(?<=[.?!])\s+/)
+    .map((s) => s.replace(/\s+/g, " ").trim())
+    .filter((s) => s.length > 12);
+
+const paths = APPS.map((p) => p.path);
+
+test("no two rival pages share a block of more than two sentences", () => {
+  assert.ok(paths.length >= 12, `only ${paths.length} rival pages listed`);
+  const all = paths.map((p) => [p, sentences(p)]);
+  const shared = [];
+  for (const [p, a] of all) assert.ok(a.length > 30, `${p}: only ${a.length} sentences read`);
+  for (let i = 0; i < all.length; i++) {
+    const runs = new Set();
+    const a = all[i][1];
+    for (let x = 0; x + 2 < a.length; x++) runs.add(a.slice(x, x + 3).join(" | "));
+    for (let j = i + 1; j < all.length; j++) {
+      const b = all[j][1];
+      for (let y = 0; y + 2 < b.length; y++) {
+        const run = b.slice(y, y + 3).join(" | ");
+        if (runs.has(run)) shared.push(`${all[i][0]} and ${all[j][0]}: ${run}`);
+      }
+    }
+  }
+  assert.deepEqual(shared, []);
+});
+
+test("every rival page's sales box and our table row show the price the app charges", () => {
+  const { monthly, yearly } = facts();
+  let rows = 0;
+  for (const path of paths) {
+    const h = html(path);
+    const box = h.match(/<aside class="pick"[\s\S]*?<\/aside>/);
+    assert.ok(box, `${path}: no sales box`);
+    assert.ok(text(box[0]).includes(yearly), `${path}: sales box has no ${yearly}`);
+    for (const [row] of h.matchAll(/<tr><td>Peace Be Still<\/td>[\s\S]*?<\/tr>/g)) {
+      // the arithmetic table on the Hallow cost page is a year's total, not the price list
+      if (!row.includes("No trial")) continue;
+      rows++;
+      assert.ok(text(row).includes(`${monthly} a month or ${yearly} a year`), `${path}: ${text(row)}`);
+    }
+  }
+  assert.ok(rows >= 3, `only ${rows} of our rows read`);
+});

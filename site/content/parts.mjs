@@ -104,6 +104,14 @@ export function facts() {
   const products = JSON.parse(readFileSync(new URL("../../app/src/config/products.json", import.meta.url), "utf8")).products;
   return { free: num("FREE_CHAT_MESSAGES"), paid: num("PAID_CHAT_MESSAGES"), monthly: `$${products.monthly.usPrice}`, yearly: `$${products.yearly.usPrice}` };
 }
+// The price beside the first store buttons (24 Dec 2026): on the home pages and the four search pages whose
+// buttons were only at the foot, she reads what it costs before she taps.
+export function priceLine(lang) {
+  const { monthly, yearly } = facts();
+  return lang === "es"
+    ? `<p class="muted store-price">Gratis para empezar. El plan de pago cuesta ${monthly} al mes o ${yearly} al año en EE. UU., sin prueba.</p>`
+    : `<p class="muted store-price">Free to start. A paid plan is ${monthly} a month or ${yearly} a year in the US, with no trial.</p>`;
+}
 // kind "bible": the God's Word claim ("unlimited Bible chat"); kind "any": the same claim with no faith
 // words (the app's Mindset headline), for Mindset pages and the two-door home pages.
 export function privacyClaim(lang, kind = "bible") {

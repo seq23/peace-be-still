@@ -4,7 +4,7 @@
 // and below it. Every count and price comes from facts() (the app's settings); the privacy lead and the
 // store CTA are filled by apply-cta.mjs between their markers. site/test/mindset.test.mjs checks the doors.
 import { readFileSync } from "node:fs";
-import { BASE, facts, fillStores, footerHtml, headerHtml, orgSameAs, privacyClaim, storeConfig } from "./parts.mjs";
+import { BASE, facts, fillStores, footerHtml, headerHtml, orgSameAs, priceLine, privacyClaim, storeConfig } from "./parts.mjs";
 import { SPEC as COUNTRIES } from "./countries.mjs";
 import { Q, cite } from "./scripture.mjs";
 
@@ -220,6 +220,7 @@ ${headerHtml(lang, null)}
       <!-- claim:start --><!-- claim:end -->
       <p class="lead" id="what">${t.lead}</p>
       <!-- hero-cta:start --><!-- hero-cta:end -->
+      ${priceLine(lang)}
     </div>
   </div>
   <section class="wrap" aria-labelledby="doors-h">

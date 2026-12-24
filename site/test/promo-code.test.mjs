@@ -194,7 +194,7 @@ test("the searched titles answer in the title itself", () => {
 test("the four rival price pages were re-read on 23 Dec and no longer state a price the listing dropped", () => {
   for (const rel of ["hallow-app-cost", "is-creed-bible-app-free", "is-the-haven-bible-app-free"]) {
     const h = html(`questions/${rel}/`);
-    assert.match(plain(h), /Updated 23 Dec 2026/, `${rel}: byline`);
+    assert.match(plain(h), /Updated 2[34] Dec 2026/, `${rel}: byline`); // re-read 23 Dec; Creed and Haven again 24 Dec
     assert.doesNotMatch(h, /[Cc]hecked 18 Nov 2026/, `${rel}: a November check date is left`);
   }
   assert.doesNotMatch(html("questions/hallow-app-cost/"), /10\.99/, "Hallow's listing no longer shows $10.99");

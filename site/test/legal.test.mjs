@@ -116,7 +116,9 @@ const monthNumbers = (t) => MONTHS.reduce((s, m, i) => s.replace(new RegExp(`\\b
 const uniq = (list) => [...new Set(list)].sort();
 
 const appWords = (file) => JSON.parse(readFileSync(new URL(`../../app/src/i18n/${file}.json`, import.meta.url), "utf8"));
-const WISH = { ko: appWords("ko")["wish.today.label"], zh: appWords("zh-Hans")["wish.today.label"] };
+// Screen names, as the app shows them in each language, keyed by the first capitalised word of the English name.
+const screenNames = (app) => ({ My: appWords(app)["wish.today.label"], Rewrite: appWords(app)["quiet.rewrite.name"] });
+const SCREENS = { ko: screenNames("ko"), zh: screenNames("zh-Hans") };
 
 test("Korean and Chinese privacy: English controls, same clauses, numbers, emails, links and brands", () => {
   const en = parseLegal(readLegal(privacy.en.file)), es = parseLegal(readLegal(privacy.es.file));
@@ -132,8 +134,8 @@ test("Korean and Chinese privacy: English controls, same clauses, numbers, email
       assert.deepEqual(links(b[i].text), links(c.text), `${file} ${c.where}: links differ`);
       // A brand is a name Spanish keeps as written too (Cloudflare, RevenueCat, Apple...).
       for (const n of names(c.text).filter((w) => !SPANISH[w] && s[i].text.includes(w))) {
-        // "My wish" is a screen name, so it is written as the app shows it in that language, not left in English.
-        if (n === "My") { assert.ok(b[i].text.includes(WISH[lang]), `${file} ${c.where}: the app's own name for My wish is missing`); continue; }
+        // A screen name ("My wish", "Rewrite today") is written as the app shows it in that language, not left in English.
+        if (n in SCREENS[lang]) { assert.ok(SCREENS[lang][n] && b[i].text.includes(SCREENS[lang][n]), `${file} ${c.where}: the app's own name for the "${n}" screen is missing`); continue; }
         brands++;
         assert.ok(b[i].text.includes(n), `${file} ${c.where}: "${n}" is missing`);
       }

@@ -7,7 +7,6 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
 import { ENGINE_GROUPS, ENGINE_NOTES, GENERAL_GROUPS, LIST_CHANGED } from "../content/question-groups.mjs";
-import { DRAFTS } from "../content/bible-chat.mjs";
 import { storeCtaHtml, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSameAs, storeConfig, storeWords, INDEX_WORDS, STORE_STATES, snippetFindings, signupHtml, sourceOf } from "../content/parts.mjs";
 import { applyCta } from "./apply-cta.mjs";
 import { legalPages } from "../content/legal.mjs";
@@ -269,17 +268,6 @@ if (PAGES.length === 0) { console.error("NAMED STOP [NO_SEED_PAGES] content/ques
 }
 // Every {{stores.*}} token (the launch state, from store.json) is filled here, per page language.
 for (const p of PAGES) write(p.path, fillStores(render(p), p.lang));
-// Drafts (bible-chat.mjs ES_CANCEL_DRAFT) are built outside public/: no address, no sitemap, no link, until
-// a native reader passes them and the page moves to PAGES.
-for (const p of DRAFTS) {
-  const door = p.door, store = storeConfig();
-  const html = fillStores(render(p), p.lang).replace(/<!-- signup:start (\w+) --><!-- signup:end -->/g, (_, kind) => signupHtml(kind, p.lang, store, sourceOf(p.path), p.path, door));
-  const file = new URL(`../drafts${p.path}index.html`, import.meta.url).pathname;
-  if (process.env.PBS_SITE_OUT) continue; // a test's copy of the build: the drafts stay as committed
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, html);
-}
-write("/questions/", fillStores(renderIndex("en", [...PAGES.filter((p) => p.lang === "en" && p.listed !== false), ...enginePages("en")]), "en"));
 write("/es/preguntas/", fillStores(renderIndex("es", [...PAGES.filter((p) => p.lang === "es" && p.listed !== false), ...enginePages("es")]), "es"));
 // The two home pages (two equal doors), from site/content/home.mjs.
 writeFileSync(join(pub, "index.html"), homeHtml("en"));
