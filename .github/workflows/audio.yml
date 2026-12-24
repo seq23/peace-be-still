@@ -1,10 +1,10 @@
 name: Audio
 on:
   pull_request:
-    paths: ["audio/**", "!audio/manifest.jsonl", ".github/workflows/audio.yml"]
+    paths: ["audio/**", "!audio/manifest.jsonl", "content/stories/hush-harbor/**", ".github/workflows/audio.yml"]
   push:
     branches: [main]
-    paths: ["audio/**", "!audio/manifest.jsonl", ".github/workflows/audio.yml"]
+    paths: ["audio/**", "!audio/manifest.jsonl", "content/stories/hush-harbor/**", ".github/workflows/audio.yml"]
 permissions:
   contents: read
 jobs:
