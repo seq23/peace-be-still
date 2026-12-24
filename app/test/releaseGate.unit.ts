@@ -589,6 +589,9 @@ test('screenshots: both iPhone sizes in every store language, exact pixels, no a
     : merged.some(p => l.id.startsWith(`${p}-`)) && /^AI · .+\n(?!\s*$).{40,}/mu.test(l.text);
   // The paywall is never a default-page shot, and every chat shot is a real AI answer, marked AI.
   assert.ok(record.log.filter(l => !pages.some(p => l.id.startsWith(`${p.slug}-`))).every(l => !/\/paid/.test(l.url ?? '')), 'a price screen is in the default set');
+  // Young Faith (13 to 17) sells nothing: none of its App Store or Play pictures is taken on the paywall.
+  const teens = [...record.log, ...(playShots.log as { id: string; url?: string }[])].filter(l => l.id.startsWith('young-faith-'));
+  assert.ok(teens.length && teens.every(l => !/\/paid/.test(l.url ?? '')), 'a price screen is on a Young Faith page');
   for (const l of record.log.filter(x => /-(?:chat|ask)$/.test(x.id))) assert.ok(isAnswer(l), `${l.id}: the chat shot is not a real AI answer`);
   const titles = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
   // A custom page's entries start with its slug; every other entry is a default-page shot.
