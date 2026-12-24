@@ -150,7 +150,7 @@ export function comparePages(f = pageFacts()) {
 <p class="muted">Bible Chat, CrossTalk and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.</p>`],
       ["Who may read or sell what I type?", `<p>With Peace Be Still, nobody buys it: we do not sell or share personal information, there are no ads, and the app does not track you across other companies' apps or websites.</p>
 <p>Bible Chat's privacy policy says: ${said("sell")} It also says ${said("optout")}. Among the service providers it names: ${said("partners")}.</p>
-<p>The plain difference: on a paid plan, your private chats in Peace Be Still are never used to train AI. Free chat on Peace Be Still goes to free AI providers, which may keep what you type, and the app asks your permission before the first one. You can make chat private instead.</p>`],
+<p>The plain difference: a paid plan in Peace Be Still gives up to ${f.paid} messages a day that the AI service does not use to improve its AI. Free chat on Peace Be Still goes to free AI providers, which may keep what you type, and the app asks your permission before the first one. You can see paid plans instead.</p>`],
       ["Which costs less, and what is free?", `<ul>
 <li><strong>Peace Be Still:</strong> ${plans} in the US. No trial, no weekly plan. The free version keeps the whole King James Bible, chapters read aloud, today's story, ${freeChat}, the first sleep night and then one a week.</li>
 <li><strong>Bible Chat:</strong> ${said("trial")} ${said("weekly")}</li>
@@ -363,7 +363,7 @@ ${[...new Map(rivals.flatMap((r) => r.rows.map((x) => [x.id, x]))).values()].map
       ["What the Mindset door holds", `<ul>\n${FEAT.en.words}\n${FEAT.en.nights}\n${FEAT.en.chat}\n${FEAT.en.journal}\n</ul>`],
       ["What is free in Peace Be Still, and what a plan adds", `<ul>
 <li><strong>Free, for good:</strong> ${free}. No ads.</li>
-<li><strong>A plan (${plans}):</strong> private chat that remembers what you share, an Imagination Night every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
+<li><strong>A plan (${plans}):</strong> chat that remembers what you share, an Imagination Night every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
 </ul>`],
       ["How were these apps picked?", `<p>They are the manifesting, affirmation and law of attraction apps with the most App Store ratings among the top results for “manifestation”, “manifesting app”, “affirmations”, “law of attraction” and “manifest” (US App Store, read 29 Nov 2026).</p>`],
     ],

@@ -18,7 +18,7 @@ La Biblia Reina-Valera 1909 completa, gratis para leer, y la mayoría de los cap
 
 Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana, un diario y versículos guardados.
 
-Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Privado en los primeros 50 mensajes de cada día; después, el chat sigue, pero ya no es privado. Los chats privados nunca se usan para entrenar IA.
+Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
 
 Las Escrituras se citan palabra por palabra de la Reina-Valera 1909. Las respuestas del chat las escribe una IA y van marcadas como IA; lo que escribes en el chat gratis va a proveedores gratuitos de IA que pueden aprender de ello. No hay anuncios, y la app nunca te pide tu nombre.
 
@@ -37,7 +37,7 @@ La Biblia Reina-Valera 1909 completa, gratis para leer, y la mayoría de los cap
 
 Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana, un diario y versículos guardados.
 
-Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Privado en los primeros 50 mensajes de cada día; después, el chat sigue, pero ya no es privado. Los chats privados nunca se usan para entrenar IA.
+Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
 
 Las Escrituras se citan palabra por palabra de la Reina-Valera 1909. Las respuestas del chat las escribe una IA y van marcadas como IA; lo que escribes en el chat gratis va a proveedores gratuitos de IA que pueden aprender de ello. No hay anuncios, y la app nunca te pide tu nombre.
 

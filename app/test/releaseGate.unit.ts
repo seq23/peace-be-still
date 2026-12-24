@@ -125,11 +125,11 @@ const listings = { 'en-US': read('store/listing-en.md'), 'es-MX': read('store/li
 // What the app's own screens say about the free and paid chat counts and the AI providers, per store language
 // (the price screen's paid.fairUse and the free chat's count, app/src/i18n), so a listing says what the app says.
 const LISTING_WORDS: Record<string, { free: RegExp; paid: RegExp; ai: RegExp }> = {
-  en: { free: new RegExp(`up to ${FREE_CHAT_MESSAGES} messages\\b`), paid: new RegExp(`Private for your first ${PAID_CHAT_MESSAGES} messages each day`), ai: /\bAI\b[^\n]*\bproviders\b/ },
-  es: { free: new RegExp(`de hasta ${FREE_CHAT_MESSAGES} mensajes\\b`), paid: new RegExp(`Privado en los primeros ${PAID_CHAT_MESSAGES} mensajes de cada día`), ai: /\bIA\b[^\n]*\bproveedores\b/ },
-  ko: { free: new RegExp(`메시지 ${FREE_CHAT_MESSAGES}개까지`), paid: new RegExp(`매일 처음 ${PAID_CHAT_MESSAGES}개의 메시지는 비공개예요`), ai: /AI[^\n]*무료 AI 서비스/ },
-  'zh-Hans': { free: new RegExp(`最多 ${FREE_CHAT_MESSAGES} 条消息`), paid: new RegExp(`每天前 ${PAID_CHAT_MESSAGES} 条消息是私密的`), ai: /AI[^\n]*免费 AI 服务/ },
-  'zh-Hant': { free: new RegExp(`最多 ${FREE_CHAT_MESSAGES} 條訊息`), paid: new RegExp(`每天前 ${PAID_CHAT_MESSAGES} 條訊息是私密的`), ai: /AI[^\n]*免費 AI 服務/ },
+  en: { free: new RegExp(`up to ${FREE_CHAT_MESSAGES} messages\\b`), paid: new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI`), ai: /\bAI\b[^\n]*\bproviders\b/ },
+  es: { free: new RegExp(`de hasta ${FREE_CHAT_MESSAGES} mensajes\\b`), paid: new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA`), ai: /\bIA\b[^\n]*\bproveedores\b/ },
+  ko: { free: new RegExp(`메시지 ${FREE_CHAT_MESSAGES}개까지`), paid: new RegExp(`하루 최대 ${PAID_CHAT_MESSAGES}개의 메시지는 AI 서비스가 AI 개선에 쓰지 않아요`), ai: /AI[^\n]*무료 AI 서비스/ },
+  'zh-Hans': { free: new RegExp(`最多 ${FREE_CHAT_MESSAGES} 条消息`), paid: new RegExp(`每天最多 ${PAID_CHAT_MESSAGES} 条消息，AI 服务不会用来改进它的 AI`), ai: /AI[^\n]*免费 AI 服务/ },
+  'zh-Hant': { free: new RegExp(`最多 ${FREE_CHAT_MESSAGES} 條訊息`), paid: new RegExp(`每天最多 ${PAID_CHAT_MESSAGES} 條訊息，AI 服務不會用來改進它的 AI`), ai: /AI[^\n]*免費 AI 服務/ },
 };
 const wordsFor = (locale: string) => LISTING_WORDS[locale.startsWith('es') ? 'es' : locale.startsWith('en') ? 'en' : locale.startsWith('ko') ? 'ko' : /^zh-(?:Hant|TW)/.test(locale) ? 'zh-Hant' : 'zh-Hans'];
 // Google Play's default listing is checked like the App Store's neutral lines; its custom listings (store/google-play/custom) below.
@@ -152,8 +152,8 @@ const playCustomOf = (slug: string, text: string): PlayCustom => ({
 });
 const playCustom: PlayCustom[] = readdirSync(join(ROOT, PLAY_CUSTOM_DIR)).filter(f => f.endsWith('.md') && f !== 'README.md')
   .map(f => playCustomOf(f.replace(/\.md$/, ''), read(`${PLAY_CUSTOM_DIR}/${f}`)));
-// Words only Apple's store has: Android buys through Google Play, has no Ask to Buy and no private first chat.
-const APPLE_ONLY = /\bApple\b|App Store|iPhone|\biOS\b|Ask to Buy|Restore Purchases|Restaurar compras|first chat is private|primer chat es privado|tap your name|toca tu nombre/i;
+// Words only Apple's store has: Android buys through Google Play, has no Ask to Buy and no first chat on the paid AI service.
+const APPLE_ONLY = /\bApple\b|App Store|iPhone|\biOS\b|Ask to Buy|Restore Purchases|Restaurar compras|first chat is not used to improve|primer chat no se usa para mejorar|tap your name|toca tu nombre/i;
 // Play's title rules (doc 9898842): no emoji, no price or promotion, no ranking words, no repeated special characters.
 const PLAY_TITLE_BAD = /\p{Extended_Pictographic}|\bfree\b|\bgratis\b|\bsale\b|\boferta\b|\bbest\b|\bmejor\b|\btop\b|#1|\bno\.? ?1\b|[!?.*·:|-]{2,}/iu;
 const PLAY_LOCALES = ['en-US', 'es-US', 'ko-KR', 'zh-CN', 'zh-TW'];
@@ -183,7 +183,7 @@ function playCustomIssues(l: PlayCustom): string[] {
     if (/\$\s?\d/.test(all)) out.push(`${at}: a price (Google Play shows it per country)`);
     if (!/Google Play/.test(s.full)) out.push(`${at}: no Google Play billing line`);
     if (!(es ? /https:\/\/peacebestillapp\.com\/es\/privacidad/ : /https:\/\/peacebestillapp\.com\/privacy/).test(s.full)) out.push(`${at}: privacy link`);
-    // Paid chat is sold as unlimited with the private count as its small print; a teen page never sells it
+    // Paid chat is sold as unlimited with its daily count as the small print; a teen page never sells it
     // (teen chat gets no paid capacity, her ruling 23 Nov 2026).
     if (/unlimited|ilimitado|무제한|无限|無限/i.test(all) && !wordsFor(tongue).paid.test(s.full)) out.push(`${at}: unlimited chat without its private count`);
     out.push(...communityIssues(l.slug, at, tongue, [s.title, s.short], s.full));
@@ -364,8 +364,8 @@ test('each Google Play listing fits Play\'s limits and promises nothing the Andr
     assert.ok(f.title.startsWith('Peace Be Still') && [...f.title].length <= 30, `${locale}: title "${f.title}" (${[...f.title].length}/30)`);
     assert.ok([...f.short].length > 20 && [...f.short].length <= 80, `${locale}: short description ${[...f.short].length}/80`);
     assert.ok([...f.full].length > 500 && [...f.full].length <= 4000, `${locale}: full description ${[...f.full].length}/4000`);
-    // Android buys through Google Play and has no private first chat (that needs Apple's DeviceCheck).
-    assert.doesNotMatch(Object.values(f).join('\n'), /\bApple\b|App Store|iPhone|first chat is private|primer chat es privado|tap your name|toca tu nombre/, locale);
+    // Android buys through Google Play and has no first chat on the paid AI service (that needs Apple's DeviceCheck).
+    assert.doesNotMatch(Object.values(f).join('\n'), /\bApple\b|App Store|iPhone|first chat is not used to improve|primer chat no se usa para mejorar|tap your name|toca tu nombre/, locale);
     assert.match(f.full, /Google Play/, locale);
     assert.match(f.full, es ? /https:\/\/peacebestillapp\.com\/es\/privacidad/ : /https:\/\/peacebestillapp\.com\/privacy/, locale);
     assert.doesNotMatch(f.full, /\$\s?\d/, `${locale}: prices are Google Play's to show per country`);
@@ -400,7 +400,7 @@ test('every free chat count in a store, review or legal file, in every language,
   assert.equal(teenChatGaps('每天一次聊天，最多 5 條訊息。可以儲存經文', counts).length, 1, 'old Traditional copy');
   assert.equal(teenChatGaps('最多 5 條訊息（13 至 17 岁每天可以得到一次回答）。', counts).length, 1, 'Simplified teen line on a Traditional count');
   assert.deepEqual(teenChatGaps('메시지 5개까지 성경 대화(13~17세는 하루 한 번 답을 받아요). 最多 5 条消息（13 至 17 岁每天可以得到一次回答）。最多 5 條訊息（13 至 17 歲每天可以得到一次回答）。', counts), []);
-  assert.equal(teenChatGaps('每天前 50 条消息是私密的。매일 처음 50개의 메시지는 비공개예요.', counts).length, 0, 'the paid count is not the free one');
+  assert.equal(teenChatGaps('每天最多 50 条消息，AI 服务不会用来改进它的 AI。하루 최대 50개의 메시지는 AI 서비스가 AI 개선에 쓰지 않아요.', counts).length, 0, 'the paid count is not the free one');
   // Every Markdown file under store/ and legal/, so a new listing or page is read without being named here.
   const walk = (dir: string): string[] => readdirSync(join(ROOT, dir)).flatMap(f => statSync(join(ROOT, dir, f)).isDirectory() ? walk(`${dir}/${f}`) : f.endsWith('.md') ? [`${dir}/${f}`] : []);
   const files = [...walk('store'), ...walk('legal')];
@@ -627,7 +627,7 @@ test('Google Play custom listings: one per App Store custom page, true on Androi
   assert.ok(bent({ full: `${good.sections[0].full}\nUpgrades can go through Ask to Buy.` }).length, 'Ask to Buy');
   assert.ok(bent({ short: 'Restore Purchases from your Apple Account any time.' }).length, 'Apple words');
   assert.ok(bent({ title: 'Grief Verses Free' }).length, 'Free in the title');
-  assert.ok(bent({ full: good.sections[0].full.replace(/Private for your first \d+ messages each day/, 'Private') }).length, 'unlimited without its count');
+  assert.ok(bent({ full: good.sections[0].full.replace(/Up to \d+ messages a day that the AI service does not use to improve its AI/, 'Private') }).length, 'unlimited without its count');
   assert.ok(bent({ full: `${good.sections[0].full}\nRecord it in your own voice.` }).length, 'a recording');
   assert.ok(playCustomIssues({ ...good, param: 'Grief Page' }).length, 'bad URL parameter');
   assert.ok(bent({ full: `${good.sections[0].full}\nUnlimited Bible chat.` }, { ...good, slug: 'young-faith', param: 'young-faith', url: good.url.replace('grief', 'young-faith') }).length, 'teen sold chat');

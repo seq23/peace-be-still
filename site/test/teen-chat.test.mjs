@@ -18,7 +18,7 @@ test("the check catches a bare count in either language and passes one with its 
   assert.equal(teenChatGaps("<td>Un chat al día, hasta 5 mensajes</td><td>Otra cosa</td>", counts).length, 1);
   assert.equal(teenChatGaps("hasta 5 mensajes (ages 13 to 17: one AI answer a day)", counts).length, 1, "English teen line on a Spanish count");
   assert.equal(teenChatGaps("up to 5 messages (<b>ages 13 to 17: one AI answer a day</b>)", counts).length, 0, "HTML read as words");
-  assert.equal(teenChatGaps("Private for your first 50 messages each day", counts).length, 0, "the paid count is not the free one");
+  assert.equal(teenChatGaps("Up to 50 messages a day that the AI service does not use to improve its AI", counts).length, 0, "the paid count is not the free one");
   assert.equal(teenChatGaps("하루 한 번의 채팅(메시지 5개까지), 첫날 밤", counts).length, 1, "a Korean count");
   assert.equal(teenChatGaps("每天一次聊天（最多 5 条消息）、第一晚", counts).length, 1, "a Chinese count");
 });

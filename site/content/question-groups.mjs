@@ -40,7 +40,7 @@ export const ENGINE_NOTES = {
   "bible-chat-app-customer-service": "Where to get help.",
   "bible-chat-app-download": "What to look for in a Bible chat app.",
   "bible-asmr-app": "Whispered scripture at bedtime.",
-  "is-this-conversation-private": "Free chat is not private. Paid chat is, with a daily limit.",
+  "is-this-conversation-private": "Free chat may use what you type. What a paid plan changes, and its daily limit.",
   "bible-stories-for-adults-for-sleep": "Bible stories to hear at night.",
   "bible-sleep-stories-no-ads": "Bible sleep stories without ads.",
   "daily-devotional-for-black-woman": "A verse and a prayer for the day.",

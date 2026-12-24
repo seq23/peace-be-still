@@ -94,6 +94,9 @@ const sessionHistory = { get: (key: string) => local.get(key) };
     else if (key === 'peace-be-still-settings') saved = value;
     else local.set(key, value);
   },
+  removeItem: async (key: string) => {
+    local.delete(key);
+  },
 };
 type Call = [string, unknown?];
 let calls: Call[] = [];
@@ -2059,8 +2062,8 @@ test('the rendered paid lane discloses benefits, actual store prices, renewal te
       assert.ok(renewal.length > 0);
       for (const n of renewal) assert.ok([n.props.style].flat(9).filter(Boolean).every((x: any) => x.fontSize === undefined || x.fontSize <= 12));
       for (const meaning of es
-        ? [/memoria/, /cada noche/, /historias anteriores/, /sin conexión/, /sin período de prueba/i, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Chat bíblico ilimitado \\| Privado en los primeros ${PAID_CHAT_MESSAGES} mensajes de cada día; después, el chat sigue, pero ya no es privado\\. \\| Los chats privados nunca`), /servicios de IA gratis, que pueden usarlo para entrenar/, /24 horas/]
-        : [/remembers/, /every night/, /past story/, /offline/, /no trial/i, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Unlimited Bible chat \\| Private for your first ${PAID_CHAT_MESSAGES} messages each day; after that, chat keeps going, just not private\\. \\| Your private chats are never`), /free AI services first, and they may use it for training/, /24 hours/]) {
+        ? [/memoria/, /cada noche/, /historias anteriores/, /sin conexión/, /sin período de prueba/i, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes\\.`), /Lo que escribes en los mensajes que responde el servicio de IA de pago/, /servicios de IA gratis, que pueden usarlo para entrenar/, /24 horas/]
+        : [/remembers/, /every night/, /past story/, /offline/, /no trial/i, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, chat keeps going on free AI services that may use what you type\\.`), /What you type in messages the paid AI service answers is not used to improve its AI\./, /free AI services first, and they may use it for training/, /24 hours/]) {
         assert.match(strings(tree), meaning);
       }
       await press(tree, /\$6\.29/);
@@ -3546,7 +3549,7 @@ test('Write your own night, paid: write -> change a word -> save; the wish goes 
   const tree = await asPaid(() => mount('ownNight', mindsetAdult));
   assert.match(strings(tree), /No nights saved yet\./);
   await press(tree, 'Write a new night');
-  assert.match(strings(tree), /read first by a safety model on Cloudflare Workers AI, then sent once to our private AI service/);
+  assert.match(strings(tree), /read first by a safety model on Cloudflare Workers AI, then sent once to a paid AI service/);
   await typeInto(tree, 'What do you hope for?', 'TEST a cabin by the lake with a blue door');
   await typeInto(tree, 'Who is with you? (optional)', 'my sister');
   await press(tree, '90 min');
@@ -3581,7 +3584,7 @@ test('Write your own night, paid: write -> change a word -> save; the wish goes 
   const scene = inputs(tree).find(n => n.props.accessibilityLabel === 'Your moment')!;
   assert.equal(scene.props.value, sceneText);
   assert.match(strings(tree), /Written with AI\. Every word is yours to change\./);
-  assert.match(strings(tree), /49 private messages left today\./);
+  assert.match(strings(tree), /49 paid chat messages left today\./);
   // App Review 1.2: the AI-written moment can be reported; only the reason leaves the phone.
   await press(tree, 'Report this moment');
   await press(tree, 'Hurtful or unkind');
@@ -3643,7 +3646,7 @@ test('Write your own night: offline, busy, a refusal of who she is, and today\'s
     ['offline', () => { throw new TypeError('Network request failed'); }, /You're offline, so I can't write it now\. You can write it yourself below\./],
     ['500', () => new Response('nope', { status: 500 }), /I couldn't write it right now\. You can write it yourself below\./],
     ['busy', () => Response.json({ kind: 'unavailable', reason: 'busy' }), /I couldn't write it right now/],
-    ['limit', () => Response.json({ kind: 'unavailable', reason: 'limit' }), /Today's 50 private messages are used/],
+    ['limit', () => Response.json({ kind: 'unavailable', reason: 'limit' }), /You've used today's 50 paid chat messages/],
     ['402', () => Response.json({ error: 'PAID_ONLY' }, { status: 402 }), /I couldn't write it right now/],
     ['junk', () => Response.json({ kind: 'scene', scene: '' }), /I couldn't write it right now/],
   ];
@@ -4362,4 +4365,54 @@ test('the night sound reports a pause it did not ask for, and her recording neve
   assert.ok(settled, 'stopping ends the saying');
   clearNights();
   (globalThis as any).__pbsAudio = undefined;
+});
+
+// Every switch from a plan's paid chat to free chat asks before the first message goes (consent review 23 Dec 2026).
+test('a yes to free chat is used up once the paid service answers again: the next switch asks again', async () => {
+  const fetch = globalThis.fetch;
+  const sent: Array<{ overflowConsent?: boolean }> = [];
+  const answer = (over: object) => ({ kind: 'answer', ai: true, text: 'An answer.', scripture: [], remaining: null, limit: null, reminder: false, ...over });
+  // The paid service is down (she is asked, and says yes), one free answer, then the paid service answers again.
+  const replies = [answer({ kind: 'overflow_consent', ai: false, text: 'Free chat?' }), answer({ notPrivate: true }), answer({ remaining: 10, limit: 50 }), answer({ remaining: 9, limit: 50 })];
+  globalThis.fetch = async (url, options) => String(url).endsWith('/chat')
+    ? (sent.push(JSON.parse(String(options?.body))), Response.json(replies.shift()))
+    : Response.json({ private: false });
+  local.set('peace-be-still-chat-disclosure-v2', 'yes');
+  const tree = await asPaid(() => mount('chat', { ...base, journey: 'psalm-nights' }));
+  try {
+    const say = async (words: string) => { await type(tree, words); await press(tree, en['chat.send']); await settle(); };
+    await say('one');
+    await press(tree, en['chat.overflow.continue']);
+    await settle();
+    await say('two');
+    await say('three');
+    assert.deepEqual(sent.map(body => body.overflowConsent === true), [false, true, true, false]);
+    assert.equal(local.get('peace-be-still-chat-overflow-day'), undefined);
+  } finally {
+    globalThis.fetch = fetch;
+    local.delete('peace-be-still-chat-disclosure-v2');
+    local.delete('peace-be-still-chat-overflow-day');
+    await closePaid(tree);
+  }
+});
+
+test('a plan drops the earlier yes to free chat: when the plan ends she is asked before anything goes', async () => {
+  const fetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ private: false });
+  local.set('peace-be-still-chat-disclosure-v2', 'yes');
+  local.set('peace-be-still-free-chat-consent-v2', 'yes');
+  const tree = await asPaid(() => mount('chat', { ...base, journey: 'psalm-nights' }));
+  try {
+    await settle();
+    assert.equal(local.get('peace-be-still-free-chat-consent-v2'), undefined);
+    await act(async () => listeners.forEach(fn => fn(customerInfo(false))));
+    await settle();
+    assert.equal(tree.root.findAll(n => n.props.testID === 'free-continue').length > 0, true);
+    assert.equal(host(tree, 'TextInput').length, 0);
+  } finally {
+    globalThis.fetch = fetch;
+    local.delete('peace-be-still-chat-disclosure-v2');
+    local.delete('peace-be-still-free-chat-consent-v2');
+    await closePaid(tree);
+  }
 });

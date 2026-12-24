@@ -36,7 +36,7 @@ import { checkAnswer } from './quality/answer';
 import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, varietyObjection, type Shape } from './quality/variety';
 import { examplesFor, sampleSet } from './voice/samples';
 import { chatJudgeListSchema, chatJudgeSchema, chatJudgeVerdict, judgeMessages, type JudgeInput, type JudgeVerdict } from './quality/judge';
-import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelInviteText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
+import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, restingInviteText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
 import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
 import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
@@ -545,6 +545,12 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
 
   // Every reply that stops her (paused, slow down, consent, resting, busy) carries her region's help lines.
   const stopped = (text: string) => ({ helpLines: true, text: `${text}\n\n${helpLinesText(v.lang, region, band)}` });
+  // No model reads her words on a limit or resting reply, so the word checks we already have do (code, no AI call): what
+  // the crisis read falls back to when no model can answer, and the check-in's "I'm not safe" matcher. A hit is her
+  // region's help lines with no offer. It is not the card, because the matcher also hits "I don't know how to pray".
+  const soundsUnsafe = () => crisisLevel(turns, { verdict: 'down' }).level !== 'none' || saysNotSafe(checkInQuestion[v.lang], last);
+  // Free chat resting for a free adult: the help lines, then the invite (never a teen, never a crisis reply; upgradeInvite).
+  const invited = (text: string) => soundsUnsafe() ? stopped(text) : { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text) };
   const fixedReply = (kind: ChatResponse['kind'], text: string) => reply({ kind, ai: false, ...stopped(text), scripture: [], remaining: null, limit: null, reminder: false });
   // Controls, after the crisis check so a crisis card is never withheld. The operator's kill switch
   // and the abuse throttle's 24-hour pause (controls.ts) come first.
@@ -615,8 +621,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL', { reason: 'global_ceiling' });
       // A teen keeps chat open (a closed chat could not take a crisis message) and is never offered paid chat.
       if (teenOnly) return reply({ kind: 'busy', ai: false, fixed: true, ...stopped((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
-      // An adult: resting, and the invite to make chat private (her ruling 30 Nov 2026).
-      return reply({ kind: 'no_free_model', ai: false, upgrade: true, ...stopped(noFreeModelInviteText(v.lang, mind ? 'mindset' : 'faith')), scripture: [], remaining: null, limit: null, reminder: false });
+      // An adult: resting, the help lines, then the invite (her rulings 23 and 30 Nov 2026).
+      return reply({ kind: 'no_free_model', ai: false, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
     }
     // The free day's wall (her messages, a second conversation the same day, or the network's share): the
     // count stays enforced here at the server, whatever the request claims; only the words differ. Every wall
@@ -629,7 +635,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       try { answered = ((await env.DB.prepare('SELECT n FROM chat_short_day WHERE day = ? AND device = ?').bind(day, teenKey).first<{ n: number }>())?.n ?? 0) > 0; } catch { logCode('TEEN_ANSWER_CAP_UNREAD'); }
       return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, text: answered ? teenDailyText(v.lang, region, door) : limitText(v.lang, region, door, band), scripture: [], remaining: null, limit: null, reminder: false });
     }
-    return reply({ kind: 'limit', ai: false, helpLines: true, text: limitText(v.lang, region, door, band), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
+    // An adult's offer stays under the lines (her ruling 23 Nov 2026): the app draws its price card there on `upgrade`,
+    // which is left off when her words sound unsafe.
+    return reply({ kind: 'limit', ai: false, helpLines: true, ...(soundsUnsafe() ? {} : { upgrade: true }), text: limitText(v.lang, region, door, band), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
   }
   // Her message is counted: if her phone gives up before the reply leaves, a free message comes back and the same
   // words sent again are no repeat (giveUp.ts). Nothing below stops for it: the answer and the safety read
@@ -844,11 +852,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: true });
           return reply({ kind: 'busy', ai: false, fixed: true, ...stopped((out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang]), scripture: [], remaining: null, limit: null, reminder });
         }
-        // An adult on free chat: resting, with the invite to make chat private (her ruling 30 Nov 2026, "invite to upgrade always upsell").
-        const upgrade = !paid.paid;
-        if (out.empty === 'out') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL'); return reply({ kind: 'no_free_model', ai: false, ...(upgrade ? { upgrade } : {}), ...stopped(freeRestingText[v.lang]), scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit }); }
+        // An adult on free chat: resting, the help lines, then the invite (her ruling 30 Nov 2026, "invite to upgrade always upsell").
+        const resting = paid.paid ? stopped(freeRestingText[v.lang]) : invited(freeRestingText[v.lang]);
+        if (out.empty === 'out') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL'); return reply({ kind: 'no_free_model', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit }); }
         tally(metrics, 'busy'); logCode('CHAT_BUSY');
-        return reply({ kind: 'busy', ai: false, ...(upgrade ? { upgrade } : {}), ...stopped(freeRestingText[v.lang]), scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
+        return reply({ kind: 'busy', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
       }
       break;
     }
