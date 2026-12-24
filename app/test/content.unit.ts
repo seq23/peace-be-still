@@ -74,7 +74,7 @@ test('today\'s story turns daily; the past stories are every other story on the 
   const list = shelf('hush-harbor', 'adult');
   const now = new Date(2026, 11, 3);
   // A stretch of ordinary days (no day with its own story) shows every story once.
-  const seen = new Set(Array.from({ length: list.length }, (_, d) => storyFor(list, new Date(2026, 2, 1 + d))!.id));
+  const seen = new Set(Array.from({ length: list.length }, (_, d) => storyFor(list, new Date(2026, 3, 6 + d))!.id));
   assert.equal(seen.size, list.length);
   const past = pastStories(list, now);
   assert.equal(past[0].story.id, storyFor(list, new Date(2026, 11, 2))!.id);
@@ -155,7 +155,7 @@ const SHEPHERDS = 'core-025-shepherds';
 const WISE_MEN = 'core-050-wise-men';
 const everyShelf = () => (['plain', 'hush-harbor', 'mi-refugio'] as const).flatMap(telling =>
   (['child', 'teen', 'adult'] as const).map(age => ({ name: `${telling} ${age}`, list: shelf(telling, age) })));
-const inOrder = (list: ReturnType<typeof shelf>, date: Date) => list[dayNumber(date) % list.length].id;
+const inOrder = (list: ReturnType<typeof shelf>, date: Date) => list[((dayNumber(date) % list.length) + list.length) % list.length].id;
 
 test('Christmas Eve tells the shepherds and Christmas Day the wise men, every year, on every shelf, by the phone\'s own date', () => {
   for (const { name, list } of everyShelf()) {

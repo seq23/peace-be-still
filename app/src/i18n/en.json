@@ -591,7 +591,7 @@
   "ownNight.micDenied": "The microphone is off for Peace Be Still. Turn it on in the Settings app, or choose the phone voice.",
   "ownNight.recordFailed": "That recording didn't save. Try again, or choose the phone voice.",
   "ownNight.recordShort": "That was too short to keep. Record again, say your whole moment, then tap Stop recording.",
-  "ownNight.phoneFull": "Your phone is almost out of space. Free some space and record again, or choose the phone voice.",
+  "ownNight.phoneFull": "Your phone is almost out of storage. Free some storage and record again, or choose the phone voice.",
   "ownNight.recordQuiet": "That recording is very quiet. Play it back, and if you can't hear it well, record again closer to your phone.",
   "ownNight.needRecording": "Record your moment, or choose the phone voice.",
   "ownNight.testRecording": "Use the TEST recording (preview)",

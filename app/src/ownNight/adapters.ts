@@ -2,7 +2,7 @@
 // screen can lock), the phone's own voice through expo-speech (on-device, $0, no server voice), and the recording
 // files kept under the app's documents folder. Kept apart from night.ts and saved.ts so the tests run those with fakes.
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
-import { File } from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
