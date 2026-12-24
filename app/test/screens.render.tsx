@@ -3754,7 +3754,7 @@ test('Write your own night, paid: write -> change a word -> save; the wish goes 
   const scene = inputs(tree).find(n => n.props.accessibilityLabel === 'Your moment')!;
   assert.equal(scene.props.value, sceneText);
   assert.match(strings(tree), /Written with AI\. Every word is yours to change\./);
-  assert.match(strings(tree), /49 messages left today that don't improve the AI\./);
+  assert.match(strings(tree), /49 paid chat messages left today\./);
   // App Review 1.2: the AI-written moment can be reported; only the reason leaves the phone.
   await press(tree, 'Report this moment');
   await press(tree, 'Hurtful or unkind');
@@ -3816,7 +3816,7 @@ test('Write your own night: offline, busy, a refusal of who she is, and today\'s
     ['offline', () => { throw new TypeError('Network request failed'); }, /You're offline, so I can't write it now\. You can write it yourself below\./],
     ['500', () => new Response('nope', { status: 500 }), /I couldn't write it right now\. You can write it yourself below\./],
     ['busy', () => Response.json({ kind: 'unavailable', reason: 'busy' }), /I couldn't write it right now/],
-    ['limit', () => Response.json({ kind: 'unavailable', reason: 'limit' }), /You've used today's 50 messages that don't improve the AI/],
+    ['limit', () => Response.json({ kind: 'unavailable', reason: 'limit' }), /You've used today's 50 paid chat messages/],
     ['402', () => Response.json({ error: 'PAID_ONLY' }, { status: 402 }), /I couldn't write it right now/],
     ['junk', () => Response.json({ kind: 'scene', scene: '' }), /I couldn't write it right now/],
   ];

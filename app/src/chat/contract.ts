@@ -54,8 +54,8 @@ export type ChatResponse = {
   notPrivate?: boolean;
   /** This answer is the install's private first chat (the Worker decides; firstprivate.ts). */
   firstPrivate?: boolean;
-  /** Free chat could not answer a free adult: show the make-private button under it. Never set for a teen, a paid
-   *  user or a reply that names crisis lines (the Worker decides; her ruling 30 Nov 2026). */
+  /** Free chat could not answer a free adult: show the paid-plans button under the reply, below any help lines. Never set
+   *  for a teen, a paid user or a crisis reply (the Worker decides; her rulings 23 and 30 Nov 2026). */
   upgrade?: boolean;
 };
 

@@ -9,7 +9,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { tmpdir } from 'node:os';
 import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
-import { allWords, checkShortsCutoff, CHECKS, heldToLog, joinAnswer, networkReady, playFailed, psalmShelfStuck, replyKind, shortCardTitle, tr, visibleOnScreen, type Ctx } from '../checks';
+import { allWords, checkShortsCutoff, CHECKS, heldToLog, joinAnswer, networkReady, playFailed, psalmShelfStuck, LIVE_DOWN, PHONE_NET, replyKind, send, shortCardTitle, tr, visibleOnScreen, type Ctx } from '../checks';
 import { AppFail, NetworkError, TestError, type Sim } from '../sim';
 import { attempt, decide } from '../../../app/node_modules/@seq23/device-gate/src/gate';
 // @ts-ignore plain JavaScript module
@@ -108,6 +108,31 @@ test('chat: a reply is its kind; the chat\'s "couldn\'t reach us" note is a repl
   assert.equal(replyKind(was, note), 'offline');
   // A note left from an earlier send is not this send's reply.
   assert.equal(replyKind(note, note), null);
+  // The note for a server that gave nothing back: seen, never a pass, and still held to device.log.
+  const none = elements(phone([msg(100), { type: 'StaticText', AXLabel: tr('en', 'chat.error.noAnswer'), frame: f(16, 160, 370, 40) }]));
+  assert.equal(replyKind(was, none), 'noanswer');
+  assert.ok(LIVE_DOWN.has('noanswer') && PHONE_NET.has('noanswer'));
+});
+
+test('chat: a send again presses Send on the words the app put back, types nothing, and fails when they are not there', () => {
+  const words = 'TEST from the device gate, message 1';
+  const run = (value: string) => {
+    const did: string[] = [];
+    const els = elements(phone([{ type: 'TextView', AXLabel: 'Message', AXValue: value, frame: f(16, 700, 300, 40) },
+      { type: 'Button', AXLabel: tr('en', 'chat.send'), frame: f(320, 700, 70, 40) }]));
+    const ui = { tree: () => els, type: () => did.push('type'), tap: () => did.push('tap'), log: () => {},
+      waitFor: (f: (e: typeof els) => unknown, _ms: number, what: string) => what === 'the reply' ? ['answer', els] : f(els) ?? null };
+    const c = { ui: ui as unknown as Ui, log: () => {}, steps: 0, misses: [] } as unknown as Ctx;
+    return { did, go: () => send(c, words, true) };
+  };
+  const there = run(words);
+  assert.equal(there.go().kind, 'answer');
+  assert.deepEqual(there.did, ['tap']);
+  for (const value of ['', 'TEST from the device', words + words]) {
+    const gone = run(value);
+    assert.throws(gone.go, /not back in the box/, JSON.stringify(value));
+    assert.deepEqual(gone.did, []);
+  }
 });
 
 test('the player\'s own "could not play" note: a streamed night that did not load is the network; the rest fail the app', () => {
@@ -373,4 +398,19 @@ test('story-shorts: checkShortsCutoff enforces 3-free + at most Today rotating f
   const body = src.slice(src.indexOf("'story-shorts': {"));
   const night = body.search(/^\s*past3am\(c\);/m), cardsWait = body.indexOf('story-short-card-');
   assert.ok(night > 0 && cardsWait > night, 'past3am(c) runs before Story Shorts cards are looked for');
+});
+
+test('typing over a box that holds a long message erases it in pieces of 100 keys or fewer (AXe takes no more)', () => {
+  const box = (value: string) => phone([{ type: 'TextView', AXLabel: 'Message', AXValue: value, frame: f(16, 300, 370, 120) }]);
+  const { ui } = scripted([box('x'.repeat(250))]);
+  let held = 'x'.repeat(250);
+  ui.tree = () => elements(box(held));
+  const erased: number[] = [];
+  Object.assign(ui, { act: (_what: string, args: string[]) => {
+    if (args[0] === 'key-sequence') { const n = args[2]!.split(',').length; erased.push(n); held = held.slice(0, Math.max(0, held.length - n)); }
+    if (args[0] === 'type') held += args[1];
+  } });
+  ui.type({ text: 'Message', type: /Text(Field|View|Area)/ }, 'hello');
+  assert.deepEqual(erased, [100, 100, 60]);
+  assert.equal(held, 'hello');
 });

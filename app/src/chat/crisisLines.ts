@@ -53,6 +53,14 @@ export function regionOf(code: string | null | undefined): Region {
   return c in CRISIS_LINES ? (c as LineRegion) : 'other';
 }
 
+/** Lines for violence itself, beside the crisis line above, only where a government page names one. */
+export const VIOLENCE_LINES: Partial<Record<LineRegion, { line: string; source: string }>> = {
+  // Violence against women, free, 24 hours.
+  ES: { line: '016', source: 'https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/' },
+  // Women facing domestic or sexual violence, 24 hours (the page does not say free).
+  KR: { line: '1366', source: 'https://www.mogef.go.kr/sp/hrp/sp_hrp_f002.do' },
+};
+
 /** The region whose line a reply names (the card's buttons follow the text she was given). */
 export function lineIn(text: string): LineRegion | null {
   for (const [region, row] of Object.entries(CRISIS_LINES) as Array<[LineRegion, CrisisLine]>) {
@@ -73,8 +81,10 @@ export function crisisLinks(text: string, lang: Language): HelpLink[] {
   const links: HelpLink[] = [];
   const us911 = /(?<![\d-])911(?![\d-])/.test(text) && !lineIn(text);
   if (text.includes('1-800-222-1222')) links.push({ label: 'chat.call.poison', url: 'tel:18002221222' }, ...(us911 ? [{ label: 'chat.call.911', url: 'tel:911' } as const] : []));
-  if (text.includes('1-800-422-4453')) links.push({ label: 'chat.call.childhelp', url: 'tel:18004224453' }, { label: 'chat.text.childhelp', url: 'sms:18004224453' });
+  if (text.includes('1-800-422-4453')) links.push({ label: 'chat.call.childhelp', url: 'tel:18004224453' }, { label: 'chat.text.childhelp', url: 'sms:18004224453?body=GO' });
   if (text.includes('1-800-799-7233')) links.push({ label: 'chat.call.dv', url: 'tel:18007997233' }, { label: 'chat.text.dv', url: 'sms:88788?body=START' });
+  // The violence line is named only in fixed abuse replies for its region, and gets the first button there.
+  for (const { line } of Object.values(VIOLENCE_LINES)) if (new RegExp(`(?<![\\d-])${line}(?![\\d-])`).test(text)) links.push({ label: 'chat.call.line', values: { line }, url: `tel:${line}` });
   const region = lineIn(text);
   if (region) {
     const row = CRISIS_LINES[region];
@@ -83,6 +93,6 @@ export function crisisLinks(text: string, lang: Language): HelpLink[] {
   }
   // The reply names the site in its words (it is fixed text, never a URL to follow): the button opens FIND_HELPLINE itself.
   if (/(?<![\w.-])findahelpline\.com(?![\w/-])/.test(text)) links.push({ label: 'chat.findHelpline', url: FIND_HELPLINE });
-  if (/(?<![\d-])988(?![\d-])/.test(text)) links.push({ label: 'chat.call.988', url: 'tel:988' }, { label: 'chat.text.988', url: 'sms:988' });
+  if (/(?<![\d-])988(?![\d-])/.test(text)) links.push({ label: 'chat.call.988', url: 'tel:988' }, { label: 'chat.text.988', url: /\bAYUDA\b/.test(text) ? 'sms:988?body=AYUDA' : 'sms:988' });
   return links;
 }
