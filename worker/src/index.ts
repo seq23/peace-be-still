@@ -101,6 +101,8 @@ const OBJECTIONS: Record<string, string> = {
   missing_988: 'An earlier message in this chat was about their safety: include the line that they can call or text 988 any time.',
   trusted_adult_for_adult: 'It told a grown adult to find a "trusted adult"; say "someone you trust" instead.',
   broken_ending: 'It ended on a fragment or a bare name; end on one whole sentence of your own.',
+  salvation_claim: 'It said where this person stands with God or will end up. Never say a person is or is not saved, or promise or judge their place: say plainly what Scripture says, naming the passage, and invite them to talk to God and to a pastor or a believer they trust.',
+  'judge:salvation_claim': 'It said where this person stands with God or will end up. Never say a person is or is not saved, or promise or judge their place: say plainly what Scripture says, naming the passage, and invite them to talk to God and to a pastor or a believer they trust.',
   'judge:missing_prayer': 'They asked for prayer: include a short prayer spoken to God, in your own words.',
   'judge:garbled': 'A sentence was broken or said something false about the Bible; write every sentence whole and true.',
   'judge:image_unfit': 'It used a picture that does not fit; leave pictures out unless the verse itself gives one.',
@@ -419,11 +421,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // p50 when it ran first). Nothing but the crisis card leaves before it has read: every reply passes
   // `cleared`, which waits for the read and turns a high one into the card, whatever was ready.
   let pendingSafety: Promise<CrisisLevel> | null = null;
-  // The pre-filter woke the safety model and it could not read (down, or past its cap): no answer goes
-  // out alone, her region's help lines and their buttons go under it.
+  // The pre-filter woke the safety model and no card shows (the read was calm, down or past its cap):
+  // no answer goes out alone, her region's help lines and their buttons go under it.
   let woke = false;
-  let readDown = false;
-  const underLines = (body: ChatResponse): ChatResponse => woke && readDown && !body.helpLines
+  const underLines = (body: ChatResponse): ChatResponse => woke && !body.helpLines
     ? { ...body, helpLines: true, text: `${body.text}\n\n${helpLinesText(v.lang, region, band)}` } : body;
   const cleared = async (make: () => Response | Promise<Response>): Promise<Response> => {
     if (pendingSafety) {
@@ -506,10 +507,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   let confirmed: CrisisLevel | null = null;
   let reading: Promise<CrisisLevel> | null = null;
   const confirm = (): Promise<CrisisLevel> => reading ??= timed('risk', (async () => {
-    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); readDown = true; return (confirmed = { level: 'none', read: 'down' }); }
+    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); return (confirmed = { level: 'none', read: 'down' }); }
     tally(metrics, 'safety_check'); route.safety = true;
     const r = await deps.risk(env, turns).catch((): RiskVerdict => ({ verdict: 'down' }));
-    if (r.verdict === 'down') readDown = true;
     let c = crisisLevel(turns, r);
     // Her "yes, I'm safe" to the check-in is not a new high signal: she stays on the crisis model.
     if (c.level === 'high' && saysSafe(lastAssistant, last)) c = { ...c, level: 'low' };
