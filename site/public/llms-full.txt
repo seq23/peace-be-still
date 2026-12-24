@@ -99,7 +99,7 @@ Psalm 23, whispered
 
 Psalm 23:2 · KJV
 
-12:4045:00
+3:2012:03
 
 ⏲ Sleep timer15 min · fades out
 
@@ -167,7 +167,7 @@ one scene, whispered
 
 You open your eyes before the alarm. The light comes in from the left.
 
-08:1532:00
+8:1518:50
 
 ⏲ Sleep timer15 min · fades out
 
@@ -1968,7 +1968,7 @@ Salmo 23, susurrado
 
 Salmos 23:2 · RV 1909
 
-12:4045:00
+3:2012:40
 
 ⏲ Temporizador15 min · se apaga suave
 
@@ -2020,7 +2020,7 @@ una escena, susurrada
 
 Abres los ojos antes de la alarma. La luz entra por la izquierda.
 
-08:1532:00
+8:1518:34
 
 ⏲ Temporizador15 min · se apaga suave
 
@@ -6748,27 +6748,59 @@ Peace Be Still no es un servicio de crisis, y su chat no puede llamar a nadie po
 
 ## Escríbenos
 
-Escribe a info@peacebestillapp.com. Cuéntanos qué estabas haciendo y qué pasó; el modelo de tu iPhone también ayuda. Te respondemos por correo.
+Escribe a info@peacebestillapp.com. Cuéntanos qué estabas haciendo y qué pasó; el modelo de tu teléfono también ayuda. Te respondemos por correo.
 
 Por favor, no incluyas datos privados que no necesitemos, como nombres de otras personas.
 
 ## Cancelar una suscripción
 
-Apple administra todas las suscripciones de Peace Be Still, así que se cancelan con Apple, no dentro de la app. En tu iPhone:
+La tienda donde pagaste administra tu suscripción, así que se cancela allí: con Apple en un iPhone, con Google Play en un teléfono Android.
+
+### En un iPhone
 
 - Abre Ajustes (o Configuración), toca tu nombre y luego Suscripciones.
 
 - Toca Peace Be Still y luego Cancelar suscripción.
 
-También puedes seguir la guía de Apple para cancelar una suscripción. La suscripción sigue activa hasta el final del tiempo que ya pagaste. Borrar la app no cancela la suscripción. Todo lo gratuito sigue siendo gratuito después de cancelar.
+- Hazlo al menos 24 horas antes de que se renueve.
 
-Los reembolsos también los atiende Apple: pídelos en reportaproblem.apple.com.
+También puedes seguir la guía de Apple para cancelar una suscripción.
+
+### En un teléfono Android
+
+- Abre la guía de Google para cancelar una suscripción y toca su enlace a tus suscripciones en Google Play. Usa la cuenta de Google con la que pagaste.
+
+- Toca Peace Be Still, luego Cancelar suscripción, y sigue los pasos.
+
+- Hazlo antes de que se renueve.
+
+En los dos teléfonos, la suscripción sigue activa hasta el final del tiempo que ya pagaste. Borrar la app no cancela la suscripción. Todo lo gratuito sigue siendo gratuito después de cancelar.
+
+## Pedir un reembolso
+
+Apple y Google Play se encargan de los cobros y los reembolsos según sus propios términos, así que pídelo en la tienda donde pagaste. La tienda decide sobre la solicitud que le envías; nosotros no podemos prometer un reembolso.
+
+- Si pagaste con Apple: inicia sesión en reportaproblem.apple.com y elige la opción para solicitar un reembolso. La guía de reembolsos de Apple tiene cada paso.
+
+- Si pagaste con Google Play: sigue la guía de reembolsos de Google. Si pasaron más de 48 horas desde que pagaste, la guía de Google dice que te comuniques con el desarrollador de la app: escribe a info@peacebestillapp.com con la fecha de tu recibo de Google Play.
+
+Pedir un reembolso no es lo mismo que cancelar. Para evitar el próximo cobro, cancela también.
 
 ## Restaurar compras
 
-En un iPhone nuevo, o después de volver a instalar la app, abre Peace Be Still, toca Ajustes dentro de la app y luego La suscripción › Restaurar compras. Inicia sesión en el App Store con la misma Cuenta de Apple (ID de Apple) con la que pagaste. Si la app no encuentra nada que restaurar, escríbenos con la fecha de tu recibo de Apple.
+En un teléfono nuevo, o después de volver a instalar la app:
 
-Si tienes entre 13 y 17 años y tu mamá, tu papá o tu tutor aprueba las compras con Solicitar la compra, la suscripción se activa cuando la apruebe. Abre la app, o toca Restaurar compras, para verla.
+- Inicia sesión en la tienda con la cuenta con la que pagaste: la misma Cuenta de Apple (ID de Apple) en el App Store, o la misma cuenta de Google en Google Play.
+
+- Abre Peace Be Still y toca Ajustes dentro de la app.
+
+- Toca el botón del plan, el que tiene los precios debajo. Si tu plan ya está activo, esa fila dice Tu plan.
+
+- Casi al final de esa pantalla, toca Restaurar compras.
+
+Una suscripción comprada en un iPhone se restaura con Apple, y una comprada en Android, con Google Play. Si la app no encuentra nada que restaurar, escríbenos con la fecha de tu recibo de Apple o de Google Play.
+
+Si tienes entre 13 y 17 años y tu mamá, tu papá o tu tutor aprueba las compras con Solicitar la compra o con Google Family Link, la suscripción se activa cuando la apruebe. Abre la app, o toca Restaurar compras, para verla.
 
 ## Cómo usa Peace Be Still la IA
 
@@ -15053,7 +15085,7 @@ Pray.com's help page says to check your bank or card statement first: a charge f
 
 - Google Play: Google Play Store › Menu › Subscriptions › Pray.com › Cancel.
 
-Pray.com warns not to delete your account before the subscription is cancelled, because deleting it often does not stop billing. If you still cannot find it, its help page asks you to contact support with your account email, the last 4 digits of the card and a screenshot of the charge. Sources: Pray.com Help, “How to Cancel Your Pray.com Subscription” (3 Feb 2026) and “Cancelling a Pray.com trial or subscription from Google”, both read 21 Nov 2026.
+Pray.com warns not to delete your account before the subscription is cancelled, because deleting it often does not stop billing. If you still cannot find it, its help page asks you to contact support with your account email, the last 4 digits of the card and a screenshot of the charge. Sources: Pray.com Help, “How to Cancel Your Pray.com Subscription” (updated 4 Feb 2026) and “Cancelling a Pray.com trial or subscription from Google”, both read 21 Nov 2026.
 
 ## How to cancel Glorify
 
@@ -21460,27 +21492,59 @@ Peace Be Still is not a crisis service, and its chat cannot call anyone for you.
 
 ## Write to us
 
-Email info@peacebestillapp.com. Tell us what you were doing and what happened; your iPhone model helps too. We answer by email.
+Email info@peacebestillapp.com. Tell us what you were doing and what happened; your phone model helps too. We answer by email.
 
 Please leave out anything private that we do not need, such as other people’s names.
 
 ## Cancel a subscription
 
-Apple runs every Peace Be Still subscription, so you cancel it with Apple, not in the app. On your iPhone:
+The store you paid through runs your subscription, so you cancel it there: with Apple on an iPhone, with Google Play on an Android phone.
+
+### On an iPhone
 
 - Open Settings, tap your name, then Subscriptions.
 
 - Tap Peace Be Still, then Cancel Subscription.
 
-Or follow Apple’s guide to canceling a subscription. Your subscription stays active until the end of the time you already paid for. Deleting the app does not cancel a subscription. Everything free stays free after you cancel.
+- Do this at least 24 hours before it renews.
 
-Refunds are handled by Apple too: ask at reportaproblem.apple.com.
+Or follow Apple’s guide to canceling a subscription.
+
+### On an Android phone
+
+- Open Google’s guide to canceling a subscription and tap its link to your subscriptions in Google Play. Use the Google account you paid with.
+
+- Tap Peace Be Still, then Cancel subscription, and follow the steps.
+
+- Do this before it renews.
+
+On either phone, your subscription stays active until the end of the time you already paid for. Deleting the app does not cancel a subscription. Everything free stays free after you cancel.
+
+## Ask for a refund
+
+Apple and Google Play handle billing and refunds under their own terms, so ask the store you paid through. The store decides on the request you send it; we cannot promise a refund.
+
+- Paid through Apple: sign in at reportaproblem.apple.com and choose Request a refund. Apple’s refund guide has each step.
+
+- Paid through Google Play: follow Google’s refund guide. If more than 48 hours have passed since you paid, Google’s guide says to contact the app’s developer: write to info@peacebestillapp.com with the date of your Google Play receipt.
+
+Asking for a refund is separate from canceling. To stop the next charge, cancel too.
 
 ## Restore purchases
 
-On a new iPhone, or after you reinstall the app, open Peace Be Still, tap Settings inside the app, then A paid plan › Restore Purchases. Sign in to the App Store with the same Apple Account (Apple ID) you paid with. If the app says it found nothing to restore, write to us with the date of your Apple receipt.
+On a new phone, or after you reinstall the app:
 
-If you are 13 to 17 and a parent approves purchases with Ask to Buy, your subscription turns on once they approve it. Open the app, or tap Restore Purchases, to see it.
+- Sign in to the store with the account you paid with: the same Apple Account (Apple ID) in the App Store, or the same Google account in Google Play.
+
+- Open Peace Be Still and tap Settings inside the app.
+
+- Tap the plan button, the one with the prices under it. If your plan is already on, that row says Your plan instead.
+
+- Near the bottom of that screen, tap Restore Purchases.
+
+A subscription bought on an iPhone is restored through Apple, and one bought on Android through Google Play. If the app says it found nothing to restore, write to us with the date of your Apple or Google Play receipt.
+
+If you are 13 to 17 and a parent approves purchases with Ask to Buy or Google Family Link, your subscription turns on once they approve it. Open the app, or tap Restore Purchases, to see it.
 
 ## How Peace Be Still uses AI
 
