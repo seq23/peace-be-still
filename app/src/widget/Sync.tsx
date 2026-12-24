@@ -16,8 +16,7 @@ export function WidgetSync() {
   useEffect(() => {
     if (!ready) return;
     const quiet = t('widget.quiet', { locale: wishLanguage(journeyLanguage(settings)) });
-    // Choices that cannot be read hide her words: the choice to show them cannot be known.
-    const shown = readFailed ? { line: quiet } : widgetContent(settings, saved, quiet);
+    const shown = widgetContent(settings, saved, quiet, readFailed);
     if (shown) showOnWidget(shown, { line: quiet });
   }, [settings, ready, readFailed, saved]);
   return null;
