@@ -145,6 +145,7 @@ const screens = {
   today: require('../app/(tabs)/today').default,
   chat: require('../app/(tabs)/chat').default,
   bible: require('../app/(tabs)/bible').default,
+  board: require('../app/board').default,
   biblePage: require('../app/bible/[page]').default,
   dailyPage: require('../app/today/[page]').default,
   nights: require('../app/(tabs)/nights').default,
@@ -682,6 +683,7 @@ test('the week count is the days she opened the app this week, with those dots f
 // segment), read from the disk, so a deleted or renamed route file fails here. The file's screen is then mounted.
 const routeScreens: Record<string, Name> = {
   'app/settings.tsx': 'settings', 'app/bible/[page].tsx': 'biblePage', 'app/today/[page].tsx': 'dailyPage', 'app/paid/index.tsx': 'paid',
+  'app/board.tsx': 'board',
 };
 type Route = { file: string; params: Record<string, string> };
 function routeFile(href: string): Route | null {
@@ -723,8 +725,10 @@ test('More: every row opens a real screen on both doors, in English and Spanish,
     { value: { ...base, language: 'es', journey: 'mi-refugio', voice: 'spanish' }, copy: es, rows: ['more.settings', 'more.saved', 'more.journal'] },
     { value: { ...base, age: 'child', journey: 'psalm-nights' }, copy: en, rows: ['more.settings', 'more.saved', 'more.journal'] },
     // The Mindset door has no Bible tab and /bible/* redirects it to Today, so no Saved verses row there.
-    { value: { ...base, door: 'mindset', journey: 'imagination-nights' }, copy: en, rows: ['more.settings', 'more.journal'] },
-    { value: { ...base, door: 'mindset', language: 'es', journey: 'imagination-nights' }, copy: es, rows: ['more.settings', 'more.journal'] },
+    { value: { ...base, door: 'mindset', journey: 'imagination-nights' }, copy: en, rows: ['more.settings', 'board.title', 'more.journal'] },
+    { value: { ...base, door: 'mindset', language: 'es', journey: 'imagination-nights' }, copy: es, rows: ['more.settings', 'board.title', 'more.journal'] },
+    // A child is never offered My board, on either door.
+    { value: { ...base, door: 'mindset', age: 'child', journey: 'imagination-nights' }, copy: en, rows: ['more.settings', 'more.journal'] },
   ];
   for (const { value, copy, rows } of people) {
     const more = await mount('more', value);

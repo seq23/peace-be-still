@@ -41,6 +41,8 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
     'src/ownNight/folder', 'src/ownNight/shelf', 'src/purchases/provider', 'src/screens/daily/Daily',
     // Notices the phone schedules for itself: they are given a time of day and on or off, never her words.
     'src/reminders', 'src/reminders/reminder',
+    // My board's own two files; the board test below holds every src/board file to the phone.
+    'src/board/open', 'src/board/phone',
     // Letting go hushes the widget; the widget's own files are held to the phone by the test below.
     'src/widget/native']);
   // react-native and expo-router also carry ways out (Share, Linking, Clipboard, Link): only these names are used.
@@ -107,7 +109,7 @@ test('the board shows the wish and has no way out: a known set of modules, no ne
   assert.deepEqual(board, ['app/board.tsx', 'src/board/book.ts', 'src/board/open.ts', 'src/board/phone.ts']);
   const allowed = new Set(['react', 'react-native', 'expo-router', 'expo-image', 'expo-image-picker', 'expo-image-manipulator',
     'expo-file-system', 'expo-modules-core', '@react-native-async-storage/async-storage', 'src/gates', 'src/model', 'src/i18n',
-    'src/settings', 'src/theme/tokens', 'src/ui', 'src/purchases/provider', 'src/wish/book', 'src/wish/open', 'src/wish/phone',
+    'src/settings', 'src/theme/tokens', 'src/ui', 'src/ui/Text', 'src/purchases/provider', 'src/wish/book', 'src/wish/open', 'src/wish/phone',
     'src/wish/ui', 'src/ownNight/folder', 'src/ownNight/shelf']);
   for (const file of board) {
     assert.deepEqual(imports(file).filter(name => !allowed.has(name) && !name.startsWith('src/board/')), [], file);
