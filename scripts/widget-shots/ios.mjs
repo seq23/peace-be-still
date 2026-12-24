@@ -61,11 +61,13 @@ function elements() {
 const says = (element, pattern) => element.words.some(word => pattern.test(word.trim()));
 
 /** The words drawn on the glass, placed in points. */
+let glassSize;
 function read() {
+  // The screen's size never changes, so it is asked once: describe-ui is slow on a runner.
+  const glass = (glassSize ??= elements()[0]);
+  if (!glass) fail('screen-unreadable');
   const shot = join(tmpdir(), 'pbs-read.png');
   sim('io', udid, 'screenshot', shot);
-  const glass = elements()[0];
-  if (!glass) fail('screen-unreadable');
   return JSON.parse(run(OCR, [shot])).map(found => ({ words: [found.text], x: Math.round(found.x * glass.width), y: Math.round(found.y * glass.height) }));
 }
 
@@ -75,21 +77,38 @@ const find = pattern => elements().find(element => says(element, pattern)) ?? re
 // The widget's own frame on the glass (an app icon carries the same name but is small).
 const widgetOnGlass = () => elements().some(element => element.width > 100 && element.height > 100 && element.words.some(word => /^Peace Be Still/.test(word)));
 
-// Hold an empty part of the home screen until the icons jiggle and Edit is drawn.
-async function editHomeScreen() {
-  const glass = elements()[0];
-  if (!glass) fail('home-screen-unreadable');
-  const x = String(Math.round(glass.width / 2));
-  const y = String(Math.round(glass.height * 0.68));
-  for (let tries = 1; tries <= 4; tries++) {
+async function press(hit) {
+  axe('tap', '-x', String(hit.x), '-y', String(hit.y));
+  await sleep(2500);
+}
+
+// Hold an empty part of the home screen until the icons jiggle, then Edit, Add Widget. iOS leaves this mode on its
+// own after a while, so Edit is tapped from the same look that found it, and the accessibility tree is not asked in
+// between (one slow look on a runner outlasted it: run 51631604969).
+async function openWidgetGallery() {
+  read(); // The first text recognition loads slowly; take that hit before the icons jiggle.
+  const x = String(Math.round(glassSize.width / 2));
+  const y = String(Math.round(glassSize.height * 0.68));
+  let edit;
+  for (let tries = 1; tries <= 5; tries++) {
     home();
     await sleep(2000);
-    axe('touch', '-x', x, '-y', y, '--down', '--up', '--delay', String(2 + tries / 2));
-    await sleep(3000);
+    axe('touch', '-x', x, '-y', y, '--down', '--up', '--delay', String(2 + Math.min(tries, 4) / 2));
+    await sleep(2000);
     picture(`ios-step-edit-${tries}`);
-    if (find(/^Edit$/)) return;
+    // Edit stays where it is: once seen, a later try taps it at once.
+    edit ??= read().find(element => says(element, /^Edit$/));
+    if (!edit) continue;
+    await press(edit);
+    picture(`ios-step-edit-menu-${tries}`);
+    const menu = read();
+    if (menu.some(element => says(element, /Search Widgets/))) return;
+    const add = menu.find(element => says(element, /Add Widget$/));
+    if (!add) continue;
+    await press(add);
+    return;
   }
-  fail('edit-mode');
+  fail('widget-gallery');
 }
 
 function fail(what) {
@@ -110,8 +129,7 @@ async function until(what, test, seconds = 90) {
 async function tap(pattern, what) {
   let hit;
   await until(what, () => (hit = find(pattern)) !== undefined, 40);
-  axe('tap', '-x', String(hit.x), '-y', String(hit.y));
-  await sleep(2500);
+  await press(hit);
 }
 
 async function show(lang, state) {
@@ -128,10 +146,7 @@ sim('ui', udid, 'appearance', 'light');
 await show('en', 'shown');
 
 // Add the widget the way she would: hold the home screen, Edit, Add Widget, search, add.
-await editHomeScreen();
-await tap(/^Edit$/, 'edit-button');
-picture('ios-step-edit-menu');
-if (!find(/Search Widgets/)) await tap(/Add Widget$/, 'add-widget-menu');
+await openWidgetGallery();
 await tap(/Search Widgets/, 'search-field');
 axe('type', 'Peace');
 await sleep(3000);
@@ -141,7 +156,8 @@ picture('ios-gallery-preview-wish-shown');
 const drawn = () => [...elements(), ...read()].flatMap(element => element.words).join(' ');
 if (GLIMPSE.test(drawn())) throw new Error('NAMED STOP SHOT_PREVIEW_HOLDS_HER_WORDS');
 await tap(/Add Widget$/, 'add-button');
-if (find(/^Done$/)) await tap(/^Done$/, 'done-button');
+const done = find(/^Done$/);
+if (done) await press(done); // Gone already when iOS left the mode by itself.
 home();
 await sleep(3000);
 picture('ios-step-added');
