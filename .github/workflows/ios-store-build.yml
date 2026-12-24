@@ -123,23 +123,8 @@ jobs:
           [ "$(/usr/libexec/PlistBuddy -c 'Print :ProvisionsAllDevices' "$RUNNER_TEMP/profile.plist" 2>/dev/null)" != "true" ] || { echo "NAMED STOP IPA_ENTERPRISE_PROFILE"; exit 3; }
           ! /usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' "$RUNNER_TEMP/profile.plist" >/dev/null 2>&1 || { echo "NAMED STOP IPA_AD_HOC_PROFILE"; exit 3; }
           echo "OUTPUT ipa: $ID $V ($B), App Store profile"
-      # From here to the cleanup the App Store Connect key exists again, for the upload: never during npm ci or the build.
-      # eas submit refuses this key from environment variables when non-interactive, so it goes into eas.json for this run.
-      - name: App Store Connect key file
-        env:
-          ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
-          ASC_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
-          ASC_ISSUER: ${{ secrets.ASC_API_ISSUER_ID }}
-        run: |
-          umask 077 && printf '%s' "$ASC_P8" > asc-key.p8
-          node -e '
-            const fs = require("fs"); const j = JSON.parse(fs.readFileSync("eas.json", "utf8"));
-            Object.assign(j.submit.production.ios, { ascApiKeyPath: "./asc-key.p8", ascApiKeyId: process.env.ASC_KEY_ID, ascApiKeyIssuerId: process.env.ASC_ISSUER });
-            fs.writeFileSync("eas.json", JSON.stringify(j, null, 2));'
-      - name: Upload to App Store Connect (eas submit; TestFlight only, no review)
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: npx --yes "$EAS_CLI" submit --platform ios --profile production --path "$RUNNER_TEMP/peace-be-still.ipa" --non-interactive --wait
+          echo "OUTPUT groups: $(/usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.security.application-groups' "$RUNNER_TEMP/profile.plist" 2>&1 | tr '\n' ' ')"
+          echo "OUTPUT upload: none (signing proof branch)"
       - name: Delete the key file and the .ipa
         if: always()
         working-directory: .
