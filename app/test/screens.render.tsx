@@ -1041,6 +1041,23 @@ test('a Bible verse link scrolls the expanded verse into view once its row is la
   }
 });
 
+test("a psalm's heading is its own small line in the reader, and stays off its share card", async () => {
+  for (const [journey, heading, opening, copy] of [['psalm-nights', 'A Psalm of David, when he fled from Absalom his son.', 'LORD, how are they increased', en], ['mi-refugio', 'Salmo de David, cuando huía', '¡OH Jehová', es]] as const) {
+    const tree = await mount('biblePage', { ...base, journey }, { page: 'chapter', book: 'PSA', chapter: '3', verse: '1' });
+    const headings = host(tree, 'Text').filter(node => node.props.testID === 'psalm-title');
+    assert.equal(headings.length, 1, 'one heading, at verse 1');
+    assert.ok(textOf(headings[0]).startsWith(heading), textOf(headings[0]));
+    assert.match(textOf(headings[0]), /\n$/, 'on its own line');
+    assert.equal(headings[0].props.style.fontSize, 13, 'small');
+    const first = host(tree, 'Text').find(node => node.props.testID === 'scripture-text')!;
+    assert.ok(textOf(first).replace(/\s+/g, ' ').includes(`1 ${opening}`), textOf(first));
+    await press(tree, copy['share.title']);
+    const card = host(tree, 'SvgText').map(node => node.children.join('')).join(' ');
+    assert.ok(card.includes(opening.split(' ')[0]), card);
+    assert.doesNotMatch(card, /Psalm of David|Salmo de David|Absal/);
+  }
+});
+
 for (const locale of ['en', 'es'] as const) {
   const person = { ...base, journey: locale === 'es' ? 'mi-refugio' : 'psalm-nights' };
   const copy = locale === 'es' ? es : en;

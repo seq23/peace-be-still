@@ -7,7 +7,8 @@ import { randomUUID } from 'expo-crypto';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { displayRuns, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core';
+import { parseReference, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core';
+import { ScriptureText } from '../ui/scripture';
 import { NAME_SCALE, noTracking, useBigText } from '../ui';
 import type { Key, Language } from '../i18n';
 import { crisisLinks as linksFor, type HelpLink } from './crisisLines';
@@ -281,7 +282,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           {e.res.scripture.map(v => <View key={v.ref} style={s.verse}>
             {/* A translation with a credit line names itself once, in the credit under the verse. */}
             <Text style={[s.ref, noTracking(v.ref)]}>{TRANSLATION_CREDIT[v.translation] ? v.ref : `${v.ref} · ${TRANSLATION_NAME[v.translation]}`}</Text>
-            <Text style={s.verseText}>{displayRuns(v.text).map((r, j) => <Text key={j} style={r.italic ? { fontStyle: 'italic' } : undefined}>{r.text}</Text>)}</Text>
+            <ScriptureText text={v.text} at={parseReference(v.ref)} style={s.verseText} />
             {TRANSLATION_CREDIT[v.translation] ? <Text style={[s.ref, noTracking(TRANSLATION_CREDIT[v.translation])]}>{TRANSLATION_CREDIT[v.translation]}</Text> : null}
           </View>)}
           {(e.res.kind === 'crisis' || e.res.helpLines) && crisisLinks(e.res, t.locale).map(l => <Pressable key={l.url} accessibilityRole="link" {...lineLinkProps(l.url)} style={[s.link, { borderColor: c.accent }]}>

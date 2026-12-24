@@ -3,7 +3,7 @@
 // the link to the 6-day 신년 특새 on the website. Free, like the daily declaration it replaces in this journey.
 import React, { useState } from 'react';
 import { Linking, View } from 'react-native';
-import { formatReference, parseReference, TRANSLATION_NAME } from '../../bible';
+import { formatReference, parseReference, splitTitle, TRANSLATION_NAME } from '../../bible';
 import type { DawnWord } from '../../content';
 import { useCanUse } from '../../purchases/provider';
 import { ReminderSettings, reminderApi } from '../../reminders';
@@ -40,7 +40,7 @@ export function DawnMorning({ dawn, done, ready, prayed }: { dawn: Dawn; done: b
       {done ? <Label>{t('daily.done')}</Label> : ready && <PillButton onPress={prayed}>{t('dawn.prayed')}</PillButton>}
       {canUse('shareCards') && !share && verses && <TextLink onPress={() => setShare(true)}>{t('dawn.share')}</TextLink>}
     </Card>
-    {share && verses && reference && <ShareCard square label={dawn.word.title} text={verses.map(verse => verse.text).join(' ')}
+    {share && verses && reference && <ShareCard square label={dawn.word.title} text={verses.map(verse => splitTitle(verse.text, verse).text).join(' ')}
       credit={`${formatReference(reference, 'ko')} · ${TRANSLATION_NAME.KRV}`} footer={DAWN_CARD_LINK} close={() => setShare(false)} />}
     {reminderApi() && <View style={{ gap: 4 }}>
       <Label>{t('dawn.reminder')}</Label>

@@ -203,7 +203,7 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
           <Text style={styles.note}>{`${t('listen.minutes', { minutes: Math.max(1, Math.round(track.seconds / 60)) })} · ${privateStream?.aiLabel ?? t('listen.aiVoice')}`}</Text>
         </View>
         {verse && <View style={styles.verse}>
-          <ScriptureText text={verse.text} style={styles.verseText} testID="scripture-text" />
+          <ScriptureText text={verse.text} at={verse} style={styles.verseText} testID="scripture-text" />
           <Text style={[styles.reference, isCjk(t.locale) ? { letterSpacing: 0 } : undefined]}>{track.kind === 'psalms' ? `${trackTitle(track, contentLanguage(t.locale))}:${verse.verse}` : formatReference(verse, t.locale)} · {translation}</Text>
         </View>}
         {untimedResponses && <View style={styles.responses}>

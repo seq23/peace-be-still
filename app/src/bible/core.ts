@@ -2,6 +2,7 @@
 // The app opens the bundled files with expo-sqlite (index.ts); the tests use node:sqlite on the
 // same files. Stored text is never changed: displayRuns only splits it for the reader.
 import books from '../../../content/bible/books.json';
+import psalmTitles from '../../../content/bible/psalm_titles.json';
 import type { Language } from '../i18n';
 
 export type { Language };
@@ -115,6 +116,19 @@ export function displayRuns(text: string): Run[] {
     runs.push({ text: italic ? part.slice(1, -1) : part, italic });
   }
   return runs;
+}
+
+const TITLES: Record<string, string[]> = psalmTitles;
+
+/**
+ * A psalm's heading ("A Psalm of David, when he fled from Absalom his son.") is printed by these stores inside the
+ * verse under it. This hands the two back apart, so the heading is drawn on its own line and left off share cards.
+ * Stored text never changes; content/bible/psalm_titles.json lists each heading exactly as each translation has it.
+ */
+export function splitTitle(text: string, at: { book: string; chapter: number; verse?: number } | null): { title: string; text: string } {
+  const body = text.replace(/^¶\s*/, '');
+  const title = at?.book === 'PSA' ? TITLES[`${at.chapter}:${at.verse}`]?.find(heading => body.startsWith(heading)) : undefined;
+  return title ? { title, text: body.slice(title.length).trim() } : { title: '', text };
 }
 
 /** Search words as an FTS5 query: every word must appear, the last one may be the start of a word. */

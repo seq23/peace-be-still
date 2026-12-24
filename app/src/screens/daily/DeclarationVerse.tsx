@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Text, type StyleProp, type TextStyle } from 'react-native';
-import { bible, citation, displayRuns, formatReference, keepReading, parseReference, translationFor, type Translation, type Verse } from '../../bible';
+import { bible, citation, displayRuns, formatReference, keepReading, parseReference, splitTitle, translationFor, type Translation, type Verse } from '../../bible';
+import { psalmTitle } from '../../ui/scripture';
 import { useT } from '../../settings';
 import { Body } from '../../ui';
 
@@ -34,8 +35,11 @@ export function useStoredVerses(passage: string, translation: Translation) {
 }
 
 export function VerseText({ verses, style }: { verses: Verse[]; style?: StyleProp<TextStyle> }) {
+  // Only the first verse of a passage can open with a heading: a later one would sit in the middle of the words.
+  const first = verses[0] && splitTitle(verses[0].text, verses[0]);
   return <Text testID="scripture-text" style={style}>
-    {verses.flatMap((verse, index) => [...(index ? [{ text: ' ', italic: false }] : []), ...displayRuns(verse.text)]).map((run, index) =>
+    {psalmTitle(first?.title ?? '')}
+    {verses.flatMap((verse, index) => [...(index ? [{ text: ' ', italic: false }] : []), ...displayRuns(index ? verse.text : first!.text)]).map((run, index) =>
       <Text key={index} style={run.italic ? { fontStyle: 'italic' } : undefined}>{run.text}</Text>)}
   </Text>;
 }
