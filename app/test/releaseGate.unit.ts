@@ -587,22 +587,44 @@ test('screenshots: both iPhone sizes in every store language, exact pixels, no a
   const merged = (record.added ?? []).flatMap(a => a.pages);
   const isAnswer = (l: (typeof record.log)[number]) => l.answer ? l.answer.kind === 'answer' && l.answer.ai
     : merged.some(p => l.id.startsWith(`${p}-`)) && /^AI · .+\n(?!\s*$).{40,}/mu.test(l.text);
-  // The paywall is never a default-page shot, and every chat shot is a real AI answer, marked AI.
-  assert.ok(record.log.filter(l => !pages.some(p => l.id.startsWith(`${p.slug}-`))).every(l => !/\/paid/.test(l.url ?? '')), 'a price screen is in the default set');
-  // Young Faith (13 to 17) sells nothing: none of its App Store or Play pictures is taken on the paywall.
-  const teens = [...record.log, ...(playShots.log as { id: string; url?: string }[])].filter(l => l.id.startsWith('young-faith-'));
-  assert.ok(teens.length && teens.every(l => !/\/paid/.test(l.url ?? '')), 'a price screen is on a Young Faith page');
+  // Every chat shot is a real AI answer, marked AI.
   for (const l of record.log.filter(x => /-(?:chat|ask)$/.test(x.id))) assert.ok(isAnswer(l), `${l.id}: the chat shot is not a real AI answer`);
   const titles = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
   // A custom page's entries start with its slug; every other entry is a default-page shot.
   const defaults = record.log.filter(l => !pages.some(p => l.id.startsWith(`${p.slug}-`)));
   assert.equal(defaults.length, sets.flat().length, 'shots.json covers every default-page shot');
   for (const l of defaults) for (const title of titles) assert.ok(!l.text.includes(title) && !l.caption.includes(title), `${l.id} shows ${title} on a default page`);
-  const own = record.log.filter(l => l.id.startsWith('imagination-nights-') && !l.id.endsWith('-paywall'));
+  const own = record.log.filter(l => l.id.startsWith('imagination-nights-') && l.id.endsWith('-own-night'));
   assert.ok(own.length === 1 && own[0].text.includes(titles[0]), 'the Imagination Nights page has the own-night shot');
   // Own night is adults only (the worker refuses anyone else) and the custom page is reachable from a 13+ listing.
   assert.match(own[0].caption, /\(paid, 18\+\)/, 'the own-night caption says it is paid and 18+');
   for (const [type, [w, h]] of Object.entries(APPLE_SIZES)) assert.deepEqual(Object.values(png(`${shotsDir}/custom/imagination-nights/en-US/${type}/02-own-night.png`)), [w, h, false]);
+});
+
+// Apple guideline 2.3.7: no price in a screenshot. `onScreen` is what the picture shows (`text` is the whole page, below
+// the fold too). Young Faith (13 to 17), who is sold nothing, is covered with every other page.
+const MONEY = /[$€£¥₩]\s?\d|US\$|\d\s?(?:원|元)/;
+test('no App Store or Play picture, default or custom, is a price screen or shows an amount of money', () => {
+  type Seen = { id: string; caption?: string; sub?: string; url?: string; onScreen?: string; title?: string; line?: string };
+  for (const file of ['store/app-store/shots.json', `${PLAY_CUSTOM_DIR}/shots.json`, `${PLAY_MAIN_DIR}/shots.json`]) {
+    const { log, art = [] } = JSON.parse(read(file)) as { log: Seen[]; art?: Seen[] };
+    assert.ok(log.length, `${file}: no pictures recorded`);
+    for (const s of log) {
+      assert.ok(s.onScreen?.trim(), `${file} ${s.id}: no screen text recorded`);
+      assert.doesNotMatch(new URL(s.url ?? '').pathname, /^\/paid/, `${s.id}: a price screen`);
+      assert.doesNotMatch(`${s.caption}\n${s.sub ?? ''}\n${s.onScreen}`, MONEY, `${s.id}: an amount of money is in the picture`);
+    }
+    for (const a of art) assert.doesNotMatch(`${a.title ?? ''}\n${a.line ?? ''}`, MONEY, `${a.id}: an amount of money is in the picture`);
+  }
+  // A picture with no capture record was never checked: every custom product page PNG has one.
+  const ids = new Set((JSON.parse(read('store/app-store/shots.json')) as { log: Seen[] }).log.map(l => l.id));
+  const custom = 'store/app-store/custom';
+  const files = (readdirSync(join(ROOT, custom), { recursive: true }) as string[]).filter(f => f.endsWith('.png'));
+  assert.ok(files.length, 'no custom page pictures');
+  for (const f of files) {
+    const [page, locale, , name] = f.split('/');
+    assert.ok(ids.has(`${page}-${locale}-${name.replace(/\.png$/, '')}`), `${custom}/${f} has no capture record`);
+  }
 });
 
 test('a sleep session is 助眠音频 / 音频 in every Chinese store file and shot, never 时段 ("time slot"), as in the app', () => {

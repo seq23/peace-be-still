@@ -333,24 +333,30 @@ const PLAY_CUSTOM = {
 };
 
 const fromPlay = (key, keep, page, locale) => PLAY_CUSTOM[key].filter(s => keep.includes(s.n)).map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), page, locale }));
-// Each adult custom product page's paywall, its LAST picture (24 Dec 2026: someone looking for Psalms sees Psalms first).
-// Headline only, like the pictures on those pages; the screen must show the chat's own headline. Young Faith has none:
-// teens are sold nothing. Each row: page, store language, its place on the page, headline, the Play set whose settings it uses.
-const PAYWALLS = [
-  ['grief', 'en-US', '04', 'Talk it through, any hour', 'grief en-US'],
-  ['grief', 'es-MX', '04', 'Habla de lo que sientes, a cualquier hora', 'grief es-US'],
-  ['hush-harbor', 'en-US', '04', 'Unlimited Bible chat', 'hush-harbor en-US'],
-  ['mi-refugio', 'en-US', '04', 'Chat bíblico ilimitado', 'mi-refugio es-US'],
-  ['mi-refugio', 'es-MX', '04', 'Chat bíblico ilimitado', 'mi-refugio es-US'],
-  ['imagination-nights', 'en-US', '04', 'Unlimited chat', 'imagination-nights en-US'],
-  ['morning-word', 'en-US', '03', 'Unlimited Bible chat', 'morning-word en-US'],
-  ['psalm-nights', 'en-US', '03', 'Unlimited Bible chat', 'psalm-nights en-US'],
-  ['psalm-nights', 'es-MX', '03', 'Chat bíblico ilimitado', 'psalm-nights es-US'],
-  ['whispered-bible', 'en-US', '03', 'Unlimited Bible chat', 'whispered-bible en-US'],
-].map(([page, locale, n, caption, from]) => {
+// Each adult custom product page's LAST picture (24 Dec 2026). No price in a screenshot (Apple guideline 2.3.7), so it
+// is a screen a free user has, taken from that page's own Play set; a chat replays that shot's recorded answer.
+// Headline only, and true for a free user. Hush Harbor, Morning Word and Imagination Nights show a screen other than
+// chat: their chat answers are short, so "N of 5 messages left today" is on screen. 'default' is the night chat of the
+// default page, for a set with no chat of its own. Young Faith has none. Each row: page, store language, its place on
+// the page, headline, Play set, that set's shot number, extra settings.
+const CUSTOM_LAST = [
+  ['grief', 'en-US', '04', 'Talk it through, any hour', 'grief en-US', '05'],
+  ['grief', 'es-MX', '04', 'Habla de lo que sientes, a cualquier hora', 'grief es-US', '05'],
+  // Its Nights list, not its Bible reader: the public page already shows that Psalm 23 reader as picture 2.
+  ['hush-harbor', 'en-US', '04', 'Bible stories told in a Black church voice', 'hush-harbor en-US', '02'],
+  ['mi-refugio', 'en-US', '04', 'Trae lo que no te deja dormir', 'mi-refugio es-US', '03'],
+  ['mi-refugio', 'es-MX', '04', 'Trae lo que no te deja dormir', 'mi-refugio es-US', '03'],
+  // Scrolled so the "Paid plan" card for Write your own night is above the picture.
+  ['imagination-nights', 'en-US', '04', 'Whispered scenes to rest in as you drift off', 'imagination-nights en-US', '03', { scroll: 'Imagination Nights', gap: 8 }],
+  ['morning-word', 'en-US', '03', 'The whole King James Bible, free to read', 'morning-word en-US', '03'],
+  ['psalm-nights', 'en-US', '03', 'Bring what keeps you up at night', 'psalm-nights en-US', 'default'],
+  ['psalm-nights', 'es-MX', '03', '¿Despierto a las 3 de la mañana? Tráelo aquí.', 'psalm-nights es-US', '07'],
+  ['whispered-bible', 'en-US', '03', 'Bring what keeps you up at night', 'whispered-bible en-US', 'default'],
+].map(([page, locale, n, caption, from, shot, extra = {}]) => {
   const { settings } = PLAY_CUSTOM[from][0];
-  const must = I18N[settings.language][settings.door === 'mindset' ? 'paid.chatHeadlineMindset' : 'paid.chatHeadline'];
-  return { settings, n, key: 'paywall', route: '/paid', scheme: 'light', caption, sub: '', must, page, locale };
+  const own = shot === 'default' ? APPLE['en-US'].find(s => s.n === '02') : PLAY_CUSTOM[from].find(s => s.n === shot);
+  const record = !own.chat ? undefined : shot === 'default' ? `en-US-${own.n}-${own.key}` : `${from.replace(' ', '-')}-${own.n}-${own.key}`;
+  return { ...own, ...extra, settings, n, caption, sub: '', record, page, locale };
 });
 // Imagination Nights custom product page, screenshot 2 (store/custom/imagination-nights.md): adults on the Mindset door only.
 const APPLE_CUSTOM = [...shots(S.mindset, [
@@ -361,7 +367,7 @@ const APPLE_CUSTOM = [...shots(S.mindset, [
   ...fromPlay('saebyeok ko-KR', ['01', '02', '03', '05', '06'], 'saebyeok', 'ko'),
   ...fromPlay('chinese-bible zh-CN', ['01', '02', '03', '05', '06'], 'chinese-bible', 'zh-Hans'),
   ...fromPlay('chinese-bible zh-TW', ['01', '02', '03', '05', '06'], 'chinese-bible', 'zh-Hant'),
-  ...PAYWALLS,
+  ...CUSTOM_LAST,
 ];
 
 // Each Play listing's 1024x500 feature graphic: its name and one line, on the night tile of the app icon. God's Word
@@ -476,7 +482,8 @@ const { chromium } = require('playwright-core');
 const browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
 const log = [], bad = [];
 for (const shot of RUN) {
-  const t = I18N[langOf(shot.locale)];
+  // The app's own buttons speak the app's language, which on a Spanish app's English store page is not the page's.
+  const t = I18N[shot.settings.language ?? langOf(shot.locale)];
   const VH = 800 - (shot.playAt || shot.wish ? HOME_BAR : 0);
   const ctx = await browser.newContext({ viewport: { width: 390, height: VH }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
   const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
@@ -505,7 +512,9 @@ for (const shot of RUN) {
     await ctx.route('**/api/chat', reply(CHAT[shot.replay].response));
   }
   // A chat shot with a recorded real answer to this exact question replays it: no live model call (chatRetry.mjs).
-  const recorded = shot.chat ? recordedFor(RECORDED, shot.id, shot.chat) : null;
+  const recorded = shot.chat ? recordedFor(RECORDED, shot.record ?? shot.id, shot.chat) : null;
+  // A shot that borrows another's recording never asks live.
+  if (shot.record && !recorded) throw new Error(`NAMED STOP [NO_RECORDING] ${shot.id} has no recorded answer under ${shot.record}`);
   if (recorded) {
     await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' }, headers: { 'access-control-allow-origin': '*' } }));
     await ctx.route('**/api/chat', (r) => r.request().method() === 'OPTIONS'
