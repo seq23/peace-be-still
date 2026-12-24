@@ -19,7 +19,7 @@ import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
 import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, sendErrorKey, STILL_WRITING_MS, type ReportReason } from './api';
 import { disclosureWords, type ChatResponse, type ChatTurn } from './contract';
-import { TooLong } from './TooLong';
+import { MESSAGE_MAX, TooLong } from './TooLong';
 
 type Palette = ReturnType<typeof usePalette>;
 type T = ((key: Key, values?: Record<string, string | number>) => string) & { locale: Language };
@@ -80,8 +80,6 @@ export const OVERFLOW_KEY = 'peace-be-still-chat-overflow-day';
 /** She had her private first chat on this phone: the next free-chat screen names what she had. */
 export const FIRST_HAD_KEY = 'peace-be-still-first-private-had';
 const today = () => new Date().toDateString();
-/** The Worker refuses a longer message. */
-const MESSAGE_MAX = 2000;
 
 /** `seed`: her first words from a "For when…" moment's "Talk it through", put in the box for her to send or change (never sent for her). */
 export default function ChatScreen({ seed }: { seed?: string } = {}) {
