@@ -1,0 +1,38 @@
+name: walk-mutations (temporary, this branch only)
+on:
+  push:
+    branches: [ci/pbs-walk-checks]
+    paths: ['.github/walk-mut/**']
+permissions:
+  contents: read
+jobs:
+  table:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        table: [mut4, mut5, mut6, mut7, mut8]
+    name: ${{ matrix.table }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --omit=dev --no-audit --no-fund
+        working-directory: .
+      - run: node ../scripts/leave-out-locked.mjs
+      - run: npm run library
+      - name: each mutation must turn its test red
+        run: |
+          sed "s#/Users/sequoiataylor/GitHub/.wt-pbs-small/app#$PWD#" "../.github/walk-mut/${{ matrix.table }}.py" > /tmp/table.py
+          python3 -I /tmp/table.py | tee /tmp/table.out
+          test -s /tmp/table.out
+          ! grep -v '^RED' /tmp/table.out
