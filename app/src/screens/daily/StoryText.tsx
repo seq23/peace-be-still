@@ -34,9 +34,10 @@ export function StoryText({ story }: { story: Story }) {
           ? <Body key={at} muted={false}>{part.say}</Body>
           : <Text key={at} style={{ fontFamily: fonts.strong, fontSize: 17, color: c.accent }}>{t('story.yourLine', { line: part.screen })}</Text>)}
       </Card>;
-      const startsRun = index === 0 || story.blocks[index - 1].type !== 'retelling';
+      // Named once, on the story's first retold paragraph; scripture stays apart by its rule, face and reference.
+      const first = index === story.blocks.findIndex(b => b.type === 'retelling');
       return <View key={index} style={{ gap: 4 }}>
-        {startsRun && <Label>{t('daily.retelling')}</Label>}
+        {first && <Label>{t('daily.retelling')}</Label>}
         <Body muted={false} size={17}>{block.text}</Body>
       </View>;
     })}

@@ -1268,18 +1268,23 @@ for (const locale of ['en', 'es'] as const) {
     assert.deepEqual(calls.at(-1), ['push', { pathname: '/today/[page]', params: { page: 'story' } }]);
     // Seven days in a row: seven different stories, each one's scripture exactly the stored text, each labelled.
     const seen = new Set<string>();
+    let broken = 0;
     for (let day = 0; day < 7; day++) {
       const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + day);
       const expected = storyFor(shelfNow, date)!;
       seen.add(expected.id);
       const page = await renderDaily('story', date);
       const text = strings(page);
-      assert.ok(text.includes(expected.title) && text.includes(copy['story.ai']) && text.includes(copy['daily.retelling']), expected.id);
+      assert.ok(text.includes(expected.title) && text.includes(copy['story.ai']), expected.id);
+      // Retold paragraphs are named once a story, however many runs of them scripture breaks up.
+      assert.equal(texts(page).filter(words => words === copy['daily.retelling']).length, 1, expected.id);
+      if (expected.blocks.filter((b, i) => b.type === 'retelling' && expected.blocks[i - 1]?.type !== 'retelling').length > 1) broken++;
       const scripture = expected.blocks.filter(block => block.type === 'scripture');
       assert.deepEqual(shown(page), scripture.map(block => stored(data, block.ref)), expected.id);
       assert.deepEqual(faithContentIssues(texts(page, false).join(' | ')), [], expected.id);
     }
     assert.equal(seen.size, 7);
+    assert.ok(broken > 0, 'no story in the week had two runs, so the once-only check proved nothing');
     // The free lane reads today's story only: the archive and a past story's link lead to the paid lane.
     const free = await renderDaily('story', now);
     await press(free, copy['story.pastPaid']);
