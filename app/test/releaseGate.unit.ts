@@ -732,6 +732,7 @@ const captionsIn = (p: Page, locale: string) => locale === 'zh-Hant' ? p.hant!.c
 
 test('community rules catch what they name: KakaoTalk outside the description, a count the app does not enforce, the free count without the teen line, no English line, Write your own night, mixed scripts, free-for-N-days', () => {
   assert.ok(Number.isInteger(TEEN_AI_ANSWERS_DAILY) && TEEN_AI_ANSWERS_DAILY > 0, 'TEEN_AI_ANSWERS_DAILY read from worker/src/index.ts');
+  assert.equal(Number(read('app/src/gates/index.ts').match(/^export const TEEN_AI_ANSWERS_DAILY = (\d+);$/m)?.[1]), TEEN_AI_ANSWERS_DAILY, "the app's limit card says the count the worker counts with");
   const ko = playCustom.find(l => l.slug === 'saebyeok')!.sections.find(s => s.locale === 'ko-KR')!;
   const zh = playCustom.find(l => l.slug === 'chinese-bible')!.sections.find(s => s.locale === 'zh-TW')!;
   assert.deepEqual(communityIssues('saebyeok', 'ko', 'ko-KR', [ko.title, ko.short], ko.full), []);

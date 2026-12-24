@@ -4,7 +4,7 @@ import { strict as assert } from 'node:assert';
 import { readdirSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { parseReference } from '../src/bible/core';
-import { byTopic, dailyDeclaration, declarations, fitsAge, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
+import { byTopic, dailyDeclaration, dayNumber, declarations, fitsAge, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
 import { buildContent } from '../src/content/build';
 import { mindsetDeclarations, mindsetTopics, plans, topicNames } from '../src/screens/daily/content';
 import { canUse, PAID_FEATURES } from '../src/gates';
@@ -70,7 +70,8 @@ test('age bands follow QUALITY.md S10 from the stories\' own tags', () => {
 test('today\'s story turns daily; the past stories are every other story on the shelf, newest first', () => {
   const list = shelf('hush-harbor', 'adult');
   const now = new Date(2026, 11, 3);
-  const seen = new Set(Array.from({ length: list.length }, (_, d) => storyFor(list, new Date(2026, 11, 3 + d))!.id));
+  // A stretch of ordinary days (no day with its own story) shows every story once.
+  const seen = new Set(Array.from({ length: list.length }, (_, d) => storyFor(list, new Date(2026, 2, 1 + d))!.id));
   assert.equal(seen.size, list.length);
   const past = pastStories(list, now);
   assert.equal(past[0].story.id, storyFor(list, new Date(2026, 11, 2))!.id);
@@ -130,4 +131,60 @@ test('the Mindset door\'s declarations carry no scripture and cover every Mindse
     assert.ok(!/\b(God|Lord|Jesus|Dios|Señor|Jesús)\b/.test(`${en[line]} ${es[line]}`), line);
   }
   assert.ok(mindsetTopics.every(topic => !(topics as string[]).includes(topic)));
+});
+
+const SHEPHERDS = 'core-025-shepherds';
+const WISE_MEN = 'core-050-wise-men';
+const everyShelf = () => (['plain', 'hush-harbor', 'mi-refugio'] as const).flatMap(telling =>
+  (['child', 'teen', 'adult'] as const).map(age => ({ name: `${telling} ${age}`, list: shelf(telling, age) })));
+const inOrder = (list: ReturnType<typeof shelf>, date: Date) => list[dayNumber(date) % list.length].id;
+
+test('Christmas Eve tells the shepherds and Christmas Day the wise men, every year, on every shelf, by the phone\'s own date', () => {
+  for (const { name, list } of everyShelf()) {
+    for (const year of [2026, 2027]) {
+      for (const [hour, minute] of [[0, 0], [23, 59]]) {
+        assert.equal(storyFor(list, new Date(year, 11, 24, hour, minute))?.id, SHEPHERDS, `${name} 24 Dec ${year}`);
+        assert.equal(storyFor(list, new Date(year, 11, 25, hour, minute))?.id, WISE_MEN, `${name} 25 Dec ${year}`);
+      }
+      // The days either side keep the shelf's own order.
+      for (const day of [23, 26]) {
+        const date = new Date(year, 11, day);
+        assert.equal(storyFor(list, date)?.id, inOrder(list, date), `${name} ${day} Dec ${year}`);
+      }
+    }
+    const without = list.filter(story => story.id !== SHEPHERDS && story.id !== WISE_MEN);
+    for (const day of [24, 25]) {
+      const date = new Date(2026, 11, day);
+      assert.equal(storyFor(without, date)?.id, inOrder(without, date), `${name} without its own story, ${day} Dec`);
+    }
+  }
+});
+
+test('past stories after Christmas: each once, each with the last day it really was the day\'s story, all still there', () => {
+  for (const { name, list } of everyShelf()) {
+    for (const year of [2026, 2027]) {
+      for (const day of [24, 26, 30]) {
+        const now = new Date(year, 11, day, 9);
+        const past = pastStories(list, now);
+        const ids = past.map(entry => entry.story.id);
+        assert.equal(past.length, list.length - 1, `${name} ${day} Dec: the whole shelf is reachable`);
+        assert.equal(new Set(ids).size, ids.length, `${name} ${day} Dec: no story twice`);
+        assert.ok(!ids.includes(storyFor(list, now)!.id), `${name} ${day} Dec: today's own story is not a past one`);
+        for (const [index, { story, date }] of past.entries()) {
+          assert.ok(date < new Date(year, 11, day) && (!index || date < past[index - 1].date), `${name} ${day} Dec: newest first`);
+          assert.equal(storyFor(list, date)?.id, story.id, `${name} ${day} Dec: ${story.id} was that day's story`);
+          for (const later = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1); later < new Date(year, 11, day); later.setDate(later.getDate() + 1)) {
+            assert.notEqual(storyFor(list, later)?.id, story.id, `${name} ${day} Dec: ${story.id} last shown later than listed`);
+          }
+        }
+        if (day > 25) {
+          const listed = (id: string) => past.find(entry => entry.story.id === id)?.date.toDateString();
+          assert.equal(listed(SHEPHERDS), new Date(year, 11, 24).toDateString(), `${name} ${day} Dec`);
+          assert.equal(listed(WISE_MEN), new Date(year, 11, 25).toDateString(), `${name} ${day} Dec`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(pastStories([], new Date(2026, 11, 26)), []);
+  assert.deepEqual(pastStories(shelf('plain', 'adult').slice(0, 1), new Date(2026, 11, 26)), []);
 });

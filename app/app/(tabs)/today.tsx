@@ -58,7 +58,7 @@ export default function Today() {
         <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: done ? c.accent : c.line, backgroundColor: done ? c.accent : undefined, marginTop: 2 }} />
         <View style={[bigText ? { alignSelf: 'stretch' } : styles.grow, { gap: 6 }]}>
           <Label>{label}</Label>
-          <Text lineBreakStrategyIOS={hangulWords(text).lineBreakStrategyIOS} style={[{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }, hangulWords(text).style]}>{text}</Text>
+          <Text maxFontSizeMultiplier={NAME_SCALE} lineBreakStrategyIOS={hangulWords(text).lineBreakStrategyIOS} style={[{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }, hangulWords(text).style]}>{text}</Text>
           {extra}
         </View>
       </View>
@@ -88,11 +88,11 @@ export default function Today() {
         before={item(t('today.scene.label'), t('today.scene.text'), <TextLink onPress={() => open('journal')}>{t('daily.title.journal')}</TextLink>)} />}
       {settings.journey === 'living-in-the-end' && <OwnNightEntry />}
       <Card style={{ paddingVertical: 12 }}>
-        <View style={styles.row}>
+        <View testID="tonight" style={[styles.row, bigText && styles.stack]}>
           <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: c.line }} />
-          <View style={styles.grow}>
+          <View style={bigText ? { alignSelf: 'stretch', gap: 3 } : styles.grow}>
             <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{t('today.tonight', { name: t(nights.name) })}</Text>
-            <Body size={14}>{t(faith ? 'today.tonight.faith' : 'today.tonight.mindset')}</Body>
+            <Body capped size={14}>{t(faith ? 'today.tonight.faith' : 'today.tonight.mindset')}</Body>
             {bigText && openNights}
           </View>
           {!bigText && openNights}
@@ -149,7 +149,7 @@ function Moments() {
           <Pressable key={moment.id} accessibilityRole="link" accessibilityLabel={t(momentKey(moment.id, 'title'))}
             onPress={() => router.push({ pathname: '/moment/[id]', params: { id: moment.id } })}
             style={({ pressed }) => [styles.row, { minHeight: 48, borderTopWidth: i ? 1 : 0, borderColor: c.line, opacity: pressed ? 0.7 : 1 }]}>
-            <Text style={[styles.grow, { fontFamily: fonts.body, fontSize: 16, lineHeight: 22, color: c.ink, paddingVertical: 10 }, hangulWords(t(momentKey(moment.id, 'row'))).style]}>{t(momentKey(moment.id, 'row'))}</Text>
+            <Text maxFontSizeMultiplier={NAME_SCALE} style={[styles.grow, { fontFamily: fonts.body, fontSize: 16, lineHeight: 22, color: c.ink, paddingVertical: 10 }, hangulWords(t(momentKey(moment.id, 'row'))).style]}>{t(momentKey(moment.id, 'row'))}</Text>
             <Chevron />
           </Pressable>
         ))}

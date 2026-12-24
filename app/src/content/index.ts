@@ -38,18 +38,32 @@ export function dayNumber(date: Date): number {
 }
 const at = <T>(list: readonly T[], n: number) => list[((n % list.length) + list.length) % list.length];
 
-/** Today's story: the shelf in order, one a day, round and round. */
+/** Days that have their own story, every year, by month-day on the phone's own calendar. The ids are the same in all three tellings. */
+const FEAST_STORIES: Record<string, string> = {
+  '12-24': 'core-025-shepherds',
+  '12-25': 'core-050-wise-men',
+};
+
+/** Today's story: the day's own story when it has one on this person's shelf, else the shelf in order, one a day, round and round. */
 export function storyFor(list: readonly Story[], date: Date): Story | undefined {
-  return list.length ? at(list, dayNumber(date)) : undefined;
+  if (!list.length) return undefined;
+  const feast = FEAST_STORIES[`${date.getMonth() + 1}-${date.getDate()}`];
+  return list.find(story => story.id === feast) ?? at(list, dayNumber(date));
 }
 
-/** Every past story, newest first, each with the last day it was today's story. Today's own story is not repeated. */
+/** Every past story, newest first, each once, with the last day it was today's story. Today's own story is not repeated. */
 export function pastStories(list: readonly Story[], date: Date): { story: Story; date: Date }[] {
-  const today = dayNumber(date);
-  return Array.from({ length: Math.max(0, list.length - 1) }, (_, index) => {
-    const back = index + 1;
-    return { story: at(list, today - back), date: new Date(date.getFullYear(), date.getMonth(), date.getDate() - back) };
-  });
+  const seen = new Set([storyFor(list, date)?.id]);
+  const past: { story: Story; date: Date }[] = [];
+  // Two rounds of the shelf: a story whose turn fell on a day with its own story was last shown a round earlier.
+  for (let back = 1; back <= 2 * list.length && past.length < list.length - 1; back++) {
+    const day = new Date(date.getFullYear(), date.getMonth(), date.getDate() - back);
+    const story = storyFor(list, day)!;
+    if (seen.has(story.id)) continue;
+    seen.add(story.id);
+    past.push({ story, date: day });
+  }
+  return past;
 }
 
 export function declarations(language: Language): readonly Declaration[] {

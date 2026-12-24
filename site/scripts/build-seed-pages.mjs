@@ -44,6 +44,8 @@ function hreflangs(p, url) {
   return "";
 }
 
+// The store buttons near the top of a page: the same block as the home hero, filled by apply-cta.mjs.
+const STORE_TOP = "  <!-- hero-cta:start --><!-- hero-cta:end -->\n";
 function render(p) {
   const es = p.lang === "es";
   const t = L[p.lang] || L.en;
@@ -143,7 +145,7 @@ ${headerHtml(p.lang, isLocal(p.lang) ? "/" : null, p.door)}
   <nav class="crumbs" aria-label="${t.crumbs}">${crumbs.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" › ")}</nav>
   <h1>${p.h1}${p.h1Note ? ` <small class="h1-note">${p.h1Note}</small>` : ""}</h1>
 ${p.claim ? "  <!-- claim:start --><!-- claim:end -->\n" : ""}  <p class="lead" id="what">${p.definition}</p>
-${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : ""}${p.quick ? `  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>\n` : ""}${pick}${sections}
+${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : isLocal(p.lang) ? STORE_TOP : ""}${p.quick ? `  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>\n` : ""}${p.storeTop === "quick" ? STORE_TOP : ""}${pick}${sections}
 ${videosHtml}  <section class="qa" id="faq"><h2>${t.faq}</h2>
     <div class="faq">
 ${faq}
@@ -285,13 +287,13 @@ writeFileSync(join(pub, "es/index.html"), homeHtml("es"));
 const COUNTRY = countryPages();
 for (const [path, html] of COUNTRY) write(path, html);
 // Shared parts inside the hand-written pages, between markers.
-const STATIC = [["about.html", "en", "/about"], ["support.html", "en", "/support"], ["es/soporte.html", "es", "/es/soporte"], ["404.html", "en", "/404"]];
+const STATIC = [["about.html", "en", "/about"], ["support.html", "en", "/support", "2026-12-24"], ["es/soporte.html", "es", "/es/soporte", "2026-12-24"], ["404.html", "en", "/404"]];
 let filled = 0;
-for (const [f, lang, path] of STATIC) {
+for (const [f, lang, path, updated] of STATIC) {
   const file = join(pub, f);
   let s = readFileSync(file, "utf8");
   const before = s;
-  s = s.replace(/<!-- footer:start -->[\s\S]*?<!-- footer:end -->/, `<!-- footer:start -->${footerHtml(lang)}<!-- footer:end -->`);
+  s = s.replace(/<!-- footer:start -->[\s\S]*?<!-- footer:end -->/, `<!-- footer:start -->${footerHtml(lang, updated)}<!-- footer:end -->`);
   s = s.replace(/<!-- waitlist:start -->[\s\S]*?<!-- waitlist:end -->/, storeCtaHtml(lang));
   if (!s.includes("<!-- footer:start -->")) { console.error(`NAMED STOP [NO_FOOTER_MARKER] ${f}`); process.exit(1); }
   if (s !== before) { writeFileSync(file, s); filled++; }

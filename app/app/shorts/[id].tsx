@@ -20,6 +20,7 @@ import { startRoute } from '../../src/model';
 import { usePlanPrices } from '../../src/purchases/prices';
 import { usePurchases } from '../../src/purchases/provider';
 import { useStories } from '../../src/screens/daily/Daily';
+import { offersPlans } from '../../src/gates';
 import { useSettings, useT } from '../../src/settings';
 import {
   FREE_SHORTS_LIMIT,
@@ -74,6 +75,7 @@ function LockedSlide({
   height,
   topInset,
   bottomInset,
+  offers,
   onClose,
   onUpgrade,
 }: {
@@ -83,6 +85,8 @@ function LockedSlide({
   height: number;
   topInset: number;
   bottomInset: number;
+  /** An adult is told what a plan adds; anyone else is told only what is free. */
+  offers: boolean;
   onClose: () => void;
   onUpgrade: () => void;
 }) {
@@ -126,18 +130,18 @@ function LockedSlide({
           }}
         >
           <Text style={{ fontFamily: fonts.mono, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase', color: dawn }}>
-            {t('shorts.lockedLabel')}
+            {t(offers ? 'shorts.lockedLabel' : 'free.locked')}
           </Text>
           <Text style={{ fontFamily: fonts.serif, fontSize: 24, lineHeight: 32, color: night.ink }}>
-            {t('shorts.upgradeTitle')}
+            {t(offers ? 'shorts.upgradeTitle' : 'free.shortsTitle')}
           </Text>
           <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 24, color: night.muted }}>
-            {t('shorts.upgradeBody', { count: FREE_SHORTS_LIMIT })}
+            {t(offers ? 'shorts.upgradeBody' : 'free.shorts', { count: FREE_SHORTS_LIMIT })}
           </Text>
-          <PillButton onPress={onUpgrade}>
+          {offers && <PillButton onPress={onUpgrade}>
             {t('shorts.upgradeCta')}
-          </PillButton>
-          {prices && (
+          </PillButton>}
+          {offers && prices && (
             <View style={{ gap: 2 }}>
               <Text style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 20, textAlign: 'center', color: night.muted }}>
                 {t('paid.offer.price', prices)}
@@ -374,6 +378,7 @@ export default function ShortsFeedScreen() {
                 height={height}
                 topInset={insets.top}
                 bottomInset={insets.bottom}
+                offers={offersPlans(settings.age)}
                 onClose={close}
                 onUpgrade={upgrade}
               />

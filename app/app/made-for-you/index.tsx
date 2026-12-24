@@ -1,6 +1,7 @@
 import { contentLanguage } from '../../src/i18n';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
+import { offersPlans } from '../../src/gates';
 import { onboarded, startRoute } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { isMadeForYouPreview, useMadeForYouPaid } from '../../src/madeForYou/paidStub';
@@ -26,6 +27,6 @@ export default function MadeForYouRoute() {
     crisis={previewState === 'crisis' ? previewCrisisText[locale] : undefined}
     context={{ age, door, kind, lang: contentLanguage(locale), shown: locale }}
     close={() => router.canGoBack() ? router.back() : router.replace('/nights')}
-    plans={() => router.push('/paid')}
+    plans={offersPlans(age) ? () => router.push('/paid') : undefined}
     play={row => router.push({ pathname: '/listen/[track]', params: { track: `made-for-you-${row.id}` } })} />;
 }
