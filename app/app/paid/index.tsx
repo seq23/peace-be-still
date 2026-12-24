@@ -7,6 +7,7 @@ import { PAID_CHAT_MESSAGES } from '../../src/gates';
 import { onboarded, startRoute } from '../../src/model';
 import { usePurchases } from '../../src/purchases/provider';
 import { plansFrom, type Plan } from '../../src/purchases/revenuecat';
+import { yearlySaving } from '../../src/purchases/saving';
 import { APPLE_SUBSCRIPTIONS, PLAY_SUBSCRIPTIONS } from '../../src/purchases/subscriptions';
 import type { Key } from '../../src/i18n';
 import { siteLinks } from '../../src/links';
@@ -134,9 +135,11 @@ export default function PaidScreen() {
             const equivalent = plan === 'yearly' && product.pricePerMonthString
               ? t('paid.equivalent', { price: product.pricePerMonthString })
               : null;
+            const percent = plan === 'yearly' ? yearlySaving(product.price, offers.monthly.product.price) : null;
+            const saving = percent === null ? null : t('paid.save', { percent });
             return (
               <Card key={plan} role="radio" selected={plan === selected} onPress={() => select(plan)}
-                label={`${name}, ${product.priceString} ${period}${equivalent ? `, ${equivalent}` : ''}`}
+                label={`${name}, ${product.priceString} ${period}${equivalent ? `, ${equivalent}` : ''}${saving ? `, ${saving}` : ''}`}
                 style={styles.row}>
                 <Text aria-hidden maxFontSizeMultiplier={NAME_SCALE} style={{ color: plan === selected ? c.accent : c.muted }}>{plan === selected ? '●' : '○'}</Text>
                 <View style={styles.grow}>
@@ -145,6 +148,8 @@ export default function PaidScreen() {
                     <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.mono, fontSize: 17, color: c.ink }}>{product.priceString}</Text>
                     {` ${period}${equivalent ? `, ${equivalent}` : ''}`}
                   </Body>
+                  {/* Smaller than the billed price above it (App Review 3.1.2: the billed amount is the largest). */}
+                  {saving ? <Text testID="yearly-saving" maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.strong, fontSize: 15, lineHeight: 20, color: c.accent }}>{saving}</Text> : null}
                 </View>
               </Card>
             );

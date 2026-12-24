@@ -38,6 +38,8 @@ export type ReminderState = {
   osDenied?: boolean;
   /** Which 3-6-9 reminders she turned on (morning, midday, night); unset when none. */
   parts369?: boolean[];
+  /** Her 3-6-9 switches while she is on the God's Word door, where 3-6-9 does not exist: back when she returns. */
+  kept369?: boolean[];
 };
 
 export const initialReminder: ReminderState = { on: false };
@@ -84,6 +86,7 @@ export function parseReminder(raw: unknown): ReminderState {
     ...(at(saved.notNowAt) !== undefined && { notNowAt: at(saved.notNowAt) }),
     ...(saved.osDenied === true && { osDenied: true }),
     ...(Array.isArray(saved.parts369) && saved.parts369.some(on => on === true) && { parts369: IDS_369.map((_, i) => saved.parts369![i] === true) }),
+    ...(Array.isArray(saved.kept369) && saved.kept369.some(on => on === true) && { kept369: IDS_369.map((_, i) => saved.kept369![i] === true) }),
   };
 }
 
@@ -105,7 +108,8 @@ export const withTime = (state: ReminderState, hour: number, minute: number): Re
 /** Books what the state asks for on a cleared schedule; throws when the phone cannot. */
 async function book(api: NotificationsApi, state: ReminderState, content: ReminderContent): Promise<ReminderState> {
   await api.cancelAll();
-  if (!content.may369 && state.parts369) state = { ...state, parts369: undefined };
+  if (!content.may369 && state.parts369) state = { ...state, parts369: undefined, kept369: state.parts369 };
+  if (content.may369 && state.kept369) state = { ...state, parts369: state.parts369 ?? state.kept369, kept369: undefined };
   if (!state.on && !has369(state)) return state;
   const permission = await api.getPermission();
   if (permission !== 'granted') {
@@ -169,7 +173,7 @@ export async function set369(api: NotificationsApi, state: ReminderState, conten
 
 /** Her wish was let go: its reminders stop, and the daily one (if on) comes back. */
 export const off369 = (api: NotificationsApi, state: ReminderState, content: ReminderContent) =>
-  (state.parts369 ? sync(api, { ...state, parts369: undefined }, content) : Promise.resolve(state));
+  (state.parts369 || state.kept369 ? sync(api, { ...state, parts369: undefined, kept369: undefined }, content) : Promise.resolve(state));
 
 /**
  * The only path to the phone's prompt, reached from a tap ("Turn on" on our pre-ask, or the Settings switch).
@@ -191,4 +195,4 @@ export async function turnOn(api: NotificationsApi, state: ReminderState, conten
 
 /** Off clears every scheduled notification at once, the 3-6-9 ones too. */
 export const turnOff = (api: NotificationsApi, state: ReminderState, content: ReminderContent) =>
-  stop(api, state, { ...state, on: false, parts369: undefined }, content);
+  stop(api, state, { ...state, on: false, parts369: undefined, kept369: undefined }, content);

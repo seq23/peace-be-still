@@ -8,7 +8,7 @@ import en from '../src/i18n/en.json';
 import es from '../src/i18n/es.json';
 import {
   ASK_AGAIN_MS, DEFAULT_TIMES, REMINDER_ID, reminderKind, timeOf, initialReminder, markFirstValue, notNow, parseReminder, shouldOffer, withTime,
-  sync, turnOff, turnOn, type NotificationsApi, type Permission,
+  sync, turnOff, turnOn, set369, off369, IDS_369, type NotificationsApi, type Permission,
 } from '../src/reminders/reminder';
 
 const content = { title: 'Peace Be Still', body: en['reminder.body.evening'], body369: en['reminder.body.369'], kind: 'evening' as const, may369: true };
@@ -161,4 +161,28 @@ test('the default time and the words follow the journey: 새벽기도 at dawn, M
   assert.deepEqual(booked, [[7, 0]]);
   await sync(phone, { on: true }, content);
   assert.deepEqual(booked, [[20, 30]]);
+});
+
+test('3-6-9 reminders come back after a change of door, and never ring on the God\'s Word door', async () => {
+  const phone = fakePhone('granted');
+  const faith = { ...content, may369: false };
+  let state = await set369(phone, markFirstValue(initialReminder), content, 0, true);
+  state = await set369(phone, state, content, 2, true);
+  assert.deepEqual([...phone.schedule.keys()], [IDS_369[0], IDS_369[2]]);
+  // Over to the other door, with the app closed and reopened there: nothing of 3-6-9 rings or shows.
+  state = await sync(phone, state, faith);
+  state = await sync(phone, parseReminder(JSON.parse(JSON.stringify(state))), faith);
+  assert.equal(phone.schedule.size, 0);
+  assert.equal(state.parts369, undefined);
+  // Back again: the two she chose, as before.
+  state = await sync(phone, parseReminder(JSON.parse(JSON.stringify(state))), content);
+  assert.deepEqual([...phone.schedule.keys()], [IDS_369[0], IDS_369[2]]);
+  // Turned off, or her wish let go, while away: they stay gone.
+  for (const gone of [turnOff, off369]) {
+    const away = await gone(phone, await sync(phone, state, faith), faith);
+    await sync(phone, away, content);
+    assert.equal(phone.schedule.size, 0, gone.name);
+  }
+  // The lock screen says nothing about 3-6-9.
+  for (const all of [en, es]) assert.doesNotMatch(all['reminder.body.369'], /3|6|9/);
 });

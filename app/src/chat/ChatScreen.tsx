@@ -15,7 +15,7 @@ import { crisisLinks as linksFor, type HelpLink } from './crisisLines';
 import { FREE_CHAT_MESSAGES, offersPlans, PAID_CHAT_MESSAGES, TEEN_AI_ANSWERS_DAILY } from '../gates';
 import { usePurchases } from '../purchases/provider';
 import { usePlanPrices } from '../purchases/prices';
-import { PaidCard } from '../purchases/PaidOffer';
+import { PaidCard, UnlimitedNote } from '../purchases/PaidOffer';
 import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
 import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, sendErrorKey, STILL_WRITING_MS, type ReportReason } from './api';
@@ -163,7 +163,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       <Text style={[s.title, { color: c.ink }]}>{t('chat.free.title')}</Text>
       <Text style={[s.body, { color: c.ink }]}>{t(teen ? 'chat.free.bodyTeen' : 'chat.free.body')}</Text>
       {/* A child, or an age not yet known, is not offered a plan (gates offersPlans). */}
-      {offersPlans(settings.age) && <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t(teen ? 'chat.teen.planNoPrice' : 'chat.free.private', { count })}</Text>}
+      {offersPlans(settings.age) && <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : (teen ? t('chat.teen.planNoPrice', { count }) : t('chat.free.private', { line: t('paid.fairUse', { count }) }))}</Text>}
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" testID="free-continue" onPress={() => { setFreeOk(true); setAccepted(true); void remember(FREE_CONSENT_KEY); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.free.continue')}</Text>
@@ -296,6 +296,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
             <Pressable accessibilityRole="button" testID="limit-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
               <Text style={[s.linkText, { color: c.accent }]}>{e.res.firstPrivate || firstPrivate ? keepPrivate : monthly ? t('chat.limit.upgrade', { price: monthly }) : t('chat.limit.upgradeNoPrice')}</Text>
             </Pressable>
+            {!(e.res.firstPrivate || firstPrivate) && <UnlimitedNote age={settings.age} t={t} />}
             <Text style={[s.body, { color: c.muted }]}>{t('chat.limit.tomorrow', { count: teenWall(e.res) ? TEEN_AI_ANSWERS_DAILY : FREE_CHAT_MESSAGES })}</Text>
           </View> : null}
           {e.res.upgrade && e.res.kind !== 'crisis' && e.res.kind !== 'limit' && !teenWall(e.res) && !paid && offersPlans(settings.age) ? <Pressable accessibilityRole="button" testID="chat-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>

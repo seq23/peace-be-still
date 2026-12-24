@@ -7,7 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
-import { offersPlans } from '../gates';
+import { offersPlans, PAID_CHAT_MESSAGES } from '../gates';
 import type { Key } from '../i18n';
 import { showsOwnNight } from '../ownNight/Entry';
 import { useSettings, useT } from '../settings';
@@ -32,6 +32,15 @@ function offerWords(settings: Who): { head: Key; body: Key } {
   return { head: 'paid.offer.head.mindset', body: showsOwnNight(settings) ? 'paid.offer.body.mindsetOwnNight' : 'paid.offer.body.mindset' };
 }
 
+/** Her ruling 24 Dec 2026: the word "Unlimited" never shows without this whole line beside it. One text key per
+ * reader (a teen's words are never training data on any route), so it changes in one place. */
+export function UnlimitedNote({ age, t }: { age: string | null; t: ReturnType<typeof useT> }) {
+  const c = usePalette();
+  return <Text testID="unlimited-note" style={{ fontFamily: fonts.body, fontSize: 13, lineHeight: 18, textAlign: 'center', color: c.muted }}>
+    {t(age === 'teen' ? 'paid.fairUseTeen' : 'paid.fairUse', { count: PAID_CHAT_MESSAGES })}
+  </Text>;
+}
+
 function PriceLine({ t }: { t: ReturnType<typeof useT> }) {
   const c = usePalette();
   const prices = usePlanPrices();
@@ -54,6 +63,7 @@ export function PaidButton() {
   if (paid) return <LinkRow label={t('paid.yours')} value={t('paid.yours.value')} onPress={() => router.push('/paid')} />;
   return <View testID="paid-button" style={{ gap: 8, marginVertical: 4 }}>
     <PillButton onPress={() => router.push('/paid')}>{t(offerAction(settings))}</PillButton>
+    <UnlimitedNote age={settings.age} t={t} />
     <PriceLine t={t} />
   </View>;
 }
@@ -84,6 +94,7 @@ export function PaidCard() {
       <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }}>{t(words.head)}</Text>
       <Body capped>{t(words.body)}</Body>
       <PillButton onPress={() => router.push('/paid')}>{t(offerAction(settings))}</PillButton>
+      <UnlimitedNote age={settings.age} t={t} />
       <PriceLine t={t} />
       <TextLink onPress={notNow} style={{ alignSelf: 'center' }}>{t('paid.offer.notNow')}</TextLink>
     </View>

@@ -10,7 +10,7 @@ No accounts or sign-in, so no demo account.
 
 HOW TO REACH EACH PART
 1. On "What do you need tonight?" tap "With God's Word". Enter birth year 1990, pick any start, continue. The app opens on Today.
-2. Chat tab: before the first free chat, a screen says the free AI service may keep what is typed, and offers "Continue with free chat" or "See paid plans". Nothing is sent without that tap.
+2. Chat tab: before the first free chat, a screen says the free AI service may keep what is typed, and offers "Continue with free chat" or "Upgrade my chat". Nothing is sent without that tap.
 3. Bible tab: the whole Bible, free. KJV; Reina-Valera 1909 (Spanish); 개역한글 1961 (Korean); Chinese Union Version 1919 (Chinese).
 4. Nights tab: Psalm Nights and other whispered audio (English and Spanish). The first night is free, then one a week.
 5. Today: "For when…" lists nine moments, e.g. "For when you've lost someone": verses, quiet words, "Talk it through" (fills the Bible chat box; nothing is sent) and, where it fits, the region's crisis line. From midnight to 5 AM, Nights and Today show one "Go back to sleep" button (Psalm 4, free).

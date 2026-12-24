@@ -41,12 +41,16 @@ let purchaseError: string | undefined;
 let restorePaid = false;
 let restoreWait: Promise<void> | undefined;
 let introPrice: object | null = null;
+// The store's number for each price; a test takes one away to see the saving line go.
+let yearlyPrice: number | undefined = 38.49;
+let monthlyPrice: number | undefined = 6.29;
 const packageFor = (plan: 'yearly' | 'monthly') => ({
   identifier: plan === 'yearly' ? '$rc_annual' : '$rc_monthly',
   product: {
     // RevenueCat names a Play subscription's base plan `<subscription id>:<base plan id>`.
     identifier: (globalThis as any).__pbsPlatform === 'android' ? `${products.products[plan].id}:${products.products[plan].playBasePlan}` : products.products[plan].id,
     subscriptionPeriod: plan === 'yearly' ? 'P1Y' : 'P1M',
+    price: plan === 'yearly' ? yearlyPrice : monthlyPrice,
     priceString: plan === 'yearly' ? '$38.49' : '$6.29',
     pricePerMonthString: plan === 'yearly' ? '$3.21' : null,
     introPrice,
@@ -2337,8 +2341,8 @@ test('the rendered paid lane discloses benefits, actual store prices, renewal te
       assert.ok(renewal.length > 0);
       for (const n of renewal) assert.ok([n.props.style].flat(9).filter(Boolean).every((x: any) => x.fontSize === undefined || x.fontSize <= 12));
       for (const meaning of es
-        ? [/memoria/, /cada noche/, /historias anteriores/, /sin conexión/, /sin período de prueba/i, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes\\.`), /Lo que escribes en los mensajes que responde el servicio de IA de pago/, /servicios de IA gratis, que pueden usarlo para entrenar/, /24 horas/]
-        : [/remembers/, /every night/, /past story/, /offline/, /no trial/i, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, chat keeps going on free AI services that may use what you type\\.`), /What you type in messages the paid AI service answers is not used to improve its AI\./, /free AI services first, and they may use it for training/, /24 hours/]) {
+        ? [/memoria/, /cada noche/, /historias anteriores/, /sin conexión/, /cancela cuando quieras/, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles\\.`), /Lo que escribes en los mensajes que responde el servicio de IA de pago/, /servicios de IA gratis, que pueden usarlo para mejorar su IA/, /24 horas/]
+        : [/remembers/, /every night/, /past story/, /offline/, /cancel any time/, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available\\.`), /What you type in messages the paid AI service answers is not used to improve its AI\./, /free AI services first, and they may use it to improve their AI/, /24 hours/]) {
         assert.match(strings(tree), meaning);
       }
       await press(tree, /\$6\.29/);
@@ -2502,7 +2506,7 @@ test('on Android the paid lane sells the Google Play plans with Google Play\'s o
     try {
       assert.match(textOf(radios(tree)[0]), /\$38\.49/);
       assert.match(textOf(radios(tree)[1]), /\$6\.29/);
-      assert.match(strings(tree), es ? /Google Play cobra \$38\.49.*cada año/ : /Google Play charges \$38\.49.*renews yearly/);
+      assert.match(strings(tree), es ? /Google Play cobra \$38\.49.*cada año/ : /Google Play charges \$38\.49.*Renews yearly/);
       assert.match(strings(tree), es ? /cuenta de Google Play/ : /Google Play account/);
       assert.doesNotMatch(strings(tree), /Apple|App Store/);
       const links: string[] = [];
@@ -4492,6 +4496,32 @@ test('Settings: the free lane gets the one still-water button, verb first, with 
   } finally { await act(async () => child.unmount()); }
 });
 
+test('"Unlimited" never shows without the whole line beside it: card, Settings button and plan screen, adult and teen, five languages', async () => {
+  const UNLIMITED = /unlimited|ilimitad|무제한|无限|無限/i;
+  local.delete(OFFER_HIDDEN_KEY);
+  asSubscriber(false);
+  for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
+    const words = require(`../src/i18n/${language}.json`) as Record<string, string>;
+    for (const age of ['adult', 'teen'] as const) for (const door of ['faith', 'mindset'] as const) {
+      const person = { ...readyForPaid, language, age, voice: age === 'teen' ? 'plain' : readyForPaid.voice, ...(door === 'mindset' ? { door, journey: 'imagination-nights' } : {}) } as Settings;
+      const note = words[age === 'teen' ? 'paid.fairUseTeen' : 'paid.fairUse']!.replace('%{count}', '50');
+      let claimed = 0;
+      for (const screen of ['today', 'settings', 'paid'] as const) {
+        const tree = screen === 'paid' ? await mountPaid(person) : await mount(screen, person);
+        try {
+          await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+          const seen = strings(tree);
+          if (!UNLIMITED.test(seen)) continue;
+          claimed++;
+          assert.ok(seen.includes(note), `${language} ${age} ${door} ${screen}: "Unlimited" without its line: ${seen}`);
+          if (age === 'teen') assert.ok(!seen.includes(words['paid.fairUse']!.replace('%{count}', '50')), `${language} ${door} ${screen}: the adult line on a teen's phone`);
+        } finally { if (screen === 'paid') await closePaid(tree); else await act(async () => tree.unmount()); }
+      }
+      assert.ok(claimed >= 2, `${language} ${age} ${door}: only ${claimed} screens said the word, so this test watched almost nothing`);
+    }
+  }
+});
+
 test('Today and the empty chat: an adult or a teen on the free lane sees one calm paid card under today\'s items (door words, store prices, Not now for two weeks); a member or a child never does', async () => {
   local.delete(OFFER_HIDDEN_KEY);
   const card = (tree: ReactTestRenderer) => tree.root.findAll(n => n.props.testID === 'paid-card' && (n.type as unknown) === 'View');
@@ -4527,6 +4557,8 @@ test('Today and the empty chat: an adult or a teen on the free lane sees one cal
       assert.equal(card(mind).length, 1);
       const words = textOf(card(mind)[0]);
       assert.ok(words.includes(en['paid.offer.head.mindset']) && !words.includes(en['paid.offer.head.faith']) && !/Bible/.test(words), words);
+      // The word "unlimited" has its whole line on the same card, small, under the button.
+      assert.ok(words.indexOf(en['paid.fairUse'].replace('%{count}', '50')) > words.indexOf(en['paid.offer.cta.mindset']), words);
     } finally { await act(async () => mind.unmount()); }
     local.delete(OFFER_HIDDEN_KEY);
     for (const door of ['faith', 'mindset'] as const) {
@@ -4553,6 +4585,33 @@ test('Today and the empty chat: an adult or a teen on the free lane sees one cal
   try { assert.equal(card(child).length, 0); } finally { await act(async () => child.unmount()); }
 });
 
+
+test('The price screen says what the yearly plan saves against paying monthly, from the two live prices, smaller than the billed price; hidden without both or under 10%', async () => {
+  asSubscriber(false);
+  const line = (percent: number) => en['paid.save'].replace('%{percent}', String(percent));
+  try {
+    // $38.49 against 12 x $6.29 is 49.004%; $38 is 49.7%, which stays 49.
+    for (const [yearly, monthly, percent] of [[38.49, 6.29, 49], [38, 6.29, 49], [70, 6.29, null], [undefined, 6.29, null], [38.49, undefined, null]] as const) {
+      yearlyPrice = yearly;
+      monthlyPrice = monthly;
+      const tree = await mountPaid(readyForPaid);
+      try {
+        await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+        const shown = tree.root.findAll(n => n.props.testID === 'yearly-saving' && (n.type as unknown) === 'Text');
+        assert.equal(shown.length, percent === null ? 0 : 1, `${yearly} against ${monthly}: ${strings(tree)}`);
+        const cards = tree.root.findAll(n => n.props.accessibilityRole === 'radio' || n.props.role === 'radio').map(n => String(n.props.accessibilityLabel ?? n.props.label));
+        if (percent === null) {
+          assert.ok(cards.every(label => !label.includes('%')), cards.join(' | '));
+          continue;
+        }
+        assert.equal(textOf(shown[0]!), line(percent));
+        assert.ok(cards.some(label => label.includes(line(percent))), cards.join(' | '));
+        const billed = tree.root.findAll(n => (n.type as unknown) === 'Text' && n.children[0] === '$38.49')[0]!;
+        assert.ok([shown[0]!.props.style].flat()[0].fontSize < [billed.props.style].flat()[0].fontSize, 'the billed amount stays the largest');
+      } finally { await closePaid(tree); }
+    }
+  } finally { yearlyPrice = 38.49; monthlyPrice = 6.29; storePaid = false; (globalThis as any).__pbsPlatform = 'web'; (globalThis as any).__pbsExpoConfig = undefined; }
+});
 
 test('Today\'s verse card names its reference while the bundled Bible is still opening (fresh install, slow first open)', async () => {
   (globalThis as any).__pbsSqlFailures = 3;

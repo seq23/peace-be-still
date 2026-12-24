@@ -14,7 +14,7 @@ export function hasPaid(info: CustomerInfo): boolean {
 }
 
 type PlanPackage = Pick<PurchasesPackage, 'identifier'> & {
-  product: Pick<PurchasesPackage['product'], 'identifier' | 'subscriptionPeriod' | 'introPrice' | 'priceString' | 'pricePerMonthString'>;
+  product: Pick<PurchasesPackage['product'], 'identifier' | 'subscriptionPeriod' | 'introPrice' | 'price' | 'priceString' | 'pricePerMonthString'>;
 };
 
 /** The store's id for a plan: Apple's product id, or on Google Play `<subscription id>:<base plan id>` (RevenueCat's
@@ -50,6 +50,7 @@ export const previewStore = {
           identifier: product.id,
           subscriptionPeriod: annual ? 'P1Y' : 'P1M',
           introPrice: null,
+          price,
           priceString: dollars.format(price),
           pricePerMonthString: annual ? dollars.format(price / 12) : null,
         },

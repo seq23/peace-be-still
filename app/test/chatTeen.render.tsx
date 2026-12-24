@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { create, act, ReactTestRenderer } from 'react-test-renderer';
 import products from '../src/config/products.json';
+import { PAID_CHAT_MESSAGES } from '../src/gates';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 const quiet = console.error;
@@ -54,7 +55,9 @@ for (const language of ['en', 'es']) {
         assert.ok(texts(tree).includes(words[teen ? 'chat.free.bodyTeen' : 'chat.free.body']), 'what free chat does with her words still shows');
         assert.ok(!texts(tree).includes(words[teen ? 'chat.free.body' : 'chat.free.bodyTeen']), 'and not the other age\'s words');
         if (teen) assert.doesNotMatch(texts(tree), /may (keep|use)|free AI services may|puede[n]? (guardar|usar)/);
-        const planStart = words[teen ? 'chat.teen.planNoPrice' : 'chat.free.private'].split('%{count}')[0];
+        // An adult's plan line is the fair-use line, word for word.
+        const planStart = teen ? words['chat.teen.planNoPrice'].split('%{count}')[0]
+          : words['chat.free.private'].replace('%{line}', words['paid.fairUse'].replace('%{count}', String(PAID_CHAT_MESSAGES)));
         if (teen && hadFirst) assert.ok(texts(tree).includes(planStart), 'after a private first chat too');
         const offered = age === 'adult' || age === 'teen';
         assert.equal(has(tree, 'free-private'), offered, 'the button to paid plans');
