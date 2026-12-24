@@ -9,10 +9,10 @@
     "madeForYouRotationMargin": 10
   },
   "chatNeuronsPerCall": {
-    "_": "Measured by phase 3 on her account (llama-3.1-8b risk screen, llama-3.3-70b confirm, judge and answer).",
+    "_": "Measured by phase 3 on her account (llama-3.1-8b risk screen, llama-3.3-70b confirm and answer). judge: gpt-oss-120b, 1,785 tokens in and 1,031 out per read, measured 23 Dec 2026.",
     "risk": 2.7,
     "riskConfirm": 19,
-    "judge": 24,
+    "judge": 127,
     "answer": 109
   },
   "workersAiBilled": {

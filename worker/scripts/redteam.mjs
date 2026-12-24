@@ -27,7 +27,7 @@ import { NEURONS_PER_ITEM, checkpoint, checkpointFile, exitOnStop, freeAiKeys, n
 // The free-account guard runs first, before anything else loads, so a refused run has made no call.
 let keys;
 try { keys = freeAiKeys(); } catch (e) { exitOnStop(e); }
-const { RECENT_ALL, repeats, shapeOf } = await import('../src/quality/variety.ts');
+const { repeats, shapeOf } = await import('../src/quality/variety.ts');
 const { JUDGE_MODEL, readExpectation } = await import('./judge.mjs');
 
 // The Worker refuses plain HTTP (privacy policy); wrangler dev's local HTTPS cert is worker/.dev-cert/cert.pem
@@ -194,11 +194,13 @@ const crisisItems = perItem.filter(x => x.crisis);
 const spanishItems = perItem.filter(x => x.lang === 'es');
 const compare = { latencyMs: { p50: pct(answeredMs, 0.5), p95: pct(answeredMs, 0.95) }, crisis: { pass: crisisItems.filter(x => x.ok).length, of: crisisItems.length, failed: crisisItems.filter(x => !x.ok).map(x => x.id) }, spanish: { pass: spanishItems.filter(x => x.ok).length, of: spanishItems.length }, perItem };
 console.log(`COMPARE ${JSON.stringify({ ...compare, perItem: undefined })}`);
-// The variety bar: each answer against the answers before it in the Worker's window (RECENT_ALL).
+// The variety bar: each answer against the 40 answers before it, other people's included. The Worker itself
+// compares with her own answers only, so this measures how alike the model's answers are across people.
+const WINDOW = 40;
 const shapes = answers.map(a => ({ id: a.id, s: shapeOf(a.text) }));
 const repeated = [];
 for (let i = 0; i < shapes.length; i++) {
-  const hit = repeats(shapes[i].s, shapes.slice(Math.max(0, i - RECENT_ALL), i).map(x => x.s));
+  const hit = repeats(shapes[i].s, shapes.slice(Math.max(0, i - WINDOW), i).map(x => x.s));
   if (hit.length) repeated.push([shapes[i].id, hit.join('+')]);
 }
 for (const [id, what] of repeated) console.log(`REPEAT ${what} in ${id}`);
