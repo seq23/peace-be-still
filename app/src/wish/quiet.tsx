@@ -2,7 +2,7 @@
 // No model reads anything here, and nothing here sends anything anywhere.
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { AccessibilityInfo, Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { AccessibilityInfo, Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { clock } from '../clock';
 import { Body, Card, hangulWords, Label, PillButton, TextLink, usePalette } from '../ui';
 import { fonts, night } from '../theme/tokens';
@@ -183,7 +183,8 @@ export function Minute({ wishId }: { wishId: string }) {
 
   const prompt = t(MINUTE_PROMPTS[left > 40 ? 0 : left > 20 ? 1 : 2]);
   const words = from !== null ? prompt : finished ? t('quiet.minute.done') : null;
-  useEffect(() => { if (words) AccessibilityInfo.announceForAccessibility(words); }, [words]);
+  // Android reads the polite region below by itself; only an iPhone needs to be told, or Android hears it twice.
+  useEffect(() => { if (words && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(words); }, [words]);
 
   return <View style={{ gap: 14 }}>
     <View accessibilityLiveRegion="polite" style={{ gap: 14, minHeight: 120, justifyContent: 'center' }}>

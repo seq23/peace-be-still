@@ -5254,6 +5254,35 @@ wishTest('wheel: a numbered list that never passes twelve lines, kept on the pho
   await closePaid(way);
 });
 
+wishTest('wheel: twelve full lines are kept whole, none cut off', async () => {
+  await phoneWithWish(); setHour(12);
+  const way = await wayMount('wheel');
+  const full = Array.from({ length: 12 }, (_, i) => String.fromCharCode(97 + i).repeat(280));
+  for (let i = 0; i < 12; i++) {
+    assert.equal(host(way, 'TextInput')[i].props.maxLength, 280, 'a line stops where the kept page can hold twelve of them');
+    await act(async () => host(way, 'TextInput')[i].props.onChangeText(full[i]));
+  }
+  await press(way, en['quiet.wheel.done']);
+  await later(30);
+  assert.equal((storedWish().pages as Array<{ text: string }>)[0].text, full.join('\n'));
+  await closePaid(way);
+});
+
+wishTest('quiet minute on Android: the polite region reads each prompt, and nothing is said a second time', async () => {
+  await phoneWithWish(); setHour(12);
+  const heard: string[] = [];
+  (globalThis as any).__pbsAnnounced = heard;
+  (globalThis as any).__pbsPlatform = 'android';
+  try {
+    const way = await wayMount('minute');
+    await press(way, en['quiet.minute.start']);
+    const polite = way.root.findAll(n => (n.type as unknown) === 'View' && n.props.accessibilityLiveRegion === 'polite');
+    assert.ok(polite.some(n => textOf(n).includes(en['quiet.minute.prompt1'])), strings(way));
+    assert.deepEqual(heard, []);
+    await closePaid(way);
+  } finally { (globalThis as any).__pbsAnnounced = undefined; }
+});
+
 wishTest('quiet minute: the count follows the clock, Stop marks nothing, and the full minute marks today', async () => {
   await phoneWithWish(); setHour(12);
   const start = clock.now().getTime();
@@ -5261,6 +5290,7 @@ wishTest('quiet minute: the count follows the clock, Stop marks nothing, and the
   clock.now = () => new Date(start + gone);
   const heard: string[] = [];
   (globalThis as any).__pbsAnnounced = heard;
+  (globalThis as any).__pbsPlatform = 'ios';
   try {
     const way = await wayMount('minute');
     await press(way, en['quiet.minute.start']);
