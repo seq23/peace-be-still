@@ -31,6 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { cleanScroll, cutAtEdges, BUTTON_MAX, SAFE } from './frame.mjs';
 import { asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
+import { badOnScreen } from './badScreen.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -244,7 +245,7 @@ const PLAY_CUSTOM = {
     ['04', 'today', '/today', 'light', 'Everything for today on one screen', 'Today’s verse, story and reading plans', 'Open declaration', { hour: '7' }],
     ['05', 'plans', '/today/plans', 'light', 'Seven-day plans, free', 'A week of rest, of courage, of mercy', 'A week of rest'],
     ['06', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to a whispered Psalm', 'Your first night is free, then one a week', 'my shepherd', night],
-    ['07', 'stories', '/nights', 'dark', 'Bible stories to read or hear', 'Read aloud, every verse King James', 'Bible Stories', { tap: ['Bible Stories'], scroll: 'Bible Stories', gap: 58 }],
+    ['07', 'stories', '/nights', 'dark', 'Bible stories to read or hear', 'Read aloud, every verse King James', 'Bible Stories', { tap: ['Bible Stories'], scroll: 'Bible Stories', gap: 50 }],
     ['08', 'grief', '/grief', 'light', 'For when you’ve lost someone', 'Verses and a few quiet words to say', "For when you've lost someone"],
   ]),
   'imagination-nights en-US': shots(S.mindset, [
@@ -393,8 +394,6 @@ const FEATURE_MAIN = {
 // "My voice" / "Mi voz" is the iPhone-only recording choice, a label on its own line; Psalm 5:3 ("My voice shalt thou hear") in a chat answer is Scripture, not that label.
 const NOT_ON_ANDROID = /\bApple\b|App Store|iPhone|Restore Purchases|Restaurar compras|Ask to Buy|^\s*(?:My voice|Mi voz)\s*$/m;
 const PREVIEW_LABEL = /^(Preview|Vista previa|미리보기|预览|預覽) · /;
-// TEST is the preview's own label (the TEST recording), matched as a whole word so "Testament" is not one.
-const BAD = /could not be loaded|no se pudo cargar|not available here|no está disponible|\bTEST\b|\(preview\)|\(vista previa\)/i;
 const T = { light: { bg: '#F4F0E6', ink: '#0E1A22', muted: '#4F5B63', line: '#DCD5C6' }, dark: { bg: '#0E1A22', ink: '#F4F0E6', muted: '#A9B6BC', line: '#2A3B46' } };
 const SIZES = [{ type: 'APP_IPHONE_67', w: 1320, h: 2868 }, { type: 'APP_IPHONE_65', w: 1284, h: 2778 }];
 const serif = (locale) => SCRIPT[locale] ? `Noto Serif ${SCRIPT[locale]}` : 'Libre Caslon Text';
@@ -668,7 +667,7 @@ for (const shot of RUN) {
   const chatBad = shot.chat && (answer?.kind !== 'answer' || !answer?.ai || !answer?.text) ? `chat answered ${answer?.kind ?? 'nothing'}` : null;
   const playBad = shot.playAt && position !== 'not started' && !(position ?? []).some(p => p >= shot.playAt - 5) ? `night not moved to ${shot.playAt}s (${JSON.stringify(position)})` : null;
   const english = /^(?:ko|zh)/.test(shot.locale) ? onScreen.replace(/Peace Be Still|\bAI\b/g, '').match(/[A-Za-z]{2,}(?:[ '’-]+[A-Za-z]+)*/)?.[0] : null;
-  const notReady = english ? `English on a ${shot.locale} screen: ${english}` : BAD.test(onScreen) ? onScreen.match(BAD)?.[0] : PLAY && NOT_ON_ANDROID.test(`${onScreen}\n${shot.caption}\n${shot.sub}`) ? `${`${onScreen}\n${shot.caption}\n${shot.sub}`.match(NOT_ON_ANDROID)?.[0]} (not on Android)` : chatBad ?? playBad;
+  const notReady = english ? `English on a ${shot.locale} screen: ${english}` : badOnScreen(onScreen) ?? (PLAY && NOT_ON_ANDROID.test(`${onScreen}\n${shot.caption}\n${shot.sub}`) ? `${`${onScreen}\n${shot.caption}\n${shot.sub}`.match(NOT_ON_ANDROID)?.[0]} (not on Android)` : chatBad ?? playBad);
   const cutBad = cut.length ? `cut at the ${cut[0].edge} edge: "${cut[0].text}" (${cut[0].top}..${cut[0].bottom})` : null;
   if (missing || notReady || cutBad || errors.length) bad.push({ id: shot.id, missing, notReady: notReady ?? cutBad, cut, errors });
   await ctx.close();

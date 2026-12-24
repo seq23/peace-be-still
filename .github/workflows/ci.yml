@@ -48,7 +48,7 @@ jobs:
       # The PR app check's locked-file step (scripts/leave-out-locked.mjs) leaves out ciphertext only.
       - run: node --test scripts/test/leave-out-locked.test.mjs
       # A store-shot chat retry is a new install, never a walled second conversation (scripts/store-shots/chatRetry.mjs).
-      - run: node --test scripts/test/store-shots-chat-retry.test.mjs
+      - run: node --test scripts/test/store-shots-chat-retry.test.mjs scripts/test/store-shots-bad-screen.test.mjs
       # The Search Loop's pages reach the live site: its push starts no Site run, so the loop starts it (scripts/deploy/site-gap.mjs).
       - run: node --test scripts/test/site-gap.test.mjs
       # A site change runs the app tests: they read the built pages (main red, 22 Dec 2026).
