@@ -59,7 +59,7 @@ function door(parts: Partial<typeof phone> = {}) {
 }
 
 const wish = { id: 'w1', text: HERS, at: 1 };
-const saved = (over: object | null = {}) => ({ failed: false, book: { wish: over && { ...wish, ...over }, pages: [], seen: [], monthly: null } });
+const saved = (over: object | null = {}) => ({ failed: false, book: { wish: over && { ...wish, ...over }, pages: [], seen: [], monthly: null, letters: [], letterDraft: '' } });
 const mindset: Settings = { ...initial, door: 'mindset', age: 'adult', language: 'en' };
 const chose: Settings = { ...mindset, widgetWish: 'w1' };
 
