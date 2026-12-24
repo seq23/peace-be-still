@@ -2348,8 +2348,8 @@ test('the rendered paid lane discloses benefits, actual store prices, renewal te
       assert.ok(renewal.length > 0);
       for (const n of renewal) assert.ok([n.props.style].flat(9).filter(Boolean).every((x: any) => x.fontSize === undefined || x.fontSize <= 12));
       for (const meaning of es
-        ? [/memoria/, /cada noche/, /historias anteriores/, /sin conexión/, /cancela cuando quieras/, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles\\.`), /Lo que escribes en los mensajes que responde el servicio de IA de pago/, /servicios de IA gratis, que pueden usarlo para mejorar su IA/, /24 horas/]
-        : [/remembers/, /every night/, /past story/, /offline/, /cancel any time/, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available\\.`), /What you type in messages the paid AI service answers is not used to improve its AI\./, /free AI services first, and they may use it to improve their AI/, /24 hours/]) {
+        ? [/memoria/, /cada noche/, /historias anteriores/, /sin señal/, /cancela cuando quieras/, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles\\.`), /servicios de IA gratis, que pueden usarlo para mejorar su IA/, /24 horas/]
+        : [/remembers/, /every night/, /past story/, /no signal/, /cancel any time/, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available\\.`), /free AI services first, and they may use it to improve their AI/, /24 hours/]) {
         assert.match(strings(tree), meaning);
       }
       await press(tree, /\$6\.29/);
@@ -2376,7 +2376,7 @@ test('checkout uses the existing install identity and selected package and switc
   try {
     assert.equal(gate(tree), 'false true');
     await press(tree, /\$6\.29/);
-    await press(tree, /Join /);
+    await press(tree, /Start tonight: /);
     assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.monthly.id]);
     assert.equal(gate(tree), 'true true');
     assert.match(strings(tree), /paid access is active/);
@@ -2417,7 +2417,7 @@ test('a teen on the paywall sees each plan and price and reaches the store\'s pu
       for (const key of ['paid.noTrainingTeen', 'paid.madeForYouNoteTeen'] as const) assert.ok(strings(tree).includes(en[key]), `${door}: ${key}`);
       assert.ok(strings(tree).includes(en['paid.fairUseTeen'].replace('%{count}', '50')), `${door}: the teen limit line`);
       assert.doesNotMatch(strings(tree), /may use|use what you type to improve/, `${door}: ${strings(tree)}`);
-      await press(tree, /Join /);
+      await press(tree, /Start tonight: /);
       assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id], `${door}: the store is asked to sell it`);
     } finally { await closePaid(tree); }
   }
@@ -2473,7 +2473,7 @@ test('Made for you: the line under a teen\'s note says AI services do not train 
 test('Ask to Buy leaves paid access locked until the RevenueCat listener reports approval', async () => {
   const tree = await mountPaid({ ...readyForPaid, age: 'teen' }, () => { purchaseError = '20'; });
   try {
-    await press(tree, /Join /);
+    await press(tree, /Start tonight: /);
     assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id]);
     assert.ok(strings(tree).includes(en['paid.askToBuy']), strings(tree));
     assert.equal(gate(tree), 'false true');
@@ -2487,7 +2487,7 @@ test('Ask to Buy leaves paid access locked until the RevenueCat listener reports
 test('a pending purchase leaves paid access locked until the RevenueCat listener reports approval', async () => {
   const tree = await mountPaid(readyForPaid, () => { purchaseError = '20'; });
   try {
-    await press(tree, /Join /);
+    await press(tree, /Start tonight: /);
     assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id]);
     assert.match(strings(tree), /still confirming your purchase/);
     assert.equal(gate(tree), 'false true');
@@ -2501,11 +2501,11 @@ test('a pending purchase leaves paid access locked until the RevenueCat listener
 test('failure leaves the free lane in place and makes checkout available again', async () => {
   const tree = await mountPaid({ ...readyForPaid, language: 'es' }, () => { purchaseError = '2'; });
   try {
-    await press(tree, /Suscríbete/);
+    await press(tree, /Empieza esta noche: /);
     assert.match(strings(tree), /completar la compra/i);
     assert.equal(gate(tree), 'false true');
     purchaseError = undefined;
-    await press(tree, /Suscríbete/);
+    await press(tree, /Empieza esta noche: /);
     assert.equal(gate(tree), 'true true');
   } finally { await closePaid(tree); }
 });
@@ -2543,7 +2543,7 @@ test('on Android the paid lane sells the Google Play plans with Google Play\'s o
       await press(tree, es ? /dos toques/ : /two taps/);
       assert.deepEqual(links, [PLAY_SUBSCRIPTIONS]);
       await press(tree, /\$6\.29/);
-      await press(tree, es ? /Suscríbete/ : /Join /);
+      await press(tree, es ? /Empieza esta noche: / : /Start tonight: /);
       assert.deepEqual(fakePurchaseCalls, ['render-install', `${products.products.monthly.id}:${products.products.monthly.playBasePlan}`]);
       assert.equal(gate(tree), 'true true');
     } finally { await closePaid(tree); }
@@ -2644,7 +2644,7 @@ test('a first purchase provisions and persists the shared install identity befor
   try {
     assert.deepEqual(requests, []);
     assert.equal(chatRecord, null, 'opening the price screen makes no install identity');
-    await press(tree, /Join /);
+    await press(tree, /Start tonight: /);
     assert.match(requests[0], /\/token$/);
     assert.equal(requests.length, 1);
     assert.deepEqual(JSON.parse(chatRecord!), { token: 'new-token', age: 'adult', installId: 'new-install' });
@@ -2673,8 +2673,8 @@ test('the web preview shows configured prices and renewal terms without opening 
         assert.match(textOf(paidControls(tree)[0]), previewLabel);
         assert.match(textOf(paidControls(tree)[0]), /\$39\.99/);
         const yearlyDisclosure = es
-          ? /sin período de prueba.*cada año por \$39\.99/i
-          : /no trial.*renews yearly at \$39\.99/i;
+          ? /cobra \$39\.99 al confirmar\. Se renueva cada año por \$39\.99; cancela/i
+          : /charges \$39\.99 when you confirm\. Renews yearly at \$39\.99; cancel any time/i;
         assert.ok(texts(tree).some(line => yearlyDisclosure.test(line)));
         const note = es ? /no se cobra nada/i : /nothing is charged/i;
         assert.ok(!texts(tree).some(line => note.test(line)), 'no note before the tap');
@@ -3942,7 +3942,7 @@ test('free, never chatted: nothing is stored, so nothing is asked of the server 
   const server = memoryServer(() => { throw new Error('no request expected'); });
   t.after(() => server.restore());
   const tree = await mount('chatMemory', memoryOpts);
-  assert.match(strings(tree), /Only a paid plan keeps a note like this\./);
+  assert.match(strings(tree), /With a paid plan, the chat keeps a short note like this/);
   assert.match(strings(tree), /Nothing is remembered right now\./);
   assert.deepEqual(server.seen.filter(r => r.path.startsWith('/api/memory')), []);
   await act(async () => tree.unmount());
@@ -4052,7 +4052,7 @@ test('Write your own night: a free adult sees the entry marked for a paid plan, 
   await act(async () => locked.unmount());
   // The price screen names it on the Mindset door for an adult, and never for a teen or on the faith door.
   const adultPrice = await mountPaid(mindsetAdult);
-  assert.match(strings(adultPrice), /Write your own night: your moment, read softly as you fall asleep\./);
+  assert.match(strings(adultPrice), /Write your own night: hear the moment you hope for, read softly as you fall asleep\./);
   await act(async () => adultPrice.unmount());
   for (const value of [{ ...mindsetAdult, age: 'teen' }, { ...base, journey: 'psalm-nights' }] as Settings[]) {
     const price = await mountPaid(value);
@@ -4316,6 +4316,7 @@ test('Write your own night in Spanish, light and dark: every line Spanish, no fa
   sceneAnswer = () => Response.json({ kind: 'scene', scene: 'Estoy en mi propia cocina. Las llaves están en mi mano. Todo está en calma.', remaining: 10 });
   for (const scheme of ['light', 'dark']) {
     (globalThis as any).__pbsScheme = scheme;
+    clearNights(); // the light pass left an unsaved night, which would come back on its own step
     const spanish = { ...mindsetAdult, language: 'es' as const };
     const tree = await asPaid(() => mount('ownNight', spanish));
     await press(tree, 'Escribir una noche nueva');
@@ -5424,12 +5425,38 @@ wishTest('wish: own night sends nothing of her wish before her yes, then her yes
 
   // Once she has said yes, a new night starts with her wish already there, and still sends nothing by itself.
   sceneRequests.length = 0;
+  phoneFiles().delete('draft.json'); // the written night above was not saved, and would come back on its own step
   const next = await asPaid(() => mount('ownNight', mindsetAdult));
   await press(next, 'Write a new night');
   await act(async () => { await Promise.resolve(); });
   assert.equal(inputs(next).find(n => n.props.accessibilityLabel === 'What do you hope for?')!.props.value, SECRET_WISH);
   assert.equal(sceneRequests.length, 0);
   await act(async () => next.unmount());
+});
+
+wishTest('wish: letting it go takes the unsaved night that holds her words, and leaves a draft of other words', async () => {
+  for (const [typed, stays] of [[null, false], ['TEST a garden of my own', true]] as const) {
+    await freshWish();
+    phoneFiles().set(WISH_FILE, seedWish());
+    local.delete(OWN_NIGHTS);
+    local.set(OWN_NIGHT_CONSENT, 'yes');
+    const night = await asPaid(() => mount('ownNight', mindsetAdult));
+    await press(night, 'Write a new night');
+    await act(async () => { await Promise.resolve(); });
+    if (typed) await typeInto(night, 'What do you hope for?', typed);
+    else { sceneAnswer = () => Response.json({ kind: 'scene', scene: sceneText, remaining: 49 }); await press(night, 'Write my moment'); }
+    await act(async () => night.unmount());
+    assert.ok(phoneFiles().has('draft.json'), 'the unsaved night is kept');
+    const today = await asPaid(() => mount('today', wishMindset));
+    await press(today, en['wish.today.letGo']);
+    await press(today, en['wish.today.letGoYes']);
+    await act(async () => today.unmount());
+    assert.equal(storedWish().wish, null);
+    assert.equal(phoneFiles().has('draft.json'), stays);
+    assert.deepEqual([...phoneFiles().values(), ...local.values()].filter(x => String(x).includes('Larkspur')), [], 'her wish is in no file');
+  }
+  phoneFiles().delete('draft.json');
+  local.delete(OWN_NIGHT_CONSENT);
 });
 
 wishTest('wish: a night written by hand from a filled box, then the wish let go: her wish is in no file', async () => {
@@ -6246,14 +6273,14 @@ test('the plan screen at the largest text: "A paid plan" grows at least as large
   } finally { await closePaid(tree); }
 });
 
-test('the yearly card reads "a year, about ..." in lower case, in English and Spanish', async () => {
+test('the yearly card reads "a year, just ..." in lower case, in English and Spanish', async () => {
   for (const [language, words] of [['en', en], ['es', es]] as const) {
     const tree = await mountPaid({ ...readyForPaid, age: 'adult', language });
     try {
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
       const joined = `, ${words['paid.equivalent'].replace('%{price}', '$3.21')}`;
       assert.ok(strings(tree).includes(joined), strings(tree));
-      assert.match(joined, /^, (about|aproximadamente) /, 'it continues the sentence, so no capital');
+      assert.match(joined, /^, (just|solo) /, 'it continues the sentence, so no capital');
     } finally { await closePaid(tree); }
   }
 });

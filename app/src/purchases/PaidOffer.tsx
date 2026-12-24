@@ -36,7 +36,7 @@ function offerWords(settings: Who): { head: Key; body: Key } {
  * reader (a teen's words are never training data on any route), so it changes in one place. */
 export function UnlimitedNote({ age, t }: { age: string | null; t: ReturnType<typeof useT> }) {
   const c = usePalette();
-  return <Text testID="unlimited-note" style={{ fontFamily: fonts.body, fontSize: 13, lineHeight: 18, textAlign: 'center', color: c.muted }}>
+  return <Text testID="unlimited-note" maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.body, fontSize: 13, lineHeight: 18, textAlign: 'center', color: c.muted }}>
     {t(age === 'teen' ? 'paid.fairUseTeen' : 'paid.fairUse', { count: PAID_CHAT_MESSAGES })}
   </Text>;
 }
