@@ -36,7 +36,9 @@ function stored() {
 function holds(lang, state) {
   const text = stored();
   const words = Object.values(WORDS).some(line => text.includes(line));
-  if (state === 'shown' || state === 'long') return text.includes(WORDS[lang]);
+  if (state === 'shown') return text.includes(WORDS[lang]);
+  // The long wish begins with the short one, so only its own words prove it arrived.
+  if (state === 'long') return text.includes('sin prisa');
   return text.includes('PBSWish') && !words;
 }
 
