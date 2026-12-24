@@ -76,7 +76,7 @@ jobs:
         with: { persist-credentials: false, fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: node --test scripts/test/store-shots-proof.test.mjs scripts/test/store-shots-frame.test.mjs
+      - run: node --test scripts/test/store-shots-proof.test.mjs scripts/test/store-shots-frame.test.mjs scripts/test/store-shots-date.test.mjs
       - run: node scripts/store-shots/proof.mjs
       - name: The proof run itself (PRs that touch the store pictures or the capture)
         if: github.event_name == 'pull_request'

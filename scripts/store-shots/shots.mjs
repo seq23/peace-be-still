@@ -32,6 +32,7 @@ import { join, resolve } from 'node:path';
 import { cleanScroll, cutAtEdges, BUTTON_MAX, SAFE } from './frame.mjs';
 import { asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
 import { badOnScreen } from './badScreen.mjs';
+import { pinDate, SHOT_DATE } from './shotDate.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -40,7 +41,7 @@ const ONLY = args.find(a => a.startsWith('--only='))?.slice(7);
 if (!/^https:\/\//.test(BASE ?? '') || !OUT_ARG || !MODE) { console.error('usage: node scripts/store-shots/shots.mjs <preview url> <out dir> --apple|--play-main|--play-custom [--only=<id piece>[,<id piece>]]'); process.exit(2); }
 const PLAY = MODE !== 'apple';
 const OUT = resolve(OUT_ARG);
-const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+const today = SHOT_DATE;
 const I18N = Object.fromEntries(['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => [l, JSON.parse(readFileSync(fileURLToPath(new URL(`../../app/src/i18n/${l}.json`, import.meta.url)), 'utf8'))]));
 
 // The community listings' chat screen replays one real answer per language, saved from the live chat worker on
@@ -487,6 +488,7 @@ for (const shot of RUN) {
   const VH = 800 - (shot.playAt || shot.wish ? HOME_BAR : 0);
   const ctx = await browser.newContext({ viewport: { width: 390, height: VH }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
   const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
+  await pinDate(ctx);
   await ctx.addInitScript((entries) => {
     // Every audio element the player starts, so the run can move the night to a minute inside it.
     const play = HTMLMediaElement.prototype.play;
