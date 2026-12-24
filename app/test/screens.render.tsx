@@ -5216,6 +5216,107 @@ async function tapCard(tree: ReactTestRenderer, label: string) {
   await act(async () => card.props.onPress());
 }
 
+wishTest('letter: the words of a sealed letter are never drawn, and it opens on its day after the app was closed', async () => {
+  await freshWish(); setHour(12);
+  const words = 'TEST not to be read until its day';
+  const way = await wayMount('letter');
+  await type(way, words);
+  await press(way, en['quiet.letter.seal']);
+  await later(20);
+  assert.equal(host(way, 'TextInput')[0].props.value, '');
+  assert.ok(!strings(way).includes(words), strings(way));
+  assert.equal(button(way, en['quiet.letter.open']), undefined, 'not offered before its day');
+  await closePaid(way);
+  const opens = JSON.parse(phoneFiles().get(WISH_FILE)!).letters[0].opensOn as string;
+  clock.now = () => new Date(`${opens}T12:00:00`);
+  const again = await wayMount('letter');
+  assert.ok(!strings(again).includes(words), strings(again));
+  await press(again, en['quiet.letter.open']);
+  await later(20);
+  assert.ok(strings(again).includes(words), strings(again));
+  await closePaid(again);
+});
+
+const quietDay = () => Object.values(JSON.parse(phoneFiles().get(WAYS_FILE) ?? '{"days":{}}').days)[0] as { quiet: number } | undefined;
+const say = (key: string, fill: Record<string, string>) => Object.entries(fill).reduce((words, [name, value]) => words.replace(`%{${name}}`, value), (en as Record<string, string>)[key]);
+
+wishTest('wheel: a numbered list that never passes twelve lines, kept on the phone as one of her pages', async () => {
+  await phoneWithWish(); setHour(12);
+  const way = await wayMount('wheel');
+  assert.equal(host(way, 'TextInput').length, 1);
+  for (let i = 0; i < 12; i++) await act(async () => host(way, 'TextInput')[i].props.onChangeText(`TEST line ${i + 1}`));
+  assert.equal(host(way, 'TextInput').length, 12, 'no thirteenth line');
+  await press(way, en['quiet.wheel.done']);
+  await later(30);
+  const pages = storedWish().pages as Array<{ text: string }>;
+  assert.equal(pages.length, 1);
+  assert.equal(pages[0].text.split('\n').length, 12);
+  await closePaid(way);
+});
+
+wishTest('quiet minute: the count follows the clock, Stop marks nothing, and the full minute marks today', async () => {
+  await phoneWithWish(); setHour(12);
+  const start = clock.now().getTime();
+  let gone = 0;
+  clock.now = () => new Date(start + gone);
+  const heard: string[] = [];
+  (globalThis as any).__pbsAnnounced = heard;
+  try {
+    const way = await wayMount('minute');
+    await press(way, en['quiet.minute.start']);
+    assert.ok(strings(way).includes(say('quiet.minute.left', { n: '60' })), strings(way));
+    gone = 25_000; await later(400);
+    assert.ok(strings(way).includes(say('quiet.minute.left', { n: '35' })), strings(way));
+    assert.ok(heard.length >= 2, 'a new prompt is read out');
+    await press(way, en['quiet.minute.stop']);
+    gone = 200_000; await later(400);
+    assert.equal(quietDay(), undefined, 'a stopped minute is not marked');
+    await press(way, en['quiet.minute.start']);
+    gone = 261_000; await later(400);
+    assert.ok(strings(way).includes(en['quiet.minute.done']), strings(way));
+    assert.equal(quietDay()?.quiet, 1);
+    await closePaid(way);
+  } finally { (globalThis as any).__pbsAnnounced = undefined; }
+});
+
+wishTest('two cups: one step at a time, and today is marked only when she says she drank it', async () => {
+  await phoneWithWish(); setHour(12);
+  const way = await wayMount('cups');
+  for (const [step, next] of [[1, 'quiet.cups.next'], [2, 'quiet.cups.next'], [3, 'quiet.cups.next']] as const) {
+    assert.ok(strings(way).includes(say('quiet.cups.count', { n: String(step), total: '4' })), strings(way));
+    await press(way, en[next]);
+  }
+  assert.ok(strings(way).includes(en['quiet.cups.step4']), strings(way));
+  await later(20);
+  assert.equal(quietDay(), undefined, 'not marked before the last step');
+  await press(way, en['quiet.cups.done']);
+  await later(30);
+  assert.equal(quietDay()?.quiet, 1);
+  await closePaid(way);
+});
+
+wishTest('pillow: her line alone on a black screen, gone on a press; a day that could not be saved is said', async () => {
+  await phoneWithWish(); setHour(12);
+  const way = await wayMount('pillow');
+  assert.equal(host(way, 'Modal').length, 0);
+  await press(way, en['quiet.pillow.dim']);
+  await later(30);
+  assert.equal(host(way, 'Modal').length, 1);
+  assert.ok(strings(way).includes(SECRET_WISH), strings(way));
+  await press(way, en['quiet.pillow.back']);
+  assert.equal(host(way, 'Modal').length, 0);
+  assert.equal(quietDay()?.quiet, 1);
+  const files = phoneFiles(), set = files.set;
+  files.set = () => { throw new Error('ENOSPC'); };
+  try {
+    await press(way, en['quiet.pillow.paper']);
+    await later(30);
+    assert.ok(strings(way).includes(en['wish.notSaved']), strings(way));
+    assert.ok(!strings(way).includes(en['quiet.pillow.noted']), 'not said to be noted when it was not');
+  } finally { files.set = set; }
+  await closePaid(way);
+});
+
 wishTest('ways: the chooser is offered on Today, opens 3-6-9 and Today then offers the one she chose', async () => {
   await phoneWithWish(); setHour(9);
   const today = await asPaid(() => mount('today', wishMindset));
