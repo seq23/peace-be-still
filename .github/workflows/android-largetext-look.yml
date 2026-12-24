@@ -24,6 +24,8 @@ jobs:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
         working-directory: app
+      - run: npm run library
+        working-directory: app
       - run: npx expo prebuild --platform android --no-install
         working-directory: app
       - name: Release APK
