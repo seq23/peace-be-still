@@ -47,8 +47,11 @@ test('chat caps plus made-for-you caps fit inside every free allowance, and the 
   assert.equal(books.workersAiEveryCall.judgeNeurons, Number(config.vars.WORKERS_AI_JUDGE_CALLS_DAILY) * 127);
   assert.ok(books.workersAiEveryCall.usdPerMonth > billed.usdPerMonth, JSON.stringify(books.workersAiEveryCall));
   assert.ok(books.workersAiEveryCall.usdPerMonth <= 17, `every capped call together now costs more: ${JSON.stringify(books.workersAiEveryCall)}`);
-  const dearer = mfy.allowanceBooks({ ...config.vars, WORKERS_AI_ANSWER_CALLS_DAILY: '300' }).workersAiAnswersBilled;
-  assert.ok(dearer.usdPerMonth > dearer.ceilingUsdPerMonth, `300 answers a day would pass her ceiling: ${JSON.stringify(dearer)}`);
+  // Both lines can fail: 250 answers a day trips the every-call bound above, 310 passes her $9 answers line.
+  const raised = answers => mfy.allowanceBooks({ ...config.vars, WORKERS_AI_ANSWER_CALLS_DAILY: String(answers) });
+  assert.ok(raised(250).workersAiEveryCall.usdPerMonth > 17, JSON.stringify(raised(250).workersAiEveryCall));
+  const dearer = raised(310).workersAiAnswersBilled;
+  assert.ok(dearer.usdPerMonth > dearer.ceilingUsdPerMonth, `310 answers a day would pass her ceiling: ${JSON.stringify(dearer)}`);
   assert.ok(books.sessions.promised > 0 && books.sessions.promised <= books.sessions.budget && books.sessions.promised <= books.sessions.mac,
     JSON.stringify(books.sessions));
   // Each kind is budgeted at its own measured cost (calls per made session), and the promise holds for any mix.
