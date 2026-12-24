@@ -253,9 +253,11 @@ export const noFreeModelMindsetText = say('noFreeModelMindset', 'Chat is resting
 // help lines and then the invite. A reply given because HER message was read as danger (self-harm, partner danger, any
 // crisis verdict) has the lines and no invite, ever.
 export const upgradeInvite = say('upgradeInvite', "If you'd like to keep talking now, you can see the paid plans.", 'Si quieres seguir conversando ahora, puedes ver los planes de pago.');
+// An adult's invite says what a plan gives her tonight (24 Dec 2026). A teen's stays the plain line above.
+export const upgradeInviteAdult = say('upgradeInviteAdult', 'Peace for every night: with a plan, your chat picks up where you left off, because it remembers what you share. Upgrade your chat below and keep talking tonight.', 'Paz para cada noche: con un plan, tu chat retoma donde lo dejaste, porque recuerda lo que compartes. Mejora tu chat aquí abajo y sigue hablando esta noche.');
 /** Free chat resting (the caller decides who): the resting words, her region's help lines for her age, then the invite. */
 export function restingInviteText(lang: ReplyLang, region: Region, resting: string, band: Band = 'adult'): string {
-  return [resting, helpLinesText(lang, region, band), upgradeInvite[lang]].join('\n\n');
+  return [resting, helpLinesText(lang, region, band), (band === 'teen' ? upgradeInvite : upgradeInviteAdult)[lang]].join('\n\n');
 }
 // The free day's wall (its messages used, a second conversation the same day, or the network's share). No
 // model reads her words there, so the reply never depends on what she wrote: it always ends on her region's

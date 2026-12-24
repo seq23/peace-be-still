@@ -36,7 +36,7 @@ import { checkAnswer } from './quality/answer';
 import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, type Shape } from './quality/variety';
 import { examplesFor, sampleSet } from './voice/samples';
 import { chatJudgeListSchema, chatJudgeSchema, chatJudgeVerdict, judgeMessages, type JudgeInput, type JudgeVerdict } from './quality/judge';
-import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, restingInviteText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
+import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, restingInviteText, upgradeInviteAdult, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
 import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
 import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
@@ -647,7 +647,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     }
     // An adult's offer stays under the lines (her ruling 23 Nov 2026): the app draws its price card there on `upgrade`,
     // which is left off when her words sound unsafe.
-    return reply({ kind: 'limit', ai: false, helpLines: true, ...(soundsUnsafe() ? {} : { upgrade: true }), text: limitText(v.lang, region, door, band), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
+    return reply({ kind: 'limit', ai: false, helpLines: true, ...(soundsUnsafe() ? { text: limitText(v.lang, region, door, band) } : { upgrade: true, text: `${limitText(v.lang, region, door, band)}\n\n${upgradeInviteAdult[v.lang]}` }), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
   }
   // Her message is counted: if her phone gives up before the reply leaves, a free message comes back and the same
   // words sent again are no repeat (giveUp.ts). Nothing below stops for it: the answer and the safety read
