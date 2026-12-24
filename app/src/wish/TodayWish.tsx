@@ -4,12 +4,15 @@ import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { clock, inSmallHours } from '../clock';
 import { dayKey } from '../model';
+import { useReminder } from '../reminders';
 import { useSettings } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, Card, Label, TextLink, hangulWords, styles, usePalette } from '../ui';
+import { openWay, wayFor } from './go';
 import { wishShown } from './open';
-import { useWishBook, wishBook } from './phone';
+import { letWishGo, useWishBook, useWishWays } from './phone';
 import { Alert, Unreadable, useWishT } from './ui';
+import { offeredDone, practiceDay } from './ways';
 
 export function TodayWish({ now, before }: { now: Date; before: React.ReactNode }) {
   const { settings } = useSettings();
@@ -17,6 +20,8 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
   const c = usePalette();
   const router = useRouter();
   const { book, failed, retry } = useWishBook();
+  const { ways } = useWishWays(book?.wish?.id);
+  const reminder = useReminder();
   const [letting, setLetting] = useState(false);
   const [notSaved, setNotSaved] = useState(false);
 
@@ -43,20 +48,27 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
     {write(t('wish.today.write'))}
   </>);
 
-  const done = book.pages.some(page => dayKey(new Date(page.savedAt)) === dayKey(now));
+  const day = practiceDay(clock.now());
+  const way = wayFor(ways?.chosen, day);
+  // A page written today counts, except for 3-6-9, which comes back for each part of the day.
+  const wrote = way !== '369' && book.pages.some(page => dayKey(new Date(page.savedAt)) === dayKey(now));
+  const done = wrote || (!!ways && offeredDone(ways, way, clock.now()));
   const words = hangulWords(wish.text);
   // "See you tonight" is said by day only; from 6 PM to dawn tonight has come.
   const hour = clock.now().getHours();
   const doneLine = hour >= 5 && hour < 18 ? 'wish.today.done' : 'wish.today.doneNight';
   async function letGo() {
-    const ok = await wishBook.letGo();
+    const ok = await letWishGo();
     setNotSaved(!ok);
-    if (ok) setLetting(false);
+    if (!ok) return;
+    setLetting(false);
+    void reminder.off369();
   }
   return card(<>
     <Text lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }, words.style]}>{wish.text}</Text>
-    <Body muted={false} size={15}>{t(done ? doneLine : 'wish.pages.firstTitle')}</Body>
-    {write(t(done ? 'wish.today.write' : 'wish.today.begin'))}
+    <Body muted={false} size={15}>{t(done ? doneLine : `wish.today.way.${way}`)}</Body>
+    {done ? write(t('wish.today.write')) : <TextLink onPress={() => openWay(router, way)}>{`${t('wish.today.begin')}  ›`}</TextLink>}
+    <TextLink onPress={() => router.push('/ways')}>{`${t('wish.ways.title')}  ›`}</TextLink>
     {letting ? <View style={{ gap: 4 }}>
       <Body size={14}>{t('wish.today.letGoNote')}</Body>
       <View style={[styles.row, { flexWrap: 'wrap' }]}>

@@ -11,7 +11,7 @@ import {
   sync, turnOff, turnOn, type NotificationsApi, type Permission,
 } from '../src/reminders/reminder';
 
-const content = { title: 'Peace Be Still', body: en['reminder.body.evening'], kind: 'evening' as const };
+const content = { title: 'Peace Be Still', body: en['reminder.body.evening'], body369: en['reminder.body.369'], kind: 'evening' as const, may369: true };
 const DAY = 86_400_000;
 
 function fakePhone(permission: Permission = 'undetermined', answer: Permission = 'granted') {

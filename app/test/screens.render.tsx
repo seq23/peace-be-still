@@ -2595,7 +2595,7 @@ test('a screen that throws shows the calm error screen in the app language, and 
 
 // The daily reminder: a fake phone with a real schedule (one entry per id) and a permission that answers once.
 const reminders = require('../src/reminders') as typeof import('../src/reminders');
-const { REMINDER_KEY } = require('../src/reminders/reminder') as typeof import('../src/reminders/reminder');
+const { REMINDER_KEY, IDS_369 } = require('../src/reminders/reminder') as typeof import('../src/reminders/reminder');
 function notificationPhone(permission: 'granted' | 'denied' | 'undetermined' = 'undetermined', answer: 'granted' | 'denied' = 'granted') {
   const status = (s: string) => ({ granted: s === 'granted', canAskAgain: s === 'undetermined', status: s });
   const phone = {
@@ -2667,6 +2667,44 @@ test('"Turn on the reminder" asks the phone once and books exactly one daily rem
   }
   assert.equal(phone.schedule.size, 1);
   assert.equal(phone.asked, 1, 'reopening never prompts');
+});
+
+/** A phone with the morning and night 3-6-9 reminders booked and saved, and no daily one. */
+function phoneWith369() {
+  onPhone();
+  const phone = notificationPhone('granted');
+  for (const id of [IDS_369[0], IDS_369[2]]) phone.schedule.set(id, { content: { body: en['reminder.body.369'] }, trigger: {} });
+  local.set(REMINDER_KEY, JSON.stringify({ on: false, parts369: [true, false, true] }));
+  return phone;
+}
+const mindsetPerson: Settings = { ...base, door: 'mindset', journey: 'living-in-the-end' };
+
+test('Settings never says nothing is sent while 3-6-9 reminders ring, and its switch turns them off', async () => {
+  const phone = phoneWith369();
+  const settings = await mount('settings', mindsetPerson);
+  await settle();
+  const toggle = () => host(settings, 'Pressable').find(n => n.props.role === 'switch' && n.props['aria-label'] === en['reminder.settings.title'])!;
+  assert.deepEqual([...phone.schedule.keys()], [IDS_369[0], IDS_369[2]]);
+  assert.equal(toggle().props['aria-checked'], true);
+  assert.ok(strings(settings).includes(en['reminder.settings.replaced']));
+  assert.ok(!strings(settings).includes(en['reminder.settings.off']));
+  await act(async () => toggle().props.onPress());
+  await settle();
+  assert.equal(phone.schedule.size, 0);
+  assert.equal(toggle().props['aria-checked'], false);
+  assert.ok(strings(settings).includes(en['reminder.settings.off']));
+});
+
+test("changing to the God's Word door stops the 3-6-9 reminders at once, with no reminder screen open", async () => {
+  const phone = phoneWith369();
+  let save!: (next: Settings) => void;
+  const App = () => { save = useSettings().save; return <screens.root.Root fontsLoaded />; };
+  await mount('today', mindsetPerson, {}, App);
+  await settle();
+  assert.equal(phone.schedule.size, 2, 'on the Mindset door they stay booked');
+  await act(async () => save({ ...base, journey: 'psalm-nights' }));
+  await settle();
+  assert.equal(phone.schedule.size, 0);
 });
 
 test('Settings has one reminder switch and the time; off clears the schedule at once', async () => {
@@ -4829,4 +4867,166 @@ wishTest('wish: a held language is not offered it, and a wish already saved stil
     local.set(OWN_NIGHT_CONSENT, 'yes');
     assert.equal(phoneFiles().get(WISH_FILE), seedWish(), `${language}: her wish is as she left it`);
   }
+});
+
+// ---- The counted ways: the chooser, 3-6-9, 55x5 and the three said ways. ----
+const wayScreens = { ways: require('../app/ways').default, way: require('../app/way/[way]').default };
+const { letWishGo } = require('../src/wish/phone') as typeof import('../src/wish/phone');
+const WAYS_FILE = 'file:///doc/own-nights/my-wish-ways.json';
+/** A paying phone on the Mindset door with her wish already kept, as the app leaves it. */
+async function phoneWithWish() { await freshWish(); phoneFiles().set(WISH_FILE, seedWish()); }
+const wayMount = (way: string, value: Settings = wishMindset) => asPaid(() => mount('today', value, { way }, wayScreens.way));
+const countNow = (tree: ReactTestRenderer) => host(tree, 'Text').find(n => n.props.testID === 'way-count')?.children.join('');
+/** A card by its whole spoken label: the Write card's hint names 3-6-9 too. */
+async function tapCard(tree: ReactTestRenderer, label: string) {
+  const card = host(tree, 'Pressable').find(n => n.props['aria-label'] === label);
+  assert.ok(card, `no card ${label} in: ${strings(tree)}`);
+  await act(async () => card.props.onPress());
+}
+
+wishTest('ways: the chooser is offered on Today, opens 3-6-9 and Today then offers the one she chose', async () => {
+  await phoneWithWish(); setHour(9);
+  const today = await asPaid(() => mount('today', wishMindset));
+  await press(today, en['wish.ways.title']);
+  assert.deepEqual(calls.at(-1), ['push', '/ways']);
+  await closePaid(today);
+  const chooser = await asPaid(() => mount('today', wishMindset, {}, wayScreens.ways));
+  await tapCard(chooser, en['wish.verb.write']);
+  await tapCard(chooser, en['wish.way.369']);
+  assert.deepEqual(calls.at(-1), ['push', { pathname: '/way/[way]', params: { way: '369' } }]);
+  await later(20);
+  await closePaid(chooser);
+  const again = await asPaid(() => mount('today', wishMindset));
+  assert.ok(strings(again).includes(en['wish.today.way.369']), strings(again));
+  await closePaid(again);
+});
+
+wishTest('ways: 3-6-9 keeps a typed line and half a line through closing, and paper finishes the part', async () => {
+  await phoneWithWish(); setHour(9);
+  const first = await wayMount('369');
+  assert.equal(countNow(first), '0 of 3');
+  await press(first, en['wish.ways.type']);
+  await typeInto(first, en['wish.ways.lineLabel'], 'TEST my key is in the blue door');
+  await press(first, en['wish.ways.keepLine']);
+  assert.equal(countNow(first), '1 of 3');
+  // Half a line, then she closes it.
+  await typeInto(first, en['wish.ways.lineLabel'], 'TEST half a li');
+  await closePaid(first);
+  const back = await wayMount('369');
+  assert.equal(countNow(back), '1 of 3');
+  assert.equal(inputs(back)[0]?.props.value, 'TEST half a li');
+  // Paper counts in full.
+  await press(back, en['wish.ways.paper']);
+  assert.equal(countNow(back), '3 of 3');
+  assert.ok(strings(back).includes(en['wish.369.partDone']), strings(back));
+  await closePaid(back);
+});
+
+wishTest('ways: 55x5 and the mirror count, and nothing on a way screen is clipped by large text', async () => {
+  await phoneWithWish(); setHour(21);
+  for (const way of ['369', '55x5', 'repeat', 'mirror', 'whisper']) {
+    const tree = await wayMount(way);
+    if (way === '55x5') {
+      await press(tree, en['wish.55x5.paper']);
+      assert.ok(strings(tree).includes('Day 1 of 5'), strings(tree));
+    } else if (way === '369') {
+      await press(tree, en['wish.ways.type']);
+    } else {
+      await press(tree, en['wish.ways.said']);
+      assert.equal(countNow(tree), '1 of 3', way);
+    }
+    const fixed = ['Text', 'TextInput', 'Pressable'].flatMap(type => host(tree, type)).filter(n => {
+      const style = Object.assign({}, ...[typeof n.props.style === 'function' ? n.props.style({ pressed: false }) : n.props.style].flat(5).filter(Boolean));
+      return style.height !== undefined || style.maxHeight !== undefined || n.props.allowFontScaling === false || n.props.maxFontSizeMultiplier !== undefined;
+    }).map(n => n.props.accessibilityLabel ?? n.children.join(''));
+    assert.deepEqual(fixed, [], way);
+    // At rest her wish wraps in full, however large her text is.
+    assert.equal(host(tree, 'Text').find(n => n.props.testID === 'her-line')?.props.numberOfLines, undefined, way);
+    await closePaid(tree);
+  }
+});
+
+wishTest('ways: a damaged count says so and offers a retry, and her wish still shows', async () => {
+  await phoneWithWish(); phoneFiles().set(WAYS_FILE, '{half'); setHour(9);
+  const tree = await wayMount('369');
+  assert.ok(strings(tree).includes(en['wish.ways.unreadable']), strings(tree));
+  assert.ok(strings(tree).includes(SECRET_WISH), strings(tree));
+  assert.equal(countNow(tree), undefined, 'never shown as a count of zero');
+  assert.equal(phoneFiles().get(WAYS_FILE), '{half', 'nothing is written over it');
+  await closePaid(tree);
+});
+
+wishTest('ways: letting the wish go takes its counts with it', async () => {
+  await phoneWithWish(); setHour(9);
+  const tree = await wayMount('mirror');
+  await press(tree, en['wish.ways.said']);
+  assert.ok(phoneFiles().has(WAYS_FILE));
+  await act(async () => { assert.equal(await letWishGo(), true); });
+  assert.ok(!phoneFiles().has(WAYS_FILE), 'the counts are gone');
+  await closePaid(tree);
+});
+
+wishTest('ways: never on the faith door; until the privacy words are public they are not offered, and a saved wish is never hidden', async () => {
+  for (const [name, params] of [['ways', {}], ['way', { way: '369' }]] as const) {
+    await phoneWithWish();
+    const faith = await asPaid(() => mount('today', { ...wishMindset, door: 'faith', journey: 'hush-harbor' }, params, wayScreens[name]));
+    assert.equal(host(faith, 'Redirect')[0]?.props.href, '/today', `faith door: ${name}`);
+    await closePaid(faith);
+    release.privacyWordsPublic = false;
+    const kept = await asPaid(() => mount('today', wishMindset, params, wayScreens[name]));
+    assert.equal(host(kept, 'Redirect').length, 0, `her saved wish still opens: ${name}`);
+    await closePaid(kept);
+    await freshWish();
+    const held = await asPaid(() => mount('today', wishMindset, params, wayScreens[name]));
+    assert.equal(host(held, 'Redirect')[0]?.props.href, '/today', `held: ${name}`);
+    await closePaid(held);
+    release.privacyWordsPublic = true;
+  }
+});
+
+wishTest('ways: counting is free, on a phone that has never paid', async () => {
+  await freshWish(seedWish()); setHour(9);
+  const tree = await mount('today', wishMindset, { way: 'mirror' }, wayScreens.way);
+  assert.equal(host(tree, 'Redirect').length, 0, strings(tree));
+  await press(tree, en['wish.ways.said']);
+  assert.equal(countNow(tree), '1 of 3');
+  await act(async () => tree.unmount());
+});
+
+wishTest('ways: a part picked last night never takes this morning\'s line, with the box closed or still open', async () => {
+  for (const stillTyping of [false, true]) {
+    await phoneWithWish();
+    clock.now = () => new Date(2026, 11, 22, 21, 12);
+    const tree = await wayMount('369');
+    await press(tree, en['wish.ways.type']);
+    await act(async () => inputs(tree)[0].props.onFocus());
+    if (!stillTyping) await act(async () => inputs(tree)[0].props.onBlur());
+    assert.equal(countNow(tree), '0 of 9');
+    clock.now = () => new Date(2026, 11, 23, 9, 12);
+    await act(async () => { for (const tell of (globalThis as any).__pbsAppState) tell('active'); });
+    assert.equal(countNow(tree), '0 of 3', `still typing: ${stillTyping}`);
+    await closePaid(tree);
+  }
+});
+
+wishTest('ways: deleting all of a kept half line leaves the box to type in', async () => {
+  await phoneWithWish(); setHour(9);
+  const first = await wayMount('369');
+  await press(first, en['wish.ways.type']);
+  await typeInto(first, en['wish.ways.lineLabel'], 'TEST half');
+  await closePaid(first);
+  const back = await wayMount('369');
+  assert.equal(inputs(back)[0]?.props.value, 'TEST half');
+  await typeInto(back, en['wish.ways.lineLabel'], '');
+  await later(700);
+  assert.equal(inputs(back).length, 1);
+  await closePaid(back);
+});
+
+wishTest('ways: a counts file left behind by a let-go is deleted when Today next opens', async () => {
+  await freshWish(); phoneFiles().set(WAYS_FILE, '{"left":"behind"}');
+  const today = await asPaid(() => mount('today', wishMindset));
+  await later(20);
+  assert.ok(!phoneFiles().has(WAYS_FILE));
+  await closePaid(today);
 });
