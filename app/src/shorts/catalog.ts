@@ -4,6 +4,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useMemo, useState } from 'react';
 import { CHAT_API } from '../chat/api';
+import { CALL_WAIT_MS, within } from '../net';
 import { useSettings } from '../settings';
 import { ART_BASE } from '../story/art';
 import {
@@ -54,9 +55,11 @@ export function storyShortsManifest(fetcher: typeof fetch = fetch, now = Date.no
     const cached = kept?.manifest ? parseShortsManifest(kept.manifest) : null;
     if (cached && kept && now - kept.at < CACHE_TTL_MS) return cached;
     try {
-      const res = await fetcher(`${SHORTS_BASE}/manifest.json`);
-      if (!res.ok) return cached ?? EMPTY_SHORTS_MANIFEST;
-      const body = parseShortsManifest(await res.json().catch(() => null));
+      const body = await within(CALL_WAIT_MS, async signal => {
+        const res = await fetcher(`${SHORTS_BASE}/manifest.json`, { signal });
+        return res.ok ? parseShortsManifest(await res.json().catch(() => null)) : null;
+      });
+      if (!body) return cached ?? EMPTY_SHORTS_MANIFEST;
       await AsyncStorage.setItem(SHORTS_MANIFEST_KEY, JSON.stringify({ at: now, manifest: body } satisfies Kept)).catch(() => undefined);
       return body;
     } catch {

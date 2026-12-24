@@ -2,7 +2,7 @@
 // lane, adults only, checked again on the server) and nothing else ever leaves the phone. Any failure (offline, a
 // refusal of who she is, a reply that is not one of the known shapes) is "write it yourself", never a blank scene.
 import { Platform } from 'react-native';
-import { authorizedPost } from '../chat/api';
+import { authorizedPost, CALL_WAIT_MS } from '../chat/api';
 import type { Age } from '../model';
 import { previewCrisisText } from '../madeForYou/crisis';
 import { refusedText, type SceneReply, type SceneRequest } from './contract';
@@ -59,5 +59,5 @@ export const REPORT_REASONS = ['hurtful', 'wrong', 'unsafe', 'other'] as const;
 export type MomentReport = (typeof REPORT_REASONS)[number];
 export async function reportMoment(age: Age | null, reason: MomentReport, fetcher: typeof fetch = fetch): Promise<boolean> {
   if (age !== 'adult') return false;
-  try { return (await authorizedPost(age, '/report', { ownNight: true, reason }, fetcher)).status === 200; } catch { return false; }
+  try { return (await authorizedPost(age, '/report', { ownNight: true, reason }, fetcher, CALL_WAIT_MS)).status === 200; } catch { return false; }
 }

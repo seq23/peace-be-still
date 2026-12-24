@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 import { CHAT_API } from '../chat/api';
 import type { Telling } from '../content';
+import { CALL_WAIT_MS, within } from '../net';
 
 export const ART_BASE = `${CHAT_API}/story-art`;
 
@@ -29,8 +30,10 @@ export function storyArtManifest(fetcher: typeof fetch = fetch, now = Date.now()
     const kept = await AsyncStorage.getItem(ART_MANIFEST_KEY).then(v => (v ? (JSON.parse(v) as Kept) : null)).catch(() => null);
     if (kept && valid(kept.manifest) && now - kept.at < DAY) return kept.manifest;
     try {
-      const res = await fetcher(`${ART_BASE}/manifest.json`);
-      const body = res.ok ? await res.json() : null;
+      const body = await within(CALL_WAIT_MS, async signal => {
+        const res = await fetcher(`${ART_BASE}/manifest.json`, { signal });
+        return res.ok ? await res.json() : null;
+      });
       if (!valid(body)) return kept && valid(kept.manifest) ? kept.manifest : null;
       await AsyncStorage.setItem(ART_MANIFEST_KEY, JSON.stringify({ at: now, manifest: body } satisfies Kept)).catch(() => undefined);
       return body;
