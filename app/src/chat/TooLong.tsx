@@ -1,6 +1,7 @@
 // Why her message will not go: the line under the chat box when it is over the Worker's limit.
 import React, { useEffect } from 'react';
-import { AccessibilityInfo, Platform, Text, View } from 'react-native';
+import { AccessibilityInfo, Platform, View } from 'react-native';
+import { Text } from '../ui/Text';
 import type { Key, Language } from '../i18n';
 import type { usePalette } from '../ui';
 import { HelpLine, phoneRegion } from './HelpLine';

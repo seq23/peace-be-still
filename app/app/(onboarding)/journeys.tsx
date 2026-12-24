@@ -3,7 +3,8 @@
 // scripture question after its cards.
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../../src/ui/Text';
 import { chooseJourney, journeysFor, type Door, type JourneyId } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { asksForWish, wishAsk } from '../../src/wish/ask';

@@ -2,7 +2,8 @@
 // can mark first value), the expo-notifications adapter, the calm pre-ask card and the Settings section.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
-import { Linking, Platform, Text, View } from 'react-native';
+import { Linking, Platform, View } from 'react-native';
+import { Text } from '../ui/Text';
 import { useSettings, useT } from '../settings';
 import { Body, Card, Label, PillButton, SwitchRow, TextLink, styles, usePalette } from '../ui';
 import { fonts } from '../theme/tokens';

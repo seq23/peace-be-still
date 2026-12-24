@@ -1,6 +1,7 @@
 import { getLocales } from 'expo-localization';
 import React from 'react';
-import { Linking, Platform, Text, View, type TextStyle } from 'react-native';
+import { Linking, Platform, View, type TextStyle } from 'react-native';
+import { Text } from '../ui/Text';
 import type { Key, Language } from '../i18n';
 import { regionHelp } from './regionHelp';
 

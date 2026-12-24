@@ -2,7 +2,8 @@
 // time and older once, 7 days after the first entry; under-13s never move up.
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text, TextInput } from '../../src/ui/Text';
 import { ageBand, correctAge, needsBirthMonth, withAge } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { BackLink, Body, Label, PillButton, Screen, Title, usePalette } from '../../src/ui';

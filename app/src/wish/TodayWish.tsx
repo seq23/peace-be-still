@@ -1,9 +1,10 @@
 // Today's Mindset card: "My wish", or `before` (the "Your scene" card) while her language waits and nothing is saved.
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { boardShown } from '../board/open';
 import { boardCanRun, useBoard } from '../board/phone';
+import { Text } from '../ui/Text';
 import { clock, inSmallHours } from '../clock';
 import { useReminder } from '../reminders';
 import { useSettings } from '../settings';

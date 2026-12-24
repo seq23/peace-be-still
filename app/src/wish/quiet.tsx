@@ -2,7 +2,8 @@
 // No model reads anything here, and nothing here sends anything anywhere.
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { AccessibilityInfo, Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { AccessibilityInfo, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
+import { Text } from '../ui/Text';
 import { clock } from '../clock';
 import { Body, Card, hangulWords, Label, PillButton, TextLink, usePalette } from '../ui';
 import { fonts, night } from '../theme/tokens';

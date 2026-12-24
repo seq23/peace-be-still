@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text } from 'react-native';
+import { Text } from '../ui/Text';
 import { useSettings, useT } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, Label, TextLink, usePalette } from '../ui';

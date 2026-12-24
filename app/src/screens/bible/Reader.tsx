@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Text, TextInput, View, type LayoutChangeEvent, type ScrollView } from 'react-native';
+import { View, type LayoutChangeEvent, type ScrollView } from 'react-native';
+import { Text, TextInput } from '../../ui/Text';
 import { BOOKS, TRANSLATION_CREDIT, citation, displayRuns, formatReference, parseReference, splitTitle, startsParagraph, translationFor, type Bible, type Translation, type Verse } from '../../bible/core';
 import { psalmTitle } from '../../ui/scripture';
 import { canUse } from '../../gates';

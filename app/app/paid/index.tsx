@@ -1,6 +1,7 @@
 import { Redirect, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Linking, Platform, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, View } from 'react-native';
+import { Text, TextInput } from '../../src/ui/Text';
 import type { PurchasesPackage } from 'react-native-purchases';
 import { reviewOpen, type ReviewResult } from '../../src/chat/api';
 import { PAID_CHAT_MESSAGES } from '../../src/gates';

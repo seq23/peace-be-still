@@ -1,7 +1,8 @@
 import { contentLanguage, isCjk } from '../../src/i18n';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { View } from 'react-native';
+import { TextInput } from '../../src/ui/Text';
 import { MadeForYouEntry } from '../../src/madeForYou/Entry';
 import { OwnNightEntry } from '../../src/ownNight/Entry';
 import { useSettings, useT } from '../../src/settings';

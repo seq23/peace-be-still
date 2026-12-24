@@ -3,7 +3,8 @@
 // cannot be written (offline, busy, today's private messages used) the editor stays open for her to write it.
 import { getLocales } from 'expo-localization';
 import React, { useEffect, useRef, useState } from 'react';
-import { Linking, Pressable, Text, TextInput, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
+import { Text, TextInput } from '../ui/Text';
 import { t as say } from '../i18n';
 import { crisisLinks } from '../chat/crisisLines';
 import { lineLinkProps } from '../chat/HelpLine';

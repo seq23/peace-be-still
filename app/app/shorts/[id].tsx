@@ -7,14 +7,9 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator,
-  FlatList,
-  Platform,
-  Pressable,
-  Text,
-  View,
-  useWindowDimensions,
+  ActivityIndicator, FlatList, Platform, Pressable, View, useWindowDimensions,
 } from 'react-native';
+import { Text } from '../../src/ui/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { startRoute } from '../../src/model';
 import { usePlanPrices } from '../../src/purchases/prices';

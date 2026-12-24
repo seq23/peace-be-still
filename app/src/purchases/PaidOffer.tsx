@@ -6,7 +6,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../ui/Text';
 import { offersPlans, PAID_CHAT_MESSAGES } from '../gates';
 import type { Key } from '../i18n';
 import { showsOwnNight } from '../ownNight/Entry';

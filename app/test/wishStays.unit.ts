@@ -37,7 +37,7 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
 
   const screens = ['app/wish.tsx', 'app/pages.tsx', 'app/ways.tsx', ...files.filter(file => /^(app\/way|src\/wish)\//.test(file))];
   const modules = new Set(['react', 'react-native', 'expo-router', 'expo-file-system', '@react-native-async-storage/async-storage',
-    'src/clock', 'src/model', 'src/i18n', 'src/settings', 'src/theme/tokens', 'src/ui', 'src/chat/HelpLine',
+    'src/clock', 'src/model', 'src/i18n', 'src/settings', 'src/theme/tokens', 'src/ui', 'src/ui/Text', 'src/chat/HelpLine',
     'src/ownNight/folder', 'src/ownNight/shelf', 'src/purchases/provider', 'src/screens/daily/Daily',
     // Notices the phone schedules for itself: they are given a time of day and on or off, never her words.
     'src/reminders', 'src/reminders/reminder',

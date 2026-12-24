@@ -3,7 +3,7 @@
 import { Image } from 'expo-image';
 import { Redirect, useRouter } from 'expo-router';
 import React, { useRef, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { FREE_BOARD, type Photo } from '../src/board/book';
 import { boardOffered, boardShown } from '../src/board/open';
 import { board, boardCanRun, dropPickedCopies, pickPictures, pictureUri, useBoard } from '../src/board/phone';
@@ -15,6 +15,7 @@ import { fonts } from '../src/theme/tokens';
 import { BackLink, Body, PillButton, Screen, TextLink, Title, hangulWords, usePalette } from '../src/ui';
 import { useWishBook } from '../src/wish/phone';
 import { Alert, useWide, useWishT } from '../src/wish/ui';
+import { Text } from '../src/ui/Text';
 
 export default function BoardRoute() {
   const { settings } = useSettings();

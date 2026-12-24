@@ -1,6 +1,7 @@
 import { isCjk, type Language } from '../../i18n';
 import React, { useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { View } from 'react-native';
+import { TextInput } from '../../ui/Text';
 import { formatReference, parseReference } from '../../bible/core';
 import { mindsetVerseFor } from '../../mindsetVerses';
 import { byTopic, dailyDeclaration, dawnFor, dawnWords, pastStories, shelf, storyFor, tellingFor, topics as faithTopics, type Story } from '../../content';

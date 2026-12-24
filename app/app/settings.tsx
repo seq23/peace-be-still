@@ -2,7 +2,8 @@
 import Constants from 'expo-constants';
 import { Redirect, useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Linking, Text, View } from 'react-native';
+import { Linking, View } from 'react-native';
+import { Text } from '../src/ui/Text';
 import { LANGUAGES } from '../src/i18n';
 import { onboarded, startRoute, voicesFor, type Language, type Voice } from '../src/model';
 import { useSettings, useT } from '../src/settings';

@@ -3,7 +3,8 @@
 // nothing is lost: a door is only kept once a journey behind it starts, and Back returns to this tab.
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Pressable, Text } from 'react-native';
+import { Pressable } from 'react-native';
+import { Text } from './Text';
 import { useSettings, useT } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Mark, usePalette } from './index';
