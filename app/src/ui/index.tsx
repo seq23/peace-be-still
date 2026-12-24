@@ -66,10 +66,11 @@ export function Title({ children }: { children: React.ReactNode }) {
   return <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[styles.title, { color: c.ink }, words.style]}>{children}</Text>;
 }
 
-export function Body({ children, muted = true, size = 16, style }: { children: React.ReactNode; muted?: boolean; size?: number; style?: StyleProp<TextStyle> }) {
+/** `capped`: the words name a card or a row, so they stop growing with the other names (NAME_SCALE). */
+export function Body({ children, muted = true, size = 16, style, capped = false }: { children: React.ReactNode; muted?: boolean; size?: number; style?: StyleProp<TextStyle>; capped?: boolean }) {
   const c = usePalette();
   const words = hangulWords(children);
-  return <Text lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.body, fontSize: size, lineHeight: Math.round(size * 1.45), color: muted ? c.muted : c.ink }, words.style, style]}>{children}</Text>;
+  return <Text maxFontSizeMultiplier={capped ? NAME_SCALE : undefined} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.body, fontSize: size, lineHeight: Math.round(size * 1.45), color: muted ? c.muted : c.ink }, words.style, style]}>{children}</Text>;
 }
 
 export function Card({ children, onPress, label, selected, expanded, role, style }: { children: React.ReactNode; onPress?: () => void; label?: string; selected?: boolean; expanded?: boolean; role?: 'button' | 'radio' | 'link'; style?: StyleProp<ViewStyle> }) {
@@ -91,12 +92,15 @@ export function Card({ children, onPress, label, selected, expanded, role, style
  */
 export function SwitchRow({ title, detail, value, onChange }: { title: string; detail?: string; value: boolean; onChange: (value: boolean) => void }) {
   const c = usePalette();
+  // At large text the switch goes under its words, so they get the row's whole width (useBigText).
+  const big = useBigText();
   return (
     <Pressable role="switch" aria-checked={value} aria-label={title} accessibilityHint={detail} onPress={() => onChange(!value)}
-      style={({ pressed }) => [styles.card, styles.row, { gap: 12, minHeight: 44, backgroundColor: c.card, borderColor: c.line, borderWidth: 1 }, pressed && { opacity: 0.85 }]}>
-      <View style={styles.grow}>
-        <Text style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{title}</Text>
-        {detail ? <Body size={14}>{detail}</Body> : null}
+      style={({ pressed }) => [styles.card, styles.row, { gap: 12, minHeight: 44, backgroundColor: c.card, borderColor: c.line, borderWidth: 1 }, big && styles.stack, pressed && { opacity: 0.85 }]}>
+      <View testID="row-words" style={big ? styles.under : styles.grow}>
+        <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{title}</Text>
+        {/* The status line stops growing with its title, so it never draws larger than it. */}
+        {detail ? <Body size={14} capped>{detail}</Body> : null}
       </View>
       <View testID="switch-track" aria-hidden importantForAccessibility="no-hide-descendants"
         style={{ width: 51, height: 31, borderRadius: 16, padding: 2, justifyContent: 'center', alignItems: value ? 'flex-end' : 'flex-start', backgroundColor: value ? c.accent : c.muted }}>
@@ -112,16 +116,17 @@ export function PillButton({ children, onPress, disabled = false }: { children: 
   return (
     // Its name is the words alone: the › is drawn, never read ("Write my moment", not "Write my moment, right angle quote").
     <Pressable accessibilityRole="button" accessibilityLabel={children} disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} style={({ pressed }) => [styles.pill, { backgroundColor: c.accent }, disabled && { opacity: 0.45 }, pressed && !disabled && { opacity: 0.85 }]}>
-      <Text maxFontSizeMultiplier={NAME_SCALE} style={[styles.pillText, { color: c.on }]}>{disabled ? children : `${children}  ›`}</Text>
+      <Text maxFontSizeMultiplier={NAME_SCALE} style={[styles.pillText, { color: c.on }]}>{disabled ? children : `${children}\u00a0\u00a0›`}</Text>
     </Pressable>
   );
 }
 
 export function TextLink({ children, onPress, style, disabled = false }: { children: string; onPress: () => void; style?: StyleProp<ViewStyle>; disabled?: boolean }) {
   const c = usePalette();
+  const words = hangulWords(children);
   return (
-    <Pressable accessibilityRole="link" disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} hitSlop={10} style={[{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }, style]}>
-      <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: disabled ? c.muted : c.accent }}>{children}</Text>
+    <Pressable accessibilityRole="link" disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} hitSlop={10} style={[{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', maxWidth: '100%' }, style]}>
+      <Text maxFontSizeMultiplier={NAME_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.strong, fontSize: 15, color: disabled ? c.muted : c.accent }, words.style]}>{children}</Text>
     </Pressable>
   );
 }
@@ -132,18 +137,22 @@ export function BackLink({ children, onPress }: { children: string; onPress: () 
 
 export function Chevron() {
   const c = usePalette();
-  return <Text importantForAccessibility="no" style={{ fontFamily: fonts.strong, fontSize: 22, color: c.accent }}>›</Text>;
+  return <Text importantForAccessibility="no" maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.strong, fontSize: 22, color: c.accent }}>›</Text>;
 }
 
 /** One row that opens another screen (More and Settings): its name, an optional current value, and a chevron.
  * `onPress` is required, so a row that opens nothing cannot be drawn. */
 export function LinkRow({ label, value, onPress }: { label: string; value?: string | null; onPress: () => void }) {
   const c = usePalette();
+  // At large text the value goes under the name; beside it, both were cut in the middle of a word (useBigText).
+  const big = useBigText();
   return (
     <Card onPress={onPress} label={label} style={{ paddingVertical: 14 }}>
       <View style={styles.row}>
-        <Text style={{ flex: 1, fontFamily: fonts.body, fontSize: 17, color: c.ink }}>{label}</Text>
-        {value ? <Body size={15}>{value}</Body> : null}
+        <View testID="row-words" style={big ? styles.grow : [styles.grow, styles.beside]}>
+          <Text maxFontSizeMultiplier={NAME_SCALE} style={[{ fontFamily: fonts.body, fontSize: 17, color: c.ink }, !big && { flex: 1 }]}>{label}</Text>
+          {value ? <Body size={15} capped>{value}</Body> : null}
+        </View>
         <Chevron />
       </View>
     </Card>
@@ -188,6 +197,8 @@ export const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   grow: { flex: 1, minWidth: 0, gap: 3 },
   stack: { flexDirection: 'column', alignItems: 'flex-start' },
+  beside: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  under: { alignSelf: 'stretch', gap: 3 },
   t2: { fontFamily: fonts.serif, fontSize: 21, lineHeight: 27 },
   t3: { fontFamily: fonts.serif, fontSize: 17, lineHeight: 23 },
 });

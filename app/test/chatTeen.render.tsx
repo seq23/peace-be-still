@@ -1,4 +1,4 @@
-// The free-chat card never offers a teen a plan; an old "couldn't reach us" note goes once an answer comes.
+// The free-chat card offers a teen the same plan an adult gets (owner ruling), and offers nothing before an age is known; an old "couldn't reach us" note goes once an answer comes.
 import React from 'react';
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
@@ -43,14 +43,14 @@ for (const language of ['en', 'es']) {
   const words = require(`../src/i18n/${language}.json`) as Record<string, string>;
   const planStart = words['chat.free.private'].split('%{count}')[0];
   for (const age of ['adult', 'teen', null]) {
-    test(`free-chat card, ${language}, age ${age ?? 'unknown'}: a plan is offered to an adult only`, async () => {
+    test(`free-chat card, ${language}, age ${age ?? 'unknown'}: a plan is offered to an adult and a teen, never before an age is known`, async () => {
       for (const hadFirst of [false, true]) {
         store.clear();
         if (hadFirst) store.set(FIRST_HAD_KEY, 'yes');
         const tree = await mount(age, language);
         assert.ok(has(tree, 'free-consent'), 'the card is on screen');
         assert.ok(texts(tree).includes(words['chat.free.body']), 'what free chat does with her words still shows');
-        const offered = age === 'adult';
+        const offered = age === 'adult' || age === 'teen';
         assert.equal(has(tree, 'free-private'), offered, 'the button to paid plans');
         assert.equal(texts(tree).includes(words['chat.free.makePrivate']), offered);
         if (hadFirst) assert.equal(has(tree, 'free-had-private'), offered, 'the paragraph after a private first chat');

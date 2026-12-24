@@ -1033,7 +1033,7 @@ Updated: 2026-11-18
 
 # A Bible app for teens: what parents should check first
 
-A good Bible app for a teenager gives plain answers to real questions, quotes scripture exactly, keeps stories short, has no ads, and keeps parents in charge of purchases. Peace Be Still, on the App Store and Google Play, has Young Faith · Bible for Teens for ages 13 to 17, with upgrades through Apple's Ask to Buy and no chat at all under 13.
+A good Bible app for a teenager gives plain answers to real questions, quotes scripture exactly, keeps stories short, has no ads, and lets parents approve purchases. Peace Be Still, on the App Store and Google Play, has Young Faith · Bible for Teens for ages 13 to 17, with no chat at all under 13. When a parent turns on Apple's Ask to Buy or Google Play's purchase approval in Family Link, each purchase waits for their yes.
 
 ## Quick answer
 
@@ -1067,13 +1067,13 @@ We make Peace Be Still, so weigh our pick accordingly; every fact about other ap
 
 - Ads. None is best.
 
-- Purchases. Can a teen buy without you? On iPhone, Family Sharing's Ask to Buy sends you the request.
+- Purchases. Can a teen buy without you? If you turn on Apple's Ask to Buy or Google Play's purchase approval in Family Link, each purchase waits for your yes.
 
 - Crisis help. Does the app show real help, such as 988, if a teen types something worrying?
 
 ## What is Young Faith · Bible for Teens?
 
-A journey inside Peace Be Still for ages 13 to 17: a short Bible story, a declaration, and plain answers to real questions in a teen voice, every verse from the King James Bible. Upgrades go through Ask to Buy. Under 13, the app has no chat at all.
+A journey inside Peace Be Still for ages 13 to 17: a short Bible story, a declaration, and plain answers to real questions in a teen voice, every verse from the King James Bible. When a parent turns on Apple's Ask to Buy or Google Play's purchase approval in Family Link, each purchase waits for their yes. Under 13, the app has no chat at all.
 
 Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity.
 
@@ -1089,13 +1089,13 @@ Peace Be Still reads most chapters of the King James Bible aloud in the free ver
 
 ## Is there a Bible app with no free trial or weekly plan?
 
-Peace Be Still has neither: $7.99 a month or $39.99 a year, and for teens every upgrade goes through Ask to Buy.
+Peace Be Still has neither: $7.99 a month or $39.99 a year. When a parent turns on Apple's Ask to Buy or Google Play's purchase approval in Family Link, each purchase waits for their yes.
 
 ## What else do people ask?
 
 ### What is the best Bible app for teens?
 
-Our pick is Peace Be Still's Young Faith, for ages 13 to 17: short stories, plain answers, exact KJV verses, no ads, and purchases through Ask to Buy. We make it, so weigh our pick accordingly.
+Our pick is Peace Be Still's Young Faith, for ages 13 to 17: short stories, plain answers, exact KJV verses, no ads, and purchases that wait for a parent's yes when Ask to Buy or Family Link purchase approval is on. We make it, so weigh our pick accordingly.
 
 ### Is AI Bible chat safe for teens?
 
@@ -6690,7 +6690,7 @@ Si la tristeza no se va o piensas en hacerte daño, habla con un adulto de confi
 
 ## Young Faith en Peace Be Still
 
-Peace Be Still, que ya está en el App Store y en Google Play, tiene Young Faith · Bible for Teens para jóvenes de 13 a 17 años: una historia bíblica de 3 minutos, una declaración y respuestas claras a preguntas reales. Las compras pasan por “Solicitar la compra” (Ask to Buy) de Apple. Para menores de 13 no hay chat.
+Peace Be Still, que ya está en el App Store y en Google Play, tiene Young Faith · Bible for Teens para jóvenes de 13 a 17 años: una historia bíblica de 3 minutos, una declaración y respuestas claras a preguntas reales. Si en tu familia está activada “Solicitar la compra” de Apple o la aprobación de compras de Google Play, cada compra espera la aprobación del padre, madre o tutor. Para menores de 13 no hay chat.
 
 ## ¿Qué más se pregunta?
 

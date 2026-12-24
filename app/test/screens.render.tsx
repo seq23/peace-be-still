@@ -245,7 +245,8 @@ const scripture = (node: ReactTestInstance): boolean => node.props.testID === 's
 const texts = (tree: ReactTestRenderer, includeScripture = true) => tree.root.findAll(n => (n.type as unknown) === 'Text' && (includeScripture || !scripture(n))).map(n => n.children.filter(x => typeof x === 'string').join('')).filter(Boolean);
 const strings = (tree: ReactTestRenderer) => texts(tree).join(' | ');
 const host = (tree: ReactTestRenderer, type: string) => tree.root.findAll(n => (n.type as unknown) === type);
-const textOf = (node: ReactTestInstance) => node.findAll(n => (n.type as unknown) === 'Text').map(t => t.children.filter(x => typeof x === 'string').join('')).join(' ');
+// A pill keeps its › with the last word by a non-breaking space; the words read the same.
+const textOf = (node: ReactTestInstance) => node.findAll(n => (n.type as unknown) === 'Text').map(t => t.children.filter(x => typeof x === 'string').join('')).join(' ').replace(/\u00a0/g, ' ');
 // An icon button (the player's play/pause) is found by its spoken label, like a screen reader finds it.
 const labelOf = (node: ReactTestInstance) => node.props.accessibilityLabel ?? textOf(node);
 const button = (tree: ReactTestRenderer, label: string) => host(tree, 'Pressable').find(n => labelOf(n) === label);
@@ -626,7 +627,7 @@ test('Today has the date, the week and the three items for the door, with no wel
 test('at the largest text size the journey rows put links and pictures on their own line, and names stop growing', async () => {
   const flat = (style: unknown) => Object.assign({}, ...[style].flat(5).filter(Boolean)) as Record<string, unknown>;
   const settings = { ...base, door: 'mindset', journey: 'imagination-nights' };
-  const named = (tree: ReactTestRenderer, words: string) => host(tree, 'Text').filter(n => n.children.join('') === words);
+  const named = (tree: ReactTestRenderer, words: string) => host(tree, 'Text').filter(n => n.children.join('').replace(/\u00a0/g, ' ') === words);
   try {
     for (const [fontScale, direction, stacked] of [[1, 'row', false], [3.571, 'column', true]] as const) {
       (globalThis as any).__pbsFontScale = fontScale;
@@ -858,6 +859,96 @@ test('Spanish screens show no English: no rendered text is an English string tha
     }
   }
   assert.deepEqual(leaks, []);
+});
+
+// Every word a screen uses to offer a plan. Her ruling 24 Dec 2026: a teen sees what an adult sees; a child sees none.
+const PLAN_OFFERS = ['declaration.topicsPaid', 'story.pastPaid', 'plan.paidNote', 'plan.longer', 'paid.offer.cta.faith', 'paid.offer.cta.mindset',
+  'listen.everyNight', 'listen.paidDownload', 'shorts.upgradeCta', 'shorts.upgradeBody', 'shorts.lockedLabel', 'madeForYou.plans', 'madeForYou.locked',
+  'memory.intro.free', 'chat.free.makePrivate', 'chat.limit.upgradeNoPrice'] as const;
+
+test('A teen\'s screens in English and Spanish carry the same plan offers and prices as an adult\'s; a child\'s carry none', async () => {
+  for (const [language, words] of [['en', en], ['es', es]] as const) {
+    const teen = { ...base, language, age: 'teen', voice: 'plain', journey: 'psalm-nights' };
+    const offered = async (name: Name, person: object, params: Record<string, string>) => {
+      const tree = await mount(name, person, params);
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      try {
+        const shown = strings(tree);
+        return { keys: PLAN_OFFERS.filter(key => shown.includes(words[key].replace(/ ›$/, ''))), prices: shown.match(/\$\s?\d[\d.,]*/g) ?? [] };
+      } finally { await act(async () => tree.unmount()); }
+    };
+    const pages: Array<[Name, Record<string, string>, (typeof PLAN_OFFERS)[number]?]> = [
+      ['dailyPage', { page: 'declaration' }, 'declaration.topicsPaid'], ['dailyPage', { page: 'story' }, 'story.pastPaid'],
+      ['dailyPage', { page: 'stories' }, 'story.pastPaid'], ['dailyPage', { page: 'plans' }, 'plan.paidNote'], ['madeForYou', {}, 'madeForYou.plans'],
+      ['settings', {}], ['today', {}], ['nights', {}], ['chat', {}], ['more', {}], ['chatMemory', {}],
+    ];
+    for (const [name, params, must] of pages) {
+      const say = `${language} ${name} ${params.page ?? ''}`;
+      const grown = await offered(name, { ...teen, age: 'adult' }, params);
+      if (must) assert.ok(grown.keys.includes(must), `${say}: the adult control offers ${must}, got ${grown.keys}`);
+      assert.deepEqual(await offered(name, teen, params), grown, `${say}: a teen is offered what an adult is`);
+      if (name !== 'chat' && name !== 'chatMemory') {
+        const child = await offered(name, { ...teen, age: 'child' }, params);
+        assert.deepEqual(child, { keys: [], prices: [] }, `${say}: a child`);
+      }
+    }
+  }
+});
+
+test('Story Shorts: a locked Short gives a teen the same plan button and label as an adult; a child is told what is free', async () => {
+  const items = [0, 1, 2, 3, 4].map(n => ({ id: `short-${n}`, storyId: `story-${n}`, posterId: `short-${n}`, title: `Short ${n}`, lang: 'en' }));
+  const Shorts = require('../app/shorts/[id]').default;
+  for (const age of ['teen', 'adult', 'child'] as const) {
+    await (globalThis as any).__pbsStorage.setItem('peace-be-still-story-shorts-manifest', JSON.stringify({ at: Date.now(), manifest: { version: 1, items } }));
+    const tree = await mount('notFound', { ...base, age, journey: 'psalm-nights' }, { id: 'short-4' }, Shorts);
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    try {
+      const list = host(tree, 'FlatList')[0];
+      assert.ok(list, strings(tree));
+      let slide!: ReactTestRenderer;
+      await act(async () => { slide = create(<SettingsProvider><PurchasesProvider>{list.props.renderItem({ item: list.props.data[4], index: 4 })}</PurchasesProvider></SettingsProvider>); });
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      try {
+        const shown = strings(slide);
+        if (age === 'child') {
+          assert.ok(shown.includes(en['free.shorts'].replace('%{count}', '3')) && shown.includes(en['free.locked']), shown);
+          assert.ok(!shown.includes(en['shorts.upgradeCta']) && !shown.includes(en['shorts.lockedLabel']) && !/\$\d/.test(shown), shown);
+        } else {
+          assert.ok(shown.includes(en['shorts.upgradeCta']) && shown.includes(en['shorts.lockedLabel']), `${age}: ${shown}`);
+          assert.ok(host(slide, 'Pressable').some(n => textOf(n).includes(en['shorts.upgradeCta'])), age);
+        }
+      } finally { await act(async () => slide.unmount()); }
+    } finally { await act(async () => tree.unmount()); }
+  }
+  await (globalThis as any).__pbsStorage.removeItem('peace-be-still-story-shorts-manifest');
+});
+
+test('Short covers on Today: a teen hears the same plan label as an adult; a child hears what is free', async () => {
+  const items = [0, 1, 2, 3, 4].map(n => ({ id: `short-${n}`, storyId: `story-${n}`, posterId: `short-${n}`, title: `Short ${n}`, lang: 'en' }));
+  const { ShortsRow } = require('../src/shorts/ShortsRow');
+  for (const age of ['teen', 'adult', 'child'] as const) {
+    await (globalThis as any).__pbsStorage.setItem('peace-be-still-story-shorts-manifest', JSON.stringify({ at: Date.now(), manifest: { version: 1, items } }));
+    const tree = await mount('notFound', { ...base, age, journey: 'psalm-nights' }, {}, () => <ShortsRow />);
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    try {
+      const labels = host(tree, 'Pressable').map(n => String(n.props.accessibilityLabel ?? '')).join(' | ');
+      assert.ok(labels.includes(en[age === 'child' ? 'free.locked' : 'shorts.lockedLabel']), `${age}: ${labels}`);
+      assert.ok(!labels.includes(en[age === 'child' ? 'shorts.lockedLabel' : 'free.locked']), `${age}: ${labels}`);
+    } finally { await act(async () => tree.unmount()); }
+  }
+  await (globalThis as any).__pbsStorage.removeItem('peace-be-still-story-shorts-manifest');
+});
+
+test('A locked Made for you session tells a teen what it tells an adult: a subscription includes it', async () => {
+  for (const age of ['teen', 'adult'] as const) {
+    const player = testPlayer(audioTracks[0], null);
+    const tree = await mount('listen', { ...base, age, journey: 'psalm-nights' }, { track: 'made-for-you-preview-session' });
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    try {
+      const shown = strings(tree);
+      assert.ok(shown.includes(en['madeForYou.locked']), `${age}: ${shown}`);
+    } finally { await act(async () => tree.unmount()); await player.dispose(); }
+  }
 });
 
 const flatStyle = (style: unknown): Record<string, number | string | undefined> => Array.isArray(style) ? Object.assign({}, ...style.map(flatStyle)) : style && typeof style === 'object' ? style as Record<string, number> : {};
@@ -1321,6 +1412,17 @@ async function assertShelvesFollowLibrary(tree: ReactTestRenderer, locale: 'en' 
   const got = tally(texts(tree).filter(text => want.has(text)));
   assert.deepEqual(got, want, say());
 }
+
+test('a Korean or Chinese phone that taps a night gets the English audio it was listed, never "not ready"', async () => {
+  const track = audioTracks.find(item => item.ref === 'PSA 23' && item.lang === 'en')!;
+  assert.ok(track);
+  for (const [language, journey] of [['ko', 'psalm-nights'], ['ko', 'saebyeok'], ['zh-Hans', 'psalm-nights'], ['zh-Hant', 'psalm-nights']] as const) {
+    const tree = await mount('listen', { ...base, language, journey }, { track: track.sha256 });
+    const say = `${language} ${journey}: ${strings(tree).slice(0, 200)}`;
+    assert.ok(!texts(tree).includes(i18n.t('listen.emptyShelf', { locale: language })), say);
+    assert.ok(button(tree, i18n.t('listen.play', { locale: language })), say);
+  }
+});
 
 test('the Nights tab opens real manifest Psalms, Bible chapters and Hush Harbor stories', async () => {
   const person = { ...base, journey: 'psalm-nights' };
@@ -2153,17 +2255,47 @@ test('restore checks the store and grants access only when paid is active', asyn
   } finally { await closePaid(tree); }
 });
 
+test('a teen on the paywall sees each plan and price and reaches the store\'s purchase sheet; Write your own night is never promised to her', async () => {
+  for (const door of ['faith', 'mindset'] as const) {
+    const person: Settings = { ...readyForPaid, age: 'teen', voice: 'plain', ...(door === 'mindset' ? { door, journey: 'imagination-nights' } : {}) };
+    const tree = await mountPaid(person);
+    try {
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      assert.equal(host(tree, 'Redirect').length, 0, `${door}: she stays`);
+      assert.match(strings(tree), /\$\d/, `${door}: the price`);
+      assert.ok(!strings(tree).includes(en['paid.ownNight']), `${door}: ${strings(tree)}`);
+      await press(tree, /Join /);
+      assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id], `${door}: the store is asked to sell it`);
+    } finally { await closePaid(tree); }
+  }
+});
+
+
 test('Ask to Buy leaves paid access locked until the RevenueCat listener reports approval', async () => {
   const tree = await mountPaid({ ...readyForPaid, age: 'teen' }, () => { purchaseError = '20'; });
   try {
     await press(tree, /Join /);
     assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id]);
-    assert.match(strings(tree), /waiting for a parent or guardian/);
+    assert.ok(strings(tree).includes(en['paid.askToBuy']), strings(tree));
     assert.equal(gate(tree), 'false true');
     assert.equal(paidControls(tree).length, 0);
     await act(async () => listeners.forEach(fn => fn(customerInfo(true))));
     assert.equal(gate(tree), 'true true');
-    assert.doesNotMatch(strings(tree), /waiting for a parent or guardian/);
+    assert.ok(!strings(tree).includes(en['paid.askToBuy']), strings(tree));
+  } finally { await closePaid(tree); }
+});
+
+test('a pending purchase leaves paid access locked until the RevenueCat listener reports approval', async () => {
+  const tree = await mountPaid(readyForPaid, () => { purchaseError = '20'; });
+  try {
+    await press(tree, /Join /);
+    assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id]);
+    assert.match(strings(tree), /still confirming your purchase/);
+    assert.equal(gate(tree), 'false true');
+    assert.equal(paidControls(tree).length, 0);
+    await act(async () => listeners.forEach(fn => fn(customerInfo(true))));
+    assert.equal(gate(tree), 'true true');
+    assert.doesNotMatch(strings(tree), /still confirming your purchase/);
   } finally { await closePaid(tree); }
 });
 
@@ -2428,6 +2560,17 @@ async function nightPlayer(track: Track, value: Settings, baseUrl: string | null
 }
 const daysAgo = (n: number) => nightOf(new Date(Date.now() - n * 86_400_000));
 
+test('an open night shows a teen the download-with-a-plan note an adult sees', async () => {
+  for (const age of ['teen', 'adult'] as const) {
+    nightsRecord = null;
+    const s = await nightPlayer(sleepTrack('psalm-night', 'en'), { ...base, journey: 'psalm-nights', age, voice: 'plain' });
+    try {
+      assert.ok(button(s.tree, en['listen.play']), `${age}: the first night is open`);
+      assert.ok(strings(s.tree).includes(en['listen.paidDownload']), `${age}: ${strings(s.tree)}`);
+    } finally { await s.close(); }
+  }
+});
+
 test('a free listener gets the first night, then one a week, and a used week shows the next free night and the paid lane', async () => {
   const track = sleepTrack('psalm-night', 'en');
   const person: Settings = { ...base, journey: 'psalm-nights' };
@@ -2465,6 +2608,35 @@ test('a free listener gets the first night, then one a week, and a used week sho
   nightsRecord = JSON.stringify([daysAgo(10), daysAgo(7)]);
   s = await nightPlayer(track, person);
   try { assert.ok(button(s.tree, en['listen.play'])); } finally { await s.close(); }
+});
+
+test('a teen who has used this week\'s night is told when the next one opens and offered the plan, like an adult', async () => {
+  for (const age of ['teen', 'adult'] as const) {
+    nightsRecord = JSON.stringify([daysAgo(10), daysAgo(3)]);
+    const s = await nightPlayer(sleepTrack('psalm-night', 'en'), { ...base, journey: 'psalm-nights', age, voice: 'plain' });
+    try {
+      // ok(), not equal(): printing a whole screen node on failure runs the machine out of memory.
+      assert.ok(!button(s.tree, en['listen.play']), 'the week is used');
+      assert.ok(button(s.tree, en['listen.seePlans']), `${age}: the way to the plans`);
+      const [y, m, d] = nightOf(new Date()).split('-').map(Number);
+      const next = new Date(y, m - 1, d + 4);
+      const day = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(next.getFullYear(), next.getMonth(), next.getDate()));
+      assert.ok(texts(s.tree).includes(i18n.t('listen.nextFreeNight', { locale: 'en', day })), strings(s.tree));
+      assert.ok(texts(s.tree).includes(en['listen.everyNight']), `${age}: ${strings(s.tree)}`);
+    } finally { await s.close(); }
+  }
+});
+
+test('the locked night names the next free date in the app language, not in English', async () => {
+  for (const language of ['ko', 'zh-Hans', 'zh-Hant'] as const) {
+    nightsRecord = JSON.stringify([daysAgo(10), daysAgo(3)]);
+    const s = await nightPlayer(sleepTrack('psalm-night', 'en'), { ...base, language, journey: 'psalm-nights', age: 'teen', voice: 'plain' });
+    try {
+      const [y, m, d] = nightOf(new Date()).split('-').map(Number);
+      const day = new Intl.DateTimeFormat(language, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(y!, m! - 1, d! + 4));
+      assert.ok(texts(s.tree).includes(i18n.t('listen.nextFreeNight', { locale: language, day })), `${language}: ${strings(s.tree)}`);
+    } finally { await s.close(); }
+  }
 });
 
 test('a subscriber plays every night without spending free nights; after the plan ends tonight is still free; Bible chapters never count', async () => {
@@ -4130,9 +4302,13 @@ test('Settings: the free lane gets the one still-water button, verb first, with 
     } finally { await act(async () => free.unmount()); }
     const mind = await mount('settings', { ...base, door: 'mindset', journey: 'imagination-nights' });
     try { assert.equal(pills(mind)[0]?.props.accessibilityLabel, en['paid.offer.cta.mindset']); } finally { await act(async () => mind.unmount()); }
-    // A teen is never sold chat (teen chat has no paid capacity).
+    // A teen gets the same button (her ruling 24 Dec 2026).
     const teen = await mount('settings', { ...base, age: 'teen', journey: 'young-faith' });
-    try { assert.equal(pills(teen)[0]?.props.accessibilityLabel, en['paid.offer.cta.teen']); } finally { await act(async () => teen.unmount()); }
+    try {
+      assert.equal(pills(teen)[0]?.props.accessibilityLabel, en['paid.offer.cta.faith']);
+      await press(teen, en['paid.offer.cta.faith']);
+      assert.deepEqual(calls.pop(), ['push', '/paid']);
+    } finally { await act(async () => teen.unmount()); }
     asSubscriber(true);
     const member = await mount('settings', readyForPaid);
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
@@ -4146,11 +4322,11 @@ test('Settings: the free lane gets the one still-water button, verb first, with 
   const child = await mount('settings', { ...base, age: 'child', journey: 'psalm-nights' });
   try {
     assert.equal(pills(child).length, 0);
-    for (const key of ['paid.offer.cta.faith', 'paid.offer.cta.teen', 'paid.yours', 'paid.title']) assert.ok(!texts(child).includes(en[key]), key);
+    for (const key of ['paid.offer.cta.faith', 'paid.yours', 'paid.title'] as const) assert.ok(!texts(child).includes(en[key]), key);
   } finally { await act(async () => child.unmount()); }
 });
 
-test('Today and the empty chat: an adult on the free lane sees one calm paid card under today\'s items (door words, store prices, Not now for two weeks); a member, a teen or a child never does', async () => {
+test('Today and the empty chat: an adult or a teen on the free lane sees one calm paid card under today\'s items (door words, store prices, Not now for two weeks); a member or a child never does', async () => {
   local.delete(OFFER_HIDDEN_KEY);
   const card = (tree: ReactTestRenderer) => tree.root.findAll(n => n.props.testID === 'paid-card' && (n.type as unknown) === 'View');
   try {
@@ -4186,8 +4362,22 @@ test('Today and the empty chat: an adult on the free lane sees one calm paid car
       const words = textOf(card(mind)[0]);
       assert.ok(words.includes(en['paid.offer.head.mindset']) && !words.includes(en['paid.offer.head.faith']) && !/Bible/.test(words), words);
     } finally { await act(async () => mind.unmount()); }
-    for (const person of [{ ...base, age: 'teen', journey: 'young-faith' }, { ...readyForPaid }] as Settings[]) {
-      if (person.age === 'adult') asSubscriber(true);
+    local.delete(OFFER_HIDDEN_KEY);
+    for (const door of ['faith', 'mindset'] as const) {
+      const teen = await mount('today', { ...base, age: 'teen', voice: 'plain', door, journey: door === 'faith' ? 'young-faith' : 'imagination-nights' });
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      try {
+        assert.equal(card(teen).length, 1, `${door}: ${strings(teen)}`);
+        const words = textOf(card(teen)[0]);
+        assert.ok(words.includes(en[door === 'faith' ? 'paid.offer.head.faith' : 'paid.offer.head.mindset']), words);
+        assert.ok(words.includes(en['paid.offer.price'].replace('%{monthly}', '$6.29').replace('%{yearly}', '$38.49')), words);
+        assert.ok(!words.includes(en['paid.offer.body.mindsetOwnNight']), words);
+        await press(teen, en[door === 'faith' ? 'paid.offer.cta.faith' : 'paid.offer.cta.mindset']);
+        assert.deepEqual(calls.pop(), ['push', '/paid']);
+      } finally { await act(async () => teen.unmount()); }
+    }
+    for (const person of [{ ...readyForPaid }] as Settings[]) {
+      asSubscriber(true);
       const tree = await mount('today', person);
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
       try { assert.equal(card(tree).length, 0, `${person.age} ${storePaid ? 'member' : 'free'}`); } finally { await act(async () => tree.unmount()); }
@@ -5362,3 +5552,151 @@ test('a plan drops the earlier yes to free chat: when the plan ends she is asked
     await closePaid(tree);
   }
 });
+
+// The largest text on a 320 wide phone broke the chat title letter by letter, a price inside its number, and words
+// inside their middle on Today and Nights. One test per screen; names stop at 2x (src/ui NAME_SCALE).
+const styleOf = (style: unknown) => Object.assign({}, ...[style].flat(5).filter(Boolean)) as Record<string, unknown>;
+const atScale = async (fontScale: number, run: () => Promise<void>) => {
+  (globalThis as any).__pbsFontScale = fontScale;
+  try { await run(); } finally { (globalThis as any).__pbsFontScale = undefined; }
+};
+const uncapped = (node: ReactTestInstance) => node.findAll(n => (n.type as unknown) === 'Text').filter(n => n.props.maxFontSizeMultiplier !== 2).map(textOf);
+
+test('at the largest text size the chat title has its own line and "+ New chat" goes under it', async () => {
+  for (const [fontScale, direction] of [[1, 'row'], [3.571, 'column']] as const) {
+    await atScale(fontScale, async () => {
+      // A subscriber who has said yes to the one-time note: the note's card has no header.
+      local.set('peace-be-still-chat-disclosure-v2', 'yes');
+      const tree = await asPaid(() => mount('chat', { ...base, journey: 'psalm-nights' }));
+      await settle();
+      try {
+        const head = host(tree, 'View').find(n => n.props.testID === 'chat-head')!;
+        assert.equal(styleOf(head.props.style).flexDirection, direction, `chat header at ${fontScale}`);
+        for (const words of [en['tabs.chat'], en['chat.new']]) {
+          const [text] = head.findAll(n => (n.type as unknown) === 'Text' && n.children.join('') === words);
+          assert.equal(text!.props.maxFontSizeMultiplier, 2, words);
+        }
+      } finally {
+        local.delete('peace-be-still-chat-disclosure-v2');
+        await closePaid(tree);
+      }
+    });
+  }
+});
+
+test('at the largest text size a Settings row puts its value under its name, so neither is cut', async () => {
+  for (const [fontScale, direction] of [[1, 'row'], [3.571, undefined]] as const) {
+    await atScale(fontScale, async () => {
+      const tree = await mount('settings', { ...base, journey: 'psalm-nights' });
+      await settle();
+      try {
+        const words = host(tree, 'View').find(n => n.props.testID === 'row-words' && textOf(n).includes(en['settings.door']))!;
+        assert.equal(styleOf(words.props.style).flexDirection, direction, `"Your door" at ${fontScale}`);
+        for (const text of words.findAll(n => (n.type as unknown) === 'Text')) assert.equal(text.props.maxFontSizeMultiplier, 2, textOf(text));
+      } finally { await act(async () => tree.unmount()); }
+    });
+  }
+});
+
+test('at the largest text size a voice or language name in Settings stops at twice its size', async () => {
+  await atScale(3.571, async () => {
+    const tree = await mount('settings', { ...base, journey: 'psalm-nights', age: 'teen', voice: 'plain' });
+    await settle();
+    try {
+      const choices = host(tree, 'Pressable').filter(n => n.props.role === 'radio');
+      assert.ok(choices.length > 5, 'the voice and the five languages');
+      for (const choice of choices) assert.deepEqual(uncapped(choice), []);
+    } finally { await act(async () => tree.unmount()); }
+  });
+});
+
+test('a Korean link in Settings wraps between words, not inside one', async () => {
+  const tree = await mount('settings', { ...base, journey: 'psalm-nights', language: 'ko' });
+  await settle();
+  try {
+    const links = host(tree, 'Pressable').filter(n => n.props.accessibilityRole === 'link').flatMap(n => n.findAll(x => (x.type as unknown) === 'Text'));
+    const korean = links.filter(n => /\p{Script=Hangul}/u.test(textOf(n)));
+    assert.ok(korean.length > 0, 'no Korean link on Settings');
+    for (const link of korean) assert.equal(link.props.lineBreakStrategyIOS, 'hangul-word', textOf(link));
+  } finally { await act(async () => tree.unmount()); }
+});
+
+test('at the largest text size a Settings switch goes under its words', async () => {
+  for (const [fontScale, direction] of [[1, 'row'], [3.571, 'column']] as const) {
+    await atScale(fontScale, async () => {
+      const tree = await mount('settings', { ...base, door: 'mindset', journey: 'imagination-nights' });
+      await settle();
+      try {
+        const row = switches(tree).find(n => n.props['aria-label'] === en['journeys.scripture.title'])!;
+        assert.equal(styleOf(row.props.style({ pressed: false })).flexDirection, direction, `switch row at ${fontScale}`);
+        const [title] = row.findAll(n => (n.type as unknown) === 'Text' && n.children.join('') === en['journeys.scripture.title']);
+        assert.equal(title!.props.maxFontSizeMultiplier, 2);
+        // The grey status line under a title stops growing with it (the daily reminder's too).
+        for (const each of switches(tree)) assert.deepEqual(uncapped(each), [], String(each.props['aria-label']));
+      } finally { await act(async () => tree.unmount()); }
+    });
+  }
+});
+
+test('the next free night line stays inside the screen: it stops at twice its size and takes the screen width', async () => {
+  nightsRecord = JSON.stringify([daysAgo(10), daysAgo(3)]);
+  const s = await nightPlayer(sleepTrack('psalm-night', 'en'), { ...base, journey: 'psalm-nights', age: 'teen', voice: 'plain' });
+  try {
+    const head = en['listen.nextFreeNight'].split('%')[0]!;
+    const line = host(s.tree, 'Text').find(n => n.children.join('').startsWith(head))!;
+    assert.equal(line.props.maxFontSizeMultiplier, 2);
+    assert.equal(styleOf(line.props.style).alignSelf, 'stretch');
+  } finally { await s.close(); }
+});
+
+test('at the largest text size a plan row keeps its name and price whole, and the links under it can wrap', async () => {
+  await atScale(3.571, async () => {
+    const tree = await mountPaid(readyForPaid);
+    await settle();
+    const rows = host(tree, 'Pressable').filter(n => n.props.role === 'radio');
+    assert.ok(rows.length > 0);
+    for (const row of rows) assert.deepEqual(uncapped(row), []);
+    for (const key of ['paid.restore', 'paid.terms', 'paid.privacy'] as const) {
+      const link = host(tree, 'Pressable').find(n => n.props.accessibilityRole === 'link' && textOf(n) === en[key])!;
+      assert.equal(styleOf(typeof link.props.style === 'function' ? link.props.style({ pressed: false }) : link.props.style).maxWidth, '100%', key);
+      assert.deepEqual(uncapped(link), []);
+    }
+  });
+});
+
+test('at the largest text size no card on Today grows its name past the width, and the tonight card stacks', async () => {
+  for (const [fontScale, direction] of [[1, 'row'], [3.571, 'column']] as const) {
+    await atScale(fontScale, async () => {
+      const tree = await mount('today', { ...base, journey: 'psalm-nights' });
+      await settle();
+      const tonight = host(tree, 'View').find(n => n.props.testID === 'tonight')!;
+      assert.equal(styleOf(tonight.props.style).flexDirection, direction, `tonight card at ${fontScale}`);
+      assert.deepEqual(uncapped(tonight), []);
+      const [link] = host(tree, 'Text').filter(n => n.children.join('') === en['daily.openDeclaration']);
+      assert.equal(link!.props.maxFontSizeMultiplier, 2);
+      const card = host(tree, 'View').find(n => n.props.testID === 'paid-card')!;
+      assert.deepEqual(uncapped(card), []);
+      const moments = host(tree, 'View').find(n => n.props.testID === 'moments')!;
+      assert.deepEqual(uncapped(moments), []);
+    });
+  }
+});
+
+test('at the largest text size the Nights cards keep their words whole', async () => {
+  await atScale(3.571, async () => {
+    const tree = await mount('nights', { ...base, journey: 'psalm-nights' });
+    await settle();
+    const cards = host(tree, 'Pressable').filter(n => n.props['aria-expanded'] !== undefined);
+    assert.ok(cards.length > 1);
+    for (const card of cards) assert.deepEqual(uncapped(card), []);
+  });
+});
+
+test('the › on a pill never goes to a second line by itself', async () => {
+  const tree = await mount('today', { ...base, journey: 'psalm-nights' });
+  await settle();
+  const pill = host(tree, 'Pressable').find(n => n.props.accessibilityRole === 'button' && textOf(n).endsWith('›'))!;
+  const [drawn] = pill.findAll(n => (n.type as unknown) === 'Text');
+  assert.match(drawn!.children.join(''), /\S\u00a0\u00a0›$/);
+});
+
