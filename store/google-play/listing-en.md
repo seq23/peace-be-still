@@ -13,7 +13,7 @@ A great calm, every night.
 
 Peace Be Still is one quiet place for the end of the day and the start of the next: whispered Bible ASMR sleep sessions to fall asleep to, KJV Psalms, a word for the morning, and a calm chat to talk things through.
 
-Choose your way in: God's Word, or meditation & mindset. Each one is its own space, and you can switch any time in Settings.
+Choose your way in: God's Word (Christian Bible sleep audio with KJV Psalms), or meditation & mindset. Each one is its own space, and you can switch any time in Settings.
 
 WHAT YOU GET FREE, AND IT STAYS FREE
 • Full Bible to read, with most chapters read aloud

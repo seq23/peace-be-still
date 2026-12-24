@@ -14,23 +14,23 @@ const assets: Record<Translation, number> = {
   CUVT: require('./data/cuvt.db'),
 };
 
-const version = (db: SQLiteDatabase) =>
-  db.getFirstAsync<{ value: string }>("SELECT value FROM meta WHERE key = 'version'").then(row => row?.value ?? null, () => null);
-
-/** Phones: copy the bundled file into app storage once (again only when a newer one ships), then open it. */
+/** Phones: copy the bundled file into app storage once (again when a newer one ships or the copy is bad), then open it. */
 async function openOnDevice(translation: Translation): Promise<SQLiteDatabase> {
   const folder = new Directory(Paths.document, 'bible');
   const name = `${translation.toLowerCase()}.db`;
-  const target = new File(folder, name);
-  return openCurrent(versions[translation], {
-    exists: () => target.exists,
-    async install() {
+  return openCurrent<File, SQLiteDatabase>(versions[translation], {
+    target: new File(folder, name),
+    async source() {
       const [asset] = await Asset.loadAsync(assets[translation]);
-      folder.create({ intermediates: true, idempotent: true });
-      new File(asset.localUri!).copy(target, { overwrite: true });
+      return new File(asset.localUri!);
     },
-    open: () => openDatabaseAsync(name, undefined, decodeURIComponent(new URL(folder.uri).pathname)),
-    version,
+    temporary() {
+      folder.create({ intermediates: true, idempotent: true });
+      return new File(folder, `${name}.part`);
+    },
+    // A connection of its own: a shared one outlives a JS reload and would keep reading a file since replaced.
+    open: () => openDatabaseAsync(name, { useNewConnection: true }, decodeURIComponent(new URL(folder.uri).pathname)),
+    first: (db, sql) => db.getFirstAsync(sql),
     close: db => db.closeAsync(),
   });
 }
