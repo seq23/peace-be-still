@@ -7,11 +7,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
+import { offersPlans } from '../gates';
 import type { Key } from '../i18n';
 import { showsOwnNight } from '../ownNight/Entry';
 import { useSettings, useT } from '../settings';
 import { fonts } from '../theme/tokens';
-import { Body, Card, Label, LinkRow, PillButton, TextLink, usePalette } from '../ui';
+import { Body, Card, Label, LinkRow, NAME_SCALE, PillButton, TextLink, usePalette } from '../ui';
 import { usePlanPrices } from './prices';
 import { usePurchases } from './provider';
 
@@ -20,9 +21,8 @@ export const OFFER_HIDE_DAYS = 14;
 
 type Who = { age: string | null; door: string | null; language?: string };
 
-/** The button's words: what paid adds on her door, verb first. A teen is never sold chat (teen chat has no paid capacity). */
+/** The button's words: what paid adds on her door, verb first. Who is offered it: gates offersPlans. */
 export function offerAction(settings: Who): Key {
-  if (settings.age !== 'adult') return 'paid.offer.cta.teen';
   return settings.door === 'mindset' ? 'paid.offer.cta.mindset' : 'paid.offer.cta.faith';
 }
 
@@ -38,8 +38,8 @@ function PriceLine({ t }: { t: ReturnType<typeof useT> }) {
   if (!prices) return null;
   const line = { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, textAlign: 'center', color: c.muted } as const;
   return <View style={{ gap: 2 }}>
-    <Text testID="offer-price" style={line}>{t('paid.offer.price', prices)}</Text>
-    <Text style={line}>{t('paid.keepFree')}</Text>
+    <Text testID="offer-price" maxFontSizeMultiplier={NAME_SCALE} style={line}>{t('paid.offer.price', prices)}</Text>
+    <Text maxFontSizeMultiplier={NAME_SCALE} style={line}>{t('paid.keepFree')}</Text>
   </View>;
 }
 
@@ -58,7 +58,7 @@ export function PaidButton() {
   </View>;
 }
 
-/** Today and the empty chat: one calm card for an adult on the free lane, once the store has said she is not paid. */
+/** Today and the empty chat: one calm card for anyone 13 and over on the free lane, once the store has said she is not paid. */
 export function PaidCard() {
   const { settings } = useSettings();
   const { paid, known } = usePurchases();
@@ -71,7 +71,7 @@ export function PaidCard() {
     AsyncStorage.getItem(OFFER_HIDDEN_KEY).then(v => { if (live) setHiddenUntil(Number(v) || 0); }, () => { if (live) setHiddenUntil(0); });
     return () => { live = false; };
   }, []);
-  if (settings.age !== 'adult' || paid || !known || hiddenUntil === null || Date.now() < hiddenUntil) return null;
+  if (!offersPlans(settings.age) || paid || !known || hiddenUntil === null || Date.now() < hiddenUntil) return null;
   const words = offerWords(settings);
   const notNow = () => {
     const until = Date.now() + OFFER_HIDE_DAYS * 86_400_000;
@@ -81,8 +81,8 @@ export function PaidCard() {
   return <Card>
     <View testID="paid-card" style={{ gap: 8 }}>
       <Label>{t('paid.offer.label')}</Label>
-      <Text style={{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }}>{t(words.head)}</Text>
-      <Body>{t(words.body)}</Body>
+      <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }}>{t(words.head)}</Text>
+      <Body capped>{t(words.body)}</Body>
       <PillButton onPress={() => router.push('/paid')}>{t(offerAction(settings))}</PillButton>
       <PriceLine t={t} />
       <TextLink onPress={notNow} style={{ alignSelf: 'center' }}>{t('paid.offer.notNow')}</TextLink>

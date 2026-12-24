@@ -41,7 +41,7 @@ const starts = (s: string, type?: RegExp): Target => ({ text: new RegExp(`^${esc
 const label = (s: string): Target => ({ text: new RegExp(`^${esc(s.trim())}$`, 'i') });
 const sameStart = (shown: string, copy: string) => shown.toLocaleUpperCase().startsWith(copy.toLocaleUpperCase());
 /** Settings' paid entry (app/src/purchases/PaidOffer.tsx): the free lane's button, by door and age, or "Your plan" once paid. */
-const PAID_ENTRY = ['paid.offer.cta.faith', 'paid.offer.cta.mindset', 'paid.offer.cta.teen', 'paid.yours'] as const;
+const PAID_ENTRY = ['paid.offer.cta.faith', 'paid.offer.cta.mindset', 'paid.yours'] as const;
 const button = (s: string): Target => ({ text: new RegExp(`^${esc(s.trim())}(\\s+›)?$`), type: /Button|Link/ });
 const TABS = ['today', 'chat', 'bible', 'nights', 'more'] as const;
 const tabNames = (lang: Lang) => TABS.map(k => tr(lang, `tabs.${k}`));

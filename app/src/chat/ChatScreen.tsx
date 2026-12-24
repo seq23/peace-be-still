@@ -8,10 +8,10 @@ import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { displayRuns, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core';
-import { noTracking } from '../ui';
+import { NAME_SCALE, noTracking, useBigText } from '../ui';
 import type { Key, Language } from '../i18n';
 import { crisisLinks as linksFor, type HelpLink } from './crisisLines';
-import { FREE_CHAT_MESSAGES, PAID_CHAT_MESSAGES } from '../gates';
+import { FREE_CHAT_MESSAGES, offersPlans, PAID_CHAT_MESSAGES, TEEN_AI_ANSWERS_DAILY } from '../gates';
 import { usePurchases } from '../purchases/provider';
 import { usePlanPrices } from '../purchases/prices';
 import { PaidCard } from '../purchases/PaidOffer';
@@ -69,11 +69,14 @@ function ReportAnswer({ answer, c, t }: { answer: string; c: Palette; t: T }) {
 }
 
 // Replies that end today's chat on this screen: the day's limit, free chat resting, a paused account.
-// An adult's limit or resting message shows the crisis lines and then the offer (her rulings 23 Nov 2026, "keep the $7.99
-// offer", and 30 Nov 2026, "invite to upgrade always upsell"). A crisis reply, or a teen's, never carries one: the Worker
-// sets `upgrade` only for an adult who met a limit, and this screen refuses it on kind 'crisis'.
+// A limit or resting message shows the crisis lines and then the offer, to a teen as to an adult (her rulings 23 Nov
+// 2026, "keep the $7.99 offer", 30 Nov 2026, "invite to upgrade always upsell", and 24 Dec 2026, teens can pay). A
+// crisis reply never carries one: the Worker leaves `upgrade` off it, and this screen refuses it on kind 'crisis'.
 // 'busy' (a model failed for a moment) keeps chat open. A paid user meets none of these (the Worker
 // offers free chat after her private messages, or answers privately and briefly).
+// A free teen's day is one model answer and her chat stays open, so the Worker says she is at her limit with 'busy',
+// `upgrade` and none left (never on a reply to danger). It gets the same price card as an adult's limit.
+const teenWall = (res: ChatResponse) => res.kind === 'busy' && res.upgrade === true && res.remaining === 0;
 const CLOSES = new Set<ChatResponse['kind']>(['limit', 'no_free_model', 'paused']);
 /** The day (on this phone) a paid user said yes to free chat (not private) after her private messages. */
 export const OVERFLOW_KEY = 'peace-be-still-chat-overflow-day';
@@ -89,6 +92,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const monthly = usePlanPrices()?.monthly ?? null;
   const t = useT('journey') as T;
   const c = usePalette();
+  const bigText = useBigText();
   const router = useRouter();
   // accepted: she read that answers are AI (every lane). freeOk: her yes to the free lane's data use.
   const [accepted, setAccepted] = useState<boolean | null>(null);
@@ -155,13 +159,13 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       {disclosure}
       <Text style={[s.title, { color: c.ink }]}>{t('chat.free.title')}</Text>
       <Text style={[s.body, { color: c.ink }]}>{t('chat.free.body')}</Text>
-      {/* A teen, or an age not yet known, is never offered a plan (PaidCard's own check). */}
-      {settings.age === 'adult' && <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private', { count })}</Text>}
+      {/* A child, or an age not yet known, is not offered a plan (gates offersPlans). */}
+      {offersPlans(settings.age) && <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private', { count })}</Text>}
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" testID="free-continue" onPress={() => { setFreeOk(true); setAccepted(true); void remember(FREE_CONSENT_KEY); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.free.continue')}</Text>
       </Pressable>
-      {settings.age === 'adult' && <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
+      {offersPlans(settings.age) && <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
       </Pressable>}
     </View>;
@@ -246,14 +250,14 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const notPrivateNow = !!lastReply?.res.notPrivate;
 
   return <View>
-    <View style={[s.head, { borderColor: c.line }]}>
-      <View style={{ flex: 1 }}>
-        <Text style={[s.headTitle, { color: c.ink }]}>{t('tabs.chat')}</Text>
+    <View testID="chat-head" style={[s.head, { borderColor: c.line }, bigText && { flexDirection: 'column', alignItems: 'flex-start' }]}>
+      <View style={bigText ? { alignSelf: 'stretch' } : { flex: 1 }}>
+        <Text maxFontSizeMultiplier={NAME_SCALE} style={[s.headTitle, { color: c.ink }]}>{t('tabs.chat')}</Text>
         <Text style={[s.ai, { color: c.muted }, noTracking(t('chat.ai.mindset'))]}>{t(mind ? 'chat.ai.mindset' : spanish ? 'chat.ai.rv' : 'chat.ai.kjv')}</Text>
         {notPrivateNow && <Text testID="not-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.free.notPrivate'))]}>{t('chat.free.notPrivate')}</Text>}
         {!paid && firstPrivate && <Text testID="first-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.firstPrivate'))]}>{t('chat.firstPrivate')}</Text>}
       </View>
-      <Pressable accessibilityRole="button" onPress={() => { setConversation(randomUUID()); setEntries([]); }}><Text style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>
+      <Pressable accessibilityRole="button" onPress={() => { setConversation(randomUUID()); setEntries([]); }}><Text maxFontSizeMultiplier={NAME_SCALE} style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>
     </View>
     {entries.length === 0 && <Text style={[s.body, { color: c.muted, marginTop: 16 }]}>{t(mind ? 'chat.empty.mindset' : 'chat.empty.faith')}</Text>}
     {/* The paid card waits under the empty chat only: once she writes, the conversation is all there is. */}
@@ -285,13 +289,13 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           </Pressable>)}
           {/* Her ruling 21 Nov 2026: the free day's last message (FREE_CHAT_MESSAGES) always gets its full
               answer; under it, what a plan adds at the store's own monthly price, and when the free ones come back. */}
-          {!paid && i === entries.length - 1 && ((e.res.kind === 'limit' && (e.res.upgrade || !e.res.helpLines)) || (e.res.kind === 'answer' && e.res.remaining === 0 && !e.res.helpLines)) ? <View testID="limit-upgrade-card" style={{ gap: 6 }}>
+          {!paid && offersPlans(settings.age) && i === entries.length - 1 && ((e.res.kind === 'limit' && (e.res.upgrade || !e.res.helpLines)) || (e.res.kind === 'answer' && e.res.remaining === 0 && !e.res.helpLines) || teenWall(e.res)) ? <View testID="limit-upgrade-card" style={{ gap: 6 }}>
             <Pressable accessibilityRole="button" testID="limit-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
               <Text style={[s.linkText, { color: c.accent }]}>{e.res.firstPrivate || firstPrivate ? keepPrivate : monthly ? t('chat.limit.upgrade', { price: monthly }) : t('chat.limit.upgradeNoPrice')}</Text>
             </Pressable>
-            <Text style={[s.body, { color: c.muted }]}>{t('chat.limit.tomorrow', { count: FREE_CHAT_MESSAGES })}</Text>
+            <Text style={[s.body, { color: c.muted }]}>{t('chat.limit.tomorrow', { count: teenWall(e.res) ? TEEN_AI_ANSWERS_DAILY : FREE_CHAT_MESSAGES })}</Text>
           </View> : null}
-          {e.res.upgrade && e.res.kind !== 'crisis' && e.res.kind !== 'limit' && !paid ? <Pressable accessibilityRole="button" testID="chat-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
+          {e.res.upgrade && e.res.kind !== 'crisis' && e.res.kind !== 'limit' && !teenWall(e.res) && !paid && offersPlans(settings.age) ? <Pressable accessibilityRole="button" testID="chat-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
             <Text style={[s.linkText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
           </Pressable> : null}
           {e.res.kind === 'overflow_consent' && pending && i === entries.length - 1 ? <>

@@ -2,6 +2,7 @@ import { contentLanguage } from '../i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
+import { offersPlans } from '../gates';
 import type { Age, Door } from '../model';
 import { usePlayer } from '../player/usePlayer';
 import { playedSessionKey } from './played';
@@ -54,7 +55,7 @@ export function MadeForYouListen({ id, age, door }: { id: string; age: Age; door
   const copy = madeForYouCopy(locale);
   if (!paid || !row) return <Screen>
     <BackLink onPress={close}>{t('common.back')}</BackLink>
-    <Body>{!paid ? copy('locked') : row === undefined ? copy('loading') : copy('error')}</Body>
+    <Body>{!paid ? copy(offersPlans(age) ? 'locked' : 'free') : row === undefined ? copy('loading') : copy('error')}</Body>
   </Screen>;
 
   const stopHere = async () => { if (playing) await player.pause(); };

@@ -35,8 +35,8 @@ export function tagged(url, store, kind, source) {
 
 const pagePath = (page) => String(page).replace(/^\/+/, "").replace(/(?:^|\/)index\.html$/, (m) => (m.startsWith("/") ? "/" : ""));
 
-/** The App Store custom page (ppid) a page's badge opens. None for a page in store.json app_store_default_pages: a page
- *  read by teens opens the normal app page, never a custom product page that shows the paywall first. */
+/** The App Store custom page (ppid) a page's badge opens. None for a page in store.json app_store_default_pages: that
+ *  page opens the normal app page (the reason is in store.json). */
 const appStorePpid = (store, page, door) => ((store.app_store_default_pages || []).includes(pagePath(page)) ? undefined : customPage(store, page, door)?.ppid);
 
 /** The custom product page a page opens (store.json custom_pages: an exact path first, then the page's
