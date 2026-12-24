@@ -53,8 +53,8 @@ async function tapText(pattern, what) {
   shell(`input tap ${at[0]} ${at[1]}`);
 }
 
-// The one line the widget was last given.
-const storedLine = () => /initial_props">\{&quot;line&quot;:&quot;(.*?)&quot;\}/.exec(stored())?.[1] ?? '';
+// The one line the widget was last given (an update writes _props; _initial_props stays the quiet line).
+const storedLine = () => /PBSWish_props">\{&quot;line&quot;:&quot;(.*?)&quot;\}/.exec(stored())?.[1] ?? '';
 
 // Turn to the home screen page that carries the widget and read its words off the glass: a picture of a
 // page without the widget proves nothing, so it is a stop.
