@@ -6,7 +6,7 @@ import { SplineSansMono_500Medium } from '@expo-google-fonts/spline-sans-mono';
 import { useFonts } from 'expo-font';
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import React from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, StatusBar, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { PurchasesProvider } from '../src/purchases/provider';
 import { ReminderSync } from '../src/reminders';
@@ -41,6 +41,8 @@ export function Root({ fontsLoaded }: { fontsLoaded: boolean }) {
   if (readFailed) return <Screen><Body muted={false} style={{ marginTop: 40 }}><Text accessibilityRole="alert">{t('error.read')}</Text></Body></Screen>;
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
+      {/* Android draws the status bar icons white unless told: invisible on cream. */}
+      <StatusBar barStyle={c.dark || saveFailed ? 'light-content' : 'dark-content'} />
       <ReminderSync />
       {saveFailed ? (
         <SafeAreaView edges={['top']} style={{ backgroundColor: c.wine }}>

@@ -1,7 +1,7 @@
 // The small-hours screen for "3 AM, back to sleep" (the rule is in hush.ts): night, one large calm button, one quiet
 // line, and a way back to the usual screen. Nothing else bright or busy.
 import { contentLanguage } from '../../i18n';
-import { noTracking } from '../../ui';
+import { noTracking, NightStatusBar } from '../../ui';
 import { useIsFocused, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -55,6 +55,7 @@ export function BackToSleep({ track, showAll }: { track: Track; showAll: () => v
   const detail = t('hush.detail', { minutes, ref: ref ? formatReference(ref, t.locale) : trackTitle(track, contentLanguage(t.locale)) });
   return (
     <SafeAreaView edges={['top']} style={styles.screen}>
+      <NightStatusBar />
       <View style={styles.middle}>
         <Text style={[styles.label, noTracking(t('hush.label'))]}>{t('hush.label')}</Text>
         <Pressable accessibilityRole="button" accessibilityHint={detail} style={styles.button}

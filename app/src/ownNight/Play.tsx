@@ -5,7 +5,7 @@ import React, { useEffect, useMemo, useState, useSyncExternalStore } from 'react
 import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { canUse } from '../gates';
-import { noTracking } from '../ui';
+import { noTracking, NightStatusBar } from '../ui';
 import { expoBrightness } from '../player/adapters';
 import { createDimmer } from '../player/dimmer';
 import { usePlayer } from '../player/usePlayer';
@@ -56,6 +56,7 @@ export function OwnNightPlay({ night, close, make = makeNight }: { night: SavedN
 
   const voiceLabel = t(night.voice === 'mine' ? 'ownNight.myVoiceLabel' : 'ownNight.phoneVoiceLabel');
   return <SafeAreaView style={s.screen}>
+    <NightStatusBar />
     <ScrollView contentContainerStyle={s.content} onTouchStart={() => dimmer.touch()}>
       <Pressable onPress={() => { runner.stop(); close(); }} accessibilityRole="button" style={s.control}>
         <Text style={s.link}>{t('listen.close')}</Text>

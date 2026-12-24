@@ -32,7 +32,7 @@ import {
   type StoryShortItem,
 } from '../../src/shorts/catalog';
 import { dawn, fonts, night } from '../../src/theme/tokens';
-import { PillButton } from '../../src/ui';
+import { PillButton, NightStatusBar } from '../../src/ui';
 
 function ActiveVideo({
   uri,
@@ -355,6 +355,7 @@ export default function ShortsFeedScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: night.bg }}>
+      <NightStatusBar />
       <FlatList
         data={items}
         keyExtractor={item => item.id}

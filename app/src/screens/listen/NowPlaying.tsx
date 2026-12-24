@@ -1,5 +1,5 @@
 import { contentLanguage, isCjk } from '../../i18n';
-import { NAME_SCALE, noTracking } from '../../ui';
+import { NAME_SCALE, noTracking, NightStatusBar } from '../../ui';
 import { useIsFocused, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -191,6 +191,7 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
 
   return (
     <SafeAreaView style={styles.screen}>
+      <NightStatusBar />
       <ScrollView contentContainerStyle={styles.content} onTouchStart={touch}>
         <Pressable onPress={close} accessibilityRole="button" style={styles.control}>
           <Text style={styles.link}>{t('listen.close')}</Text>

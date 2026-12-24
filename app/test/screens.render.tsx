@@ -807,6 +807,33 @@ test('a settings read failure shows only the message: nothing can be tapped, so 
   assert.equal(host(tree, 'Stack').length, 0);
 });
 
+test('status bar icons are dark on a cream screen and light on a dark or night one', async () => {
+  const bars = (tree: ReactTestRenderer) => host(tree, 'StatusBar').map(n => n.props.barStyle);
+  const root = async () => {
+    let tree!: ReactTestRenderer;
+    await act(async () => { tree = create(<SettingsProvider><screens.root.Root fontsLoaded /></SettingsProvider>); });
+    return bars(tree);
+  };
+  assert.deepEqual(await root(), ['dark-content']);
+  (globalThis as any).__pbsScheme = 'dark';
+  assert.deepEqual(await root(), ['light-content']);
+  (globalThis as any).__pbsScheme = 'light';
+  setHour(3);
+  assert.deepEqual(await root(), ['light-content']);
+  setHour(14);
+  // The player is night even on a light phone, and only speaks for the bar while it is the screen in front.
+  const psalm = audioTracks.find(track => track.kind === 'psalms')!;
+  testPlayer(psalm, null);
+  const player = () => mount('listen', { ...base, journey: 'psalm-nights' }, { track: psalm.sha256 });
+  assert.deepEqual(bars(await player()), ['light-content']);
+  (globalThis as any).__pbsFocused = false;
+  try {
+    assert.deepEqual(bars(await player()), []);
+  } finally {
+    delete (globalThis as any).__pbsFocused;
+  }
+});
+
 // Every screen a God's Word person can reach, for a language and an age band.
 async function faithWalk(language: 'en' | 'es', age: 'child' | 'teen' | 'adult') {
   const person = { ...base, age, language, voice: age === 'teen' ? 'teen' : 'plain', journey: 'psalm-nights' };

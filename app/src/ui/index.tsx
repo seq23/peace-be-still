@@ -1,12 +1,18 @@
 // The few building blocks every screen uses, so type, colour and spacing are decided once.
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import { useIsFocused } from 'expo-router';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { colors, dawn, fonts, MARK, night, type Palette } from '../theme/tokens';
 import type { Door } from '../model';
 import { clock, inSmallHours } from '../clock';
 import { hasCjk } from '../bible/core';
+
+/** A screen that is night whatever the phone says needs light status bar icons while it is in front. */
+export function NightStatusBar() {
+  return useIsFocused() ? <StatusBar barStyle="light-content" /> : null;
+}
 
 export function usePalette(): Palette & { dark: boolean } {
   // In the small hours the whole app is night, whatever the phone's setting: no bright screen at 3 AM.
