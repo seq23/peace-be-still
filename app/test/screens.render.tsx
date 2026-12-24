@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync } from 'node:zlib';
-import { displayRuns, formatReference, parseReference, splitTitle, TRANSLATION_CREDIT, translationFor } from '../src/bible/core';
+import { BOOKS, displayRuns, formatReference, parseReference, splitTitle, TRANSLATION_CREDIT, translationFor } from '../src/bible/core';
 import { mindsetDeclarations, mindsetTopics, plans } from '../src/screens/daily/content';
 import { byTopic, dailyDeclaration, momentLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
 import type { DailyPage } from '../src/screens/daily/Daily';
@@ -1499,6 +1499,33 @@ async function assertShelvesFollowLibrary(tree: ReactTestRenderer, locale: 'en' 
   const got = tally(texts(tree).filter(text => want.has(text)));
   assert.deepEqual(got, want, say());
 }
+
+test('Psalm Nights run in psalm order, the Bible in Bible order, and a number finds one psalm', async () => {
+  const psalms = audioTracks.filter(track => shelfOf(track) === 'psalms' && track.lang === 'en');
+  const numberOf = (track: Track) => Number((track.scriptureRef ?? track.ref).split(' ')[1].split(':')[0]);
+  const numbers = new Map(psalms.map(track => [trackTitle(track, 'en'), numberOf(track)]));
+  assert.ok(psalms.some(track => track.kind === 'psalm-night') && psalms.some(track => track.kind === 'psalms'));
+  const tree = await mount('nights', { ...base, journey: 'psalm-nights' });
+  const listed = () => texts(tree).filter(text => numbers.has(text)).map(text => numbers.get(text)!);
+  await press(tree, en['journey.psalmNights.name']);
+  const all = listed();
+  assert.equal(all.length, new Set(psalms.map(track => `${track.kind}|${track.ref}`)).size);
+  assert.deepEqual(all, [...all].sort((a, b) => a - b), 'psalms in number order, whispered nights among them');
+  await type(tree, '121');
+  assert.ok(listed().length >= 2 && listed().every(n => n === 121), `only Psalm 121: ${listed()}`);
+  await type(tree, '999');
+  assert.deepEqual(listed(), []);
+  assert.ok(texts(tree).includes(en['listen.noPsalm']));
+  await type(tree, '');
+  assert.equal(listed().length, all.length);
+  await press(tree, en['journey.psalmNights.name']);
+  await press(tree, en['listen.bibleByBook']);
+  const codes = [...new Set(audioTracks.filter(track => track.kind === 'bible' && track.lang === 'en').map(track => track.ref.split(' ')[0]))];
+  const inOrder = BOOKS.map(book => book.code).filter(code => codes.includes(code)).map(code => chapterTitles(code + ' 1')!.en.slice(0, -2));
+  assert.ok(inOrder.length > 3 && inOrder.length === codes.length);
+  assert.deepEqual(texts(tree).filter(text => inOrder.includes(text)), inOrder, 'books in Bible order');
+  await act(async () => tree.unmount());
+});
 
 test('a Korean or Chinese phone that taps a night gets the English audio it was listed, never "not ready"', async () => {
   const track = audioTracks.find(item => item.ref === 'PSA 23' && item.lang === 'en')!;

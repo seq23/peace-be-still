@@ -143,6 +143,8 @@
     "one": "%{count} night",
     "other": "%{count} nights"
   },
+  "listen.psalmNumber": "Psalm number",
+  "listen.noPsalm": "No psalm has that number here.",
   "listen.whisperedNights": {
     "one": "%{count} night · whispered",
     "other": "%{count} nights · whispered"

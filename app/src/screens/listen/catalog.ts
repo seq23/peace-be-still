@@ -1,4 +1,5 @@
 import { chapterTitles } from '../../player/books';
+import { BOOKS } from '../../bible/core';
 import type { Door } from '../../model';
 import type { Track } from '../../player/library';
 
@@ -30,13 +31,21 @@ export function groupBible(tracks: readonly Track[], locale: 'en' | 'es') {
     chapters.push(track);
     books.set(code, chapters);
   }
-  return Array.from(books, ([code, chapters]) => ({
+  return Array.from([...books].sort(([a], [b]) => bibleOrder(a) - bibleOrder(b)), ([code, chapters]) => ({
     code,
     title: chapterTitles(code + ' 1')?.[locale].slice(0, -2) ?? code,
     chapters: chapters.sort(byChapter),
   }));
 }
 
-export function byChapter(a: Track, b: Track) {
-  return Number(a.ref.split(' ')[1]) - Number(b.ref.split(' ')[1]);
+/** A whispered Psalm Night's ref is its script's path, so its psalm comes from scriptureRef ("PSA 23:1-6"). */
+export function chapterOf(track: Track) {
+  return parseInt((track.scriptureRef ?? track.ref).split(' ')[1], 10);
 }
+
+/** Number order; a psalm's plain reading comes before its whispered nights. */
+export function byChapter(a: Track, b: Track) {
+  return chapterOf(a) - chapterOf(b) || Number(a.kind === 'psalm-night') - Number(b.kind === 'psalm-night');
+}
+
+const bibleOrder = (code: string) => BOOKS.findIndex(book => book.code === code);

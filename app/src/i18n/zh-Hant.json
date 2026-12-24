@@ -143,6 +143,8 @@
     "one": "%{count} 晚",
     "other": "%{count} 晚"
   },
+  "listen.psalmNumber": "詩篇編號",
+  "listen.noPsalm": "這裡沒有這個編號的詩篇。",
   "listen.whisperedNights": {
     "one": "%{count} 晚 · 輕聲",
     "other": "%{count} 晚 · 輕聲"

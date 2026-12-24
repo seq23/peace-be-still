@@ -143,6 +143,8 @@
     "one": "%{count} noche",
     "other": "%{count} noches"
   },
+  "listen.psalmNumber": "Número del salmo",
+  "listen.noPsalm": "Aquí no hay un salmo con ese número.",
   "listen.whisperedNights": {
     "one": "%{count} noche · susurrada",
     "other": "%{count} noches · susurradas"

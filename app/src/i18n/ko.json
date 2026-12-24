@@ -143,6 +143,8 @@
     "one": "%{count}일 밤",
     "other": "%{count}일 밤"
   },
+  "listen.psalmNumber": "시편 번호",
+  "listen.noPsalm": "그 번호의 시편은 여기에 없어요.",
   "listen.whisperedNights": {
     "one": "%{count}일 밤 · 속삭임",
     "other": "%{count}일 밤 · 속삭임"

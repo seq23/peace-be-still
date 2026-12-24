@@ -1,18 +1,19 @@
 import { contentLanguage, isCjk } from '../../src/i18n';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import { MadeForYouEntry } from '../../src/madeForYou/Entry';
 import { OwnNightEntry } from '../../src/ownNight/Entry';
 import { useSettings, useT } from '../../src/settings';
 import { isPreviewSample, listenTracks } from '../../src/screens/listen/preview';
 import { onePerScript, trackTitle, type Track } from '../../src/player/library';
-import { byChapter, groupBible, shelfOf, trackBelongsToDoor } from '../../src/screens/listen/catalog';
+import { byChapter, chapterOf, groupBible, shelfOf, trackBelongsToDoor } from '../../src/screens/listen/catalog';
 import { useAudioList } from '../../src/screens/listen/availability';
 import { downloadAvailable, useOffline } from '../../src/screens/listen/offline';
-import { Body, Card, Chevron, Label, Screen, styles, TextLink, Title } from '../../src/ui';
+import { Body, Card, Chevron, Label, Screen, styles, TextLink, Title, usePalette } from '../../src/ui';
 import { HomeLink } from '../../src/ui/home';
 import { BackToSleep, useHushHold, useSmallHours } from '../../src/screens/listen/HushScreen';
+import { fonts } from '../../src/theme/tokens';
 import { backToSleepTrack } from '../../src/screens/listen/hush';
 import { clock } from '../../src/clock';
 
@@ -69,7 +70,7 @@ export default function Nights() {
       <OwnNightEntry />
       {settings.door === 'mindset' ?
         <Shelf onOpen={hold} title={t('journey.imaginationNights.name')} detail={t('listen.nights', { count: imagination.length })}>{imagination.map(row)}</Shelf> : <>
-          <Shelf onOpen={hold} title={t('journey.psalmNights.name')} detail={t('listen.whisperedNights', { count: psalms.length })}>{psalms.map(row)}</Shelf>
+          <PsalmShelf psalms={psalms} row={row} onOpen={hold} />
           {grief.length > 0 &&
             <Shelf onOpen={hold} title={t('moment.grief.title')} detail={t('listen.nights', { count: grief.length })}>{grief.map(row)}</Shelf>}
           <Shelf onOpen={hold} title={t('listen.bibleByBook')} detail={t('listen.books', { count: bible.length })}>{bible.map(book => (
@@ -81,6 +82,22 @@ export default function Nights() {
             [t('journey.hushHarbor.name'), t('journey.hushHarbor.subtitle')].join(' · ')} detail={t('listen.stories', { count: stories.length })}>{stories.map(row)}</Shelf>
         </>}
     </Screen>
+  );
+}
+
+/** 181 rows is too many to scroll: typing a psalm number leaves only that psalm. */
+function PsalmShelf({ psalms, row, onOpen }: { psalms: Track[]; row: (track: Track) => React.ReactNode; onOpen: () => void }) {
+  const t = useT('journey');
+  const c = usePalette();
+  const [number, setNumber] = useState('');
+  const shown = number ? psalms.filter(track => chapterOf(track) === Number(number)) : psalms;
+  return (
+    <Shelf onOpen={onOpen} title={t('journey.psalmNights.name')} detail={t('listen.whisperedNights', { count: psalms.length })}>{psalms.length ? [
+      <TextInput key="number" accessibilityLabel={t('listen.psalmNumber')} placeholder={t('listen.psalmNumber')} placeholderTextColor={c.muted}
+        value={number} onChangeText={value => { onOpen(); setNumber(value.replace(/\D/g, '')); }} keyboardType="number-pad" maxLength={3}
+        style={{ color: c.ink, backgroundColor: c.card, borderColor: c.line, borderWidth: 1, borderRadius: 12, padding: 12, fontFamily: fonts.body, fontSize: 16 }} />,
+      ...(shown.length ? shown.map(row) : [<Body key="none">{t('listen.noPsalm')}</Body>]),
+    ] : []}</Shelf>
   );
 }
 
