@@ -115,6 +115,9 @@ const monthNumbers = (t) => MONTHS.reduce((s, m, i) => s.replace(new RegExp(`\\b
 // Numbers as a set: a language may repeat one where English uses "it", but none may appear or vanish.
 const uniq = (list) => [...new Set(list)].sort();
 
+const appWords = (file) => JSON.parse(readFileSync(new URL(`../../app/src/i18n/${file}.json`, import.meta.url), "utf8"));
+const WISH = { ko: appWords("ko")["wish.today.label"], zh: appWords("zh-Hans")["wish.today.label"] };
+
 test("Korean and Chinese privacy: English controls, same clauses, numbers, emails, links and brands", () => {
   const en = parseLegal(readLegal(privacy.en.file)), es = parseLegal(readLegal(privacy.es.file));
   for (const lang of ["ko", "zh"]) {
@@ -129,6 +132,8 @@ test("Korean and Chinese privacy: English controls, same clauses, numbers, email
       assert.deepEqual(links(b[i].text), links(c.text), `${file} ${c.where}: links differ`);
       // A brand is a name Spanish keeps as written too (Cloudflare, RevenueCat, Apple...).
       for (const n of names(c.text).filter((w) => !SPANISH[w] && s[i].text.includes(w))) {
+        // "My wish" is a screen name, so it is written as the app shows it in that language, not left in English.
+        if (n === "My") { assert.ok(b[i].text.includes(WISH[lang]), `${file} ${c.where}: the app's own name for My wish is missing`); continue; }
         brands++;
         assert.ok(b[i].text.includes(n), `${file} ${c.where}: "${n}" is missing`);
       }

@@ -84,6 +84,9 @@ test("a Korean page quoting KJV, or without the credit line, is caught", () => {
   assert.deepEqual(koreanIssues("k", '<div lang="en"><q data-tr="KJV">x</q></div><q data-tr="KRV">y</q> 개역한글판 (대한성서공회 번역, 1961)'), []);
 });
 
+// A privacy page that quotes no verse has no version to credit; one that does quote is held to the rule like any page.
+const noVersePrivacy = (f, s) => /\/privacy\/index\.html$/.test(f) && !/data-ref="/.test(s);
+
 test("every built Korean page quotes 개역한글 and credits it", () => {
   const files = [];
   (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html")) files.push(p); } })(join(pub, "ko"));
@@ -91,7 +94,7 @@ test("every built Korean page quotes 개역한글 and credits it", () => {
   // A Mindset page that quotes no verse (the teacher and method pages) is not a scripture page; the bridge pages are.
   const scripturePages = files.filter((f) => { const s = readFileSync(f, "utf8"); return !/content="mindset"/.test(s) || /data-ref="/.test(s); });
   assert.ok(files.length - scripturePages.length <= 16, "only the 16 Korean Mindset teacher and method pages are set aside");
-  assert.deepEqual(scripturePages.flatMap((f) => koreanIssues(f.slice(pub.length), readFileSync(f, "utf8"))), []);
+  assert.deepEqual(scripturePages.flatMap((f) => { const s = readFileSync(f, "utf8"); return koreanIssues(f.slice(pub.length), s).filter((x) => !(noVersePrivacy(f, s) && x.endsWith("no 개역한글 credit line"))); }), []);
 });
 
 test("every verse on every built page equals the stored KJV / RV1909 / 개역한글 text", () => {
@@ -186,7 +189,7 @@ test("every built Chinese page quotes the 1919 和合本 in Simplified and credi
   // A Mindset page that quotes no verse (the teacher and method pages) needs no 和合本 credit; its script is still checked.
   const noVerseMindset = (s) => /content="mindset"/.test(s) && !/data-ref="/.test(s);
   assert.ok(files.filter((f) => noVerseMindset(readFileSync(f, "utf8"))).length <= 16, "only the 16 Chinese Mindset teacher and method pages are set aside");
-  assert.deepEqual(files.flatMap((f) => { const s = readFileSync(f, "utf8"); return chineseIssues(f.slice(pub.length), s).filter((x) => !(noVerseMindset(s) && x.endsWith("no 和合本 credit line"))); }), []);
+  assert.deepEqual(files.flatMap((f) => { const s = readFileSync(f, "utf8"); return chineseIssues(f.slice(pub.length), s).filter((x) => !((noVerseMindset(s) || noVersePrivacy(f, s)) && x.endsWith("no 和合本 credit line"))); }), []);
   const verseCount = files.reduce((n, f) => n + checkPage(f, readFileSync(f, "utf8")).n, 0);
   assert.ok(verseCount >= 30, `only ${verseCount} verses on the Chinese pages`);
 });
