@@ -10,7 +10,7 @@ jobs:
   journeys:
     uses: seq23/seq-bin/.github/workflows/journeys.yml@c456e07cce2722e27b532127c6ce4a4d611a4350
     with:
-      server_command: "npm ci --prefix worker --no-audit --no-fund && cd site && ../worker/node_modules/.bin/wrangler d1 migrations apply DB --local && ../worker/node_modules/.bin/wrangler dev --port 8787"
+      server_command: "npm ci --prefix worker --no-audit --no-fund && cd site && ../worker/node_modules/.bin/wrangler d1 migrations apply DB --local && ../worker/node_modules/.bin/wrangler dev --port 8787 --local-upstream localhost:8787"
       server_url: "http://localhost:8787"
       base: "pbs=http://localhost:8787"
       dead_ends: true
