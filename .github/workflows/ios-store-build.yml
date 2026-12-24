@@ -4,6 +4,9 @@ name: iOS store build
 # EXPO_TOKEN), checks it, and uploads it to App Store Connect (TestFlight) with `eas submit --path`. It never creates
 # a store version or sends anything to App Review: that is a separate, owner-approved step.
 # The .ipa is never uploaded as an artifact (the repo is public); the App Store Connect key file is deleted in every case.
+# Before the build, one step makes or refreshes the provisioning profiles with that key (`eas build --local` under the
+# its build step swapped for /usr/bin/true, so nothing is built) and removes the key file: the build itself never has
+# the key. Each run uses two build numbers (that step and the build each take one). Repository variable (not a secret): APPLE_TEAM_ID.
 # Repo secrets (from the Boss OS vault, set through a pipe): EXPO_TOKEN, REVENUECAT_PBS_IOS_PUBLIC_KEY (appl_...),
 # ASC_API_KEY_P8, ASC_API_KEY_ID, ASC_API_ISSUER_ID.
 on:
@@ -37,7 +40,9 @@ jobs:
           ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
           ASC_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
           ASC_ISSUER: ${{ secrets.ASC_API_ISSUER_ID }}
+          TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
         run: |
+          [ -n "$TEAM_ID" ] || { echo "NAMED STOP APPLE_TEAM_ID_MISSING: gh variable set APPLE_TEAM_ID (vault APPLE_TEAM_ID_PBS)"; exit 3; }
           [ -n "$EXPO_TOKEN" ] || { echo "NAMED STOP EXPO_TOKEN_MISSING"; exit 3; }
           [[ "$RC_IOS" =~ ^appl_[A-Za-z0-9]{8,}$ ]] || { echo "NAMED STOP REVENUECAT_PBS_IOS_KEY_MISSING: vault REVENUECAT_PBS_IOS_PUBLIC_KEY (appl_...), then gh secret set"; exit 3; }
           [ -n "$ASC_P8" ] && [ -n "$ASC_KEY_ID" ] && [ -n "$ASC_ISSUER" ] || { echo "NAMED STOP ASC_API_KEY_MISSING"; exit 3; }
@@ -77,6 +82,28 @@ jobs:
             if (bad.length) { console.log("NAMED STOP " + bad.join(" ")); process.exit(3); }
             console.log("OUTPUT gate: App Store key present; version " + c.version);
           ' "$RUNNER_TEMP/config.json"
+      # Makes or refreshes the App Store provisioning profiles (the app, and each extension it declares) with the App Store
+      # Connect key: a non-interactive build without it cannot make one, and reuses a stale one. The key file lives in
+      # RUNNER_TEMP (outside the project, so it is never in eas-cli's project archive) and is removed when the step ends,
+      # pass or fail. EXPO_NO_CAPABILITY_SYNC: eas never turns a capability on or off on Apple's side.
+      - name: Signing profiles (App Store Connect key, removed after)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          REVENUECAT_PBS_IOS_PUBLIC_KEY: ${{ secrets.REVENUECAT_PBS_IOS_PUBLIC_KEY }}
+          ASC_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          EXPO_ASC_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          EXPO_APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+          EXPO_NO_CAPABILITY_SYNC: '1'
+        run: |
+          KEY="$RUNNER_TEMP/signing-key.p8"
+          trap 'rm -f "$KEY"' EXIT
+          (umask 077 && printf '%s' "$ASC_P8" > "$KEY")
+          unset ASC_P8
+          EXPO_ASC_API_KEY_PATH="$KEY" EAS_LOCAL_BUILD_PLUGIN_PATH=/usr/bin/true \
+            npx --yes "$EAS_CLI" build --platform ios --profile production --local --non-interactive
+          echo "OUTPUT signing: profiles checked with the App Store Connect key"
       - name: Build the .ipa (eas build --local)
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
@@ -97,7 +124,7 @@ jobs:
           [ "$(/usr/libexec/PlistBuddy -c 'Print :ProvisionsAllDevices' "$RUNNER_TEMP/profile.plist" 2>/dev/null)" != "true" ] || { echo "NAMED STOP IPA_ENTERPRISE_PROFILE"; exit 3; }
           ! /usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' "$RUNNER_TEMP/profile.plist" >/dev/null 2>&1 || { echo "NAMED STOP IPA_AD_HOC_PROFILE"; exit 3; }
           echo "OUTPUT ipa: $ID $V ($B), App Store profile"
-      # The App Store Connect key exists only from here to the cleanup: never during npm ci, the build or its plugins.
+      # From here to the cleanup the App Store Connect key exists again, for the upload: never during npm ci or the build.
       # eas submit refuses this key from environment variables when non-interactive, so it goes into eas.json for this run.
       - name: App Store Connect key file
         env:
@@ -117,4 +144,4 @@ jobs:
       - name: Delete the key file and the .ipa
         if: always()
         working-directory: .
-        run: rm -rf app/asc-key.p8 "$RUNNER_TEMP/peace-be-still.ipa" "$RUNNER_TEMP/ipa"
+        run: rm -rf app/asc-key.p8 "$RUNNER_TEMP/signing-key.p8" "$RUNNER_TEMP/peace-be-still.ipa" "$RUNNER_TEMP/ipa"
