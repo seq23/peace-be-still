@@ -324,7 +324,7 @@ ${legal()}`],
     related: ["/questions/how-to-cancel-bible-app-subscription/", "/questions/how-to-cancel-bible-chat-subscription/", "/questions/how-to-cancel-haven-subscription/", "/bible-chat-alternative/"],
   },
   {
-    ...DES, lang: "es", door: "neutral", group: "Chat bíblico", path: "/es/chat-biblico-gratis/", claim: true,
+    ...DES, lang: "es", door: "neutral", group: "Chat bíblico", path: "/es/chat-biblico-gratis/", claim: true, noMindset: true,
     title: "Chat bíblico gratis: lo que siempre es gratis · Peace Be Still",
     description: "Qué incluye gratis para siempre Peace Be Still: un chat al día, la Biblia completa en Reina-Valera 1909, sin anuncios y sin prueba gratuita.",
     h1: "Chat bíblico gratis: qué es gratis de verdad, y por cuánto tiempo",
