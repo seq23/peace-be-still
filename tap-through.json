@@ -573,11 +573,6 @@
       "native_only": "paid chat past the day's 50 paid-service messages"
     },
     {
-      "text": "What you type in messages the paid AI service answers is not used to improve its AI.",
-      "on": "paywall:plans",
-      "built": "paid-chat:private"
-    },
-    {
       "text": "A chat that picks up where you left off, because it remembers what you share.",
       "on": "paywall:plans",
       "built": "chat-memory:memory"
@@ -593,7 +588,7 @@
       "built": "made-for-you:form"
     },
     {
-      "text": "What you write here goes to free AI services first, and they may use it to improve their AI.",
+      "text": "To make a session from your own words, what you write goes to free AI services first, and they may use it to improve their AI.",
       "on": "paywall:plans",
       "built": "made-for-you:form"
     },

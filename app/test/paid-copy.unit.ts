@@ -181,16 +181,17 @@ test('every selling line on the paywall is mapped to a tap-through step, and its
   const flows = ['tap-through.json', 'tap-through-own-night.json'].map(f => JSON.parse(read(f)));
   const flow = { journeys: flows.flatMap(f => f.journeys), promises: flows.flatMap(f => f.promises), native_only: flows.flatMap(f => f.native_only ?? []) };
   const source = read('app/app/paid/index.tsx');
-  const end = source.indexOf("'paid.madeForYouNote')");
-  assert.ok(end > 0, 'the last selling line is on the paywall');
-  const block = source.slice(source.indexOf('<View style={{ gap: 8 }}>'), end + 30);
+  const end = source.indexOf('{paid ? <Body');
+  assert.ok(end > 0 && source.indexOf("'paid.madeForYouNote'") < end, 'the selling lines are on the paywall');
+  const block = source.slice(source.indexOf('<View style={{ gap: 8 }}>'), end);
   const faith = /faith: \[([^\]]+)\]/.exec(source)![1];
   const keys = [...new Set([...block.matchAll(/'(paid\.[A-Za-z.]+)'/g), ...faith.matchAll(/'(paid\.[A-Za-z.]+)'/g)].map(m => m[1]))]
     .filter(k => k !== 'paid.chatHeadlineMindset');
   // A teen reads her own words for three of these lines. The tap-through walks an adult, so hers are held by the
   // render test (screens.render.tsx, "a teen on the paywall"); each one stands beside the adult line it replaces.
   const teenKeys = keys.filter(k => k.endsWith('Teen'));
-  for (const k of teenKeys) assert.ok(keys.includes(k.slice(0, -4)), `${k} has no adult line beside it`);
+  // An adult's words about training are the fair-use sentence, so it is the line beside the teen's.
+  for (const k of teenKeys) assert.ok(keys.includes(k === 'paid.noTrainingTeen' ? 'paid.fairUse' : k.slice(0, -4)), `${k} has no adult line beside it`);
   for (const k of teenKeys) keys.splice(keys.indexOf(k), 1);
   assert.ok(keys.length >= 8, `only ${keys.length} selling lines read from the paywall`);
   // The faith door's price screen (paywall) and the Mindset door's (paywall-mindset: Write your own night, adults only).

@@ -2017,6 +2017,8 @@ test('paid sessions render every state, then play, report and delete in the shar
     assert.match(strings(tree), copy.promise, 'the form says when a request sent now will be ready');
     if (faith) assert.match(strings(tree), /entrenar sus modelos/);
     const note = faith ? 'La lluvia' : 'Rain at the window';
+    const waiting = host(tree, 'Pressable').find(n => w.request.test(String(n.props.accessibilityLabel)));
+    assert.equal(waiting?.props.disabled, true, 'Send is on the screen before a word is typed, and waits');
     await type(tree, note);
     await press(tree, w.request);
     assert.deepEqual(posted, [context, note]);
@@ -2422,13 +2424,35 @@ test('a teen on the paywall sees each plan and price and reaches the store\'s pu
 });
 
 
-test('an adult on the paywall keeps the adult words about training', async () => {
-  const tree = await mountPaid({ ...readyForPaid, age: 'adult' });
+test('an adult on the paywall reads the owner\'s sentence about training in every state the screen opens in', async () => {
+  const store = (globalThis as any).__pbsPurchases;
+  const real = store.getOfferings;
+  // Prices loaded, still loading, and never loaded.
+  const states = { loaded: real, loading: () => new Promise(() => {}), failed: async () => { throw new Error('offline'); } };
   try {
-    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
-    for (const key of ['paid.noTraining', 'paid.madeForYouNote'] as const) assert.ok(strings(tree).includes(en[key]), key);
-    assert.ok(strings(tree).includes(en['paid.fairUse'].replace('%{count}', '50')));
-  } finally { await closePaid(tree); }
+    for (const door of ['faith', 'mindset'] as const) {
+      for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'] as const) {
+        for (const [state, offerings] of Object.entries(states)) {
+          const where = `${door} ${language} ${state}`;
+          const line = (key: string) => i18n.t(key as 'paid.fairUse', { locale: language, count: 50 });
+          store.getOfferings = offerings;
+          const journey = door === 'mindset' ? 'imagination-nights' : 'psalm-nights';
+          const tree = await mountPaid({ ...readyForPaid, age: 'adult', door, language, journey });
+          try {
+            await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+            const shown = texts(tree);
+            assert.equal(strings(tree).includes('$38.49'), state === 'loaded', `${where}: the prices`);
+            assert.ok(shown.includes(line('paid.fairUse')), `${where}: the owner's sentence`);
+            assert.ok(shown.includes(line('paid.madeForYouNote')), `${where}: the own-words note`);
+            assert.equal(shown.indexOf(line('paid.madeForYouNote')), shown.indexOf(line('paid.nights')) + 1, `${where}: under its bullet`);
+            for (const gone of ['paid.noTraining', 'paid.noTrainingTeen', 'paid.fairUseTeen', 'paid.madeForYouNoteTeen']) {
+              assert.ok(!strings(tree).includes(line(gone)), `${where}: ${gone}`);
+            }
+          } finally { await closePaid(tree); }
+        }
+      }
+    }
+  } finally { store.getOfferings = real; }
 });
 
 test('Made for you: the line under a teen\'s note says AI services do not train on it; an adult\'s is unchanged', async () => {
@@ -5665,6 +5689,40 @@ wishTest('ways: counting is free, on a phone that has never paid', async () => {
   await press(tree, en['wish.ways.said']);
   assert.equal(countNow(tree), '1 of 3');
   await act(async () => tree.unmount());
+});
+
+wishTest('ways: two 3-6-9 reminder switches flipped at once both stay on', async () => {
+  await phoneWithWish(); setHour(9);
+  const phone = notificationPhone('granted');
+  local.delete(REMINDER_KEY);
+  reminders.resetReminderForTests();
+  const tree = await wayMount('369');
+  await press(tree, en['wish.369.remind']);
+  await later(20);
+  const toggle = (part: 'morning' | 'night') => host(tree, 'Pressable').find(n => n.props.role === 'switch' && n.props['aria-label'] === en[`wish.369.${part}`])!;
+  const [morning, night] = [toggle('morning'), toggle('night')];
+  await act(async () => { morning.props.onPress(); night.props.onPress(); });
+  await later(20);
+  assert.deepEqual([...phone.schedule.keys()].sort(), [IDS_369[0], IDS_369[2]].sort());
+  assert.deepEqual([toggle('morning').props['aria-checked'], toggle('night').props['aria-checked']], [true, true]);
+  await closePaid(tree);
+});
+
+wishTest('wish: Today marks a written day by the day that turns at 4 a.m., as the ways do', async () => {
+  const page = (at: number) => seedWish(SECRET_WISH, [{ id: 'p1', prompt: 0, text: SECRET_PAGE, at, savedAt: at, wishId: 'w1' }]);
+  const todayAt = (hour: number, daysBack = 0) => { const d = new Date(); d.setDate(d.getDate() - daysBack); d.setHours(hour, 12, 0, 0); return d.getTime(); };
+  const marked = async () => {
+    const card = await mount('today', wishMindset);
+    const found = [en['wish.today.done'], en['wish.today.doneNight']].some(line => strings(card).includes(line));
+    await act(async () => card.unmount());
+    return found;
+  };
+  // Written at 1 a.m., read at 9: the same date on the calendar, but that line belonged to the night before.
+  setHour(9); await freshWish(page(todayAt(1)));
+  assert.equal(await marked(), false);
+  // Written last night at 11, read at 1 a.m.: the date has changed and the day has not.
+  setHour(1); await freshWish(page(todayAt(23, 1)));
+  assert.equal(await marked(), true);
 });
 
 // ---- Notice and return: what showed up, thank you, one small thing, letting go, and coming back. ----
