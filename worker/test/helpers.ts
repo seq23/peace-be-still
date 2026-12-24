@@ -39,6 +39,7 @@ export function deps(over: Partial<Deps> & { rungList?: LadderRung[]; riskVerdic
     // No DeviceCheck answer by default: every first chat is the normal free lane (fail closed).
     deviceCheck: over.deviceCheck ?? (async () => 'error'),
   };
+  if (over.onCrisis) d.onCrisis = over.onCrisis;
   return d;
 }
 
