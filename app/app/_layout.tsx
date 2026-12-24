@@ -9,6 +9,7 @@ import React from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { PurchasesProvider } from '../src/purchases/provider';
+import { ReminderSync } from '../src/reminders';
 import { SettingsProvider, useSettings, useT } from '../src/settings';
 import { Body, Screen, usePalette } from '../src/ui';
 import { ErrorScreen } from '../src/ui/ErrorScreen';
@@ -40,6 +41,7 @@ export function Root({ fontsLoaded }: { fontsLoaded: boolean }) {
   if (readFailed) return <Screen><Body muted={false} style={{ marginTop: 40 }}><Text accessibilityRole="alert">{t('error.read')}</Text></Body></Screen>;
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
+      <ReminderSync />
       {saveFailed ? (
         <SafeAreaView edges={['top']} style={{ backgroundColor: c.wine }}>
           <Text accessibilityRole="alert" style={{ color: c.on, padding: 12, textAlign: 'center', fontFamily: fonts.body }}>{t('error.save')}</Text>

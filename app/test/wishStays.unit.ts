@@ -1,0 +1,75 @@
+// Owner ruling, 23 Dec 2026: Korean and Chinese are offered My wish while the privacy page their readers are sent to is
+// in English only, on one condition: those languages close again if a wish could ever be sent off the phone from them
+// without a notice in that language. These tests hold the condition.
+import { test } from 'node:test';
+import { strict as assert } from 'node:assert';
+import { readdirSync, readFileSync } from 'node:fs';
+import { posix } from 'node:path';
+import ts from 'typescript';
+import { LANGUAGES, type Language } from '../src/i18n';
+import { mayWriteOwnNight } from '../src/model';
+import { HELD_LANGUAGES } from '../src/wish/open';
+
+/** Told, in their own language, before a wish is sent: the privacy page and own night's one-time yes are in these. */
+const TOLD: Language[] = ['en', 'es'];
+
+test('a language with no notice in it cannot reach the one screen that sends a saved wish, or My wish is held there', () => {
+  const untold = LANGUAGES.filter(language => !TOLD.includes(language) && !HELD_LANGUAGES.includes(language));
+  for (const language of untold) {
+    assert.equal(mayWriteOwnNight({ age: 'adult', door: 'mindset', language }), false,
+      `A wish could be sent from a ${language} phone with no notice in ${language}: hold ${language} (src/wish/open.ts), or write the notice and add it to TOLD.`);
+  }
+  // The same rule does let a told language in, so a "no" above means something.
+  assert.equal(mayWriteOwnNight({ age: 'adult', door: 'mindset', language: 'en' }), true);
+});
+
+const files = ['app', 'src'].flatMap(root => (readdirSync(root, { recursive: true }) as string[])
+  .filter(name => /\.tsx?$/.test(name)).map(name => `${root}/${name}`));
+/** Every module a file pulls in (import, export from, require, import()), as a path from app/ or a package name. */
+const imports = (file: string) => ts.preProcessFile(readFileSync(file, 'utf8'), true, true).importedFiles
+  .map(({ fileName }) => fileName.startsWith('.') ? posix.join(posix.dirname(file), fileName) : fileName);
+
+test('nothing else takes a saved wish off the phone: who reads it is a known list, and its screens have no way out', () => {
+  // A new reader of the wish book is a new place her words could be sent from: look at it, then list it here.
+  assert.deepEqual(files.filter(file => imports(file).includes('src/wish/phone')).sort(),
+    ['app/own-night/index.tsx', 'app/pages.tsx', 'app/way/[way].tsx', 'app/ways.tsx', 'app/wish.tsx',
+      'src/wish/TodayWish.tsx', 'src/wish/gate.tsx', 'src/wish/notice.tsx']);
+
+  const screens = ['app/wish.tsx', 'app/pages.tsx', 'app/ways.tsx', ...files.filter(file => /^(app\/way|src\/wish)\//.test(file))];
+  const modules = new Set(['react', 'react-native', 'expo-router', 'expo-file-system', '@react-native-async-storage/async-storage',
+    'src/clock', 'src/model', 'src/i18n', 'src/settings', 'src/theme/tokens', 'src/ui', 'src/chat/HelpLine',
+    'src/ownNight/folder', 'src/ownNight/shelf', 'src/purchases/provider', 'src/screens/daily/Daily',
+    // Notices the phone schedules for itself: they are given a time of day and on or off, never her words.
+    'src/reminders', 'src/reminders/reminder']);
+  // react-native and expo-router also carry ways out (Share, Linking, Clipboard, Link): only these names are used.
+  const names: Record<string, string[]> = {
+    'react-native': ['AppState', 'KeyboardAvoidingView', 'Linking', 'Platform', 'Text', 'TextInput', 'TextInputProps', 'View', 'useWindowDimensions'],
+    'expo-router': ['Redirect', 'useLocalSearchParams', 'useRouter'],
+  };
+  const network = ['fetch', 'XMLHttpRequest', 'WebSocket', 'sendBeacon'];
+  const routes = ['/today', '/wish', '/pages', '/ways', '/nights', '/way/[way]', '/today/[page]'];
+  for (const file of screens) {
+    assert.deepEqual(imports(file).filter(name => !modules.has(name) && !name.startsWith('src/wish/')), [], file);
+    const found: string[] = [];
+    const walk = (node: ts.Node) => {
+      if (ts.isImportDeclaration(node)) {
+        const from = (node.moduleSpecifier as ts.StringLiteral).text;
+        if (names[from]) {
+          const clause = node.importClause, bound = clause?.namedBindings;
+          if (bound && ts.isNamespaceImport(bound)) found.push(`* from ${from}`);
+          if (bound && ts.isNamedImports(bound))
+            found.push(...bound.elements.map(e => (e.propertyName ?? e.name).text).filter(name => !names[from].includes(name)));
+        }
+      }
+      if (ts.isIdentifier(node) && network.includes(node.text)) found.push(node.text);
+      // Linking also opens addresses that carry text: the one use allowed is the phone's own settings page for the app.
+      if (ts.isIdentifier(node) && node.text === 'Linking' && !ts.isImportSpecifier(node.parent)
+        && !(ts.isPropertyAccessExpression(node.parent) && node.parent.name.text === 'openSettings')) found.push('Linking');
+      // A wish handed to another screen as a route's parameter would leave with that screen (chat sends what it is given).
+      if (ts.isStringLiteralLike(node) && node.text.startsWith('/') && !routes.includes(node.text)) found.push(node.text);
+      ts.forEachChild(node, walk);
+    };
+    walk(ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX));
+    assert.deepEqual(found, [], file);
+  }
+});

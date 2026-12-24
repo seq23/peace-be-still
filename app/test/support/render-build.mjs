@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 
 const host = names => names.map(name => `exports[${JSON.stringify(name)}] = ${JSON.stringify(name)};`).join('\n');
 const MOCKS = {
-  'react-native': `${host(['ActivityIndicator', 'FlatList', 'Image', 'Modal', 'Pressable', 'ScrollView', 'Switch', 'Text', 'TextInput', 'View'])}
+  'react-native': `${host(['ActivityIndicator', 'FlatList', 'Image', 'KeyboardAvoidingView', 'Modal', 'Pressable', 'ScrollView', 'Switch', 'Text', 'TextInput', 'View'])}
     exports.StyleSheet = { create: x => x };
     exports.AppState = { currentState: 'active', addEventListener: (type, fn) => { const all = (globalThis.__pbsAppState ??= new Set()); all.add(fn); return { remove() { all.delete(fn); } }; } };
     exports.Linking = { openURL: async url => globalThis.__pbsOpenURL?.(url), openSettings: async () => globalThis.__pbsOpenURL?.('app-settings:') };
@@ -46,7 +46,7 @@ const MOCKS = {
       textSync() { if (!files().has(this.uri)) throw new Error('no file'); return files().get(this.uri); }
       writeSync(text) { files().set(this.uri, String(text)); }
       write(text) { files().set(this.uri, String(text)); }
-      delete() { files().delete(this.uri); }
+      delete() { if (globalThis.__pbsNoDelete) throw new Error('NO_DELETE'); files().delete(this.uri); }
       moveSync(target) { files().set(target.uri, files().get(this.uri) ?? ''); files().delete(this.uri); this.uri = target.uri; }
       async move(target) { await null; this.moveSync(target); }
     }

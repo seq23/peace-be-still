@@ -25,6 +25,36 @@ const isList = (text: string | null) => {
   try { return Array.isArray(JSON.parse(text)); } catch { return false; }
 };
 
+/** The one safe way to keep a whole file: a new copy is written beside it and then moved into place, so a write
+ *  that fails (a full phone) or is cut off never touches the good one. `whole` says a text is complete.
+ *  Saved nights (below) and My wish (../wish/phone.ts) both keep their file this way. */
+export function safeFile(files: Pick<ShelfFiles, 'read' | 'write' | 'move'>, name: string, nextName: string, whole: (text: string | null) => boolean) {
+  /** The file; or, when it is gone or unreadable, the finished copy beside it. Null only when nothing is there. */
+  const current = (): { text: string | null; spare: boolean } => {
+    let text: string | null = null;
+    let failed: { error: unknown } | null = null;
+    try { text = files.read(name); } catch (error) { failed = { error }; }
+    if (!whole(text)) {
+      let next: string | null = null;
+      try { next = files.read(nextName); } catch { /* a copy cut off mid-write is no copy */ }
+      if (whole(next)) return { text: next, spare: true };
+    }
+    if (failed) throw failed.error;
+    return { text, spare: false };
+  };
+  return {
+    read: () => current().text,
+    write(value: string) {
+      // When the copy is the only good one, it goes into place before the copy is written again.
+      let spare = false;
+      try { spare = current().spare; } catch { /* neither can be read: there is nothing to keep */ }
+      if (spare) files.move(nextName, name);
+      files.write(nextName, value);
+      files.move(nextName, name);
+    },
+  };
+}
+
 export function createShelf(files: ShelfFiles) {
   /** The folder, created and marked out of backups on every use (the mark is read back each time, so a folder made
    *  again by anything else is marked again); throws, and nothing is written, when it cannot be kept out. */
@@ -33,34 +63,17 @@ export function createShelf(files: ShelfFiles) {
     if (!files.excludeFolder()) throw new Error('BACKUP_EXCLUDE_FAILED');
   };
   const only = (key: string) => { if (key !== SAVED_NIGHTS_KEY) throw new Error(`NOT_A_NIGHTS_KEY: ${key}`); };
-  /** nights.json; or, when it is gone or unreadable, the finished copy beside it. */
-  const current = (): { text: string | null; spare: boolean } => {
-    let text: string | null = null;
-    let failed: { error: unknown } | null = null;
-    try { text = files.read(NIGHTS_FILE); } catch (error) { failed = { error }; }
-    if (!isList(text)) {
-      let next: string | null = null;
-      try { next = files.read(NIGHTS_NEXT); } catch { /* a copy cut off mid-write is no copy */ }
-      if (isList(next)) return { text: next, spare: true };
-    }
-    if (failed) throw failed.error;
-    return { text, spare: false };
-  };
+  const list = safeFile(files, NIGHTS_FILE, NIGHTS_NEXT, isList);
   const storage: NightStorage = {
     async getItem(key) {
       only(key);
       // Reading writes nothing, so a mark that fails never makes a good list look damaged (and offered for deletion).
       try { ready(); } catch { /* the next write still refuses */ }
-      return current().text;
+      return list.read();
     },
     async setItem(key, value) {
       only(key); ready();
-      // When the copy is the only good list, it goes into place before the copy is written again.
-      let spare = false;
-      try { spare = current().spare; } catch { /* neither can be read: there is nothing to keep */ }
-      if (spare) files.move(NIGHTS_NEXT, NIGHTS_FILE);
-      files.write(NIGHTS_NEXT, value);
-      files.move(NIGHTS_NEXT, NIGHTS_FILE);
+      list.write(value);
     },
   };
   return { ready, storage };

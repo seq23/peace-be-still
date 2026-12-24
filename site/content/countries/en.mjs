@@ -47,7 +47,7 @@ export const words = ({ F, app, cc }) => {
         "The first night session free, then one a week.",
         `Chat: up to ${F.free} messages a day, free (ages 13 to 17: one AI answer a day).`,
       ],
-      paid: `A paid plan opens a night session every night, every past story and longer journeys. With a paid plan your first ${F.paid} chat messages each day are private and never used to train AI.`,
+      paid: `A paid plan opens a night session every night, every past story and longer journeys. A paid plan gives up to ${F.paid} messages a day that the AI service does not use to improve its AI.`,
       price: `The plan is ${F.monthly} a month or ${F.yearly} a year in the US; the App Store and Google Play show you the price ${c.in} before you pay. Cancel any time in your store's subscriptions.`,
     },
     speaks: {

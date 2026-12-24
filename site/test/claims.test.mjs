@@ -12,23 +12,22 @@ test("each claim that was live is caught, on the page, in its meta and in its JS
     ["<p>Tus preguntas son anónimas.</p>", "anonymous"],
     ["<p>Your conversations with the AI Bible chat are not used to train external models.</p>", "not used for training"],
     ["<p>Your chat history is not used to train public AI models.</p>", "not used for training"],
-    ['<meta name="description" content="A calm chat; with a paid plan it is private.">', "50 a day"],
-    ['<script type="application/ld+json">{"text":"The paid chat is private.","x":"50"}</script>', "50 a day"],
-    ["<p>Un chat tranquilo, privado con un plan de pago.</p>", "50 a day"],
+    ['<meta name="description" content="A calm chat; with a paid plan it is private.">', "private"],
+    ['<script type="application/ld+json">{"text":"The paid chat is private.","x":"50"}</script>', "private"],
+    ["<p>Un chat tranquilo, privado con un plan de pago.</p>", "private"],
     ["<p>You can <a>read and hear</a> the whole King James Bible offline.</p>", "can be heard"],
     ["<p>Yes, you can listen to the whole King James Bible.</p>", "can be heard"],
   ]) {
     const found = claimFindings("questions/x/index.html", html);
     assert.equal(found.length, 1, `${html} -> ${found.join("; ") || "nothing"}`);
-    assert.ok(found[0].includes(why === "not used for training" ? "not used for training" : why === "50 a day" ? "50 a day limit" : why), found[0]);
+    assert.ok(found[0].includes(why === "not used for training" ? "not used for training" : why === "private" ? "promises private or confidential chat" : why), found[0]);
   }
 });
 
 test("the true sentences pass, and the legal pages are the source", () => {
   for (const html of [
     "<p>Free chat is not private: the providers may keep what you type and learn from it.</p>",
-    "<p>With a paid plan your first 50 chat messages each day are private and never used to train AI.</p>",
-    "<p>Your private chats are never used to train AI.</p>",
+    "<p>With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.</p>",
     "<p>Read the whole King James Bible free, and hear most chapters.</p>",
   ]) assert.deepEqual(claimFindings("index.html", html), [], html);
   assert.deepEqual(claimFindings("privacy.html", "<p>anonymous</p>"), []);
@@ -46,14 +45,25 @@ test("check() runs the claim check, on llms-full.txt page by page too, and the b
 // private." sat in a meta description and no check saw it.
 test("the variants are caught", () => {
   for (const [line, why] of [
-    ["We keep your Bible chat and personal reflections private.", "50 a day"],
-    ["Your chats are private.", "50 a day"],
-    ["With a paid plan, your chat is private.", "50 a day"],
-    ["Your conversations with the Bible AI always remain completely confidential.", "50 a day"],
-    ["No, your conversations are strictly between you and the app.", "50 a day"],
-    ["It is always confidential.", "50 a day"],
-    ["Tus conversaciones son privadas.", "50 a day"],
-    ["Todo lo que escribes es totalmente confidencial.", "50 a day"],
+    ["We keep your Bible chat and personal reflections private.", "private"],
+    ["Your chats are private.", "private"],
+    ["With a paid plan, your chat is private.", "private"],
+    ["Your conversations with the Bible AI always remain completely confidential.", "private"],
+    ["No, your conversations are strictly between you and the app.", "private"],
+    ["It is always confidential.", "private"],
+    ["Tus conversaciones son privadas.", "private"],
+    ["Todo lo que escribes es totalmente confidencial.", "private"],
+    ["With a paid plan up to 50 chat messages each day are private and never used to train AI.", "private"],
+    ["Paid chat is private for up to 50 messages each day.", "private"],
+    ["Your first chat on an iPhone is private.", "private"],
+    ["It is a private chat that remembers what you share.", "private"],
+    ["Make chat private.", "private"],
+    ["Con un plan de pago, hasta 50 mensajes privados al día.", "private"],
+    ["Privado en hasta 50 mensajes de cada día.", "private"],
+    ["유료 플랜에서는 매일 50개 채팅 메시지가 비공개예요.", "private"],
+    ["订阅方案里，每天最多 50 条聊天消息是私密的。", "private"],
+    ["訂閱方案裡，每天最多 50 則聊天訊息是私密的。", "private"],
+    ["你的聊天内容完全保密。", "private"],
     ["We never use your chats to train AI.", "not used for training"],
     ["We don't train our models on your messages.", "not used for training"],
     ["Nunca usamos tus chats para entrenar.", "not used for training"],
@@ -72,15 +82,12 @@ test("the variants are caught", () => {
 
 test("true lines near the variants pass", () => {
   for (const line of [
-    "Paid chat is private for your first 50 messages each day.",
     "Free chat is not private.",
     "Your chats aren't private on the free version.",
-    "Your first chat on an iPhone is private.",
     "Is paid chat private?",
     "Are your conversations always private?",
     "What paid chat keeps private",
-    "Your private chats are never used to train AI.",
-    "It is a private chat that remembers what you share.",
+    "The first chat on an iPhone is not used to improve the AI.",
     "Keep a private journal by your bed.",
     "Guarda un diario privado.",
     "El chat gratis no es privado.",
@@ -93,6 +100,7 @@ test("true lines near the variants pass", () => {
     "You can read the whole King James Bible and listen to most chapters read aloud.",
     "An AI chat is private only if the company does not train on it.",
     "Whether an AI chat is private depends on its settings.",
+    "- [Is my AI chat private, or used for training?](https://peacebestillapp.com/questions/is-my-ai-chat-private/)",
   ]) assert.deepEqual(claimFindings("questions/x/index.html", `<p>${line}</p>`), [], line);
 });
 
@@ -109,7 +117,7 @@ test("the engine's product facts say what the privacy policy says, with the app'
   const { facts: known, lacks } = JSON.parse(readFileSync(new URL("../../search-loop.config.json", import.meta.url), "utf8")).product;
   const all = known.join("\n");
   const { free, paid } = facts();
-  assert.ok(all.includes(`Paid chat is private for the first ${paid} messages each day`));
+  assert.ok(all.includes(`A paid plan gives up to ${paid} messages a day that the paid AI service does not use to improve its AI`));
   assert.ok(all.includes(`one chat a day of up to ${free} messages`));
   assert.ok(all.includes("Free chat is not private"));
   assert.ok(!all.includes("completely private") && lacks.some((l) => l.includes("Free chat is not private")));

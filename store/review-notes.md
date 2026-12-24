@@ -10,19 +10,19 @@ No accounts or sign-in, so no demo account.
 
 HOW TO REACH EACH PART
 1. On "What do you need tonight?" tap "With God's Word". Enter birth year 1990, pick any start, continue. The app opens on Today.
-2. Chat tab: before the first free chat, a screen says the free AI service may keep what is typed, and offers "Continue with free chat" or "Make chat private" (paid). Nothing is sent without that tap.
+2. Chat tab: before the first free chat, a screen says the free AI service may keep what is typed, and offers "Continue with free chat" or "See paid plans". Nothing is sent without that tap.
 3. Bible tab: the whole Bible, free. KJV; Reina-Valera 1909 (Spanish); 개역한글 1961 (Korean); Chinese Union Version 1919 (Chinese).
 4. Nights tab: Psalm Nights and other whispered audio (English and Spanish). The first night is free, then one a week.
 5. Today: "For when…" lists nine moments, e.g. "For when you've lost someone": verses, quiet words, "Talk it through" (fills the Bible chat box; nothing is sent) and, where it fits, the region's crisis line. From midnight to 5 AM, Nights and Today show one "Go back to sleep" button (Psalm 4, free).
 
 PAID FEATURES
 6. More > Settings > "Get unlimited Bible chat" opens the price screen. Buy Monthly ($7.99) or Yearly ($39.99) with a sandbox Apple ID. Restore Purchases, Terms, Privacy and Manage are there.
-7. Paid chat: unlimited, private for the first 50 messages a day; after that the app asks before any message goes to free chat.
+7. Paid chat: up to 50 messages a day on a paid AI service that does not use them to improve its AI, then the app asks before free chat. No one-chat-a-day limit.
 8. Made for you: Nights > Made for you. Write a short note, tap "Make my session". The audio is made overnight.
 9. Today: every past story, longer reading plans, declaration topics, and "Story Shorts" after the first three. Unpaid, each opens the price screen or a "See plans" card.
 
 WRITE YOUR OWN NIGHT (paid, 18 and over, English and Spanish)
-10. Tap Home at the top of any tab to change the door (or delete and reinstall). Tap "With meditation & creating your reality", enter birth year 1990, pick any start.
+10. Tap Home at the top of any tab to change the door. Tap "With meditation & creating your reality", enter birth year 1990, pick any start.
 11. Nights tab > "Write your own night" (marked Paid plan). Its screen explains it; "See plans" opens the price screen. Buy with the sandbox Apple ID.
 12. Type a hope (for example "a quiet morning in a new apartment"), tap "Write my moment". The first time, a screen names every service that reads it (Cloudflare Workers AI safety model, then DeepSeek V4.1 Flash via OpenRouter, Google Gemini as fallback; none trains on it); tap "Agree and write my moment". Change any word, then "Start the night" with the phone voice, or record your own voice (kept on the phone, not in iCloud backup).
 13. Under 18, or on a Korean or Chinese phone, it is never shown.
@@ -36,7 +36,7 @@ AI CONTENT (1.2, 5.1.2)
 - Scripture in answers is inserted word for word from the app's own Bibles; a made-up reference is dropped.
 
 CRISIS SAFETY
-- A message with clear self-harm or suicide wording gets a fixed reply with the crisis line for the phone's region and never reaches an AI model. Any other message about safety is read first by a private safety model; a high reading gets the same card and line (adults also get two or three sentences from the private crisis model; teens get the fixed words only). Lines: US 988 with Call and Text, Mexico, Spain, Korea, Taiwan, Hong Kong, mainland China.
+- A message with clear self-harm or suicide wording gets a fixed reply with the crisis line for the phone's region and never reaches an AI model. Other safety messages are read first by a safety model on Cloudflare Workers AI; a high reading gets the same card and line (adults also get two or three sentences from the paid crisis model; teens get fixed words only). Lines: US 988 with Call and Text, Mexico, Spain, Korea, Taiwan, Hong Kong, mainland China.
 
 AGE
 - Birth year first. Under 13: no chat, no made-for-you. 13 to 17: Young Faith; free chat gives one AI answer a day (the 5-message count is 18 and over); purchases through Ask to Buy.

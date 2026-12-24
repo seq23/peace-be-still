@@ -88,15 +88,15 @@ test("privacy leads (her ruling 21 Nov 2026): the home hero and the Bible chat p
   const pub = new URL("../public/", import.meta.url).pathname;
   // The two-door home pages carry the claim with no faith words (21 Nov 2026); the Bible chat pages keep "Bible chat".
   for (const [f, lang, kind, want] of [
-    ["index.html", "en", "any", new RegExp(String.raw`<b>With a paid plan: unlimited chat\.<\/b> <small>Private for your first ${facts().paid} messages each day`)],
-    ["es/index.html", "es", "any", new RegExp(String.raw`<b>Con un plan de pago: chat ilimitado\.<\/b> <small>Privado en los primeros ${facts().paid} mensajes de cada día`)],
-    ["free-bible-chat/index.html", "en", "bible", new RegExp(String.raw`<b>With a paid plan: unlimited Bible chat\.<\/b> <small>Private for your first ${facts().paid} messages each day`)],
-    ["es/chat-biblico-gratis/index.html", "es", "bible", new RegExp(String.raw`<b>Con un plan de pago: chat bíblico ilimitado\.<\/b> <small>Privado en los primeros ${facts().paid} mensajes de cada día`)],
+    ["index.html", "en", "any", new RegExp(String.raw`<b>With a paid plan: unlimited chat\.<\/b> <small>Up to ${facts().paid} messages a day that the AI service does not use to improve its AI`)],
+    ["es/index.html", "es", "any", new RegExp(String.raw`<b>Con un plan de pago: chat ilimitado\.<\/b> <small>Hasta ${facts().paid} mensajes al día que el servicio de IA no usa para mejorar su IA`)],
+    ["free-bible-chat/index.html", "en", "bible", new RegExp(String.raw`<b>With a paid plan: unlimited Bible chat\.<\/b> <small>Up to ${facts().paid} messages a day that the AI service does not use to improve its AI`)],
+    ["es/chat-biblico-gratis/index.html", "es", "bible", new RegExp(String.raw`<b>Con un plan de pago: chat bíblico ilimitado\.<\/b> <small>Hasta ${facts().paid} mensajes al día que el servicio de IA no usa para mejorar su IA`)],
   ]) {
     const s = readFileSync(join(pub, f), "utf8");
     assert.equal(claimKind(f, doorOf(s)), kind, f);
     const claim = claimHtml(lang, kind);
-    assert.ok(claim.includes("never used to train AI") || claim.includes("nunca se usan para entrenar IA"), lang);
+    assert.ok(claim.includes("is not used to improve its AI") || claim.includes("no se usa para mejorar su IA"), lang);
     // Her yes 21 Nov 2026: the lead says it is the paid plan's, on the page and in the CTA box.
     assert.match(claim, want, f);
     const at = s.indexOf(claim);

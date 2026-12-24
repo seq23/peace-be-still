@@ -120,7 +120,9 @@ export function createSavedNights(storage: NightStorage, removeFile: RemoveFile,
         const at = nights.findIndex(n => n.id === clean.id);
         if (at < 0 && nights.length >= SAVED_NIGHTS_MAX) return { ok: false, reason: 'full' };
         const old = at >= 0 ? nights[at] : null;
-        const next = at >= 0 ? nights.map((n, i) => (i === at ? clean : n)) : [clean, ...nights];
+        // A new night keeps no copy of what she hoped for: nothing reads it after a save, and a copy here would
+        // outlive "Let this one go". A night already saved keeps what it has.
+        const next = at >= 0 ? nights.map((n, i) => (i === at ? clean : n)) : [{ ...clean, wish: '' }, ...nights];
         await write(next, others);
         // An edit that replaced or dropped the recording deletes the old file (the new list is already saved).
         if (old?.recording && old.recording !== clean.recording) await removeFile(old.recording).catch(() => undefined);

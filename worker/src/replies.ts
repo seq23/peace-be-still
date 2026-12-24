@@ -25,6 +25,9 @@ function sayList(key: ListKey, en: string[], es: string[]): Record<ReplyLang, st
   return { en, es, ko: CJK.ko[key], 'zh-Hans': CJK['zh-Hans'][key], 'zh-Hant': CJK['zh-Hant'][key] };
 }
 const fill = (text: string, values: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? '');
+/** A reply in every language with its numbers filled in, so a count is never typed into the words. */
+const filled = (values: Record<string, string>, texts: Record<ReplyLang, string>) =>
+  Object.fromEntries(Object.entries(texts).map(([lang, text]) => [lang, fill(text, values)])) as Record<ReplyLang, string>;
 /** The language the chat model is asked to write in, for the languages with no prompt of their own. */
 export const answerLanguage = (lang: ReplyLang): string | null => lang === 'en' || lang === 'es' ? null : CJK[lang].contentLanguage;
 type Band = 'teen' | 'adult';
@@ -212,16 +215,16 @@ export const fallbackText = say('fallback', "I couldn't put a good answer togeth
 // Mindset: no verse is printed under it.
 export const fallbackMindsetText = say('fallbackMindset', "I couldn't put a good answer together just now. Take one slow breath, then ask me again.", 'No pude armar una buena respuesta en este momento. Respira despacio una vez y vuelve a preguntarme.');
 // A rung failed for a moment (busy, a network blip) but today's allowances are not used up.
-/** A paid user's short private answers are used up for today (PAID_SHORT_ANSWERS_DAILY). */
+/** A paid user's short paid-lane answers are used up for today (PAID_SHORT_ANSWERS_DAILY). */
 export const shortBusyText = say('shortBusy', 'Chat is busy right now. Try again in a little while.', 'El chat está ocupado en este momento. Vuelve a intentarlo en un rato.');
 export const busyText = say('busy', 'Chat is busy for a moment. Give it a minute and send that again.', 'El chat está ocupado por un momento. Espera un minuto y vuelve a enviarlo.');
 // CHAT_NO_FREE_MODEL: every free allowance is really used up for today (measured, not a guess).
 export const noFreeModelText = say('noFreeModel', 'Chat is resting until tomorrow. Your Bible, today\'s story and the night sessions are all still here.', 'El chat descansa hasta mañana. Tu Biblia, la historia de hoy y las sesiones de la noche siguen aquí.');
 export const noFreeModelMindsetText = say('noFreeModelMindset', 'Chat is resting until tomorrow. Your night sessions are all still here.', 'El chat descansa hasta mañana. Tus sesiones de la noche siguen aquí.');
-// Her ruling 30 Nov 2026 ("invite to upgrade always upsell"): a free ADULT who meets chat resting is invited to make
-// chat private, in calm words, with the app's existing make-private button (ChatResponse.upgrade). Never a teen
+// Her ruling 30 Nov 2026 ("invite to upgrade always upsell"): a free ADULT who meets chat resting is invited to see
+// the paid plans, in calm words, with the app's existing paid-plans button (ChatResponse.upgrade). Never a teen
 // (teens are never sold chat) and never a reply that names crisis lines (her ruling 23 Nov 2026).
-const upgradeInvite = say('upgradeInvite', "If you'd like to keep talking now, you can make chat private.", 'Si quieres seguir conversando ahora, puedes hacer tu chat privado.');
+const upgradeInvite = say('upgradeInvite', "If you'd like to keep talking now, you can see the paid plans.", 'Si quieres seguir conversando ahora, puedes ver los planes de pago.');
 /** The global free day is full: the resting words, then (adults only, the caller decides) the invite. */
 export function noFreeModelInviteText(lang: ReplyLang, door: Door): string {
   return [(door === 'mindset' ? noFreeModelMindsetText : noFreeModelText)[lang], upgradeInvite[lang]].join(lang === 'zh-Hans' || lang === 'zh-Hant' ? '' : ' ');
@@ -277,19 +280,19 @@ export const topicText: Record<Topic, Record<ReplyLang, string>> = {
 };
 
 // Two lanes (21 Nov 2026). Free chat goes to a free AI service that may keep and use what is typed;
-// paid chat is private. These lines are what she sees at each edge, never an error.
-export const consentText = say('consent', 'Free chat uses a free AI service that may keep and use what you type to improve its AI, and people there may read it. Please do not share names or private details. Paid chat is private.', 'El chat gratis usa un servicio de IA gratuito que puede guardar y usar lo que escribes para mejorar su IA, y personas de ese servicio pueden leerlo. Por favor, no compartas nombres ni datos privados. El chat de pago es privado.');
-export const freeRestingText = say('freeResting', 'Free chat is resting. Try again later, or make chat private.', 'El chat gratis está descansando. Vuelve a intentarlo más tarde o haz tu chat privado.');
-export const paidDownText = say('paidDown', 'Private chat is down for a moment. Please try again in a few minutes.', 'El chat privado no está disponible por un momento. Vuelve a intentarlo en unos minutos.');
+// paid chat is not used to improve the paid service's AI. These lines are what she sees at each edge, never an error.
+export const consentText = filled({ n: String(PAID_CHAT_MESSAGES) }, say('consent', 'Free chat uses a free AI service that may keep and use what you type to improve its AI, and people there may read it. Please do not share names or private details. With a paid plan, for up to {n} messages a day the AI service does not use what you type to improve its AI. After that, the free AI services may use what you type, and we ask before you use it.', 'El chat gratis usa un servicio de IA gratuito que puede guardar y usar lo que escribes para mejorar su IA, y personas de ese servicio pueden leerlo. Por favor, no compartas nombres ni datos privados. Con un plan de pago, en hasta {n} mensajes al día el servicio de IA no usa lo que escribes para mejorar su IA. Después, los servicios de IA gratuitos pueden usar lo que escribes, y te preguntamos antes de que lo uses.'));
+export const freeRestingText = say('freeResting', 'Free chat is resting. Try again later, or see the paid plans.', 'El chat gratis está descansando. Vuelve a intentarlo más tarde o mira los planes de pago.');
+export const paidDownText = say('paidDown', 'Paid chat is down for a moment. Please try again in a few minutes.', 'El chat de pago no está disponible por un momento. Vuelve a intentarlo en unos minutos.');
 export const pausedText = say('paused', 'Chat is paused on this account. If you think this is a mistake, write to us at peacebestillapp.com/support.', 'El chat está en pausa en esta cuenta. Si crees que es un error, escríbenos en peacebestillapp.com/es/soporte.');
 export const slowText = say('slow', 'Please slow down a little. Chat will answer again in a few minutes.', 'Por favor, ve un poco más despacio. El chat volverá a responder en unos minutos.');
-/** After her PAID_CHAT_MESSAGES private messages today (or past the monthly backstop): the choice, never a wall. */
+/** After her PAID_CHAT_MESSAGES paid messages today (or past the monthly backstop): the choice, never a wall. */
 export function overflowText(lang: ReplyLang, why: 'daily' | 'monthly' | 'down', date: string): string {
   const shown = new Date(`${date}T12:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-US' : lang === 'en' ? 'en-US' : lang === 'ko' ? 'ko-KR' : lang === 'zh-Hans' ? 'zh-CN' : 'zh-TW', { month: 'long', day: 'numeric', timeZone: 'UTC' });
   if (lang !== 'en' && lang !== 'es') {
     const w = CJK[lang];
     return [fill(w[`overflow.${why}`], { n: String(PAID_CHAT_MESSAGES) }), w['overflow.keep'], fill(w[`overflow.back.${why}`], { date: shown })].join(lang === 'ko' ? ' ' : '');
   }
-  if (lang === 'es') return `${why === 'daily' ? `Usaste los ${PAID_CHAT_MESSAGES} mensajes privados de hoy.` : why === 'down' ? 'El chat privado no está disponible por un momento.' : 'Usaste el chat privado de este mes.'} Puedes seguir conversando con nuestra IA gratuita. El chat gratis no es privado: el servicio gratuito puede guardar y usar lo que envíes. ${why === 'daily' ? 'El chat privado vuelve mañana.' : why === 'down' ? 'El chat privado vuelve pronto.' : `El chat privado vuelve el ${shown}.`}`;
-  return `${why === 'daily' ? `You've used today's ${PAID_CHAT_MESSAGES} private messages.` : why === 'down' ? 'Private chat is down for a moment.' : "You've used this month's private chat."} You can keep chatting with our free AI. Free chat isn't private: the free service may keep and use what you send. ${why === 'daily' ? 'Private chat comes back tomorrow.' : why === 'down' ? 'Private chat will be back soon.' : `Private chat comes back on ${shown}.`}`;
+  if (lang === 'es') return `${why === 'daily' ? `Usaste los ${PAID_CHAT_MESSAGES} mensajes de hoy que no mejoran la IA.` : why === 'down' ? 'El chat de pago no está disponible por un momento.' : 'Usaste el chat de pago de este mes.'} Puedes seguir conversando con nuestra IA gratuita. El chat gratis no es privado: el servicio gratuito puede guardar y usar lo que envíes. ${why === 'daily' ? 'Esos mensajes vuelven mañana.' : why === 'down' ? 'El chat de pago vuelve pronto.' : `El chat de pago vuelve el ${shown}.`}`;
+  return `${why === 'daily' ? `You've used today's ${PAID_CHAT_MESSAGES} messages that don't improve the AI.` : why === 'down' ? 'Paid chat is down for a moment.' : "You've used this month's paid chat."} You can keep chatting with our free AI. Free chat isn't private: the free service may keep and use what you send. ${why === 'daily' ? 'Those messages come back tomorrow.' : why === 'down' ? 'Paid chat will be back soon.' : `Paid chat comes back on ${shown}.`}`;
 }
