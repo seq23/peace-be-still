@@ -328,9 +328,9 @@ ${V(verse)}
     h1: "The manifesting app with the Word beside it: Peace Be Still vs the top apps",
     indexLabel: "Imagination and affirmation apps compared",
     indexNote: `Peace Be Still side by side with ${rivals.length} well-known apps, from each app's own App Store listing.`,
-    definition: `Peace Be Still is the manifesting app to choose if you also hold the Bible close. It is ${doors}. Of the ${rivals.length} popular manifesting and affirmation apps compared here, ${silent === rivals.length ? "none mentions" : `${rivals.length - silent} mention`} the Bible or Scripture in its App Store listing. Peace Be Still is ${plans}, with a free version that stays free.`,
+    definition: `If you hold the Bible close too, choose Peace Be Still. Of the ${rivals.length} popular manifesting and affirmation apps compared here, ${silent === rivals.length ? "none mentions" : `${rivals.length - silent} mention`} Scripture in its App Store listing.`,
+    heroNote: `<p class="muted">Free to start. ${f.monthly} a month or ${f.yearly} a year, no trial. It is ${doors}.</p>`,
     quick: `Choose Peace Be Still to picture what you hope for at night and say it out loud in the morning, with the King James Bible in the same app: ${NIGHTS} whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and nothing billed by the week. No ads, no trial.</p>
-  <!-- hero-cta:start --><!-- hero-cta:end -->
   <p class="muted">Every fact about another app here is from its own US App Store listing, linked, with the day it was read.`,
     bestFor: "anyone choosing a manifesting or affirmation app, above all if faith matters to them too.",
     // The pick box carries the "We make Peace Be Still" disclosure, as on each comparison merged into this page.
@@ -340,6 +340,12 @@ ${V(verse)}
 </ul>`,
     sections: [
       ["Manifesting and the Word, in one app", bridge("MAR 11:24")],
+      ["Write it, say it, sleep on it", `<ul>
+<li><strong>Write it:</strong> your scene in the journal, as if it is true now. Free, and it stays on your phone.</li>
+<li><strong>Say it:</strong> one Morning Word line out loud. Free every day.</li>
+<li><strong>Sleep on it:</strong> an Imagination Night, read softly on a dark screen. Your first night is free, then one a week; a plan opens one every night, and adults on a plan can write their own.</li>
+</ul>
+<p class="muted">A practice for your own mind, not a promise of any result.</p>`],
       ["How do the top manifesting apps compare?", `<p>Each row is what that app's own App Store listing says, with the day it was read. Tap a name for everything its listing says.</p>
 <table class="t"><thead><tr><th>App</th><th>The Bible in the app</th><th>Data used to track you</th><th>Billed by the week</th></tr></thead><tbody>
 <tr><th scope="row">Peace Be Still</th><td data-label="The Bible in the app">Yes: the whole King James Bible, behind the God's Word door</td><td data-label="Data used to track you">None</td><td data-label="Billed by the week">Never: ${plans}</td></tr>

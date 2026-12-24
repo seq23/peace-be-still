@@ -3,18 +3,18 @@
   "week": "2026-W52",
   "site": "peacebestillapp.com",
   "tier": "own",
-  "generated_at": "2026-12-22T17:39:01.078Z",
-  "state": "slow",
+  "generated_at": "2026-12-23T17:40:28.950Z",
+  "state": "off",
   "published": 3,
   "indexed": 0,
-  "pace": 3,
+  "pace": 0,
   "ai_visitors": 0,
-  "ai_bot_hits": 186,
+  "ai_bot_hits": 220,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
-  "merged": 0,
-  "held_by_cap": 15,
+  "merged": 2,
+  "held_by_cap": 12,
   "redirected": [
     {
       "query": "free bible chat app",
@@ -85,17 +85,16 @@
   ],
   "cap": {
     "max_live_pages": 27,
-    "live": 27,
-    "room": 0,
+    "live": 25,
+    "room": 2,
     "why": "up from 24 to 27: Google impressions 701 in the last 28 days beat 170 in the 28 before"
   },
   "notes": [
-    "site config lowers the mode to slow",
-    "BUILD held by the cap: 27 live engine page(s), cap 27 (up from 24 to 27: Google impressions 701 in the last 28 days beat 170 in the 28 before); 0 more page(s) today would have gone over it, those searches stay queued",
-    "BUILD distinct gate: 6 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-18",
-    "IndexNow: 3 new page(s) not live yet; submitted when they answer 200"
+    "Search loop is switched off (mode=off)",
+    "site config lowers the mode to off",
+    "BUILD skipped: mode=off",
+    "REFRESH: /questions/is-there-a-bible-app-that-doesnt-require-internet/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 9 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -104,13 +103,13 @@
     },
     "can_be_one": {
       "pages": 2,
-      "measured": 0,
+      "measured": 2,
       "top3": 0,
-      "hit_rate": "not read: no page in this lane has reached its 2-week check yet"
+      "hit_rate": 0
     },
     "striking": {
       "pages": 25,
-      "measured": 10,
+      "measured": 18,
       "top3": 0,
       "hit_rate": 0
     },
@@ -125,42 +124,42 @@
   },
   "ai_misses": {
     "read": "ok",
-    "week": "2026-W51",
+    "week": "2026-W52",
     "misses": 7,
     "strengthened": [],
     "new_candidates": [],
     "skipped": [
       {
         "id": "1533e5176bf70e30f0275743bff04908b97ef34c",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
-      },
-      {
-        "id": "2a4a07b6d8aa434e8173b4d079511d775d815aa9",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "675d80b6387907d431c171a6ece9e1a1322e89cd",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "b022671e5127a093601e21081da7e59434b4eeef",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "c5a2df520ef68acfa6cce3fddd7c543444498ebb",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "f025ec5599d62fd1262c4d251f3fd404d156d448",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
       },
       {
         "id": "f3d7e985d2949ac18d87baa81203f8f35fd53113",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "not an engine page"
+      },
+      {
+        "id": "2a4a07b6d8aa434e8173b4d079511d775d815aa9",
+        "reason": "mode=off does not strengthen pages"
       }
     ],
     "rejected": [],
-    "could_not_tell": 3
+    "could_not_tell": 2
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -239,5 +238,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/51125473529"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/51394947507"
 }
