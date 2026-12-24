@@ -183,7 +183,6 @@ test("the promo page has a Hallow, Haven and Creed section: not ours, not them, 
 test("the searched titles answer in the title itself", () => {
   const titles = {
     "questions/hallow-app-cost/": "Hallow Cost: $69.99 a Year or $9.99 a Month",
-    "questions/is-hallow-app-free/": "Is Hallow Free? Partly. The Rest Is $69.99 a Year",
     "questions/is-creed-bible-app-free/": "Is Creed Free? Partly. The Rest Is $9.99 to $69.99",
     "questions/is-the-haven-bible-app-free/": "Is the Haven Bible App Free? No: $4.99 to $19.99",
     "questions/how-to-cancel-haven-subscription/": "How to Cancel Haven on iPhone and Android",
@@ -193,7 +192,7 @@ test("the searched titles answer in the title itself", () => {
 });
 
 test("the four rival price pages were re-read on 23 Dec and no longer state a price the listing dropped", () => {
-  for (const rel of ["hallow-app-cost", "is-hallow-app-free", "is-creed-bible-app-free", "is-the-haven-bible-app-free"]) {
+  for (const rel of ["hallow-app-cost", "is-creed-bible-app-free", "is-the-haven-bible-app-free"]) {
     const h = html(`questions/${rel}/`);
     assert.match(plain(h), /Updated 23 Dec 2026/, `${rel}: byline`);
     assert.doesNotMatch(h, /[Cc]hecked 18 Nov 2026/, `${rel}: a November check date is left`);
@@ -202,13 +201,42 @@ test("the four rival price pages were re-read on 23 Dec and no longer state a pr
 });
 
 test("the rival pages link the promo page, and the home page links the pages search should find", () => {
-  for (const rel of ["hallow-app-cost", "is-hallow-app-free", "is-creed-bible-app-free", "is-the-haven-bible-app-free"]) {
+  for (const rel of ["hallow-app-cost", "is-creed-bible-app-free", "is-the-haven-bible-app-free"]) {
     assert.ok(html(`questions/${rel}/`).includes(`href="/${PROMO}"`), `${rel}: no link to the promo page`);
   }
   assert.ok(html("bible-chat-alternative/").includes(`href="/${PROMO}"`), "alternative page: no link");
   const home = readFileSync(join(pub, "index.html"), "utf8");
-  for (const href of ["/bible-chat-promo-code/", "/questions/is-hallow-app-free/", "/questions/is-the-haven-bible-app-free/", "/questions/psalms-for-sleep/", "/es/chat-biblico-gratis/"]) {
+  for (const href of ["/bible-chat-promo-code/", "/questions/hallow-app-cost/", "/questions/is-the-haven-bible-app-free/", "/questions/psalms-for-sleep/", "/es/chat-biblico-gratis/"]) {
     assert.ok(home.includes(`href="${href}"`), `home: no link to ${href}`);
     assert.ok(existsSync(join(pub, href, "index.html")), `${href} does not exist`);
   }
+});
+
+test("one Hallow price page: the free question is answered there and the old address redirects to it", async () => {
+  const { MOVED } = await import("../src/app.js");
+  assert.equal(MOVED["/questions/is-hallow-app-free/"], "/questions/hallow-app-cost/");
+  assert.ok(!existsSync(join(pub, "questions/is-hallow-app-free/index.html")), "the merged page is still served");
+  const h = plain(html("questions/hallow-app-cost/"));
+  assert.match(h, /Is Hallow free\?/);
+  assert.match(h, /9-day Intro Prayer Challenge for free/);
+  assert.match(h, /Does Hallow have a free trial\?/);
+  assert.doesNotMatch(readFileSync(join(pub, "sitemap.xml"), "utf8"), /is-hallow-app-free/);
+});
+
+test("competitor pages carry their own facts and link the shared answers instead of repeating them", () => {
+  const pages = ["hallow-app-cost", "hallow-app-review", "is-creed-bible-app-free", "is-the-haven-bible-app-free", "haven-bible-chat", "glorify-app-reviews", "is-duomo-bible-app-free"];
+  for (const rel of pages) {
+    const h = html(`questions/${rel}/`);
+    assert.doesNotMatch(h, /<h2>(Is there a Bible app with no free trial\?|Which Bible apps are free with no ads\?)<\/h2>/, `${rel}: a repeated question`);
+    assert.doesNotMatch(h, /Subscriptions › the app › Cancel/, `${rel}: the cancel steps are copied here`);
+    assert.ok(h.includes('href="/free-bible-chat/"'), `${rel}: no link to the free answer`);
+    assert.ok(h.includes('href="/questions/how-to-cancel-bible-app-subscription/"'), `${rel}: no link to the cancel steps`);
+    assert.match(plain(h), /\$7\.99 a month/, `${rel}: the offer is gone`);
+  }
+  for (const [rel, dev] of [["is-creed-bible-app-free", "Lemon Tree Labs"], ["is-the-haven-bible-app-free", "E12 Holdings"]]) {
+    const h = plain(html(`questions/${rel}/`));
+    assert.match(h, new RegExp(`Developer\\s*${dev}`), `${rel}: developer`);
+    assert.match(h, /checked 23 Dec 2026/, `${rel}: no date on the facts`);
+  }
+  assert.doesNotMatch(html("questions/haven-bible-chat/"), /English only|12\+/, "stale Haven facts");
 });

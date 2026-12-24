@@ -47,6 +47,8 @@ export const MOVED = {
   "/questions/salmo-4-vers-culo-8/": "/es/preguntas/salmo-4-8/",
   // 23 Dec 2026: one bedtime prayer page; the hand-written one covers grown-ups.
   "/questions/bedtime-prayer-for-adults/": "/questions/bedtime-prayer/",
+  // 23 Dec 2026: one Hallow price page; "is it free" is answered on it.
+  "/questions/is-hallow-app-free/": "/questions/hallow-app-cost/",
 };
 
 const HEADERS = {
