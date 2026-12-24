@@ -5238,7 +5238,7 @@ wishTest('letter: the words of a sealed letter are never drawn, and it opens on 
 });
 
 const quietDay = () => Object.values(JSON.parse(phoneFiles().get(WAYS_FILE) ?? '{"days":{}}').days)[0] as { quiet: number } | undefined;
-const say = (key: string, fill: Record<string, string>) => Object.entries(fill).reduce((words, [name, value]) => words.replace(`{${name}}`, value), (en as Record<string, string>)[key]);
+const say = (key: string, fill: Record<string, string>) => Object.entries(fill).reduce((words, [name, value]) => words.replace(`%{${name}}`, value), (en as Record<string, string>)[key]);
 
 wishTest('wheel: a numbered list that never passes twelve lines, kept on the phone as one of her pages', async () => {
   await phoneWithWish(); setHour(12);
