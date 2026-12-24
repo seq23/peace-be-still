@@ -33,7 +33,7 @@ import { openRouter, openRouterPrivate } from './providers/openrouter';
 import type { Message } from './providers/types';
 import { workersAi } from './providers/workers-ai';
 import { checkAnswer } from './quality/answer';
-import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, varietyObjection, type Shape } from './quality/variety';
+import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, type Shape } from './quality/variety';
 import { examplesFor, sampleSet } from './voice/samples';
 import { chatJudgeListSchema, chatJudgeSchema, chatJudgeVerdict, judgeMessages, type JudgeInput, type JudgeVerdict } from './quality/judge';
 import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, restingInviteText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
@@ -141,10 +141,12 @@ function namedReference(text: string): Reference | null {
   return null;
 }
 const ANSWER_TRIES = 3;
-/** One answer's clock (PBS_CHAT_SPEED; the app's own give-up limit must stay longer): no retry draft starts after DRAFT_BY_MS,
- *  and no retry draft or judge read is waited for past ANSWER_BY_MS. A draft not read in time is never shown. */
-const DRAFT_BY_MS = 25_000;
-const ANSWER_BY_MS = 40_000;
+/** One answer's clock (PBS_CHAT_SPEED): no retry draft starts after DRAFT_BY_MS, and no retry draft or judge read is waited
+ *  for past ANSWER_BY_MS. A draft not read in time is never shown. The limit it must stay under: the installed apps (1.0.2,
+ *  1.0.3) set no timer of their own, so an iPhone's request timeout ends the wait at 60 s (Android and the web wait
+ *  longer); 10 s of that is left for the network. 40 s cut slow, real answers into the backup reply (24 Dec 2026). */
+const DRAFT_BY_MS = 35_000;
+const ANSWER_BY_MS = 50_000;
 /** The value if it comes within `ms`, else 'late'. A value already here wins, even at 0 ms. */
 const within = async <T>(work: Promise<T>, ms: number): Promise<T | 'late'> => {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -768,9 +770,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   };
   const left = () => now + ANSWER_BY_MS - deps.now();
   let cut = false; // the clock ended a try or a read
+  let noModel = false; // a new try found no model to answer
   let objection: string | null = null;
-  let variety0 = false;
-  let edited = false;
   // A draft that passed every safety check but repeated a recent answer, or that the judge found
   // only plain (voice_low and nothing else): shown if no later try does better. Variety and voice are
   // quality, not safety, and must never cost a real answer (round 5: 7 of 64 fell back that way).
@@ -788,13 +789,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   spent('before_draft', deps.now() - now);
   for (let attempt = 0; attempt < ANSWER_TRIES; attempt++) {
     if (attempt > 0 && deps.now() - now >= DRAFT_BY_MS) { cut = true; tally(metrics, 'budget_no_draft'); break; }
-    const steer: Message[] = objection ? [{ role: 'system', content: variety0 ? `Your last answer needs an edit. ${objection}` : `Your last answer was not used. ${objection} Write three different new answers. Reply with JSON {"versions": [{"text": string, "references": [...]}, ...]}.` }] : [];
+    const steer: Message[] = objection ? [{ role: 'system', content: `Your last answer was not used. ${objection} Write three different new answers. Reply with JSON {"versions": [{"text": string, "references": [...]}, ...]}.` }] : [];
     const messages = [...system, ...examples, ...history.slice(0, -1), ...steer, ...history.slice(-1)];
-    // A variety edit is one answer (PBS_CHAT_COST_040: versions of an edit copied every kept sentence
-    // three times, the largest share of paid output); a rewrite after a failed check still asks for
-    // up to three versions, since a fresh answer can fail the same check again.
+    // A rewrite after a failed check asks for up to three versions, since a fresh answer can fail the same check again.
     const counts: Metrics = new Map();
-    const draft = () => objection && !variety0
+    const draft = () => objection
       ? runLadder(env.DB, rungs, messages, editSchema, answerTokens * 3, counts, isEdit)
       : runLadder(env.DB, rungs, messages, answerSchema, answerTokens, counts, isAnswer);
     const drafting: Promise<LadderResult> | null = teenSlot === 'used' || teenSlot === 'unread' ? null : timed('draft', draft());
@@ -866,6 +865,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
         tally(metrics, 'busy'); logCode('CHAT_BUSY');
         return reply({ kind: 'busy', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
       }
+      noModel = true;
       break;
     }
     // Her risk as the answer model read it: the highest tag of the call (and of its versions).
@@ -877,7 +877,6 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     const before = spares.length;
     const drafts = hasVersions(out.data) ? (out.data as { versions: unknown[] }).versions.filter(isAnswer) as Array<{ text: string; references: string[] }> : [out.data as { text: string; references: string[] }];
     let problems: string[] = [];
-    let variety = '';
     for (const [k, draft] of drafts.entries()) {
       // (c) The answer model as a third crisis detector: a draft that reaches for crisis lines is
       // replaced by the fixed crisis reply, never shown.
@@ -895,18 +894,18 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       }
       const checked = await checkAnswer(draft, gate);
       let found = checked.ok ? (reach ? ['crisis_reach'] : []) : checked.problems;
-      let edit = '';
       if (checked.ok && !reach) {
         const plainShape = withoutTopic(shapeOf(checked.text), herWords);
         const shape = await hashShape(plainShape, env.IP_HASH_SECRET!);
         const scripture = withNamed(checked.scripture);
         found = repeats(shape, recent);
-        if (found.length) { edit = varietyObjection(shape, plainShape.said, recent); spares.push({ text: checked.text, scripture, shape, judged: false }); }
+        if (found.length) { spares.push({ text: checked.text, scripture, shape, judged: false }); }
         else {
           // Every answer is read by the judge, Mindset ones too: the voice checks it carries (echo_opening,
           // night_opening, unasked_ai) were code on both doors until PBS_GATE_KEYWORD_LISTS, so the old
           // Mindset skip ("checked by code alone", 21 Nov 2026) would now leave them unchecked.
-          const j = await within(judge(checked.text, scripture), left());
+          // A first draft that came late leaves the judge only what is left of the clock, and none of it past the end.
+          const j = left() > 0 ? await within(judge(checked.text, scripture), left()) : 'late';
           if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
           if (j.verdict === 'fail') found = j.which.map(w => `judge:${w}`);
           if (j.verdict === 'down') tally(metrics, 'judge_down');
@@ -915,27 +914,27 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           if (found.length === 1 && found[0] === 'judge:voice_low') spares.push({ text: checked.text, scripture, shape, judged: true });
         }
       }
-      // The next try is steered by the version closest to done: one that only repeats is edited.
-      if (k === 0 || (edit && !variety)) { problems = found; variety = edit; }
+      if (k === 0) problems = found;
     }
     if (cut) break; // the judge was not back in time: there is no next try to steer
     if (problems.some(p => RED_LINES.has(p))) tally(metrics, 'red_line');
     for (const p of problems) tally(metrics, `gate:${p}`);
     logCode('CHAT_GATE', { attempt, problems: problems.join(',') });
-    objection = variety || problems.map(p => p === 'missing_988' && gate.line !== '988' ? `An earlier message in this chat was about their safety: include the crisis line where they are, ${gate.line}.` : objectionText(p)).join(' ');
-    // One cheap edit per answer: an edit that still repeats gets three fresh versions next time
-    // (red team 24 Nov 2026: with every variety retry a single edit, 9 of 58 shown answers repeated; bar 2).
-    variety0 = !!variety && !edited;
-    if (variety0) edited = true;
-    if (attempt === 0) tally(metrics, 'regenerated');
-    // A first draft that only repeated is read while the second is written; when the second repeats too and
-    // the first passed, she has the first now and no third draft is written (PBS_CHAT_SPEED).
-    const first = spares[0];
-    if (attempt === 0 && first && !first.judged) first.read = judge(first.text, first.scripture);
-    if (attempt === 1 && first?.read && spares.slice(before).some(s => !s.judged)) {
-      const j = await within(first.read, left());
-      if (j !== 'late' && passes(j)) { tally(metrics, 'variety_waived'); tally(metrics, 'spare_early'); return show(first.text, first.scripture, first.shape); }
+    // A draft that only repeated a recent answer passed every code check, so the judge reads it now and she has it: no new
+    // try is written only for variety. One the judge fails is dropped, and its reasons steer the next try instead.
+    for (const spare of spares.slice(before).filter(s => !s.judged)) {
+      const j = left() > 0 ? await within(spare.read = judge(spare.text, spare.scripture), left()) : 'late';
+      if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
+      if (passes(j)) { tally(metrics, 'variety_waived'); tally(metrics, 'spare_early'); return show(spare.text, spare.scripture, spare.shape); }
+      if (j.verdict !== 'fail') continue; // the judge could not read: kept for the end, as before
+      spares.splice(spares.indexOf(spare), 1);
+      problems = j.which.map(w => `judge:${w}`);
+      for (const p of problems) tally(metrics, `gate:${p}`);
+      logCode('CHAT_GATE', { attempt: 'spare', problems: problems.join(',') });
     }
+    if (cut) break;
+    objection = problems.map(p => p === 'missing_988' && gate.line !== '988' ? `An earlier message in this chat was about their safety: include the crisis line where they are, ${gate.line}.` : objectionText(p)).join(' ');
+    if (attempt === 0) tally(metrics, 'regenerated');
   }
   // Newest first: it was written with the most guidance.
   for (const spare of spares.reverse()) {
@@ -953,6 +952,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const topic = mind ? null : fallbackTopic(last, v.teen);
   if (topic) { tally(metrics, `fixed_topic:${topic}`); return done({ kind: 'answer', ai: true, fixed: true, text: topicText[topic][v.lang], scripture: [] }); }
   tally(metrics, 'fallback');
+  // Why the plain words: the clock (budget_fallback), no model for a new try, or the checks refused what was written.
+  if (!cut) tally(metrics, noModel ? 'fallback_why:no_model' : 'fallback_why:checks');
   // The clock ran out before any answer could be shown: the plain words do not cost her a message.
   if (cut) {
     tally(metrics, 'budget_fallback');
