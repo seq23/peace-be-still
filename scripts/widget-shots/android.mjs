@@ -33,7 +33,7 @@ async function until(what, test, seconds = 90) {
 function holds(lang, state) {
   const text = stored();
   const words = Object.values(WORDS).some(line => text.includes(line));
-  if (state === 'shown') return text.includes(WORDS[lang]);
+  if (state === 'shown' || state === 'long') return text.includes(WORDS[lang]);
   return text.length > 0 && !words;
 }
 
@@ -70,7 +70,7 @@ async function onWidget(lang, state) {
     return false;
   }, 30);
   const text = screen();
-  if (state !== 'shown' && Object.values(WORDS).some(words => text.includes(words))) {
+  if (state !== 'shown' && state !== 'long' && Object.values(WORDS).some(words => text.includes(words))) {
     throw new Error(`NAMED STOP SHOT_SCREEN_HOLDS_HER_WORDS: ${lang} ${state}`);
   }
 }
@@ -111,6 +111,12 @@ for (const lang of ['en', 'es']) {
   }
 }
 shell('cmd uimode night no');
+// Large text and the longest wish, in Spanish: the picture is looked at for a cut line.
+shell('settings put system font_scale 1.3');
+await show('es', 'long');
+await onWidget('es', 'long');
+picture('android-es-long-wish-large-text');
+shell('settings put system font_scale 1.0');
 await show('en', 'shown');
 await onWidget('en', 'shown');
 picture('android-before-letting-go');

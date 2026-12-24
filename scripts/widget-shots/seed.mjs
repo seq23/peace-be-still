@@ -25,12 +25,14 @@ export function ShotSeed() {
   useEffect(() => {
     if (!ready) return;
     const run = async (mode: string) => {
-      const [, lang, state] = mode.match(/^(en|es)-(shown|hidden|erased)$/) ?? [];
+      const [, lang, state] = mode.match(/^(en|es)-(shown|long|hidden|erased)$/) ?? [];
       if (!lang) return;
       if (state === 'erased') { await letWishGo(); return; }
-      await wishBook.keepWish(WORDS[lang as 'en' | 'es']);
+      // The longest a wish can be (140 characters), to look for a cut line at large text.
+      const long = 'TEST: una casa tranquila para mis hijos, donde cada noche podamos comer juntos sin prisa, reír otra vez y dormir en paz hasta la mañana';
+      await wishBook.keepWish(state === 'long' ? long : WORDS[lang as 'en' | 'es']);
       const id = wishBook.state().book?.wish?.id;
-      save({ door: 'mindset', age: 'adult', voice: 'plain', language: lang as 'en' | 'es', journey: 'imagination-nights', ...(state === 'shown' ? { widgetWish: id } : {}) });
+      save({ door: 'mindset', age: 'adult', voice: 'plain', language: lang as 'en' | 'es', journey: 'imagination-nights', ...(state === 'shown' || state === 'long' ? { widgetWish: id } : {}) });
     };
     if (Platform.OS === 'ios') { void run(String(Defaults.get('pbsShot') ?? '')); return; }
     const fromUrl = (url: string | null) => void run(url?.match(/shot=([a-z-]+)/)?.[1] ?? '');

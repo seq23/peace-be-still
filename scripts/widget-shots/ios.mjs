@@ -36,7 +36,7 @@ function stored() {
 function holds(lang, state) {
   const text = stored();
   const words = Object.values(WORDS).some(line => text.includes(line));
-  if (state === 'shown') return text.includes(WORDS[lang]);
+  if (state === 'shown' || state === 'long') return text.includes(WORDS[lang]);
   return text.includes('PBSWish') && !words;
 }
 
@@ -159,6 +159,12 @@ for (const lang of ['en', 'es']) {
   }
 }
 sim('ui', udid, 'appearance', 'light');
+// Large text and the longest wish, in Spanish: the picture is looked at for a cut line.
+sim('ui', udid, 'content_size', 'accessibility-large');
+await show('es', 'long');
+await until('es-long-drawn', () => GLIMPSE.test(drawn()), 30);
+picture('ios-es-long-wish-large-text');
+sim('ui', udid, 'content_size', 'large');
 await show('en', 'shown');
 picture('ios-before-letting-go');
 await show('en', 'erased');
