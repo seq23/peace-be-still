@@ -6,7 +6,7 @@ import Module from 'node:module';
 
 // Plain node cannot read react-native: stand-ins, before the api files load.
 (globalThis as { __DEV__?: boolean }).__DEV__ = false;
-const native: Record<string, unknown> = { 'react-native': { Platform: { OS: 'android' } }, 'expo-modules-core': { requireOptionalNativeModule: () => null }, 'expo-constants': { __esModule: true, default: { expoConfig: null } }, 'expo-localization': { getLocales: () => [] } };
+const native: Record<string, unknown> = { 'react-native': { Platform: { OS: 'android' } }, 'expo-modules-core': { requireOptionalNativeModule: () => null }, 'expo-audio': {}, 'expo-brightness': {}, 'expo-file-system': { File: class {}, Directory: class {}, Paths: {} }, 'expo-constants': { __esModule: true, default: { expoConfig: null } }, 'expo-localization': { getLocales: () => [] } };
 const loader = Module as unknown as { _load: (name: string, ...rest: unknown[]) => unknown };
 const load = loader._load;
 loader._load = function (this: unknown, name: string, ...rest: unknown[]) { return name in native ? native[name] : load.call(this, name, ...rest); };
