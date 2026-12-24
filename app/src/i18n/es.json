@@ -180,7 +180,7 @@
   "paid.plan.monthly": "Mensual",
   "paid.period.yearly": "al año",
   "paid.period.monthly": "al mes",
-  "paid.equivalent": "Aproximadamente %{price} al mes",
+  "paid.equivalent": "aproximadamente %{price} al mes",
   "paid.join.yearly": "Suscríbete por %{price} al año",
   "paid.join.monthly": "Suscríbete por %{price} al mes",
   "paid.renew.yearly": "Sin período de prueba. Apple cobra %{price} al confirmar la compra. Se renueva cada año por %{price} hasta que canceles.",

@@ -180,7 +180,7 @@
   "paid.plan.monthly": "Monthly",
   "paid.period.yearly": "a year",
   "paid.period.monthly": "a month",
-  "paid.equivalent": "About %{price} a month",
+  "paid.equivalent": "about %{price} a month",
   "paid.join.yearly": "Join for %{price} a year",
   "paid.join.monthly": "Join for %{price} a month",
   "paid.renew.yearly": "No trial. Apple charges %{price} when your purchase is confirmed. It renews yearly at %{price} unless you cancel.",

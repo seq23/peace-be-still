@@ -14,6 +14,7 @@ import { test, beforeEach, mock } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { create, act, type ReactTestRenderer, type ReactTestInstance } from 'react-test-renderer';
 import products from '../src/config/products.json';
+import { fonts } from '../src/theme/tokens';
 import { createDownloads } from '../src/player/downloads';
 import { trackTitle, type Track } from '../src/player/library';
 import { chapterTitles } from '../src/player/books';
@@ -5842,3 +5843,31 @@ test('the › on a pill never goes to a second line by itself', async () => {
   assert.match(drawn!.children.join(''), /\S\u00a0\u00a0›$/);
 });
 
+
+test('the plan screen at the largest text: "A paid plan" grows at least as large as the body under it', async () => {
+  const tree = await mountPaid({ ...readyForPaid, age: 'adult' });
+  try {
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    // iOS grows uncapped text up to 3.571 times; a cap stops it sooner.
+    const largest = (node: ReactTestInstance) => (flatStyle(node.props.style).fontSize as number) * Math.min(3.571, (node.props.maxFontSizeMultiplier as number | undefined) ?? 3.571);
+    const texts = host(tree, 'Text');
+    const title = texts.find(node => node.props.accessibilityRole === 'header' && textOf(node) === en['paid.title']);
+    assert.ok(title, 'the title is on screen');
+    const body = texts.filter(node => flatStyle(node.props.style).fontFamily === fonts.body);
+    assert.ok(body.length > 3, 'the body under it is on screen');
+    for (const node of body) assert.ok(largest(title) >= largest(node), `${largest(title)} < ${largest(node)}: ${textOf(node)}`);
+    assert.equal(title.props.numberOfLines, undefined, 'and it wraps, never cut');
+  } finally { await closePaid(tree); }
+});
+
+test('the yearly card reads "a year, about ..." in lower case, in English and Spanish', async () => {
+  for (const [language, words] of [['en', en], ['es', es]] as const) {
+    const tree = await mountPaid({ ...readyForPaid, age: 'adult', language });
+    try {
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      const joined = `, ${words['paid.equivalent'].replace('%{price}', '$3.21')}`;
+      assert.ok(strings(tree).includes(joined), strings(tree));
+      assert.match(joined, /^, (about|aproximadamente) /, 'it continues the sentence, so no capital');
+    } finally { await closePaid(tree); }
+  }
+});

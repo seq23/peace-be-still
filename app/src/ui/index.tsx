@@ -66,10 +66,11 @@ export const NAME_SCALE = 2;
 const TITLE_SCALE = 1.7; // Apple's own large title grows about this far.
 export function useBigText(): boolean { return useWindowDimensions().fontScale > 1.35; }
 
-export function Title({ children }: { children: React.ReactNode }) {
+/** `maxScale`: how far this title may grow; a screen whose own words would outgrow TITLE_SCALE passes NAME_SCALE. */
+export function Title({ children, maxScale = TITLE_SCALE }: { children: React.ReactNode; maxScale?: number }) {
   const c = usePalette();
   const words = hangulWords(children);
-  return <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[styles.title, { color: c.ink }, words.style]}>{children}</Text>;
+  return <Text accessibilityRole="header" maxFontSizeMultiplier={maxScale} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[styles.title, { color: c.ink }, words.style]}>{children}</Text>;
 }
 
 /** `capped`: the words name a card or a row, so they stop growing with the other names (NAME_SCALE). */

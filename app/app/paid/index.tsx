@@ -104,7 +104,8 @@ export default function PaidScreen() {
     <Screen>
       <TextLink onPress={() => router.canGoBack() ? router.back() : router.replace('/settings')}>{t('paid.close')}</TextLink>
       <View style={{ gap: 6 }}>
-        <Title>{t('paid.title')}</Title>
+        {/* At the largest iOS text the words under it pass the usual title cap, so this one may grow as far as the names do. */}
+        <Title maxScale={NAME_SCALE}>{t('paid.title')}</Title>
         <Body size={15}>{t('paid.intro')}</Body>
       </View>
       <View style={{ gap: 8 }}>
