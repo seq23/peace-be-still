@@ -15,7 +15,7 @@ jobs:
           - name: typecheck
             cmd: npm run typecheck
           - name: unit
-            cmd: npm run library && npx tsx --test --test-reporter=dot test/*.unit.ts
+            cmd: npm run library && { npx tsx --test --test-reporter=spec test/netLimits.unit.ts 2>&1 | tail -60 || true; } && npx tsx --test --test-reporter=dot test/*.unit.ts
           - name: render
             cmd: npm run library && node test/support/render-build.mjs
           - name: model-plan
