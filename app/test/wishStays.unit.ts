@@ -51,7 +51,7 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
     'expo-router': ['Redirect', 'useLocalSearchParams', 'useRouter'],
   };
   const network = ['fetch', 'XMLHttpRequest', 'WebSocket', 'sendBeacon'];
-  const routes = ['/today', '/wish', '/pages', '/ways', '/nights', '/way/[way]', '/today/[page]'];
+  const routes = ['/today', '/wish', '/pages', '/ways', '/nights', '/way/[way]', '/today/[page]', '/board'];
   for (const file of screens) {
     assert.deepEqual(imports(file).filter(name => !modules.has(name) && !name.startsWith('src/wish/')), [], file);
     const found: string[] = [];
