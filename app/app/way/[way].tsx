@@ -12,14 +12,15 @@ import { BackLink, Body, Card, PillButton, Screen, SwitchRow, TextLink, Title, s
 import { WishGate } from '../../src/wish/gate';
 import { LetGo, OneThing, Showing, Thanks } from '../../src/wish/notice';
 import { isOn } from '../../src/wish/open';
+import { Letter } from '../../src/wish/quiet';
 import { useWishBook, useWishWays, wishWays } from '../../src/wish/phone';
 import { AboveKeyboard, Alert, Grid, HerLine, NeedPerson, Unreadable, useWishT, WritingBox } from '../../src/wish/ui';
 import {
-  DAYS_55, LINE_MAX, LINES_55, PARTS, partNow, practiceDay, ROUND_55, runFinished, SAY_TIMES, setDoneToday, TARGETS_369,
+  DAYS_55, isQuiet, LINE_MAX, LINES_55, PARTS, partNow, practiceDay, ROUND_55, runFinished, SAY_TIMES, setDoneToday, TARGETS_369,
   todayOf, type Ways,
 } from '../../src/wish/ways';
 
-const SCREENS = ['369', '55x5', 'repeat', 'mirror', 'whisper', 'thanks', 'one', 'showing', 'letgo'] as const;
+const SCREENS = ['369', '55x5', 'repeat', 'mirror', 'whisper', 'thanks', 'one', 'showing', 'letgo', 'letter'] as const;
 type Way = (typeof SCREENS)[number];
 /** The line she is typing is on the phone within this long. */
 const DRAFT_EVERY_MS = 400;
@@ -51,6 +52,8 @@ function WayScreen({ way }: { way: Way }) {
   // These two need no wish: a thank you stands alone, and what she noticed stays after a wish is let go.
   else if (way === 'thanks') body = <Thanks onTyping={setTyping} onDone={close} />;
   else if (way === 'showing') body = book ? <Showing book={book} onTyping={setTyping} /> : null;
+  // A sealed letter outlives a wish let go, so this never asks for one.
+  else if (way === 'letter') body = book ? <Letter book={book} onTyping={setTyping} /> : null;
   else if (book && !wish) body = <View style={{ gap: 6 }}>
     <Body muted={false}>{t('wish.ways.needsWish')}</Body>
     {/* The question is never put to her in the small hours. */}
@@ -63,11 +66,12 @@ function WayScreen({ way }: { way: Way }) {
       : way === 'one' ? <OneThing {...props} /> : way === 'letgo' ? <LetGo {...props} book={book!} /> : <Say {...props} way={way} />;
   }
 
+  const copy = isQuiet(way) ? `quiet.${way}` as const : `wish.${way}` as const;
   return <AboveKeyboard>
     <Screen>
       <BackLink onPress={close}>{t('common.back')}</BackLink>
-      <Title>{t(`wish.${way}.title`)}</Title>
-      <Body>{t(`wish.${way}.body`)}</Body>
+      <Title>{t(`${copy}.title`)}</Title>
+      <Body>{t(`${copy}.body`)}</Body>
       {wish ? <HerLine text={wish.text} typing={typing} /> : null}
       {body}
       <NeedPerson />

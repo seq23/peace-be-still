@@ -5216,6 +5216,27 @@ async function tapCard(tree: ReactTestRenderer, label: string) {
   await act(async () => card.props.onPress());
 }
 
+wishTest('letter: the words of a sealed letter are never drawn, and it opens on its day after the app was closed', async () => {
+  await freshWish(); setHour(12);
+  const words = 'TEST not to be read until its day';
+  const way = await wayMount('letter');
+  await type(way, words);
+  await press(way, en['quiet.letter.seal']);
+  await later(20);
+  assert.equal(host(way, 'TextInput')[0].props.value, '');
+  assert.ok(!strings(way).includes(words), strings(way));
+  assert.equal(button(way, en['quiet.letter.open']), undefined, 'not offered before its day');
+  await closePaid(way);
+  const opens = JSON.parse(phoneFiles().get(WISH_FILE)!).letters[0].opensOn as string;
+  clock.now = () => new Date(`${opens}T12:00:00`);
+  const again = await wayMount('letter');
+  assert.ok(!strings(again).includes(words), strings(again));
+  await press(again, en['quiet.letter.open']);
+  await later(20);
+  assert.ok(strings(again).includes(words), strings(again));
+  await closePaid(again);
+});
+
 wishTest('ways: the chooser is offered on Today, opens 3-6-9 and Today then offers the one she chose', async () => {
   await phoneWithWish(); setHour(9);
   const today = await asPaid(() => mount('today', wishMindset));

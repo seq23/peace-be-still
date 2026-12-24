@@ -41,7 +41,7 @@ test('nothing saved yet is an empty book; a wish and a page survive the app bein
   const p = phone();
   const book = p.open();
   await book.load();
-  assert.deepEqual(book.state(), { book: { wish: null, pages: [], seen: [], monthly: null }, ready: true, failed: false });
+  assert.deepEqual(book.state(), { book: { wish: null, pages: [], seen: [], monthly: null, letters: [], letterDraft: '' }, ready: true, failed: false });
   assert.equal(await book.keepWish('  A home with a porch  '), true);
   assert.equal(await book.savePage(page('a', 'The keys are warm.')), true);
   const again = p.open();
