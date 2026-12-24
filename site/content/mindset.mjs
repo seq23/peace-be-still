@@ -75,7 +75,7 @@ const EN = [
 <li><strong>It is short enough to remember</strong> without looking at your phone.</li>
 <li><strong>It has a fixed moment.</strong> The same cue each day (the kettle, the car door, the first email) does more than a reminder you swipe away.</li>
 </ul>`],
-      ["Examples by what you need today", `<ul>
+      ["Which affirmations fit what you need today?", `<ul>
 <li>Calm: <q>${I18N.en["mindset.calm.2"]}</q></li>
 <li>Confidence: <q>${I18N.en["mindset.confidence.5"]}</q></li>
 <li>Work: <q>${I18N.en["mindset.work.1"]}</q></li>
@@ -83,7 +83,7 @@ const EN = [
 <li>A fresh start: <q>${I18N.en["mindset.begin.3"]}</q></li>
 </ul>`],
       ["How long until a daily affirmation feels natural?", `<p>Most people feel awkward for the first few days. That is normal: you are saying something new in your own voice. Give one line a full week before judging it. If it still feels false, it is probably too big; shrink it until you can say it without wincing.</p>`],
-      app("Daily affirmations in Peace Be Still", "In its Mindset door, Peace Be Still gives you one line each morning and the same line at night, so the habit has two fixed moments.", ["words", "journal"]),
+      app("How do daily affirmations work in Peace Be Still?", "In its Mindset door, Peace Be Still gives you one line each morning and the same line at night, so the habit has two fixed moments.", ["words", "journal"]),
     ],
     faq: [
       ["How many affirmations should I say a day?", "One is enough. Repeat it two or three times, out loud if you can. More lines tend to blur together and get skipped."],
@@ -101,21 +101,21 @@ const EN = [
     quick: "Before you open any app: stand by the window, take two slow breaths, say one line out loud, and name one thing you will do today because of it. Two minutes, every morning, same order.",
     bestFor: "people whose mornings start in a rush and who want one calm minute that belongs to them.",
     sections: [
-      ["A two-minute morning routine", `<ol>
+      ["What does a two-minute morning routine look like?", `<ol>
 <li><strong>Phone face down</strong> until you have finished.</li>
 <li><strong>Two slow breaths,</strong> out longer than in.</li>
 <li><strong>Say your line out loud,</strong> for example <q>${I18N.en["mindset.calm.1"]}</q></li>
 <li><strong>Name one action</strong> that fits it: “so I will leave five minutes early.”</li>
 <li><strong>Start the day.</strong> That is the whole thing.</li>
 </ol>`],
-      ["Morning affirmations for different days", `<ul>
+      ["Which morning affirmations fit different days?", `<ul>
 <li>A day you dread: <q>${I18N.en["mindset.work.1"]}</q></li>
 <li>A big meeting: <q>${I18N.en["mindset.confidence.1"]}</q></li>
 <li>A day after a bad one: <q>${I18N.en["mindset.begin.1"]}</q></li>
 <li>A full house: <q>${I18N.en["mindset.home.4"]}</q></li>
 </ul>`],
       ["What if I forget?", `<p>Tie the line to an object, not a time. A sticky note on the kettle or the bathroom mirror works better than an alarm, because you see it at the moment you need it. If you miss a morning, say it on the drive or the walk; there is no streak to lose.</p>`],
-      app("Morning affirmations in Peace Be Still", "Peace Be Still's Mindset door opens each morning on one line to say out loud, and gives you at most one gentle reminder, which you can turn off.", ["words", "journal"]),
+      app("How do morning affirmations work in Peace Be Still?", "Peace Be Still's Mindset door opens each morning on one line to say out loud, and gives you at most one gentle reminder, which you can turn off.", ["words", "journal"]),
     ],
     faq: [
       ["What is a good first morning affirmation?", `A small, believable one, such as ${say("mindset.begin.3")}`],
@@ -133,21 +133,21 @@ const EN = [
     quick: "Lights low, phone on a dark screen, lie down, breathe out slowly, and repeat one quiet line in your head or in a whisper until you lose track of it. Keep night lines gentle; save the big goals for the morning.",
     bestFor: "people whose mind gets busy the moment the lights go out.",
     sections: [
-      ["Examples of affirmations for sleep", `<ul>
+      ["What are some affirmations for sleep?", `<ul>
 <li>“The day is done. What is left can wait until morning.”</li>
 <li>“My body is heavy and warm, and the bed holds all of it.”</li>
 <li>“I did enough today.”</li>
 <li><q>${I18N.en["mindset.calm.3"]}</q></li>
 <li><q>${I18N.en["mindset.home.5"]}</q></li>
 </ul>`],
-      ["How to use them in bed", `<ol>
+      ["How do you use them in bed?", `<ol>
 <li>Pick one line before you lie down, not while scrolling.</li>
 <li>Breathe out a little longer than you breathe in, three or four times.</li>
 <li>Say the line slowly, in a whisper or in your head, in time with your breath out.</li>
 <li>When a thought pulls you away, notice it and come back to the line without scolding yourself.</li>
 </ol>`],
-      ["What to avoid at night", `<p>Loud, energising lines (“I am unstoppable”) belong in the morning. At night, long lists, bright screens and anything that makes you plan tomorrow work against you. If listening helps more than speaking, use a recording with a sleep timer so nothing new starts after it ends.</p>`],
-      app("Affirmations for sleep in Peace Be Still", "Peace Be Still's Mindset door pairs a nightly line with whispered night sessions on a screen that stays dark.", ["words", "nights"]),
+      ["What should you avoid at night?", `<p>Loud, energising lines (“I am unstoppable”) belong in the morning. At night, long lists, bright screens and anything that makes you plan tomorrow work against you. If listening helps more than speaking, use a recording with a sleep timer so nothing new starts after it ends.</p>`],
+      app("Where are affirmations for sleep in Peace Be Still?", "Peace Be Still's Mindset door pairs a nightly line with whispered night sessions on a screen that stays dark.", ["words", "nights"]),
     ],
     faq: [
       ["Do sleep affirmations work if I fall asleep halfway?", "Falling asleep while repeating a calm line is the point. You do not need to finish anything."],
@@ -165,8 +165,8 @@ const EN = [
     quick: "Swap “I am perfect” for something true and slightly hopeful: “I am learning, and today I get a little better.” Say it out loud once a day. If you flinch, shrink it.",
     bestFor: "people who have tried affirmations, felt silly, and want ones that sound like a real person.",
     sections: [
-      ["Why some affirmations feel fake", `<p>Your mind argues with a sentence that sounds untrue. “I love everything about my life” on a hard week invites a list of exceptions. A line like “I can get through today one task at a time” gives it nothing to argue with. Small, specific and present tense works better than big and general.</p>`],
-      ["15 positive affirmations by need", `<ul>
+      ["Why do some affirmations feel fake?", `<p>Your mind argues with a sentence that sounds untrue. “I love everything about my life” on a hard week invites a list of exceptions. A line like “I can get through today one task at a time” gives it nothing to argue with. Small, specific and present tense works better than big and general.</p>`],
+      ["Which positive affirmations fit what you need?", `<ul>
 <li><strong>Calm:</strong> <q>${I18N.en["mindset.calm.1"]}</q> · <q>${I18N.en["mindset.calm.4"]}</q> · “I can do one thing at a time.”</li>
 <li><strong>Confidence:</strong> <q>${I18N.en["mindset.confidence.2"]}</q> · <q>${I18N.en["mindset.confidence.4"]}</q> · “I am allowed to take up space.”</li>
 <li><strong>Work and money:</strong> <q>${I18N.en["mindset.work.3"]}</q> · <q>${I18N.en["mindset.work.5"]}</q> · <q>${I18N.en["mindset.work.6"]}</q></li>
@@ -174,8 +174,8 @@ const EN = [
 <li><strong>Home:</strong> <q>${I18N.en["mindset.home.3"]}</q> · <q>${I18N.en["mindset.home.6"]}</q></li>
 <li><strong>Starting over:</strong> <q>${I18N.en["mindset.begin.4"]}</q> · “A bad hour is not a bad day.”</li>
 </ul>`],
-      ["How to make one your own", `<p>Take any line above and change one word so it fits your life: the name of the task, the room, the person. Then say it in your normal speaking voice. If it sounds like you, keep it.</p>`],
-      app("Positive affirmations in Peace Be Still", "Peace Be Still's Mindset door was written in this plain style: one line a day, sorted by topic, to say out loud.", ["words", "chat"]),
+      ["How do you make one your own?", `<p>Take any line above and change one word so it fits your life: the name of the task, the room, the person. Then say it in your normal speaking voice. If it sounds like you, keep it.</p>`],
+      app("How do positive affirmations work in Peace Be Still?", "Peace Be Still's Mindset door was written in this plain style: one line a day, sorted by topic, to say out loud.", ["words", "chat"]),
     ],
     faq: [
       ["What is the difference between a positive affirmation and positive thinking?", "Positive thinking is a general attitude. An affirmation is one specific sentence you repeat, which makes it easier to practise."],
@@ -193,21 +193,21 @@ const EN = [
     quick: "Write “I am” plus one quality you can show today, then add a small action: “I am steady, so I will answer that email calmly.” Say it out loud once in the morning.",
     bestFor: "people who like the “I am” form and want lines that feel honest rather than boastful.",
     sections: [
-      ["How to write an “I am” affirmation", `<ol>
+      ["How do you write an “I am” affirmation?", `<ol>
 <li>Choose one quality you need today: steady, patient, prepared, kind, rested.</li>
 <li>Put it in the present tense: “I am steady.”</li>
 <li>Add a “so” and one action you can do: “I am steady, so I take one breath before I reply.”</li>
 <li>Read it aloud. If it sounds like a slogan, make it plainer.</li>
 </ol>`],
-      ["Examples of “I am” affirmations", `<ul>
+      ["What are some “I am” affirmations?", `<ul>
 <li>“I am calm enough to handle the next ten minutes.”</li>
 <li>“I am prepared for this, and I can ask for help if I need it.”</li>
 <li>“I am someone who keeps small promises to myself.”</li>
 <li>“I am allowed to rest before everything is finished.”</li>
 <li>“I am glad to see the people I live with, and I let them see it.”</li>
 </ul>`],
-      ["When “I am” feels too strong", `<p>Try “I am learning to…” or “I am becoming…”. “I am learning to say no kindly” is still present tense and much easier to believe on a hard day.</p>`],
-      app("“I am” lines in Peace Be Still", "Peace Be Still's Mindset declarations use the same present-tense voice, and you can keep your own lines in its journal.", ["words", "journal"]),
+      ["What if “I am” feels too strong?", `<p>Try “I am learning to…” or “I am becoming…”. “I am learning to say no kindly” is still present tense and much easier to believe on a hard day.</p>`],
+      app("Where are “I am” lines in Peace Be Still?", "Peace Be Still's Mindset declarations use the same present-tense voice, and you can keep your own lines in its journal.", ["words", "journal"]),
     ],
     faq: [
       ["Why are “I am” affirmations in the present tense?", "Present tense describes you now, so it is something you can act on today, rather than a wish for later."],
@@ -225,16 +225,16 @@ const EN = [
     quick: "Ask what a friend who likes you would say right now, and say that to yourself in one line: “You did your best with what you had today.” Then do one kind thing that matches it, like going to bed on time.",
     bestFor: "people who are much harder on themselves than they would ever be on a friend.",
     sections: [
-      ["The friend test", `<p>Before you keep a line, imagine saying it to someone you love. If you would never say “You are perfect” to a friend who just had a rough week, do not say it to yourself either. You would more likely say “That was a lot, and you are still standing.” That is the tone to aim for.</p>`],
-      ["Self-love affirmations for hard days", `<ul>
+      ["What is the friend test?", `<p>Before you keep a line, imagine saying it to someone you love. If you would never say “You are perfect” to a friend who just had a rough week, do not say it to yourself either. You would more likely say “That was a lot, and you are still standing.” That is the tone to aim for.</p>`],
+      ["Which self-love affirmations help on hard days?", `<ul>
 <li><q>${I18N.en["mindset.begin.4"]}</q></li>
 <li><q>${I18N.en["mindset.people.3"]}</q></li>
 <li>“I can be disappointed and still be kind to myself.”</li>
 <li>“I do not have to earn rest.”</li>
 <li>“My worth is not today's to-do list.”</li>
 </ul>`],
-      ["Make it something you do", `<p>Self-love lands better when a line comes with an action: say “I do not have to earn rest”, then actually sit down for ten minutes. The action is the proof your mind looks for.</p>`],
-      app("Self-love in Peace Be Still", "Peace Be Still's Mindset door has a night session on self-worth (“At Peace with Yourself”) alongside its daily lines.", ["nights", "words"]),
+      ["How do you make it something you do?", `<p>Self-love lands better when a line comes with an action: say “I do not have to earn rest”, then actually sit down for ten minutes. The action is the proof your mind looks for.</p>`],
+      app("Where is self-love in Peace Be Still?", "Peace Be Still's Mindset door has a night session on self-worth (“At Peace with Yourself”) alongside its daily lines.", ["nights", "words"]),
     ],
     faq: [
       ["Is self-love the same as self-esteem?", "They overlap. Self-esteem is how you rate yourself; self-love is how you treat yourself, whatever the rating that day."],
@@ -252,21 +252,21 @@ const EN = [
     quick: "Name the moment (“the 10 a.m. call”), pick one line about how you will show up in it (“I speak slowly and say my main point first”), and say it out loud twice in the five minutes before.",
     bestFor: "people with a specific nerve-racking moment coming up.",
     sections: [
-      ["Confidence lines for specific moments", `<ul>
+      ["Which confidence lines fit specific moments?", `<ul>
 <li>Walking in: <q>${I18N.en["mindset.confidence.1"]}</q></li>
 <li>Speaking up: <q>${I18N.en["mindset.confidence.2"]}</q></li>
 <li>Asking for more: <q>${I18N.en["mindset.work.5"]}</q></li>
 <li>Doubts getting loud: <q>${I18N.en["mindset.confidence.4"]}</q></li>
 <li>Picturing it first: <q>${I18N.en["mindset.confidence.3"]}</q></li>
 </ul>`],
-      ["A five-minute routine before the moment", `<ol>
+      ["What can you do in the five minutes before the moment?", `<ol>
 <li>Stand or sit tall and breathe out slowly twice.</li>
 <li>Say your line out loud, quietly if you are in public.</li>
 <li>Picture the first ten seconds going well: what you say, how your voice sounds.</li>
 <li>Say your opening sentence once, out loud.</li>
 </ol>`],
-      ["Confidence is built afterwards too", `<p>After the moment, write one sentence about what went right, even if it was small. Over a few weeks those notes give your next affirmation real evidence behind it.</p>`],
-      app("Confidence in Peace Be Still", "Peace Be Still's Mindset door has a Confidence topic for its daily lines and night sessions such as “Walking In Like You Belong” and “The Talk That Went Well”.", ["words", "nights"]),
+      ["How is confidence built afterwards?", `<p>After the moment, write one sentence about what went right, even if it was small. Over a few weeks those notes give your next affirmation real evidence behind it.</p>`],
+      app("Where is confidence in Peace Be Still?", "Peace Be Still's Mindset door has a Confidence topic for its daily lines and night sessions such as “Walking In Like You Belong” and “The Talk That Went Well”.", ["words", "nights"]),
     ],
     faq: [
       ["Do confidence affirmations replace preparation?", "No. They help you use the preparation you have done. Prepare first, then use the line to steady yourself."],
@@ -284,22 +284,22 @@ const EN = [
     quick: "Breathe out slowly, put a hand on something solid, and say a line that names the feeling and the next step: “I feel tense, and I can do the next small thing.” Repeat until your breath slows.",
     bestFor: "people who want a few calm words ready for the moments when worry spikes.",
     sections: [
-      ["Lines for anxious moments", `<ul>
+      ["Which lines help in anxious moments?", `<ul>
 <li>“This feeling is strong, and it will pass.”</li>
 <li><q>${I18N.en["mindset.calm.3"]}</q></li>
 <li>“I only have to get through the next minute.”</li>
 <li><q>${I18N.en["mindset.calm.2"]}</q></li>
 <li>“I can feel worried and still do the next small thing.”</li>
 </ul>`],
-      ["Pair the line with your body", `<ol>
+      ["How do you pair the line with your body?", `<ol>
 <li>Breathe out longer than you breathe in, four or five times.</li>
 <li>Press your feet into the floor or hold something cool.</li>
 <li>Name five things you can see.</li>
 <li>Then say your line, slowly.</li>
 </ol>
 ${CRISIS}`],
-      ["What affirmations cannot do", `<p>A calm line can make a hard minute easier. It is not a replacement for care when worry is constant, keeps you from sleeping, working or seeing people, or comes with panic. That is the time to talk to a doctor or a counselor.</p>`],
-      app("Calm lines in Peace Be Still", "Peace Be Still's Mindset door has a Calm topic, and its chat can talk a moment through with you. If you mention self-harm, it shows the 988 Lifeline and other help straight away.", ["words", "chat"]),
+      ["What can affirmations not do?", `<p>A calm line can make a hard minute easier. It is not a replacement for care when worry is constant, keeps you from sleeping, working or seeing people, or comes with panic. That is the time to talk to a doctor or a counselor.</p>`],
+      app("Where are calm lines in Peace Be Still?", "Peace Be Still's Mindset door has a Calm topic, and its chat can talk a moment through with you. If you mention self-harm, it shows the 988 Lifeline and other help straight away.", ["words", "chat"]),
     ],
     faq: [
       ["Can affirmations stop anxiety?", "No line switches a feeling off. A calm, honest line can slow your breathing and give your attention somewhere to rest while the feeling passes."],
@@ -318,8 +318,8 @@ ${CRISIS}`],
     quick: "Each night, finish this sentence out loud with one specific thing from today: “Today I am thankful for…”. Specific and small beats big and vague.",
     bestFor: "people who want a simple thankfulness habit that does not feel forced.",
     sections: [
-      ["Make it specific", `<p>“I am grateful for my family” is true but easy to say without feeling. “I am thankful my daughter laughed at dinner” puts you back in the moment. Name a person, a place or a minute from today.</p>`],
-      ["Gratitude lines to start with", `<ul>
+      ["How do you make it specific?", `<p>“I am grateful for my family” is true but easy to say without feeling. “I am thankful my daughter laughed at dinner” puts you back in the moment. Name a person, a place or a minute from today.</p>`],
+      ["Which gratitude lines can you start with?", `<ul>
 <li>“Today I am thankful for one thing that went right: …”</li>
 <li><q>${I18N.en["mindset.home.6"]}</q></li>
 <li>“I am thankful for my body carrying me through today.”</li>
@@ -327,7 +327,7 @@ ${CRISIS}`],
 <li>“Even on a hard day, I can find one small good thing.”</li>
 </ul>`],
       ["Morning or night?", `<p>Night works well for looking back on the day. Morning works for looking ahead: “I am thankful for the chance to start again.” Pick one and keep it at the same moment.</p>`],
-      app("Gratitude in Peace Be Still", "Peace Be Still's Mindset door includes a night session called “Thank You, Already”, and a journal for the specific thank-yous.", ["nights", "journal"]),
+      app("Where is gratitude in Peace Be Still?", "Peace Be Still's Mindset door includes a night session called “Thank You, Already”, and a journal for the specific thank-yous.", ["nights", "journal"]),
     ],
     faq: [
       ["What is the difference between gratitude affirmations and a gratitude journal?", "An affirmation is said, usually one line. A journal is written and can hold a few lines and details. Many people do both: one written, one spoken."],
@@ -345,25 +345,25 @@ ${CRISIS}`],
     quick: "Write what you want (“be calmer at work”), turn it into a present-tense “I” sentence (“I stay calm at work”), make it smaller and concrete (“I take one breath before I reply to a hard email”), and say it out loud. Keep the version that does not make you wince.",
     bestFor: "people who want to write their own lines instead of borrowing generic ones.",
     sections: [
-      ["Five steps", `<ol>
+      ["What are the five steps?", `<ol>
 <li><strong>Name the change</strong> in plain words.</li>
 <li><strong>Start with “I”</strong> and use the present tense.</li>
 <li><strong>Make it believable:</strong> shrink it until you could say it is true today.</li>
 <li><strong>Add an action</strong> you can do in the next 24 hours.</li>
 <li><strong>Say it out loud.</strong> Cut any word you would never say in real life.</li>
 </ol>`],
-      ["Before and after", `<table class="t"><thead><tr><th>Before</th><th>After</th></tr></thead><tbody>
+      ["What does a line look like before and after?", `<table class="t"><thead><tr><th>Before</th><th>After</th></tr></thead><tbody>
 <tr><td>I am rich.</td><td data-label="After">I look at my money today with open eyes and a steady hand.</td></tr>
 <tr><td>I am never stressed.</td><td data-label="After">When my mind races, I come back to one thing I can see and touch.</td></tr>
 <tr><td>Everyone loves me.</td><td data-label="After">I can say no kindly and still be loved.</td></tr>
 <tr><td>I will be successful.</td><td data-label="After">I start with the task I have been avoiding and give it twenty honest minutes.</td></tr>
 </tbody></table>`],
-      ["Common mistakes", `<ul>
+      ["What are the common mistakes?", `<ul>
 <li>Future tense (“I will…”) keeps it far away.</li>
 <li>Negatives (“I am not scared”) keep the word “scared” in your head; say what you are instead.</li>
 <li>Too many lines: one you use beats ten you forget.</li>
 </ul>`],
-      app("Writing your own in Peace Be Still", "Peace Be Still's Mindset declarations were written with these same rules, and its journal stays on your phone for your own lines.", ["words", "journal"]),
+      app("Can you write your own in Peace Be Still?", "Peace Be Still's Mindset declarations were written with these same rules, and its journal stays on your phone for your own lines.", ["words", "journal"]),
     ],
     faq: [
       ["Should affirmations be in the present tense?", "Yes, usually. Present tense describes you now, so you can act on it today."],
@@ -381,19 +381,19 @@ ${CRISIS}`],
     quick: "Catch the thought (“I always mess this up”), check it (“Always? I got the last two right”), and replace it with something fair and useful (“I made one mistake; I can fix it this afternoon”).",
     bestFor: "people who notice a harsh inner voice and want a practical way to talk back to it.",
     sections: [
-      ["Catch, check, change", `<ol>
+      ["What is catch, check, change?", `<ol>
 <li><strong>Catch</strong> the thought. Write it down word for word.</li>
 <li><strong>Check</strong> it like a fair friend would: is it true, all of it, every time?</li>
 <li><strong>Change</strong> it to something accurate and useful, with one next step.</li>
 </ol>`],
-      ["Examples of rewrites", `<table class="t"><thead><tr><th>Harsh thought</th><th>Fair self-talk</th></tr></thead><tbody>
+      ["What do rewritten thoughts look like?", `<table class="t"><thead><tr><th>Harsh thought</th><th>Fair self-talk</th></tr></thead><tbody>
 <tr><td>I'm useless.</td><td data-label="Fair self-talk">I'm struggling with this one task. I can ask for help with it.</td></tr>
 <tr><td>Everyone thinks I'm annoying.</td><td data-label="Fair self-talk">I don't know what they think. Two people were glad to see me today.</td></tr>
 <tr><td>I'll never get this done.</td><td data-label="Fair self-talk">I can do twenty honest minutes on it now.</td></tr>
 <tr><td>I ruined the whole day.</td><td data-label="Fair self-talk">A bad hour is not a bad day.</td></tr>
 </tbody></table>`],
-      ["Practise when it's easy", `<p>Rewrite one thought a day in writing, when you are calm. It builds the habit so that it is there when you are not calm. Saying one steady line out loud each morning gives you a ready-made answer.</p>`],
-      app("Self-talk in Peace Be Still", "Peace Be Still's Mindset door gives you a steady line each day, a journal on your phone for rewrites, and a calm chat for the thoughts that keep circling.", ["words", "journal", "chat"]),
+      ["Why practise when it's easy?", `<p>Rewrite one thought a day in writing, when you are calm. It builds the habit so that it is there when you are not calm. Saying one steady line out loud each morning gives you a ready-made answer.</p>`],
+      app("Where does self-talk fit in Peace Be Still?", "Peace Be Still's Mindset door gives you a steady line each day, a journal on your phone for rewrites, and a calm chat for the thoughts that keep circling.", ["words", "journal", "chat"]),
     ],
     faq: [
       ["Is positive self-talk the same as affirmations?", "Related. Self-talk is answering your own thoughts as they happen; affirmations are lines you choose in advance and repeat."],
@@ -411,7 +411,7 @@ ${CRISIS}`],
     quick: "Lie down, relax your body from the feet up, then picture one scene with all your senses: what you see, hear, feel on your skin and smell. Move through it slowly and stay there as you drift off.",
     bestFor: "people who cannot switch off their thoughts at night and like picturing things.",
     sections: [
-      ["A short script to try tonight", `<ol>
+      ["What is a short script to try tonight?", `<ol>
 <li>Lie on your back. Breathe out slowly three times.</li>
 <li>Let each part go heavy: feet, legs, hips, belly, chest, shoulders, arms, face.</li>
 <li>Picture a quiet path at dusk. Notice the colour of the sky.</li>
@@ -419,15 +419,15 @@ ${CRISIS}`],
 <li>Feel the air on your hands. It is the right temperature.</li>
 <li>Find somewhere to sit. Stay there. Nothing is next.</li>
 </ol>`],
-      ["What makes a good sleep visualization", `<ul>
+      ["What makes a good sleep visualization?", `<ul>
 <li>One place, not a journey through many.</li>
 <li>Slow pacing with long pauses.</li>
 <li>All five senses, not just sight.</li>
 <li>No surprises, no tasks, no decisions.</li>
 <li>An ending that is just quiet, so nothing pulls you back awake.</li>
 </ul>`],
-      ["Listening to one", `<p>If you use a recording, choose a soft voice, little or no music, and a sleep timer so the audio fades rather than stopping suddenly or rolling into something else.</p>`],
-      app("Guided visualizations in Peace Be Still", "Peace Be Still's Imagination Nights are whispered sleep visualizations: a body settle, a short teaching, one scene, then quiet.", ["nights", "words"]),
+      ["How do you listen to one?", `<p>If you use a recording, choose a soft voice, little or no music, and a sleep timer so the audio fades rather than stopping suddenly or rolling into something else.</p>`],
+      app("Where are guided visualizations in Peace Be Still?", "Peace Be Still's Imagination Nights are whispered sleep visualizations: a body settle, a short teaching, one scene, then quiet.", ["nights", "words"]),
     ],
     faq: [
       ["Is guided visualization the same as meditation?", "It is a kind of meditation that uses a picture in your mind instead of only the breath."],
@@ -445,21 +445,21 @@ ${CRISIS}`],
     quick: "Pick a story with no suspense, set a sleep timer, lie down with the lights off and the screen dark, and let the voice carry your attention. It is fine to miss the ending; that is the idea.",
     bestFor: "adults who fall asleep more easily with a voice in the room.",
     sections: [
-      ["What makes a good sleep story", `<ul>
+      ["What makes a good sleep story?", `<ul>
 <li><strong>Low stakes:</strong> nobody is in danger and nothing needs solving.</li>
 <li><strong>Lots of gentle detail:</strong> textures, sounds, light.</li>
 <li><strong>A slowing pace:</strong> longer pauses near the end.</li>
 <li><strong>A soft voice,</strong> often close to a whisper.</li>
 <li><strong>No surprise at the end:</strong> nothing that wakes you up.</li>
 </ul>`],
-      ["How to use them", `<ol>
+      ["How do you use them?", `<ol>
 <li>Start it in bed, not on the sofa.</li>
 <li>Turn the screen off or use a dark one.</li>
 <li>Set a timer so the audio fades out.</li>
 <li>If your mind wanders, let it; come back to the voice when you notice.</li>
 </ol>`],
       ["Stories or visualizations?", `<p>A story asks you to follow along. A visualization asks you to be inside one scene. If stories keep you curious about what happens next, a visualization with a single, unchanging scene may suit you better.</p>`],
-      app("Bedtime listening in Peace Be Still", "Peace Be Still's Imagination Nights sit between a story and a visualization: whispered, one scene each, built to end in quiet.", ["nights"]),
+      app("What can you listen to at bedtime in Peace Be Still?", "Peace Be Still's Imagination Nights sit between a story and a visualization: whispered, one scene each, built to end in quiet.", ["nights"]),
     ],
     faq: [
       ["Are sleep stories just for children?", "No. Adult sleep stories are written to be calm and slow rather than exciting, and many adults use them every night."],
@@ -478,16 +478,16 @@ ${CRISIS}`],
     quick: "Write one wish in a sentence, picture a small moment that would happen after it comes true, replay that moment each night, take one real step towards it each day, and stop checking for proof.",
     bestFor: "people curious about manifesting who want a grounded, unhurried way to try it.",
     sections: [
-      ["A calm, five-step method", `<ol>
+      ["How do you manifest, in five calm steps?", `<ol>
 <li><strong>One wish, one sentence.</strong> “I live in a quiet flat near the park.”</li>
 <li><strong>The moment after.</strong> Pick a tiny scene that would follow: turning the key, a friend saying “I love this place”.</li>
 <li><strong>Replay it nightly,</strong> slowly, in the first person, as you fall asleep.</li>
 <li><strong>Act on it daily.</strong> One real step: a search, an email, a saved amount.</li>
 <li><strong>Let go of the timeline.</strong> Checking for signs every hour turns hope into anxiety.</li>
 </ol>`],
-      ["What manifesting is, and what it is not", `<p>It is a way of using imagination and attention to stay clear and steady about what you want. It is not magic, and it does not replace work, money, health care or other people's choices. Anyone who promises a house, a partner or a sum of money from a method is selling something.</p>`],
-      ["Why many people do it at night", `<p>The drowsy minutes before sleep are quiet and easy to fill with one scene. Ending the day on a hopeful picture is also simply calmer than ending it on the news.</p>`],
-      app("Manifesting, calmly, in Peace Be Still", "Do this in the app: write your scene in the journal, then play an Imagination Night, a whispered session that ends in quiet.", ["nights", "words", "chat"]),
+      ["What is manifesting, and what is it not?", `<p>It is a way of using imagination and attention to stay clear and steady about what you want. It is not magic, and it does not replace work, money, health care or other people's choices. Anyone who promises a house, a partner or a sum of money from a method is selling something.</p>`],
+      ["Why do many people do it at night?", `<p>The drowsy minutes before sleep are quiet and easy to fill with one scene. Ending the day on a hopeful picture is also simply calmer than ending it on the news.</p>`],
+      app("How do you manifest calmly in Peace Be Still?", "Do this in the app: write your scene in the journal, then play an Imagination Night, a whispered session that ends in quiet.", ["nights", "words", "chat"]),
     ],
     faq: [
       ["How long does it take to manifest something?", "There is no honest timeline, and nobody can promise a result. Treat it as a practice that keeps you clear and steady, and keep taking real steps."],
@@ -506,20 +506,20 @@ ${CRISIS}`],
     quick: "Date the entry for a day after your wish has come true, write half a page about that ordinary day (what you did, who you saw, how it felt), and read it once before bed. Keep it calm and specific, not a list of wants.",
     bestFor: "people who think best on paper and want a structured way to practise.",
     sections: [
-      ["How to write a script", `<ol>
+      ["How do you write a script?", `<ol>
 <li>Pick one wish.</li>
 <li>Write the date as a day after it came true.</li>
 <li>Describe that day plainly: morning, one conversation, one small detail.</li>
 <li>Write how it feels, in a sentence or two, not in capital letters.</li>
 <li>End with something small and ordinary, like going to bed.</li>
 </ol>`],
-      ["An example", `<blockquote class="example"><p>“Saturday. I woke up without an alarm and made coffee in the new kitchen. The light comes in from the left in the mornings now. Mom called and asked how the first week went, and I said it already feels like home. I hung the picture by the door. Early night.”</p></blockquote>`],
-      ["Mistakes to skip", `<ul>
+      ["What does an example look like?", `<blockquote class="example"><p>“Saturday. I woke up without an alarm and made coffee in the new kitchen. The light comes in from the left in the mornings now. Mom called and asked how the first week went, and I said it already feels like home. I hung the picture by the door. Early night.”</p></blockquote>`],
+      ["Which mistakes should you skip?", `<ul>
 <li><strong>Wish lists</strong> (“I want, I need”) are the opposite of writing it as done.</li>
 <li><strong>Huge, vague scenes</strong> are hard to picture; one ordinary day is easier.</li>
 <li><strong>Rewriting it daily</strong> can turn it into worry. One script, read nightly, is enough.</li>
 </ul>`],
-      app("Scripts in Peace Be Still", "Do this in the app: write your script as your scene (“Write it as if it is true now”) and keep it in your journal. With a paid plan, adults can also write their own night and fall asleep to it.", ["nights", "journal"]),
+      app("Where do scripts go in Peace Be Still?", "Do this in the app: write your script as your scene (“Write it as if it is true now”) and keep it in your journal. With a paid plan, adults can also write their own night and fall asleep to it.", ["nights", "journal"]),
     ],
     faq: [
       ["Should scripting be past or present tense?", "Either works. Past tense (a diary of a day that happened) feels natural to many people; present tense feels more immediate."],
@@ -538,7 +538,7 @@ ${CRISIS}`],
     quick: "Pick one prompt a night, write for five minutes, and finish with one small action for tomorrow.",
     bestFor: "people who keep a journal and want prompts for the wishes they think about most.",
     sections: [
-      ["Getting clear", `<ol>
+      ["Which prompts help you get clear?", `<ol>
 <li>What do I hope for, in one sentence?</li>
 <li>Why does this matter to me, honestly?</li>
 <li>What would be enough?</li>
@@ -547,7 +547,7 @@ ${CRISIS}`],
 <li>What part of this is already true?</li>
 <li>What would I stop worrying about if it happened?</li>
 </ol>`],
-      ["Picturing the moment after", `<ol start="8">
+      ["Which prompts help you picture the moment after?", `<ol start="8">
 <li>What is the first ordinary morning like, after it comes true?</li>
 <li>Who is the first person I tell, and what do they say?</li>
 <li>What do I see when I walk in the door?</li>
@@ -556,7 +556,7 @@ ${CRISIS}`],
 <li>What does my body feel like in that scene?</li>
 <li>Describe one detail nobody else would notice.</li>
 </ol>`],
-      ["Noticing steps", `<ol start="15">
+      ["Which prompts help you notice steps?", `<ol start="15">
 <li>What is one thing I can do tomorrow that the future me would thank me for?</li>
 <li>What did I already do this week that points that way?</li>
 <li>What is one thing I can let go of?</li>
@@ -564,7 +564,7 @@ ${CRISIS}`],
 <li>What went right today, however small?</li>
 <li>If nothing changed for a year, how would I still want to live?</li>
 </ol>`],
-      app("Prompts and scenes in Peace Be Still", "Peace Be Still's Mindset door turns your answer to “the moment after” into your nightly scene, and keeps the rest in a journal on your phone.", ["journal", "nights"]),
+      app("Where do prompts and scenes go in Peace Be Still?", "Peace Be Still's Mindset door turns your answer to “the moment after” into your nightly scene, and keeps the rest in a journal on your phone.", ["journal", "nights"]),
     ],
     faq: [
       ["How often should I use manifestation prompts?", "One prompt a few nights a week is plenty. Consistency matters more than volume."],
@@ -583,25 +583,25 @@ ${CRISIS}`],
     quick: "Before you subscribe, check five things: where your journal and scenes are stored, whether anything you type is used to train AI, whether there is a free version, the full price with no trial trick, and how to cancel.",
     bestFor: "people comparing manifestation, affirmation or law of assumption apps.",
     sections: [
-      ["Five things to check", `<ol>
+      ["What five things should you check?", `<ol>
 <li><strong>Privacy:</strong> are your journal entries on your phone or on a server? Is chat or text used to train AI? Read the privacy policy, not the store blurb.</li>
 <li><strong>Honest claims:</strong> no promised money, partners or health. A calm practice does not need hype.</li>
 <li><strong>Price:</strong> the real monthly and yearly price in dollars, shown before you tap.</li>
 <li><strong>Renewals:</strong> a trial that quietly renews into a charge is a common complaint in subscription reviews; know the renewal date, or choose an app with a free version instead.</li>
 <li><strong>Cancelling:</strong> where you paid (Apple, Google Play or the website) is where you cancel. Deleting an app does not cancel it.</li>
 </ol>`],
-      ["Features that matter", `<ul>
+      ["Which features matter?", `<ul>
 <li>Sleep sessions that end in quiet, with a timer that fades out.</li>
 <li>A place to write your scene in your own words.</li>
 <li>Short daily lines, with reminders you control.</li>
 <li>A dark screen at night.</li>
 </ul>`],
-      ["Red flags", `<ul>
+      ["What are the red flags?", `<ul>
 <li>Pressure: countdown timers and one-time-only offers.</li>
 <li>Promised results: money, a partner, better health.</li>
 <li>No way to try anything before paying.</li>
 </ul>`],
-      app("How Peace Be Still does it", "Peace Be Still's Mindset door was built against this checklist: your journal stays on your phone, there is no trial, and the free version stays free.", ["nights", "words", "chat", "journal"]),
+      app("How does Peace Be Still do it?", "Peace Be Still's Mindset door was built against this checklist: your journal stays on your phone, there is no trial, and the free version stays free.", ["nights", "words", "chat", "journal"]),
     ],
     faq: [
       ["Do manifestation apps work?", "An app is a tool for a personal practice. It can make the habit easier; it cannot promise an outcome."],
@@ -619,7 +619,7 @@ ${CRISIS}`],
     quick: "Each night, answer one prompt in two or three sentences. Name something specific and why it mattered. Five minutes is enough.",
     bestFor: "people starting a gratitude journal, or restarting one that went stale.",
     sections: [
-      ["For any day", `<ol>
+      ["Which prompts work on any day?", `<ol>
 <li>What was the best ten minutes of today?</li>
 <li>Who made today a little easier, and how?</li>
 <li>What did I eat or drink today that I enjoyed?</li>
@@ -631,7 +631,7 @@ ${CRISIS}`],
 <li>Who would I like to thank, and for what?</li>
 <li>What did I learn today?</li>
 </ol>`],
-      ["For hard weeks", `<ol start="11">
+      ["Which prompts help in hard weeks?", `<ol start="11">
 <li>What got me through today?</li>
 <li>Who checked on me, or who could I reach out to?</li>
 <li>What is one thing that did not go wrong?</li>
@@ -640,7 +640,7 @@ ${CRISIS}`],
 <li>What is one thing I am looking forward to, however small?</li>
 <li>What is a kindness someone showed me, even a stranger?</li>
 </ol>`],
-      ["For mornings, and the long view", `<ol start="18">
+      ["Which prompts fit mornings and the long view?", `<ol start="18">
 <li>What am I glad I get to do today?</li>
 <li>What is something from last year I am grateful for now?</li>
 <li>Which friendship am I thankful for, and why?</li>
@@ -650,7 +650,7 @@ ${CRISIS}`],
 <li>What advice am I grateful someone gave me?</li>
 <li>What would I want to remember about this season?</li>
 </ol>`],
-      app("A gratitude journal in Peace Be Still", "Peace Be Still's Mindset door has a journal that stays on your phone, and a night session, “Thank You, Already”, for ending the day on thanks.", ["journal", "nights"]),
+      app("Can you keep a gratitude journal in Peace Be Still?", "Peace Be Still's Mindset door has a journal that stays on your phone, and a night session, “Thank You, Already”, for ending the day on thanks.", ["journal", "nights"]),
     ],
     faq: [
       ["How often should I write in a gratitude journal?", "Daily is ideal, but three times a week that you actually keep is better than daily that you abandon."],
@@ -668,7 +668,7 @@ ${CRISIS}`],
     quick: "Pick one theme a week, answer one prompt a day for ten minutes, and at the end of the week reread your answers and underline anything that surprised you.",
     bestFor: "people who want to understand themselves better and like thinking on paper.",
     sections: [
-      ["Values and energy", `<ol>
+      ["What do you value, and what gives you energy?", `<ol>
 <li>When did I last lose track of time, and what was I doing?</li>
 <li>What do I want people to say about me when I'm not in the room?</li>
 <li>What do I say yes to that I wish I said no to?</li>
@@ -676,7 +676,7 @@ ${CRISIS}`],
 <li>What part of my day do I look forward to?</li>
 <li>What would I do with a free Saturday and no obligations?</li>
 </ol>`],
-      ["People and fears", `<ol start="7">
+      ["Which people and fears shape you?", `<ol start="7">
 <li>Who do I feel most like myself around?</li>
 <li>Whose opinion do I worry about most, and why?</li>
 <li>What do I need from friends that I rarely ask for?</li>
@@ -684,7 +684,7 @@ ${CRISIS}`],
 <li>What is the worst realistic outcome, and could I handle it?</li>
 <li>What did I believe about myself as a child that I still carry?</li>
 </ol>`],
-      ["The future, and more", `<ol start="13">
+      ["What do you want from the future?", `<ol start="13">
 <li>What would a good ordinary day look like a year from now?</li>
 <li>What do I want more of, and less of?</li>
 <li>What small change would make the biggest difference?</li>
@@ -693,7 +693,7 @@ ${CRISIS}`],
 <li>What did I get right this month?</li>
 </ol>
 <p>Use the same six questions again in a month; changed answers are often the most useful part.</p>`],
-      app("Journaling in Peace Be Still", "Peace Be Still's Mindset door keeps your journal on your phone, never on our servers, and pairs it with a daily line and nightly sessions.", ["journal", "words"]),
+      app("How does journaling work in Peace Be Still?", "Peace Be Still's Mindset door keeps your journal on your phone, never on our servers, and pairs it with a daily line and nightly sessions.", ["journal", "words"]),
     ],
     faq: [
       ["How long should I journal for self-discovery?", "Ten minutes a day is enough. Write without editing; you are not writing for anyone else."],
@@ -711,21 +711,21 @@ ${CRISIS}`],
     quick: "Set a ten-minute timer. Write the worry in full, then answer: what is in my control, what is not, and what is one thing I can do in the next 24 hours? Close the notebook when the timer ends.",
     bestFor: "people whose worries loop at night or before big days.",
     sections: [
-      ["Get it out", `<ol>
+      ["How do you get the worry out?", `<ol>
 <li>What exactly am I worried about? Write all of it.</li>
 <li>What is the story my mind is telling about this?</li>
 <li>What is the worst, best and most likely outcome?</li>
 <li>What would I tell a friend who wrote this?</li>
 </ol>`],
-      ["Sort it", `<ol start="5">
+      ["How do you sort it?", `<ol start="5">
 <li>Which parts can I control, and which can't I?</li>
 <li>What is one thing I can do in the next 24 hours?</li>
 <li>Who could help with this?</li>
 <li>What can wait until tomorrow?</li>
 </ol>
 ${CRISIS}`],
-      ["Close the loop", `<p>End every entry the same way, with one line such as “I have written it down. I can put it away until morning.” A fixed ending tells your mind the session is over. Writing earlier in the evening, not in bed, keeps the bed for sleep.</p>`],
-      app("Writing it down in Peace Be Still", "Peace Be Still's Mindset door has a journal that stays on your phone, a Calm topic for its daily lines, and a chat that shows the 988 Lifeline straight away if you mention self-harm.", ["journal", "chat"]),
+      ["How do you close the loop?", `<p>End every entry the same way, with one line such as “I have written it down. I can put it away until morning.” A fixed ending tells your mind the session is over. Writing earlier in the evening, not in bed, keeps the bed for sleep.</p>`],
+      app("Where can you write it down in Peace Be Still?", "Peace Be Still's Mindset door has a journal that stays on your phone, a Calm topic for its daily lines, and a chat that shows the 988 Lifeline straight away if you mention self-harm.", ["journal", "chat"]),
     ],
     faq: [
       ["Is journaling good for anxiety?", "Many people find that writing a worry down makes it feel smaller and easier to sort. It is a helpful habit, not medical care."],
@@ -744,16 +744,16 @@ ${CRISIS}`],
     quick: "Read the privacy policy for three things: where entries are stored, whether any text is sent to an AI service and whether that service may keep or learn from it, and how to delete everything. If the answer is unclear, assume it is not private.",
     bestFor: "anyone choosing a journal or AI journal app for personal writing.",
     sections: [
-      ["Five checks", `<ol>
+      ["Which five checks should you make?", `<ol>
 <li><strong>Storage:</strong> on your phone only, synced to your own cloud, or on the company's servers?</li>
 <li><strong>AI features:</strong> which text goes to an AI service, and may that service keep it or use it to improve its models?</li>
 <li><strong>Training:</strong> does the policy say plainly that your writing is never used to train AI?</li>
 <li><strong>Lock:</strong> can you lock entries behind your phone's passcode or Face ID?</li>
 <li><strong>Delete and export:</strong> can you get your words out, and delete them for good?</li>
 </ol>`],
-      ["Where to look", `<p>The App Store's privacy label is a summary written by the developer. The privacy policy is the binding text: search it for “store”, “server”, “train”, “third party” and “delete”.</p>`],
-      ["A simple rule", `<p>If you would not want it read aloud, keep it in a journal that stays on your phone, and keep it out of any free AI chat.</p>`],
-      app("Privacy in Peace Be Still", "Peace Be Still keeps the journal on your phone: its privacy policy says journal entries stay there and are never received. The chat is the part that leaves your phone, and the app says so before your first one.", ["journal", "chat"]),
+      ["Where should you look?", `<p>The App Store's privacy label is a summary written by the developer. The privacy policy is the binding text: search it for “store”, “server”, “train”, “third party” and “delete”.</p>`],
+      ["What is a simple rule to follow?", `<p>If you would not want it read aloud, keep it in a journal that stays on your phone, and keep it out of any free AI chat.</p>`],
+      app("How does Peace Be Still handle your journal's privacy?", "Peace Be Still keeps the journal on your phone: its privacy policy says journal entries stay there and are never received. The chat is the part that leaves your phone, and the app says so before your first one.", ["journal", "chat"]),
     ],
     faq: [
       ["Are AI journal apps private?", "Only as private as the AI service they send your words to. Check whether that service may keep your text or use it for training."],
@@ -771,19 +771,19 @@ ${CRISIS}`],
     quick: `Check the chat's data or privacy settings for a training switch, read the privacy policy for “train” and “retain”, and use a no-history or temporary mode for anything sensitive. In ChatGPT, OpenAI says personal plans share data by default; turn off “Improve the model for everyone” in Settings › Data controls (read ${READ}).`,
     bestFor: "anyone who talks to an AI chat about personal things.",
     sections: [
-      ["Three questions to ask of any AI chat", `<ol>
+      ["What should you ask of any AI chat?", `<ol>
 <li><strong>Training:</strong> may my chats be used to improve the model, and is that on by default?</li>
 <li><strong>Keeping:</strong> how long are chats kept, and can people at the company read them?</li>
 <li><strong>Control:</strong> is there a setting or a mode that turns this off?</li>
 </ol>`],
-      ["ChatGPT's own settings", `<p>From OpenAI's Data Controls FAQ (read ${READ}):</p>
+      ["What do ChatGPT's own settings do?", `<p>From OpenAI's Data Controls FAQ (read ${READ}):</p>
 <ul>
 <li>On ChatGPT Free, Plus and Pro, data sharing to improve the model is on by default; Business, Enterprise and Edu workspaces are excluded by default.</li>
 <li>To turn it off on the web: account menu › Settings › Data controls › switch off “Improve the model for everyone”. On iPhone and Android: profile icon › Settings › Data controls, same switch.</li>
 <li>Temporary Chats do not appear in your history, do not create memories and are not used to improve models; OpenAI says they may be kept for up to 30 days for safety.</li>
 </ul>`],
-      ["A practical rule", `<p>Leave out names, addresses and anything you would not want a stranger to read in a free AI chat, unless its policy says plainly that chats are not kept and not used for training.</p>`],
-      app("How Peace Be Still handles it", `Peace Be Still's Mindset chat says where your words go before you type anything, and a paid plan gives up to ${F.paid} messages a day that the AI service does not use to improve its AI.`, ["chat", "journal"]),
+      ["What is a practical rule?", `<p>Leave out names, addresses and anything you would not want a stranger to read in a free AI chat, unless its policy says plainly that chats are not kept and not used for training.</p>`],
+      app("How does Peace Be Still handle it?", `Peace Be Still's Mindset chat says where your words go before you type anything, and a paid plan gives up to ${F.paid} messages a day that the AI service does not use to improve its AI.`, ["chat", "journal"]),
     ],
     faq: [
       ["Does ChatGPT use my chats for training?", `On personal plans, by default, yes, according to OpenAI's Data Controls FAQ (read ${READ}). You can switch it off in Settings › Data controls.`],
@@ -802,20 +802,20 @@ ${CRISIS}`],
     quick: "Before you download, look at the in-app purchases list and the store description for “free version”, and check whether anything renews into a charge. A good free tier gives you a daily line and reminders with no countdown.",
     bestFor: "people who want daily affirmations without a subscription.",
     sections: [
-      ["What to check", `<ol>
+      ["What should you check?", `<ol>
 <li><strong>A free version, or just a trial?</strong> A trial runs out; a free version does not.</li>
 <li><strong>What is in the free part:</strong> a daily line? Reminders? Your own affirmations?</li>
 <li><strong>Ads:</strong> are there ads in the free version?</li>
 <li><strong>Reminders you control:</strong> how many, and can you turn them off?</li>
 <li><strong>Privacy:</strong> if you write your own lines, where are they stored?</li>
 </ol>`],
-      ["Or skip apps entirely", `<p>You do not need an app at all: one line on a sticky note, said out loud each morning, is a complete practice. An app helps with variety, reminders and night sessions.</p>`],
-      ["Signs of a fair free tier", `<ul>
+      ["Can you skip apps entirely?", `<p>You do not need an app at all: one line on a sticky note, said out loud each morning, is a complete practice. An app helps with variety, reminders and night sessions.</p>`],
+      ["What are the signs of a fair free tier?", `<ul>
 <li>It is useful every day without paying.</li>
 <li>Prices are shown in dollars before you tap.</li>
 <li>No pop-ups pushing you to decide now.</li>
 </ul>`],
-      app("What is free in Peace Be Still", "Peace Be Still's Mindset door has a free version that stays free, with no ads.", ["words", "nights", "chat"]),
+      app("What is free in Peace Be Still?", "Peace Be Still's Mindset door has a free version that stays free, with no ads.", ["words", "nights", "chat"]),
     ],
     faq: [
       ["Is there a completely free affirmation app?", "Some apps are fully free, often with ads. Others have a free version with limits. Check the in-app purchases list on the store page."],
@@ -833,20 +833,20 @@ ${CRISIS}`],
     quick: "Look for short daily lines you can say out loud, night sessions that end in quiet, a journal that stays on your phone, honest wording (no promised results), clear prices with no trial trap, and a privacy policy that says what happens to anything you type.",
     bestFor: "people looking for one app for daily affirmations and calm nights.",
     sections: [
-      ["What a good mindset app does", `<ul>
+      ["What does a good mindset app do?", `<ul>
 <li>Gives you something small to do every day.</li>
 <li>Helps at night with a dark screen and a sleep timer.</li>
 <li>Says plainly where your writing goes.</li>
 <li>Labels AI answers as AI, and does not pretend to be a therapist.</li>
 <li>Shows help lines straight away if you mention self-harm.</li>
 </ul>`],
-      ["What it shouldn't do", `<ul>
+      ["What shouldn't it do?", `<ul>
 <li>Promise money, love or health.</li>
 <li>Guilt you with streaks or a flood of notifications.</li>
 <li>Hide the price or the cancel steps.</li>
 </ul>`],
       ["Mindset app or therapy?", `<p>An app can support a daily habit. It is not a substitute for a counselor when you are struggling, and a good one will say so.</p>`],
-      app("The Mindset door in Peace Be Still", "Peace Be Still opens with “What do you need tonight?” and one of the two doors is Mindset.", ["words", "nights", "chat", "journal"]),
+      app("What is behind the Mindset door in Peace Be Still?", "Peace Be Still opens with “What do you need tonight?” and one of the two doors is Mindset.", ["words", "nights", "chat", "journal"]),
     ],
     faq: [
       ["What does a mindset app do?", "It helps you practise calmer, kinder thinking every day, usually with affirmations, visualization, journaling and reminders."],
@@ -865,15 +865,15 @@ ${CRISIS}`],
     bestFor: "anyone who wants to stop the next Calm charge.",
     sections: [
       ["First, where did you pay?", `<p>Look at the receipt email or card statement. “Apple” or “APPLE.COM/BILL” means Apple; “Google” means Google Play; “Calm” means the website. Calm's help page says Calm cannot access or cancel subscriptions made through Apple, so an Apple subscription has to be cancelled with Apple.</p>`],
-      ["Calm's steps for each", `<p>From Calm's help page, “How to cancel your subscription” (edited 28 Oct 2026, read ${READ}):</p>
+      ["How do you cancel Calm, step by step?", `<p>From Calm's help page, “How to cancel your subscription” (edited 28 Oct 2026, read ${READ}):</p>
 <ul>
 <li><strong>Calm.com:</strong> log in at calm.com/login in a web browser, click your profile icon (top right), choose Settings › Manage Subscription, click Cancel Subscription and follow the prompts.</li>
 <li><strong>Apple:</strong> open Settings on your iPhone or iPad, tap your name › Subscriptions, choose Calm › Cancel Subscription. You can also open Calm and tap Manage Subscription to reach the same Apple page.</li>
 <li><strong>Google Play:</strong> open the Google Play app, tap your profile icon › Payments &amp; subscriptions › Subscriptions, choose Calm › Cancel Subscription.</li>
 </ul>
 <p>Calm says that after you cancel, the subscription does not renew and you keep Premium access until the end of the current billing period.</p>`],
-      ["How to check it worked", `<p>On iPhone, a cancelled subscription shows an expiry date instead of a Cancel button. On Google Play, it shows as cancelled in Subscriptions. Keep the confirmation email if you get one.</p>`],
-      app("Where Peace Be Still fits", "Peace Be Still is an app {{stores.short}} with no trial and a free version that stays free; its Mindset door has daily lines and whispered nights.", ["nights", "words"]),
+      ["How do you check it worked?", `<p>On iPhone, a cancelled subscription shows an expiry date instead of a Cancel button. On Google Play, it shows as cancelled in Subscriptions. Keep the confirmation email if you get one.</p>`],
+      app("Where does Peace Be Still fit?", "Peace Be Still is an app {{stores.short}} with no trial and a free version that stays free; its Mindset door has daily lines and whispered nights.", ["nights", "words"]),
     ],
     faq: [
       ["Does deleting Calm cancel my subscription?", "No. Cancel where you paid: Calm.com, Apple or Google Play."],
@@ -892,15 +892,15 @@ ${CRISIS}`],
     quick: "Website: log in at headspace.com in a browser, go to headspace.com/subscription/manage, tap Cancel Membership. iPhone: Settings › your name › Subscriptions › Headspace › Cancel Subscription. Android: Google Play › Menu › Subscriptions › Headspace › Cancel subscription.",
     bestFor: "anyone who wants to stop the next Headspace charge.",
     sections: [
-      ["Headspace's steps", `<p>From Headspace's help page, “How do I cancel my subscription?” (edited 1 Dec 2025, read ${READ}):</p>
+      ["How do you cancel Headspace, step by step?", `<p>From Headspace's help page, “How do I cancel my subscription?” (edited 1 Dec 2025, read ${READ}):</p>
 <ul>
 <li><strong>Bought on the Headspace website:</strong> log in from a desktop or mobile browser (not the mobile app) at headspace.com, visit headspace.com/subscription/manage and tap Cancel Membership. If the button is not there, Headspace asks you to email its support team (the address is on the help page).</li>
 <li><strong>Bought through Apple:</strong> open Settings, tap your name › Subscriptions, select Headspace, tap Cancel Subscription. It stops auto-renewing at the end of the current billing cycle.</li>
 <li><strong>Bought through Google Play:</strong> open the Google Play Store, tap Menu › Subscriptions, tap the subscription, tap Cancel subscription and follow the instructions.</li>
 </ul>`],
-      ["Refunds", `<p>Headspace's page says website subscriptions are non-refundable, though it will review special circumstances if you contact support, and that Apple and Google Play purchases are subject to those stores' own refund policies. For an Apple refund, use Apple's “Report a Problem” page; for Google Play, use Google's refund request.</p>`],
-      ["Family plans", `<p>Headspace's help centre says only the Family Plan's primary account holder can cancel it.</p>`],
-      app("Where Peace Be Still fits", "Peace Be Still is an app {{stores.short}} with no trial and a free version that stays free; its Mindset door has daily lines and whispered nights.", ["nights", "words"]),
+      ["Can you get a refund?", `<p>Headspace's page says website subscriptions are non-refundable, though it will review special circumstances if you contact support, and that Apple and Google Play purchases are subject to those stores' own refund policies. For an Apple refund, use Apple's “Report a Problem” page; for Google Play, use Google's refund request.</p>`],
+      ["What about family plans?", `<p>Headspace's help centre says only the Family Plan's primary account holder can cancel it.</p>`],
+      app("Where does Peace Be Still fit?", "Peace Be Still is an app {{stores.short}} with no trial and a free version that stays free; its Mindset door has daily lines and whispered nights.", ["nights", "words"]),
     ],
     faq: [
       ["Can I cancel Headspace in the app?", "For a website subscription, Headspace says to use a browser, not the app. For Apple or Google Play, cancel in that store."],
@@ -919,8 +919,8 @@ ${CRISIS}`],
     quick: "iPhone: Settings › your name › Subscriptions › I am › Cancel Subscription. Android: Google Play › profile icon › Payments &amp; subscriptions › Subscriptions › I am › Cancel subscription.",
     bestFor: "anyone who wants to stop the next charge from the I am affirmations app.",
     sections: [
-      ["What the listing says", `<p>Its US App Store listing (checked ${READ}) names the seller as Monkey Taps and offers I am Premium as a monthly or yearly auto-renewable subscription, or a lifetime purchase. We found no cancel page on the developer's website, so the store steps below are the official route.</p>`],
-      ["Cancel on iPhone or iPad", `<p>Apple's steps (Apple Support, “Cancel a subscription from Apple”):</p>
+      ["What does the listing say?", `<p>Its US App Store listing (checked ${READ}) names the seller as Monkey Taps and offers I am Premium as a monthly or yearly auto-renewable subscription, or a lifetime purchase. We found no cancel page on the developer's website, so the store steps below are the official route.</p>`],
+      ["How do you cancel on iPhone or iPad?", `<p>Apple's steps (Apple Support, “Cancel a subscription from Apple”):</p>
 <ol>
 <li>Open Settings and tap your name.</li>
 <li>Tap Subscriptions.</li>
@@ -928,8 +928,8 @@ ${CRISIS}`],
 <li>Tap Cancel Subscription. You might need to scroll down.</li>
 <li>If there is no Cancel button, or an expiry date shows in red, it is already cancelled.</li>
 </ol>`],
-      ["Cancel on Android", `<p>Google's steps (Google Play Help): open the Play Store, tap your profile icon › Payments &amp; subscriptions › Subscriptions, choose the subscription and tap Cancel subscription, then follow the instructions. If you do not see it, check you are signed in to the Google account you paid with.</p>`],
-      app("If you'd like a calmer daily line", "Peace Be Still's Mindset door gives you one line to say out loud each morning, with no trial and a free version that stays free.", ["words", "nights"]),
+      ["How do you cancel on Android?", `<p>Google's steps (Google Play Help): open the Play Store, tap your profile icon › Payments &amp; subscriptions › Subscriptions, choose the subscription and tap Cancel subscription, then follow the instructions. If you do not see it, check you are signed in to the Google account you paid with.</p>`],
+      app("Would you like a calmer daily line?", "Peace Be Still's Mindset door gives you one line to say out loud each morning, with no trial and a free version that stays free.", ["words", "nights"]),
     ],
     faq: [
       ["Does deleting the I am app cancel my subscription?", "No. Cancel it in your Apple or Google Play subscriptions."],
@@ -952,16 +952,16 @@ const ES = [
     quick: "Cambia “soy perfecta” por algo cierto y un poco esperanzador: “Estoy aprendiendo, y hoy lo hago un poco mejor”. Dila en voz alta una vez al día. Si te incomoda, hazla más pequeña.",
     bestFor: "quien ya probó las afirmaciones, se sintió raro y quiere frases que suenen a una persona real.",
     sections: [
-      ["Por qué algunas suenan falsas", `<p>La mente discute con una frase que no parece verdad. “Amo todo de mi vida” en una semana difícil invita a una lista de excepciones. “Puedo con el día de hoy, una tarea a la vez” no le deja nada que discutir. Pequeña, concreta y en presente funciona mejor que grande y general.</p>`],
-      ["Ejemplos por tema", `<ul>
+      ["¿Por qué algunas suenan falsas?", `<p>La mente discute con una frase que no parece verdad. “Amo todo de mi vida” en una semana difícil invita a una lista de excepciones. “Puedo con el día de hoy, una tarea a la vez” no le deja nada que discutir. Pequeña, concreta y en presente funciona mejor que grande y general.</p>`],
+      ["¿Qué ejemplos hay por tema?", `<ul>
 <li><strong>Calma:</strong> <q>${I18N.es["mindset.calm.1"]}</q> · <q>${I18N.es["mindset.calm.4"]}</q></li>
 <li><strong>Confianza:</strong> <q>${I18N.es["mindset.confidence.2"]}</q> · <q>${I18N.es["mindset.confidence.4"]}</q></li>
 <li><strong>Trabajo y dinero:</strong> <q>${I18N.es["mindset.work.3"]}</q> · <q>${I18N.es["mindset.work.5"]}</q></li>
 <li><strong>La gente que quieres:</strong> <q>${I18N.es["mindset.people.2"]}</q> · <q>${I18N.es["mindset.people.4"]}</q></li>
 <li><strong>Empezar de nuevo:</strong> <q>${I18N.es["mindset.begin.1"]}</q> · <q>${I18N.es["mindset.begin.3"]}</q></li>
 </ul>`],
-      ["Cómo hacer una tuya", `<p>Toma cualquier frase de arriba y cambia una palabra para que encaje con tu vida: el nombre de la tarea, el cuarto, la persona. Luego dila con tu voz de siempre. Si suena a ti, quédatela.</p>`],
-      app("Afirmaciones en Peace Be Still", "La puerta de Mentalidad de Peace Be Still está escrita en este estilo sencillo: una frase al día, por tema, para decir en voz alta.", ["words", "chat"], "es"),
+      ["¿Cómo hacer una tuya?", `<p>Toma cualquier frase de arriba y cambia una palabra para que encaje con tu vida: el nombre de la tarea, el cuarto, la persona. Luego dila con tu voz de siempre. Si suena a ti, quédatela.</p>`],
+      app("¿Dónde están las afirmaciones en Peace Be Still?", "La puerta de Mentalidad de Peace Be Still está escrita en este estilo sencillo: una frase al día, por tema, para decir en voz alta.", ["words", "chat"], "es"),
     ],
     faq: [
       ["¿Cuántas veces al día debo decir una afirmación?", "Una frase, dos o tres veces, en voz alta si puedes. Es mejor cada día a la misma hora que muchas veces un solo día."],
@@ -979,13 +979,13 @@ const ES = [
     quick: "Elige una frase que hoy podrías decir con honestidad, que tenga menos de quince palabras, dila en voz alta en el mismo momento cada día durante una semana, y luego quédatela o cámbiala.",
     bestFor: "quien quiere un hábito diario de hablarse con más calma y cariño, sin una rutina larga.",
     sections: [
-      ["Qué hace que funcione", `<ul>
+      ["¿Qué hace que funcione?", `<ul>
 <li><strong>Es creíble.</strong> Si te da vergüenza decirla, hazla más pequeña.</li>
 <li><strong>Habla de una acción,</strong> no de un resultado: “Hoy hablo una vez de algo que me importa”.</li>
 <li><strong>Es corta</strong> para recordarla sin mirar el teléfono.</li>
 <li><strong>Tiene un momento fijo:</strong> la cafetera, la puerta del carro, el primer correo.</li>
 </ul>`],
-      ["Ejemplos para empezar", `<ul>
+      ["¿Con qué ejemplos puedes empezar?", `<ul>
 <li><q>${I18N.es["mindset.calm.2"]}</q></li>
 <li><q>${I18N.es["mindset.confidence.5"]}</q></li>
 <li><q>${I18N.es["mindset.work.1"]}</q></li>
@@ -993,7 +993,7 @@ const ES = [
 <li><q>${I18N.es["mindset.begin.4"]}</q></li>
 </ul>`],
       ["¿Y si se me olvida?", `<p>Átala a un objeto, no a una hora. Una nota en el espejo funciona mejor que una alarma. Si un día no la dices en la mañana, dila en el camino; no hay racha que perder.</p>`],
-      app("Afirmaciones diarias en Peace Be Still", "La puerta de Mentalidad de Peace Be Still te da una frase cada mañana y la misma frase de noche, para que el hábito tenga dos momentos fijos.", ["words", "journal"], "es"),
+      app("¿Cómo son las afirmaciones diarias en Peace Be Still?", "La puerta de Mentalidad de Peace Be Still te da una frase cada mañana y la misma frase de noche, para que el hábito tenga dos momentos fijos.", ["words", "journal"], "es"),
     ],
     faq: [
       ["¿Cuántas afirmaciones al día?", "Una basta. Más frases se mezclan y se olvidan."],
@@ -1011,20 +1011,20 @@ const ES = [
     quick: "Escribe “yo soy” más una cualidad que puedas mostrar hoy, y añade una acción pequeña: “Soy firme, así que contesto ese correo con calma”. Dila en voz alta una vez en la mañana.",
     bestFor: "a quien le gusta la forma “yo soy” y quiere frases honestas, no presumidas.",
     sections: [
-      ["Cómo escribirla", `<ol>
+      ["¿Cómo escribirla?", `<ol>
 <li>Elige una cualidad que necesitas hoy: firme, paciente, preparada, amable, descansado.</li>
 <li>Ponla en presente: “Soy firme”.</li>
 <li>Añade “así que” y una acción: “Soy firme, así que respiro antes de contestar”.</li>
 <li>Léela en voz alta. Si suena a eslogan, hazla más sencilla.</li>
 </ol>`],
-      ["Ejemplos", `<ul>
+      ["¿Qué ejemplos hay?", `<ul>
 <li>“Estoy en calma para los próximos diez minutos.”</li>
 <li>“Soy alguien que cumple las promesas pequeñas que se hace.”</li>
 <li>“Tengo permiso de descansar antes de terminarlo todo.”</li>
 <li>“Estoy aprendiendo a decir que no con cariño.”</li>
 </ul>`],
-      ["Cuando “yo soy” se siente demasiado", `<p>Prueba “estoy aprendiendo a…”. Sigue en presente y es mucho más fácil de creer en un día difícil.</p>`],
-      app("Frases “yo soy” en Peace Be Still", "Las declaraciones de Mentalidad de Peace Be Still usan esta misma voz en presente, y su diario guarda tus propias frases en tu teléfono.", ["words", "journal"], "es"),
+      ["¿Y si “yo soy” se siente demasiado?", `<p>Prueba “estoy aprendiendo a…”. Sigue en presente y es mucho más fácil de creer en un día difícil.</p>`],
+      app("¿Dónde están las frases “yo soy” en Peace Be Still?", "Las declaraciones de Mentalidad de Peace Be Still usan esta misma voz en presente, y su diario guarda tus propias frases en tu teléfono.", ["words", "journal"], "es"),
     ],
     faq: [
       ["¿Por qué en presente?", "Porque describe quién eres ahora, y eso se puede poner en práctica hoy."],
@@ -1042,22 +1042,22 @@ const ES = [
     quick: "Que sea en primera persona, en presente, de menos de quince palabras, creíble hoy y ligada a una acción. Dila en voz alta en un momento fijo del día.",
     bestFor: "quien busca frases con fuerza que no suenen a promesa vacía.",
     sections: [
-      ["Cinco reglas", `<ol>
+      ["¿Cuáles son las cinco reglas?", `<ol>
 <li>Primera persona: “yo”.</li>
 <li>Presente, no futuro.</li>
 <li>Creíble hoy.</li>
 <li>Ligada a una acción concreta.</li>
 <li>Corta, para recordarla.</li>
 </ol>`],
-      ["Ejemplos con fuerza", `<ul>
+      ["¿Qué ejemplos tienen fuerza?", `<ul>
 <li><q>${I18N.es["mindset.work.5"]}</q></li>
 <li><q>${I18N.es["mindset.confidence.1"]}</q></li>
 <li><q>${I18N.es["mindset.work.2"]}</q></li>
 <li><q>${I18N.es["mindset.home.1"]}</q></li>
 <li><q>${I18N.es["mindset.begin.2"]}</q></li>
 </ul>`],
-      ["Lo que no conviene", `<p>Frases en futuro (“algún día seré…”), frases en negativo (“no tengo miedo”) y listas largas que nadie recuerda. Una frase que usas vale más que diez que olvidas.</p>`],
-      app("Frases con fuerza en Peace Be Still", "La puerta de Mentalidad de Peace Be Still trae una frase al día, con temas como la confianza y el trabajo en el plan de pago.", ["words", "nights"], "es"),
+      ["¿Qué no conviene?", `<p>Frases en futuro (“algún día seré…”), frases en negativo (“no tengo miedo”) y listas largas que nadie recuerda. Una frase que usas vale más que diez que olvidas.</p>`],
+      app("¿Dónde están las frases con fuerza en Peace Be Still?", "La puerta de Mentalidad de Peace Be Still trae una frase al día, con temas como la confianza y el trabajo en el plan de pago.", ["words", "nights"], "es"),
     ],
     faq: [
       ["¿Qué hace poderosa a una afirmación?", "Que la puedas creer y poner en práctica. La fuerza viene de la acción que te empuja a hacer."],
@@ -1075,20 +1075,20 @@ const ES = [
     quick: "Cada noche, termina en voz alta esta frase con algo concreto de hoy: “Hoy doy gracias por…”. Pequeño y concreto es mejor que grande y vago.",
     bestFor: "quien quiere un hábito sencillo de gratitud que no se sienta forzado.",
     sections: [
-      ["Frases para cualquier día", `<ul>
+      ["¿Qué frases sirven para cualquier día?", `<ul>
 <li>“Hoy doy gracias por una cosa que salió bien: …”</li>
 <li><q>${I18N.es["mindset.home.6"]}</q></li>
 <li>“Doy gracias por mi cuerpo, que me cargó todo el día.”</li>
 <li>“Doy gracias por una persona que me hizo el día más fácil.”</li>
 <li>“Aun en un día difícil, encuentro una cosa buena y pequeña.”</li>
 </ul>`],
-      ["Para días difíciles", `<ul>
+      ["¿Qué frases ayudan en días difíciles?", `<ul>
 <li>“Doy gracias por haber llegado hasta la noche.”</li>
 <li>“Doy gracias por quien me escribió para saber cómo estaba.”</li>
 <li>“Doy gracias por una cosa que no salió mal.”</li>
 </ul>`],
-      ["Cómo usarlas", `<p>Elige un momento fijo, mejor en la noche, y di o escribe una sola frase con un detalle de hoy. Un nombre, un lugar o un minuto concreto hacen que la gratitud se sienta de verdad.</p>`],
-      app("La gratitud en Peace Be Still", "La puerta de Mentalidad de Peace Be Still tiene un diario que se queda en tu teléfono y una sesión nocturna sobre la gratitud, “Gracias desde ahora”.", ["journal", "nights"], "es"),
+      ["¿Cómo usarlas?", `<p>Elige un momento fijo, mejor en la noche, y di o escribe una sola frase con un detalle de hoy. Un nombre, un lugar o un minuto concreto hacen que la gratitud se sienta de verdad.</p>`],
+      app("¿Dónde está la gratitud en Peace Be Still?", "La puerta de Mentalidad de Peace Be Still tiene un diario que se queda en tu teléfono y una sesión nocturna sobre la gratitud, “Gracias desde ahora”.", ["journal", "nights"], "es"),
     ],
     faq: [
       ["¿Cuántas frases de gratitud por día?", "Una concreta basta. Tres es un hábito común si te gustan las listas."],
@@ -1106,7 +1106,7 @@ const ES = [
     quick: "Cada noche, cinco minutos: responde una pregunta con dos o tres frases y un detalle concreto. Tres veces por semana que sí cumples vale más que todos los días que abandonas.",
     bestFor: "quien empieza un diario de gratitud o quiere retomarlo.",
     sections: [
-      ["Preguntas para cualquier día", `<ol>
+      ["¿Qué preguntas sirven para cualquier día?", `<ol>
 <li>¿Cuáles fueron los mejores diez minutos de hoy?</li>
 <li>¿Quién me hizo el día un poco más fácil, y cómo?</li>
 <li>¿Qué comí o bebí hoy que disfruté?</li>
@@ -1115,19 +1115,19 @@ const ES = [
 <li>¿A quién le quiero dar las gracias, y por qué?</li>
 <li>¿Qué aprendí hoy?</li>
 </ol>`],
-      ["Para semanas difíciles", `<ol start="8">
+      ["¿Qué preguntas ayudan en semanas difíciles?", `<ol start="8">
 <li>¿Qué me ayudó a llegar al final del día?</li>
 <li>¿Quién preguntó por mí?</li>
 <li>¿Qué cosa no salió mal?</li>
 <li>¿De qué me siento orgullosa de haber manejado?</li>
 <li>¿Qué puedo soltar esta noche?</li>
 </ol>`],
-      ["Para mirar lejos", `<ol start="13">
+      ["¿Qué preguntas ayudan a mirar lejos?", `<ol start="13">
 <li>¿Qué deseaba antes que hoy ya tengo?</li>
 <li>¿Qué lugar me da calma?</li>
 <li>¿Qué quiero recordar de esta temporada?</li>
 </ol>`],
-      app("Un diario de gratitud en Peace Be Still", "La puerta de Mentalidad de Peace Be Still tiene un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes.", ["journal", "nights"], "es"),
+      app("¿Se puede llevar un diario de gratitud en Peace Be Still?", "La puerta de Mentalidad de Peace Be Still tiene un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes.", ["journal", "nights"], "es"),
     ],
     faq: [
       ["¿Cuántas cosas escribo?", "De una a tres, con una frase sobre por qué te importó cada una."],
@@ -1145,7 +1145,7 @@ const ES = [
     quick: "Acuéstate, suelta el cuerpo desde los pies hacia arriba, e imagina una sola escena con todos los sentidos: lo que ves, oyes, sientes en la piel y hueles. Recórrela despacio y quédate ahí mientras te duermes.",
     bestFor: "quien no logra apagar los pensamientos en la noche y disfruta imaginar.",
     sections: [
-      ["Un guion corto para hoy", `<ol>
+      ["¿Qué guion corto puedes probar hoy?", `<ol>
 <li>Acuéstate boca arriba. Suelta el aire despacio tres veces.</li>
 <li>Deja que cada parte se ponga pesada: pies, piernas, cadera, barriga, pecho, hombros, brazos, cara.</li>
 <li>Imagina un camino tranquilo al atardecer. Fíjate en el color del cielo.</li>
@@ -1153,15 +1153,15 @@ const ES = [
 <li>Siente el aire en las manos, a la temperatura justa.</li>
 <li>Busca dónde sentarte. Quédate ahí. No hay nada después.</li>
 </ol>`],
-      ["Qué hace buena a una meditación para dormir", `<ul>
+      ["¿Qué hace buena a una meditación para dormir?", `<ul>
 <li>Un solo lugar, no un viaje por muchos.</li>
 <li>Ritmo lento, con pausas largas.</li>
 <li>Los cinco sentidos, no solo la vista.</li>
 <li>Sin sorpresas, sin tareas, sin decisiones.</li>
 <li>Un final que es solo silencio.</li>
 </ul>`],
-      ["Si usas un audio", `<p>Busca una voz suave, poca o ninguna música, y un temporizador que baje el volumen poco a poco en lugar de cortar de golpe o pasar a otra cosa.</p>`],
-      app("Meditaciones para dormir en Peace Be Still", "Las Imagination Nights de Peace Be Still son visualizaciones susurradas para dormir, también en español: soltar el cuerpo, una enseñanza corta, una escena, y luego silencio.", ["nights", "words"], "es"),
+      ["¿Y si usas un audio?", `<p>Busca una voz suave, poca o ninguna música, y un temporizador que baje el volumen poco a poco en lugar de cortar de golpe o pasar a otra cosa.</p>`],
+      app("¿Dónde están las meditaciones para dormir en Peace Be Still?", "Las Imagination Nights de Peace Be Still son visualizaciones susurradas para dormir, también en español: soltar el cuerpo, una enseñanza corta, una escena, y luego silencio.", ["nights", "words"], "es"),
     ],
     faq: [
       ["¿Es lo mismo que la meditación?", "Es un tipo de meditación que usa una imagen en la mente en lugar de solo la respiración."],
@@ -1179,21 +1179,21 @@ const ES = [
     quick: "Elige una historia sin suspenso, pon un temporizador, acuéstate con la luz apagada y la pantalla oscura, y deja que la voz lleve tu atención. Está bien no oír el final; esa es la idea.",
     bestFor: "adultos que se duermen mejor con una voz en el cuarto.",
     sections: [
-      ["Qué hace bueno a un cuento para dormir", `<ul>
+      ["¿Qué hace bueno a un cuento para dormir?", `<ul>
 <li>Nada en juego: nadie está en peligro.</li>
 <li>Muchos detalles suaves: texturas, sonidos, luz.</li>
 <li>Un ritmo que se hace más lento.</li>
 <li>Una voz suave, casi un susurro.</li>
 <li>Ninguna sorpresa al final.</li>
 </ul>`],
-      ["Cómo usarlos", `<ol>
+      ["¿Cómo usarlos?", `<ol>
 <li>Empiézalo en la cama, no en el sillón.</li>
 <li>Apaga la pantalla o usa una oscura.</li>
 <li>Pon un temporizador para que el audio se apague suave.</li>
 <li>Si la mente se va, déjala; vuelve a la voz cuando lo notes.</li>
 </ol>`],
       ["¿Cuento o visualización?", `<p>Un cuento te pide seguir la historia. Una visualización te pide estar dentro de una sola escena. Si los cuentos te dejan con curiosidad por saber qué pasa, quizá te vaya mejor una escena que no cambia.</p>`],
-      app("Para escuchar en la noche en Peace Be Still", "Las Imagination Nights de Peace Be Still están entre un cuento y una visualización: susurradas, una escena cada una, hechas para terminar en silencio.", ["nights"], "es"),
+      app("¿Qué puedes escuchar de noche en Peace Be Still?", "Las Imagination Nights de Peace Be Still están entre un cuento y una visualización: susurradas, una escena cada una, hechas para terminar en silencio.", ["nights"], "es"),
     ],
     faq: [
       ["¿Los cuentos para dormir son solo para niños?", "No. Los de adultos están escritos para ser lentos y tranquilos, no emocionantes."],
@@ -1212,16 +1212,16 @@ const ES = [
     quick: "Escribe un deseo en una frase, imagina un momento pequeño que pasaría después de cumplirse, repásalo cada noche, da un paso real cada día y deja de buscar pruebas.",
     bestFor: "quien tiene curiosidad por manifestar y quiere probarlo con calma.",
     sections: [
-      ["Un método en cinco pasos", `<ol>
+      ["¿Cómo manifestar en cinco pasos?", `<ol>
 <li><strong>Un deseo, una frase.</strong> “Vivo en un departamento tranquilo cerca del parque.”</li>
 <li><strong>El momento de después.</strong> Una escena pequeña: girar la llave, una amiga que dice “me encanta tu casa”.</li>
 <li><strong>Repásala cada noche,</strong> despacio, en primera persona, mientras te duermes.</li>
 <li><strong>Actúa cada día.</strong> Un paso real: una búsqueda, un correo, algo ahorrado.</li>
 <li><strong>Suelta el reloj.</strong> Buscar señales cada hora convierte la esperanza en ansiedad.</li>
 </ol>`],
-      ["Qué es y qué no es", `<p>Es una forma de usar la imaginación y la atención para mantenerte clara y firme en lo que quieres. No es magia, y no reemplaza el trabajo, el dinero, la atención médica ni las decisiones de otras personas. Quien promete que un método te traerá una casa, una pareja o dinero está vendiendo algo.</p>`],
-      ["Por qué muchas personas lo hacen de noche", `<p>Los minutos de sueño antes de dormir son tranquilos y fáciles de llenar con una escena. Terminar el día con una imagen esperanzadora también es, simplemente, más tranquilo que terminarlo con las noticias.</p>`],
-      app("Manifestar con calma en Peace Be Still", "Hazlo en la app: escribe tu escena en el diario y pon una Imagination Night, una sesión susurrada que termina en silencio.", ["nights", "words", "chat"], "es"),
+      ["¿Qué es manifestar y qué no es?", `<p>Es una forma de usar la imaginación y la atención para mantenerte clara y firme en lo que quieres. No es magia, y no reemplaza el trabajo, el dinero, la atención médica ni las decisiones de otras personas. Quien promete que un método te traerá una casa, una pareja o dinero está vendiendo algo.</p>`],
+      ["¿Por qué muchas personas lo hacen de noche?", `<p>Los minutos de sueño antes de dormir son tranquilos y fáciles de llenar con una escena. Terminar el día con una imagen esperanzadora también es, simplemente, más tranquilo que terminarlo con las noticias.</p>`],
+      app("¿Cómo manifestar con calma en Peace Be Still?", "Hazlo en la app: escribe tu escena en el diario y pon una Imagination Night, una sesión susurrada que termina en silencio.", ["nights", "words", "chat"], "es"),
     ],
     faq: [
       ["¿Cuánto tarda en manifestarse algo?", "No hay un plazo honesto, y nadie puede prometer un resultado. Tómalo como una práctica que te da claridad, y sigue dando pasos reales."],
@@ -1244,21 +1244,21 @@ const HUB_EN = {
   quick: `Morning Word gives you one line to say out loud each morning. Imagination Nights are ${NIGHTS} whispered sleep sessions built around a scene. The chat talks things through calmly; a paid plan gives up to ${F.paid} messages a day that the AI service does not use to improve its AI.`,
   bestFor: "people who want affirmations, visualization and a calm place to think, in one calm app.",
   sections: [
-    ["Write it, say it, sleep on it", `<p>Mindset is one of the two doors in Peace Be Still, for calm words in the morning and imagination at night, with no religious content unless you choose to add it. One day with it looks like this:</p>
+    ["How do writing, saying and sleeping on it fit together?", `<p>Mindset is one of the two doors in Peace Be Still, for calm words in the morning and imagination at night, with no religious content unless you choose to add it. One day with it looks like this:</p>
 <ul>
 <li><strong>Morning:</strong> say one line out loud with Morning Word. The daily line is free.</li>
 <li><strong>Any time:</strong> write your scene in the journal, as if it is true now. The journal is free and stays on your phone.</li>
 <li><strong>Night:</strong> fall asleep to an Imagination Night, a scene read softly on a dark screen. With a paid plan, adults can also write their own night.</li>
 </ul>
 <p>Nothing here promises a result. It is a few quiet minutes with what you want.</p>`],
-    ["Morning Word · Daily Declarations", `<p>One short line to say out loud each morning, and again at night, such as ${say("mindset.calm.1")} or ${say("mindset.confidence.2")} The daily line is free. A plan adds topics: ${TOPICS("en")}. There is at most one gentle reminder a day, and you can turn it off.</p>`],
-    ["Imagination Nights", `<p>Whispered night sessions in four parts: a slow body settle, a short teaching, one scene read softly (“The Key in Your Hand”, “Walking In Like You Belong”, “A Quiet House”), then quiet. The screen stays dark and dims, a sleep timer fades the voice out, and nothing plays next. You can also write your own scene: “Write it as if it is true now.” Your first night is free, then one a week; a plan opens one every night.</p>`],
-    ["The Mindset chat", `<p>Say what is on your mind and get a short, calm answer. Every answer is marked AI; it is not a counselor or a person. If you mention self-harm or abuse, it shows the 988 Lifeline and other help straight away.</p>
+    ["What is in Morning Word · Daily Declarations?", `<p>One short line to say out loud each morning, and again at night, such as ${say("mindset.calm.1")} or ${say("mindset.confidence.2")} The daily line is free. A plan adds topics: ${TOPICS("en")}. There is at most one gentle reminder a day, and you can turn it off.</p>`],
+    ["What are Imagination Nights?", `<p>Whispered night sessions in four parts: a slow body settle, a short teaching, one scene read softly (“The Key in Your Hand”, “Walking In Like You Belong”, “A Quiet House”), then quiet. The screen stays dark and dims, a sleep timer fades the voice out, and nothing plays next. You can also write your own scene: “Write it as if it is true now.” Your first night is free, then one a week; a plan opens one every night.</p>`],
+    ["What does the Mindset chat do?", `<p>Say what is on your mind and get a short, calm answer. Every answer is marked AI; it is not a counselor or a person. If you mention self-harm or abuse, it shows the 988 Lifeline and other help straight away.</p>
 <ul>
 <li><strong>Free chat</strong> is one chat a day, up to ${F.free} messages (ages 13 to 17: one AI answer a day). It uses a free AI service that may keep what you type, so the app asks before your first free chat.</li>
 <li><strong>With a paid plan</strong>, up to ${F.paid} messages a day that the AI service does not use to improve its AI. After that, chat keeps going on free AI services that may use what you type.</li>
 </ul>`],
-    ["What is free, and what a plan adds", `<ul>
+    ["What is free, and what does a plan add?", `<ul>
 <li><strong>Free, for good:</strong> the daily declaration, your first Imagination Night then one a week, one chat a day, and a journal that stays on your phone. No ads.</li>
 <li><strong>A plan (${F.monthly} a month or ${F.yearly} a year):</strong> chat that remembers what you share, a session every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
 </ul>`],
@@ -1283,21 +1283,21 @@ const HUB_ES = {
   quick: `Morning Word te da una frase para decir en voz alta cada mañana. Imagination Nights son ${NIGHTS} sesiones susurradas para dormir alrededor de una escena. El chat conversa contigo con calma; con un plan de pago tienes hasta ${F.paid} mensajes al día que el servicio de IA no usa para mejorar su IA.`,
   bestFor: "quien quiere afirmaciones, visualización y un lugar tranquilo para pensar, en una sola app tranquila.",
   sections: [
-    ["Escríbelo, dilo y duérmete con él", `<p>Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo. Un día con ella es así:</p>
+    ["¿Cómo se juntan escribirlo, decirlo y dormirte con él?", `<p>Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo. Un día con ella es así:</p>
 <ul>
 <li><strong>Mañana:</strong> di una frase en voz alta con Morning Word. La frase del día es gratis.</li>
 <li><strong>Cuando quieras:</strong> escribe tu escena en el diario, como si ya fuera cierta. El diario es gratis y se queda en tu teléfono.</li>
 <li><strong>Noche:</strong> duérmete con una Imagination Night, una escena leída en voz baja con la pantalla oscura. Con un plan de pago, las personas adultas además pueden escribir su propia noche.</li>
 </ul>
 <p>Nada de esto promete un resultado. Son unos minutos tranquilos con lo que quieres.</p>`],
-    ["Morning Word · Daily Declarations", `<p>Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como ${say("mindset.calm.1", "es")} o ${say("mindset.confidence.2", "es")} La frase diaria es gratis. Un plan suma temas: ${TOPICS("es")}. Hay como mucho un recordatorio suave al día, y se puede apagar.</p>`],
-    ["Imagination Nights", `<p>Sesiones nocturnas susurradas en cuatro partes: soltar el cuerpo, una enseñanza corta, una escena leída en voz baja (“Alguien que se alegra de verte”, “La mañana de después”, “En paz contigo”) y luego silencio. La pantalla se queda oscura, un temporizador baja la voz poco a poco y no sigue nada después. También puedes escribir tu propia escena. La primera noche es gratis, luego una por semana; un plan abre una cada noche.</p>`],
-    ["El chat de Mentalidad", `<p>Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada respuesta está marcada como IA; no es un consejero ni una persona. Si mencionas hacerte daño o abuso, muestra la línea 988 y otras ayudas de inmediato.</p>
+    ["What is in Morning Word · Daily Declarations?", `<p>Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como ${say("mindset.calm.1", "es")} o ${say("mindset.confidence.2", "es")} La frase diaria es gratis. Un plan suma temas: ${TOPICS("es")}. Hay como mucho un recordatorio suave al día, y se puede apagar.</p>`],
+    ["What are Imagination Nights?", `<p>Sesiones nocturnas susurradas en cuatro partes: soltar el cuerpo, una enseñanza corta, una escena leída en voz baja (“Alguien que se alegra de verte”, “La mañana de después”, “En paz contigo”) y luego silencio. La pantalla se queda oscura, un temporizador baja la voz poco a poco y no sigue nada después. También puedes escribir tu propia escena. La primera noche es gratis, luego una por semana; un plan abre una cada noche.</p>`],
+    ["¿Qué hace el chat de Mentalidad?", `<p>Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada respuesta está marcada como IA; no es un consejero ni una persona. Si mencionas hacerte daño o abuso, muestra la línea 988 y otras ayudas de inmediato.</p>
 <ul>
 <li><strong>El chat gratis</strong> es un chat al día, hasta ${F.free} mensajes (de 13 a 17 años: una respuesta de la IA al día). Usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero.</li>
 <li><strong>Con un plan de pago</strong>, hasta ${F.paid} mensajes al día que el servicio de IA no usa para mejorar su IA. Después, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes.</li>
 </ul>`],
-    ["Qué es gratis y qué suma un plan", `<ul>
+    ["¿Qué es gratis y qué suma un plan?", `<ul>
 <li><strong>Gratis, para siempre:</strong> la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario que se queda en tu teléfono. Sin anuncios.</li>
 <li><strong>Un plan (${F.monthly} al mes o ${F.yearly} al año):</strong> chat que recuerda lo que compartes, una sesión cada noche y otras hechas para ti, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.</li>
 </ul>`],

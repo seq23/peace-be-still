@@ -29,7 +29,7 @@ type Saved = Pick<BookState, 'book' | 'failed'>;
 /** null: a held language, and what is saved for her has not been read yet. Unreadable counts as saved. */
 export function wishShown(settings: Settings, { book, failed }: Saved): boolean | null {
   if (wishOffered(settings) || failed) return true;
-  return book ? !!book.wish || book.pages.length > 0 || book.seen.length > 0 : null;
+  return book ? !!book.wish || book.pages.length > 0 || book.seen.length > 0 || book.letters.length > 0 || !!book.letterDraft : null;
 }
 
 /** Her saved wish, for Own night, which can send it off the phone: never in a held language, even where the wish

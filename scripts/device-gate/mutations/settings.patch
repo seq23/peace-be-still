@@ -4,8 +4,8 @@
 diff --git a/app/app/settings.tsx b/app/app/settings.tsx
 --- a/app/app/settings.tsx
 +++ b/app/app/settings.tsx
-@@ -59,7 +59,7 @@
-       <ReminderSettings />
+@@ -61,7 +61,7 @@
+       <WidgetSettings />
        <View role="radiogroup" style={{ gap: 10, marginTop: 10 }}>
          <Label>{t('settings.language')}</Label>
 -        {LANGUAGES.map(language => radio(language, t(`language.${language}`), settings.language === language, () => save({ ...settings, language })))}

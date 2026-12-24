@@ -9,16 +9,16 @@
     "madeForYouRotationMargin": 10
   },
   "chatNeuronsPerCall": {
-    "_": "Measured by phase 3 on her account (llama-3.1-8b risk screen, llama-3.3-70b confirm, judge and answer).",
+    "_": "Measured by phase 3 on her account (llama-3.1-8b risk screen, llama-3.3-70b confirm and answer). judge: gpt-oss-120b, 1,785 tokens in and 1,031 out per read, measured 23 Dec 2026.",
     "risk": 2.7,
     "riskConfirm": 19,
-    "judge": 24,
+    "judge": 127,
     "answer": 109
   },
   "workersAiBilled": {
-    "_": "Chat's Workers AI answers (WORKERS_AI_ANSWER_CALLS_DAILY) run past the free 10,000 neurons, billed at Cloudflare's $0.011 per 1,000 neurons; her ruling 30 Nov 2026: \"yes 220 cloudflare catching everything ---worst case $9\". worker/test/madeForYou.unit.mjs fails if a full day of every capped call, for 31 days, costs more.",
+    "_": "Workers AI past the free 10,000 neurons a day is billed at Cloudflare's $0.011 per 1,000. One monthly ceiling for every capped call together, chat's answers, the danger reads, the judge and made-for-you. Her ruling 30 Nov 2026: \"yes 220 cloudflare catching everything ---worst case $9\" (said of the answers), then 24 Dec 2026, told that every capped call together comes to about $17: \"ok $17 is fine do what needs to be done; Yes\". worker/test/madeForYou.unit.mjs fails if a 31-day month with every cap full could cost more.",
     "usdPerThousandNeurons": 0.011,
-    "ceilingUsdPerMonth": 9
+    "ceilingUsdPerMonth": 17.5
   },
   "draftNeuronsWorstCase": 466,
   "_draftNeurons": "llama-3.3-70b fp8-fast at Cloudflare's published rate: 2,200 output tokens x 0.2045 + ~600 input tokens x 0.0266 neurons.",

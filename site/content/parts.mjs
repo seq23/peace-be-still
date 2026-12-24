@@ -341,7 +341,7 @@ export function updatedText(updated, lang) {
   if (lang === "ko") return `${y}년 ${m}월 ${d}일`;
   if (lang === "zh-Hans" || lang === "zh-Hant") return `${y}年${m}月${d}日`;
   const txt = `${d} ${MONTHS[m - 1]} ${y}`;
-  return lang === "es" ? txt.replace(/ (\w{3}) /, (x, mo) => ` ${mo.toLowerCase()} `) : txt;
+  return lang === "es" ? txt.replace(/ (\w{3}) /, (x, mo) => ` ${{ Jan: "ene", Apr: "abr", Aug: "ago", Dec: "dic" }[mo] ?? mo.toLowerCase()} `) : txt;
 }
 
 // updated: the page's own updated date (default: the static pages' 18 Nov 2026).

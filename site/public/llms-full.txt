@@ -99,7 +99,7 @@ Psalm 23, whispered
 
 Psalm 23:2 · KJV
 
-12:4045:00
+3:2012:03
 
 ⏲ Sleep timer15 min · fades out
 
@@ -167,7 +167,7 @@ one scene, whispered
 
 You open your eyes before the alarm. The light comes in from the left.
 
-08:1532:00
+8:1518:50
 
 ⏲ Sleep timer15 min · fades out
 
@@ -1968,7 +1968,7 @@ Salmo 23, susurrado
 
 Salmos 23:2 · RV 1909
 
-12:4045:00
+3:2012:40
 
 ⏲ Temporizador15 min · se apaga suave
 
@@ -2020,7 +2020,7 @@ una escena, susurrada
 
 Abres los ojos antes de la alarma. La luz entra por la izquierda.
 
-08:1532:00
+8:1518:34
 
 ⏲ Temporizador15 min · se apaga suave
 
@@ -2200,7 +2200,7 @@ Morning Word te da una frase para decir en voz alta cada mañana. Imagination Ni
 
 Para quién es esta página: quien quiere afirmaciones, visualización y un lugar tranquilo para pensar, en una sola app tranquila.
 
-## Escríbelo, dilo y duérmete con él
+## ¿Cómo se juntan escribirlo, decirlo y dormirte con él?
 
 Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo. Un día con ella es así:
 
@@ -2212,15 +2212,15 @@ Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas
 
 Nada de esto promete un resultado. Son unos minutos tranquilos con lo que quieres.
 
-## Morning Word · Daily Declarations
+## What is in Morning Word · Daily Declarations?
 
 Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como “Bajo los hombros. Nada me obliga a correr esta mañana.” o “Hoy hablo una vez, con voz tranquila, de algo que me importa.” La frase diaria es gratis. Un plan suma temas: Calma, Confianza en ti, Trabajo y dinero, La gente en tu vida, El hogar, Volver a empezar. Hay como mucho un recordatorio suave al día, y se puede apagar.
 
-## Imagination Nights
+## What are Imagination Nights?
 
 Sesiones nocturnas susurradas en cuatro partes: soltar el cuerpo, una enseñanza corta, una escena leída en voz baja (“Alguien que se alegra de verte”, “La mañana de después”, “En paz contigo”) y luego silencio. La pantalla se queda oscura, un temporizador baja la voz poco a poco y no sigue nada después. También puedes escribir tu propia escena. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
 
-## El chat de Mentalidad
+## ¿Qué hace el chat de Mentalidad?
 
 Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada respuesta está marcada como IA; no es un consejero ni una persona. Si mencionas hacerte daño o abuso, muestra la línea 988 y otras ayudas de inmediato.
 
@@ -2228,7 +2228,7 @@ Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada re
 
 - Con un plan de pago, hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes.
 
-## Qué es gratis y qué suma un plan
+## ¿Qué es gratis y qué suma un plan?
 
 - Gratis, para siempre: la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario que se queda en tu teléfono. Sin anuncios.
 
@@ -2686,7 +2686,7 @@ Elige una frase que hoy podrías decir con honestidad, que tenga menos de quince
 
 Para quién es esta página: quien quiere un hábito diario de hablarse con más calma y cariño, sin una rutina larga.
 
-## Qué hace que funcione
+## ¿Qué hace que funcione?
 
 - Es creíble. Si te da vergüenza decirla, hazla más pequeña.
 
@@ -2696,7 +2696,7 @@ Para quién es esta página: quien quiere un hábito diario de hablarse con más
 
 - Tiene un momento fijo: la cafetera, la puerta del carro, el primer correo.
 
-## Ejemplos para empezar
+## ¿Con qué ejemplos puedes empezar?
 
 - “Respiro más despacio que las noticias. El día puede esperar un minuto.”
 
@@ -2712,7 +2712,7 @@ Para quién es esta página: quien quiere un hábito diario de hablarse con más
 
 Átala a un objeto, no a una hora. Una nota en el espejo funciona mejor que una alarma. Si un día no la dices en la mañana, dila en el camino; no hay racha que perder.
 
-## Afirmaciones diarias en Peace Be Still
+## ¿Cómo son las afirmaciones diarias en Peace Be Still?
 
 La puerta de Mentalidad de Peace Be Still te da una frase cada mañana y la misma frase de noche, para que el hábito tenga dos momentos fijos.
 
@@ -2759,7 +2759,7 @@ Que sea en primera persona, en presente, de menos de quince palabras, creíble h
 
 Para quién es esta página: quien busca frases con fuerza que no suenen a promesa vacía.
 
-## Cinco reglas
+## ¿Cuáles son las cinco reglas?
 
 - Primera persona: “yo”.
 
@@ -2771,7 +2771,7 @@ Para quién es esta página: quien busca frases con fuerza que no suenen a prome
 
 - Corta, para recordarla.
 
-## Ejemplos con fuerza
+## ¿Qué ejemplos tienen fuerza?
 
 - “Puedo pedir lo que vale mi trabajo, con claridad y sin pedir disculpas.”
 
@@ -2783,11 +2783,11 @@ Para quién es esta página: quien busca frases con fuerza que no suenen a prome
 
 - “Empiezo desde el final que quiero y vivo una hora de hoy desde ahí.”
 
-## Lo que no conviene
+## ¿Qué no conviene?
 
 Frases en futuro (“algún día seré…”), frases en negativo (“no tengo miedo”) y listas largas que nadie recuerda. Una frase que usas vale más que diez que olvidas.
 
-## Frases con fuerza en Peace Be Still
+## ¿Dónde están las frases con fuerza en Peace Be Still?
 
 La puerta de Mentalidad de Peace Be Still trae una frase al día, con temas como la confianza y el trabajo en el plan de pago.
 
@@ -2834,11 +2834,11 @@ Cambia “soy perfecta” por algo cierto y un poco esperanzador: “Estoy apren
 
 Para quién es esta página: quien ya probó las afirmaciones, se sintió raro y quiere frases que suenen a una persona real.
 
-## Por qué algunas suenan falsas
+## ¿Por qué algunas suenan falsas?
 
 La mente discute con una frase que no parece verdad. “Amo todo de mi vida” en una semana difícil invita a una lista de excepciones. “Puedo con el día de hoy, una tarea a la vez” no le deja nada que discutir. Pequeña, concreta y en presente funciona mejor que grande y general.
 
-## Ejemplos por tema
+## ¿Qué ejemplos hay por tema?
 
 - Calma: “Bajo los hombros. Nada me obliga a correr esta mañana.” · “Me regalo diez minutos de silencio antes de darle mi atención a nadie más.”
 
@@ -2850,11 +2850,11 @@ La mente discute con una frase que no parece verdad. “Amo todo de mi vida” e
 
 - Empezar de nuevo: “Ayer no decide quién soy esta mañana.” · “Un logro pequeño antes del mediodía sigue siendo un logro. Lo tomo.”
 
-## Cómo hacer una tuya
+## ¿Cómo hacer una tuya?
 
 Toma cualquier frase de arriba y cambia una palabra para que encaje con tu vida: el nombre de la tarea, el cuarto, la persona. Luego dila con tu voz de siempre. Si suena a ti, quédatela.
 
-## Afirmaciones en Peace Be Still
+## ¿Dónde están las afirmaciones en Peace Be Still?
 
 La puerta de Mentalidad de Peace Be Still está escrita en este estilo sencillo: una frase al día, por tema, para decir en voz alta.
 
@@ -2902,7 +2902,7 @@ Escribe “yo soy” más una cualidad que puedas mostrar hoy, y añade una acci
 
 Para quién es esta página: a quien le gusta la forma “yo soy” y quiere frases honestas, no presumidas.
 
-## Cómo escribirla
+## ¿Cómo escribirla?
 
 - Elige una cualidad que necesitas hoy: firme, paciente, preparada, amable, descansado.
 
@@ -2912,7 +2912,7 @@ Para quién es esta página: a quien le gusta la forma “yo soy” y quiere fra
 
 - Léela en voz alta. Si suena a eslogan, hazla más sencilla.
 
-## Ejemplos
+## ¿Qué ejemplos hay?
 
 - “Estoy en calma para los próximos diez minutos.”
 
@@ -2922,11 +2922,11 @@ Para quién es esta página: a quien le gusta la forma “yo soy” y quiere fra
 
 - “Estoy aprendiendo a decir que no con cariño.”
 
-## Cuando “yo soy” se siente demasiado
+## ¿Y si “yo soy” se siente demasiado?
 
 Prueba “estoy aprendiendo a…”. Sigue en presente y es mucho más fácil de creer en un día difícil.
 
-## Frases “yo soy” en Peace Be Still
+## ¿Dónde están las frases “yo soy” en Peace Be Still?
 
 Las declaraciones de Mentalidad de Peace Be Still usan esta misma voz en presente, y su diario guarda tus propias frases en tu teléfono.
 
@@ -3202,7 +3202,7 @@ Escribe un deseo en una frase, imagina un momento pequeño que pasaría después
 
 Para quién es esta página: quien tiene curiosidad por manifestar y quiere probarlo con calma.
 
-## Un método en cinco pasos
+## ¿Cómo manifestar en cinco pasos?
 
 - Un deseo, una frase. “Vivo en un departamento tranquilo cerca del parque.”
 
@@ -3214,15 +3214,15 @@ Para quién es esta página: quien tiene curiosidad por manifestar y quiere prob
 
 - Suelta el reloj. Buscar señales cada hora convierte la esperanza en ansiedad.
 
-## Qué es y qué no es
+## ¿Qué es manifestar y qué no es?
 
 Es una forma de usar la imaginación y la atención para mantenerte clara y firme en lo que quieres. No es magia, y no reemplaza el trabajo, el dinero, la atención médica ni las decisiones de otras personas. Quien promete que un método te traerá una casa, una pareja o dinero está vendiendo algo.
 
-## Por qué muchas personas lo hacen de noche
+## ¿Por qué muchas personas lo hacen de noche?
 
 Los minutos de sueño antes de dormir son tranquilos y fáciles de llenar con una escena. Terminar el día con una imagen esperanzadora también es, simplemente, más tranquilo que terminarlo con las noticias.
 
-## Manifestar con calma en Peace Be Still
+## ¿Cómo manifestar con calma en Peace Be Still?
 
 Hazlo en la app: escribe tu escena en el diario y pon una Imagination Night, una sesión susurrada que termina en silencio.
 
@@ -3271,7 +3271,7 @@ Elige una historia sin suspenso, pon un temporizador, acuéstate con la luz apag
 
 Para quién es esta página: adultos que se duermen mejor con una voz en el cuarto.
 
-## Qué hace bueno a un cuento para dormir
+## ¿Qué hace bueno a un cuento para dormir?
 
 - Nada en juego: nadie está en peligro.
 
@@ -3283,7 +3283,7 @@ Para quién es esta página: adultos que se duermen mejor con una voz en el cuar
 
 - Ninguna sorpresa al final.
 
-## Cómo usarlos
+## ¿Cómo usarlos?
 
 - Empiézalo en la cama, no en el sillón.
 
@@ -3297,7 +3297,7 @@ Para quién es esta página: adultos que se duermen mejor con una voz en el cuar
 
 Un cuento te pide seguir la historia. Una visualización te pide estar dentro de una sola escena. Si los cuentos te dejan con curiosidad por saber qué pasa, quizá te vaya mejor una escena que no cambia.
 
-## Para escuchar en la noche en Peace Be Still
+## ¿Qué puedes escuchar de noche en Peace Be Still?
 
 Las Imagination Nights de Peace Be Still están entre un cuento y una visualización: susurradas, una escena cada una, hechas para terminar en silencio.
 
@@ -3639,7 +3639,7 @@ Cada noche, cinco minutos: responde una pregunta con dos o tres frases y un deta
 
 Para quién es esta página: quien empieza un diario de gratitud o quiere retomarlo.
 
-## Preguntas para cualquier día
+## ¿Qué preguntas sirven para cualquier día?
 
 - ¿Cuáles fueron los mejores diez minutos de hoy?
 
@@ -3655,7 +3655,7 @@ Para quién es esta página: quien empieza un diario de gratitud o quiere retoma
 
 - ¿Qué aprendí hoy?
 
-## Para semanas difíciles
+## ¿Qué preguntas ayudan en semanas difíciles?
 
 - ¿Qué me ayudó a llegar al final del día?
 
@@ -3667,7 +3667,7 @@ Para quién es esta página: quien empieza un diario de gratitud o quiere retoma
 
 - ¿Qué puedo soltar esta noche?
 
-## Para mirar lejos
+## ¿Qué preguntas ayudan a mirar lejos?
 
 - ¿Qué deseaba antes que hoy ya tengo?
 
@@ -3675,7 +3675,7 @@ Para quién es esta página: quien empieza un diario de gratitud o quiere retoma
 
 - ¿Qué quiero recordar de esta temporada?
 
-## Un diario de gratitud en Peace Be Still
+## ¿Se puede llevar un diario de gratitud en Peace Be Still?
 
 La puerta de Mentalidad de Peace Be Still tiene un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes.
 
@@ -3801,7 +3801,7 @@ Cada noche, termina en voz alta esta frase con algo concreto de hoy: “Hoy doy 
 
 Para quién es esta página: quien quiere un hábito sencillo de gratitud que no se sienta forzado.
 
-## Frases para cualquier día
+## ¿Qué frases sirven para cualquier día?
 
 - “Hoy doy gracias por una cosa que salió bien: …”
 
@@ -3813,7 +3813,7 @@ Para quién es esta página: quien quiere un hábito sencillo de gratitud que no
 
 - “Aun en un día difícil, encuentro una cosa buena y pequeña.”
 
-## Para días difíciles
+## ¿Qué frases ayudan en días difíciles?
 
 - “Doy gracias por haber llegado hasta la noche.”
 
@@ -3821,11 +3821,11 @@ Para quién es esta página: quien quiere un hábito sencillo de gratitud que no
 
 - “Doy gracias por una cosa que no salió mal.”
 
-## Cómo usarlas
+## ¿Cómo usarlas?
 
 Elige un momento fijo, mejor en la noche, y di o escribe una sola frase con un detalle de hoy. Un nombre, un lugar o un minuto concreto hacen que la gratitud se sienta de verdad.
 
-## La gratitud en Peace Be Still
+## ¿Dónde está la gratitud en Peace Be Still?
 
 La puerta de Mentalidad de Peace Be Still tiene un diario que se queda en tu teléfono y una sesión nocturna sobre la gratitud, “Gracias desde ahora”.
 
@@ -4220,7 +4220,7 @@ Acuéstate, suelta el cuerpo desde los pies hacia arriba, e imagina una sola esc
 
 Para quién es esta página: quien no logra apagar los pensamientos en la noche y disfruta imaginar.
 
-## Un guion corto para hoy
+## ¿Qué guion corto puedes probar hoy?
 
 - Acuéstate boca arriba. Suelta el aire despacio tres veces.
 
@@ -4234,7 +4234,7 @@ Para quién es esta página: quien no logra apagar los pensamientos en la noche 
 
 - Busca dónde sentarte. Quédate ahí. No hay nada después.
 
-## Qué hace buena a una meditación para dormir
+## ¿Qué hace buena a una meditación para dormir?
 
 - Un solo lugar, no un viaje por muchos.
 
@@ -4246,11 +4246,11 @@ Para quién es esta página: quien no logra apagar los pensamientos en la noche 
 
 - Un final que es solo silencio.
 
-## Si usas un audio
+## ¿Y si usas un audio?
 
 Busca una voz suave, poca o ninguna música, y un temporizador que baje el volumen poco a poco en lugar de cortar de golpe o pasar a otra cosa.
 
-## Meditaciones para dormir en Peace Be Still
+## ¿Dónde están las meditaciones para dormir en Peace Be Still?
 
 Las Imagination Nights de Peace Be Still son visualizaciones susurradas para dormir, también en español: soltar el cuerpo, una enseñanza corta, una escena, y luego silencio.
 
@@ -6748,27 +6748,59 @@ Peace Be Still no es un servicio de crisis, y su chat no puede llamar a nadie po
 
 ## Escríbenos
 
-Escribe a info@peacebestillapp.com. Cuéntanos qué estabas haciendo y qué pasó; el modelo de tu iPhone también ayuda. Te respondemos por correo.
+Escribe a info@peacebestillapp.com. Cuéntanos qué estabas haciendo y qué pasó; el modelo de tu teléfono también ayuda. Te respondemos por correo.
 
 Por favor, no incluyas datos privados que no necesitemos, como nombres de otras personas.
 
 ## Cancelar una suscripción
 
-Apple administra todas las suscripciones de Peace Be Still, así que se cancelan con Apple, no dentro de la app. En tu iPhone:
+La tienda donde pagaste administra tu suscripción, así que se cancela allí: con Apple en un iPhone, con Google Play en un teléfono Android.
+
+### En un iPhone
 
 - Abre Ajustes (o Configuración), toca tu nombre y luego Suscripciones.
 
 - Toca Peace Be Still y luego Cancelar suscripción.
 
-También puedes seguir la guía de Apple para cancelar una suscripción. La suscripción sigue activa hasta el final del tiempo que ya pagaste. Borrar la app no cancela la suscripción. Todo lo gratuito sigue siendo gratuito después de cancelar.
+- Hazlo al menos 24 horas antes de que se renueve.
 
-Los reembolsos también los atiende Apple: pídelos en reportaproblem.apple.com.
+También puedes seguir la guía de Apple para cancelar una suscripción.
+
+### En un teléfono Android
+
+- Abre la guía de Google para cancelar una suscripción y toca su enlace a tus suscripciones en Google Play. Usa la cuenta de Google con la que pagaste.
+
+- Toca Peace Be Still, luego Cancelar suscripción, y sigue los pasos.
+
+- Hazlo antes de que se renueve.
+
+En los dos teléfonos, la suscripción sigue activa hasta el final del tiempo que ya pagaste. Borrar la app no cancela la suscripción. Todo lo gratuito sigue siendo gratuito después de cancelar.
+
+## Pedir un reembolso
+
+Apple y Google Play se encargan de los cobros y los reembolsos según sus propios términos, así que pídelo en la tienda donde pagaste. La tienda decide sobre la solicitud que le envías; nosotros no podemos prometer un reembolso.
+
+- Si pagaste con Apple: inicia sesión en reportaproblem.apple.com y elige la opción para solicitar un reembolso. La guía de reembolsos de Apple tiene cada paso.
+
+- Si pagaste con Google Play: sigue la guía de reembolsos de Google. Si pasaron más de 48 horas desde que pagaste, la guía de Google dice que te comuniques con el desarrollador de la app: escribe a info@peacebestillapp.com con la fecha de tu recibo de Google Play.
+
+Pedir un reembolso no es lo mismo que cancelar. Para evitar el próximo cobro, cancela también.
 
 ## Restaurar compras
 
-En un iPhone nuevo, o después de volver a instalar la app, abre Peace Be Still, toca Ajustes dentro de la app y luego La suscripción › Restaurar compras. Inicia sesión en el App Store con la misma Cuenta de Apple (ID de Apple) con la que pagaste. Si la app no encuentra nada que restaurar, escríbenos con la fecha de tu recibo de Apple.
+En un teléfono nuevo, o después de volver a instalar la app:
 
-Si tienes entre 13 y 17 años y tu mamá, tu papá o tu tutor aprueba las compras con Solicitar la compra, la suscripción se activa cuando la apruebe. Abre la app, o toca Restaurar compras, para verla.
+- Inicia sesión en la tienda con la cuenta con la que pagaste: la misma Cuenta de Apple (ID de Apple) en el App Store, o la misma cuenta de Google en Google Play.
+
+- Abre Peace Be Still y toca Ajustes dentro de la app.
+
+- Toca el botón del plan, el que tiene los precios debajo. Si tu plan ya está activo, esa fila dice Tu plan.
+
+- Casi al final de esa pantalla, toca Restaurar compras.
+
+Una suscripción comprada en un iPhone se restaura con Apple, y una comprada en Android, con Google Play. Si la app no encuentra nada que restaurar, escríbenos con la fecha de tu recibo de Apple o de Google Play.
+
+Si tienes entre 13 y 17 años y tu mamá, tu papá o tu tutor aprueba las compras con Solicitar la compra o con Google Family Link, la suscripción se activa cuando la apruebe. Abre la app, o toca Restaurar compras, para verla.
 
 ## Cómo usa Peace Be Still la IA
 
@@ -9768,7 +9800,7 @@ Morning Word gives you one line to say out loud each morning. Imagination Nights
 
 What this page is best for: people who want affirmations, visualization and a calm place to think, in one calm app.
 
-## Write it, say it, sleep on it
+## How do writing, saying and sleeping on it fit together?
 
 Mindset is one of the two doors in Peace Be Still, for calm words in the morning and imagination at night, with no religious content unless you choose to add it. One day with it looks like this:
 
@@ -9780,15 +9812,15 @@ Mindset is one of the two doors in Peace Be Still, for calm words in the morning
 
 Nothing here promises a result. It is a few quiet minutes with what you want.
 
-## Morning Word · Daily Declarations
+## What is in Morning Word · Daily Declarations?
 
 One short line to say out loud each morning, and again at night, such as “I let my shoulders drop. Nothing needs me to rush this morning.” or “I speak up once today, in a calm voice, about something that matters to me.” The daily line is free. A plan adds topics: Calm, Confidence, Work and money, The people in your life, Home, Beginning again. There is at most one gentle reminder a day, and you can turn it off.
 
-## Imagination Nights
+## What are Imagination Nights?
 
 Whispered night sessions in four parts: a slow body settle, a short teaching, one scene read softly (“The Key in Your Hand”, “Walking In Like You Belong”, “A Quiet House”), then quiet. The screen stays dark and dims, a sleep timer fades the voice out, and nothing plays next. You can also write your own scene: “Write it as if it is true now.” Your first night is free, then one a week; a plan opens one every night.
 
-## The Mindset chat
+## What does the Mindset chat do?
 
 Say what is on your mind and get a short, calm answer. Every answer is marked AI; it is not a counselor or a person. If you mention self-harm or abuse, it shows the 988 Lifeline and other help straight away.
 
@@ -9796,7 +9828,7 @@ Say what is on your mind and get a short, calm answer. Every answer is marked AI
 
 - With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI. After that, chat keeps going on free AI services that may use what you type.
 
-## What is free, and what a plan adds
+## What is free, and what does a plan add?
 
 - Free, for good: the daily declaration, your first Imagination Night then one a week, one chat a day, and a journal that stays on your phone. No ads.
 
@@ -10752,7 +10784,7 @@ Breathe out slowly, put a hand on something solid, and say a line that names the
 
 What this page is best for: people who want a few calm words ready for the moments when worry spikes.
 
-## Lines for anxious moments
+## Which lines help in anxious moments?
 
 - “This feeling is strong, and it will pass.”
 
@@ -10764,7 +10796,7 @@ What this page is best for: people who want a few calm words ready for the momen
 
 - “I can feel worried and still do the next small thing.”
 
-## Pair the line with your body
+## How do you pair the line with your body?
 
 - Breathe out longer than you breathe in, four or five times.
 
@@ -10776,11 +10808,11 @@ What this page is best for: people who want a few calm words ready for the momen
 
 Affirmations are not medical care. If worry is getting in the way of your days, a doctor or a licensed counselor can help. If you are thinking about hurting yourself, call or text 988, the Suicide & Crisis Lifeline (United States), any time.
 
-## What affirmations cannot do
+## What can affirmations not do?
 
 A calm line can make a hard minute easier. It is not a replacement for care when worry is constant, keeps you from sleeping, working or seeing people, or comes with panic. That is the time to talk to a doctor or a counselor.
 
-## Calm lines in Peace Be Still
+## Where are calm lines in Peace Be Still?
 
 Peace Be Still's Mindset door has a Calm topic, and its chat can talk a moment through with you. If you mention self-harm, it shows the 988 Lifeline and other help straight away.
 
@@ -10832,7 +10864,7 @@ Name the moment (“the 10 a.m. call”), pick one line about how you will show 
 
 What this page is best for: people with a specific nerve-racking moment coming up.
 
-## Confidence lines for specific moments
+## Which confidence lines fit specific moments?
 
 - Walking in: “I walk into the room as the person I have decided to be.”
 
@@ -10844,7 +10876,7 @@ What this page is best for: people with a specific nerve-racking moment coming u
 
 - Picturing it first: “I picture today going well, and I let myself feel it for a moment.”
 
-## A five-minute routine before the moment
+## What can you do in the five minutes before the moment?
 
 - Stand or sit tall and breathe out slowly twice.
 
@@ -10854,11 +10886,11 @@ What this page is best for: people with a specific nerve-racking moment coming u
 
 - Say your opening sentence once, out loud.
 
-## Confidence is built afterwards too
+## How is confidence built afterwards?
 
 After the moment, write one sentence about what went right, even if it was small. Over a few weeks those notes give your next affirmation real evidence behind it.
 
-## Confidence in Peace Be Still
+## Where is confidence in Peace Be Still?
 
 Peace Be Still's Mindset door has a Confidence topic for its daily lines and night sessions such as “Walking In Like You Belong” and “The Talk That Went Well”.
 
@@ -10906,11 +10938,11 @@ Ask what a friend who likes you would say right now, and say that to yourself in
 
 What this page is best for: people who are much harder on themselves than they would ever be on a friend.
 
-## The friend test
+## What is the friend test?
 
 Before you keep a line, imagine saying it to someone you love. If you would never say “You are perfect” to a friend who just had a rough week, do not say it to yourself either. You would more likely say “That was a lot, and you are still standing.” That is the tone to aim for.
 
-## Self-love affirmations for hard days
+## Which self-love affirmations help on hard days?
 
 - “I treat myself like someone I am rooting for.”
 
@@ -10922,11 +10954,11 @@ Before you keep a line, imagine saying it to someone you love. If you would neve
 
 - “My worth is not today's to-do list.”
 
-## Make it something you do
+## How do you make it something you do?
 
 Self-love lands better when a line comes with an action: say “I do not have to earn rest”, then actually sit down for ten minutes. The action is the proof your mind looks for.
 
-## Self-love in Peace Be Still
+## Where is self-love in Peace Be Still?
 
 Peace Be Still's Mindset door has a night session on self-worth (“At Peace with Yourself”) alongside its daily lines.
 
@@ -10974,7 +11006,7 @@ Lights low, phone on a dark screen, lie down, breathe out slowly, and repeat one
 
 What this page is best for: people whose mind gets busy the moment the lights go out.
 
-## Examples of affirmations for sleep
+## What are some affirmations for sleep?
 
 - “The day is done. What is left can wait until morning.”
 
@@ -10986,7 +11018,7 @@ What this page is best for: people whose mind gets busy the moment the lights go
 
 - “I let one old argument rest. Not every room needs to be won.”
 
-## How to use them in bed
+## How do you use them in bed?
 
 - Pick one line before you lie down, not while scrolling.
 
@@ -10996,11 +11028,11 @@ What this page is best for: people whose mind gets busy the moment the lights go
 
 - When a thought pulls you away, notice it and come back to the line without scolding yourself.
 
-## What to avoid at night
+## What should you avoid at night?
 
 Loud, energising lines (“I am unstoppable”) belong in the morning. At night, long lists, bright screens and anything that makes you plan tomorrow work against you. If listening helps more than speaking, use a recording with a sleep timer so nothing new starts after it ends.
 
-## Affirmations for sleep in Peace Be Still
+## Where are affirmations for sleep in Peace Be Still?
 
 Peace Be Still's Mindset door pairs a nightly line with whispered night sessions on a screen that stays dark.
 
@@ -11121,7 +11153,7 @@ An African American vernacular Bible is a way of engaging with scripture that ho
 
 Published 5 December 2026 · Peace Be Still
 
-## Hearing the Word in a familiar voice
+## Where can you hear the Word in a familiar voice?
 
 Many people find that the way they hear scripture matters as much as the words themselves. When you sit down at the end of a long day, you may want to hear the Bible read in a way that feels like home. This is the heart of what we call Hush Harbor within the Peace Be Still app. It is not a different translation of the Bible, but rather a way to experience the familiar text through Bible stories told in a Black church voice.
 
@@ -11133,19 +11165,19 @@ The King James Version is the foundation for this practice. Its language has bee
 - Use whispered Psalms for a gentle end to your day.
 - Engage with AI-powered Bible chat that quotes the KJV.
 
-## Connecting with the history of the text
+## How can you connect with the history of the text?
 
 You might wonder if there is a specific edition of the Bible that captures this vernacular. It is helpful to look at the history of how these stories have been passed down. We explore this in our page, Is there an African American Bible? The editions and the apps. It is a common question for those who want to see their own history reflected in the pages of the holy book.
 
 The Bible itself is full of people who were African. When we look closely at the text, we find figures whose lives and stories are central to the narrative. Our page, Who is Black in the Bible? Seven people the text itself calls African, helps to clarify these connections. By understanding these roots, the reading of the King James Version becomes a more personal and grounded experience for many families.
 
-## A practice for your morning and evening
+## What could a morning and evening practice look like?
 
 Whether you are looking for morning declarations or a way to settle your spirit at night, the goal is to remain in the Word. Peace Be Still provides a space for this. You can open the app and choose between the God's Word door or the Mindset door. The God's Word door is where you will find the daily stories, the whispered Psalms, and the Bible chat.
 
 The Bible chat is an AI tool that quotes the King James Version word for word. It is there to help you find verses when you need them or to answer questions about the text. It is a simple, unhurried way to keep scripture at the center of your daily life. There is no need for complex setups. Just open the app and let the Word speak to you in the quiet of your home.
 
-## Choosing the right path for your family
+## Which path is right for your family?
 
 We know that families have different needs. Some prefer to read, while others prefer to listen. The app is designed to support both. You can read the text of the King James Bible or listen to the audio versions. For those who speak Spanish, Mi Refugio offers the Reina-Valera 1909, providing a way for Spanish-speaking families to engage with the scriptures in their own language.
 
@@ -11517,19 +11549,19 @@ The app opens with a simple question: What do you need tonight? From there, you 
 - Daily Bible stories
 - Bible chat with AI
 
-## Finding comfort in the Word
+## Where can you find comfort in the Word?
 
 The Bible contains many stories that speak to the heart. In Hush Harbor, you will find Bible stories told in a Black church voice. They are meant to be read or heard during your quiet time. They offer a way to engage with the narrative of scripture in a familiar and comforting tone.
 
 For those who prefer to read or listen in Spanish, Mi Refugio provides the Reina-Valera 1909. This section includes both the Bible text and a chat feature. It is a way to keep your practice rooted in the language of your home. Whether you are reading in English or Spanish, the goal is the same: to provide a steady, quiet place for your nightly routine. It is a simple, plain way to keep the Word close.
 
-## How to use the Bible chat
+## How do you use the Bible chat?
 
 The Bible chat feature is an AI tool designed to help you find specific verses. It is clearly labelled as AI and quotes the King James Bible word for word. You might ask a question about a specific verse or a theme you are thinking about. The chat will provide the scripture directly from the text. It does not offer advice or personal opinions. It simply serves as a bridge to the Word.
 
 This tool is available within the God's Word door. It is meant to be a helpful companion during your study or reflection. Because it uses the stored King James text, you can be sure of the words you are reading. It is a straightforward way to look up verses without needing to flip through pages. You can use it as part of your morning or evening routine to focus your thoughts.
 
-## A practice for every day
+## What could a daily practice look like?
 
 Consistency is the heart of any practice. Peace Be Still includes features like Morning Word, which offers daily declarations to start your day. These are short, simple reminders of truth. For younger members of the family, Young Faith provides a Bible experience tailored for teens. These journeys are designed to fit into the rhythm of your life, whether you have five minutes or an hour.
 
@@ -11668,7 +11700,7 @@ Peace Be Still is an app for the end of the day, on iPhone and Android. If you n
 
 Published 8 December 2026 · Peace Be Still
 
-## Finding help when you need it
+## Where can you find help when you need it?
 
 We know that when you sit down to read the Word or spend time in prayer, you want your experience to be quiet and steady. Sometimes, questions come up about how the app works or how to manage your account. We want to make sure you have a clear way to get the answers you need. Whether you are using our Bible chat, exploring Hush Harbor, or spending time with Mi Refugio, our goal is to keep your time in scripture simple and unhurried.
 
@@ -11679,19 +11711,19 @@ Our support team is ready to help you with any technical questions or account co
 - Review our help guides for common app features.
 - Manage your subscription settings through your account link.
 
-## Understanding your Bible chat experience
+## How does your Bible chat work?
 
 Bible chat is a tool designed to help you engage with the King James Version of the Bible. It uses AI to provide answers that are rooted in the text. We label this clearly so you know exactly what you are interacting with. Because we believe in the importance of the Word, the chat quotes verses word for word from the King James text. This keeps your focus on the scripture itself during your morning or evening time.
 
 If you are looking for other ways to engage with the Bible, you might compare our approach to other apps. You may have wondered, Is the Creed Bible app free? Or perhaps you have asked, Is the Duomo Bible app free? or Is the Haven Bible app free? Each app has its own way of serving its community. At Peace Be Still, we offer a free plan that stays free for good, along with a paid plan for those who want full access to all our journeys and features.
 
-## A practice for your quiet time
+## What could you do in your quiet time?
 
 Your time in the Word is a personal practice. Whether you are listening to whispered Psalms for sleep or reading daily declarations in the morning, we want the app to be a steady companion. We do not use ads, and we do not include pictures or faces, so your screen remains a quiet space for reading and reflection. We focus on the text and the audio to help you keep your mind on the scriptures.
 
 We have built this app to be a simple tool for your daily life. It is not meant to replace your church or your personal prayer life, but to support you as you seek the Lord. By keeping the app free of distractions, we hope to provide a space where you can be still and listen. If you ever find that something is not working as expected, our support team is just a message away.
 
-## Keeping your focus on the Word
+## How do you keep your focus on the Word?
 
 The Bible is a source of comfort and truth. When you use our app, you are engaging with the King James Version in a way that is meant to be gentle and unhurried. We invite you to explore the different doors in the app, from God's Word to our various journeys. Each one is designed to help you draw closer to the scriptures in your own time.
 
@@ -11750,19 +11782,19 @@ The app is built to be a steady companion for your faith. It does not rush you. 
 - Audio readings for most chapters.
 - A quiet, unhurried interface for reflection.
 
-## Finding comfort in the Word
+## Where can you find comfort in the Word?
 
 Many people find that ending the day with scripture helps them settle their hearts. Peace Be Still offers specific journeys to guide this time. You might choose Hush Harbor, which features Bible stories told in a Black church voice. If you prefer to read or chat in Spanish, Mi Refugio provides the Reina-Valera 1909. For those who need a gentle sound to help them wind down, Psalm Nights offers whispered scripture readings with a sleep timer. These are not meant to solve problems or provide medical help. They are simply a nightly practice to keep your mind on the Lord.
 
 The app also includes Morning Word for daily declarations and Young Faith for teens. Each journey is designed to be simple and accessible. You will not find any pictures or faces here. The focus remains entirely on the text and the audio. It is a clean, quiet space for anyone who wants to spend more time in the Bible.
 
-## Common questions about our app
+## What do people ask about our app?
 
 You may wonder if this app is right for your needs. We often hear from people asking about the difference between our free and paid plans. We believe in keeping the Word accessible. The free version allows you to read the full King James Bible and listen to most chapters. You also get the daily story, one chat per day, and the daily declaration. If you want more, our paid plan is available. We do not have ads, and we do not use free trials. We want you to know exactly what you are getting from the start.
 
 If you have questions about how to use the app or need help with your account, our support team is ready to assist. You can find more information on our support page. We are here to ensure your experience is smooth and meaningful. Please check our other pages, such as Is there a Bible ASMR app for quiet reflection? or How do I reach customer service for Bible chat?, to learn more about how we serve our community.
 
-## A note on your journey
+## What should you know about your journey?
 
 We know that finding the right digital space for your faith is important. Peace Be Still is not for everyone, and that is okay. We are available on iPhone through the App Store and on Android through Google Play. We do not offer medical advice or promise specific outcomes for your sleep or your mood. We simply provide the Word of God in a quiet, digital format. We hope that this app serves as a helpful tool for your daily walk with the Lord.
 
@@ -11810,7 +11842,7 @@ Peace Be Still is an app for iPhone and Android, designed for your nightly scrip
 
 Published 6 December 2026 · Peace Be Still
 
-## A quiet place for your nightly practice
+## Where can you keep a quiet nightly practice?
 
 The end of the day is a time to set aside the noise of the world. Many find rest in the steady, unchanging words of the King James Bible. Peace Be Still offers a simple way to bring these readings into your evening. You will find no advertisements here to break your focus. The app is built to be a steady companion for your nightly practice, whether you are reading the text or listening to the chapters read aloud.
 
@@ -11828,13 +11860,13 @@ The Bible chat feature is a way to engage with scripture through a conversation.
 
 This tool is available to help you reflect on the Word throughout your day. Whether you are seeking a specific verse or just looking to spend time in the Psalms, the chat is there to assist. It is designed to be a simple, respectful way to interact with the Bible. You can use it as part of your morning routine or as you wind down before sleep.
 
-## Finding a rhythm in the morning and evening
+## How do you find a morning and evening rhythm?
 
 A daily practice helps keep the heart centered. Peace Be Still supports this by offering content for both the start and the end of your day. In the morning, you might listen to a daily declaration to begin your time with the Lord. As the day closes, the Psalm Nights feature provides whispered scripture to accompany your rest. These journeys are crafted to be unhurried and plain, much like sitting on a front porch after the sun has gone down.
 
 Young Faith is also included for teens who want to engage with the Bible in their own way. The app stays focused on the text, avoiding distractions or complex setups. By keeping the interface clean and the content centered on the King James Bible and Reina-Valera 1909, the app remains a humble tool for your walk of faith. It is a space where you can return to the scriptures whenever you need them.
 
-## Understanding the plans
+## What do the plans include?
 
 There is a free version that stays free for good. This includes the full King James Bible, most chapters read aloud, the daily story, and one chat session per day. You also get access to the first sleep night and one additional night each week, along with your daily declaration. For those who want more, a paid plan is available. This plan removes limits on your sleep nights and chat sessions. There are no ads in either version of the app, ensuring your time remains focused on the Word.
 
@@ -11882,7 +11914,7 @@ Peace Be Still is an app for iPhone and Android, designed for your nightly pract
 
 Published 5 December 2026 · Peace Be Still
 
-## Creating a quiet space at the end of the day
+## How do you make a quiet space at the end of the day?
 
 Many people find that the hours after dark are the best time to settle the mind. A nightly practice of reading or listening to scripture can help you transition from the busyness of the day to a time of rest. Peace Be Still provides a dedicated space for this, focusing on the text of the Bible rather than distractions. When you open the app, you are greeted with a simple question: What do you need tonight? From there, you can choose to enter the God's Word door to find readings, stories, and whispered prayers.
 
@@ -11894,19 +11926,19 @@ For those who prefer to hear the Word spoken, most chapters of the King James Bi
 - Young Faith section for teens
 - Mi Refugio for Spanish speakers
 
-## Listening to scripture in a familiar voice
+## Where can you hear scripture in a familiar voice?
 
 The way we hear scripture matters. In Hush Harbor, you will find Bible stories told in a Black church voice. You can read them or listen to them. It is a way to connect with the heritage of faith through stories that have been passed down for generations. By listening to these readings, you can create a consistent rhythm for your evenings.
 
 Sleep stories for adults: slow, low-stakes and softly read are also available for those who want a calm experience. These are not meant to solve sleep problems or provide medical advice, but rather to offer a steady, quiet companion for your bedtime routine. Whether you are listening to a Psalm or a story from the Gospels, the goal is simply to spend time with the Word of God before you close your eyes for the night.
 
-## Engaging with the Bible in Spanish
+## Can you use the Bible in Spanish?
 
 For Spanish-speaking families, Mi Refugio offers a way to engage with the Bible and chat in Spanish using the Reina-Valera 1909 translation. This section allows you to read the text or use the AI-powered chat to ask questions about scripture. The chat is clearly labeled as AI and quotes verses word for word from the Reina-Valera 1909 text. This ensures that your study remains grounded in the scripture itself, providing a reliable resource for your daily devotionals or evening reading.
 
 The app is designed to be straightforward and unhurried. There are no ads to interrupt your time, and the interface is kept clean to avoid unnecessary clutter. You can move through the app at your own pace, whether you have five minutes or an hour. By making this a regular part of your evening, you can cultivate a sense of peace that carries you through the night.
 
-## Understanding how the app works
+## How does the app work?
 
 Peace Be Still is built to be a tool for your personal walk with God. The Bible chat feature is helpful for those who want to explore specific verses or themes. Because the chat is AI, it is programmed to quote verses word for word from the stored King James text. This keeps the conversation focused on the Bible's own language. You can use this feature to look up passages or reflect on a specific verse that has been on your heart throughout the day.
 
@@ -12516,7 +12548,7 @@ The scriptures remind us that rest is a gift from the Father. When you seek to c
 
 Setting aside time for the Word is a holy habit. It does not matter if you have had a hard day or a joyful one. The Lord is the same yesterday, today, and forever. You can lean on Him when the house is quiet and the streets are still. This nightly practice is for anyone who wants to feel closer to the Shepherd. He leads us beside the still waters. He restores our souls when we are weary from the walk.
 
-## Scriptures to read before a long night of rest
+## Which scriptures can you read before a long night of rest?
 
 The Book of Psalms is a well of comfort for the nighttime. These words were written by those who knew what it was like to face the dark. They found their strength in the Lord. You can read these verses slowly. Let every word sink into your spirit. There is no rush when the sun has gone down. The King James Bible offers these word-for-word truths for your nightly practice.
 
@@ -12526,11 +12558,11 @@ The Book of Psalms is a well of comfort for the nighttime. These words were writ
 - The Lord is thy keeper: the Lord is thy shade upon thy right hand. (Psalm 121:5)
 - In the multitude of my thoughts within me thy comforts delight my soul. (Psalm 94:19)
 
-## How to create a quiet space for the Word
+## How do you make a quiet space for the Word?
 
 Creating a space for the Word is about more than just the room. It is about the state of your heart. You might choose to listen to the Bible being read aloud in a warm voice. This can feel like sitting on a porch with a grandmother who knows the Lord. Some prefer to read the text themselves under a soft light. If you find yourself awake in the middle of the night, you can return to these verses. They are always there for you. You do not have to find your own words when you are tired. The Bible provides the words for you. You can talk to the Lord through a Bible chat or simply listen to a whispered Psalm. This is a time for you and God alone. No ads or distractions should break this moment. It is a dedicated time to focus on what is pure and lovely. For more on this, you might look at Bible verses for sleep and anxiety: what to read when worry keeps you up or Bible verses for sleep: 10 to read before bed.
 
-## A nightly practice for the whole family
+## Can the whole family share a nightly practice?
 
 This practice is not just for adults. Children and teens also benefit from hearing the Word before they close their eyes. Bible stories told in a Black church voice can bring a sense of home and heritage to the evening. For those who speak Spanish, the Reina-Valera 1909 provides a familiar and beautiful way to connect with scripture. It is important to have a reliable source for these readings. You want a Bible app that stays true to the text without adding its own ideas. Whether you are looking at Bible verses for sleepless nights or just want to start the morning with a declaration, the Word is your foundation. It is a lamp unto your feet and a light unto your path. Even when the path is just the walk from the chair to the bed, His light shines. You can trust that He is with you through every hour of the night.
 
@@ -13229,7 +13261,7 @@ Peace Be Still offers a way to engage with scripture at the end of the day. It d
 - Engage with Bible chat to ask questions about verses.
 - Reflect on daily Bible stories or declarations.
 
-## Choosing the right practice for your evening
+## Which practice is right for your evening?
 
 Choosing a tool for your evening depends on what you need most. Some people prefer an app that leads them through physical exercises or specific breathing patterns. Others want a simple, quiet environment to read the Bible without distractions or advertisements. If you are looking for a community-focused experience, you might look for Bible stories told in a Black church voice, which you can find in the Hush Harbor journey within Peace Be Still. If you prefer to read in Spanish, Mi Refugio provides the Reina-Valera 1909.
 
@@ -13241,7 +13273,7 @@ Scripture-based reflection | Peace Be Still
 Spanish language study | Mi Refugio
 Black church voice stories | Hush Harbor
 
-## How to handle overthinking with scripture
+## How can scripture help when you are overthinking?
 
 The Bible speaks often to the state of our minds. When you feel overwhelmed, you might turn to Psalm 46:10: "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth." This verse is a reminder of where your trust should rest. You can use the Bible chat feature in Peace Be Still to find verses that speak to your current feelings. Because the chat is AI, it will quote the King James Version word for word, keeping your focus on the text itself.
 
@@ -13469,7 +13501,7 @@ What this page is best for: anyone who wants a daily habit of calmer, kinder sel
 
 - It has a fixed moment. The same cue each day (the kettle, the car door, the first email) does more than a reminder you swipe away.
 
-## Examples by what you need today
+## Which affirmations fit what you need today?
 
 - Calm: “I breathe slower than the news. The day can wait one minute.”
 
@@ -13485,7 +13517,7 @@ What this page is best for: anyone who wants a daily habit of calmer, kinder sel
 
 Most people feel awkward for the first few days. That is normal: you are saying something new in your own voice. Give one line a full week before judging it. If it still feels false, it is probably too big; shrink it until you can say it without wincing.
 
-## Daily affirmations in Peace Be Still
+## How do daily affirmations work in Peace Be Still?
 
 In its Mindset door, Peace Be Still gives you one line each morning and the same line at night, so the habit has two fixed moments.
 
@@ -13685,7 +13717,7 @@ A daily devotional is a nightly or morning practice of reading scripture and pra
 
 Published 21 November 2026 · Peace Be Still
 
-## Finding a quiet rhythm
+## How do you find a quiet rhythm?
 
 A daily devotional practice begins by choosing a consistent time. Many find that early morning, before the house wakes, allows for a clear mind. Others prefer the quiet of the evening. The goal is not to rush. It is to create a space where you can be still. You might start by reading a single Psalm. Let the words settle in your heart. If you are tired, you might listen to a whispered reading. This allows you to rest while hearing the scriptures aloud. Consistency matters more than the length of time you spend. Even a few minutes of focused reading can anchor your day. You do not need to perform or achieve anything. Simply show up and listen to what the text says.
 
@@ -13703,13 +13735,13 @@ The purpose of a devotional practice is to keep the word of God near. It is a wa
 
 You might also explore A Daily Devotional for the Black Woman | Where can I find a daily devotional for Black women? to see if that fits your needs. There are many ways to engage with the text. Whether you read or listen, the key is to stay humble. Do not look for shortcuts. Look for the message that the Lord has for you today. Let the words speak for themselves. You do not need to add your own thoughts to the scripture. Just let the text be enough.
 
-## Using technology for your quiet time
+## Can a phone help with your quiet time?
 
 Modern tools can help you maintain your rhythm. A phone app can be a useful companion for your daily devotional. It can hold the entire Bible and provide whispered readings for when you are weary. You might use a sleep timer to ensure the audio stops after you fall asleep. This is helpful for those who want to hear the word until the very end of their day. Look for tools that offer a free version forever so you can build your habit without worry. Some apps offer a paid plan for those who want more features. Always check that the app uses the translation you prefer, such as the King James Version or the Reina-Valera 1909.
 
 Be mindful of how you use your device. It should serve your quiet time, not distract from it. Turn off notifications that might pull your attention away. Use the app as a tool to open the Bible, not as a source of entertainment. When you are ready, the bottom of this page shows where to get Peace Be Still.
 
-## Staying consistent in your walk
+## How do you stay consistent in your walk?
 
 Consistency is a challenge for everyone. There will be days when you feel too busy or too tired. Do not let this discourage you. A daily devotional is not a test of your worth. It is a practice of grace. If you miss a day, simply start again the next morning. The Bible is always there. The words remain the same. "For the word of God is quick, and powerful, and sharper than any twoedged sword" (Hebrews 4:12). Trust in the power of the scripture itself. You do not need to manufacture a feeling. You only need to be present.
 
@@ -13756,7 +13788,7 @@ The Holy Bible app is a digital tool that provides access to scripture. While ma
 
 Published 19 November 2026 · Peace Be Still
 
-## Understanding how Bible apps work
+## How do Bible apps work?
 
 Many people look for a way to read the word of God on their phones. You might wonder if these tools require a payment. Some apps are funded by donations, while others use a subscription model. It is helpful to know what you are getting before you start your daily practice. Peace Be Still is built to be a quiet place for your morning and evening routine. We believe in being plain about how our app functions. You will find a free version that is always available. If you choose to support the work, there is a paid plan. We do not use trials that turn into surprise charges. We do not show ads that interrupt your time in the word.
 
@@ -13767,19 +13799,19 @@ When you open the app, you can read the King James Version or listen to whispere
 - No advertisements to distract you.
 - Clear options for your monthly or yearly support.
 
-## Finding a quiet space for scripture
+## Where can you find a quiet space for scripture?
 
 Your time with the Bible should be unhurried. Whether you are waking up or preparing for rest, the app should be a companion. We focus on the text of the King James Version. "Thy word is a lamp unto my feet, and a light unto my path" (Psalm 119:105). This is the foundation of our work. We do not want you to worry about hidden fees. We want you to focus on the verses. You can read or listen at your own pace. The sleep timer helps you settle into your nightly practice. You are in control of your experience at all times.
 
 We also provide Mi Refugio for those who prefer the Reina-Valera 1909. "Jehová es mi pastor; nada me faltará" (Salmos 23:1). This allows families to share scripture in their own language. Every feature is designed to keep the focus on the Bible. We keep the interface plain and simple. You will not find clutter or complex menus here. Just the word, the prayer, and the quiet.
 
-## Comparing different Bible app models
+## How do Bible app models differ?
 
 You may have seen other apps like the Creed Bible app, the Duomo Bible app, or the Haven Bible app. Each one has its own way of operating. Some rely on a free model, while others ask for a subscription. It is common to ask: Is the Creed Bible app free? What its listing says · Peace Be Still. Similarly, you might ask: Is the Duomo Bible app free? What its listing says · Peace Be Still. Or perhaps: Is the Haven Bible app free? What its listing says · Peace Be Still. We encourage you to look at the details of any app you download.
 
 Peace Be Still is different because we value transparency. We do not hide our costs. We do not use gimmicks to keep you subscribed. You choose the path that fits your life. If you want to use the free version, you are welcome. If you want to support the development of the app, you can choose a paid plan. We are here to serve your need for scripture.
 
-## Your daily practice with Peace Be Still
+## What can you do each day with Peace Be Still?
 
 The rhythm of your day matters. Starting with a prayer or a declaration can set a tone of peace. Ending the day with whispered Psalms can help you let go of the day's burdens. We provide the tools to make this a habit. You can use the Bible chat to ask questions. It will quote the King James Version for you. You can listen to Bible stories told in a Black church voice in Hush Harbor. These stories bring the history of the faith to life in a way that feels personal.
 
@@ -14151,7 +14183,7 @@ Before you download, look at the in-app purchases list and the store description
 
 What this page is best for: people who want daily affirmations without a subscription.
 
-## What to check
+## What should you check?
 
 - A free version, or just a trial? A trial runs out; a free version does not.
 
@@ -14163,11 +14195,11 @@ What this page is best for: people who want daily affirmations without a subscri
 
 - Privacy: if you write your own lines, where are they stored?
 
-## Or skip apps entirely
+## Can you skip apps entirely?
 
 You do not need an app at all: one line on a sticky note, said out loud each morning, is a complete practice. An app helps with variety, reminders and night sessions.
 
-## Signs of a fair free tier
+## What are the signs of a fair free tier?
 
 - It is useful every day without paying.
 
@@ -14175,7 +14207,7 @@ You do not need an app at all: one line on a sticky note, said out loud each mor
 
 - No pop-ups pushing you to decide now.
 
-## What is free in Peace Be Still
+## What is free in Peace Be Still?
 
 Peace Be Still's Mindset door has a free version that stays free, with no ads.
 
@@ -14221,7 +14253,7 @@ Finding free bedtime scripture audio without a trial means choosing a service th
 
 Published 15 December 2026 · Peace Be Still
 
-## What to look for in a nightly practice
+## What should you look for in a nightly practice?
 
 Choosing a way to end your day with scripture is a personal decision. Many people seek a rhythm that feels like a quiet conversation on a porch after dark. You want a tool that does not interrupt your peace with surprise charges or complicated sign-up steps. When you search for free audio, you are looking for a clear path to the Word.
 
@@ -14235,7 +14267,7 @@ Peace Be Still is designed for the end of the day. It offers the whole King Jame
 - Consider if the app offers specific journeys like Psalm Nights.
 - Verify if the service includes ads that might disrupt your quiet time.
 
-## Understanding your options for scripture audio
+## What are your options for scripture audio?
 
 There are many ways to listen to the Bible. Some services focus on a wide variety of translations, while others, like Peace Be Still, focus on the King James Version. When you look for audio, consider if you want a voice that feels familiar. In Hush Harbor, you will find Bible stories told in a Black church voice. In Mi Refugio, you can listen to the Reina-Valera 1909.
 
@@ -14243,7 +14275,7 @@ Not every app is the same. Some are built for quick information, while others ar
 
 Remember that you do not need a complex setup to hear the Word. A simple app on your phone can be enough. If you find an app that asks for a credit card immediately, you might want to look for one that offers a free plan first. Peace Be Still is built to be a companion for your evenings.
 
-## How to choose the right path
+## How do you choose the right path?
 
 Your choice depends on what you need tonight. Do you want to read the text yourself, or do you prefer to listen? Do you want to chat with an AI about a specific verse, or do you want a guided story? These are the questions that help you decide. Peace Be Still opens with this exact question to help you find your way.
 
@@ -14251,7 +14283,7 @@ The God's Word door is where you will find the Bible, whispered Psalms, and dail
 
 Take your time to explore. There is no rush to decide. A nightly practice is meant to be a comfort, not a chore. If you find that the free version of an app meets your needs, you can stay there as long as you like. If you want more, the paid plan is always an option, but it is never required to start.
 
-## A table for your decision
+## How do the options compare?
 
 Deciding on a tool for your nightly scripture practice is about matching your habits to the features provided. Use this table to see how different needs align with what you might look for in a service.
 
@@ -14299,7 +14331,7 @@ Peace Be Still is a nightly practice and morning companion for women seeking the
 
 Published 19 November 2026 · Peace Be Still
 
-## Finding a quiet place to read
+## Where can you find a quiet place to read?
 
 The morning is a good time to sit with the Word. Many women look for a space that feels like home. Peace Be Still offers a place to read or hear the King James Bible. You can start your day with a daily Bible story. These stories include Bible stories told in a Black church voice in Hush Harbor. It is a simple way to keep your heart turned toward the Lord. You do not need to rush. The app is built for a slow and steady walk through the scriptures.
 
@@ -14311,19 +14343,19 @@ Some days feel heavy. You may want to hear the Psalms whispered at the end of th
 - Use the AI Bible chat for study.
 - Access Mi Refugio in Spanish.
 
-## A practice for the whole family
+## Can the whole family join in?
 
 Faith is a journey for the whole house. If your family speaks Spanish, Mi Refugio is there for you. It uses the Reina-Valera 1909. You can read the Bible and use the chat in Spanish. It is a way to bring the Word into your home in a language that feels natural. We believe in keeping things plain and honest. There are no ads to interrupt your time with the Lord. You can choose to stay in the free version forever. If you want more, you can choose a paid plan.
 
 There are no trials to track. You will not find surprise charges on your statement. We want you to feel at peace when you open the app. It is a tool, not a distraction. Whether you are a mother, a grandmother, or a young woman starting her walk, there is a place for you here.
 
-## Walking with the Word
+## How do you walk with the Word?
 
 "Thy word is a lamp unto my feet, and a light unto my path." (Psalm 119:105). This is the foundation of our work. We do not offer quick fixes or magic words. We offer the text of the Bible. You can read it or hear it. The whispered readings are meant to help you focus on the scripture. The Bible stories told in a Black church voice help you see yourself in the history of the faith. It is a simple, unhurried way to live out your devotion.
 
 Take your time with the verses. Let them sink into your heart. The AI chat is there if you have a question about a specific verse. It will only give you the KJV text. It does not add its own thoughts. This keeps the focus on the Word itself. We hope this becomes a steady part of your morning and your night.
 
-## Your daily rhythm
+## What could your daily rhythm look like?
 
 A daily practice is about showing up. It is not about being perfect. It is about being present. You can open the app while you drink your coffee. You can open it when you lay your head down at night. The interface is clean and quiet. It is designed to be a sanctuary on your phone. You can trust that the content will remain true to the scripture.
 
@@ -14465,11 +14497,11 @@ Each night, finish this sentence out loud with one specific thing from today: �
 
 What this page is best for: people who want a simple thankfulness habit that does not feel forced.
 
-## Make it specific
+## How do you make it specific?
 
 “I am grateful for my family” is true but easy to say without feeling. “I am thankful my daughter laughed at dinner” puts you back in the moment. Name a person, a place or a minute from today.
 
-## Gratitude lines to start with
+## Which gratitude lines can you start with?
 
 - “Today I am thankful for one thing that went right: …”
 
@@ -14485,7 +14517,7 @@ What this page is best for: people who want a simple thankfulness habit that doe
 
 Night works well for looking back on the day. Morning works for looking ahead: “I am thankful for the chance to start again.” Pick one and keep it at the same moment.
 
-## Gratitude in Peace Be Still
+## Where is gratitude in Peace Be Still?
 
 Peace Be Still's Mindset door includes a night session called “Thank You, Already”, and a journal for the specific thank-yous.
 
@@ -14533,7 +14565,7 @@ Each night, answer one prompt in two or three sentences. Name something specific
 
 What this page is best for: people starting a gratitude journal, or restarting one that went stale.
 
-## For any day
+## Which prompts work on any day?
 
 - What was the best ten minutes of today?
 
@@ -14555,7 +14587,7 @@ What this page is best for: people starting a gratitude journal, or restarting o
 
 - What did I learn today?
 
-## For hard weeks
+## Which prompts help in hard weeks?
 
 - What got me through today?
 
@@ -14571,7 +14603,7 @@ What this page is best for: people starting a gratitude journal, or restarting o
 
 - What is a kindness someone showed me, even a stranger?
 
-## For mornings, and the long view
+## Which prompts fit mornings and the long view?
 
 - What am I glad I get to do today?
 
@@ -14589,7 +14621,7 @@ What this page is best for: people starting a gratitude journal, or restarting o
 
 - What would I want to remember about this season?
 
-## A gratitude journal in Peace Be Still
+## Can you keep a gratitude journal in Peace Be Still?
 
 Peace Be Still's Mindset door has a journal that stays on your phone, and a night session, “Thank You, Already”, for ending the day on thanks.
 
@@ -14637,7 +14669,7 @@ Lie down, relax your body from the feet up, then picture one scene with all your
 
 What this page is best for: people who cannot switch off their thoughts at night and like picturing things.
 
-## A short script to try tonight
+## What is a short script to try tonight?
 
 - Lie on your back. Breathe out slowly three times.
 
@@ -14651,7 +14683,7 @@ What this page is best for: people who cannot switch off their thoughts at night
 
 - Find somewhere to sit. Stay there. Nothing is next.
 
-## What makes a good sleep visualization
+## What makes a good sleep visualization?
 
 - One place, not a journey through many.
 
@@ -14663,11 +14695,11 @@ What this page is best for: people who cannot switch off their thoughts at night
 
 - An ending that is just quiet, so nothing pulls you back awake.
 
-## Listening to one
+## How do you listen to one?
 
 If you use a recording, choose a soft voice, little or no music, and a sleep timer so the audio fades rather than stopping suddenly or rolling into something else.
 
-## Guided visualizations in Peace Be Still
+## Where are guided visualizations in Peace Be Still?
 
 Peace Be Still's Imagination Nights are whispered sleep visualizations: a body settle, a short teaching, one scene, then quiet.
 
@@ -15053,7 +15085,7 @@ Pray.com's help page says to check your bank or card statement first: a charge f
 
 - Google Play: Google Play Store › Menu › Subscriptions › Pray.com › Cancel.
 
-Pray.com warns not to delete your account before the subscription is cancelled, because deleting it often does not stop billing. If you still cannot find it, its help page asks you to contact support with your account email, the last 4 digits of the card and a screenshot of the charge. Sources: Pray.com Help, “How to Cancel Your Pray.com Subscription” (3 Feb 2026) and “Cancelling a Pray.com trial or subscription from Google”, both read 21 Nov 2026.
+Pray.com warns not to delete your account before the subscription is cancelled, because deleting it often does not stop billing. If you still cannot find it, its help page asks you to contact support with your account email, the last 4 digits of the card and a screenshot of the charge. Sources: Pray.com Help, “How to Cancel Your Pray.com Subscription” (updated 4 Feb 2026) and “Cancelling a Pray.com trial or subscription from Google”, both read 21 Nov 2026.
 
 ## How to cancel Glorify
 
@@ -15490,7 +15522,7 @@ What this page is best for: anyone who wants to stop the next Calm charge.
 
 Look at the receipt email or card statement. “Apple” or “APPLE.COM/BILL” means Apple; “Google” means Google Play; “Calm” means the website. Calm's help page says Calm cannot access or cancel subscriptions made through Apple, so an Apple subscription has to be cancelled with Apple.
 
-## Calm's steps for each
+## How do you cancel Calm, step by step?
 
 From Calm's help page, “How to cancel your subscription” (edited 28 Oct 2026, read 21 Nov 2026):
 
@@ -15502,11 +15534,11 @@ From Calm's help page, “How to cancel your subscription” (edited 28 Oct 2026
 
 Calm says that after you cancel, the subscription does not renew and you keep Premium access until the end of the current billing period.
 
-## How to check it worked
+## How do you check it worked?
 
 On iPhone, a cancelled subscription shows an expiry date instead of a Cancel button. On Google Play, it shows as cancelled in Subscriptions. Keep the confirmation email if you get one.
 
-## Where Peace Be Still fits
+## Where does Peace Be Still fit?
 
 Peace Be Still is an app on the App Store and Google Play with no trial and a free version that stays free; its Mindset door has daily lines and whispered nights.
 
@@ -15659,7 +15691,7 @@ Website: log in at headspace.com in a browser, go to headspace.com/subscription/
 
 What this page is best for: anyone who wants to stop the next Headspace charge.
 
-## Headspace's steps
+## How do you cancel Headspace, step by step?
 
 From Headspace's help page, “How do I cancel my subscription?” (edited 1 Dec 2025, read 21 Nov 2026):
 
@@ -15669,15 +15701,15 @@ From Headspace's help page, “How do I cancel my subscription?” (edited 1 Dec
 
 - Bought through Google Play: open the Google Play Store, tap Menu › Subscriptions, tap the subscription, tap Cancel subscription and follow the instructions.
 
-## Refunds
+## Can you get a refund?
 
 Headspace's page says website subscriptions are non-refundable, though it will review special circumstances if you contact support, and that Apple and Google Play purchases are subject to those stores' own refund policies. For an Apple refund, use Apple's “Report a Problem” page; for Google Play, use Google's refund request.
 
-## Family plans
+## What about family plans?
 
 Headspace's help centre says only the Family Plan's primary account holder can cancel it.
 
-## Where Peace Be Still fits
+## Where does Peace Be Still fit?
 
 Peace Be Still is an app on the App Store and Google Play with no trial and a free version that stays free; its Mindset door has daily lines and whispered nights.
 
@@ -15734,11 +15766,11 @@ iPhone: Settings › your name › Subscriptions › I am › Cancel Subscriptio
 
 What this page is best for: anyone who wants to stop the next charge from the I am affirmations app.
 
-## What the listing says
+## What does the listing say?
 
 Its US App Store listing (checked 21 Nov 2026) names the seller as Monkey Taps and offers I am Premium as a monthly or yearly auto-renewable subscription, or a lifetime purchase. We found no cancel page on the developer's website, so the store steps below are the official route.
 
-## Cancel on iPhone or iPad
+## How do you cancel on iPhone or iPad?
 
 Apple's steps (Apple Support, “Cancel a subscription from Apple”):
 
@@ -15752,11 +15784,11 @@ Apple's steps (Apple Support, “Cancel a subscription from Apple”):
 
 - If there is no Cancel button, or an expiry date shows in red, it is already cancelled.
 
-## Cancel on Android
+## How do you cancel on Android?
 
 Google's steps (Google Play Help): open the Play Store, tap your profile icon › Payments & subscriptions › Subscriptions, choose the subscription and tap Cancel subscription, then follow the instructions. If you do not see it, check you are signed in to the Google account you paid with.
 
-## If you'd like a calmer daily line
+## Would you like a calmer daily line?
 
 Peace Be Still's Mindset door gives you one line to say out loud each morning, with no trial and a free version that stays free.
 
@@ -15892,7 +15924,7 @@ Write one wish in a sentence, picture a small moment that would happen after it 
 
 What this page is best for: people curious about manifesting who want a grounded, unhurried way to try it.
 
-## A calm, five-step method
+## How do you manifest, in five calm steps?
 
 - One wish, one sentence. “I live in a quiet flat near the park.”
 
@@ -15904,15 +15936,15 @@ What this page is best for: people curious about manifesting who want a grounded
 
 - Let go of the timeline. Checking for signs every hour turns hope into anxiety.
 
-## What manifesting is, and what it is not
+## What is manifesting, and what is it not?
 
 It is a way of using imagination and attention to stay clear and steady about what you want. It is not magic, and it does not replace work, money, health care or other people's choices. Anyone who promises a house, a partner or a sum of money from a method is selling something.
 
-## Why many people do it at night
+## Why do many people do it at night?
 
 The drowsy minutes before sleep are quiet and easy to fill with one scene. Ending the day on a hopeful picture is also simply calmer than ending it on the news.
 
-## Manifesting, calmly, in Peace Be Still
+## How do you manifest calmly in Peace Be Still?
 
 Do this in the app: write your scene in the journal, then play an Imagination Night, a whispered session that ends in quiet.
 
@@ -16072,7 +16104,7 @@ Write what you want (“be calmer at work”), turn it into a present-tense “I
 
 What this page is best for: people who want to write their own lines instead of borrowing generic ones.
 
-## Five steps
+## What are the five steps?
 
 - Name the change in plain words.
 
@@ -16084,7 +16116,7 @@ What this page is best for: people who want to write their own lines instead of 
 
 - Say it out loud. Cut any word you would never say in real life.
 
-## Before and after
+## What does a line look like before and after?
 
 Before | After
 
@@ -16096,7 +16128,7 @@ Everyone loves me. | I can say no kindly and still be loved.
 
 I will be successful. | I start with the task I have been avoiding and give it twenty honest minutes.
 
-## Common mistakes
+## What are the common mistakes?
 
 - Future tense (“I will…”) keeps it far away.
 
@@ -16104,7 +16136,7 @@ I will be successful. | I start with the task I have been avoiding and give it t
 
 - Too many lines: one you use beats ten you forget.
 
-## Writing your own in Peace Be Still
+## Can you write your own in Peace Be Still?
 
 Peace Be Still's Mindset declarations were written with these same rules, and its journal stays on your phone for your own lines.
 
@@ -16226,7 +16258,7 @@ Write “I am” plus one quality you can show today, then add a small action: �
 
 What this page is best for: people who like the “I am” form and want lines that feel honest rather than boastful.
 
-## How to write an “I am” affirmation
+## How do you write an “I am” affirmation?
 
 - Choose one quality you need today: steady, patient, prepared, kind, rested.
 
@@ -16236,7 +16268,7 @@ What this page is best for: people who like the “I am” form and want lines t
 
 - Read it aloud. If it sounds like a slogan, make it plainer.
 
-## Examples of “I am” affirmations
+## What are some “I am” affirmations?
 
 - “I am calm enough to handle the next ten minutes.”
 
@@ -16248,11 +16280,11 @@ What this page is best for: people who like the “I am” form and want lines t
 
 - “I am glad to see the people I live with, and I let them see it.”
 
-## When “I am” feels too strong
+## What if “I am” feels too strong?
 
 Try “I am learning to…” or “I am becoming…”. “I am learning to say no kindly” is still present tense and much easier to believe on a hard day.
 
-## “I am” lines in Peace Be Still
+## Where are “I am” lines in Peace Be Still?
 
 Peace Be Still's Mindset declarations use the same present-tense voice, and you can keep your own lines in its journal.
 
@@ -16650,7 +16682,7 @@ Check the chat's data or privacy settings for a training switch, read the privac
 
 What this page is best for: anyone who talks to an AI chat about personal things.
 
-## Three questions to ask of any AI chat
+## What should you ask of any AI chat?
 
 - Training: may my chats be used to improve the model, and is that on by default?
 
@@ -16658,7 +16690,7 @@ What this page is best for: anyone who talks to an AI chat about personal things
 
 - Control: is there a setting or a mode that turns this off?
 
-## ChatGPT's own settings
+## What do ChatGPT's own settings do?
 
 From OpenAI's Data Controls FAQ (read 21 Nov 2026):
 
@@ -16668,11 +16700,11 @@ From OpenAI's Data Controls FAQ (read 21 Nov 2026):
 
 - Temporary Chats do not appear in your history, do not create memories and are not used to improve models; OpenAI says they may be kept for up to 30 days for safety.
 
-## A practical rule
+## What is a practical rule?
 
 Leave out names, addresses and anything you would not want a stranger to read in a free AI chat, unless its policy says plainly that chats are not kept and not used for training.
 
-## How Peace Be Still handles it
+## How does Peace Be Still handle it?
 
 Peace Be Still's Mindset chat says where your words go before you type anything, and a paid plan gives up to 50 messages a day that the AI service does not use to improve its AI.
 
@@ -16813,7 +16845,7 @@ Peace Be Still is a phone app designed for your nightly practice. It allows you 
 
 Published 18 November 2026 · Peace Be Still
 
-## Reading the Word without a connection
+## Can you read the Word without a connection?
 
 Many people look for a way to read scripture when they are away from home or when the internet signal is weak. A reliable Bible app should provide access to the text regardless of your connection status. Peace Be Still is built to support your daily habit of reading or listening to the King James Bible. You can spend time in the Psalms or the Gospels whenever you feel the need for quiet reflection. This approach ensures that your time with the Lord remains steady and undisturbed by technical issues. Whether you are in a remote area or simply want to avoid data usage, having the text stored on your device is a helpful feature for any believer.
 
@@ -16825,19 +16857,19 @@ The app includes the whole King James Bible to read, and most chapters read alou
 - Read Bible stories told in a Black church voice in Hush Harbor.
 - Access Mi Refugio in Reina-Valera 1909.
 
-## Understanding our pricing and access
+## What does it cost, and what can you access?
 
 We believe in transparency regarding how our app is built and paid for. Peace Be Still offers a free version forever for those who wish to use the basic features. If you choose to support the work, there is a paid plan for $7.99 a month or $39.99 a year. We do not offer a trial period, and there are no surprise charges or hidden fees. We also do not include any advertisements in the app. This allows you to focus entirely on the scripture without distraction. You will not find any promotional content interrupting your prayer or reading time.
 
 Our goal is to provide a simple, unhurried space for your daily walk with God. By keeping the app free of ads and trials, we ensure that your experience remains focused on the text. You can trust that the app will function as described. The bottom of this page shows where to get Peace Be Still.
 
-## A space for the whole family
+## Is there room for the whole family?
 
 We want to serve families who prefer to read in different languages. Mi Refugio provides a space for Spanish-speaking families to engage with the Reina-Valera 1909. This is part of our commitment to making the Word accessible to everyone. You can use the Bible chat, which is AI and clearly labelled as such, to ask questions. The chat quotes KJV verses word for word. This feature is intended to help you find specific passages quickly. It is a tool for your study, not a replacement for your own reading of the Holy Scriptures.
 
 In addition to the text, we provide Bible stories told in a Black church voice in Hush Harbor. These stories are meant to help you connect with the history and the people of the Bible. We hope these resources help you in your daily practice. Whether you are reading alone or with your children, these tools are here to support your faith.
 
-## Scripture for your quiet moments
+## Which scripture fits your quiet moments?
 
 The Bible is full of promises and guidance for every season of life. Psalm 46:10 says, "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth." This verse reminds us of the importance of quietness before the Lord. Our app is named after this call to stillness. We want to provide a digital space that reflects this peace. You can use the app to read or listen to these words at any time of day.
 
@@ -16885,19 +16917,19 @@ Not always. Free chat goes to free AI providers, which may keep what you type an
 
 Published 9 December 2026 · Updated 23 December 2026 · Peace Be Still
 
-## Free chat is not private
+## Is free chat private?
 
 Each free message travels through our service to an AI provider, which writes the answer: Cloudflare Workers AI, Google Gemini's free tier or a free model reached through OpenRouter. These providers may keep and use what you type to improve their services, and people at those companies may read it. Leave out names and anything that identifies you or someone else.
 
 Two cases are different. For ages 13 to 17, free chat is answered only by Cloudflare Workers AI, which does not train on it; when a conversation shows signs of danger, the paid AI service also checks the answers. And your first chat on an iPhone is not used to improve the AI: that one conversation, up to the free day's messages, goes to the same paid service as a paid plan. On Android and the web, the first chat is the normal free chat, with its own notice first.
 
-## What paid chat changes
+## What does paid chat change?
 
 With a paid plan, up to 50 messages each day go to a paid AI service under terms that do not let it use what you type to train or improve its AI. After that, or while the paid service is down, you can choose free chat, and the app always asks first.
 
 A session made for you is different. Free AI providers write the session script from your words, and they may keep what you write and learn from it. The request form says so before you send. For ages 13 to 17, no free provider that may learn from it is used.
 
-## What we keep, and what stays on your phone
+## What do we keep, and what stays on your phone?
 
 There is no account, and we do not store the text of your chat messages. We do keep an answer you report, for 90 days; on a paid plan, a short memory summary and your made-for-you sessions, which you can delete in Settings; and a few records with no words in them under a random install id.
 
@@ -16948,7 +16980,7 @@ Pick one theme a week, answer one prompt a day for ten minutes, and at the end o
 
 What this page is best for: people who want to understand themselves better and like thinking on paper.
 
-## Values and energy
+## What do you value, and what gives you energy?
 
 - When did I last lose track of time, and what was I doing?
 
@@ -16962,7 +16994,7 @@ What this page is best for: people who want to understand themselves better and 
 
 - What would I do with a free Saturday and no obligations?
 
-## People and fears
+## Which people and fears shape you?
 
 - Who do I feel most like myself around?
 
@@ -16976,7 +17008,7 @@ What this page is best for: people who want to understand themselves better and 
 
 - What did I believe about myself as a child that I still carry?
 
-## The future, and more
+## What do you want from the future?
 
 - What would a good ordinary day look like a year from now?
 
@@ -16992,7 +17024,7 @@ What this page is best for: people who want to understand themselves better and 
 
 Use the same six questions again in a month; changed answers are often the most useful part.
 
-## Journaling in Peace Be Still
+## How does journaling work in Peace Be Still?
 
 Peace Be Still's Mindset door keeps your journal on your phone, never on our servers, and pairs it with a daily line and nightly sessions.
 
@@ -17040,7 +17072,7 @@ Set a ten-minute timer. Write the worry in full, then answer: what is in my cont
 
 What this page is best for: people whose worries loop at night or before big days.
 
-## Get it out
+## How do you get the worry out?
 
 - What exactly am I worried about? Write all of it.
 
@@ -17050,7 +17082,7 @@ What this page is best for: people whose worries loop at night or before big day
 
 - What would I tell a friend who wrote this?
 
-## Sort it
+## How do you sort it?
 
 - Which parts can I control, and which can't I?
 
@@ -17062,11 +17094,11 @@ What this page is best for: people whose worries loop at night or before big day
 
 Affirmations are not medical care. If worry is getting in the way of your days, a doctor or a licensed counselor can help. If you are thinking about hurting yourself, call or text 988, the Suicide & Crisis Lifeline (United States), any time.
 
-## Close the loop
+## How do you close the loop?
 
 End every entry the same way, with one line such as “I have written it down. I can put it away until morning.” A fixed ending tells your mind the session is over. Writing earlier in the evening, not in bed, keeps the bed for sleep.
 
-## Writing it down in Peace Be Still
+## Where can you write it down in Peace Be Still?
 
 Peace Be Still's Mindset door has a journal that stays on your phone, a Calm topic for its daily lines, and a chat that shows the 988 Lifeline straight away if you mention self-harm.
 
@@ -17114,7 +17146,7 @@ Psalm 91 is a passage of scripture found in the King James Bible. It is often tu
 
 Published 5 December 2026 · Peace Be Still
 
-## Finding rest in the words of the Psalm
+## Where can you find rest in the words of the Psalm?
 
 Many people find that ending the day with the familiar cadence of the King James Version brings a sense of stillness. When the house is quiet and the day is done, listening to the scriptures can help you set aside the burdens of the hours that have passed. Psalm 91:1-2 says, "He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty. I will say of the LORD, He is my refuge and my fortress: my God; in him will I trust."
 
@@ -17125,19 +17157,19 @@ This chapter is a frequent companion for those who seek to center their thoughts
 - Use whispered Psalms for sleep.
 - Reflect on daily Bible stories.
 
-## A space for quiet reflection
+## Where can you reflect quietly?
 
 Peace Be Still is designed to be a simple tool for your evening routine. When you open the app, you are greeted with a single question: "What do you need tonight?" From there, you can choose to enter the God's Word door. This space contains the complete King James Bible, along with audio readings for most chapters. It is a place to be still and listen.
 
 For those who prefer a guided experience, the app offers Psalm Nights. These are whispered readings of the Psalms, intended to accompany your nightly practice. There are no distractions here, no advertisements, and no complicated settings to navigate. It is simply you and the scripture, presented in a way that respects the quiet of the evening. Whether you are seeking the comfort of Psalm 91 or another passage, the text remains the same, word for word, as it is written in the King James Version.
 
-## Bible stories and daily declarations
+## Are there Bible stories and daily declarations?
 
 In addition to the Psalms, you can explore other journeys within the app. Hush Harbor offers Bible stories told in a Black church voice, providing a familiar and comforting way to hear the scriptures. For those who speak Spanish, Mi Refugio provides access to the Reina-Valera 1909 translation, along with a chat feature that quotes the text directly. These resources are meant to support your personal walk with the Word.
 
 The app also features a daily Bible story and a morning declaration. These are intended to help you start and end your day with scripture. The Bible chat feature is powered by AI and is clearly labeled as such. It is designed to quote verses word for word from the King James text, ensuring that your interactions remain rooted in the Bible. It is a straightforward approach to engaging with the Word of God.
 
-## Understanding the app structure
+## How is the app laid out?
 
 Peace Be Still is an app for iPhone and Android developed by Spry Labs. It is available on the App Store and Google Play for those who wish to use it as part of their nightly practice. The app is built on the belief that scripture should be accessible and easy to navigate. There is a free version available that allows you to read the entire King James Bible, listen to most chapters, and access a daily story, among other features.
 
@@ -17571,7 +17603,7 @@ Before you subscribe, check five things: where your journal and scenes are store
 
 What this page is best for: people comparing manifestation, affirmation or law of assumption apps.
 
-## Five things to check
+## What five things should you check?
 
 - Privacy: are your journal entries on your phone or on a server? Is chat or text used to train AI? Read the privacy policy, not the store blurb.
 
@@ -17583,7 +17615,7 @@ What this page is best for: people comparing manifestation, affirmation or law o
 
 - Cancelling: where you paid (Apple, Google Play or the website) is where you cancel. Deleting an app does not cancel it.
 
-## Features that matter
+## Which features matter?
 
 - Sleep sessions that end in quiet, with a timer that fades out.
 
@@ -17593,7 +17625,7 @@ What this page is best for: people comparing manifestation, affirmation or law o
 
 - A dark screen at night.
 
-## Red flags
+## What are the red flags?
 
 - Pressure: countdown timers and one-time-only offers.
 
@@ -17601,7 +17633,7 @@ What this page is best for: people comparing manifestation, affirmation or law o
 
 - No way to try anything before paying.
 
-## How Peace Be Still does it
+## How does Peace Be Still do it?
 
 Peace Be Still's Mindset door was built against this checklist: your journal stays on your phone, there is no trial, and the free version stays free.
 
@@ -17653,7 +17685,7 @@ Pick one prompt a night, write for five minutes, and finish with one small actio
 
 What this page is best for: people who keep a journal and want prompts for the wishes they think about most.
 
-## Getting clear
+## Which prompts help you get clear?
 
 - What do I hope for, in one sentence?
 
@@ -17669,7 +17701,7 @@ What this page is best for: people who keep a journal and want prompts for the w
 
 - What would I stop worrying about if it happened?
 
-## Picturing the moment after
+## Which prompts help you picture the moment after?
 
 - What is the first ordinary morning like, after it comes true?
 
@@ -17685,7 +17717,7 @@ What this page is best for: people who keep a journal and want prompts for the w
 
 - Describe one detail nobody else would notice.
 
-## Noticing steps
+## Which prompts help you notice steps?
 
 - What is one thing I can do tomorrow that the future me would thank me for?
 
@@ -17699,7 +17731,7 @@ What this page is best for: people who keep a journal and want prompts for the w
 
 - If nothing changed for a year, how would I still want to live?
 
-## Prompts and scenes in Peace Be Still
+## Where do prompts and scenes go in Peace Be Still?
 
 Peace Be Still's Mindset door turns your answer to “the moment after” into your nightly scene, and keeps the rest in a journal on your phone.
 
@@ -17850,7 +17882,7 @@ Look for short daily lines you can say out loud, night sessions that end in quie
 
 What this page is best for: people looking for one app for daily affirmations and calm nights.
 
-## What a good mindset app does
+## What does a good mindset app do?
 
 - Gives you something small to do every day.
 
@@ -17862,7 +17894,7 @@ What this page is best for: people looking for one app for daily affirmations an
 
 - Shows help lines straight away if you mention self-harm.
 
-## What it shouldn't do
+## What shouldn't it do?
 
 - Promise money, love or health.
 
@@ -17874,7 +17906,7 @@ What this page is best for: people looking for one app for daily affirmations an
 
 An app can support a daily habit. It is not a substitute for a counselor when you are struggling, and a good one will say so.
 
-## The Mindset door in Peace Be Still
+## What is behind the Mindset door in Peace Be Still?
 
 Peace Be Still opens with “What do you need tonight?” and one of the two doors is Mindset.
 
@@ -17926,7 +17958,7 @@ Before you open any app: stand by the window, take two slow breaths, say one lin
 
 What this page is best for: people whose mornings start in a rush and who want one calm minute that belongs to them.
 
-## A two-minute morning routine
+## What does a two-minute morning routine look like?
 
 - Phone face down until you have finished.
 
@@ -17938,7 +17970,7 @@ What this page is best for: people whose mornings start in a rush and who want o
 
 - Start the day. That is the whole thing.
 
-## Morning affirmations for different days
+## Which morning affirmations fit different days?
 
 - A day you dread: “I start with the task I have been avoiding and give it twenty honest minutes.”
 
@@ -17952,7 +17984,7 @@ What this page is best for: people whose mornings start in a rush and who want o
 
 Tie the line to an object, not a time. A sticky note on the kettle or the bathroom mirror works better than an alarm, because you see it at the moment you need it. If you miss a morning, say it on the drive or the walk; there is no streak to lose.
 
-## Morning affirmations in Peace Be Still
+## How do morning affirmations work in Peace Be Still?
 
 Peace Be Still's Mindset door opens each morning on one line to say out loud, and gives you at most one gentle reminder, which you can turn off.
 
@@ -18642,11 +18674,11 @@ Swap “I am perfect” for something true and slightly hopeful: “I am learnin
 
 What this page is best for: people who have tried affirmations, felt silly, and want ones that sound like a real person.
 
-## Why some affirmations feel fake
+## Why do some affirmations feel fake?
 
 Your mind argues with a sentence that sounds untrue. “I love everything about my life” on a hard week invites a list of exceptions. A line like “I can get through today one task at a time” gives it nothing to argue with. Small, specific and present tense works better than big and general.
 
-## 15 positive affirmations by need
+## Which positive affirmations fit what you need?
 
 - Calm: “I let my shoulders drop. Nothing needs me to rush this morning.” · “I give myself ten quiet minutes before anyone else gets my attention.” · “I can do one thing at a time.”
 
@@ -18660,11 +18692,11 @@ Your mind argues with a sentence that sounds untrue. “I love everything about 
 
 - Starting over: “I treat myself like someone I am rooting for.” · “A bad hour is not a bad day.”
 
-## How to make one your own
+## How do you make one your own?
 
 Take any line above and change one word so it fits your life: the name of the task, the room, the person. Then say it in your normal speaking voice. If it sounds like you, keep it.
 
-## Positive affirmations in Peace Be Still
+## How do positive affirmations work in Peace Be Still?
 
 Peace Be Still's Mindset door was written in this plain style: one line a day, sorted by topic, to say out loud.
 
@@ -18712,7 +18744,7 @@ Catch the thought (“I always mess this up”), check it (“Always? I got the 
 
 What this page is best for: people who notice a harsh inner voice and want a practical way to talk back to it.
 
-## Catch, check, change
+## What is catch, check, change?
 
 - Catch the thought. Write it down word for word.
 
@@ -18720,7 +18752,7 @@ What this page is best for: people who notice a harsh inner voice and want a pra
 
 - Change it to something accurate and useful, with one next step.
 
-## Examples of rewrites
+## What do rewritten thoughts look like?
 
 Harsh thought | Fair self-talk
 
@@ -18732,11 +18764,11 @@ I'll never get this done. | I can do twenty honest minutes on it now.
 
 I ruined the whole day. | A bad hour is not a bad day.
 
-## Practise when it's easy
+## Why practise when it's easy?
 
 Rewrite one thought a day in writing, when you are calm. It builds the habit so that it is there when you are not calm. Saying one steady line out loud each morning gives you a ready-made answer.
 
-## Self-talk in Peace Be Still
+## Where does self-talk fit in Peace Be Still?
 
 Peace Be Still's Mindset door gives you a steady line each day, a journal on your phone for rewrites, and a calm chat for the thoughts that keep circling.
 
@@ -18892,7 +18924,7 @@ Peace Be Still is an app for the end of the day, on iPhone and Android. It offer
 
 Published 8 December 2026 · Peace Be Still
 
-## How to settle your heart at night
+## How do you settle your heart at night?
 
 The day often leaves us with heavy hearts and busy minds. You may look for a way to quiet the noise before you rest. A nightly practice of reading scripture can help you turn your focus toward the Lord. You might find comfort in the words of the Psalmist as you prepare for sleep. Peace Be Still provides a space for this quiet time. You can listen to whispered Psalms or read the King James Bible.
 
@@ -18903,19 +18935,19 @@ Some find peace in hearing the stories of the Bible told in a familiar way. In H
 - Scripture reading in the Reina-Valera 1909
 - Daily declarations for your morning
 
-## Using the Word for your evening prayer
+## How can you use the Word for your evening prayer?
 
 When you open the app, you will see two doors: God's Word and Mindset. The God's Word door holds the tools for your nightly practice. You can read the whole King James Bible or listen to most chapters read aloud. If you have questions about scripture, you can use the Bible chat. This feature is AI, labelled as AI, and it quotes verses word for word from the King James text. It is a simple way to engage with the Bible.
 
 You might ask yourself, "What is a Bible verse for sleep prayer?" The app allows you to explore these verses at your own pace. There is no rush and no pressure to complete a set task. You simply open the app, choose your path, and spend time in the text. It is a way to keep your mind on things above before you close your eyes for the night.
 
-## A steady space for your daily walk
+## Where can you keep a steady daily walk?
 
 Consistency is a gift in a busy life. You can use the app each morning and evening to keep your heart steady. The daily Bible story and the morning declarations offer a rhythm to your day. You do not need to worry about surprise charges or trials. The app is built to be a quiet companion for your walk with the Lord. It is available on iPhone and Android to help you maintain your practice.
 
 We understand that many families look for a way to bring the Bible into their home. Whether you are reading alone or with your children, the app provides a clear path. You can read A prayer for sleep you can pray tonight to get started. The goal is to provide a simple, unhurried experience. You can focus on the scripture and let the rest of the world fade away for a few moments.
 
-## Keeping your focus on the scripture
+## How do you keep your focus on the scripture?
 
 The King James Version offers a beauty that many find grounding. You will find the full text available to you at any time. If you prefer to listen, most chapters are read aloud. This is helpful when your eyes are tired at the end of a long day. You can simply listen to the Word as you lie down. Remember that the app does not offer medical advice or promise any specific outcome for your sleep.
 
@@ -19321,7 +19353,7 @@ Read the privacy policy for three things: where entries are stored, whether any 
 
 What this page is best for: anyone choosing a journal or AI journal app for personal writing.
 
-## Five checks
+## Which five checks should you make?
 
 - Storage: on your phone only, synced to your own cloud, or on the company's servers?
 
@@ -19333,15 +19365,15 @@ What this page is best for: anyone choosing a journal or AI journal app for pers
 
 - Delete and export: can you get your words out, and delete them for good?
 
-## Where to look
+## Where should you look?
 
 The App Store's privacy label is a summary written by the developer. The privacy policy is the binding text: search it for “store”, “server”, “train”, “third party” and “delete”.
 
-## A simple rule
+## What is a simple rule to follow?
 
 If you would not want it read aloud, keep it in a journal that stays on your phone, and keep it out of any free AI chat.
 
-## Privacy in Peace Be Still
+## How does Peace Be Still handle your journal's privacy?
 
 Peace Be Still keeps the journal on your phone: its privacy policy says journal entries stay there and are never received. The chat is the part that leaves your phone, and the app says so before your first one.
 
@@ -19405,7 +19437,7 @@ Sometimes you may have questions about a verse you just read. Our Bible chat is 
 
 We believe that your time with the Bible should be free from interruptions. You will find no ads on our pages. We offer a free version that is available to everyone, forever. If you choose to support our work, there is a paid plan. This ensures that the app remains a quiet place for your daily practice. We are building a space that feels like a grandmother's front porch after dark. It is unhurried, plain, and warm. You will find that the app is designed to be a companion for your morning and evening routines. It is a place where you can return day after day to find the scriptures waiting for you. The bottom of this page shows where to get Peace Be Still.
 
-## Finding rest in the shadow of the Almighty
+## What does it mean to rest in the shadow of the Almighty?
 
 Beyond Psalm 23, many find solace in other parts of the book of Psalms. We have created a specific resource called Psalm 91 Prayer for Sleep: Rest in the Shadow of the Almighty. This page explores how the promises of protection and presence found in Psalm 91 can shape your evening thoughts. Just like Psalm 23, these verses are meant to be a steady anchor for your soul. By focusing on the word of God, you create a boundary between the busyness of the day and the rest of the night. We invite you to explore these readings as part of your regular habits. Whether you are seeking a moment of quiet in the morning or a gentle transition at night, the scriptures are always there to guide you.
 
@@ -19449,7 +19481,7 @@ A Psalm 91 prayer for sleep is a nightly practice of reading or listening to the
 
 Published 18 November 2026 · Peace Be Still
 
-## How to read Psalm 91 before bed
+## How do you read Psalm 91 before bed?
 
 The night brings quiet hours, but it also brings heavy thoughts. You turn the pillow over. You watch the shadows on the ceiling. You need a place to rest your mind before sleep takes you. Reading the Bible at bedtime brings a gentle stillness to the room. You do not need to rush through the pages. You can take your time with the words.
 
@@ -19461,7 +19493,7 @@ Many women find that hearing the text read softly helps settle a busy spirit. Yo
 - Whisper the verses aloud into the quiet room.
 - Listen to audio readings designed for nighttime hours.
 
-## Whispered Psalms for night hours
+## Are there whispered Psalms for the night hours?
 
 When you wake up in the middle of the night, the house is still. The dark feels deep. Instead of reaching for a screen that glows with bright lights, you can turn on soft audio. Peace Be Still offers whispered Psalms for sleep with a sleep timer called Psalm Nights. The voice stays low and unhurried. It does not demand your attention. It simply reads the text while you drift back toward rest.
 
@@ -19473,7 +19505,7 @@ This nightly practice requires no effort from you. You simply lie down and liste
 - Hear whispered Psalms without loud music or distractions.
 - Return to rest when you wake up in the dark.
 
-## Bible chat and daily declarations
+## What do Bible chat and daily declarations offer?
 
 Sometimes questions linger in your mind long after the lights go out. You might wonder about a specific verse or how a passage applies to your life. The app features Bible chat that is AI, labelled as AI, quoting KJV verses word for word. You can ask questions and receive answers drawn straight from the text without human opinions getting in the way.
 
@@ -19485,7 +19517,7 @@ You can also spend time with Mi Refugio: Biblia y chat en español con la Reina-
 - Explore daily narratives in Hush Harbor.
 - Read and listen in Spanish with the Reina-Valera 1909.
 
-## No trials and no surprise charges
+## Is there a trial or a surprise charge?
 
 Choosing a tool for your spiritual life should be simple. Many platforms ask for credit card numbers before a free trial, then charge your account when you forget to cancel. Peace Be Still does things differently. There is a free version forever. You can use the core features without paying a single cent.
 
@@ -19537,7 +19569,7 @@ Published 22 December 2026 · Peace Be Still
 
 The Book of Psalms has been a well for weary souls for generations. Many people turn to these verses when the house is quiet and the day is done. Psalm 4:8 says, "I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety." These words remind us that safety comes from the Lord alone. Another verse often read is Psalm 121:4, which states, "Behold, he that keepeth Israel shall neither slumber nor sleep." It is a comfort to know that while we rest, the Creator is awake and watching over us. Reading these aloud or hearing them whispered can be a gentle way to transition into the night. The language of the King James Version carries a weight and a rhythm that feels like a steady hand. It does not change with the seasons. It stays firm like an old oak tree in the yard.
 
-## How to use scripture for a nightly practice
+## How do you use scripture for a nightly practice?
 
 A nightly practice is not about a quick fix. It is about building a habit of turning to the Word. You might start by lighting a small lamp and sitting in your favorite chair. Open to the Psalms and read slowly. Let the words settle in your mind. If you prefer to listen, hearing the scriptures read in a soft voice can help you focus on the promise of God's presence. Peace Be Still offers Psalm Nights, which are whispered readings of these very chapters. You can also find comfort in Mi Refugio, where the Reina-Valera 1909 version provides the same ancient truths in Spanish. For example, Salmos 4:8 says, "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado." Whether in English or Spanish, the message of trust remains the same for every family.
 
@@ -19546,11 +19578,11 @@ A nightly practice is not about a quick fix. It is about building a habit of tur
 - Psalm 34:7 - The angel of the Lord encampeth round about them that fear him, and delivereth them.
 - Psalm 46:1 - God is our refuge and strength, a very present help in trouble.
 
-## Finding peace through Bible chat and stories
+## How can Bible chat and stories fit your evening?
 
 Sometimes your heart has a specific question at bedtime. You might wonder about God's mercy or how to handle a heavy burden. Peace Be Still includes a Bible chat feature that is AI. It is clearly labelled as AI and provides answers by quoting King James Version verses word for word. This allows you to see exactly what the Bible says about your situation without any added opinions. For those who grew up in the church, the Hush Harbor section offers Bible stories told in a Black church voice. These stories bring the familiar accounts of Daniel, Esther, and Joseph to life in a way that feels like home. It is a way to remember the faithfulness of God throughout history. This practice of hearing the Word can be a quiet companion when the world feels too loud.
 
-## A simple way to start your morning
+## What is a simple way to start your morning?
 
 The comfort found in the Psalms at night can carry over into the next day. The Morning Word section provides daily declarations to help you begin your morning with a focus on scripture. Just as you lay down with the Word, you can rise with it. This creates a circle of faith that surrounds your daily life. The app is designed to be simple and unhurried. There are no flashing lights or busy pictures to distract you. It is just you and the Word of God. You can explore more in our guide, Psalms for sleep: 6 bedtime psalms to read or hear tonight. This journey is available for anyone looking for a clean, honest space to engage with the Bible. There are no surprise charges or hidden fees to worry about as you seek a quiet moment with the Lord.
 
@@ -19856,7 +19888,7 @@ Date the entry for a day after your wish has come true, write half a page about 
 
 What this page is best for: people who think best on paper and want a structured way to practise.
 
-## How to write a script
+## How do you write a script?
 
 - Pick one wish.
 
@@ -19868,11 +19900,11 @@ What this page is best for: people who think best on paper and want a structured
 
 - End with something small and ordinary, like going to bed.
 
-## An example
+## What does an example look like?
 
 “Saturday. I woke up without an alarm and made coffee in the new kitchen. The light comes in from the left in the mornings now. Mom called and asked how the first week went, and I said it already feels like home. I hung the picture by the door. Early night.”
 
-## Mistakes to skip
+## Which mistakes should you skip?
 
 - Wish lists (“I want, I need”) are the opposite of writing it as done.
 
@@ -19880,7 +19912,7 @@ What this page is best for: people who think best on paper and want a structured
 
 - Rewriting it daily can turn it into worry. One script, read nightly, is enough.
 
-## Scripts in Peace Be Still
+## Where do scripts go in Peace Be Still?
 
 Do this in the app: write your script as your scene (“Write it as if it is true now”) and keep it in your journal. With a paid plan, adults can also write their own night and fall asleep to it.
 
@@ -20022,7 +20054,7 @@ Pick a story with no suspense, set a sleep timer, lie down with the lights off a
 
 What this page is best for: adults who fall asleep more easily with a voice in the room.
 
-## What makes a good sleep story
+## What makes a good sleep story?
 
 - Low stakes: nobody is in danger and nothing needs solving.
 
@@ -20034,7 +20066,7 @@ What this page is best for: adults who fall asleep more easily with a voice in t
 
 - No surprise at the end: nothing that wakes you up.
 
-## How to use them
+## How do you use them?
 
 - Start it in bed, not on the sofa.
 
@@ -20048,7 +20080,7 @@ What this page is best for: adults who fall asleep more easily with a voice in t
 
 A story asks you to follow along. A visualization asks you to be inside one scene. If stories keep you curious about what happens next, a visualization with a single, unchanging scene may suit you better.
 
-## Bedtime listening in Peace Be Still
+## What can you listen to at bedtime in Peace Be Still?
 
 Peace Be Still's Imagination Nights sit between a story and a visualization: whispered, one scene each, built to end in quiet.
 
@@ -20529,19 +20561,19 @@ Another passage often used for sleep is Psalm 121:4: 'Behold, he that keepeth Is
 - Psalm 3:5: I laid me down and slept; I awaked; for the Lord sustained me.
 - Psalm 91:1: He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.
 
-## How to build a nightly practice
+## How do you build a nightly practice?
 
 A nightly practice is a rhythm of turning your thoughts toward scripture. You might start by reading a short passage. Then, you can sit in the silence for a few moments. Our app provides whispered readings of the Psalms to help you focus. These recordings are designed to be heard in the quiet of your bedroom. You can use the sleep timer to let the reading fade away as you drift toward rest.
 
 Consistency matters more than the length of your reading. Even five minutes of focused time can change the tone of your evening. You may choose to read the same verse for a week. Let the words become familiar. When you hear them whispered, you can let your guard down. You are not performing a task. You are simply being present with the word of God. This is the foundation of our approach to evening rest.
 
-## Scripture in Spanish and English
+## Can you read scripture in Spanish and English?
 
 We believe that the word of God should be accessible to every family. For those who prefer to read or hear the Bible in Spanish, we offer the Reina-Valera 1909. You can find comfort in Salmo 4:8: 'En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado.' The beauty of these ancient words remains the same in every language. Whether you read in English or Spanish, the goal is the same.
 
 Our app includes a space called Mi Refugio. This is where you can find Bible chat and readings in Spanish. It is a dedicated area for your family to engage with the text. We want you to feel at home as you seek the Lord. You can explore our other resources, such as Bible verses for sleep and anxiety: what to read when worry keeps you up or Bible verses for sleep: 10 to read before bed. Each page is meant to guide you toward a quiet heart.
 
-## Bible stories told in a Black church voice
+## Are there Bible stories told in a Black church voice?
 
 Representation in scripture is a vital part of our connection to the stories of the Bible. We feature Hush Harbor, a collection of Bible stories told in a Black church voice. These stories bring the history of the faith to life in a way that honors the heritage of many of our readers. You can learn more about this in our guide, Black people in the Bible: who they are, with chapter and verse.
 
@@ -20685,7 +20717,7 @@ The Bible does not assign a single tribal identity to all Black people. Instead,
 
 Published 6 December 2026 · Peace Be Still
 
-## Understanding the presence of African people in scripture
+## Where do African people appear in scripture?
 
 Many readers look to the Bible to find their own reflection in the stories of old. When you read the King James Version, you encounter people from many lands. The text often refers to the land of Cush, which is associated with regions in modern-day Africa. These references provide a historical context for the people who walked alongside the figures of the Bible.
 
@@ -20696,19 +20728,19 @@ It is helpful to look at the text itself to see how these individuals are descri
 - The treasurer of the Queen of the Ethiopians appears in Acts 8:27.
 - The Song of Solomon speaks of a woman who is black and comely in Song of Solomon 1:5.
 
-## How to read these stories in a quiet moment
+## How can you read these stories in a quiet moment?
 
 Finding time to sit with these verses can be a nightly practice. You might choose to read these accounts as part of your evening routine. Peace Be Still offers a way to engage with the King James Bible through reading or listening. You can explore the stories of those who lived in the lands of Africa and consider their place in the narrative of faith.
 
 In our Hush Harbor journey, you will find Bible stories told in a Black church voice. This allows you to hear the familiar words of the King James Bible in a way that feels like home. It is a quiet, unhurried way to end your day. You can reflect on the verses that mention the people of Cush and other African nations as you prepare for rest.
 
-## Exploring the text through whispered readings
+## Can you explore the text through whispered readings?
 
 Sometimes the best way to understand the Bible is to hear it read aloud. Peace Be Still provides whispered Psalms for sleep, which can help you settle your mind after a long day. As you listen, you may find yourself drawn to the verses that speak of the diversity of the ancient world. You can use the Bible chat feature to ask questions about specific passages.
 
 The Bible chat is an AI tool that quotes the King James Version word for word. If you are curious about a specific verse, you can ask the chat to find it for you. This helps you stay close to the text without needing to search through pages. It is a simple tool for a daily practice of reading and reflection.
 
-## A nightly practice for your spirit
+## What could a nightly practice for your spirit look like?
 
 You do not need to rush through your study of the Bible. Peace Be Still is designed to be a companion for your quiet times. Whether you are reading the whole King James Bible or listening to a story, you can take your time. The app opens with a simple question: What do you need tonight? From there, you can choose the path that best suits your heart.
 
@@ -21065,7 +21097,7 @@ The Bible does not contain modern national identities like Black American. It do
 
 Published 6 December 2026 · Peace Be Still
 
-## Reading the text for yourself
+## How can you read the text for yourself?
 
 When we look at the scriptures, we see people from many lands. The text mentions Cush, which is often identified as a region in ancient Africa. We also see individuals like Ebed-melech, an Ethiopian who showed great courage. The Bible tells us in Jeremiah 38:7, "Now when Ebed-melech the Ethiopian, one of the eunuchs which was in the king's house, heard that they had put Jeremiah in the dungeon; the king then sitting in the gate of Benjamin."
 
@@ -21077,19 +21109,19 @@ These stories are not just names on a page. They are part of a long history of f
 - Simon of Cyrene helped carry the cross.
 - The Ethiopian eunuch sought understanding of the prophet Isaiah.
 
-## Finding a quiet rhythm
+## How do you find a quiet rhythm?
 
 A nightly practice of reading scripture can help settle the mind. Many of our users enjoy the stillness of the evening. You might choose to listen to whispered Psalms as you lie down. This is not about changing your circumstances, but about keeping a steady heart. The app provides a space where you can be alone with the text.
 
 Our Hush Harbor journey offers Bible stories told in a Black church voice. This is a way to hear the familiar accounts of the faithful in a tone that feels like home. It is a simple, unhurried experience. You can also use our Bible chat to look up specific verses. If you have a question about a person or a place in the text, the chat will provide the answer using the King James Version word for word.
 
-## Scripture in your own language
+## Can you read scripture in your own language?
 
 For our Spanish-speaking families, we offer Mi Refugio. This journey uses the Reina-Valera 1909. You can read the Bible and chat with the AI in Spanish. It is designed to be a companion for your morning or evening routine. The goal is to make the word of God accessible and plain.
 
 We believe in keeping things simple. There are no ads to interrupt your time. There are no complex settings to navigate. You simply open the app, choose your door, and begin. Whether you are reading the morning declarations or settling in with a Psalm, the app is here to support your daily walk.
 
-## A steady path for every reader
+## Is there a steady path for every reader?
 
 We know that many people look for a reliable way to engage with the Bible without surprise charges. Our app offers a free version that is free for good. You can read the whole King James Bible and listen to most chapters read aloud. You also get one chat a day and access to the daily story.
 
@@ -21460,27 +21492,59 @@ Peace Be Still is not a crisis service, and its chat cannot call anyone for you.
 
 ## Write to us
 
-Email info@peacebestillapp.com. Tell us what you were doing and what happened; your iPhone model helps too. We answer by email.
+Email info@peacebestillapp.com. Tell us what you were doing and what happened; your phone model helps too. We answer by email.
 
 Please leave out anything private that we do not need, such as other people’s names.
 
 ## Cancel a subscription
 
-Apple runs every Peace Be Still subscription, so you cancel it with Apple, not in the app. On your iPhone:
+The store you paid through runs your subscription, so you cancel it there: with Apple on an iPhone, with Google Play on an Android phone.
+
+### On an iPhone
 
 - Open Settings, tap your name, then Subscriptions.
 
 - Tap Peace Be Still, then Cancel Subscription.
 
-Or follow Apple’s guide to canceling a subscription. Your subscription stays active until the end of the time you already paid for. Deleting the app does not cancel a subscription. Everything free stays free after you cancel.
+- Do this at least 24 hours before it renews.
 
-Refunds are handled by Apple too: ask at reportaproblem.apple.com.
+Or follow Apple’s guide to canceling a subscription.
+
+### On an Android phone
+
+- Open Google’s guide to canceling a subscription and tap its link to your subscriptions in Google Play. Use the Google account you paid with.
+
+- Tap Peace Be Still, then Cancel subscription, and follow the steps.
+
+- Do this before it renews.
+
+On either phone, your subscription stays active until the end of the time you already paid for. Deleting the app does not cancel a subscription. Everything free stays free after you cancel.
+
+## Ask for a refund
+
+Apple and Google Play handle billing and refunds under their own terms, so ask the store you paid through. The store decides on the request you send it; we cannot promise a refund.
+
+- Paid through Apple: sign in at reportaproblem.apple.com and choose Request a refund. Apple’s refund guide has each step.
+
+- Paid through Google Play: follow Google’s refund guide. If more than 48 hours have passed since you paid, Google’s guide says to contact the app’s developer: write to info@peacebestillapp.com with the date of your Google Play receipt.
+
+Asking for a refund is separate from canceling. To stop the next charge, cancel too.
 
 ## Restore purchases
 
-On a new iPhone, or after you reinstall the app, open Peace Be Still, tap Settings inside the app, then A paid plan › Restore Purchases. Sign in to the App Store with the same Apple Account (Apple ID) you paid with. If the app says it found nothing to restore, write to us with the date of your Apple receipt.
+On a new phone, or after you reinstall the app:
 
-If you are 13 to 17 and a parent approves purchases with Ask to Buy, your subscription turns on once they approve it. Open the app, or tap Restore Purchases, to see it.
+- Sign in to the store with the account you paid with: the same Apple Account (Apple ID) in the App Store, or the same Google account in Google Play.
+
+- Open Peace Be Still and tap Settings inside the app.
+
+- Tap the plan button, the one with the prices under it. If your plan is already on, that row says Your plan instead.
+
+- Near the bottom of that screen, tap Restore Purchases.
+
+A subscription bought on an iPhone is restored through Apple, and one bought on Android through Google Play. If the app says it found nothing to restore, write to us with the date of your Apple or Google Play receipt.
+
+If you are 13 to 17 and a parent approves purchases with Ask to Buy or Google Family Link, your subscription turns on once they approve it. Open the app, or tap Restore Purchases, to see it.
 
 ## How Peace Be Still uses AI
 

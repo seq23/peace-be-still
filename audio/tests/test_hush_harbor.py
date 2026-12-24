@@ -255,5 +255,12 @@ class Quota(unittest.TestCase):
         self.assertEqual(H.NamedStop("KEY_MISSING", "x").exit_code, 9)
 
 
+class Renamed(unittest.TestCase):
+    def test_a_renamed_story_keeps_its_recording(self):
+        path = AUDIO.parent / "content/stories/hush-harbor/fav-16-woman-loosed.json"
+        story = json.loads(path.read_text("utf-8"))
+        self.assertEqual(H.file_of(story), "fav-16-woman-loosed-3104f026.m4a")
+
+
 if __name__ == "__main__":
     unittest.main()

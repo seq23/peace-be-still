@@ -7,12 +7,12 @@ import { useReminder } from '../reminders';
 import { useSettings } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, Card, Label, TextLink, hangulWords, styles, usePalette } from '../ui';
-import { isMonthly } from './book';
+import { isMonthly, lettersReady } from './book';
 import { openWay, wayFor } from './go';
 import { isOn, wishShown } from './open';
 import { letWishGo, useCameBack, useWishBook, useWishWays, wishVisit } from './phone';
 import { Alert, Unreadable, useWishT } from './ui';
-import { offeredDone, practiceDay } from './ways';
+import { isQuiet, offeredDone, practiceDay } from './ways';
 
 export function TodayWish({ before }: { before: React.ReactNode }) {
   const { settings } = useSettings();
@@ -34,6 +34,9 @@ export function TodayWish({ before }: { before: React.ReactNode }) {
         <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: done ? c.accent : c.line, backgroundColor: done ? c.accent : undefined, marginTop: 2 }} />
         <View style={[styles.grow, { gap: 6 }]}>
           <Label>{t('wish.today.label')}</Label>
+          {/* A letter whose day has come is said first, whatever else the card holds. */}
+          {book && isOn('letter') && lettersReady(book.letters, practiceDay(clock.now())).length
+            ? <TextLink onPress={() => openWay(router, 'letter')}>{`${t('quiet.letter.ready')}  ›`}</TextLink> : null}
           {body}
         </View>
       </View>
@@ -59,7 +62,8 @@ export function TodayWish({ before }: { before: React.ReactNode }) {
   // A page written today counts, except for 3-6-9, which comes back for each part of the day. A line she noticed
   // today is what "It's showing up" asks for.
   const wrote = way !== '369' && book.pages.some(page => onDay(page.savedAt));
-  const done = wrote || (way === 'showing' && book.seen.some(line => onDay(line.at))) || (!!ways && offeredDone(ways, way, clock.now()));
+  const done = wrote || (way === 'showing' && book.seen.some(line => onDay(line.at))) || (way === 'letter' && book.letters.some(letter => onDay(letter.at)))
+    || (!!ways && offeredDone(ways, way, clock.now()));
   const words = hangulWords(wish.text);
   // "See you tonight" is said by day only; from 6 PM to dawn tonight has come.
   const hour = clock.now().getHours();
@@ -105,7 +109,7 @@ export function TodayWish({ before }: { before: React.ReactNode }) {
 
   return card(<>
     {hers}
-    <Body muted={false} size={15}>{t(done ? doneLine : `wish.today.way.${way}`)}</Body>
+    <Body muted={false} size={15}>{t(done ? doneLine : isQuiet(way) ? `quiet.${way}.today` : `wish.today.way.${way}`)}</Body>
     {done ? write(t('wish.today.write')) : <TextLink onPress={() => openWay(router, way)}>{`${t('wish.today.begin')}  ›`}</TextLink>}
     <TextLink onPress={() => router.push('/ways')}>{`${t('wish.ways.title')}  ›`}</TextLink>
     {confirm ?? <View style={[styles.row, { flexWrap: 'wrap' }]}>{change}{letLink}</View>}

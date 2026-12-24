@@ -30,6 +30,13 @@ test('the app ships exactly the stories the content gate passed, in all three te
   assert.ok(library.stories.plain.every(story => story.blocks.every(block => block.type !== 'scripture' || !('verses' in block))));
 });
 
+test('no story is shown under the sermon title "Woman, Thou Art Loosed"; the narrator may still say it', () => {
+  const plainWords = (title: string) => title.toLowerCase().replace(/[^a-z]/g, '');
+  const shown = (['plain', 'hush-harbor', 'mi-refugio'] as const).flatMap(telling => shelf(telling, 'adult').map(s => s.title));
+  assert.ok(shown.includes('The Woman Who Was Bent Over'));
+  assert.deepEqual(shown.filter(title => plainWords(title) === plainWords('Woman, Thou Art Loosed')), []);
+});
+
 test('Spanish readers get the Spanish tellings; Hush Harbor its own; everyone else the plain one', () => {
   assert.equal(tellingFor('es', 'psalm-nights'), 'mi-refugio');
   assert.equal(tellingFor('es', 'hush-harbor'), 'mi-refugio');

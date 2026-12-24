@@ -53,7 +53,7 @@ export const MICROPHONE = {
 } as const;
 
 const config: ExpoConfig = {
-  name: 'Peace Be Still', slug: 'peace-be-still', scheme: 'peacebestill', version: '1.0.3',
+  name: 'Peace Be Still', slug: 'peace-be-still', scheme: 'peacebestill', version: '1.0.4',
   orientation: 'portrait', userInterfaceStyle: 'automatic', plugins: [
     // One web bundle: the app is small, and lazy route chunks showed a blank screen while a slow phone fetched them.
     ['expo-router', { asyncRoutes: { web: false, default: 'development' } }],
@@ -67,7 +67,19 @@ const config: ExpoConfig = {
     // Write your own night's folder stays out of Google backup and device transfer (the iPhone marks it at run time).
     './plugins/own-night-backup',
     // Gradle gets enough Metaspace for the release build (from 24 Nov 2026 it hung out of memory until the timeout).
-    './plugins/gradle-memory'],
+    './plugins/gradle-memory',
+    // The one home-screen widget: her wish, hidden behind a quiet line unless she chose to show it (src/widget/).
+    // The App Group and the extension's bundle id are registered at Apple under these exact names.
+    ['expo-widgets', {
+      bundleIdentifier: 'com.peacebestillapp.mobile.ExpoWidgetsTarget', groupIdentifier: 'group.com.peacebestillapp.mobile',
+      enableAndroid: true, enablePushNotifications: false,
+      widgets: [{
+        name: 'PBSWish', displayName: 'Peace Be Still', description: 'Peace Be Still',
+        ios: { supportedFamilies: ['systemSmall', 'systemMedium'] },
+        android: { minWidth: 110, minHeight: 110, targetCellWidth: 2, targetCellHeight: 2, resizeMode: 'both' },
+      }],
+    }],
+    './plugins/wish-widget'],
   // Over-the-air fixes (EAS Update, free tier): a phone checks at launch and uses a new JS bundle on the next
   // launch. An update only reaches builds of the SAME app version (runtimeVersion = appVersion), so a native change
   // ships as a new store version, never over the air. Publish only with scripts/ota-update.sh (it refuses a bundle

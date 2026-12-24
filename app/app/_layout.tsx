@@ -13,6 +13,7 @@ import { PurchasesProvider } from '../src/purchases/provider';
 import { ReminderSync } from '../src/reminders';
 import { SettingsProvider, useSettings, useT } from '../src/settings';
 import { Body, Screen, usePalette } from '../src/ui';
+import { WidgetSync } from '../src/widget/Sync';
 import { ErrorScreen } from '../src/ui/ErrorScreen';
 import { fonts } from '../src/theme/tokens';
 
@@ -33,6 +34,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <SettingsProvider>
         {/* A font that fails or times out (a slow phone) falls back to the system face; it never holds the app on a spinner. */}
+        <WidgetSync />
         <PurchasesProvider><Root fontsLoaded={fontsLoaded || !!fontError} /></PurchasesProvider>
       </SettingsProvider>
     </SafeAreaProvider>

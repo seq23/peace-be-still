@@ -461,6 +461,7 @@ ${V("EST 4:14")}`],
     quick: "Check: an age gate (no AI chat under 13), exact verses, no ads, purchases that need your approval, and a clear note about where typed words go. Young Faith has a short story, a declaration and plain answers, every verse from the King James Bible.",
     bestFor: "parents and youth pastors choosing a Bible app for 13 to 17 year olds.",
     pick: PICK_EN("Our pick for a teen Bible app: Peace Be Still's Young Faith, for ages 13 to 17."),
+    storeTop: "quick", // the store buttons near the top, after the quick answer
     sections: [
       ["What should parents check in a teen Bible app?", `<ol>
 <li><strong>Age rules.</strong> Does it ask for a birth year? Is chat off for under-13s?</li>

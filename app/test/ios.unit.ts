@@ -1,14 +1,85 @@
 // The App Store build workflow: what it may do with the signing and App Store Connect keys, and what it never does.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { iosStoreKeyStop } from '../app.config';
 
 const yml = readFileSync(new URL('../../.github/workflows/ios-store-build.yml', import.meta.url), 'utf8');
 const steps = yml.split(/\n      - /).slice(1);
 const name = (st: string) => st.match(/name: (.+)/)?.[1] ?? st.split('\n')[0];
 const using = (secret: string) => steps.filter(st => st.includes(`secrets.${secret}`)).map(name);
+const BUILD = 'Build the .ipa (eas build --local)';
+const SIGNING = 'Signing profiles (App Store Connect key, removed after)';
+const step = (wanted: string) => steps.find(st => name(st) === wanted)!;
+const jobEnv = yml.split(/\n    steps:\n/)[0].split(/\n    env:\n/)[1] ?? '';
+/** The environment GitHub gives a step: the job's env and the step's own, each secret or variable replaced by `value(its name)`. */
+const stepEnv = (wanted: string, value: (name: string) => string) => Object.fromEntries(
+  [...jobEnv.matchAll(/^ {6}(\w+): (.+)$/gm), ...(step(wanted).match(/\n {8}env:\n((?: {10}.+\n)+)/)?.[1] ?? '').matchAll(/^ {10}(\w+): (.+)$/gm)]
+    .map(([, k, v]) => [k, v.replace(/\$\{\{ (?:secrets|vars)\.(\w+) \}\}/g, (_, n) => value(n)).replace(/^'(.*)'$/, '$1')]));
+const stepScript = (wanted: string) => {
+  const [, block, line] = step(wanted).match(/\n {8}run: (?:\|\n((?: {10}.*(?:\n|$))+)|(.+))/)!;
+  return block ? block.replace(/^ {10}/gm, '') : line;
+};
+const KEY_MARK = 'FAKE-ASC-KEY-7f3a';
+/** Runs a step's script the way the runner does (bash -e), with `npx` swapped for a recorder. */
+function runStep(wanted: string, temp: string, npxExit = 0) {
+  const bin = mkdtempSync(join(tmpdir(), 'bin-'));
+  writeFileSync(join(bin, 'npx'), `#!/bin/sh
+env > "${temp}/npx.env"
+printf '%s ' "$@" > "${temp}/npx.args"
+if [ -n "$EXPO_ASC_API_KEY_PATH" ]; then cat "$EXPO_ASC_API_KEY_PATH" > "${temp}/npx.key"; fi
+grep -rl ${KEY_MARK} "${temp}" --exclude='npx.*' > "${temp}/npx.found" || true
+exit ${npxExit}
+`, { mode: 0o755 });
+  const env = { PATH: `${bin}:${process.env.PATH}`, RUNNER_TEMP: temp, ...stepEnv(wanted, n => n === 'ASC_API_KEY_P8' ? KEY_MARK : `value-of-${n}`) };
+  return spawnSync('bash', ['-e', '-c', stepScript(wanted)], { env: env as unknown as NodeJS.ProcessEnv, encoding: 'utf8' });
+}
+const seen = (temp: string, file: string) => readFileSync(join(temp, file), 'utf8');
+
+test('the signing step hands the key to eas-cli as a file only, builds nothing, and removes it whether eas-cli passes or fails', () => {
+  for (const exit of [0, 1]) {
+    const temp = mkdtempSync(join(tmpdir(), 'runner-'));
+    const run = runStep(SIGNING, temp, exit);
+    assert.equal(run.status, exit, run.stderr);
+    assert.equal(seen(temp, 'npx.key'), KEY_MARK);
+    assert.equal(seen(temp, 'npx.args').trim(), 'eas-cli@27.11.0 build --platform ios --profile production --local --non-interactive'.replace('eas-cli', '--yes eas-cli'));
+    const env = seen(temp, 'npx.env');
+    assert.doesNotMatch(env, new RegExp(KEY_MARK));
+    assert.match(env, /^EAS_LOCAL_BUILD_PLUGIN_PATH=\/usr\/bin\/true$/m);
+    assert.match(env, /^EXPO_NO_CAPABILITY_SYNC=1$/m);
+    assert.match(env, /^EXPO_APPLE_TEAM_ID=value-of-APPLE_TEAM_ID$/m);
+    assert.equal(existsSync(join(temp, 'signing-key.p8')), false, `key file left behind after exit ${exit}`);
+  }
+});
+
+test('the App Store Connect key is never in the build step\'s environment, and no key file is there while it runs', () => {
+  const temp = mkdtempSync(join(tmpdir(), 'runner-'));
+  assert.equal(runStep(SIGNING, temp).status, 0);
+  const run = runStep(BUILD, temp);
+  assert.equal(run.status, 0, run.stderr);
+  const env = seen(temp, 'npx.env');
+  assert.doesNotMatch(env, new RegExp(`${KEY_MARK}|value-of-ASC_|^EXPO_ASC_|^ASC_`, 'm'));
+  assert.equal(seen(temp, 'npx.found'), '', 'a file holding the key was present during the build');
+  assert.doesNotMatch(step(BUILD), /ASC|asc-key|signing-key|\.p8/);
+  // Nothing carries a value from one step's environment into another's.
+  assert.doesNotMatch(yml, /GITHUB_ENV|GITHUB_OUTPUT|GITHUB_PATH/);
+});
+
+test('a missing Apple team ID or App Store Connect key stops the run by name, before anything is built', () => {
+  const check = (missing: string) => spawnSync('bash', ['-e', '-c', stepScript('Secrets present')], {
+    env: { PATH: process.env.PATH, ...stepEnv('Secrets present', n => n === missing ? '' : n.startsWith('REVENUECAT') ? 'appl_12345678' : 'set') } as unknown as NodeJS.ProcessEnv,
+    encoding: 'utf8',
+  });
+  assert.equal(check('').status, 0);
+  for (const [missing, stop] of [['APPLE_TEAM_ID', 'APPLE_TEAM_ID_MISSING'], ['ASC_API_KEY_P8', 'ASC_API_KEY_MISSING']]) {
+    const run = check(missing);
+    assert.equal(run.status, 3, missing);
+    assert.match(run.stdout, new RegExp(`NAMED STOP ${stop}`));
+  }
+});
 
 test('the iOS workflow is manual only, one at a time, time-boxed, never uploads the .ipa, and always deletes the key file', () => {
   assert.match(yml, /^on:\n  workflow_dispatch:\n\n/m);
@@ -16,19 +87,19 @@ test('the iOS workflow is manual only, one at a time, time-boxed, never uploads 
   assert.match(yml, /^concurrency:\n  #[^\n]*\n  group: ios-store-build\n  cancel-in-progress: false/m);
   assert.match(yml, /timeout-minutes: \d+/);
   assert.doesNotMatch(yml, /upload-artifact|actions\/cache@/);
-  assert.match(yml, /if: always\(\)\n\s+working-directory: \.\n\s+run: rm -rf app\/asc-key\.p8 /);
-  const jobEnv = yml.split(/\n    steps:\n/)[0].split(/\n    env:\n/)[1] ?? '';
+  assert.match(yml, /if: always\(\)\n\s+working-directory: \.\n\s+run: rm -rf app\/asc-key\.p8 "\$RUNNER_TEMP\/signing-key\.p8" /);
   assert.doesNotMatch(jobEnv, /secrets\./);
 });
 
-test('each secret reaches only the steps that need it, and the App Store Connect key only after the build and check', () => {
-  assert.deepEqual(using('EXPO_TOKEN'), ['Secrets present', 'Build the .ipa (eas build --local)', 'Upload to App Store Connect (eas submit; TestFlight only, no review)']);
-  assert.deepEqual(using('ASC_API_KEY_P8'), ['Secrets present', 'App Store Connect key file']);
-  assert.deepEqual(using('REVENUECAT_PBS_IOS_PUBLIC_KEY'), ['Secrets present', 'Release gate (RevenueCat App Store key, updater channel)', 'Build the .ipa (eas build --local)']);
+test('each secret reaches only the steps that need it: the App Store Connect key for the profiles and the upload, never the build', () => {
+  assert.deepEqual(using('EXPO_TOKEN'), ['Secrets present', SIGNING, BUILD, 'Upload to App Store Connect (eas submit; TestFlight only, no review)']);
+  assert.deepEqual(using('ASC_API_KEY_P8'), ['Secrets present', SIGNING, 'App Store Connect key file']);
+  assert.deepEqual(using('REVENUECAT_PBS_IOS_PUBLIC_KEY'), ['Secrets present', 'Release gate (RevenueCat App Store key, updater channel)', SIGNING, BUILD]);
   const order = steps.map(name);
   assert.equal(order.indexOf('App Store Connect key file'), order.indexOf('Upload to App Store Connect (eas submit; TestFlight only, no review)') - 1);
   assert.ok(order.indexOf('App Store Connect key file') > order.indexOf('Check the .ipa (bundle id, version, signed for the App Store)'));
-  assert.ok(order.indexOf('Release gate (RevenueCat App Store key, updater channel)') < order.indexOf('Build the .ipa (eas build --local)'));
+  assert.ok(order.indexOf('Release gate (RevenueCat App Store key, updater channel)') < order.indexOf(SIGNING));
+  assert.equal(order.indexOf(SIGNING), order.indexOf(BUILD) - 1);
 });
 
 test('the iOS workflow uploads to TestFlight only: it never creates a store version or asks for App Review', () => {

@@ -51,7 +51,7 @@ function words(lang) {
       jr(ART.peak, "Palabra de Dios · en inglés", "Young Faith · Bible for Teens", "Para jóvenes de 13 a 17 años. Palabras sencillas, preguntas reales.", "en"),
     ],
     sleepH: "¿Qué son los Salmos para dormir de la app?", sleepP: "Es un Salmo leído en susurro a la hora de dormir. La pantalla siempre está oscura, se atenúa a los quince segundos y un temporizador apaga la voz poco a poco. No sigue nada después.",
-    phoneFaith: { lab: "MI REFUGIO · SALMOS", t: "Salmo 23, susurrado", sub: "13 min · suena con el teléfono bloqueado", ref: "PSA 23:2", timer: "⏲ Temporizador", timerE: "15 min · se apaga suave" },
+    phoneFaith: { lab: "MI REFUGIO · SALMOS", t: "Salmo 23, susurrado", sub: "13 min · suena con el teléfono bloqueado", at: 200, seconds: 760, ref: "PSA 23:2", timer: "⏲ Temporizador", timerE: "15 min · se apaga suave" },
     gwLinksH: "¿Buscas un chat bíblico gratis?", gwLinks: [["/es/chat-biblico-gratis/", "Chat bíblico gratis: lo que siempre es gratis"]],
     md: { id: "mentalidad", h: "Mentalidad", p: "Para quien quiere palabras tranquilas y un poco de imaginación, sin contenido religioso salvo que decidas añadirlo." },
     mdJourneys: [
@@ -59,7 +59,7 @@ function words(lang) {
       jr(ART.waves("#86CBC1"), "Mentalidad", "Imagination Nights", "Sesiones nocturnas susurradas: soltar el cuerpo, una escena leída en voz baja, y luego silencio.", "en"),
       jr(ART.talk, "Mentalidad", "Chat de Mentalidad", `Una respuesta corta y tranquila, marcada como IA. Con un plan de pago, hasta ${F.paid} mensajes al día que el servicio de IA no usa para mejorar su IA.`),
     ],
-    phoneMind: { lab: "IMAGINATION NIGHTS", t: "La mañana de después", sub: "una escena, susurrada", line: "Abres los ojos antes de la alarma. La luz entra por la izquierda.", timer: "⏲ Temporizador", timerE: "15 min · se apaga suave" },
+    phoneMind: { lab: "IMAGINATION NIGHTS", t: "La mañana de después", sub: "una escena, susurrada", at: 495, seconds: 1114, line: "Abres los ojos antes de la alarma. La luz entra por la izquierda.", timer: "⏲ Temporizador", timerE: "15 min · se apaga suave" },
     mdLinksH: "Preguntas de Mentalidad", mdLinks: [["/es/preguntas/afirmaciones-positivas/", "Afirmaciones positivas que no suenan falsas"], ["/es/preguntas/meditacion-guiada-para-dormir/", "Meditación guiada para dormir"], ["/es/preguntas/diario-de-gratitud/", "Diario de gratitud: cómo empezar"], ["/es/mentalidad/", "Todo sobre Mentalidad ›"]],
     priceH: "¿Peace Be Still es gratis?", priceP: "Sí. Hay una versión gratis que sigue gratis, y un plan de pago que eliges a propósito. Nunca hay anuncios.",
     freeLab: "Gratis · para siempre", paidLab: "De pago", price: `${F.monthly} al mes o ${F.yearly} al año`,
@@ -100,7 +100,7 @@ function words(lang) {
       jr(ART.peak, "God's Word", "Young Faith · Bible for Teens", "For ages 13 to 17. Plain words, real questions."),
     ],
     sleepH: "What is a Psalm Night?", sleepP: "A Psalm Night is a whispered reading of a Psalm for bedtime. The screen is always dark, it dims after fifteen seconds, and a sleep timer fades the voice out. Nothing plays next.",
-    phoneFaith: { lab: "PSALM NIGHTS", t: "Psalm 23, whispered", sub: "12 min · plays with the phone locked", ref: "PSA 23:2", timer: "⏲ Sleep timer", timerE: "15 min · fades out" },
+    phoneFaith: { lab: "PSALM NIGHTS", t: "Psalm 23, whispered", sub: "12 min · plays with the phone locked", at: 200, seconds: 723, ref: "PSA 23:2", timer: "⏲ Sleep timer", timerE: "15 min · fades out" },
     gwLinksH: "Bible chat, prices and psalms for sleep", gwLinks: [["/black-bible-chat/", "Black Bible chat: Hush Harbor, in a Black church voice"], ["/free-bible-chat/", "Free Bible chat: what stays free, forever"], ["/bible-chat-alternative/", "Bible chat alternative: what to compare before you pay"], ["/questions/how-to-cancel-bible-chat-subscription/", "How to cancel Bible Chat"], ["/bible-chat-promo-code/", "Bible Chat promo code: what we found"], ["/questions/hallow-app-cost/", "Hallow cost, and what is free"], ["/questions/is-the-haven-bible-app-free/", "Is the Haven Bible app free?"], ["/questions/psalms-for-sleep/", "Psalms for sleep"], ["/es/chat-biblico-gratis/", "Chat bíblico gratis, en español"]],
     md: { id: "mindset-door", h: "Mindset", p: "For people who want calm words and a little imagination, with no religious content unless you choose to add it." },
     mdJourneys: [
@@ -108,7 +108,7 @@ function words(lang) {
       jr(ART.waves("#86CBC1"), "Mindset", "Imagination Nights", "Whispered night sessions: a slow body settle, one scene read softly, then quiet until sleep comes."),
       jr(ART.talk, "Mindset", "Mindset chat", `A short, calm answer, marked AI every time. With a paid plan, up to ${F.paid} messages a day that the AI service does not use to improve its AI.`),
     ],
-    phoneMind: { lab: "IMAGINATION NIGHTS", t: "Waking Up Inside It", sub: "one scene, whispered", line: "You open your eyes before the alarm. The light comes in from the left.", timer: "⏲ Sleep timer", timerE: "15 min · fades out" },
+    phoneMind: { lab: "IMAGINATION NIGHTS", t: "Waking Up Inside It", sub: "one scene, whispered", at: 495, seconds: 1130, line: "You open your eyes before the alarm. The light comes in from the left.", timer: "⏲ Sleep timer", timerE: "15 min · fades out" },
     mdLinksH: "Mindset questions", mdLinks: [["/questions/daily-affirmations/", "Daily affirmations: one line a day, said out loud"], ["/questions/guided-visualization-for-sleep/", "Guided visualization for sleep"], ["/questions/is-my-ai-chat-private/", "Is my AI chat private, or used for training?"], ["/mindset/", "Everything in Mindset ›"]],
     priceH: "Is Peace Be Still free?", priceP: "Yes. There is a free version that stays free, and a paid plan you choose on purpose. No ads, ever.",
     freeLab: "Free version · forever", paidLab: "Paid plan", price: `${F.monthly} a month or ${F.yearly} a year`,
@@ -146,6 +146,12 @@ ${d.li.map((x) => `          <li>${x}</li>`).join("\n")}
         </ul>
         <a class="door-go" href="${d.href}">${d.go}</a>
       </div><!-- /door:${id} -->`;
+
+// The player picture's bar and times, from one position and one real length, so they always agree. The lengths are
+// the app's own recordings in seconds (audio/manifest.jsonl: pn-01-psalm-23 and in-11-waking-up, EN and ES).
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const playerBar = ({ at, seconds }) => `<div class="bar" style="margin-top:12px"><i style="width:${Math.round((at / seconds) * 100)}%"></i></div>
+            <div class="times"><span>${clock(at)}</span><span>${clock(seconds)}</span></div>`;
 
 export function homeHtml(lang, store = storeConfig()) {
   const t = words(lang);
@@ -255,8 +261,7 @@ ${t.gwJourneys.join("\n")}
             <p class="sub center">${pf.sub}</p>
             <p class="pverse" style="margin-top:10px">${Q(pf.ref, lang)}</p>
             <p class="pref">${cite(pf.ref, lang)}</p>
-            <div class="bar" style="margin-top:12px"><i></i></div>
-            <div class="times"><span>12:40</span><span>45:00</span></div>
+            ${playerBar(pf)}
             <div class="timer"><span>${pf.timer}</span><em>${pf.timerE}</em></div>
           </div>
         </div>
@@ -290,8 +295,7 @@ ${t.mdLinks.map(([h, n]) => `          <li><a href="${h}">${n}</a></li>`).join("
           <p class="center" style="font-family:var(--serif);font-size:19px;font-weight:700">${pm.t}</p>
           <p class="sub center">${pm.sub}</p>
           <p class="pverse" style="margin-top:10px">${pm.line}</p>
-          <div class="bar" style="margin-top:12px"><i></i></div>
-          <div class="times"><span>08:15</span><span>32:00</span></div>
+          ${playerBar(pm)}
           <div class="timer"><span>${pm.timer}</span><em>${pm.timerE}</em></div>
         </div>
       </div>
