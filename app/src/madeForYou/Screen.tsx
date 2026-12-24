@@ -160,7 +160,7 @@ function Sessions({ context, close, play, api, crisis: shownCrisis, ui }: Pick<P
             color: palette.ink, backgroundColor: palette.card, fontFamily: fonts.body, fontSize: 17, textAlignVertical: 'top',
           }} />
         <Body size={14}>{copy('counter', { count: text.length })}</Body>
-        <Body size={14}>{copy('privacy')}</Body>
+        <Body size={14}>{copy(age === 'teen' ? 'privacyTeen' : 'privacy')}</Body>
         <Body size={14}>{copy('formPromise', { when: readyWhen(shelf!.next!, ui) })}</Body>
         {notice === 'preview' ? <Body>{copy(notice)}</Body> : notice && alert(copy(notice))}
         {sending ? <Body>{copy('sending')}</Body> : !!text.trim() && <PillButton onPress={() => void submit()}>{copy('submit')}</PillButton>}

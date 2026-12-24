@@ -3,6 +3,7 @@ import React from 'react';
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { create, act, ReactTestRenderer } from 'react-test-renderer';
+import products from '../src/config/products.json';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 const quiet = console.error;
@@ -41,7 +42,6 @@ const has = (tree: ReactTestRenderer, id: string) => tree.root.findAll(n => n.pr
 
 for (const language of ['en', 'es']) {
   const words = require(`../src/i18n/${language}.json`) as Record<string, string>;
-  const planStart = words['chat.free.private'].split('%{count}')[0];
   for (const age of ['adult', 'teen', null]) {
     test(`free-chat card, ${language}, age ${age ?? 'unknown'}: a plan is offered to an adult and a teen, never before an age is known`, async () => {
       for (const hadFirst of [false, true]) {
@@ -49,7 +49,13 @@ for (const language of ['en', 'es']) {
         if (hadFirst) store.set(FIRST_HAD_KEY, 'yes');
         const tree = await mount(age, language);
         assert.ok(has(tree, 'free-consent'), 'the card is on screen');
-        assert.ok(texts(tree).includes(words['chat.free.body']), 'what free chat does with her words still shows');
+        // A teen's words are never training data on any route, so her card never says a service may use them.
+        const teen = age === 'teen';
+        assert.ok(texts(tree).includes(words[teen ? 'chat.free.bodyTeen' : 'chat.free.body']), 'what free chat does with her words still shows');
+        assert.ok(!texts(tree).includes(words[teen ? 'chat.free.body' : 'chat.free.bodyTeen']), 'and not the other age\'s words');
+        if (teen) assert.doesNotMatch(texts(tree), /may (keep|use)|free AI services may|puede[n]? (guardar|usar)/);
+        const planStart = words[teen ? 'chat.teen.planNoPrice' : 'chat.free.private'].split('%{count}')[0];
+        if (teen && hadFirst) assert.ok(texts(tree).includes(planStart), 'after a private first chat too');
         const offered = age === 'adult' || age === 'teen';
         assert.equal(has(tree, 'free-private'), offered, 'the button to paid plans');
         assert.equal(texts(tree).includes(words['chat.free.makePrivate']), offered);
@@ -59,6 +65,16 @@ for (const language of ['en', 'es']) {
       }
     });
   }
+  test(`the answers-are-AI card, ${language}: a teen is told no service trains on her words; an adult the free-chat words`, async () => {
+    for (const age of ['teen', 'adult']) {
+      store.clear();
+      store.set(FREE_CONSENT_KEY, 'yes');
+      const tree = await mount(age, language);
+      assert.ok(texts(tree).includes(words['chat.disclosure.label']), 'the card is on screen');
+      assert.ok(texts(tree).includes(words[age === 'teen' ? 'chat.teen.noTraining' : 'chat.free.body']), age);
+      await act(async () => tree.unmount());
+    }
+  });
 }
 
 test('a message that did not send, sent again and answered: the "couldn\'t reach us" note is gone', async () => {
@@ -80,3 +96,25 @@ test('a message that did not send, sent again and answered: the "couldn\'t reach
   assert.equal(has(tree, 'chat-note'), false);
   await act(async () => tree.unmount());
 });
+
+for (const language of ['en', 'es']) {
+  const words = require(`../src/i18n/${language}.json`) as Record<string, string>;
+  test(`after a private first chat, ${language}, the store price is in: a teen hears the price without any word about training`, async () => {
+    const store_ = (globalThis as any).__pbsPurchases;
+    const offerings = store_.getOfferings;
+    const plan = (id: 'monthly' | 'yearly') => ({ identifier: id === 'yearly' ? '$rc_annual' : '$rc_monthly', product: { identifier: products.products[id].id, subscriptionPeriod: id === 'yearly' ? 'P1Y' : 'P1M', priceString: id === 'yearly' ? '$39.99' : '$6.99', introPrice: null } });
+    store_.getOfferings = async () => ({ current: { identifier: products.offering, availablePackages: [plan('monthly'), plan('yearly')] } });
+    try {
+      for (const age of ['teen', 'adult']) {
+        store.clear();
+        store.set(FIRST_HAD_KEY, 'yes');
+        const tree = await mount(age, language);
+        const line = words[age === 'teen' ? 'chat.teen.plan' : 'chat.limit.firstPrivate'].split('%{count}')[0];
+        assert.ok(texts(tree).includes('$6.99'), 'the store price is on screen');
+        assert.ok(texts(tree).includes(line), age);
+        if (age === 'teen') assert.ok(!texts(tree).includes(words['chat.limit.firstPrivate'].split('%{count}')[0]));
+        await act(async () => tree.unmount());
+      }
+    } finally { store_.getOfferings = offerings; }
+  });
+}

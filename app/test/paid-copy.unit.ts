@@ -181,10 +181,17 @@ test('every selling line on the paywall is mapped to a tap-through step, and its
   const flows = ['tap-through.json', 'tap-through-own-night.json'].map(f => JSON.parse(read(f)));
   const flow = { journeys: flows.flatMap(f => f.journeys), promises: flows.flatMap(f => f.promises), native_only: flows.flatMap(f => f.native_only ?? []) };
   const source = read('app/app/paid/index.tsx');
-  const block = source.slice(source.indexOf('<View style={{ gap: 8 }}>'), source.indexOf("t('paid.madeForYouNote')") + 30);
+  const end = source.indexOf("'paid.madeForYouNote')");
+  assert.ok(end > 0, 'the last selling line is on the paywall');
+  const block = source.slice(source.indexOf('<View style={{ gap: 8 }}>'), end + 30);
   const faith = /faith: \[([^\]]+)\]/.exec(source)![1];
   const keys = [...new Set([...block.matchAll(/'(paid\.[A-Za-z.]+)'/g), ...faith.matchAll(/'(paid\.[A-Za-z.]+)'/g)].map(m => m[1]))]
     .filter(k => k !== 'paid.chatHeadlineMindset');
+  // A teen reads her own words for three of these lines. The tap-through walks an adult, so hers are held by the
+  // render test (screens.render.tsx, "a teen on the paywall"); each one stands beside the adult line it replaces.
+  const teenKeys = keys.filter(k => k.endsWith('Teen'));
+  for (const k of teenKeys) assert.ok(keys.includes(k.slice(0, -4)), `${k} has no adult line beside it`);
+  for (const k of teenKeys) keys.splice(keys.indexOf(k), 1);
   assert.ok(keys.length >= 8, `only ${keys.length} selling lines read from the paywall`);
   // The faith door's price screen (paywall) and the Mindset door's (paywall-mindset: Write your own night, adults only).
   const mapped = (flow.promises as Array<{ text: string; on: string; built?: string; native_only?: string }>).filter(p => p.on === 'paywall:plans' || p.on === 'paywall-mindset:plans');
@@ -262,10 +269,12 @@ test('NEGATIVE: no app line, server reply, legal page or store text promises pri
 });
 
 test('the first card shows the words that are true for who reads it, and a yes to the old words is asked again', () => {
-  assert.equal(disclosureWords(true, false), 'chat.paid.private');
-  assert.equal(disclosureWords(true, true), 'chat.paid.private');
-  assert.equal(disclosureWords(false, true), 'chat.free.body');
-  assert.equal(disclosureWords(false, false), 'chat.first.private'); // only the private first chat reaches here
+  assert.equal(disclosureWords(true, false, false), 'chat.paid.private');
+  assert.equal(disclosureWords(true, true, false), 'chat.paid.private');
+  assert.equal(disclosureWords(false, true, false), 'chat.free.body');
+  assert.equal(disclosureWords(false, false, false), 'chat.first.private'); // only the private first chat reaches here
+  // A teen: one sentence in all three, never words about a service training on hers.
+  for (const [paid, freeOk] of [[true, false], [false, true], [false, false]]) assert.equal(disclosureWords(paid, freeOk, true), 'chat.teen.noTraining');
   assert.doesNotMatch(read('app/src/chat/api.ts'), /'peace-be-still-chat-disclosure'/);
   assert.doesNotMatch(read('app/src/chat/ChatScreen.tsx'), /'peace-be-still-free-chat-consent'/);
 });

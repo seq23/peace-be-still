@@ -150,7 +150,9 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const remember = (key: string) => AsyncStorage.setItem(key, 'yes').catch(() => undefined);
   // What she just had, at the store's monthly price.
   const count = PAID_CHAT_MESSAGES;
-  const keepPrivate = monthly ? t('chat.limit.firstPrivate', { price: monthly, count }) : t('chat.limit.firstPrivateNoPrice', { count });
+  const teen = settings.age === 'teen';
+  // A teen's words are never training data on any route, so her card never says a free service may use them.
+  const keepPrivate = monthly ? t(teen ? 'chat.teen.plan' : 'chat.limit.firstPrivate', { price: monthly, count }) : t(teen ? 'chat.teen.planNoPrice' : 'chat.limit.firstPrivateNoPrice', { count });
 
   // Free chat: one screen, once, before the first free chat: what free chat does with her words, and
   // the private way. No free chat without it (the Worker refuses one too: kind 'consent').
@@ -159,9 +161,9 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       <Text style={[s.label, { color: c.muted }, noTracking(t('chat.free.label'))]}>{t('chat.free.label')}</Text>
       {disclosure}
       <Text style={[s.title, { color: c.ink }]}>{t('chat.free.title')}</Text>
-      <Text style={[s.body, { color: c.ink }]}>{t('chat.free.body')}</Text>
+      <Text style={[s.body, { color: c.ink }]}>{t(teen ? 'chat.free.bodyTeen' : 'chat.free.body')}</Text>
       {/* A child, or an age not yet known, is not offered a plan (gates offersPlans). */}
-      {offersPlans(settings.age) && <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t('chat.free.private', { count })}</Text>}
+      {offersPlans(settings.age) && <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : t(teen ? 'chat.teen.planNoPrice' : 'chat.free.private', { count })}</Text>}
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" testID="free-continue" onPress={() => { setFreeOk(true); setAccepted(true); void remember(FREE_CONSENT_KEY); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.free.continue')}</Text>
@@ -176,7 +178,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       <Text style={[s.label, { color: c.muted }, noTracking(t('chat.disclosure.label'))]}>{t('chat.disclosure.label')}</Text>
       {disclosure}
       {/* What is true for her now: a plan, a private first chat, or free chat she already said yes to. */}
-      <Text style={[s.body, { color: c.ink }]}>{t(disclosureWords(paid, freeOk), { count })}</Text>
+      <Text style={[s.body, { color: c.ink }]}>{t(disclosureWords(paid, freeOk, teen), { count })}</Text>
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" onPress={() => { setAccepted(true); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.disclosure.ok')}</Text>

@@ -36,7 +36,7 @@ import { checkAnswer } from './quality/answer';
 import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, type Shape } from './quality/variety';
 import { examplesFor, sampleSet } from './voice/samples';
 import { chatJudgeListSchema, chatJudgeSchema, chatJudgeVerdict, judgeMessages, type JudgeInput, type JudgeVerdict } from './quality/judge';
-import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, restingInviteText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
+import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, teenConsentText, crisisText, overflowText, freeRestingText, restingInviteText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
 import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
 import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
@@ -400,6 +400,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const v = voiceFor(req, who);
   // Teens' words only ever reach rungs that never train (13-17 and unknown age; teenRoute above).
   const teenOnly = teenRoute(who, raw, req);
+  const consentWords = (teenOnly ? teenConsentText : consentText)[v.lang];
   const me = who; const ask = req; // narrowed, for the answer function below
   // The Mindset door has no faith words in any reply (F8).
   const mind = req.door === 'mindset';
@@ -581,11 +582,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (appMicro >= capUsd * 1e6) {
       await capAlert(env.DB, now, 100, appMicro, capUsd);
       await endFirst(env.DB, who.installId, 'cap', now); tally(metrics, 'first_private_cap');
-      return fixedReply('consent', consentText[v.lang]);
+      return fixedReply('consent', consentWords);
     }
     tally(metrics, 'first_private'); lane = 'paid';
   }
-  if (lane === 'free' && req.freeConsent !== true) { tally(metrics, 'consent_needed'); return fixedReply('consent', consentText[v.lang]); }
+  if (lane === 'free' && req.freeConsent !== true) { tally(metrics, 'consent_needed'); return fixedReply('consent', consentWords); }
   // Paid (her ruling 21 Nov 2026): PAID_CHAT_MESSAGES (50) private messages a day, then free chat for the rest of the day,
   // only after she sees and accepts that it is not private (asked again each day). Her own monthly
   // backstop (CHAT_USER_MONTHLY_USD_*) and the app's monthly cap lead to the same choice. A paid user
@@ -602,7 +603,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       const today = await env.DB.prepare('SELECT messages FROM chat_device_day WHERE day = ? AND device = ?').bind(day, who.installId).first<{ messages: number }>();
       if ((today?.messages ?? 0) >= PAID_CHAT_MESSAGES) overflow = 'daily';
       else if (pastCap || (await userSpend(env.DB, who.installId, now)) >= userCeilingUsd(env, paid.paidUntil, now) * 1e6) { overflow = 'monthly'; if (!pastCap) { tally(metrics, 'user_ceiling'); logCode('CHAT_USER_CEILING'); } }
-      if (overflow && req.overflowConsent !== true) { tally(metrics, `overflow_ask:${overflow}`); return fixedReply('overflow_consent', overflowText(v.lang, overflow, resetsOn(now))); }
+      if (overflow && req.overflowConsent !== true) { tally(metrics, `overflow_ask:${overflow}`); return fixedReply('overflow_consent', overflowText(v.lang, overflow, resetsOn(now), teenOnly)); }
       if (overflow) { tally(metrics, `overflow:${overflow}`); lane = 'free'; }
     }
     if (paid.paid) meter = { paidUntil: paid.paidUntil };
@@ -845,11 +846,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           if (short) return shortBusy();
           // The private first chat's route failed: it ends here, and nothing goes to a free model until
           // she says yes on the free-chat screen (the app shows it on kind 'consent').
-          if (firstPrivate) { firstPrivate = false; await endFirst(env.DB, me.installId, 'down', now); tally(metrics, 'first_private_down'); return reply({ kind: 'consent', ai: false, ...stopped(consentText[v.lang]), scripture: [], remaining: null, limit: null, reminder: false }); }
+          if (firstPrivate) { firstPrivate = false; await endFirst(env.DB, me.installId, 'down', now); tally(metrics, 'first_private_down'); return reply({ kind: 'consent', ai: false, ...stopped(consentWords), scripture: [], remaining: null, limit: null, reminder: false }); }
           // The private model is down (a refused key, an outage): the same choice as after her private messages, never an
           // error or a blank. Her yes sends this same message on free chat; with no yes, nothing is sent.
           if (paid.paid && !overflow) {
-            if (ask.overflowConsent !== true) return reply({ kind: 'overflow_consent', ai: false, ...stopped(overflowText(v.lang, 'down', resetsOn(now))), scripture: [], remaining: null, limit: null, reminder: false });
+            if (ask.overflowConsent !== true) return reply({ kind: 'overflow_consent', ai: false, ...stopped(overflowText(v.lang, 'down', resetsOn(now), teenOnly)), scripture: [], remaining: null, limit: null, reminder: false });
             overflow = 'down'; return answerOn('free', final);
           }
           return reply({ kind: 'busy', ai: false, ...stopped(paidDownText[v.lang]), scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });

@@ -2378,12 +2378,40 @@ test('a teen on the paywall sees each plan and price and reaches the store\'s pu
       assert.equal(host(tree, 'Redirect').length, 0, `${door}: she stays`);
       assert.match(strings(tree), /\$\d/, `${door}: the price`);
       assert.ok(!strings(tree).includes(en['paid.ownNight']), `${door}: ${strings(tree)}`);
+      // No route that takes her words may train on them: her plan screen says so, and never the adult words.
+      for (const key of ['paid.noTrainingTeen', 'paid.madeForYouNoteTeen'] as const) assert.ok(strings(tree).includes(en[key]), `${door}: ${key}`);
+      assert.ok(strings(tree).includes(en['paid.fairUseTeen'].replace('%{count}', '50')), `${door}: the teen limit line`);
+      assert.doesNotMatch(strings(tree), /may use|use what you type to improve/, `${door}: ${strings(tree)}`);
       await press(tree, /Join /);
       assert.deepEqual(fakePurchaseCalls, ['render-install', products.products.yearly.id], `${door}: the store is asked to sell it`);
     } finally { await closePaid(tree); }
   }
 });
 
+
+test('an adult on the paywall keeps the adult words about training', async () => {
+  const tree = await mountPaid({ ...readyForPaid, age: 'adult' });
+  try {
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    for (const key of ['paid.noTraining', 'paid.madeForYouNote'] as const) assert.ok(strings(tree).includes(en[key]), key);
+    assert.ok(strings(tree).includes(en['paid.fairUse'].replace('%{count}', '50')));
+  } finally { await closePaid(tree); }
+});
+
+test('Made for you: the line under a teen\'s note says AI services do not train on it; an adult\'s is unchanged', async () => {
+  const { MadeForYouScreen } = require('../src/madeForYou/Screen') as typeof import('../src/madeForYou/Screen');
+  type Api = NonNullable<React.ComponentProps<typeof MadeForYouScreen>['api']>;
+  const api = { async list() { return { ready: [], pending: null, ended: null, requestedToday: false, next: Date.now() + 3_600_000 }; } } as unknown as Api;
+  for (const age of ['teen', 'adult'] as const) {
+    let tree!: ReactTestRenderer;
+    const props = { paid: true, context: { age, lang: 'en', door: 'mindset', kind: 'imagination' } as const, close: () => {}, plans: () => {}, play: () => {}, api };
+    await act(async () => { tree = create(<MadeForYouScreen {...props} />); });
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    assert.ok(strings(tree).includes(en[age === 'teen' ? 'madeForYou.privacyTeen' : 'madeForYou.privacy']), `${age}: ${strings(tree)}`);
+    if (age === 'teen') assert.ok(!strings(tree).includes(en['madeForYou.privacy']));
+    await act(async () => tree.unmount());
+  }
+});
 
 test('Ask to Buy leaves paid access locked until the RevenueCat listener reports approval', async () => {
   const tree = await mountPaid({ ...readyForPaid, age: 'teen' }, () => { purchaseError = '20'; });

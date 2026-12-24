@@ -87,6 +87,8 @@ export default function PaidScreen() {
   if (settings.age === 'child') return <Redirect href="/settings" />;
 
   const busy = status === 'buying' || status === 'restoring';
+  // A teen's words are never training data on any route (see chat/contract disclosureWords).
+  const teen = settings.age === 'teen';
   const offers = plans?.preview ?? plans?.live;
   const pkg = plans?.live?.[selected];
   const values = { price: offers?.[selected].product.priceString ?? '' };
@@ -109,17 +111,17 @@ export default function PaidScreen() {
         {/* Her ruling 24 Nov 2026: "Unlimited" is the headline, like the competitors; the private limit is the small
             print right under it (smaller, muted, from PAID_CHAT_MESSAGES), then the training promise. */}
         <Body size={16} muted={false}>{t(settings.door === 'mindset' ? 'paid.chatHeadlineMindset' : 'paid.chatHeadline')}</Body>
-        <Body size={13}>{t('paid.fairUse', { count: PAID_CHAT_MESSAGES })}</Body>
+        <Body size={13}>{t(teen ? 'paid.fairUseTeen' : 'paid.fairUse', { count: PAID_CHAT_MESSAGES })}</Body>
         {/* paid.noTraining says "never used to train AI", not "not kept": Google's Gemini API Additional Terms
             (effective 23 Mar 2026, aistudio.google.com/docs/terms, read 21 Nov 2026) say that for Paid Services
             "Google logs prompts and responses for a limited period of time" for abuse monitoring, and "doesn't use
             your prompts ... or responses to improve our products". Gemini is the paid backup and the crisis model. */}
-        <Body size={14} muted={false}>{t('paid.noTraining')}</Body>
+        <Body size={14} muted={false}>{t(teen ? 'paid.noTrainingTeen' : 'paid.noTraining')}</Body>
         {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].map(key => <Body key={key} size={15} muted={false}>{t(key)}</Body>)}
         {/* Write your own night: Mindset door, 18 and over, on a binary that has it (a teen is never sold what a teen never gets). */}
         {showsOwnNight(settings) && <Body size={15} muted={false}>{t('paid.ownNight')}</Body>}
         {/* "Private" is the chat's promise, not Made for you's: its notes go to free models first (her ruling 21 Nov 2026). */}
-        <Body size={13}>{t('paid.madeForYouNote')}</Body>
+        <Body size={13}>{t(teen ? 'paid.madeForYouNoteTeen' : 'paid.madeForYouNote')}</Body>
       </View>
       {paid ? <Body muted={false}>{t('paid.active')}</Body> : null}
       {!paid && offers ? (
