@@ -1,6 +1,6 @@
 // Review capture: what a reviewer needs to judge a PR's phone preview without a local browser.
 // For every route, in two passes (fresh install with empty storage, and onboarded with the storage the
-// onboarding writes seeded), at 390x844 light, 390x844 dark (prefers-color-scheme) and 1280x800 light:
+// onboarding writes seeded), at 390x844, 820x1180 and 1280x800, light and dark (prefers-color-scheme):
 //   <pass>/<view>/<route>.png        full-page screenshot
 //   <pass>/<view>/<route>.aria.yml   Playwright aria snapshot (roles, names, checked/selected/pressed)
 //   <pass>/<view>/<route>.json       final URL, console errors, page errors, failed requests, visible text,
