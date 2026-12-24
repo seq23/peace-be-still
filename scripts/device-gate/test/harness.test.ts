@@ -5,11 +5,11 @@
 // Run: app/node_modules/.bin/tsx --test scripts/device-gate/test/*.test.ts (ci.yml device-gate-harness).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join as pathJoin } from 'node:path';
 import { tmpdir } from 'node:os';
 import { clear, elements, find, keyboard, tabBar, Ui, type AxNode, type El } from '../ui';
-import { allWords, checkShortsCutoff, CHECKS, heldToLog, joinAnswer, networkReady, playFailed, psalmShelfStuck, LIVE_DOWN, PHONE_NET, replyKind, send, shortCardTitle, tr, visibleOnScreen, type Ctx } from '../checks';
+import { allWords, checkShortsCutoff, CHECKS, heldToLog, joinAnswer, LARGEST_TEXT, largestTextPictures, networkReady, playFailed, psalmShelfStuck, LIVE_DOWN, PHONE_NET, replyKind, send, shortCardTitle, tr, visibleOnScreen, type Ctx } from '../checks';
 import { AppFail, NetworkError, TestError, type Sim } from '../sim';
 import { attempt, decide } from '../../../app/node_modules/@seq23/device-gate/src/gate';
 // @ts-ignore plain JavaScript module
@@ -413,4 +413,23 @@ test('typing over a box that holds a long message erases it in pieces of 100 key
   ui.type({ text: 'Message', type: /Text(Field|View|Area)/ }, 'hello');
   assert.deepEqual(erased, [100, 100, 60]);
   assert.equal(held, 'hello');
+});
+
+test('the largest text size: Today and Chat are pictured, a picture not written is never a pass, and the size is put back', () => {
+  const run = (write: boolean) => {
+    const did: string[] = [], el = { type: 'Button', text: 'Today' };
+    const sim = { udid: 'U', simctl: (a: string[]) => did.push(a.slice(2).join(' ')), terminate: () => did.push('terminate'), launch: () => did.push('launch'),
+      screenshot: (file: string) => { did.push('picture'); if (write) writeFileSync(file, 'png'); } };
+    const ui = { tree: () => [], waitFor: () => el, tap: () => did.push('tap') };
+    const c = { sim, ui, work: mkdtempSync(pathJoin(tmpdir(), 'gate-text-')), log: () => {}, steps: 0, misses: [] } as unknown as Ctx;
+    let error: unknown = null;
+    try { largestTextPictures(c); } catch (e) { error = e; }
+    return { did, error };
+  };
+  const ok = run(true);
+  assert.equal(ok.error, null);
+  assert.deepEqual(ok.did, [`content_size ${LARGEST_TEXT}`, 'terminate', 'launch', 'picture', 'tap', 'picture', 'content_size large']);
+  const none = run(false);
+  assert.ok(none.error instanceof TestError && /no picture of today/.test(none.error.message), String(none.error));
+  assert.equal(none.did.at(-1), 'content_size large', 'the size is put back after a failure');
 });
