@@ -178,6 +178,25 @@ export class Ui {
     this.clearPoint(t);
     return find(this.tree(), t)!;
   }
+  /** For text that can be taller than the screen (the largest text size), where show() can never hold it whole: its
+   *  first line is brought on screen, then its last. `atStart` and `atEnd` take the pictures. A TestError when either
+   *  end never comes. */
+  readThrough(t: Target, atStart: () => void, atEnd: () => void) {
+    this.reachEdge(t, 'first'); atStart();
+    this.reachEdge(t, 'last'); atEnd();
+  }
+  private reachEdge(t: Target, edge: 'first' | 'last') {
+    for (let k = 0; k < 12; k++) {
+      const els = this.tree(), e = find(els, t), view = e?.view ?? this.mainView(els);
+      if (!view) throw new TestError(`${name(t)}: no scroll area to move it`);
+      const h = view.y2 - view.y1;
+      if (!e) { this.swipe(view, (k < 6 ? 1 : -1) * h * 0.6); continue; }
+      const y = edge === 'first' ? e.box.y1 : e.box.y2;
+      if (y >= view.y1 - 1 && y <= view.y2 + 1) return;
+      this.swipe(view, y - Math.round(view.y1 + h / 2));
+    }
+    throw new TestError(`${name(t)}: its ${edge} line could not be brought on screen`);
+  }
   /** Polls the screen until `pick` returns something; undefined after `ms` (or a TestError when `must`). */
   waitFor<T>(pick: (els: El[]) => T | undefined | false | null, ms: number, what: string, must = true): T | undefined {
     const end = Date.now() + ms;

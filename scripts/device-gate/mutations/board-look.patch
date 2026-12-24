@@ -1,0 +1,13 @@
+# check: board-look
+# build: store
+# breaks: an empty board no longer says what goes on it
+--- a/app/app/board.tsx
++++ b/app/app/board.tsx
+@@ -119,7 +119,6 @@
+     {back}
+     <Title>{t('board.title')}</Title>
+     {wish && words ? <Text lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }, words.style]}>{wish.text}</Text> : null}
+-    {photos.length ? null : <Body>{t('board.empty')}</Body>}
+     {trouble}
+     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+       {photos.map(photo => <Pressable key={photo.file} accessibilityRole="button" accessibilityLabel={say(photo)} onPress={() => { setOpen(photo.file); setAsking(null); setProblem(null); }} style={{ width }}>

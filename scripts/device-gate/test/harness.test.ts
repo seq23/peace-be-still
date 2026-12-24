@@ -85,6 +85,25 @@ test('a row read while its screen is still coming in (no scroll area yet) is wai
   assert.throws(() => scripted([sliding]).ui.tap({ text: /^A paid plan/ }), (e: unknown) => e instanceof TestError && /no scroll area/.test(e.message));
 });
 
+test('a paragraph taller than the screen is read from its first line to its last; one that never moves fails', () => {
+  // Picture run 51647294870, board-look twice: at the largest text the privacy paragraph was taller than the 728 pt
+  // scroll area, so show(), which wants the whole element on screen, gave up after ten scrolls.
+  const tall = (y: number) => phone([{ type: 'StaticText', AXLabel: 'Kept on this phone', frame: f(16, y, 370, 900) }]);
+  const phoneThatScrolls = (top: number) => {
+    const s = scripted([tall(top)]); let y = top; const seen: number[] = [];
+    s.ui.tree = () => elements(tall(y));
+    Object.assign(s.ui, { swipe: (_: unknown, dy: number) => { y -= Math.round(dy); } });
+    return { ui: s.ui, seen, at: () => y };
+  };
+  assert.throws(() => phoneThatScrolls(700).ui.show({ text: /^Kept on this phone/ }), (e: unknown) => e instanceof TestError && /could not be made clear/.test(e.message));
+  const p = phoneThatScrolls(700);
+  p.ui.readThrough({ text: /^Kept on this phone/ }, () => p.seen.push(p.at()), () => p.seen.push(p.at() + 900));
+  assert.equal(p.seen.length, 2);
+  for (const edge of p.seen) assert.ok(edge >= 61 && edge <= 791, `an end of the paragraph was pictured off screen, at y ${edge}`);
+  const stuck = scripted([tall(700)]).ui; // its swipe moves nothing, so the last line never comes
+  assert.throws(() => stuck.readThrough({ text: /^Kept on this phone/ }, () => {}, () => {}), (e: unknown) => e instanceof TestError && /last line could not be brought on screen/.test(e.message));
+});
+
 test('a screen still being drawn is waited for before it is judged; one that stays blank is never a pass', () => {
   // Gate run 46238955846, teen-no-own-night try 1: back from the "Open in" sheet the first read held only the app's name.
   const blank: AxNode = { type: 'Application', AXLabel: 'Peace Be Still', frame: f(0, 0, 402, 874), children: [] };

@@ -8,7 +8,7 @@
 //   store build: what ships (no RevenueCat key on GitHub, so the free lane): chat, nights, audio, languages, settings.
 //   gate build: the same app sources with RevenueCat's Test Store key (.github/workflows/device-gate.yml): every check
 //               that buys, fails or cancels a purchase, restores, or uses what paid unlocks in the app.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AppFail, NetworkError, PROCESS, run, Sim, TestError } from './sim';
 import { center, find, Ui, type El, type Target } from './ui';
@@ -426,7 +426,117 @@ export function largestTextPictures(c: Ctx): void {
   } finally { size('large', false); }
 }
 
+/** PICTURE RUN ONLY (temporary branch, never merged): My board on the Simulator at the normal and the largest text size. */
+export function boardLook(c: Ctx): string {
+  const shot = (name: string) => { pause(1800); c.sim.screenshot(join(c.work, `board-${name}.png`)); step(c, `pictured ${name}`); };
+  const size = (v: string, ok: boolean) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v], ok);
+  const folder = () => join(c.sim.container(), 'Documents', 'own-nights', 'board');
+  const listFile = () => join(folder(), 'board.json');
+  const list = (): { file: string; at: number }[] => existsSync(listFile()) ? JSON.parse(readFileSync(listFile(), 'utf8')).photos : [];
+  const how: string[] = [];
+  const note = (line: string) => { how.push(line); writeFileSync(join(c.work, 'board-how.txt'), how.join('\n') + '\n'); c.log(line); };
+  const openBoard = () => { openLink(c, 'peacebestill://board'); see(c, { text: t('board.title') }, 30_000, 'My board'); };
+  const again = () => { c.sim.terminate(); pause(1000); c.sim.launch(); see(c, tab('en', 'today'), 60_000, 'the app again'); openBoard(); };
+  const scroll = () => { const view = c.ui.mainView(c.ui.tree()); if (view) c.ui.swipe(view, (view.y2 - view.y1) * 0.6); };
+  const pages = (name: string, n: number) => { for (let i = 1; i <= n; i++) { shot(`${name}-p${i}`); if (i < n) scroll(); } };
+  const attempt = (what: string, run: () => void) => { try { run(); } catch (e) { note(`${what}: ${(e as Error).message}`); miss(c, `${what} was not pictured`); } };
+
+  onboard(c, { door: 'mindset', band: 'adult' });
+  c.sim.privacy('revoke', 'all'); note('every permission refused for the app (photos among them), before the board was opened');
+  again();
+  pages('empty-normal', 2);
+
+  // The phone's own picture chooser, driven as a person would. It is another process: when its cells are not in the
+  // tree they are tapped by place (measured on the 402 pt pictures of run 51647294870: rows 134 pt apart from y 414,
+  // the Add checkmark at 363,144). A chooser that did not put the chosen number on the board fails the check.
+  const choose = (count: number, name: string) => {
+    again();
+    const view = c.ui.mainView(c.ui.tree()), before = list().length;
+    const width = view ? view.x2 : 402;
+    tap(c, button(t('board.add')), 'Add pictures');
+    pause(6000); shot(`chooser-${name}`);
+    const seen = c.ui.tree();
+    note(`chooser ${name}: words on screen: ${seen.map(e => e.text).filter(Boolean).slice(0, 30).join(' | ')}`);
+    const cells = seen.filter(e => /^(Photo|Screenshot)\b/.test(e.text));
+    for (let i = 0; i < count; i++) {
+      if (cells.length > i) { const p = center(cells[i].box); c.ui.tapPoint(p.x, p.y, `photo ${i + 1}`); }
+      else c.ui.tapPoint(Math.round(width * ((i % 3) + 0.5) / 3), 414 + Math.floor(i / 3) * 134, `photo ${i + 1} (by place)`);
+    }
+    shot(`chooser-${name}-picked`);
+    const add = find(c.ui.tree(), { text: /^(Add|Done)$/ });
+    if (add) { const p = center(add.box); c.ui.tapPoint(p.x, p.y, 'Add'); } else c.ui.tapPoint(width - 39, 144, 'Add (by place)');
+    pause(5000); shot(`after-chooser-${name}`);
+    note(`chooser ${name}: the board now holds ${list().length}`);
+    if (list().length !== before + count) throw new TestError(`chose ${count} in the chooser, the board went from ${before} to ${list().length}`);
+  };
+  attempt('choosing one picture', () => choose(1, 'one'));
+
+  // Pictures put on by hand when the chooser could not be driven: the Simulator's own sample photos.
+  const seed = () => {
+    const dcim = join(process.env.HOME!, 'Library/Developer/CoreSimulator/Devices', c.sim.udid, 'data/Media/DCIM/100APPLE');
+    const walls = '/System/Library/Desktop Pictures';
+    const pick = (dir: string) => existsSync(dir) ? readdirSync(dir).filter(f => /\.(jpe?g|heic|png)$/i.test(f)).sort().map(f => join(dir, f)) : [];
+    const samples = [...pick(dcim), ...pick(walls)];
+    if (!samples.length) throw new TestError('no sample pictures on this Mac');
+    mkdirSync(folder(), { recursive: true });
+    const photos = Array.from({ length: 6 }, (_, i) => ({ file: `p-seed-${i + 1}.jpg`, at: i + 1 }));
+    photos.forEach((p, i) => run('sips', ['-s', 'format', 'jpeg', '-Z', '1400', samples[i % samples.length]!, '--out', join(folder(), p.file)]));
+    writeFileSync(listFile(), JSON.stringify({ v: 1, photos }));
+    note(`SEEDED: 6 pictures written into the app's own board folder from ${samples.length} sample pictures (not through the chooser)`);
+  };
+  const keep = (n: number) => writeFileSync(listFile(), JSON.stringify({ v: 1, photos: list().slice(0, n) }));
+
+  if (!list().length) { seed(); keep(1); }
+  again();
+  pages('one-normal', 2);
+  // With one picture there are five empty places beside and under it: each must be the filled tile's size.
+  const sameSize = (when: string) => attempt(`empty places the size of a filled one at ${when}`, () => {
+    const tile = { text: /^Picture 1 of 1$/ };
+    again(); c.ui.show(tile);
+    const els = c.ui.tree();
+    const filled = els.find(e => /^Picture 1 of 1$/.test(e.text)), slots = els.filter(e => e.id === 'board-slot');
+    if (!filled || !slots.length) throw new Error(`read ${filled ? 1 : 0} filled and ${slots.length} empty tiles`);
+    const size = (e: typeof filled): [number, number] => [e.box.x2 - e.box.x1, e.box.y2 - e.box.y1];
+    const [w, h] = size(filled);
+    note(`sizes at ${when}, points: filled ${w}x${h}; ${slots.length} empty ${slots.map(s => size(s).join('x')).join(' ')}`);
+    if (slots.some(s => { const [a, b] = size(s); return Math.abs(a - w) > 1 || Math.abs(b - h) > 1; })) throw new Error('an empty place is not the size of the filled one');
+  });
+  sameSize('normal text');
+  attempt('choosing five more', () => choose(5, 'five'));
+  if (list().length < 6) seed();
+  again();
+  pages('full-normal', 3);
+
+  const openFirst = () => { again(); tap(c, { text: /^Picture 1 of 6$/ }, 'the first picture'); };
+  attempt('delete at normal text', () => {
+    openFirst();
+    c.ui.show(button(t('board.remove'))); shot('picture-normal');
+    tap(c, button(t('board.remove')), 'Remove from board');
+    c.ui.show(button(t('board.removeNo'))); shot('delete-normal');
+  });
+  attempt('privacy line at normal text', () => { again(); c.ui.show(starts(t('board.private').slice(0, 30))); shot('privacy-normal'); });
+
+  size(LARGEST_TEXT, true);
+  try {
+    again();
+    pages('full-largest', 8);
+    attempt('delete at the largest text', () => {
+      openFirst();
+      shot('picture-largest');
+      c.ui.show(button(t('board.remove')));
+      tap(c, button(t('board.remove')), 'Remove from board');
+      c.ui.show(button(t('board.removeNo'))); shot('delete-largest');
+    });
+    // At this size the paragraph is taller than the screen: its first line, then its last (readThrough, ui.ts).
+    attempt('privacy line at the largest text', () => { again(); c.ui.readThrough(starts(t('board.private').slice(0, 30)), () => shot('privacy-largest-p1'), () => shot('privacy-largest-p2')); });
+    keep(1); again(); pages('one-largest', 4); sameSize('the largest text');
+    keep(0); again(); pages('empty-largest', 4);
+  } finally { size('large', false); }
+  return 'pictured';
+}
+
 const RAW_CHECKS: Record<string, Check> = {
+  'board-look': { build: 'store', minSteps: 10, run: boardLook },
   // tap-through.json first-open + today: the door, the age, Morning Word, and Today's verse with its reference.
   'first-open-morning-word': { build: 'store', minSteps: 12, run: c => {
     onboard(c, { door: 'faith', band: 'adult', journey: t('journey.morningWord.name') });
