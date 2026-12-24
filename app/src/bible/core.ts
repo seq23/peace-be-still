@@ -126,29 +126,97 @@ export function ftsQuery(query: string): string | null {
 
 const columns = 'v.book, v.chapter, v.verse, v.text';
 
+/** A file in app storage, as expo-file-system's File has it: copy and move finish later, so both are awaited. */
+export interface StoredFile<F> {
+  readonly exists: boolean;
+  copy(to: F, options: { overwrite: boolean }): Promise<void>;
+  move(to: F, options: { overwrite: boolean }): Promise<void>;
+}
+
 /** What opening a bundled translation needs: the copy on the device, and the bundled file. */
-export interface Installed<D> {
-  /** The device copy exists. */
-  exists(): boolean;
-  /** Copy the bundled file over the device copy. */
-  install(): Promise<void>;
+export interface Installed<F extends StoredFile<F>, D> {
+  /** The device copy. */
+  target: F;
+  /** The bundled file. */
+  source(): Promise<F>;
+  /** A name beside the device copy to copy into, with the folder made. */
+  temporary(): F;
+  /** Opens the device copy on a connection of its own. */
   open(): Promise<D>;
-  /** meta.version of an open copy, or null when it cannot be read. */
-  version(db: D): Promise<string | null>;
+  first<T>(db: D, sql: string): Promise<T | null>;
   close(db: D): Promise<void>;
 }
 
-/** Open the device copy, replacing it first when it is missing or older than the bundled file. */
-export async function openCurrent<D>(wanted: string, file: Installed<D>): Promise<D> {
-  if (!file.exists()) await file.install();
-  const db = await file.open();
-  if ((await file.version(db)) === wanted) return db;
-  await file.close(db);
-  await file.install();
-  const fresh = await file.open();
-  const version = await file.version(fresh);
-  if (version !== wanted) throw new Error(`Bible file is version ${version}, expected ${wanted}`);
+/** An open, whole copy of the wanted version. Null when it is older, empty, half-copied or damaged, with nothing left open. */
+async function openWhole<F extends StoredFile<F>, D>(wanted: string, file: Installed<F, D>): Promise<D | null> {
+  let db: D;
+  try { db = await file.open(); } catch { return null; }
+  try {
+    const sound = await file.first<{ quick_check: string }>(db, 'PRAGMA quick_check(1)');
+    const version = await file.first<{ value: string }>(db, "SELECT value FROM meta WHERE key = 'version'");
+    if (sound?.quick_check === 'ok' && version?.value === wanted) return db;
+  } catch {
+    // A file SQLite cannot read is replaced like an older one.
+  }
+  await file.close(db).catch(() => {});
+  return null;
+}
+
+/**
+ * Open the device copy, replacing it first when it is not a whole copy of the bundled file's version. The new copy is
+ * written beside it and moved into place only when it is complete, so the device copy is never a part of a file.
+ */
+export async function openCurrent<F extends StoredFile<F>, D>(wanted: string, file: Installed<F, D>): Promise<D> {
+  if (file.target.exists) {
+    const db = await openWhole(wanted, file);
+    if (db !== null) return db;
+  }
+  const temporary = file.temporary();
+  await (await file.source()).copy(temporary, { overwrite: true });
+  await temporary.move(file.target, { overwrite: true });
+  const fresh = await openWhole(wanted, file);
+  if (fresh === null) throw new Error(`Bible file could not be read after copying, expected ${wanted}`);
   return fresh;
+}
+
+/** One open per translation at a time, shared by every caller. A failed one is dropped, so the next call tries again. */
+export function shareOpens<B>(open: (translation: Translation) => Promise<B>): (translation: Translation) => Promise<B> {
+  const opened = new Map<Translation, Promise<B>>();
+  return translation => {
+    let ready = opened.get(translation);
+    if (!ready) {
+      ready = open(translation);
+      ready.catch(() => opened.delete(translation));
+      opened.set(translation, ready);
+    }
+    return ready;
+  };
+}
+
+/** Waits before each new try when opening or reading the Bible fails (a cold start can fail once). */
+export const VERSE_RETRY_MS = [300, 1200, 4000] as const;
+/** The wait between tries once those are spent. */
+export const VERSE_AGAIN_MS = 15000;
+
+/**
+ * Reads until it works, and returns a stop. `show` gets the value of the first read that succeeds. Once the quick tries
+ * are spent it gets null, and the slow tries go on, so a screen left open still gets its words.
+ */
+export function keepReading<T>(read: () => Promise<T>, show: (value: T | null) => void): () => void {
+  let active = true;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const attempt = (tried: number) => {
+    void read().then(
+      value => { if (active) show(value); },
+      () => {
+        if (!active) return;
+        if (tried >= VERSE_RETRY_MS.length) show(null);
+        timer = setTimeout(() => attempt(tried + 1), VERSE_RETRY_MS[tried] ?? VERSE_AGAIN_MS);
+      },
+    );
+  };
+  attempt(0);
+  return () => { active = false; if (timer !== undefined) clearTimeout(timer); };
 }
 
 export function createBible(driver: Driver) {
