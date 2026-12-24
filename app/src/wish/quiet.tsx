@@ -190,7 +190,7 @@ export function Minute({ wishId }: { wishId: string }) {
       {words ? <Body muted={false} size={21}>{words}</Body> : null}
     </View>
     {from !== null ? <>
-      <Body testID="minute-left">{t('quiet.minute.left', { n: String(left) })}</Body>
+      <Body>{t('quiet.minute.left', { n: String(left) })}</Body>
       <TextLink onPress={() => { setFrom(null); setLeft(MINUTE); }}>{t('quiet.minute.stop')}</TextLink>
     </> : <PillButton onPress={() => { setFinished(false); setNotSaved(false); setLeft(MINUTE); setFrom(clock.now().getTime()); }}>{t('quiet.minute.start')}</PillButton>}
     {notSaved ? <Alert>{t('wish.notSaved')}</Alert> : null}
