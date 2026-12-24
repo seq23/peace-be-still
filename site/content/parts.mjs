@@ -289,16 +289,16 @@ export function storeHeroHtml(lang, store = storeConfig(), source = "", page = "
 }
 
 // The landing-only languages (a landing page and its question pages, no app screens yet): the words of
-// their header and footer. Their footers link the English legal pages, marked as English: no
-// machine-translated legal text (owner ruling 6 Nov 2026, the KeepMyProof precedent).
+// their header and footer. Their footers link the Korean or Simplified Chinese privacy policy (built from
+// legal/ko, legal/zh; asked for 24 Dec 2026) and the English terms, about and help pages, marked as English.
 const LOCAL = {
   ko: { home: "/ko/", skip: "본문으로 건너뛰기", brand: "Peace Be Still, 한국어 첫 페이지", foot: (d) => `Peace Be Still · Spry Labs가 만든 앱 · ${d} 업데이트`, nav: "바닥글", homeName: "새벽기도",
-    legal: [["/about", "소개 (영문)"], ["/privacy", "개인정보 처리방침 (영문)"], ["/terms", "이용약관 (영문)"], ["/support", "도움말 (영문)"]] },
+    legal: [["/about", "소개 (영문)"], ["/ko/privacy/", "개인정보 처리방침", "ko"], ["/terms", "이용약관 (영문)"], ["/support", "도움말 (영문)"]] },
   "zh-Hans": { home: "/zh/", skip: "跳到正文", brand: "Peace Be Still 中文首页", foot: (d) => `Peace Be Still · Spry Labs 出品的应用 · ${d}更新`, nav: "页脚", homeName: "中文首页",
-    legal: [["/about", "关于我们（英文）"], ["/privacy", "隐私政策（英文）"], ["/terms", "使用条款（英文）"], ["/support", "帮助（英文）"]] },
+    legal: [["/about", "关于我们（英文）"], ["/zh/privacy/", "隐私政策", "zh-Hans"], ["/terms", "使用条款（英文）"], ["/support", "帮助（英文）"]] },
   // No Traditional landing of its own yet: the brand goes to the two-door home and the footer has no home link.
   "zh-Hant": { home: null, skip: "跳到正文", brand: "Peace Be Still", foot: (d) => `Peace Be Still · Spry Labs 出品的應用程式 · ${d}更新`, nav: "頁尾",
-    legal: [["/about", "關於我們（英文）"], ["/privacy", "隱私權政策（英文）"], ["/terms", "使用條款（英文）"], ["/support", "說明（英文）"]] },
+    legal: [["/about", "關於我們（英文）"], ["/zh/privacy/", "隱私權政策（簡體中文）", "zh-Hans"], ["/terms", "使用條款（英文）"], ["/support", "說明（英文）"]] },
 };
 export const isLocal = (lang) => Boolean(LOCAL[lang]);
 
@@ -370,7 +370,7 @@ export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral", noMi
     <span>${loc.foot(updatedText(updated, lang))}</span>
     <nav aria-label="${loc.nav}">
 ${door === "mindset" || !loc.home ? "" : `      <a href="${loc.home}">${loc.homeName}</a>
-`}${loc.legal.map(([h, n]) => `      <a href="${h}" hreflang="en">${n}</a>`).join("\n")}
+`}${loc.legal.map(([h, n, l = "en"]) => `      <a href="${h}" hreflang="${l}">${n}</a>`).join("\n")}
       <a href="/" hreflang="en" lang="en">English</a>
     </nav>
 ${careLineHtml(lang, door)}  </div>

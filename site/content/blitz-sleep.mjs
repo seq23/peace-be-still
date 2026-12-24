@@ -1,6 +1,7 @@
 // English sleep, prayer and verse pages (blitz-top50.json, cluster "Bible chat / AI / sleep").
 import { extractHtmlText } from "../../scripts/lib/html-text.mjs";
 import { D, V, Q, P, F, bg, KJV_SRC } from "./blitz-common.mjs";
+import { twinAlts } from "./diaspora-zh.mjs";
 
 const G = "Sleep, prayer and Bible verses";
 
@@ -48,6 +49,7 @@ ${V("PSA 127:2")}`],
   },
   {
     ...D, lang: "en", door: "faith", group: G, path: "/questions/bedtime-prayer/",
+    ...twinAlts("/zh/questions/bedtime-prayer/"),
     title: "Bedtime prayer for children and grown-ups · Peace Be Still",
     description: "A simple bedtime prayer for children, one for grown-ups, and one for a family to say together, with the King James verses behind them and how to keep it up.",
     h1: "A simple bedtime prayer for children, grown-ups and families",
