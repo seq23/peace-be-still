@@ -108,8 +108,8 @@ def role_for(speaker: str, cast: list[dict]) -> str:
 
 def turns_of(story: dict) -> list[dict]:
     """The story as ordered {"role", "text"} turns and {"silence": s}; same-voice neighbours merged.
-    The title opens the first turn. Pure."""
-    raw: list[dict] = [{"role": "grandmother", "text": story["title"] + "."}]
+    The title opens the first turn; `spoken_title` keeps the recorded words when the shown title changes. Pure."""
+    raw: list[dict] = [{"role": "grandmother", "text": (story.get("spoken_title") or story["title"]) + "."}]
     cast = story.get("cast") or []
     for b in story["blocks"]:
         if b["type"] == "scripture":

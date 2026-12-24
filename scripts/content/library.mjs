@@ -184,6 +184,8 @@ function buildStory(it, telling) {
   const quiet = blocks.filter((b) => b.pauses).reduce((a, b) => a + b.pauses.reduce((x, p) => x + p.seconds, 0), 0);
   return {
     id: it.id, kind: "story", telling, journey: JOURNEY.story[telling], door: "gods-word", lang, title: it.title,
+    // What the recorded narrator says, when the shown title has since changed: the audio file keeps its name.
+    ...(one(it, "spoken_title") ? { spoken_title: one(it, "spoken_title") } : {}),
     passage: { refs, label: refs.map((r) => label(r, lang)).join("; ") },
     shelf: one(it, "shelf", "adult"), content: { violence: one(it, "violence", "none"), sexual: one(it, "sexual", "none") },
     ai_label: AI_LABEL.story, cast, framing_names: [], blocks,
