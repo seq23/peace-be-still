@@ -136,7 +136,8 @@ S: 2KI 5:14
 N: Seven times down into that muddy river. Nothing on the first dip. Nothing on the sixth. On the seventh, his skin came back like a little child's.
 N: This story is full of the little and the low. A captive girl who spoke up. Servants who talked sense. A plain river. And a proud man who had to come down off his chariot and go under the water seven times. Church, sometimes what God asks is simple, and the hard part is our pride. Go down to the water.
 
-=== fav-16-woman-loosed | Woman, Thou Art Loosed
+=== fav-16-woman-loosed | The Woman Who Was Bent Over
+spoken_title: Woman, Thou Art Loosed
 passage: LUK 13:10-17
 shelf: adult
 violence: none
