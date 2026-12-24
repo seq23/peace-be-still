@@ -3,7 +3,7 @@
 Door: God's Word
 Deep link: https://peacebestillapp.com/open/hush-harbor
 Keywords locale: en-US
-Keywords assigned: black,women,stories,kids
+Keywords assigned: black,women,stories
 Promotional text: Talk it through in a Black church voice, with every verse word for word from the King James Bible. A new Bible story every day. Free to start, no trial.
 Screenshot 1: Black Bible Chat, in a Black church voice
 Screenshot 1 shows: Hush Harbor chat (mock-up screen 3)

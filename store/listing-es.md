@@ -16,13 +16,19 @@ Peace Be Still es un lugar tranquilo para cerrar el día y empezar el siguiente:
 Elige tu camino: la Palabra de Dios, o meditación y creando tu realidad. Cada uno es su propio espacio, y puedes cambiar cuando quieras en Ajustes.
 
 Description body:
-Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana. Planes básicos de 7 días, versículos guardados, un diario, una racha que nunca regaña y tarjetas para compartir.
+Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Story Shorts: historias de la Biblia en videos de un minuto, en inglés y en español; el de hoy y los primeros 3 son gratis. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana. Planes básicos de 7 días, versículos guardados, un diario, una racha que nunca regaña y tarjetas para compartir.
 
-Un plan de pago suma chat bíblico ilimitado, un chat que recuerda lo que cargas, una sesión cada noche, sesiones hechas para ti, una noche que escribes tú para dormirte escuchándola (mayores de 18), todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Chat bíblico ilimitado. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
+Un plan de pago suma una sesión cada noche, todos los Story Shorts, sesiones hechas para ti, una noche que escribes tú para dormirte escuchándola y que puedes grabar con tu propia voz (mayores de 18), todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Chat bíblico ilimitado que recuerda lo que cargas. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
+
+HISTORIAS CONTADAS A TU MANERA
+• Historias de la Biblia para adultos y adolescentes, cada una con su pasaje, en palabras sencillas
+• Para adolescentes de 13 a 17: una historia corta y una declaración cada día
+• Salmos susurrados de la Reina-Valera 1909, con un temporizador que baja la voz poco a poco
+• Una palabra para la mañana, un diario que se queda en tu teléfono y versículos que puedes guardar y compartir
 
 Las Escrituras se citan palabra por palabra de la Reina-Valera 1909; en inglés, de la King James; en coreano, de la 개역한글 (1961); y en chino, de la Versión de la Unión China de 1919. Las pantallas y el chat también están en coreano y en chino; el audio susurrado y las historias están en español y en inglés.
 
-Las respuestas del chat las escribe una IA y van marcadas como IA; lo que escribes va a proveedores gratuitos de IA que pueden aprender de ello. No es un pastor, terapeuta ni médico. En una crisis en EE. UU., llama o escribe al 988.
+Las respuestas del chat las escribe una IA y van marcadas como IA; el chat gratis, y los mensajes que elijas enviar cuando se acaben los del día de tu plan, van a proveedores gratuitos de IA que pueden aprender de ellos. No es un pastor, terapeuta ni médico. En una crisis en EE. UU., llama o escribe al 988.
 
 Sin prueba gratuita. Un plan de pago se renueva cada mes o cada año hasta que lo canceles. Los precios y las condiciones de renovación aparecen antes de comprar. Cancela cuando quieras en Ajustes (o Configuración) del iPhone: toca tu nombre y luego Suscripciones.
 
