@@ -53,6 +53,28 @@ async function tapText(pattern, what) {
   shell(`input tap ${at[0]} ${at[1]}`);
 }
 
+// The one line the widget was last given.
+const storedLine = () => /initial_props">\{&quot;line&quot;:&quot;(.*?)&quot;\}/.exec(stored())?.[1] ?? '';
+
+// Turn to the home screen page that carries the widget and read its words off the glass: a picture of a
+// page without the widget proves nothing, so it is a stop.
+async function onWidget(lang, state) {
+  const line = storedLine();
+  if (!line) throw new Error(`NAMED STOP SHOT_STORAGE: no stored line for ${lang} ${state}`);
+  await until(`${lang}-${state}-on-screen`, () => {
+    for (let page = 0; page < 3; page++) {
+      if (screen().includes(line)) return true;
+      shell('input swipe 900 1200 150 1200 200');
+    }
+    home();
+    return false;
+  }, 30);
+  const text = screen();
+  if (state !== 'shown' && Object.values(WORDS).some(words => text.includes(words))) {
+    throw new Error(`NAMED STOP SHOT_SCREEN_HOLDS_HER_WORDS: ${lang} ${state}`);
+  }
+}
+
 async function show(lang, state) {
   open(`shot=${lang}-${state}`);
   await until(`${lang}-${state}-stored`, () => holds(lang, state));
@@ -71,6 +93,7 @@ open('pin=1');
 await until('pin-dialog', () => /Add to home screen|Add automatically|>Add</i.test(screen()) || /text="Add/.test(screen()), 60);
 // The picker's preview, taken while the wish is set to be shown: it must not carry her words.
 picture('android-picker-preview-wish-shown');
+if (Object.values(WORDS).some(words => screen().includes(words))) throw new Error('NAMED STOP SHOT_PREVIEW_HOLDS_HER_WORDS');
 await tapText(/^(Add to home screen|Add automatically|Add)$/i, 'pin-button');
 await sleep(4000);
 home();
@@ -82,14 +105,17 @@ for (const lang of ['en', 'es']) {
       await sleep(3000);
       await show(lang, state);
       if (!holds(lang, state)) throw new Error(`NAMED STOP SHOT_STORAGE: ${lang} ${state}`);
+      await onWidget(lang, state);
       picture(`android-${lang}-${state}-${theme}`);
     }
   }
 }
 shell('cmd uimode night no');
 await show('en', 'shown');
+await onWidget('en', 'shown');
 picture('android-before-letting-go');
 await show('en', 'erased');
+await onWidget('en', 'erased');
 picture('android-after-letting-go');
 writeFileSync(join(out, 'storage-after-letting-go.xml'), stored());
 console.log('OUTPUT android: hidden and shown, light and dark, en and es; her words absent from storage while hidden and after letting go');
