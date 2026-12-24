@@ -219,7 +219,9 @@ q.v{font-family:var(--serif);font-style:italic}
 :lang(zh){line-break:strict;overflow-wrap:break-word}
 :lang(zh) body,body:lang(zh){font-family:"Figtree","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
 :lang(zh) h1,:lang(zh) h2,:lang(zh) h3{font-family:"Libre Caslon Text","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",serif;letter-spacing:.01em}
-.verse p:lang(zh){font-style:normal;line-height:1.9}
+/* Korean and Chinese type has no italic: a browser slants it by machine. Verses stand upright. */
+.verse p:lang(ko),.verse p:lang(zh),q.v:lang(ko),q.v:lang(zh),.band blockquote:lang(ko),.band blockquote:lang(zh),.pverse:lang(ko),.pverse:lang(zh){font-style:normal}
+.verse p:lang(zh){line-height:1.9}
 .verse p:lang(en){word-break:normal}
 /* Prayer points: a numbered prayer, then the verse it stands on. */
 .qa ol.points{gap:16px}

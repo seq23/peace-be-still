@@ -44,6 +44,8 @@ function hreflangs(p, url) {
   return "";
 }
 
+// The store buttons near the top of a page: the same block as the home hero, filled by apply-cta.mjs.
+const STORE_TOP = "  <!-- hero-cta:start --><!-- hero-cta:end -->\n";
 function render(p) {
   const es = p.lang === "es";
   const t = L[p.lang] || L.en;
@@ -143,7 +145,7 @@ ${headerHtml(p.lang, isLocal(p.lang) ? "/" : null, p.door)}
   <nav class="crumbs" aria-label="${t.crumbs}">${crumbs.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" › ")}</nav>
   <h1>${p.h1}${p.h1Note ? ` <small class="h1-note">${p.h1Note}</small>` : ""}</h1>
 ${p.claim ? "  <!-- claim:start --><!-- claim:end -->\n" : ""}  <p class="lead" id="what">${p.definition}</p>
-${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : ""}${p.quick ? `  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>\n` : ""}${pick}${sections}
+${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : isLocal(p.lang) ? STORE_TOP : ""}${p.quick ? `  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>\n` : ""}${p.storeTop === "quick" ? STORE_TOP : ""}${pick}${sections}
 ${videosHtml}  <section class="qa" id="faq"><h2>${t.faq}</h2>
     <div class="faq">
 ${faq}
