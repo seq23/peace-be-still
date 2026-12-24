@@ -20,7 +20,7 @@ import { trackTitle, type Track } from '../src/player/library';
 import { chapterTitles } from '../src/player/books';
 import { createPlayer } from '../src/player/player';
 import { dayKey, faithContentIssues, RAISE_WAIT_MS, type JourneyId, type Settings } from '../src/model';
-import { Text } from '../src/ui/Text';
+import { Text as Drawn } from '../src/ui/Text';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 const quiet = console.error;
@@ -254,7 +254,7 @@ const texts = (tree: ReactTestRenderer, includeScripture = true) => tree.root.fi
 const strings = (tree: ReactTestRenderer) => texts(tree).join(' | ');
 const host = (tree: ReactTestRenderer, type: string) => tree.root.findAll(n => (n.type as unknown) === type);
 // src/ui/Text is one component around each word: walk past it to what the screen itself put around or inside.
-const around = (node: ReactTestInstance): ReactTestInstance => ((node.parent!.type as unknown) === Text ? around(node.parent!) : node.parent!);
+const around = (node: ReactTestInstance): ReactTestInstance => ((node.parent!.type as unknown) === Drawn ? around(node.parent!) : node.parent!);
 const written = (node: ReactTestInstance): string => node.children.map(child => (typeof child === 'string' ? child : written(child))).join('');
 // A pill keeps its › with the last word by a non-breaking space; the words read the same.
 const textOf = (node: ReactTestInstance) => node.findAll(n => (n.type as unknown) === 'Text').map(t => t.children.filter(x => typeof x === 'string').join('')).join(' ').replace(/\u00a0/g, ' ');
