@@ -287,13 +287,13 @@ writeFileSync(join(pub, "es/index.html"), homeHtml("es"));
 const COUNTRY = countryPages();
 for (const [path, html] of COUNTRY) write(path, html);
 // Shared parts inside the hand-written pages, between markers.
-const STATIC = [["about.html", "en", "/about"], ["support.html", "en", "/support"], ["es/soporte.html", "es", "/es/soporte"], ["404.html", "en", "/404"]];
+const STATIC = [["about.html", "en", "/about"], ["support.html", "en", "/support", "2026-12-24"], ["es/soporte.html", "es", "/es/soporte", "2026-12-24"], ["404.html", "en", "/404"]];
 let filled = 0;
-for (const [f, lang, path] of STATIC) {
+for (const [f, lang, path, updated] of STATIC) {
   const file = join(pub, f);
   let s = readFileSync(file, "utf8");
   const before = s;
-  s = s.replace(/<!-- footer:start -->[\s\S]*?<!-- footer:end -->/, `<!-- footer:start -->${footerHtml(lang)}<!-- footer:end -->`);
+  s = s.replace(/<!-- footer:start -->[\s\S]*?<!-- footer:end -->/, `<!-- footer:start -->${footerHtml(lang, updated)}<!-- footer:end -->`);
   s = s.replace(/<!-- waitlist:start -->[\s\S]*?<!-- waitlist:end -->/, storeCtaHtml(lang));
   if (!s.includes("<!-- footer:start -->")) { console.error(`NAMED STOP [NO_FOOTER_MARKER] ${f}`); process.exit(1); }
   if (s !== before) { writeFileSync(file, s); filled++; }
