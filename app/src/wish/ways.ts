@@ -4,10 +4,10 @@
 // day, and 55x5 moves on only when a set of 55 is complete, however many days that takes.
 import { cut, type BookState, type BookStorage } from './book';
 
-export const WAY_IDS = ['pages', '369', '55x5', 'thanks', 'declaration', 'repeat', 'mirror', 'whisper', 'one', 'scene', 'showing', 'letgo', 'letter', 'rewrite'] as const;
+export const WAY_IDS = ['pages', '369', '55x5', 'thanks', 'declaration', 'repeat', 'mirror', 'whisper', 'one', 'scene', 'showing', 'letgo', 'letter', 'rewrite', 'wheel', 'minute', 'cups', 'pillow'] as const;
 export type WayId = (typeof WAY_IDS)[number];
 /** The quiet ways: their words are under quiet.* (the others are under wish.*). */
-export const QUIET_WAYS = ['letter', 'rewrite'] as const;
+export const QUIET_WAYS = ['letter', 'rewrite', 'wheel', 'minute', 'cups', 'pillow'] as const;
 export type QuietWay = (typeof QUIET_WAYS)[number];
 export const isQuiet = (way: string): way is QuietWay => (QUIET_WAYS as readonly string[]).includes(way);
 
@@ -34,7 +34,7 @@ export function partNow(now: Date): 0 | 1 | 2 {
 }
 
 /** `thing`: today's one small thing (also "mine to do"); `then`: her if-something-gets-in-the-way line. */
-export interface Day { three: [number, number, number]; repeat: number; mirror: number; whisper: number; thing: string; then: string; did: number; released: number }
+export interface Day { three: [number, number, number]; repeat: number; mirror: number; whisper: number; thing: string; then: string; did: number; released: number; quiet: number }
 /** `sets`: days of 55 complete; `lines`: lines in the set now open; `last`: the day the last set was completed. */
 export interface Run55 { sets: number; lines: number; last: string | null }
 export interface Ways { chosen: WayId | null; days: Record<string, Day>; run: Run55; draft: string }
@@ -50,7 +50,7 @@ const dayOf = (value: unknown): Day => {
     repeat: count(d.repeat), mirror: count(d.mirror), whisper: count(d.whisper),
     thing: typeof d.thing === 'string' ? cut(d.thing, LINE_MAX) : '',
     then: typeof d.then === 'string' ? cut(d.then, LINE_MAX) : '',
-    did: count(d.did, 1), released: count(d.released),
+    did: count(d.did, 1), released: count(d.released), quiet: count(d.quiet, 1),
   };
 };
 const empty = (wishId: string): Raw => ({ v: 1, wishId, days: {}, run: { sets: 0, lines: 0, last: null } });
@@ -89,7 +89,7 @@ export function wayDoneToday(ways: Ways, day: string): boolean {
   const today = todayOf(ways, day);
   return today.three.some((n, i) => n >= TARGETS_369[i]) || setDoneToday(ways.run, day)
     || today.repeat >= SAY_TIMES || today.mirror >= SAY_TIMES || today.whisper >= SAY_TIMES
-    || today.did > 0 || today.released > 0;
+    || today.did > 0 || today.released > 0 || today.quiet > 0;
 }
 
 /** Is the way Today offers already done? 3-6-9 comes back for each part of the day, so only the part due now counts. */
@@ -172,6 +172,8 @@ export function createWays(storage: WaysStorage, wishNow: () => Promise<string |
     /** Kept as she types, empty included: clearing the box is her choice. */
     thing: (wishId: string, day: string, field: 'thing' | 'then', text: string) => change(wishId, raw => onDay(raw, day, d => ({ ...d, [field]: cut(text, LINE_MAX) }))),
     did: (wishId: string, day: string) => change(wishId, raw => onDay(raw, day, d => ({ ...d, did: 1 }))),
+    /** A minute, two cups or the pillow, done today: nothing is kept but that. */
+    quiet: (wishId: string, day: string) => change(wishId, raw => onDay(raw, day, d => ({ ...d, quiet: 1 }))),
     /** She let something go. Only that it happened is kept: the words never reach this store. */
     release: (wishId: string, day: string) => change(wishId, raw => onDay(raw, day, d => ({ ...d, released: d.released + 1 }))),
     /** A file whose wish was let go but would not delete (or the app died in between) goes now, so no typed line of

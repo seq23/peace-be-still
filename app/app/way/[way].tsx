@@ -12,7 +12,7 @@ import { BackLink, Body, Card, PillButton, Screen, SwitchRow, TextLink, Title, s
 import { WishGate } from '../../src/wish/gate';
 import { LetGo, OneThing, Showing, Thanks } from '../../src/wish/notice';
 import { isOn } from '../../src/wish/open';
-import { Letter, Rewrite } from '../../src/wish/quiet';
+import { Cups, Letter, Minute, Pillow, Rewrite, Wheel } from '../../src/wish/quiet';
 import { useWishBook, useWishWays, wishWays } from '../../src/wish/phone';
 import { AboveKeyboard, Alert, Grid, HerLine, NeedPerson, Unreadable, useWishT, WritingBox } from '../../src/wish/ui';
 import {
@@ -20,7 +20,7 @@ import {
   todayOf, type Ways,
 } from '../../src/wish/ways';
 
-const SCREENS = ['369', '55x5', 'repeat', 'mirror', 'whisper', 'thanks', 'one', 'showing', 'letgo', 'letter', 'rewrite'] as const;
+const SCREENS = ['369', '55x5', 'repeat', 'mirror', 'whisper', 'thanks', 'one', 'showing', 'letgo', 'letter', 'rewrite', 'wheel', 'minute', 'cups', 'pillow'] as const;
 type Way = (typeof SCREENS)[number];
 /** The line she is typing is on the phone within this long. */
 const DRAFT_EVERY_MS = 400;
@@ -62,6 +62,11 @@ function WayScreen({ way }: { way: Way }) {
     {inSmallHours(clock.now()) ? null : <TextLink onPress={() => router.push({ pathname: '/wish', params: { mode: 'add' } })}>{`${t('wish.ways.writeFirst')}  ›`}</TextLink>}
   </View>;
   else if (wish && counts.failed) body = <Damaged retry={() => void counts.retry()} />;
+  // The wheel keeps its lines as a page; the other three keep only that she did it today.
+  else if (way === 'wheel') body = wish ? <Wheel onTyping={setTyping} onDone={close} /> : null;
+  else if (way === 'minute') body = wish ? <Minute wishId={wish.id} /> : null;
+  else if (way === 'cups') body = wish ? <Cups wishId={wish.id} /> : null;
+  else if (way === 'pillow') body = wish ? <Pillow wishId={wish.id} wish={wish.text} /> : null;
   else if (wish && counts.ways) {
     const props = { wishId: wish.id, ways: counts.ways, onTyping: setTyping };
     body = way === '369' ? <ThreeSixNine {...props} /> : way === '55x5' ? <FiftyFive {...props} />
