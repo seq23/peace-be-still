@@ -1,7 +1,11 @@
 // Over-the-air fixes (EAS Update): what reaches phones, and what may never go out.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import config, { otaKeyStop } from '../app.config';
 
 const ok = { PBS_OTA_UPDATE: '1', REVENUECAT_PBS_IOS_PUBLIC_KEY: 'appl_AbCdEf123456', REVENUECAT_PBS_ANDROID_PUBLIC_KEY: 'goog_AbCdEf123456' };
@@ -42,4 +46,51 @@ test('the update script sends only landed main code, says what it fixes, and hol
   assert.match(s, /update --channel production /);
   // The key check runs before eas reads the config, so the flag is exported before the update line.
   assert.ok(s.indexOf('export PBS_OTA_UPDATE=1') < s.indexOf('update --channel production'));
+});
+
+test('a hotfix goes out only from the store commit, pushed, with files under app/src exactly as they landed on main', () => {
+  const script = fileURLToPath(new URL('../../scripts/ota-update.sh', import.meta.url));
+  const root = mkdtempSync(join(tmpdir(), 'pbs-ota-'));
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_') && !k.startsWith('OTA_')));
+  const run = (cwd: string, ...args: string[]) => {
+    const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', ...args], { cwd, env, encoding: 'utf8' });
+    assert.equal(r.status, 0, `git ${args.join(' ')}: ${r.stderr}`);
+    return r.stdout.trim();
+  };
+  const tree = join(root, 'tree');
+  run(root, 'init', '-q', '--bare', '-b', 'main', 'origin.git');
+  run(root, 'clone', '-q', join(root, 'origin.git'), tree);
+  run(tree, 'checkout', '-q', '-B', 'main');
+  const commit = (files: Record<string, string>) => {
+    for (const [name, text] of Object.entries(files)) { mkdirSync(dirname(join(tree, name)), { recursive: true }); writeFileSync(join(tree, name), text); }
+    run(tree, 'add', '-A'); run(tree, 'commit', '-q', '-m', 'x');
+    return run(tree, 'rev-parse', 'HEAD');
+  };
+  const store = commit({ 'app/src/a.ts': 'old', 'app/src/b.ts': 'old', 'app/package.json': 'old' });
+  commit({ 'app/src/a.ts': 'fixed', 'app/src/b.ts': 'unreleased', 'app/package.json': 'new' });
+  run(tree, 'push', '-q', 'origin', 'main');
+  const check = (hotfix = true) => {
+    const r = spawnSync('bash', [script, 'why'], { cwd: root, encoding: 'utf8', env: { ...env, EXPO_TOKEN: 'x', OTA_TREE: tree, OTA_CHECK_ONLY: '1', ...(hotfix ? { OTA_STORE_COMMIT: store } : {}) } });
+    return r.status === 0 ? r.stdout : r.stderr;
+  };
+  const branch = (name: string, files: Record<string, string>, push = true) => {
+    run(tree, 'checkout', '-q', '-b', name, store);
+    if (Object.keys(files).length) commit(files);
+    if (push) run(tree, 'push', '-q', 'origin', name);
+  };
+  assert.match(check(false), /checks passed; nothing sent/);
+  assert.match(check(), /OTA_HOTFIX_BASE/); // all of main is not a hotfix
+  branch('empty', {});
+  assert.match(check(), /OTA_HOTFIX_EMPTY/);
+  branch('unpushed', { 'app/src/a.ts': 'fixed' }, false);
+  assert.match(check(), /OTA_NOT_PUSHED/);
+  run(tree, 'push', '-q', 'origin', 'unpushed');
+  assert.match(check(), /app\/src\/a\.ts[^]*checks passed; nothing sent/);
+  assert.match(check(false), /OTA_NOT_MAIN/);
+  branch('never-landed', { 'app/src/a.ts': 'my own words' });
+  assert.match(check(), /OTA_NOT_LANDED: app\/src\/a\.ts/);
+  branch('native', { 'app/package.json': 'new' });
+  assert.match(check(), /OTA_HOTFIX_SCOPE: app\/package\.json/);
+  writeFileSync(join(tree, 'app/src/a.ts'), 'edited, not saved');
+  assert.match(check(), /OTA_DIRTY_TREE/);
 });
