@@ -765,6 +765,11 @@ test('Saved verses and the journal, opened from More with nothing in them, say w
     const journal = await mount('dailyPage', value, { page: 'journal' });
     assert.ok(strings(journal).includes(copy['daily.title.journal']));
     assert.equal(host(journal, 'TextInput')[0].props.placeholder, copy['daily.note']);
+    // A14: before she types, the page says which day this is and where it goes; Back has the arrow.
+    const day = new Intl.DateTimeFormat(value.language, { dateStyle: 'medium' }).format(new Date());
+    assert.ok(strings(journal).includes(day), `today's date (${day}): ${strings(journal)}`);
+    assert.ok(strings(journal).includes(copy['daily.journalWhere']), strings(journal));
+    assert.ok(strings(journal).includes(`←  ${copy['common.back']}`), strings(journal));
   }
 });
 

@@ -167,15 +167,18 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       {disclosure}
       <Text style={[s.title, { color: c.ink }]}>{t('chat.free.title')}</Text>
       <Text style={[s.body, { color: c.ink }]}>{t(teen ? 'chat.free.bodyTeen' : 'chat.free.body')}</Text>
-      {/* A child, or an age not yet known, is not offered a plan (gates offersPlans). */}
-      {offersPlans(settings.age) && <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : (teen ? t('chat.teen.planNoPrice', { count }) : t('chat.free.private', { line: t('paid.fairUse', { count }) }))}</Text>}
       <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
       <Pressable accessibilityRole="button" testID="free-continue" onPress={() => { setFreeOk(true); setAccepted(true); void remember(FREE_CONSENT_KEY); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.free.continue')}</Text>
       </Pressable>
-      {offersPlans(settings.age) && <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
-        <Text style={[s.buttonText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
-      </Pressable>}
+      {/* The plan sits apart, under a line, with its own button: what she is agreeing to reads first and
+          on its own. A child, or an age not yet known, is not offered a plan (gates offersPlans). */}
+      {offersPlans(settings.age) && <View testID="free-plan" style={{ borderTopWidth: 1, borderColor: c.line, paddingTop: 16, marginTop: 8, gap: 12 }}>
+        <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : (teen ? t('chat.teen.planNoPrice', { count }) : t('chat.free.private', { line: t('paid.fairUse', { count }) }))}</Text>
+        <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
+          <Text style={[s.buttonText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
+        </Pressable>
+      </View>}
     </View>;
   }
   if (!accepted) {

@@ -8,7 +8,7 @@ import { offersPlans, type Feature } from '../../gates';
 import { usePurchases, useCanUse } from '../../purchases/provider';
 import { useSettings, useT } from '../../settings';
 import { fonts } from '../../theme/tokens';
-import { Body, Card, Label, PillButton, Screen, TextLink, Title, usePalette } from '../../ui';
+import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, usePalette } from '../../ui';
 import { ShareCard } from '../../share/ShareCard';
 import { dayKey, type Settings } from '../../model';
 import type { Key } from '../../i18n';
@@ -135,7 +135,7 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
     : [];
 
   return <Screen>
-    <TextLink onPress={back}>{t('common.back')}</TextLink>
+    <BackLink onPress={back}>{t('common.back')}</BackLink>
     <Title>{page === 'story' && story ? story.title : page === 'plans' && plan ? t(plan.title) : page === 'declaration' && word.dawn ? t('dawn.title') : page === 'declaration' && prayer ? t('daily.title.prayer') : t(pages[page].title)}</Title>
     {(page === 'story' || page === 'stories') && isCjk(t.locale) && <Body>{t('content.storyInEnglish')}</Body>}
     {state.failed && <Body>{t('reader.storageError')}</Body>}
@@ -193,6 +193,9 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
       {!stories.list.length && <Body>{t('story.none')}</Body>}
     </> : offers ? <TextLink onPress={upgrade}>{t('story.pastPaid')}</TextLink> : <Body>{t('free.story')}</Body>)}
     {page === 'journal' && state.ready && <>
+      {/* Which day she is writing, and where it goes, before she types a word. */}
+      <Label>{new Intl.DateTimeFormat(t.locale, { dateStyle: 'medium' }).format(new Date(`${today}T12:00:00`))}</Label>
+      <Body>{t('daily.journalWhere')}</Body>
       <TextInput
         accessibilityLabel={t('daily.note')}
         placeholder={t('daily.note')}
