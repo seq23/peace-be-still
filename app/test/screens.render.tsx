@@ -4843,15 +4843,21 @@ wishTest('wish: a held language is not offered it, and a wish already saved stil
     assert.deepEqual(texts(without).filter(x => x.includes(theirs['wish.today.add']) || x.includes(en['wish.today.add'])), [], language);
     await act(async () => without.unmount());
 
-    // Saved before she switched: no screen shows it, in either language, and it stays on the phone.
+    // Saved before she switched: it is there to read, change and let go, in English.
     await freshWish();
     phoneFiles().set(WISH_FILE, seedWish());
     const today = await asPaid(() => mount('today', waiting));
-    assert.ok(strings(today).includes(theirs['today.scene.text']), `${language}: the scene card she had is there`);
-    assert.deepEqual(texts(today).filter(x => x.includes(SECRET_WISH) || x.includes(en['wish.today.letGo']) || x.includes(theirs['wish.today.letGo'])), [], language);
+    assert.ok(strings(today).includes(SECRET_WISH) && strings(today).includes(en['wish.today.letGo']), `${language}: ${strings(today)}`);
+    assert.equal(strings(today).includes(theirs['wish.today.letGo']), false, `${language}: half translated`);
     await act(async () => today.unmount());
-    assert.equal(href(await asPaid(() => wishMount('wish', waiting, { mode: 'edit' }))), '/today', `${language}: changing her wish`);
-    assert.equal(href(await asPaid(() => wishMount('pages', waiting))), '/today', `${language}: her pages`);
+    const edit = await asPaid(() => wishMount('wish', waiting, { mode: 'edit' }));
+    assert.equal(href(edit), undefined, `${language}: changing her wish`);
+    assert.ok(strings(edit).includes(en['wish.now.title']), language);
+    await act(async () => edit.unmount());
+    const writer = await asPaid(() => wishMount('pages', waiting));
+    assert.equal(href(writer), undefined, `${language}: her pages`);
+    assert.ok(strings(writer).includes(en['wish.pages.done']), language);
+    await act(async () => writer.unmount());
 
     local.delete(OWN_NIGHT_CONSENT);
     const night = await asPaid(() => mount('ownNight', { ...mindsetAdult, language }));
