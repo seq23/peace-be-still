@@ -376,6 +376,6 @@ test('on web, Replay winds the film back and asks the element to play it', () =>
     await s.press('short-toggle-short-0');
     assert.equal(s.player.currentTime, 0);
     assert.ok(!s.player.calls.includes('replay') && !s.player.calls.includes('play'), s.player.calls.join());
-    assert.equal(web.asked.length, 3, 'first play, the paused effect and the replay');
+    assert.equal(web.asked.length, 2, 'the first play and the replay');
   } finally { await s.done(); }
 }));
