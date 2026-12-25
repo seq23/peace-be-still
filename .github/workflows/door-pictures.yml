@@ -1,0 +1,76 @@
+name: Door pictures
+
+# Temporary, on a throwaway branch only: never merged.
+on:
+  push:
+    branches: ['tmp/pics-door']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: door-pictures-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXPO_NO_TELEMETRY: '1'
+  CI: '1'
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build the app with the fix, then with main's two screen files
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          npm run -s library
+          npx expo prebuild --platform android --no-install > prebuild.log 2>&1 || { tail -40 prebuild.log; exit 1; }
+          build() {
+            (cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon > ../gradle.log 2>&1) \
+              || { grep -E 'error:|^e: |FAILURE|What went wrong' -A3 gradle.log | head -60; exit 1; }
+          }
+          mkdir -p packed
+          build; cp android/app/build/outputs/apk/release/app-release.apk packed/after.apk
+          git show "origin/main:app/app/(onboarding)/door.tsx" > "app/(onboarding)/door.tsx"
+          git show "origin/main:app/src/ui/index.tsx" > src/ui/index.tsx
+          build; cp android/app/build/outputs/apk/release/app-release.apk packed/before.apk
+          test "$(sha256sum < packed/before.apk)" != "$(sha256sum < packed/after.apk)"
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Pictures on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-snapshot -no-boot-anim
+          script: node scripts/door-shots/pictures.mjs app/packed/before.apk app/packed/after.apk pictures
+      - name: The report
+        if: always()
+        run: cat pictures/report.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: door-sheets
+          path: |
+            pictures/sheet-*.jpg
+            pictures/report.txt
+            pictures/all/FAILED-*
+          if-no-files-found: error
