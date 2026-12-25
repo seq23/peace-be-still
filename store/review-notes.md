@@ -18,8 +18,7 @@ HOW TO REACH EACH PART
 PAID FEATURES
 6. More > Settings > "Get unlimited Bible chat" opens the price screen. Buy Monthly ($7.99) or Yearly ($39.99) with a sandbox Apple ID. Restore Purchases, Terms, Privacy and Manage are there.
 7. Paid chat: up to 50 messages a day on a paid AI service that does not use them to improve its AI, then the app asks before free chat. No one-chat-a-day limit.
-8. Made for you: Nights > Made for you. Write a short note, tap "Make my session". The audio is made overnight.
-9. Today: every past story, longer reading plans, declaration topics, and "Story Shorts" after the first three. Unpaid, each opens the price screen or a "See plans" card.
+8. Today: every past story, longer reading plans, declaration topics, and "Story Shorts" after the first three. Unpaid, each opens the price screen or a "See plans" card.
 
 WRITE YOUR OWN NIGHT (paid, 18 and over, English and Spanish)
 10. Tap Home at the top of any tab to change the door. Tap "With meditation & creating your reality", enter birth year 1990, pick any start.
@@ -39,13 +38,13 @@ CRISIS SAFETY
 - Clear self-harm or suicide wording gets a fixed reply with the crisis line for the phone's region and never reaches an AI model. Other safety messages are read first by a safety model on Cloudflare Workers AI; a high reading gets the same card and line (adults also get two or three sentences from the paid crisis model; teens get fixed words only). Lines: US 988 with Call and Text, Mexico, Spain, Korea, Taiwan, Hong Kong, mainland China.
 
 AGE
-- Birth year first. Under 13: no chat, no made-for-you. 13 to 17: Young Faith; free chat: one AI answer a day (adults get 5); same plans; Ask to Buy applies when a parent has turned it on.
+- Birth year first. Under 13: no chat. 13 to 17: Young Faith; free chat: one AI answer a day (adults get 5); same plans; Ask to Buy applies when a parent has turned it on.
 
 PURCHASES
 - Auto-renewable subscriptions only (StoreKit). No trial, no introductory offer.
 
 DATA
-- No ads, no tracking. Paid chat memory and made-for-you sessions can be deleted in Settings. Privacy: https://peacebestillapp.com/privacy
+- No ads, no tracking. Paid chat memory can be deleted in Settings. Privacy: https://peacebestillapp.com/privacy
 
 ## Google Play: App access
 
