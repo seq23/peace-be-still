@@ -328,7 +328,7 @@ const PLAY_CUSTOM = {
     ['03', 'bible', BIBLE_23, 'dark', 'Read along in the King James Bible', 'The whole Bible, free to read', 'my shepherd'],
     ['04', 'books', '/nights', 'dark', 'Most chapters, read aloud', 'Choose a book, choose a chapter', 'Bible by book', { tap: ['Bible by book'] }],
     ['05', 'psalm-91', NIGHT.psalm91, 'dark', 'Psalm 91, read softly', 'Twelve minutes, with a sleep timer that fades out', 'Psalm 91', night],
-    ['06', 'stories', '/nights', 'dark', 'Bible stories, read aloud', 'A new one every day', 'Bible Stories', { tap: ['Bible Stories'] }],
+    ['06', 'stories', '/nights', 'dark', 'Bible stories, read aloud', 'A new one every day', 'Bible Stories', { tap: ['Bible Stories'], scroll: 'Bible Stories', gap: 50 }],
     ['07', 'plan', '/today/plans', 'dark', 'Thirty nights in the Psalms', 'A psalm before bed each night. With a subscription.', 'Thirty nights in the Psalms', { scroll: 'LONGER PLANS', gap: 8 }],
     ['08', 'free', '/today', 'dark', 'No ads. No trial. Free stays free.', 'Your first night is free, then one a week', 'Open declaration'],
   ]),
