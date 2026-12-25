@@ -163,7 +163,7 @@ const APPLE = {
   'zh-Hans': shots(S.zhHans, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '诗篇 23 篇 · 每一章逐字呈现', '耶和华是我的牧者'],
     ['02', 'chat', '/chat', 'light', '睡不着的夜里，说出心里的话', '圣经聊天用经文回答 · 每个回答都标有 AI', ASK['zh-Hans'], { chat: ASK['zh-Hans'] }],
-    ['03', 'morning', '/today/declaration', 'light', '每天早晨一节经文和一句祷告', '一节经文，一句说出口的话，一段简短的祷告', '和合本', { hour: '7' }],
+    ['03', 'morning', '/today/declaration', 'light', '每天早晨一节经文\u200b和一句祷告', '一节经文，一句说出口的话，一段简短的祷告', '和合本', { hour: '7' }],
     ['04', 'ask', '/chat', 'light', '想读圣经，不知从哪开始？', '问一问，圣经聊天用经文回答 · 每个回答都标有 AI', ASK.zhHansStart, { chat: ASK.zhHansStart }],
     ['05', 'sleep', PSALM_4, 'light', '安然躺下，安然睡觉', '诗篇第 4 篇 · 睡前读的经文', '我必安然躺下睡觉', { scroll: '我必安然躺下睡觉', gap: 'end' }],
     ['06', 'grief', '/grief', 'light', '失去亲人的日子里', '经文和几句安静的话 · 免费', '诗篇 34:18'],
@@ -175,7 +175,7 @@ const APPLE = {
   'zh-Hant': shots(S.zhHant, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '詩篇 23 篇 · 每一章逐字呈現', '耶和華是我的牧者'],
     ['02', 'chat', '/chat', 'light', '睡不著的夜裡，說出心裡的話', '聖經聊天用經文回答 · 每個回答都標有 AI', ASK['zh-Hant'], { chat: ASK['zh-Hant'] }],
-    ['03', 'morning', '/today/declaration', 'light', '每天早晨一節經文和一句禱告', '一節經文，一句說出口的話，一段簡短的禱告', '和合本', { hour: '7' }],
+    ['03', 'morning', '/today/declaration', 'light', '每天早晨一節經文\u200b和一句禱告', '一節經文，一句說出口的話，一段簡短的禱告', '和合本', { hour: '7' }],
     ['04', 'ask', '/chat', 'light', '想讀聖經，不知從哪開始？', '問一問，聖經聊天用經文回答 · 每個回答都標有 AI', ASK.zhHantStart, { chat: ASK.zhHantStart }],
     ['05', 'sleep', PSALM_4, 'light', '安然躺下，安然睡覺', '詩篇第 4 篇 · 睡前讀的經文', '我必安然躺下睡覺', { scroll: '我必安然躺下睡覺', gap: 'end' }],
     ['06', 'grief', '/grief', 'light', '失去親人的日子裡', '經文和幾句安靜的話 · 免費', '詩篇 34:18'],
@@ -691,8 +691,9 @@ for (const shot of RUN) {
     const fp = await fctx.newPage();
     await fp.setContent(frame(shot, png, size, Lx), { waitUntil: 'networkidle' });
     await fp.evaluate(() => document.fonts.ready);
-    // A caption that runs into the screen under it is a broken shot, not a near miss.
-    const fits = await fp.evaluate(() => document.querySelector('.cap').getBoundingClientRect().bottom + 16 <= document.querySelector('.ph').getBoundingClientRect().top);
+    // A caption that runs into the screen under it, or off its side of the picture, is a broken shot, not a near miss.
+    const fits = await fp.evaluate((spare) => document.querySelector('.cap').getBoundingClientRect().bottom + 16 <= document.querySelector('.ph').getBoundingClientRect().top
+      && [...document.querySelectorAll('.cap h1, .cap p')].every((e) => e.scrollWidth - e.clientWidth <= spare), Lx.side / 4);
     if (!fits) bad.push({ id: shot.id, missing: null, notReady: `caption does not fit above the screen (${size.w}x${size.h})`, errors: [] });
     await fp.screenshot({ path: join(dir, `${shot.n}-${shot.key}.png`), fullPage: false });
     await fctx.close();
@@ -711,7 +712,7 @@ if (PLAY && !ONLY) {
     const fp = await fctx.newPage();
     await fp.setContent(feature(title, line, slug === 'imagination-nights', locale), { waitUntil: 'networkidle' });
     await fp.evaluate(() => document.fonts.ready);
-    const fits = await fp.evaluate(() => { const b = document.querySelector('.b').getBoundingClientRect(), m = document.querySelector('.m').getBoundingClientRect(), w = document.querySelector('.w').getBoundingClientRect(); return b.top >= m.bottom + 24 && b.bottom <= 500 - 40 && b.right <= w.left - 24; });
+    const fits = await fp.evaluate(() => { const b = document.querySelector('.b').getBoundingClientRect(), m = document.querySelector('.m').getBoundingClientRect(), w = document.querySelector('.w').getBoundingClientRect(); return b.top >= m.bottom + 24 && b.bottom <= 500 - 40 && b.right <= w.left - 24 && [...document.querySelectorAll('.t, .l')].every((e) => e.scrollWidth - e.clientWidth <= 16); });
     if (!fits) bad.push({ id: `${slug}-${locale}-feature-graphic`, missing: null, notReady: 'feature graphic text runs past the frame', errors: [] });
     const dir = MODE === 'play-main' ? join(OUT, locale) : join(OUT, slug, locale);
     mkdirSync(dir, { recursive: true });
