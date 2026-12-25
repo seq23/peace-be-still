@@ -1,0 +1,51 @@
+name: tmp one-clock proof
+
+# Temporary, on a tmp/ branch only: the app's unit and render tests with the machine's time faked.
+on:
+  push:
+    branches: ['tmp/clock-proof**']
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    strategy:
+      fail-fast: false
+      matrix:
+        tests: [old, new]
+        at: ['2026-12-25T01:48:00Z', '2026-12-25T15:00:00Z', '2026-12-25T23:59:40Z']
+    name: ${{ matrix.tests }} at ${{ matrix.at }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund && npm run -s library
+      - name: The old tests (main before this change)
+        if: matrix.tests == 'old'
+        run: git checkout origin/main -- test && rm -f test/support/one-clock.ts
+      - name: Leave out the encrypted test file (no key on a tmp branch, as ci.yml app-pr does)
+        run: node ../scripts/leave-out-locked.mjs
+      - run: npm run -s typecheck
+        if: matrix.tests == 'new'
+      - name: Tests with the time faked
+        env:
+          FAKE_NOW: ${{ matrix.at }}
+          FAKE_FILE: ${{ github.workspace }}/.github/proof/fake-now.cjs
+        run: |
+          export NODE_OPTIONS="--require $FAKE_FILE"
+          node -e 'console.log("CLOCK", new Date().toISOString(), new Date(Date.now()).toISOString())'
+          npm test > run.log 2>&1 && code=0 || code=$?
+          grep -E "^ *(✖|not ok|ℹ (tests|pass|fail) |# (tests|pass|fail) )" run.log | head -40
+          grep -E '^ℹ fail [1-9]' -A0 run.log || true
+          grep -m3 -E 'AssertionError|Error:' run.log | cut -c1-300 || true
+          exit $code
