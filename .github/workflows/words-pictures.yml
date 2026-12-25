@@ -1,0 +1,88 @@
+name: Door and price screen pictures
+
+# Temporary, on a throwaway branch only: never merged.
+on:
+  push:
+    branches: ['tmp/pics-words-2']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: words-pictures-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXPO_NO_TELEMETRY: '1'
+  CI: '1'
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: The words, new and main's
+        run: |
+          mkdir -p "$RUNNER_TEMP/words/new" "$RUNNER_TEMP/words/old"
+          for l in en es ko zh-Hans zh-Hant; do
+            cp "app/src/i18n/$l.json" "$RUNNER_TEMP/words/new/$l.json"
+            git show "origin/main:app/src/i18n/$l.json" > "$RUNNER_TEMP/words/old/$l.json"
+          done
+      - name: Build the seeded app, with the new words and with main's
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          npm run -s library
+          npx expo prebuild --platform android --no-install > prebuild.log 2>&1 || { tail -40 prebuild.log; exit 1; }
+          node ../scripts/words-shots/patch.mjs
+          node ../scripts/widget-shots/seed.mjs android
+          build() {
+            (cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon > ../gradle.log 2>&1) \
+              || { grep -E 'error:|^e: |FAILURE|What went wrong' -A3 gradle.log | head -60; exit 1; }
+          }
+          mkdir -p packed
+          build; cp android/app/build/outputs/apk/release/app-release.apk packed/new.apk
+          cp "$RUNNER_TEMP"/words/old/*.json src/i18n/
+          build; cp android/app/build/outputs/apk/release/app-release.apk packed/old.apk
+          if cmp -s packed/new.apk packed/old.apk; then echo 'NAMED STOP SHOT_SAME_BUILD: old and new apk are identical'; exit 1; fi
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick >/dev/null
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Pictures on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          WORDS: ${{ runner.temp }}/words
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-snapshot -no-boot-anim
+          script: node scripts/words-shots/pictures.mjs app/packed/new.apk app/packed/old.apk pictures
+      - name: The report
+        if: always()
+        run: cat pictures/report.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: words-sheets
+          path: |
+            pictures/sheet-*.jpg
+            pictures/report.txt
+            pictures/FAILED-*
+            pictures/all/FAILED-*
+          if-no-files-found: error
