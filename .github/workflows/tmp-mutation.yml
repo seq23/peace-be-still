@@ -47,9 +47,10 @@ jobs:
         env: { RED: '${{ matrix.red }}' }
         run: |
           node test/support/render-build.mjs --test-reporter=spec --test-name-pattern='clock and battery' > run.log 2>&1 && code=0 || code=$?
-          grep -E '^ *(✔|✖|ℹ (tests|pass|fail) )' run.log | head -30
-          grep -m2 -E 'AssertionError|Error:' run.log | cut -c1-300 || true
-          if [ -z "$RED" ]; then [ "$code" = 0 ] && grep -qE '^ℹ pass 3$' run.log; else [ "$code" != 0 ] && grep -F "$RED" run.log | grep -q '✖'; fi
+          grep -a -E '(✔|✖|ℹ (tests|pass|fail) )' run.log | cut -c1-200 | head -30
+          grep -a -m3 -E 'AssertionError|Error:' run.log | cut -c1-300 || true
+          echo "EXIT $code"
+          if [ -z "$RED" ]; then [ "$code" = 0 ] && grep -a -qE 'ℹ pass 3$' run.log; else [ "$code" != 0 ] && grep -a -F "$RED" run.log | grep -a -q '✖'; fi
       - name: Widget preview test
         if: matrix.tests == 'widget'
         env: { RED: '${{ matrix.red }}' }
