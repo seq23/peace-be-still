@@ -6,8 +6,12 @@ import { Text } from '../../src/ui/Text';
 import { partOfDay, type Door } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { DoorArt } from '../../src/ui/art';
-import { BackLink, Body, Card, Chevron, Logo, Screen, Title, styles, usePalette } from '../../src/ui';
+import { BackLink, Body, Card, Chevron, Logo, NAME_SCALE, Screen, Title, styles, useBigText, usePalette } from '../../src/ui';
 import { fonts } from '../../src/theme/tokens';
+
+// The line under a door's title grows this far: the longest word on either card, "Meditaciones", still fits a
+// 320 pt phone. Android's largest text (2x) is under it; only the iPhone's largest sizes reach it.
+const DETAIL_SCALE = 2.8;
 
 export default function DoorScreen() {
   const { settings, save } = useSettings();
@@ -24,18 +28,36 @@ export default function DoorScreen() {
     router.push(settings.age ? '/journeys' : '/age');
   }
 
-  const door = (id: Door) => (
-    <Card key={id} onPress={() => choose(id)} label={t(`door.${id}.title`)} style={{ minHeight: 112, justifyContent: 'center' }}>
-      <View style={styles.row}>
-        <DoorArt door={id} />
-        <View style={styles.grow}>
-          <Text style={[styles.t2, { color: c.ink }]}>{t(`door.${id}.title`)}</Text>
-          <Body size={14}>{t(`door.${id}.detail`)}</Body>
-        </View>
-        <Chevron />
-      </View>
-    </Card>
-  );
+  // At large text the picture and the arrow go above the words, so the words get the card's whole width. Beside
+  // them, words were split in the middle. The whole card is still the one tap target.
+  const big = useBigText();
+  const door = (id: Door) => {
+    const words = (
+      <>
+        <Text maxFontSizeMultiplier={NAME_SCALE} style={[styles.t2, { color: c.ink }]}>{t(`door.${id}.title`)}</Text>
+        <Body size={14} maxScale={DETAIL_SCALE}>{t(`door.${id}.detail`)}</Body>
+      </>
+    );
+    return (
+      <Card key={id} onPress={() => choose(id)} label={t(`door.${id}.title`)} style={{ minHeight: 112, justifyContent: 'center' }}>
+        {big ? (
+          <>
+            <View style={[styles.row, { justifyContent: 'space-between' }]}>
+              <DoorArt door={id} />
+              <Chevron />
+            </View>
+            <View style={{ gap: 3 }}>{words}</View>
+          </>
+        ) : (
+          <View style={styles.row}>
+            <DoorArt door={id} />
+            <View style={styles.grow}>{words}</View>
+            <Chevron />
+          </View>
+        )}
+      </Card>
+    );
+  };
 
   return (
     <Screen>
