@@ -34,8 +34,10 @@ const LIVE = { app_store_url: 'https://apps.apple.com/app/id0000000000' };
 // states with fixtures (the coming-soon runs use a lock drawn for coming soon), never the live config alone.
 const STORE_NOW = JSON.parse(fs.readFileSync('site/config/store.json', 'utf8'));
 const soonLock = { frames: Object.fromEntries(bank.posts.flatMap((p) => postFrames(p).map(({ file, frame }) => [file, { hash: frameHash(frame, p.lang, false) }]))) };
+// The loop runs below use the bank as it goes out today: store link set, pictures drawn for it.
+const liveLock = { frames: Object.fromEntries(bank.posts.flatMap((p) => postFrames(p).map(({ file, frame }) => [file, { hash: frameHash(frame, p.lang, true) }]))) };
 const SENSITIVE = /\b(?:died|dies|death|dead|funeral|grie(?:f|ving)|passed away|cancer|hospital|diagnos\w*|chemo|sick|illness|abus\w*|police|cops?|arrest\w*|missing child|kidnap\w*|overdose|suicid\w*|murder\w*|shot|muri[óo]|polic[íi]a|c[áa]ncer)\b/i;
-const SOON = /coming (?:to iphone )?soon|muy pronto/i;
+const SOON = /coming (?:to iphone )?soon|coming to iphone|muy pronto/i;
 const STORE_HELD = /: store wording before the store link is set|: no "coming soon"/;
 const fails = [];
 const check = async (name, fn) => { try { await fn(); } catch (e) { fails.push(`${name}: ${e.message.split('\n')[0]}`); } };
@@ -74,11 +76,12 @@ for (const p of bank.posts) await check(p.id, () => {
   }
 });
 
-// A post that has gone out is history; one that has not may not still promise the app "soon".
+// Every post in the bank is a source: one that has gone out comes round again (recycling), so none may
+// still say the app is coming. Read as written (the not-live drawing), never after the store rewrite.
 const posted = JSON.parse(fs.readFileSync('data/instagram/posted.json', 'utf8')).posts;
-await check('nothing unpublished still says coming soon', () => {
+await check('no post source says the app is still coming', () => {
   if (!STORE_NOW.app_store_url) return;
-  for (const p of bank.posts.filter((x) => !posted[x.id])) {
+  for (const p of bank.posts) {
     const words = [p.caption, p.reel?.caption ?? '', ...postFrames(p).map(({ frame }) => frameText(frame, p.lang, false))].join('\n');
     assert.ok(!SOON.test(words), `${p.id}: ${words.match(SOON)?.[0]}`);
   }
@@ -89,6 +92,9 @@ await check('nothing unpublished still says coming soon', () => {
 // 2. the check catches what must never go out
 const chat = bank.posts.find((p) => p.id === 'p3');
 const es = bank.posts.find((p) => p.lang === 'es');
+// The wording a post carried before the stores opened, for the rules that still guard that state.
+const soonChat = { ...chat, caption: chat.caption.replace('On the App Store and Google Play.', 'Coming soon to iPhone.') };
+const soonEs = { ...es, caption: es.caption.replace('En el App Store y en Google Play.', 'Muy pronto en iPhone.') };
 const has = (post, store, re) => igProblems(post, store).some((x) => re.test(x));
 await check('the queue-time check catches what must never go out', () => {
   const v = quotedVerses(chat.caption)[0].quote;
@@ -101,9 +107,11 @@ await check('the queue-time check catches what must never go out', () => {
   assert.ok(has({ ...chat, caption: chat.caption.replace('#prayer', '#blackbiblestories') }, {}, /NEVER|approved list/), '#blackbiblestories');
   assert.ok(has({ ...chat, caption: chat.caption.replace('#prayer', '#prayer #a #b') }, {}, /3 to 5 hashtags/), 'six hashtags');
   assert.ok(has({ ...chat, caption: `${chat.caption} 🙏` }, {}, /emoji/), 'an emoji');
-  assert.ok(has({ ...chat, caption: chat.caption.replace('Coming soon to iPhone.', 'Free on iPhone.') }, {}, /store wording|coming soon/), 'store wording before the link is set');
-  assert.ok(has({ ...chat, caption: chat.caption.replace('Coming soon to iPhone.', 'Coming soon.') }, LIVE, /coming soon/), 'coming soon once the link is set');
-  assert.ok(has({ ...es, caption: es.caption.replace('Muy pronto en iPhone.', 'Muy pronto.') }, LIVE, /muy pronto/), 'muy pronto once the link is set');
+  assert.match(soonChat.caption, /Coming soon to iPhone\./);
+  assert.match(soonEs.caption, /Muy pronto en iPhone\./);
+  assert.ok(has({ ...soonChat, caption: soonChat.caption.replace('Coming soon to iPhone.', 'Free on iPhone.') }, {}, /store wording|coming soon/), 'store wording before the link is set');
+  assert.ok(has({ ...soonChat, caption: soonChat.caption.replace('Coming soon to iPhone.', 'Coming soon.') }, LIVE, /coming soon/), 'coming soon once the link is set');
+  assert.ok(has({ ...soonEs, caption: soonEs.caption.replace('Muy pronto en iPhone.', 'Muy pronto.') }, LIVE, /muy pronto/), 'muy pronto once the link is set');
   assert.ok(has({ ...bank.posts.find((p) => p.id === 'p8'), caption: bank.posts.find((p) => p.id === 'p8').caption.replace('No chat under 13. ', '') }, {}, /No chat under 13/), 'Young Faith without the age line');
   const verseFrame = bank.posts.find((p) => p.id === 'p2').frames[0];
   assert.ok(italicProblem(frameHtml({ ...verseFrame, css: '.verse em{font-style:italic}' }).html), 'italic verse words');
@@ -131,7 +139,8 @@ await check('slots are Sun / Tue / Thu 20:00 Central', () => {
 });
 
 await check('a picture\'s alt text says what the picture says, in each store state', () => {
-  const p = bank.posts.find((x) => x.id === 'p2');
+  const p2 = bank.posts.find((x) => x.id === 'p2');
+  const p = { ...p2, frames: [{ ...p2.frames[0], foot: ['Coming soon', 'to iPhone'] }] };
   const alt = (live) => postInput({ post: p, channel: 'instagram', channelId: 'ig', dueAt: 'x', text: 'x', lock, live }).assets.map((a) => a.image.metadata.altText).join(' ');
   assert.match(alt(false), /Coming soon to iPhone/);
   assert.doesNotMatch(alt(true), /coming soon/i, 'the alt text still says coming soon once the store link is set');
@@ -140,21 +149,29 @@ await check('a picture\'s alt text says what the picture says, in each store sta
 // 5. plan
 const NOW = Date.parse('2026-11-18T14:00:00Z');
 await check('the plan respects its room and keeps one post per slot on both channels', () => {
-  const r = planRun({ bank, ledger: { posts: {} }, pending: [], now: NOW, room: 3, channels: ['instagram', 'facebook'], store: {}, lock: soonLock });
+  const r = planRun({ bank, ledger: { posts: {} }, pending: [], now: NOW, room: 3, channels: ['instagram', 'facebook'], store: LIVE, lock: liveLock });
   assert.equal(r.jobs.length, 3);
   assert.deepEqual(r.jobs.map((j) => `${j.channel} ${j.post.id} ${j.slot.date}`), ['instagram p1 2026-11-19', 'facebook p1 2026-11-19', 'instagram p3 2026-11-22']);
   assert.ok(r.notes.some((n) => n.startsWith('IG_ORG_LIMIT 3 post(s)')), JSON.stringify(r.notes));
   const ledger = { posts: { p1: { runs: [{ channel: 'instagram', due_at: '2026-11-20T02:00:00.000Z' }] } } };
-  const r2 = planRun({ bank, ledger, pending: [{ channelKey: 'instagram', dueAt: '2026-11-20T02:00:00.000Z' }], now: NOW, room: 6, channels: ['instagram', 'facebook'], store: {}, lock: soonLock });
+  const r2 = planRun({ bank, ledger, pending: [{ channelKey: 'instagram', dueAt: '2026-11-20T02:00:00.000Z' }], now: NOW, room: 6, channels: ['instagram', 'facebook'], store: LIVE, lock: liveLock });
   assert.equal(r2.jobs[0].post.id, 'p1', 'facebook gets the same post instagram already has that evening');
   assert.equal(r2.jobs[0].channel, 'facebook');
 });
 await check('recycles the oldest 60+ day evergreen post after the bank', () => {
   const day = (n) => new Date(NOW - n * 86_400_000).toISOString();
   const ledger = { posts: Object.fromEntries(bank.posts.map((p, i) => [p.id, { runs: [{ due_at: day(i < 2 ? 100 - i : 30) }] }])) };
-  const r = planRun({ bank, ledger, pending: [], now: NOW, room: 6, channels: ['instagram'], store: {}, lock: soonLock });
+  const r = planRun({ bank, ledger, pending: [], now: NOW, room: 6, channels: ['instagram'], store: LIVE, lock: liveLock });
   assert.deepEqual(r.jobs.map((j) => j.post.id).slice(0, 2), ['p1', 'p3']);
   assert.ok(r.jobs.every((j) => j.recycled));
+  // A recycled post goes out in the words the bank holds today, store link set.
+  const again = planRun({ bank, ledger, pending: [], now: NOW, room: 6, channels: ['instagram'], store: STORE_NOW, lock: liveLock });
+  assert.ok(again.jobs.length && again.jobs.every((j) => j.recycled));
+  for (const j of again.jobs) {
+    const text = igStoreText(j.post.caption, STORE_NOW);
+    assert.equal(text, j.post.caption, `${j.post.id}: a recycled post carries the bank's caption as written`);
+    assert.ok(!SOON.test(text), `${j.post.id}: ${text.match(SOON)?.[0]}`);
+  }
   assert.ok(r.notes.some((n) => n.startsWith('IG_RECYCLE_UNDER_60')), 'third slot has no 60+ day post');
 });
 
@@ -181,12 +198,12 @@ function fakeBuffer({ visits = null, channels, scheduled = [], refuseReel = fals
   return { fetchImpl, made };
 }
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pbs-ig-'));
-const storeNull = path.join(tmp, 'store.json'); fs.writeFileSync(storeNull, JSON.stringify({ app_store_url: null }));
-const soonLockFile = path.join(tmp, 'frames.lock.json'); fs.writeFileSync(soonLockFile, JSON.stringify(soonLock));
+const storeLive = path.join(tmp, 'store.json'); fs.writeFileSync(storeLive, JSON.stringify(LIVE));
+const liveLockFile = path.join(tmp, 'frames.lock.json'); fs.writeFileSync(liveLockFile, JSON.stringify(liveLock));
 const run = async (opts) => {
   const lines = []; const k = Math.random();
   const files = { ledgerFile: path.join(tmp, `l${k}.json`), metricsFile: path.join(tmp, `m${k}.json`), threadsLedgerFile: path.join(tmp, 'none.json') };
-  try { const r = await main({ now: NOW, env: { [TOKEN_ENV]: 't' }, log: (l) => lines.push(l), storeFile: storeNull, lockFile: soonLockFile, ...files, ...opts }); return { r, lines, ...files }; } catch (e) { return { e, lines, ...files }; }
+  try { const r = await main({ now: NOW, env: { [TOKEN_ENV]: 't' }, log: (l) => lines.push(l), storeFile: storeLive, lockFile: liveLockFile, ...files, ...opts }); return { r, lines, ...files }; } catch (e) { return { e, lines, ...files }; }
 };
 const ig = { id: 'ig', service: 'instagram', name: 'peacebestillapp', isQueuePaused: false };
 const fb = { id: 'fb', service: 'facebook', name: 'Peace Be Still', isQueuePaused: false };
