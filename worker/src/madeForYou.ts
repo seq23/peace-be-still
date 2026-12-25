@@ -482,7 +482,7 @@ export type MadeForYouDependencies<CrisisKind = string> = {
   allowedRegion(request: Request): boolean;
   install(request: Request, now: number): Promise<Install | null>;
   limit(installId: string): Promise<boolean>;
-  paid(installId: string, now: number): Promise<{ paid: boolean; paidUntil: number | null }>;
+  paid(installId: string, now: number): Promise<{ paid: boolean; paidUntil: number | null; unread?: true }>;
   // detectCrisis(turns, () => realDeps.risk(env, turns)) and the chat's crisisText.
   detectCrisis(turns: Turn[]): Promise<Crisis<CrisisKind>>;
   // The door matters: an Imagination (Mindset door) request never gets a faith reply. country: the network's
@@ -1067,7 +1067,8 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
       let planEnded = 0;
       for (const { install_id } of lapsed.results) {
         const status = await deps.paid(install_id, now).catch(() => null);
-        if (!status) continue;
+        // Her audio is never deleted on a read that failed: only RevenueCat saying the plan is over.
+        if (!status || status.unread) continue;
         if (status.paid || (status.paidUntil ?? 0) >= now - PLAN_GRACE) {
           await db.prepare('UPDATE made_for_you SET paid_until = ? WHERE install_id = ?').bind(status.paidUntil, install_id).run();
         } else planEnded += await remove("install_id = ? AND state = 'ready'", install_id);

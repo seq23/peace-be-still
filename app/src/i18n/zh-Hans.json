@@ -1006,5 +1006,32 @@
   "widget.title": "主屏幕小组件",
   "widget.show": "在小组件上显示我的心愿",
   "widget.seen": "关闭时，小组件只显示一句安静的话。开启后，拿起你手机或看到屏幕的人可能读到你的心愿。",
-  "widget.how": "要添加，请长按主屏幕，在小组件中找到 Peace Be Still。要移除，请长按该小组件。"
+  "widget.how": "要添加，请长按主屏幕，在小组件中找到 Peace Be Still。要移除，请长按该小组件。",
+  "paid.board": "画板上可放六张以上的图片。",
+  "board.title": "我的画板",
+  "board.empty": "添加你所期望事物的图片，常常看一看。",
+  "board.add": "添加图片",
+  "board.adding": "正在添加图片",
+  "board.picture": "第 %{n} 张，共 %{total} 张",
+  "board.earlier": "前移",
+  "board.later": "后移",
+  "board.remove": "从画板移除",
+  "board.removeAsk": "要从画板移除这张图片吗？原图仍保留在你的相册中。",
+  "board.removeYes": "是的，移除",
+  "board.removeNo": "保留",
+  "board.removeAll": "移除全部图片",
+  "board.removeAllAsk": "要移除画板上的所有图片吗？原图仍保留在你的相册中。",
+  "board.removeAllYes": "是的，全部移除",
+  "board.removeAllNo": "保留我的画板",
+  "board.full": "没有付费方案时，画板可放 %{count} 张图片。有付费方案可添加更多。",
+  "board.plans": "查看方案",
+  "board.pickFailed": "无法打开你的图片。没有任何更改。",
+  "board.missed": {
+    "one": "有 1 张图片未能添加。",
+    "other": "有 %{count} 张图片未能添加。"
+  },
+  "board.notSaved": "未能保存。请再试一次。",
+  "board.unreadable": "暂时无法读取你的画板。没有删除任何内容。",
+  "board.private": "图片保存在这部手机上，绝不上传。更新应用后图片仍在。它们不包含在手机备份中，因此删除应用后图片会被删除，在新手机上恢复备份也不会带回它们。原图仍保留在你的相册中。",
+  "board.practice": "这是一种练习，并不是承诺。"
 }

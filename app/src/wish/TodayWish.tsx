@@ -2,6 +2,8 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { View } from 'react-native';
+import { boardShown } from '../board/open';
+import { boardCanRun, useBoard } from '../board/phone';
 import { Text } from '../ui/Text';
 import { clock, inSmallHours } from '../clock';
 import { useReminder } from '../reminders';
@@ -23,6 +25,7 @@ export function TodayWish({ before }: { before: React.ReactNode }) {
   const { book, failed, retry } = useWishBook();
   const { ways } = useWishWays(book?.wish?.id);
   const reminder = useReminder();
+  const board = boardShown(settings, useBoard(), boardCanRun());
   const [letting, setLetting] = useState(false);
   const [notSaved, setNotSaved] = useState(false);
   const cameBack = useCameBack(book?.wish?.id, practiceDay(clock.now()));
@@ -50,10 +53,12 @@ export function TodayWish({ before }: { before: React.ReactNode }) {
   // The question is never put to her in the small hours.
   const add = inSmallHours(clock.now()) ? null
     : <TextLink onPress={() => router.push({ pathname: '/wish', params: { mode: 'add' } })}>{`${t('wish.today.add')}  ›`}</TextLink>;
+  const myBoard = board ? <TextLink onPress={() => router.push('/board')}>{`${t('board.title')}  ›`}</TextLink> : null;
   if (!wish) return card(<>
     {add}
     {write(t('wish.today.write'))}
     {book.seen.length && isOn('showing') ? <TextLink onPress={() => openWay(router, 'showing')}>{`${t('wish.way.showing')}  ›`}</TextLink> : null}
+    {myBoard}
   </>);
 
   const day = practiceDay(clock.now());
@@ -93,6 +98,7 @@ export function TodayWish({ before }: { before: React.ReactNode }) {
     <Body muted={false} size={15}>{t('wish.today.arrived', { date: new Intl.DateTimeFormat(t.locale, { dateStyle: 'medium' }).format(new Date(wish.arrivedAt)) })}</Body>
     {add}
     {write(t('wish.today.write'))}
+    {myBoard}
     {confirm ?? letLink}
   </>, true);
 
@@ -104,6 +110,7 @@ export function TodayWish({ before }: { before: React.ReactNode }) {
       {line ? <Body size={15}>{line.text}</Body> : null}
       {hers}
       <TextLink onPress={() => { wishVisit.dismiss(); openWay(router, way); }}>{`${t('wish.return.pick')}  ›`}</TextLink>
+      {myBoard}
       {confirm ?? <View style={[styles.row, { flexWrap: 'wrap' }]}>{change}{letLink}</View>}
     </>);
   }
@@ -112,6 +119,7 @@ export function TodayWish({ before }: { before: React.ReactNode }) {
     {hers}
     <Body muted={false} size={15}>{t(done ? doneLine : isQuiet(way) ? `quiet.${way}.today` : `wish.today.way.${way}`)}</Body>
     {done ? write(t('wish.today.write')) : <TextLink onPress={() => openWay(router, way)}>{`${t('wish.today.begin')}  ›`}</TextLink>}
+    {myBoard}
     <TextLink onPress={() => router.push('/ways')}>{`${t('wish.ways.title')}  ›`}</TextLink>
     {confirm ?? <View style={[styles.row, { flexWrap: 'wrap' }]}>{change}{letLink}</View>}
   </>, done);

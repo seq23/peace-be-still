@@ -14,6 +14,8 @@ Su año de nacimiento, los versículos guardados, los resaltados, las entradas d
 
 El deseo y las páginas que escriba en My wish (Mi deseo) también se quedan en su teléfono, junto con sus conteos, una línea que no haya terminado, lo que haya notado y su cosa pequeña del día. También las cartas que se escribe desde más adelante (cerradas hasta su día, y la que todavía no haya cerrado), las líneas que guarde de la rueda y de Rewrite today (Reescribir hoy), que se guardan como páginas, y una marca de que hizo ese día una de las prácticas en calma. Si activa Empezar y soltar cada mes, también se guarda ahí el día del mes que eligió, para que Hoy se lo ofrezca ese día cada mes; al desactivarlo, el día se borra. La app los deja fuera de las copias de seguridad de iPhone y Android, igual que sus noches propias, así que un teléfono nuevo empieza de cero. La app también anota el día en que vio su deseo por última vez, para darle la bienvenida cuando vuelva; ese día también se guarda en su teléfono, aunque una copia de seguridad de Android de su teléfono puede incluirlo. Nunca recibimos nada de esto. La única excepción es su propia noche: si usa su deseo en una noche que escriba, se envía como se describe en la sección de abajo sobre escribir su propia noche. Dejar ir un deseo borra el deseo de su teléfono; sus páginas y sus cartas se quedan hasta que usted las borre (cada carta se borra en su propia pantalla), y una noche que guardó conserva sus palabras. Borrar la app borra todo esto. Si añade el widget a la pantalla de inicio, su teléfono guarda una copia de la única línea que muestra el widget, en su teléfono y fuera de las copias de seguridad. Esa línea es una frase serena, salvo que usted active en Configuración (Ajustes) la opción de mostrar su deseo; mientras esté activada, quien tome su teléfono o vea la pantalla podrá leerlo. Desactivarla o dejar ir el deseo quita sus palabras del widget.
 
+Las fotos que pone en My board (Mi tablero) son copias que se guardan solo en su teléfono. Nunca las recibimos. Quedan fuera de las copias de seguridad del teléfono y de la computadora y del traspaso de un teléfono Android a otro, así que si borra la app se borran, y al restaurar una copia de seguridad en un teléfono nuevo no vuelven. Su biblioteca de fotos conserva los originales.
+
 ## El chat
 
 El chat es opcional, gratis o de pago. Antes de su primer chat gratis, la app le pide permiso con palabras sencillas y le dice adónde van sus palabras; sin ese sí no hay chat gratis, y la app lo recuerda en su teléfono. También puede elegir un plan de pago.
@@ -63,6 +65,16 @@ El texto de la Biblia, el audio de la Biblia y las sesiones para dormir son arch
 ## Compras
 
 Apple se encarga de cada compra en un iPhone, y Google Play en Android. Nunca vemos su nombre, su Apple ID, su cuenta de Google ni su tarjeta de pago. RevenueCat, que administra las suscripciones por nosotros, recibe un identificador anónimo de usuario de la app, sus recibos de compra de Apple o de Google Play y datos básicos como la versión de la app, la versión de iOS o de Android y el país de la tienda, para que la app sepa si usted está en un plan de pago. Los diagnósticos de RevenueCat y su recolección de identificadores del dispositivo están desactivados en la app, y la app de Android no usa el identificador de publicidad.
+
+## Cuando la app falla
+
+Si usted tiene 18 años o más y algo en la app falla, la app envía un informe breve del fallo a nuestro propio servidor: el tipo de error, en qué parte del código de nuestra app ocurrió, la versión de la app y qué actualización de ella, el modelo del teléfono, si es iOS o Android y su versión, y la hora. Nunca incluye nada de lo que usted escribió o dijo, ni su nombre, dirección de correo electrónico, edad, la puerta que eligió o el identificador de instalación anónimo, y no guardamos su dirección IP con el informe. El mensaje propio del error se omite, porque podría contener sus palabras.
+
+Un teléfono con una edad menor de 18 años, o cuya edad la app todavía no conoce, no envía nada. Si la app se cierra al fallar, el informe espera en su teléfono y se envía la próxima vez que la abra. Borramos los informes de fallos después de 90 días.
+
+{ko} 만 18세 이상이 사용하는 휴대폰에서 앱에 오류가 생기면, 앱은 짧은 오류 보고서를 저희 서버로 보냅니다. 보고서에는 오류의 종류, 앱 코드에서 오류가 난 위치, 앱 버전과 업데이트, 휴대폰 기종, iOS 또는 Android 여부와 그 버전, 시각이 담깁니다. 입력하거나 말한 내용, 이름, 이메일 주소, 나이, 선택한 문, 익명 설치 ID는 담기지 않으며, IP 주소도 보고서와 함께 저장하지 않습니다. 오류 메시지 자체는 입력한 말이 섞일 수 있어 보내지 않습니다. 만 18세 미만으로 설정되었거나 앱이 아직 나이를 모르는 휴대폰은 아무것도 보내지 않습니다. 오류로 앱이 꺼지면 보고서는 휴대폰에 남아 있다가 다음에 앱을 열 때 전송됩니다. 오류 보고서는 90일이 지나면 삭제합니다.
+
+{zh-Hans} 如果您年满 18 岁，而应用出现故障，应用会向我们自己的服务器发送一份简短的故障报告：错误类型、错误出现在应用代码中的位置、应用版本及其更新版本、手机型号、系统是 iOS 还是 Android 及其版本，以及时间。报告绝不包含您输入或说过的任何内容，也不包含您的姓名、电子邮箱、年龄、您选择的门或匿名安装编号，我们也不会把您的 IP 地址与报告一起保存。错误信息本身不会发送，因为其中可能带有您的话。设定年龄未满 18 岁、或应用尚不知道年龄的手机，什么都不会发送。如果应用因故障关闭，报告会暂存在您的手机上，下次打开应用时发送。故障报告在 90 天后删除。
 
 ## Lo que nunca hacemos
 
