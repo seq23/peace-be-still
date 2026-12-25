@@ -29,7 +29,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
-import { cleanScroll, cutAtEdges, halfShown, spanOf, BUTTON_MAX, SAFE } from './frame.mjs';
+import { cleanScroll, cutAtEdges, halfShown, headsOf, spanOf, BUTTON_MAX, SAFE } from './frame.mjs';
 import { uncounted, asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
 import { badOnScreen } from './badScreen.mjs';
 import { SHOT_DAY, SHOT_NOW, CARD_DAY, noonOn, liveArt, paintingOnPage, artProblem, cardOnPage, cardProblem, cardSpan } from './day.mjs';
@@ -640,7 +640,11 @@ for (const shot of RUN) {
       const mine = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n; (n = w.nextNode());) { if (!said || n.nodeValue.trim() !== said.trim() || !n.parentElement) continue;
         let e = n.parentElement; while (e.parentElement && clear(e)) e = e.parentElement; mine.push(e); }
-      return [box, ...mine]; }; });
+      return [box, ...mine]; };
+    // Painted cards taller than a button: a list's end must not fall between a card's top and its first line of words.
+    window.__pbsCards = (root, buttonMax) => [...root.querySelectorAll('*')].flatMap((e) => { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
+      const painted = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+      return painted && x.height > buttonMax && x.width >= 24 ? [[x.top, x.bottom]] : []; }); });
   const said = shot.replay ? CHAT[shot.replay].request.messages[0].text : shot.chat ?? null;
   const geo = await page.evaluate(([buttonMax, must, said]) => {
     const H = innerHeight;
@@ -672,8 +676,9 @@ for (const shot of RUN) {
       const control = e.tagName === 'svg' || parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x, true); }
     const whole = window.__pbsWhole(said).map((e) => { const x = e.getBoundingClientRect(); return [x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop]; });
+    const cards = window.__pbsCards(sc, buttonMax).map(([a, b]) => [a - r.top + sc.scrollTop, b - r.top + sc.scrollTop]);
     // On a chat screen the list's end above the tab bar is an edge too: nothing is sliced there.
-    return { top: r.top, view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1 || whole.length > 0, lines, keep, whole, listEnd: r.bottom < H - 1 && whole.length > 0 };
+    return { top: r.top, view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1 || whole.length > 0, lines, keep, cards, whole, listEnd: r.bottom < H - 1 && whole.length > 0 };
   }, [BUTTON_MAX, shot.must, said]);
   // A story whose small line promises call and response is framed with the card's title and its line to say back on
   // screen: a shorter screen (Play) otherwise ends above that line (run 51823241258).
@@ -684,7 +689,8 @@ for (const shot of RUN) {
   // text lines count. The nearest clean position within FRAME_MOVE px; past that the shot fails, never reframed blind.
   let framedAt = null;
   if (geo) {
-    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, listEnd: geo.listEnd, keep: spanOf(geo.keep, card), whole: geo.whole });
+    const heads = geo.listEnd ? headsOf(geo.cards, geo.lines.filter((l) => !l[2])).map(([a, b]) => [a, b, true]) : [];
+    framedAt = cleanScroll([...geo.lines, ...heads], geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, listEnd: geo.listEnd, keep: spanOf(geo.keep, card), whole: geo.whole });
     if (framedAt !== null && Math.abs(framedAt - geo.scroll) > FRAME_MOVE) { errors.push(`clean edges only ${Math.round(framedAt - geo.scroll)} px from the asked position`); framedAt = null; }
     if (framedAt !== null && framedAt !== Math.round(geo.scroll)) { await page.evaluate((y) => { document.querySelector('[data-pbs-frame]').scrollTop = y; }, framedAt); await page.waitForTimeout(600); }
   }
@@ -699,15 +705,17 @@ for (const shot of RUN) {
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) { const [clipTop, clipBottom, scrolls] = clipOf(e.parentElement ?? e); out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, scrolls, box: true, text: `[control] ${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 50)}` }); } }
     return out;
   }, BUTTON_MAX);
-  const chat = await page.evaluate((said) => { const els = window.__pbsWhole(said); if (!els.length) return null; let top = 0, bottom = innerHeight;
+  const chat = await page.evaluate(([said, buttonMax]) => { const els = window.__pbsWhole(said); if (!els.length) return null; let top = 0, bottom = innerHeight;
     for (let p = els[0].parentElement; p; p = p.parentElement) { if (!/auto|scroll/.test(getComputedStyle(p).overflowY)) continue; const r = p.getBoundingClientRect(); top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
-    return { top, bottom, boxes: els.map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom]; }) }; }, said);
+    return { top, bottom, boxes: els.map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom]; }), cards: window.__pbsCards(document.body, buttonMax) }; }, [said, BUTTON_MAX]);
   const cut = cutAtEdges(lineBoxes, VH, { ...edges, listEnd: chat?.bottom ?? null });
   // What the small line promises is looked for on the screen as framed, the one the picture shows.
   if (shot.route === '/today/story') { const problem = artProblem(await page.evaluate(paintingOnPage)); if (problem) errors.push(problem); }
   if (cardWords) { const problem = cardProblem(await page.evaluate(cardOnPage, cardWords)); if (problem) errors.push(problem); }
   const halved = chat ? chat.boxes.findIndex((b) => halfShown(b, chat.top, chat.bottom)) : -1;
   if (halved >= 0) errors.push(halved === 0 ? 'the message box is cut in half' : 'a message bubble is cut in half');
+  const words = lineBoxes.filter((l) => !l.box).map((l) => [l.top, l.bottom]);
+  if (chat && headsOf(chat.cards, words).some((h) => halfShown(h, -Infinity, chat.bottom))) errors.push('an empty card edge shows above the tab bar');
   // Nothing measured is no pass: a chat shot whose bubble cannot be found fails.
   if (said && (chat?.boxes.length ?? 0) < 2) errors.push('her message was not found on the screen');
   const png = await page.screenshot({ fullPage: false });

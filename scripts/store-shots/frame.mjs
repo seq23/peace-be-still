@@ -74,6 +74,16 @@ export function halfShown([a, b], top, bottom, tol = 0.5) {
   return b > top + tol && a < bottom - tol && (a < top - tol || b > bottom + tol);
 }
 
+/** A painted card shows its first line of words or none of itself: a chat list ending just under a card's top edge left
+ *  an empty dark block over the tab bar (run 51836779536). cards and textLines are [top, bottom]; for each card that
+ *  holds words, [its top, its first line's bottom], a stretch the list's end may not fall inside. */
+export function headsOf(cards, textLines) {
+  return cards.flatMap(([top, bottom]) => {
+    const inside = textLines.filter(([a, b]) => a >= top - 1 && b <= bottom + 1);
+    return inside.length ? [[top, inside.reduce((first, l) => (l[0] < first[0] ? l : first))[1]]] : [];
+  });
+}
+
 /** The scroll position nearest the one the shot asked for (s0) at which no line is cut; null when there is none.
  *  opts.listEnd: the bottom edge is a chat list's end above the tab bar, not the frame's edge. 6 px clear of it when
  *  some position allows that; else a whole line may end right at it (a paragraph's line gaps are under 6 px, so a long

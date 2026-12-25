@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cleanAt, cleanScroll, cutAtEdges, halfShown, inkOf, spanOf } from '../store-shots/frame.mjs';
+import { cleanAt, cleanScroll, cutAtEdges, halfShown, headsOf, inkOf, spanOf } from '../store-shots/frame.mjs';
 import { cardSpan } from '../store-shots/day.mjs';
 
 const H = 800;
@@ -150,4 +150,21 @@ test('a story is framed with its line to say back on screen, the line the shot a
   assert.equal(cleanAt([], framed, 800, true, true, { keep: card }), true);
   assert.equal(cleanAt([], 0, 800, true, true, { keep: card }), false);
   assert.match(readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8'), /const card = geo && cardWords \? cardSpan\([\s\S]*keep: spanOf\(geo\.keep, card\)/);
+});
+
+test('a card shows its first line of words or none of itself above the tab bar (empty verse cards, run 51836779536)', () => {
+  // The answer card holds a label and, lower, a verse card whose top edge is 24 px above the list's end.
+  const text = [[520, 536], [600, 619], [660, 676]];
+  const heads = headsOf([[500, 900], [640, 760], [780, 900]], text);
+  assert.deepEqual(heads, [[500, 536], [640, 676]], 'each card with words, from its top to its first line; a card with none is left alone');
+  assert.ok(halfShown(heads[1], -Infinity, 664), 'the list ending 24 px into the card shows its empty top');
+  assert.ok(!halfShown(heads[1], -Infinity, 640) && !halfShown(heads[1], -Infinity, 676), 'none of it, or down to its first line, is fine');
+  // As a box in the framing, the nearest clean position is past the empty top, not on it.
+  const lines = [[660, 676, false], [640, 676, true]];
+  assert.equal(cleanScroll(lines.slice(0, 1), 0, 200, 650, false, true, { listEnd: true }), 0);
+  assert.equal(cleanScroll(lines, 0, 200, 650, false, true, { listEnd: true }), 32);
+  const shots = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
+  assert.match(shots, /const heads = geo\.listEnd \? headsOf\(geo\.cards, geo\.lines\.filter\(\(l\) => !l\[2\]\)\)/);
+  assert.match(shots, /cleanScroll\(\[\.\.\.geo\.lines, \.\.\.heads\]/);
+  assert.match(shots, /headsOf\(chat\.cards, words\)\.some[\s\S]{0,80}an empty card edge shows above the tab bar/);
 });
