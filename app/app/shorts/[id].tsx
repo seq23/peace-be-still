@@ -37,6 +37,9 @@ const FILL = { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 } as c
 /** How long a film asked to play may take to start before the slide says it can't. Long on purpose: a slow phone
  *  must not be told this falsely, and a film that starts after it takes the message away. */
 export const START_WAIT_MS = 20_000;
+/** How long "Try again" shows the film loading before the message may come back. With no signal the error returns
+ *  at once, and the press would look like it did nothing. */
+export const RETRY_SHOWS_MS = 1_000;
 
 /** The playing video and, for its last seconds, a still of its last story frame: the drawn end card names the app
  *  stores, which the app must not show. The sound is left to finish, so no word is cut. */
@@ -302,6 +305,8 @@ function ShortSlide({
   const [shown, setShown] = useState(false);
   // Each try is a new player, so "Try again" loads the film afresh.
   const [attempt, setAttempt] = useState(0);
+  const [holding, setHolding] = useState(false);
+  const cantPlay = failed && !holding;
   // What the bars leave for the picture; a first guess until the phone has measured it.
   const [area, setArea] = useState({ width, height: height - topInset - bottomInset - 140 });
   const box = fitVideo(area.width, area.height);
@@ -312,6 +317,7 @@ function ShortSlide({
     setReplays(0);
     setFailed(false);
     setShown(false);
+    setHolding(false);
   };
 
   useEffect(() => {
@@ -320,13 +326,20 @@ function ShortSlide({
 
   const retry = () => {
     fromTheStart();
+    setHolding(true);
     setAttempt(n => n + 1);
   };
 
+  useEffect(() => {
+    if (!holding) return;
+    const hold = setTimeout(() => setHolding(false), RETRY_SHOWS_MS);
+    return () => clearTimeout(hold);
+  }, [holding, attempt]);
+
   // iOS reads nothing out by itself; Android and web announce the alert below.
   useEffect(() => {
-    if (failed && focused && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(t('shorts.cantPlay'));
-  }, [failed, focused]);
+    if (cantPlay && focused && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(t('shorts.cantPlay'));
+  }, [cantPlay, focused]);
 
   const toggle = () => {
     if (!ended) return setPaused(p => !p);
@@ -353,7 +366,7 @@ function ShortSlide({
         <Pressable testID="shorts-close" accessibilityRole="button" accessibilityLabel={t('shorts.close')} onPress={onClose} style={barButton}>
           <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: night.ink }}>{t('shorts.close')}</Text>
         </Pressable>
-        {!failed && (
+        {!cantPlay && (
           <Pressable testID="shorts-mute" accessibilityRole="button" accessibilityLabel={muted ? t('shorts.unmute') : t('shorts.mute')} onPress={onToggleMute} style={barButton}>
             <Text style={{ fontFamily: fonts.strong, fontSize: 14, color: night.ink }}>
               {muted ? t('shorts.unmute') : t('shorts.mute')}
@@ -388,8 +401,11 @@ function ShortSlide({
           {active && (!shown || failed) && (
             <Image testID="short-cover" source={{ uri: posterUri }} cachePolicy="disk" contentFit="cover" style={FILL} />
           )}
+          {active && attempt > 0 && !shown && !cantPlay && !paused && (
+            <ActivityIndicator testID="short-loading" color={night.glow} style={FILL} />
+          )}
         </View>
-        {failed ? (
+        {cantPlay ? (
           // Scrolls, so the largest text on the smallest phone loses no word and the button is always reachable.
           <ScrollView testID="short-failed" style={FILL} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 12 }}>
             <View style={{ backgroundColor: night.raised, borderRadius: 20, borderWidth: 1, borderColor: night.line, padding: 16, gap: 12 }}>
