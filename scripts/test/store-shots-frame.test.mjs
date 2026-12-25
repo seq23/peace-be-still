@@ -119,8 +119,9 @@ test('on a chat screen a line sliced above the tab bar is cut (the Korean report
   // Whole and only 2 px above the bar is not sliced.
   assert.deepEqual(cutAtEdges([{ ...link, top: 742, bottom: 758 }], 844, { listEnd: 760 }), []);
   const shots = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
-  assert.match(shots, /bottomEdge: r\.bottom >= H - 1 \|\| whole\.length > 0/);
-  assert.match(shots, /listEnd: chat\?\.bottom/);
+  // Every screen with a tab bar, not only chat: a list row was sliced under it (run 51843673418, stories lists).
+  assert.match(shots, /bottomEdge: true,[^\n]*listEnd: r\.bottom < H - 1 \}/);
+  assert.match(shots, /listEnd: chat\?\.bottom \?\? \(geo\?\.listEnd \? geo\.top \+ geo\.view : null\)/);
 });
 
 test('a long answer whose line gaps are under 6 px still frames: a whole line may end at the tab bar (run 51829130508)', () => {
@@ -133,7 +134,7 @@ test('a long answer whose line gaps are under 6 px still frames: a whole line ma
   assert.ok(lines.every(([a, b]) => !(a < s + 700 && b > s + 700)), 'no line is sliced by the list end');
   // Where a frame 6 px clear of the bar exists it is still the one taken, not the nearer flush one.
   assert.equal(cleanScroll([[600, 700], [720, 900]], 2, 94, 700, false, true, { listEnd: true }), 6);
-  assert.match(readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8'), /listEnd: r\.bottom < H - 1 && whole\.length > 0[\s\S]*listEnd: geo\.listEnd/);
+  assert.match(readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8'), /listEnd: r\.bottom < H - 1 \}[\s\S]*listEnd: geo\.listEnd/);
 });
 
 test('a story is framed with its line to say back on screen, the line the shot asked for kept', () => {
