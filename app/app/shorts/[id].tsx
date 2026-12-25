@@ -1,10 +1,12 @@
 // Full-screen vertical 9:16 Story Shorts feed (expo-video).
-// Auto-plays the active visible Short, pauses off-screen items, supports tap to pause and a mute toggle,
-// links to the full story screen, and shows a calm Peace Be Still upgrade card to anyone unpaid beyond
+// Auto-plays the active visible Short, pauses off-screen items, supports tap to pause and a mute toggle.
+// The whole 9:16 picture is shown with nothing drawn over it, it stops before the video's drawn end card
+// (the reading finishes), then offers Replay. Each Short links to the full story screen, and shows a calm Peace Be Still upgrade card to anyone unpaid beyond
 // the first FREE_SHORTS_LIMIT Shorts and today's (never in crisis). The card states that same number.
 import { Image } from 'expo-image';
-import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { VideoView, useVideoPlayer } from 'expo-video';
+import { useEventListener } from 'expo';
+import { Redirect, useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
+import { VideoView, useVideoPlayer, type VideoThumbnail } from 'expo-video';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator, FlatList, Platform, Pressable, View, useWindowDimensions,
@@ -26,22 +28,55 @@ import {
   useStoryShorts,
   type StoryShortItem,
 } from '../../src/shorts/catalog';
+import { fitVideo, holdAt, nextHeld } from '../../src/shorts/logic';
 import { dawn, fonts, night } from '../../src/theme/tokens';
 import { PillButton, NightStatusBar } from '../../src/ui';
 
+const FILL = { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 } as const;
+
+/** The playing video and, for its last seconds, a still of its last story frame: the drawn end card names the app
+ *  stores, which the app must not show. The sound is left to finish, so no word is cut. */
 function ActiveVideo({
   uri,
+  durationS,
+  posterUri,
   paused,
   muted,
+  replays,
+  onEnded,
 }: {
   uri: string;
+  durationS: number;
+  posterUri: string;
   paused: boolean;
   muted: boolean;
+  replays: number;
+  onEnded: () => void;
 }) {
   const player = useVideoPlayer(uri, p => {
-    p.loop = true;
+    p.loop = false;
     p.muted = muted;
+    p.timeUpdateEventInterval = 0.1;
     if (!paused) p.play();
+  });
+  const [held, setHeld] = useState(false);
+  const [still, setStill] = useState<VideoThumbnail | null>(null);
+  const asked = useRef(false);
+
+  useEventListener(player, 'timeUpdate', ({ currentTime }) => {
+    const total = player.duration > 0 ? player.duration : durationS;
+    setHeld(was => nextHeld(was, currentTime, total));
+    if (asked.current || !(player.duration > 0)) return;
+    asked.current = true;
+    // Made at the start, so a slow phone has it in time. Until then, and if it cannot be made, the story art stands in.
+    Promise.resolve()
+      .then(() => player.generateThumbnailsAsync(holdAt(total), { maxWidth: 720, maxHeight: 1280 }))
+      .then(([frame]) => { if (frame) setStill(frame); })
+      .catch(() => {});
+  });
+  useEventListener(player, 'playToEnd', () => {
+    setHeld(true);
+    onEnded();
   });
 
   useEffect(() => {
@@ -53,13 +88,23 @@ function ActiveVideo({
     else player.play();
   }, [player, paused]);
 
+  useEffect(() => {
+    if (!replays) return;
+    player.replay();
+    player.play();
+  }, [player, replays]);
+
   return (
-    <VideoView
-      player={player}
-      contentFit="cover"
-      nativeControls={false}
-      style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}
-    />
+    <>
+      <VideoView player={player} contentFit="contain" nativeControls={false} style={FILL} />
+      {/* Mounted from the start and only shown when held: nothing has to load at the moment it is needed. */}
+      <Image
+        testID="short-still"
+        source={still ?? { uri: posterUri }}
+        contentFit="cover"
+        style={[FILL, { opacity: held ? 1 : 0 }]}
+      />
+    </>
   );
 }
 
@@ -179,73 +224,81 @@ function ShortSlide({
   onReadStory: (storyId: string) => void;
 }) {
   const t = useT('journey');
+  const focused = useIsFocused();
   const [paused, setPaused] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [replays, setReplays] = useState(0);
+  // What the bars leave for the picture; a first guess until the phone has measured it.
+  const [area, setArea] = useState({ width, height: height - topInset - bottomInset - 140 });
+  const box = fitVideo(area.width, area.height);
 
   useEffect(() => {
-    if (!active) setPaused(false);
+    if (active) return;
+    setPaused(false);
+    setEnded(false);
+    setReplays(0);
   }, [active]);
 
+  const toggle = () => {
+    if (!ended) return setPaused(p => !p);
+    setEnded(false);
+    setPaused(false);
+    setReplays(n => n + 1);
+  };
+  const state = t(ended ? 'shorts.replay' : paused ? 'shorts.play' : 'shorts.pause');
   const refLabel = item.passageRef
     ? `${item.passageRef} · ${item.translation}`
     : item.translation;
+  const posterUri = shortPosterUrl(item.posterId, version);
+  const barButton = {
+    minHeight: 44,
+    paddingHorizontal: 14,
+    justifyContent: 'center',
+    borderRadius: 999,
+    backgroundColor: night.raised,
+  } as const;
 
   return (
-    <View testID={`short-slide-${item.id}`} style={{ width, height, backgroundColor: night.bg }}>
-      <Image
-        source={{ uri: shortPosterUrl(item.posterId, version) }}
-        cachePolicy="disk"
-        contentFit="cover"
-        style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}
-      />
-      {active && <ActiveVideo uri={shortVideoUrl(item.id, version)} paused={paused} muted={muted} />}
-      <Pressable
-        testID={`short-toggle-${item.id}`}
-        accessibilityRole="button"
-        accessibilityLabel={paused ? t('shorts.play') : t('shorts.pause')}
-        onPress={() => setPaused(p => !p)}
-        style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}
-      />
-      <View
-        pointerEvents="box-none"
-        style={{ flex: 1, justifyContent: 'space-between', paddingHorizontal: 18, paddingTop: topInset + 12, paddingBottom: bottomInset + 12 }}
-      >
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Pressable
-            testID="shorts-close"
-            accessibilityRole="button"
-            accessibilityLabel={t('shorts.close')}
-            onPress={onClose}
-            style={{
-              minHeight: 44,
-              paddingHorizontal: 14,
-              justifyContent: 'center',
-              borderRadius: 999,
-              backgroundColor: 'rgba(14, 26, 34, 0.72)',
-            }}
-          >
-            <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: night.ink }}>{t('shorts.close')}</Text>
-          </Pressable>
-          <Pressable
-            testID="shorts-mute"
-            accessibilityRole="button"
-            accessibilityLabel={muted ? t('shorts.unmute') : t('shorts.mute')}
-            onPress={onToggleMute}
-            style={{
-              minHeight: 44,
-              paddingHorizontal: 14,
-              justifyContent: 'center',
-              borderRadius: 999,
-              backgroundColor: 'rgba(14, 26, 34, 0.72)',
-            }}
-          >
-            <Text style={{ fontFamily: fonts.strong, fontSize: 14, color: night.ink }}>
-              {muted ? t('shorts.unmute') : t('shorts.mute')}
-            </Text>
-          </Pressable>
-        </View>
+    <View testID={`short-slide-${item.id}`} style={{ width, height, backgroundColor: night.bg, paddingTop: topInset + 8, paddingBottom: bottomInset + 12 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, paddingHorizontal: 16, paddingBottom: 8 }}>
+        <Pressable testID="shorts-close" accessibilityRole="button" accessibilityLabel={t('shorts.close')} onPress={onClose} style={barButton}>
+          <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: night.ink }}>{t('shorts.close')}</Text>
+        </Pressable>
+        <Pressable testID="shorts-mute" accessibilityRole="button" accessibilityLabel={muted ? t('shorts.unmute') : t('shorts.mute')} onPress={onToggleMute} style={barButton}>
+          <Text style={{ fontFamily: fonts.strong, fontSize: 14, color: night.ink }}>
+            {muted ? t('shorts.unmute') : t('shorts.mute')}
+          </Text>
+        </Pressable>
+      </View>
 
-        {paused && (
-          <View pointerEvents="none" style={{ alignItems: 'center' }}>
+      <View
+        testID={`short-area-${item.id}`}
+        style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}
+        onLayout={e => setArea({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
+      >
+        <View testID={`short-video-${item.id}`} style={box}>
+          <Image source={{ uri: posterUri }} cachePolicy="disk" contentFit="cover" style={FILL} />
+          {active && (
+            <ActiveVideo
+              uri={shortVideoUrl(item.id, version)}
+              durationS={item.durationS}
+              posterUri={posterUri}
+              paused={paused || !focused}
+              muted={muted}
+              replays={replays}
+              onEnded={() => setEnded(true)}
+            />
+          )}
+        </View>
+        <Pressable
+          testID={`short-toggle-${item.id}`}
+          accessibilityRole="button"
+          accessibilityLabel={[state, item.title, refLabel].filter(Boolean).join(', ')}
+          onPress={toggle}
+          style={FILL}
+        />
+        {(paused || ended) && (
+          <View pointerEvents="none" style={[FILL, { alignItems: 'center', justifyContent: 'center' }]}>
             <View
               style={{
                 backgroundColor: 'rgba(14, 26, 34, 0.76)',
@@ -254,42 +307,24 @@ function ShortSlide({
                 borderRadius: 999,
               }}
             >
-              <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: night.ink }}>{t('shorts.play')}</Text>
+              <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: night.ink }}>{state}</Text>
             </View>
           </View>
         )}
+      </View>
 
-        <View
-          style={{
-            gap: 10,
-            padding: 16,
-            borderRadius: 18,
-            backgroundColor: 'rgba(14, 26, 34, 0.78)',
-          }}
-        >
-          {!!refLabel && (
-            <View style={{ flexDirection: 'row' }}>
-              <View
-                style={{
-                  backgroundColor: night.raised,
-                  borderWidth: 1,
-                  borderColor: night.line,
-                  paddingHorizontal: 10,
-                  paddingVertical: 4,
-                  borderRadius: 999,
-                }}
-              >
-                <Text style={{ fontFamily: fonts.mono, fontSize: 12, color: dawn }}>{refLabel}</Text>
-              </View>
-            </View>
-          )}
-          <Text style={{ fontFamily: fonts.serif, fontSize: 22, lineHeight: 28, color: night.ink }}>
-            {item.title}
-          </Text>
-          <PillButton onPress={() => onReadStory(item.storyId)}>
-            {t('shorts.readFull')}
-          </PillButton>
-        </View>
+      <View style={{ gap: 8, paddingHorizontal: 16, paddingTop: 10 }}>
+        {item.wordsInVideo === false && (
+          <>
+            {!!refLabel && <Text style={{ fontFamily: fonts.mono, fontSize: 12, color: dawn }}>{refLabel}</Text>}
+            <Text style={{ fontFamily: fonts.serif, fontSize: 22, lineHeight: 28, color: night.ink }}>
+              {item.title}
+            </Text>
+          </>
+        )}
+        <PillButton onPress={() => onReadStory(item.storyId)}>
+          {t('shorts.readFull')}
+        </PillButton>
       </View>
     </View>
   );

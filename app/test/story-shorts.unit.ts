@@ -5,8 +5,12 @@ import {
   isShortFree,
   parseShortsManifest,
   shortsForLanguage,
+  END_CARD_SECONDS,
+  holdAt,
+  nextHeld,
   shouldShowShortPaywall,
 } from '../src/shorts/logic';
+import { DURATION_BOUNDS, END_CARD_SECONDS as RENDERED_END_CARD_SECONDS } from '../../scripts/shorts/render-story-shorts.mjs';
 
 test('isShortFree: today is always free, first 3 are free, 4th is locked unpaid and unlocked paid', () => {
   assert.equal(FREE_SHORTS_LIMIT, 3);
@@ -140,4 +144,26 @@ test('startsMuted: the web with no touch yet starts muted (autoplay policy); a p
   assert.equal(startsMuted('android', undefined), false);
   // A browser that cannot say (no userActivation) keeps sound on, as before.
   assert.equal(startsMuted('web', {}), false);
+});
+
+test('the player holds the picture before the render script\'s end card, on every length these videos are made at', () => {
+  assert.equal(END_CARD_SECONDS, RENDERED_END_CARD_SECONDS, 'the app and the render script agree on the card\'s length');
+  for (let d = DURATION_BOUNDS.min; d <= DURATION_BOUNDS.max; d += 0.37) {
+    // The script fades the story words out 0.35 s before the card; the held picture still has them, with room for a slow phone.
+    assert.ok(holdAt(d) <= d - RENDERED_END_CARD_SECONDS - 0.9, `${d}: held at ${holdAt(d)}`);
+    assert.equal(nextHeld(false, holdAt(d) - 0.01, d), false);
+    assert.equal(nextHeld(false, holdAt(d), d), true);
+    assert.equal(nextHeld(true, d, d), true);
+    assert.equal(nextHeld(true, 0, d), true, 'replay: held until the first frames are drawn');
+    assert.equal(nextHeld(true, 0.2, d), false);
+    assert.equal(nextHeld(false, 0, d), false);
+    assert.equal(nextHeld(true, holdAt(d) - 1, d), false, 'a seek back shows the video');
+  }
+  assert.equal(nextHeld(false, 9.9, 10), false, 'a clip too short to be one of these plays whole');
+});
+
+test('wordsInVideo: left out means the video carries its words; only false is kept', () => {
+  const item = { id: 'a', storyId: 's', title: 'T' };
+  const [left, yes, no, junk] = parseShortsManifest({ version: 1, items: [item, { ...item, wordsInVideo: true }, { ...item, wordsInVideo: false }, { ...item, wordsInVideo: 'false' }] }).items;
+  assert.deepEqual([left.wordsInVideo, yes.wordsInVideo, no.wordsInVideo, junk.wordsInVideo], [undefined, undefined, false, undefined]);
 });

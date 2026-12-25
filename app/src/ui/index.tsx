@@ -1,6 +1,6 @@
 // The few building blocks every screen uses, so type, colour and spacing are decided once.
 import React from 'react';
-import { Pressable, ScrollView, StatusBar, StyleSheet, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
 import { Text } from './Text';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { useIsFocused } from 'expo-router';
@@ -10,9 +10,30 @@ import type { Door } from '../model';
 import { clock, inSmallHours } from '../clock';
 import { hasCjk } from '../bible/core';
 
-/** A screen that is night whatever the phone says needs light status bar icons while it is in front. */
+// The night screens in front right now. They do not draw the clock and battery themselves: the root layout does,
+// for every screen, from useLightStatusBar.
+export const nightScreens = new Set<object>();
+const watchers = new Set<() => void>();
+const watchNight = (heard: () => void) => { watchers.add(heard); return () => { watchers.delete(heard); }; };
+const tellNight = () => watchers.forEach(heard => heard());
+
+/** A screen that is night whatever the phone says needs a light clock and battery while it is in front. */
 export function NightStatusBar() {
-  return useIsFocused() ? <StatusBar barStyle="light-content" /> : null;
+  const focused = useIsFocused();
+  React.useEffect(() => {
+    if (!focused) return;
+    const screen = {};
+    nightScreens.add(screen);
+    tellNight();
+    return () => { nightScreens.delete(screen); tellNight(); };
+  }, [focused]);
+  return null;
+}
+
+/** Whether the phone's clock and battery are drawn light: the app is night, or a night screen is in front. */
+export function useLightStatusBar(): boolean {
+  const { dark } = usePalette();
+  return React.useSyncExternalStore(watchNight, () => nightScreens.size > 0) || dark;
 }
 
 export function usePalette(): Palette & { dark: boolean } {

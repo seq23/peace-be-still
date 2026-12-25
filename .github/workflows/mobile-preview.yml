@@ -63,9 +63,42 @@ jobs:
           script: |
             const body = `Open the phone app preview: ${process.env.PREVIEW_URL}\n\nCommit: ${context.sha}. Free web preview; no Appetize minutes.`;
             await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
-      # The built app in a real browser at 390 x 844: tab labels fit, radios and the switch announce their
-      # state, the onboarding guard holds (scripts/preview/check.mjs). Chrome is on the runner image.
+  # The built app in a real browser at 390 x 844: tab labels fit, radios and the switch announce their
+  # state, the onboarding guard holds (scripts/preview/check.mjs). Chrome is on the runner image. Runs on
+  # every pull request and on main (24 Dec 2026: it ran on main only, so no pull request could see it
+  # break). No environment, no secret, read-only token, nothing published: it builds its own copy.
+  check:
+    runs-on: ubuntu-24.04
+    # Measured 24 Dec 2026: build steps 60 s (run 51633005153), the check 27 s on a Mac and 40 s on the
+    # runner when last green.
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: app
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_PUBLIC_PBS_PREVIEW: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run preview:web
+        env:
+          EXPO_PUBLIC_CHAT_API: https://peace-be-still-chat-staging.seq-taylor.workers.dev/api
+      # What the publisher does to the build before serving it (assets moved, fonts preloaded), with no publishing.
+      - run: node scripts/preview/host.mjs --prepare dist
+      # Every screen and check prints as it happens, so a run cut at this limit still names where it stood.
       - name: Check the preview in a browser
+        timeout-minutes: 4
         run: |
           npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright-core@1.62.1
           PW_DIR="$RUNNER_TEMP/pw" SHOTS_DIR="$RUNNER_TEMP/shots" node scripts/preview/check.mjs dist
@@ -83,14 +116,14 @@ jobs:
   # across tap-through*.json, one call each, each with its own label (artifact tap-through-<label>).
   # scripts/test/tap-through-flows.test.mjs fails a PR whose flow file is over 40 steps or has no call here.
   tap-through:
-    needs: preview
+    needs: [preview, check]
     uses: seq23/boss-os/.github/workflows/tap-through.yml@main
     with:
       target: ${{ needs.preview.outputs.url }}
       flow_file: tap-through.json
       label: ${{ github.run_id }}-core
   tap-through-own-night:
-    needs: preview
+    needs: [preview, check]
     uses: seq23/boss-os/.github/workflows/tap-through.yml@main
     with:
       target: ${{ needs.preview.outputs.url }}
@@ -98,7 +131,7 @@ jobs:
       label: ${{ github.run_id }}-own-night
   # The "For when…" moments, the journey picker from Today, and the paid button and card (her asks 29 Nov 2026).
   tap-through-moments:
-    needs: preview
+    needs: [preview, check]
     uses: seq23/boss-os/.github/workflows/tap-through.yml@main
     with:
       target: ${{ needs.preview.outputs.url }}
@@ -106,14 +139,14 @@ jobs:
       label: ${{ github.run_id }}-moments
   # Korean and Chinese screens (JOB 3), each on a phone set to that language.
   tap-through-ko:
-    needs: preview
+    needs: [preview, check]
     uses: seq23/boss-os/.github/workflows/tap-through.yml@main
     with:
       target: ${{ needs.preview.outputs.url }}
       flow_file: tap-through-ko.json
       label: ${{ github.run_id }}-ko
   tap-through-zh:
-    needs: preview
+    needs: [preview, check]
     uses: seq23/boss-os/.github/workflows/tap-through.yml@main
     with:
       target: ${{ needs.preview.outputs.url }}
