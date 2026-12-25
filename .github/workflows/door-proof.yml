@@ -1,0 +1,39 @@
+name: Door test proof
+
+# Temporary, on a throwaway branch only: never merged.
+on:
+  push:
+    branches: ['tmp/door-proof']
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Lock the font library the door test measures with
+        working-directory: app
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev fontkit@^3.1.1
+          cd .. && git diff --stat && git diff app/package.json app/package-lock.json > lock.patch
+      - uses: actions/upload-artifact@v4
+        with: { name: door-lock, path: lock.patch, retention-days: 1 }
+      - name: Typecheck and the whole app test run
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm test > ../test.log 2>&1 || { grep -E "not ok|✖|Error" ../test.log | head -40; exit 1; }
+          grep -E "both doors|tap anywhere|a back link|^(# |ℹ )(tests|pass|fail)" ../test.log | tail -40
+      - name: Each undo of the fix goes red
+        working-directory: app
+        run: node ../scripts/door-shots/proof.mjs
