@@ -43,9 +43,11 @@ test('the signing step hands the key to eas-cli as a file only, builds nothing, 
   for (const exit of [0, 1]) {
     const temp = mkdtempSync(join(tmpdir(), 'runner-'));
     const run = runStep(SIGNING, temp, exit);
-    assert.equal(run.status, exit, run.stderr);
+    // A refusal goes on to the helper that links a new part's certificate; a tool that still fails stops the run.
+    assert.equal(run.status !== 0, exit !== 0, run.stderr);
     assert.equal(seen(temp, 'npx.key'), KEY_MARK);
-    assert.equal(seen(temp, 'npx.args').trim(), 'eas-cli@27.11.0 build --platform ios --profile production --local --non-interactive'.replace('eas-cli', '--yes eas-cli'));
+    assert.match(seen(temp, 'npx.args').trim(), /^--yes eas-cli@27\.11\.0 build --platform ios --profile production --local( --non-interactive)?$/);
+    if (exit === 0) assert.match(seen(temp, 'npx.args'), / --non-interactive/);
     const env = seen(temp, 'npx.env');
     assert.doesNotMatch(env, new RegExp(KEY_MARK));
     assert.match(env, /^EAS_LOCAL_BUILD_PLUGIN_PATH=\/usr\/bin\/true$/m);
@@ -142,4 +144,25 @@ test('the app config itself refuses an App Store build on the test store or with
   const ok = load(iosBuild({}));
   assert.equal(ok.status, 0, ok.stderr);
   assert.match(ok.stdout, new RegExp(`^KEY ${IOS_KEY}$`, 'm'));
+});
+
+// The widget's signing (25 Dec 2026: the first 1.0.4 build stopped, "Credentials are not set up"). The helper answers two
+// questions and no other, never prints the tool's own output (public repo), and is only the fallback of the plain check.
+test('the signing helper answers only the two known questions and stops on any other', () => {
+  const helper = new URL('../../scripts/deploy/link-signing.exp', import.meta.url).pathname;
+  const run = (...questions: string[]) => {
+    const ask = `for q in "$@"; do printf '%s > (Y/n)' "$q"; IFS= read -rsn1 a; printf '\\n'; [ "$a" = y ] || exit 9; done`;
+    return spawnSync('expect', [helper, 'bash', '-c', ask, 'ask', ...questions], { encoding: 'utf8', env: { ...process.env, LINK_SIGNING_TIMEOUT: '20' } });
+  };
+  const src = readFileSync(helper, 'utf8');
+  assert.match(src, /^log_user 0$/m);
+  assert.match(yml, /--local --non-interactive \|\| \{\n\s+expect \.\.\/scripts\/deploy\/link-signing\.exp /);
+  if (spawnSync('expect', ['-v']).status !== 0) return; // the runs below need expect (on every Mac runner)
+  const reuse = 'Reuse this distribution certificate? Cert ID: 1, Team ID: 2', profile = 'Generate a new Apple Provisioning Profile?';
+  const ok = run(reuse, profile);
+  assert.equal(ok.status, 0, ok.stdout);
+  assert.doesNotMatch(ok.stdout, /Cert ID|Team ID/);
+  const other = run(reuse, 'Generate a new Apple Distribution Certificate?');
+  assert.equal(other.status, 3);
+  assert.match(other.stdout, /NAMED STOP SIGNING_UNKNOWN_QUESTION/);
 });

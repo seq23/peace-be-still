@@ -101,8 +101,13 @@ jobs:
           trap 'rm -f "$KEY"' EXIT
           (umask 077 && printf '%s' "$ASC_P8" > "$KEY")
           unset ASC_P8
-          EXPO_ASC_API_KEY_PATH="$KEY" EAS_LOCAL_BUILD_PLUGIN_PATH=/usr/bin/true \
+          export EXPO_ASC_API_KEY_PATH="$KEY" EAS_LOCAL_BUILD_PLUGIN_PATH=/usr/bin/true
+          # A part of the app new to EAS (the widget, 25 Dec 2026) has no certificate linked, and eas-cli links one only
+          # when it can ask: scripts/deploy/link-signing.exp answers those two questions, then the check runs again.
+          npx --yes "$EAS_CLI" build --platform ios --profile production --local --non-interactive || {
+            expect ../scripts/deploy/link-signing.exp npx --yes "$EAS_CLI" build --platform ios --profile production --local
             npx --yes "$EAS_CLI" build --platform ios --profile production --local --non-interactive
+          }
           echo "OUTPUT signing: profiles checked with the App Store Connect key"
       - name: Build the .ipa (eas build --local)
         env:
