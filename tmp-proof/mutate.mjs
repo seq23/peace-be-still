@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const unit = ['npx', ['tsx', '--test', 'test/notify.unit.ts']];
+const guard = ['npx', ['tsx', '--test', 'test/wishStays.unit.ts']];
 const render = pattern => ['node', ['test/support/render-build.mjs', `--test-name-pattern=${pattern}`]];
 const N = 'src/wish/notify.ts', Q = 'src/wish/quiet.tsx';
 const rows = [
@@ -23,6 +24,9 @@ const rows = [
   ['a copy only after she is told', Q, 'onPress={() => setAsking(true)}', 'onPress={() => void share()}', render('letter copy')],
   ['a sealed letter has no copy', Q, 'tell={letter === justSealed ? null : <Tell letter={letter} />}', 'tell={letter === justSealed ? null : <Tell letter={letter} />} copy={letter.text}', render('letter copy')],
   ['a failed share sheet says so', Q, '} catch { setFailed(true); }', '} catch { }', render('letter copy')],
+  ['the guard finds any other shape of share', Q, 'await Share.share({ message: words });', 'await Share.share({ message: words, url: words });', guard],
+  ['the guard finds a share from another file', 'src/wish/LetterSync.tsx', 'return null;\n}', "const out = async () => { const { Share } = await import('react-native'); await Share.share({ message: '' }); };\n  void out;\n  return null;\n}", guard],
+  ['every language says the copy leaves', 'src/i18n/ko.json', '이 사본은 앱 밖으로 나가요. 받는 사람이나, 저장한 곳을 열 수 있는 사람은 읽을 수 있어요.', 'This copy leaves the app. Whoever you send it to, or whoever can open the place you save it, can read it.', guard],
 ];
 
 const run = ([command, args]) => spawnSync(command, args, { encoding: 'utf8', maxBuffer: 1 << 26 });
