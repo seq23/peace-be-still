@@ -101,7 +101,12 @@ test('every box that must be whole counts: a bubble sliced at the top (run 51825
   const s = cleanScroll([], 0, 200, 760, true, true, { whole });
   assert.equal(whole.some((w) => halfShown(w, s, s + 760)), false);
   const shots = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
-  assert.match(shots, /alignSelf === 'flex-end'/);
+  // Her bubble is found by the words she typed: a selector by its styling matched nothing on the real preview and passed
+  // (run 51831944903, 7 px of the bubble cut). Not finding it fails the shot.
+  assert.match(shots, /n\.nodeValue\.trim\(\) !== said\.trim\(\) \|\|/);
+  assert.match(shots, /\(chat\?\.boxes\.length \?\? 0\) < 2\) errors\.push\('her message was not found on the screen'\)/);
+  // An icon counts as a box, in the framing and in the check after it (the Home button, 6 px showing on Play zh-CN).
+  assert.equal(shots.match(/const control = e\.tagName === 'svg' \|\|/g)?.length, 2);
   assert.match(shots, /a message bubble is cut in half/);
 });
 

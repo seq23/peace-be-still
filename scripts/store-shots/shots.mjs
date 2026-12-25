@@ -632,12 +632,17 @@ for (const shot of RUN) {
       if (!memo.has(k)) { cv.font = font; const m = cv.measureText(text); memo.set(k, { fontAscent: m.fontBoundingBoxAscent, inkAscent: m.actualBoundingBoxAscent, inkDescent: m.actualBoundingBoxDescent }); }
       const m = memo.get(k); if (!(m.fontAscent > 0) || !(m.inkAscent + m.inkDescent > 0)) return [top, bottom];
       const base = top + m.fontAscent; return [base - m.inkAscent, base + m.inkDescent]; };
-    // A chat's boxes that show whole or not at all: the message box first, then the person's bubbles (painted and set
-    // to the right). Run 51825759034 cut a bubble's top by a few px on Hush Harbor. None off a chat screen.
-    window.__pbsWhole = () => { const box = document.querySelector('[data-testid="composer"]'); if (!box) return [];
-      let list = box.parentElement; while (list && !/auto|scroll/.test(getComputedStyle(list).overflowY)) list = list.parentElement;
-      return [box, ...[...(list ?? document.body).querySelectorAll('*')].filter((e) => { const st = getComputedStyle(e); return st.alignSelf === 'flex-end' && !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor); })]; }; });
-  const geo = await page.evaluate(([buttonMax, must]) => {
+    // A chat's boxes that show whole or not at all: the message box first, then the person's bubble, found by the words
+    // she typed (climbing to the painted box). Found by its styling it matched nothing on the real preview, so a bubble
+    // was cut 7 px at the top of Hush Harbor and Morning Word and no run said so (run 51831944903). None off a chat screen.
+    window.__pbsWhole = (said) => { const box = document.querySelector('[data-testid="composer"]'); if (!box) return [];
+      const clear = (e) => /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(e).backgroundColor);
+      const mine = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) { if (!said || n.nodeValue.trim() !== said.trim() || !n.parentElement) continue;
+        let e = n.parentElement; while (e.parentElement && clear(e)) e = e.parentElement; mine.push(e); }
+      return [box, ...mine]; }; });
+  const said = shot.replay ? CHAT[shot.replay].request.messages[0].text : shot.chat ?? null;
+  const geo = await page.evaluate(([buttonMax, must, said]) => {
     const H = innerHeight;
     const scrollers = [...document.querySelectorAll('*')].filter(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 2);
     const sc = scrollers.sort((a, b) => b.clientHeight * b.clientWidth - a.clientHeight * a.clientWidth)[0];
@@ -661,13 +666,15 @@ for (const shot of RUN) {
         const away = Math.max(0, sc.scrollTop - mine[1], mine[0] - (sc.scrollTop + sc.clientHeight));
         const score = away * 2 + (n.nodeValue.trim() === must ? 0 : 1);
         if (score < keepScore) { keepScore = score; keep = mine; } } }
+    // An icon draws its own outline: the Home button's square has no CSS border or fill, and 6 px of it showed at the top
+    // of the Play zh-CN chat picture, cut in half.
     for (const e of sc.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
-      const control = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+      const control = e.tagName === 'svg' || parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x, true); }
-    const whole = window.__pbsWhole().map((e) => { const x = e.getBoundingClientRect(); return [x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop]; });
+    const whole = window.__pbsWhole(said).map((e) => { const x = e.getBoundingClientRect(); return [x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop]; });
     // On a chat screen the list's end above the tab bar is an edge too: nothing is sliced there.
     return { top: r.top, view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1 || whole.length > 0, lines, keep, whole, listEnd: r.bottom < H - 1 && whole.length > 0 };
-  }, [BUTTON_MAX, shot.must]);
+  }, [BUTTON_MAX, shot.must, said]);
   // A story whose small line promises call and response is framed with the card's title and its line to say back on
   // screen: a shorter screen (Play) otherwise ends above that line (run 51823241258).
   const cardWords = shot.sayCard ? [t['story.sayWithMe'], t['story.yourLine'].split('%{line}')[0]] : null;
@@ -688,19 +695,21 @@ for (const shot of RUN) {
     for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim() || !n.parentElement) continue; const [clipTop, clipBottom, scrolls] = clipOf(n.parentElement); const rg = document.createRange(); rg.selectNodeContents(n);
       for (const x of rg.getClientRects()) if (x.height > 0 && x.width > 0) { const [top, bottom] = window.__pbsInk(n.parentElement, n.nodeValue.trim(), x.top, x.bottom); out.push({ top, bottom, clipTop, clipBottom, scrolls, text: n.nodeValue.trim().slice(0, 60) }); } }
     for (const e of document.body.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
-      const control = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+      const control = e.tagName === 'svg' || parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) { const [clipTop, clipBottom, scrolls] = clipOf(e.parentElement ?? e); out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, scrolls, box: true, text: `[control] ${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 50)}` }); } }
     return out;
   }, BUTTON_MAX);
-  const chat = await page.evaluate(() => { const els = window.__pbsWhole(); if (!els.length) return null; let top = 0, bottom = innerHeight;
+  const chat = await page.evaluate((said) => { const els = window.__pbsWhole(said); if (!els.length) return null; let top = 0, bottom = innerHeight;
     for (let p = els[0].parentElement; p; p = p.parentElement) { if (!/auto|scroll/.test(getComputedStyle(p).overflowY)) continue; const r = p.getBoundingClientRect(); top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
-    return { top, bottom, boxes: els.map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom]; }) }; });
+    return { top, bottom, boxes: els.map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom]; }) }; }, said);
   const cut = cutAtEdges(lineBoxes, VH, { ...edges, listEnd: chat?.bottom ?? null });
   // What the small line promises is looked for on the screen as framed, the one the picture shows.
   if (shot.route === '/today/story') { const problem = artProblem(await page.evaluate(paintingOnPage)); if (problem) errors.push(problem); }
   if (cardWords) { const problem = cardProblem(await page.evaluate(cardOnPage, cardWords)); if (problem) errors.push(problem); }
   const halved = chat ? chat.boxes.findIndex((b) => halfShown(b, chat.top, chat.bottom)) : -1;
   if (halved >= 0) errors.push(halved === 0 ? 'the message box is cut in half' : 'a message bubble is cut in half');
+  // Nothing measured is no pass: a chat shot whose bubble cannot be found fails.
+  if (said && (chat?.boxes.length ?? 0) < 2) errors.push('her message was not found on the screen');
   const png = await page.screenshot({ fullPage: false });
   writeFileSync(join(OUT, 'raw', `${shot.id}.png`), png);
   const text = await page.evaluate(() => document.body.innerText);
