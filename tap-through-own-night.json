@@ -116,7 +116,7 @@
       },
       "steps": [
         {
-          "see": "A paid plan",
+          "see": "Peace for every night",
           "id": "plans"
         },
         {
@@ -148,12 +148,12 @@
           "id": "tapped"
         },
         {
-          "see": "/^With a paid plan, you write what you hope for/",
+          "see": "/^Write what you hope for and fall asleep to it/",
           "id": "locked"
         },
         {
           "tap": "See plans",
-          "then": "A paid plan",
+          "then": "Peace for every night",
           "id": "plans"
         }
       ]
