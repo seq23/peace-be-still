@@ -12,6 +12,8 @@ const D1223 = { updated: "2026-12-23", updatedText: RE_READ };
 // Creed and Haven listings read again on 24 Dec 2026 for their price lists and features.
 const READ_24 = "24 Dec 2026";
 const D1224 = { updated: "2026-12-24", updatedText: READ_24 };
+const READ_25 = "25 December 2026";
+const D1225 = { published: "2026-12-25", updated: "2026-12-25", publishedText: "25 Dec 2026", updatedText: "25 Dec 2026" };
 
 const G = "Bible apps compared";
 const L = {
@@ -21,9 +23,21 @@ const L = {
   creed: "https://apps.apple.com/us/app/creed-bible-chat-companion/id6747326744",
   haven: "https://apps.apple.com/us/app/haven-bible-chat/id6503387382",
   haven2: "https://apps.apple.com/us/app/haven-bible-chat/id6547854713",
+  pbs: "https://apps.apple.com/us/app/peace-be-still/id6837331126",
+  abide: "https://apps.apple.com/us/app/abide-bible-prayer-meditation/id726031617",
+  abideSite: "https://abide.com/",
+  dwell: "https://apps.apple.com/us/app/dwell-audio-bible/id1343917374",
+  dwellSite: "https://dwellapp.io/",
+  youversion: "https://apps.apple.com/us/app/bible/id282935706",
+  youversionPrivacy: "https://www.bible.com/privacy",
+  pray: "https://apps.apple.com/us/app/pray-com-bible-daily-prayer/id1161035371",
+  praySite: "https://www.pray.com/",
+  lectio: "https://apps.apple.com/us/app/lectio-365-daily-bible-prayer/id1483974820",
+  youtube: "https://support.google.com/youtube/answer/6308116",
 };
 const src = (k, name, on = CHECKED) => [`${name}: App Store listing (US), checked ${on}`, L[k]];
 const a = (k, text = "App Store listing") => `<a class="src" rel="nofollow noopener" href="${L[k]}">${text}</a>`;
+const rd = (k, name) => [`${name}: App Store listing (US), read ${READ_25}`, L[k]];
 const APPLE_CANCEL = ["Apple Support: Cancel a subscription from Apple", "https://support.apple.com/en-us/118428"];
 const PLAY_CANCEL = ["Google Play Help: Cancel, pause, or change a subscription", "https://support.google.com/googleplay/answer/7018481"];
 // Prices and the free message count come from the app's own config (facts()), never typed here.
@@ -338,6 +352,63 @@ ${pbsRow(`No end date: the whole King James Bible, most chapters read aloud, tod
     related: ["/questions/glorify-app-reviews/", "/questions/hallow-app-cost/", "/questions/how-to-cancel-bible-chat-subscription/", "/free-bible-chat/"],
   },
   // ---- Landing pages ----
+  // 25 Dec 2026: "best Bible app for sleep". Every rival fact was read that day from the page its row links.
+  {
+    ...D1225, lang: "en", door: "neutral", group: "Bible apps", path: "/best-bible-app-for-sleep/",
+    title: "Best Bible app for sleep: free and paid · Peace Be Still",
+    description: "Which Bible app reads scripture at bedtime, what is free tonight and what costs money: Peace Be Still, Abide, Dwell, YouVersion, Pray.com and Hallow.",
+    h1: "What is the best Bible app for sleep?",
+    indexLabel: "Best Bible app for sleep",
+    indexNote: "What reads scripture at bedtime, what is free tonight, what costs money.",
+    definition: `For psalms whispered to you at bedtime, our pick is Peace Be Still, which we make. Free tonight: your first whispered psalm night, and nearly every chapter of the King James Bible read aloud. A psalm night every night costs ${P.monthly} a month or ${P.yearly} a year. Also free: YouVersion's audio Bible. For 365+ bedtime stories, look at Abide.`,
+    quick: `Free tonight in Peace Be Still: one whispered Psalm Night (an AI voice) with a sleep timer, and nearly every chapter of the King James Bible read aloud. After that the free version gives one sleep night a week. A paid plan gives one every night, with no trial. {{stores.line}}`,
+    bestFor: "anyone awake late who wants scripture read to them, and the price up front.",
+    pick: PICK(`For scripture whispered in the dark, our pick is Peace Be Still.`,
+      `<p>King James psalms in a whisper on a dark screen, with a timer set to 15, 30, 45 or 60 minutes. ${P.yearly} a year or ${P.monthly} a month for a sleep night every night. {{stores.line}}</p>`),
+    sections: [
+      ["What can you listen to tonight without paying?", `<ul>
+<li><strong>Peace Be Still:</strong> your first whispered Psalm Night, then one a week, and nearly every chapter of the King James Bible read aloud.</li>
+<li><strong>YouVersion:</strong> “completely free”, with no ads, by its ${a("youversionPrivacy", "privacy page")}. Its ${a("youversion")} names audio Bibles with timer controls, for select versions, not downloadable.</li>
+<li><strong>Lectio 365:</strong> its ${a("lectio")} calls it completely free, with a Night Prayer to listen to or read.</li>
+<li><strong>A psalm video on YouTube:</strong> free to play. YouTube's ${a("youtube", "help page")} lists watching without ads, and listening with the screen off, as Premium benefits.</li>
+</ul>
+<p class="muted">Read 25 December 2026.</p>`],
+      ["Bible sleep apps side by side", `<table class="t"><thead><tr><th>App</th><th>At bedtime</th><th>Free</th><th>Paid</th><th>Source</th></tr></thead><tbody>
+<tr><td>Peace Be Still</td><td>At bedtime: King James psalms whispered (an AI voice), dark screen, sleep timer</td><td>Free: first sleep night, then 1 a week; the Bible to read, nearly every chapter read aloud; 1 chat a day of up to 5 messages (ages 13 to 17: one AI answer a day)</td><td>Paid: ${P.monthly} a month or ${P.yearly} a year. No trial</td><td>This site and ${a("pbs", "our App Store listing")}</td></tr>
+<tr><td>Abide</td><td>At bedtime: 365+ bedtime stories and sleep meditations rooted in Scripture; NIV audio Bible</td><td>Free: its site names a free audio Bible</td><td>Paid: 7 days free, then $39.99 a year (shown marked down from $69.99), or $9.99 a month</td><td>${a("abide")} and ${a("abideSite", "site")}, read 25 December 2026</td></tr>
+<tr><td>Dwell</td><td>At bedtime: a “Sleep mode” that reads the Bible as you fall asleep; 20+ voices, 14 translations including KJV, NIV, ESV and NLT</td><td>Free: a 7-day trial; we found no free plan listed</td><td>Paid: $59.99 a year or $9.99 a month</td><td>${a("dwell")} and ${a("dwellSite", "site")}, read 25 December 2026</td></tr>
+<tr><td>YouVersion Bible</td><td>At bedtime: audio Bibles with timer controls, for select versions</td><td>Free: all of it, with no ads</td><td>Paid: nothing</td><td>${a("youversion")} and ${a("youversionPrivacy", "privacy page")}, read 25 December 2026</td></tr>
+<tr><td>Pray.com</td><td>At bedtime: Bedtime Bible Stories</td><td>Free: a free version with ads; Premium removes them</td><td>Paid: its site lists $49.99 a year (3 days free first) or $14.99 a month (7 days free); the App Store lists other amounts too</td><td>${a("pray")} and ${a("praySite", "site")}, read 25 December 2026</td></tr>
+<tr><td>Hallow</td><td>At bedtime: Night Prayer and Catholic Bible stories for sleep</td><td>Free: daily prayers including the rosary, and a 9-day intro challenge</td><td>Paid: $9.99 a month or $69.99 a year</td><td>${a("hallow")}, read 25 December 2026</td></tr>
+</tbody></table>`],
+      ["What does each app do better than the others?", `<ul>
+<li><strong>Most to choose from at night:</strong> Abide, with 365+ bedtime stories to choose from.</li>
+<li><strong>Your translation and your narrator:</strong> Dwell.</li>
+<li><strong>Paying nothing, ever:</strong> YouVersion, with more than 3,500 Bible versions.</li>
+<li><strong>A set night prayer, free:</strong> Lectio 365.</li>
+<li><strong>Catholic night prayer:</strong> Hallow. If you are a Protestant weighing it, read <a href="/questions/is-hallow-only-for-catholics/">Hallow alternatives for Protestants</a>.</li>
+<li><strong>Whispered King James psalms, no trial to cancel:</strong> Peace Be Still.</li>
+</ul>`],
+      ["What if you cannot sleep night after night?", `<p>A sleep app is not medical care. If you are not sleeping night after night, talk with a doctor, and tell your pastor how you are doing. In the US, if you are in crisis, call or text 988.</p>
+${V("PSA 4:8")}`],
+    ],
+    faq: [
+      ["Is there a free Bible app for sleep?", "Yes. YouVersion is free and its audio Bibles have timer controls for select versions, and Lectio 365 is free with a Night Prayer. Peace Be Still's free version gives your first whispered sleep night, then one a week, with nearly every chapter read aloud."],
+      ["Which Bible app reads scripture to you while you fall asleep?", "Peace Be Still whispers King James psalms with a sleep timer. Dwell lists a sleep mode, Abide lists bedtime stories, and YouVersion's audio Bibles have timer controls."],
+      ["Is a Bible sleep app better than a free psalm video?", "It can be the quieter choice: YouTube lists watching without ads and listening with the screen off as Premium benefits, so an app with a sleep timer and a dark screen can suit bedtime better. A free video costs nothing."],
+    ],
+    sources: [
+      rd("abide", "Abide"), ["Abide: pricing on abide.com, read " + READ_25, L.abideSite],
+      rd("dwell", "Dwell: Audio Bible"), ["Dwell: dwellapp.io, read " + READ_25, L.dwellSite],
+      rd("youversion", "YouVersion Bible"), ["YouVersion privacy policy, read " + READ_25, L.youversionPrivacy],
+      rd("pray", "Pray.com"), ["Pray.com: pray.com, read " + READ_25, L.praySite],
+      rd("hallow", "Hallow: Prayer & Meditation"), rd("lectio", "Lectio 365"), rd("pbs", "Peace Be Still"),
+      ["YouTube Help: YouTube Premium benefits, read " + READ_25, L.youtube],
+      bg("Psalm 4:8", "Psalm 4:8 (KJV), Bible Gateway"),
+    ],
+    notAffiliated: "Abide, Dwell, YouVersion, Pray.com, Hallow, Lectio 365, YouTube",
+    related: ["/questions/psalms-for-sleep/", "/questions/whispered-bible-for-sleep/", "/questions/is-hallow-only-for-catholics/", "/questions/how-to-cancel-bible-app-subscription/"],
+  },
   {
     ...D, lang: "en", door: "neutral", group: "Bible apps", path: "/ai-bible/",
     title: "AI Bible: an AI that answers with real verses · Peace Be Still",

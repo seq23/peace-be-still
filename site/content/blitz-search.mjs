@@ -8,7 +8,7 @@
 //   is on main; then CHAT_VERSES becomes "quotes Scripture word for word".
 // - Grief and caregiver pages promise no outcome and carry 988 and findahelpline.com.
 import { V, Q, F, bg, KJV_SRC, RV_SRC } from "./blitz-common.mjs";
-import { claimText, priceLine } from "./parts.mjs";
+import { claimText, facts, priceLine } from "./parts.mjs";
 
 const D21 = { published: "2026-11-21", updated: "2026-11-21", publishedText: "21 Nov 2026", updatedText: "21 Nov 2026" };
 const DES21 = { published: "2026-11-21", updated: "2026-11-21", publishedText: "21 nov 2026", updatedText: "21 nov 2026" };
@@ -24,6 +24,14 @@ const APPLE_REFUND = ["Apple: Report a problem, request a refund", "https://repo
 const PLAY_REFUND = ["Google Play Help: Google Play refund policies", "https://support.google.com/googleplay/answer/2479637"];
 const L = {
   hallow: "https://apps.apple.com/us/app/hallow-prayer-meditation/id1405323394",
+  youversion: "https://apps.apple.com/us/app/bible/id282935706",
+  youversionSite: "https://www.youversion.com/the-bible-app/",
+  lifeChurch: "https://www.life.church/beliefs/",
+  abide: "https://apps.apple.com/us/app/abide-bible-prayer-meditation/id726031617",
+  abideSite: "https://abide.com/",
+  dwell: "https://apps.apple.com/us/app/dwell-audio-bible/id1343917374",
+  dwellSite: "https://dwellapp.io/",
+  lectio: "https://apps.apple.com/us/app/lectio-365-daily-bible-prayer/id1483974820",
   hallowCancel: "https://help.hallow.com/en/articles/2795868-how-do-i-cancel-my-subscription-or-free-trial",
   hallowRefund: "https://help.hallow.com/en/articles/2795888-i-was-charged-but-want-a-refund",
   hallowFaq: "https://help.hallow.com/en/articles/9509214-frequently-asked-questions",
@@ -271,20 +279,33 @@ ${PLAY_STEPS}`],
     notAffiliated: "Hallow, Pray.com, Glorify, Abide, Dwell, Bible Chat, Haven",
     related: ["/questions/how-to-cancel-haven-subscription/", "/questions/how-to-cancel-bible-chat-subscription/", "/questions/hallow-app-cost/"],
   },
-  // ---- 5. Is Hallow only for Catholics? (~720 a month across the cluster)
+  // ---- 5. Hallow alternatives for Protestants, and is Hallow only for Catholics? (~720 a month across the cluster)
+  // Hallow facts read again 25 Dec 2026; the review quotes keep their own read date.
   {
-    ...D21, lang: "en", door: "neutral", group: "Bible apps compared", path: "/questions/is-hallow-only-for-catholics/",
-    title: "Is Hallow only for Catholics? Its own answer · Peace Be Still",
-    description: "Is Hallow only for Catholics? Its own help page says no, while its content is Catholic and reviewed by Church leaders. What that means for Protestants.",
-    h1: "Is Hallow only for Catholics?",
-    indexLabel: "Is Hallow only for Catholics?",
-    indexNote: "Hallow's own answer, what is inside, and what it means for Protestants.",
-    definition: "No, according to Hallow itself: its help page answers “Is Hallow only for Catholics?” with “No.” It also says Hallow is built with Catholic Church leaders so that its content stays faithful to Church teaching. So anyone can use it, but what you will find inside is Catholic prayer: the rosary, the saints, the Catholic Bible.",
-    quick: "Hallow welcomes people of every faith, by its own account, and its App Store listing calls it the “#1 Catholic App”. Protestants can use its Scripture readings and Christian meditation, but much of the library is Catholic devotion, so it suits Catholics, people exploring Catholicism, and Christians comfortable with Catholic prayer.",
-    bestFor: "Protestant, Baptist, Pentecostal, non-denominational and other Christians wondering whether Hallow is meant for them.",
+    ...D21, updated: "2026-12-25", updatedText: "25 Dec 2026", lang: "en", door: "neutral", group: "Bible apps compared", path: "/questions/is-hallow-only-for-catholics/",
+    title: "Is Hallow only for Catholics? Protestant options",
+    description: "Is Hallow only for Catholics? Its help page says no. Which parts are Catholic, which app fits your church, and when YouVersion or Abide is the better pick.",
+    h1: "Is Hallow only for Catholics? And good alternatives for Protestants",
+    indexLabel: "Is Hallow only for Catholics, and what should Protestants use?",
+    indexNote: "Which parts are Catholic, and which app fits your church.",
+    definition: "No, by Hallow's own answer, but its rosary, saints and Catholic Bible are Catholic. Good Hallow alternatives for Protestants: YouVersion (free; KJV, ESV, NIV and more), Abide (bedtime stories and meditations), Dwell (audio Bible, paid), Lectio 365 (free daily prayer) and Peace Be Still, which we make (King James, whispered psalms at night).",
+    quick: "Pay nothing: YouVersion. A big bedtime library: Abide. Your translation read aloud: Dwell. A set night prayer, free: Lectio 365. King James psalms whispered in the dark: Peace Be Still. Hallow is still a fair choice if you are comfortable with Catholic prayer.",
+    bestFor: "Protestant, Baptist, Pentecostal, non-denominational and other Christians weighing Hallow or leaving it.",
     sections: [
-      ["What does Hallow say about non-Catholics?", `<p>From Hallow's help page (${a(L.hallowFaq, "Frequently asked questions")}, read ${READ}): to “Is Hallow only for Catholics?” it answers “No.” It says Hallow “is built in close collaboration with leaders of the Catholic Church” to keep content faithful to Church teaching, that it “welcomes people from every faith background”, and that “many non-Catholics use the app as a resource for prayer, meditation, and finding peace.”</p>
-<p>Its ${a(L.hallow, "App Store listing")} (checked ${READ}) says the same in other words: content is “based on content from the approved Catholic Bible” and reviewed by senior Church leaders, and “it is meant as a resource for people of all faiths &amp; religions.”</p>`],
+      ["Which Hallow alternative fits your church?", `<table class="t"><thead><tr><th>If this is you</th><th>Look at</th><th>Cost and why</th></tr></thead><tbody>
+<tr><td>You want to pay nothing</td><td>Look at: YouVersion, from Life.Church, which says it is part of the Evangelical Covenant Church</td><td>Why: “completely free”, with no ads; more than 3,500 Bible versions</td></tr>
+<tr><td>Your church preaches from the ESV, NIV or NLT</td><td>Look at: YouVersion, or Dwell to have it read to you</td><td>Cost: YouVersion free; Dwell $59.99 a year or $9.99 a month after a 7-day trial</td></tr>
+<tr><td>You want a lot to listen to at bedtime</td><td>Look at: Abide, published by Guideposts</td><td>Why: 365+ bedtime stories; 7 days free, then $39.99 a year (shown marked down from $69.99), or $9.99 a month</td></tr>
+<tr><td>You want a set prayer for morning and night</td><td>Look at: Lectio 365, from 24-7 Prayer, “interdenominational” by its own description</td><td>Cost: free. Its Night Prayers are inspired by the Ignatian Examen, a practice with Catholic roots</td></tr>
+<tr><td>You read the King James and want it quiet at night</td><td>Look at: Peace Be Still, which we make</td><td>Cost: free to start; ${facts().monthly} a month or ${facts().yearly} a year for a sleep night every night. No trial</td></tr>
+<tr><td>You want a Black church voice</td><td>Look at: <a href="/black-bible-chat/">Hush Harbor</a>, inside Peace Be Still</td><td>Why: chat and Bible stories in a Black church voice</td></tr>
+<tr><td>You pray in Spanish</td><td>Look at: Mi Refugio, inside Peace Be Still</td><td>Why: scripture from the Reina-Valera 1909, with whispered audio in Spanish</td></tr>
+</tbody></table>
+<p>Read 25 December 2026: ${a(L.youversion, "YouVersion listing")}, ${a(L.youversionSite, "YouVersion site")}, ${a(L.lifeChurch, "Life.Church beliefs")}, ${a(L.dwell, "Dwell listing")}, ${a(L.abide, "Abide listing")}, ${a(L.abideSite, "Abide site")}, ${a(L.lectio, "Lectio 365 listing")}.</p>
+<p>No app here replaces your church. For a question about your own life, ask your pastor.</p>`],
+      ["When are YouVersion or Abide the better pick?", `<p><strong>YouVersion</strong> is the better pick when you want your church's translation, reading plans and no bill at all. <strong>Abide</strong> is the better pick when you want many different things to hear at night: it lists 365+ bedtime stories to choose from. Peace Be Still is narrower on purpose: the King James in English, whispered psalms, and a Bible chat.</p>`],
+      ["What does Hallow say about non-Catholics?", `<p>From Hallow's help page (${a(L.hallowFaq, "Frequently asked questions")}, read 25 December 2026): to “Is Hallow only for Catholics?” it answers “No.” It says Hallow “is built in close collaboration with leaders of the Catholic Church” to keep content faithful to Church teaching, that it “welcomes people from every faith background”, and that “many non-Catholics use the app as a resource for prayer, meditation, and finding peace.”</p>
+<p>Its ${a(L.hallow, "App Store listing")} (read 25 December 2026) says the same in other words: content is “based on content from the approved Catholic Bible” and reviewed by senior Church leaders, and “it is meant as a resource for people of all faiths &amp; religions.”</p>`],
       ["What is inside Hallow that is specifically Catholic?", `<p>Its listing names, among other things:</p>
 <ul>
 <li>The Rosary, “Meditate with Mary through the mysteries of the Catholic Rosary”, and the Divine Mercy Chaplet.</li>
@@ -294,25 +315,32 @@ ${PLAY_STEPS}`],
 </ul>
 <p>It also has Scripture readings, Christian meditation and music that many Christians would find familiar.</p>`],
       ["Does Hallow use a Protestant or a Catholic Bible?", `<p>Hallow's listing says its content is based on the approved Catholic Bible. Catholic Bibles include books Protestant Bibles leave out, such as Tobit, Judith, Wisdom, Sirach and 1 and 2 Maccabees. The King James Version of 1611 printed these between the testaments as the Apocrypha, and most KJV printings today leave them out.</p>`],
-      ["What do reviewers who are not Catholic say?", `<p>Among Hallow's 500 most recent US App Store reviews (24 Mar to 18 Nov 2026, read ${READ}), a handful mention not being Catholic, and they split. One five-star reviewer called it “Excellent for Catholics &amp; I still reccomend it to non Catholics” (13 Sep 2026). A three-star reviewer wrote that it is “very much an app for Catholics and not for Christians in general” (9 Apr 2026). Others mention exploring Catholicism through it. These are reviewers' views, not ours.</p>`],
+      ["What do reviewers who are not Catholic say?", `<p>Among Hallow's 500 most recent US App Store reviews (24 Mar to 18 Nov 2026, read 21 November 2026), a handful mention not being Catholic, and they split. One five-star reviewer called it “Excellent for Catholics &amp; I still reccomend it to non Catholics” (13 Sep 2026). A three-star reviewer wrote that it is “very much an app for Catholics and not for Christians in general” (9 Apr 2026). Others mention exploring Catholicism through it. These are reviewers' views, not ours.</p>`],
       ["Who is Hallow a good fit for?", `<table class="t"><thead><tr><th>If you are…</th><th>Hallow, from its own description</th></tr></thead><tbody>
 <tr><td>Catholic</td><td>Built for you: rosary, saints, Liturgy of the Hours, Catholic guests</td></tr>
 <tr><td>Exploring Catholicism</td><td>A way in, with seasonal challenges such as Pray25 for Advent</td></tr>
 <tr><td>A Christian comfortable with Catholic prayer</td><td>Scripture, meditation and music you can use, beside Catholic devotions</td></tr>
 <tr><td>A Protestant who wants only a Protestant Bible and teaching</td><td>Much of the library will not fit; the Scripture readings may</td></tr>
 </tbody></table>`],
-      ["What does Hallow cost?", `<p>$9.99 a month or $69.99 a year in the United States, per the subscription terms in its ${a(L.hallow, "App Store description")} (checked ${READ}). Its daily prayers, including the rosary, and a 9-day intro challenge are free. See <a href="/questions/hallow-app-cost/">Hallow app cost</a></p>`],
-      ["Is there a Bible app that is not tied to one church?", `<p>Peace Be Still, {{stores.short}}, is a King James Bible app that is not tied to one denomination: the whole KJV free to read, whispered psalms for sleep, and a Bible chat that answers from the plain words of Scripture and suggests your own pastor for your own situation. It is a different kind of app from Hallow, without a Catholic library.</p>`],
+      ["What does Hallow cost?", `<p>$9.99 a month or $69.99 a year in the United States, per the subscription terms in its ${a(L.hallow, "App Store description")} (read 25 December 2026). Its daily prayers, including the rosary, and a 9-day intro challenge are free. See <a href="/questions/hallow-app-cost/">Hallow app cost</a></p>`],
     ],
     faq: [
+      ["Is Hallow only for Catholics?", "No, according to Hallow itself: its help page (read 25 December 2026) answers that question with “No.” It says it welcomes people from every faith background, and its content is Catholic."],
       ["Can a Protestant use Hallow?", "Yes. Hallow says it welcomes people from every faith background. Expect Catholic devotions such as the rosary and the Liturgy of the Hours beside Scripture readings and Christian meditation."],
       ["Is Hallow a Catholic app?", "Yes. Its App Store listing calls it the “#1 Catholic App” and says its content is reviewed by senior leaders within the Church and based on the approved Catholic Bible."],
       ["Is Hallow a Christian app?", "Yes. Its listing describes it as a Christian prayer app; it is Catholic in its teaching and content."],
+      ["What is a free Hallow alternative for Protestants?", "YouVersion and Lectio 365 are both free. YouVersion gives you the Bible in many translations; Lectio 365 gives you a short prayer for morning, midday and night."],
       ["Is Peace Be Still connected to Hallow?", "No. Peace Be Still is not affiliated with Hallow."],
     ],
-    sources: [[`Hallow Help: Frequently asked questions (read ${READ})`, L.hallowFaq], [`Hallow: Prayer & Meditation, App Store listing (US), checked ${READ}`, L.hallow]],
-    notAffiliated: "Hallow",
-    related: ["/questions/hallow-app-review/", "/questions/hallow-app-cost/", "/questions/how-to-cancel-bible-app-subscription/"],
+    sources: [
+      ["Hallow Help: Frequently asked questions (read 25 December 2026)", L.hallowFaq], ["Hallow: Prayer & Meditation, App Store listing (US), read 25 December 2026", L.hallow],
+      ["YouVersion Bible: App Store listing (US), read 25 December 2026", L.youversion], ["YouVersion, The Bible App, read 25 December 2026", L.youversionSite], ["Life.Church: what we believe, read 25 December 2026", L.lifeChurch],
+      ["Abide: App Store listing (US), read 25 December 2026", L.abide], ["Abide: pricing on abide.com, read 25 December 2026", L.abideSite],
+      ["Dwell: App Store listing (US), read 25 December 2026", L.dwell], ["Dwell: dwellapp.io, read 25 December 2026", L.dwellSite],
+      ["Lectio 365: App Store listing (US), read 25 December 2026", L.lectio],
+    ],
+    notAffiliated: "Hallow, YouVersion, Life.Church, Abide, Guideposts, Dwell, Lectio 365, 24-7 Prayer",
+    related: ["/best-bible-app-for-sleep/", "/questions/hallow-app-review/", "/questions/hallow-app-cost/", "/questions/how-to-cancel-bible-app-subscription/"],
   },
   // ---- 6a. Daily Bible verse app (1,900 a month)
   {
