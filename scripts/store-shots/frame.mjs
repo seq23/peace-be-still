@@ -30,7 +30,7 @@ export function cutAtEdges(items, h, { tol = TOL, safeTop = SAFE, safeBottom = S
     if (visBottom - visTop <= t) continue; // not on screen
     if ((it.top < -t || (it.scrolls && it.top < safeTop)) && (it.clipTop ?? -Infinity) <= 1) out.push({ edge: 'top', text: it.text, top: Math.round(it.top), bottom: Math.round(it.bottom) });
     else if ((it.bottom > h + t || (it.scrolls && it.bottom > h - safeBottom)) && (it.clipBottom ?? Infinity) >= h - 1) out.push({ edge: 'bottom', text: it.text, top: Math.round(it.top), bottom: Math.round(it.bottom) });
-    else if (listEnd !== null && it.scrolls && it.top < listEnd - t && it.bottom > listEnd - safeBottom) out.push({ edge: 'tab bar', text: it.text, top: Math.round(it.top), bottom: Math.round(it.bottom) });
+    else if (listEnd !== null && it.scrolls && it.top < listEnd - t && it.bottom > listEnd + t) out.push({ edge: 'tab bar', text: it.text, top: Math.round(it.top), bottom: Math.round(it.bottom) });
   }
   return out;
 }
@@ -74,11 +74,16 @@ export function halfShown([a, b], top, bottom, tol = 0.5) {
   return b > top + tol && a < bottom - tol && (a < top - tol || b > bottom + tol);
 }
 
-/** The scroll position nearest the one the shot asked for (s0) at which no line is cut; null when there is none. */
+/** The scroll position nearest the one the shot asked for (s0) at which no line is cut; null when there is none.
+ *  opts.listEnd: the bottom edge is a chat list's end above the tab bar, not the frame's edge. 6 px clear of it when
+ *  some position allows that; else a whole line may end right at it (a paragraph's line gaps are under 6 px, so a long
+ *  answer had no frame at all, run 51829130508). */
 export function cleanScroll(lines, s0, max, view, topEdge, bottomEdge, opts = {}) {
   const start = Math.max(0, Math.min(Math.round(s0), Math.floor(max)));
-  for (let d = 0; d <= Math.max(start, max - start); d++) {
-    for (const s of d ? [start - d, start + d] : [start]) if (s >= 0 && s <= max && cleanAt(lines, s, view, topEdge, bottomEdge, opts)) return s;
+  for (const o of opts.listEnd ? [opts, { ...opts, safeBottom: 0 }] : [opts]) {
+    for (let d = 0; d <= Math.max(start, max - start); d++) {
+      for (const s of d ? [start - d, start + d] : [start]) if (s >= 0 && s <= max && cleanAt(lines, s, view, topEdge, bottomEdge, o)) return s;
+    }
   }
   return null;
 }

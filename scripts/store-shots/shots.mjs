@@ -666,7 +666,7 @@ for (const shot of RUN) {
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x, true); }
     const whole = window.__pbsWhole().map((e) => { const x = e.getBoundingClientRect(); return [x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop]; });
     // On a chat screen the list's end above the tab bar is an edge too: nothing is sliced there.
-    return { top: r.top, view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines, keep, whole };
+    return { top: r.top, view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines, keep, whole, listEnd: r.bottom < H - 1 && whole.length > 0 };
   }, [BUTTON_MAX, shot.must]);
   // A story whose small line promises call and response is framed with the card's title and its line to say back on
   // screen: a shorter screen (Play) otherwise ends above that line (run 51823241258).
@@ -677,7 +677,7 @@ for (const shot of RUN) {
   // text lines count. The nearest clean position within FRAME_MOVE px; past that the shot fails, never reframed blind.
   let framedAt = null;
   if (geo) {
-    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, keep: spanOf(geo.keep, card), whole: geo.whole.slice(0, 1) });
+    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, listEnd: geo.listEnd, keep: spanOf(geo.keep, card), whole: [] });
     if (framedAt !== null && Math.abs(framedAt - geo.scroll) > FRAME_MOVE) { errors.push(`clean edges only ${Math.round(framedAt - geo.scroll)} px from the asked position`); framedAt = null; }
     if (framedAt !== null && framedAt !== Math.round(geo.scroll)) { await page.evaluate((y) => { document.querySelector('[data-pbs-frame]').scrollTop = y; }, framedAt); await page.waitForTimeout(600); }
   }
