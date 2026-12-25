@@ -2224,8 +2224,9 @@ test('Made for you ships off: nothing offers it, and a person who has a session 
     await act(async () => tree.unmount());
   }
 
-  // A session made before: the server answers with it and says it is closed. It shows and plays, with no form.
-  shelf = { open: false, next: null, pending: null, ended: null, requestedToday: false, ready: [{ id: 'kept-night', day: '2026-12-20', seconds: 720, sha256: 'a'.repeat(64) }] };
+  // A session made before shows and plays with no form, even if the server says it is open and has room:
+  // this version ships with the feature off.
+  shelf = { open: true, next: Date.now() + 86_400_000, pending: null, ended: null, requestedToday: false, ready: [{ id: 'kept-night', day: '2026-12-20', seconds: 720, sha256: 'a'.repeat(64) }] };
   const kept = await asPaid(() => mount('madeForYou', person));
   await settle();
   assert.ok(strings(kept).includes(en['madeForYou.shelf']), strings(kept));
@@ -2491,6 +2492,8 @@ test('the rendered paid lane discloses benefits, actual store prices, renewal te
         : [/remembers/, /every night/, /past story/, /no signal/, /cancel any time/, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available\\.`), /24 hours/]) {
         assert.match(strings(tree), meaning);
       }
+      assert.ok(texts(tree).includes(i18n.t('paid.nights', { locale })), 'the nights line is the one without made for you');
+      assert.ok(!strings(tree).includes(i18n.t('paid.nightsMadeForYou', { locale })), 'own-words sessions are not sold');
       assert.doesNotMatch(strings(tree), es ? /servicios de IA gratis, que pueden usarlo para mejorar su IA/ : /free AI services first, and they may use it to improve their AI/, 'nothing you write is sent, so nothing says it is');
       await press(tree, /\$6\.29/);
       assert.equal(choices()[1].props['aria-checked'], true);
