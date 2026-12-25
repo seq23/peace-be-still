@@ -126,7 +126,7 @@ const APPLE = {
     ['01', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to the Psalms', 'Whispered, word for word from the King James Bible', 'my shepherd', night],
     ['02', 'chat', '/chat', 'light', 'Bring what keeps you up at night', 'Bible chat answers with Scripture, day or night. Every answer is marked AI.', ASK.en, { chat: ASK.en }],
     ['03', 'morning', '/today/declaration', 'light', 'A word for every morning', 'One verse, one line to say out loud, and a short prayer', 'Daily declaration', { hour: '7' }],
-    ['04', 'story', '/today/story', 'light', 'A new Bible story every day', 'Say it back, call and response, the way church does', 'Retold with AI help', { day: CARD_DAY.hush, sayCard: true }],
+    ['04', 'story', '/today/story', 'light', 'A new Bible story every day', 'Say it back, call and response, the way church does', 'Retold with AI help', { sayCard: true }],
     ['05', 'stories', '/nights', 'dark', 'Bible stories told in a Black church voice', 'Hush Harbor: read aloud, every verse King James', 'Hush Harbor', { tap: ['Hush Harbor · Black Bible Chat & Stories'], scroll: 'Hush Harbor · Black Bible Chat & Stories', gap: 16 }],
     ['06', 'bible', BIBLE_23, 'light', 'The whole King James Bible, free', 'Read every chapter. Hear most of them read aloud.', 'my shepherd'],
     ['07', 'psalms', '/nights', 'dark', 'A whispered Psalm for each night', 'Psalm Nights · Whispered Scripture for Sleep', 'Psalm 1', { tap: ['Psalm Nights'] }],
@@ -138,7 +138,7 @@ const APPLE = {
     ['01', 'night', NIGHT.psalm23es, 'dark', 'Duérmete con los Salmos', 'Susurrados, palabra por palabra de la Reina-Valera 1909', 'JEHOVÁ es mi pastor', night],
     ['02', 'chat', '/chat', 'light', 'Trae lo que no te deja dormir', 'El chat bíblico responde con la Escritura, de día o de noche. Cada respuesta va marcada como IA.', ASK.es, { chat: ASK.es }],
     ['03', 'morning', '/today/declaration', 'light', 'Una palabra para cada mañana', 'Un versículo, una frase para decir en voz alta y una oración corta', 'Declaración diaria', { hour: '7' }],
-    ['04', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA', { day: CARD_DAY.es, sayCard: true }],
+    ['04', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA', { sayCard: true }],
     ['05', 'stories', '/nights', 'dark', 'Historias de la Biblia, en español', 'Mi Refugio: leídas en voz alta', 'Mi Refugio', { tap: ['Mi Refugio'] }],
     ['06', 'bible', BIBLE_23, 'light', 'Toda la Reina-Valera 1909, gratis', 'Cada capítulo, palabra por palabra', 'JEHOVÁ es mi pastor'],
     ['07', 'psalms', '/nights', 'dark', 'Un Salmo susurrado para cada noche', 'Salmos para dormir: Escritura susurrada', 'Salmo 1', { tap: ['Salmos para dormir'] }],
@@ -219,7 +219,7 @@ const PLAY_CUSTOM = {
     ['08', 'today', '/today', 'light', 'Encuéntralo cualquier día, desde Hoy', 'Gratis y sin anuncios', 'has perdido a alguien', { hideOffer: true, scroll: 'Escrituras susurradas. Tu primera noche es gratis.', gap: 44 }],
   ]),
   'hush-harbor en-US': shots(S.hush, [
-    ['01', 'story', '/today/story', 'light', 'A new Bible story every day', 'Told in a Black church voice, with call and response', 'Retold with AI help', { day: CARD_DAY.hush, sayCard: true }],
+    ['01', 'story', '/today/story', 'light', 'A new Bible story every day', 'Told in a Black church voice, with call and response', 'Retold with AI help', { sayCard: true }],
     ['02', 'stories', '/nights', 'dark', 'Bible stories told in a Black church voice', 'Hush Harbor: read aloud, every verse King James', 'Hush Harbor', { tap: ['Hush Harbor · Black Bible Chat & Stories'], scroll: 'Hush Harbor · Black Bible Chat & Stories', gap: 16 }],
     ['03', 'chat', '/chat', 'light', 'Bring what keeps you up at night', 'Bible chat in a Black church voice. Every answer is marked AI.', ASK.en, { chat: ASK.en }],
     ['04', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to the Psalms', 'Whispered, word for word from the King James Bible', 'my shepherd', night],
@@ -233,7 +233,7 @@ const PLAY_CUSTOM = {
     ['02', 'bible', BIBLE_23, 'light', 'Toda la Reina-Valera 1909, gratis', 'Cada capítulo, palabra por palabra', 'JEHOVÁ es mi pastor'],
     ['03', 'chat', '/chat', 'light', 'Trae lo que no te deja dormir', 'El chat bíblico responde con la Escritura. Cada respuesta va marcada como IA.', ASK.es, { chat: ASK.es }],
     ['04', 'stories', '/nights', 'dark', 'Historias de la Biblia, en español', 'Mi Refugio: leídas en voz alta', 'Mi Refugio', { tap: ['Mi Refugio'] }],
-    ['05', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA', { day: CARD_DAY.es, sayCard: true }],
+    ['05', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA', { sayCard: true }],
     ['06', 'morning', '/today/declaration', 'light', 'Una palabra para cada mañana', 'Un versículo, una frase para decir en voz alta y una oración corta', 'Declaración diaria', { hour: '7' }],
     ['07', 'grief', '/grief', 'light', 'Para los días después de una pérdida', 'Versículos y unas palabras tranquilas para decir. Gratis.', 'Para cuando has perdido a alguien'],
     ['08', 'free', '/today', 'light', 'Sin anuncios. Sin prueba. Lo gratis sigue gratis.', 'La Biblia, la historia de hoy y un chat cada día', 'Abrir declaración'],
@@ -672,7 +672,7 @@ for (const shot of RUN) {
   // text lines count. The nearest clean position within FRAME_MOVE px; past that the shot fails, never reframed blind.
   let framedAt = null;
   if (geo) {
-    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, keep: spanOf(geo.keep, card), whole: geo.whole });
+    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, keep: spanOf(geo.keep, card) });
     if (framedAt !== null && Math.abs(framedAt - geo.scroll) > FRAME_MOVE) { errors.push(`clean edges only ${Math.round(framedAt - geo.scroll)} px from the asked position`); framedAt = null; }
     if (framedAt !== null && framedAt !== Math.round(geo.scroll)) { await page.evaluate((y) => { document.querySelector('[data-pbs-frame]').scrollTop = y; }, framedAt); await page.waitForTimeout(600); }
   }
