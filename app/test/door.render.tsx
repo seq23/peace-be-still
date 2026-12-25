@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { create, act, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
-import * as fontkit from 'fontkit';
+import { create as openFont } from 'fontkit';
+import { readFileSync } from 'node:fs';
 import { fonts } from '../src/theme/tokens';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -22,8 +23,8 @@ const { styles } = require('../src/ui');
 const PHONE = 320;
 const file = (name: string, weight: string) => join(process.cwd(), 'node_modules/@expo-google-fonts', name, weight);
 const FACES: Record<string, any> = {
-  [fonts.serif]: fontkit.openSync(file('libre-caslon-text', '400Regular/LibreCaslonText_400Regular.ttf')),
-  [fonts.body]: fontkit.openSync(file('figtree', '400Regular/Figtree_400Regular.ttf')),
+  [fonts.serif]: openFont(readFileSync(file('libre-caslon-text', '400Regular/LibreCaslonText_400Regular.ttf'))),
+  [fonts.body]: openFont(readFileSync(file('figtree', '400Regular/Figtree_400Regular.ttf'))),
 };
 
 const flat = (style: unknown): any => (Array.isArray(style) ? Object.assign({}, ...style.map(flat)) : style || {});
