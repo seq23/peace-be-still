@@ -87,12 +87,33 @@ test('a message box cut by the tab bar is half shown; whole, or out of sight, is
 });
 
 test('the frame moves until the message box is whole or gone', () => {
-  const whole = [730, 790]; // scroll content coordinates
+  const whole = [[730, 790]]; // scroll content coordinates
   assert.equal(cleanAt([], 0, 760, false, false), true);
   assert.equal(cleanAt([], 0, 760, false, false, { whole }), false);
   assert.equal(cleanAt([], 30, 760, false, false, { whole }), true);
   assert.equal(cleanScroll([], 0, 30, 760, false, false, { whole }), 30);
   assert.match(readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8'), /whole: geo\.whole[\s\S]*the message box is cut in half/);
+});
+
+test('every box that must be whole counts: a bubble sliced at the top (run 51825759034, Hush Harbor) moves the frame', () => {
+  const whole = [[900, 960], [-4, 80]]; // the message box out of sight, the bubble's top 4 px above the frame
+  assert.equal(cleanAt([], 0, 760, true, true, { whole }), false);
+  const s = cleanScroll([], 0, 200, 760, true, true, { whole });
+  assert.equal(whole.some((w) => halfShown(w, s, s + 760)), false);
+  const shots = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
+  assert.match(shots, /alignSelf === 'flex-end'/);
+  assert.match(shots, /a message bubble is cut in half/);
+});
+
+test('on a chat screen a line sliced above the tab bar is cut (the Korean report link, run 51825759034)', () => {
+  // The list ends at 760 above the tab bar, inside an 844 frame: the link is half under the bar.
+  const link = { top: 752, bottom: 768, clipTop: 0, clipBottom: 760, scrolls: true, text: 'report' };
+  assert.deepEqual(cutAtEdges([link], 844), []);
+  assert.deepEqual(cutAtEdges([link], 844, { listEnd: 760 }), [{ edge: 'tab bar', text: 'report', top: 752, bottom: 768 }]);
+  assert.deepEqual(cutAtEdges([{ ...link, top: 730, bottom: 746 }, { ...link, top: 790, bottom: 806 }, { ...link, scrolls: false, clipBottom: Infinity }], 844, { listEnd: 760 }), []);
+  const shots = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
+  assert.match(shots, /bottomEdge: r\.bottom >= H - 1 \|\| whole\.length > 0/);
+  assert.match(shots, /listEnd: chat\?\.bottom/);
 });
 
 test('a story is framed with its line to say back on screen, the line the shot asked for kept', () => {
