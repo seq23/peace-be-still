@@ -31,6 +31,8 @@ jobs:
         working-directory: app
         run: |
           npm ci --no-audit --no-fund
+          (cd .. && npm ci --omit=dev --no-audit --no-fund)
+          node ../scripts/leave-out-locked.mjs
           npm run typecheck
           npm test > ../test.log 2>&1 || { grep -E "not ok|✖|Error" ../test.log | head -40; exit 1; }
           grep -E "both doors|tap anywhere|a back link|^(# |ℹ )(tests|pass|fail)" ../test.log | tail -40
