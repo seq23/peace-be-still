@@ -13,7 +13,7 @@ const rows = [
   ['unwanted notices are cancelled', N, '!keep.has(id)) await api.cancel(id)', '!keep.has(id)) keep.has(id)', unit],
   ['syncs run one at a time', N, 'const run = line.then(async () => {', 'const run = Promise.resolve().then(async () => {', unit],
   ['a failed sync does not block the next', N, 'line = run.catch(() => undefined);', 'line = run;', unit],
-  ['an unreadable book leaves the schedule', 'src/wish/LetterSync.tsx', '!saved.ready || !saved.book) return;\n    void syncLetterNotices(api, saved.book.letters', '!saved.ready) return;\n    void syncLetterNotices(api, saved.book?.letters ?? []', render('cannot read leaves the notices')],
+  ['an unreadable book leaves the schedule', 'src/wish/LetterSync.tsx', '!saved.ready || !saved.book) return;\n    void syncLetterNotices(api, saved.book.letters', '!(saved.ready || saved.failed)) return;\n    void syncLetterNotices(api, saved.book?.letters ?? []', render('cannot read leaves the notices')],
   ['deleting a letter cancels its notice', 'src/wish/LetterSync.tsx', '[ready, saved, t, returns]', '[ready, returns]', render('deleting the letter cancels it')],
   ['the app runs the sync', 'app/_layout.tsx', '<LetterSync />', '', render('the app itself brings the notices')],
   ['permission asked and refusal kept off', Q, "if (now !== 'granted') setProblem('denied');\n        else await save(true);", 'await save(true);', render('refused permission leaves it off')],
