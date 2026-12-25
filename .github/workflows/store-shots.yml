@@ -24,6 +24,14 @@ concurrency:
   group: store-shots-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
+  mutate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: git checkout 747bfcf147fcde65237a1954807daa3e5cc7e585 -- scripts/store-shots scripts/test && node scripts/tmp-mutate.mjs
   shots:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
