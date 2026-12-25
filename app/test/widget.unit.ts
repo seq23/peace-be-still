@@ -4,7 +4,9 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import Module from 'node:module';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { initial, migrateSettings, type Settings } from '../src/model';
 import { widgetContent } from '../src/widget/content';
 
@@ -143,12 +145,45 @@ test('the gallery preview never reads storage, and Android keeps the widget off 
   const call = 'StaticConfiguration(kind: name, provider: WidgetsTimelineProvider(name: name))';
   assert.ok(made('ios/withWidgetSourceFiles.js').includes(call));
   assert.ok(made('android/withAndroidWidgetFiles.js').includes('android:widgetCategory="home_screen" />'));
+  assert.ok(made('android/withAndroidWidgetFiles.js').includes('android:initialLayout="@layout/expo_widgets_initial_layout"'));
   const swift = previewSafe(`struct PBSWish: Widget {\n  var body: some WidgetConfiguration {\n    ${call} { entry in }\n  }\n}`);
   assert.match(swift, /PBSPreviewSafeProvider\(base: WidgetsTimelineProvider\(name: name\)\)/);
   assert.match(swift, /if context\.isPreview \{ completion\(base\.placeholder\(in: context\)\) \}/);
   assert.equal(homeScreenOnly('<appwidget-provider android:widgetCategory="home_screen" />'), '<appwidget-provider android:widgetCategory="home_screen|not_keyguard" />');
   assert.throws(() => previewSafe('struct Other {}'), /preview guard/);
   assert.throws(() => homeScreenOnly('<appwidget-provider />'), /lock-screen guard/);
+});
+
+test('Android has a picture of the widget before it is added: the quiet line in each app language, never a wish', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { androidWidget } = require('../plugins/wish-widget.js') as { androidWidget(res: string): void };
+  const res = mkdtempSync(join(tmpdir(), 'pbs-widget-res-'));
+  mkdirSync(join(res, 'xml'));
+  // The two lines of expo-widgets 58's widget file that the plugin edits.
+  const provider = join(res, 'xml', 'pbswish_info.xml');
+  const made = '<appwidget-provider\n  android:initialLayout="@layout/expo_widgets_initial_layout"\n  android:widgetCategory="home_screen" />\n';
+  writeFileSync(provider, made);
+  androidWidget(res);
+  const xml = readFileSync(provider, 'utf8');
+  assert.match(xml, /android:previewLayout="@layout\/pbs_widget_preview"/);
+  assert.match(xml, /android:previewImage="@drawable\/pbs_widget_preview"/);
+  assert.match(xml, /home_screen\|not_keyguard/);
+  const read = (file: string) => readFileSync(join(res, file), 'utf8');
+  // The preview's only text is the quiet line: nothing in it is filled from storage.
+  assert.deepEqual([...read('layout/pbs_widget_preview.xml').matchAll(/android:text="([^"]*)"/g)].map(m => m[1]), ['@string/pbs_widget_quiet']);
+  for (const [suffix, language] of [['', 'en'], ['-es', 'es'], ['-ko', 'ko'], ['-b+zh+Hans', 'zh-Hans'], ['-b+zh+Hant', 'zh-Hant']]) {
+    const strings = JSON.parse(readFileSync(new URL(`../src/i18n/${language}.json`, import.meta.url), 'utf8')) as Record<string, string>;
+    assert.ok(read(`values${suffix}/pbs_widget_preview.xml`).includes(`<string name="pbs_widget_quiet">${strings['widget.quiet']}</string>`), language);
+    assert.equal(readFileSync(join(res, `drawable${suffix}-xxhdpi/pbs_widget_preview.png`)).subarray(1, 4).toString(), 'PNG', language);
+  }
+  // Every app language has a preview: a new one added to the app must be added here too.
+  const locales = /locales: \{([^}]*)\}/.exec(readFileSync(new URL('../app.config.ts', import.meta.url), 'utf8'))![1];
+  for (const [, , language] of locales.matchAll(/(['"]?)([\w-]+)\1: '\.\/locales\//g)) assert.ok(read(`values${language.startsWith('zh') ? `-b+${language.replace('-', '+')}` : `-${language}`}/pbs_widget_preview.xml`), language);
+  // A file expo-widgets writes differently, or that already has its own preview, stops the build.
+  writeFileSync(provider, '<appwidget-provider android:widgetCategory="home_screen" />');
+  assert.throws(() => androidWidget(res), /preview cannot be added/);
+  writeFileSync(provider, made.replace('/>', 'android:previewImage="@drawable/other" />'));
+  assert.throws(() => androidWidget(res), /preview cannot be added/);
 });
 
 test('the build holds the widget, its App Group and both guards, and the app keeps it in step', () => {
