@@ -7,10 +7,24 @@
 // (sourceOf): the only ct values the Worker's /api/go/ redirect passes on to a store listing.
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { claimHtml, claimKind, signupHtml, storeCtaHtml, storeHeroHtml, langOf, sourceOf, storeConfig } from "../content/parts.mjs";
+import { claimHtml, claimKind, signupHtml, storeCtaHtml, storeHeroHtml, langOf, sourceOf, storeConfig, topSource } from "../content/parts.mjs";
 
 export const storefrontOf = (html) => String(html).match(/<meta name="pbs:storefront" content="([a-z-]+)"/)?.[1] || "";
 export const doorOf = (html) => String(html).match(/<meta name="pbs:door" content="(\w+)"/)?.[1] || "neutral";
+
+// The page's direct answer: the lead of a built page, or the search engine's direct answer and its date line.
+const ANSWER = /<p class="lead"(?: id="what")?>[\s\S]*?<\/p>|<p class="direct-answer">[\s\S]*?<\/p>(?:\s*<p class="page-dates">[\s\S]*?<\/p>)?/;
+const HERO = "<!-- hero-cta:start --><!-- hero-cta:end -->";
+
+/** A page with an end ask also asks right after its answer (her ask 25 Dec 2026), unless it already has a top
+ *  ask of its own (a hero note, or the sign-up pages' top block). A page with no direct answer is left as is. */
+export function withTopAsk(html, rel = "") {
+  if (html.includes("<!-- hero-cta:start -->") || html.includes("<!-- signup:start top -->")) return html;
+  // A page with no direct answer (a hand-made or half-made one) is left as it is, so a daily publish never stops
+  // on it; site/test/ask.test.mjs fails on any real page that has no top ask.
+  if (!ANSWER.test(html)) return html;
+  return html.replace(ANSWER, (answer) => `${answer}\n  ${HERO}`);
+}
 
 const pub = process.env.PBS_SITE_OUT || new URL("../public/", import.meta.url).pathname; // PBS_SITE_OUT: site/test/built-pages.test.mjs builds into a copy
 const CAMPAIGNS = new URL("../config/campaigns.json", import.meta.url).pathname;
@@ -26,9 +40,10 @@ export function applyCta() {
       // The search engine's pages carry no markers and it re-renders them: give each one the block here.
       // The store badges follow the page's own lang attribute.
       const rel = p.slice(pub.length);
-      const s = was.includes('class="search-loop-page"') && !was.includes("<!-- cta:start -->")
+      const marked = was.includes('class="search-loop-page"') && !was.includes("<!-- cta:start -->")
         ? was.replace("</article></main>", "</article></main>\n<!-- cta:start --><!-- cta:end -->") : was;
-      if (!s.includes("<!-- cta:start -->")) continue;
+      if (!marked.includes("<!-- cta:start -->")) continue;
+      const s = withTopAsk(marked, rel);
       // The privacy lead (home hero, the Bible chat pages, the Mindset hub) comes from the same strings as
       // the app; Mindset pages and the two-door home pages carry it with no faith words.
       // A country page (site/content/countries.mjs) names its storefront, so its badges open that country's store.
@@ -38,6 +53,7 @@ export function applyCta() {
         .replace(/<!-- signup:start (\w+) -->[\s\S]*?<!-- signup:end -->/g, (_, kind) => signupHtml(kind, langOf(s), storeConfig(), sourceOf(rel), rel, door));
       if (out !== was) writeFileSync(p, out);
       campaigns.add(sourceOf(rel));
+      if (out.includes("<!-- hero-cta:start -->")) campaigns.add(topSource(sourceOf(rel)));
       n++;
     }
   })(pub);

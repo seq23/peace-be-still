@@ -255,7 +255,7 @@ test("with the App Store live, the home hero shows its badge, the title and FAQ 
   assert.match(en, /Is Peace Be Still out yet\?[\s\S]{0,200}Yes/);
   for (const [lang, badge] of [["en", "app-store-en"], ["es", "app-store-es"], ["ko", "app-store-ko"], ["zh-Hans", "app-store-zh-hans"]]) {
     const hero = storeHeroHtml(lang, store, "home", "index.html");
-    assert.ok(hero.includes(`href="/api/go/app-store?ct=home"><img src="/brand/stores/${badge}.svg"`), `${lang}: hero badge`);
+    assert.ok(hero.includes(`href="/api/go/app-store?ct=top-home"><img src="/brand/stores/${badge}.svg"`), `${lang}: hero badge`);
     assert.equal(follow("/api/go/app-store?ct=home", store), `${IOS}?ct=home&mt=8`, `${lang}: hero badge target`);
     assert.doesNotMatch(hero, /play\.google\.com/);
     assert.match(storeCtaHtml(lang, store), new RegExp(`/brand/stores/${badge}\\.svg`));
@@ -283,7 +283,8 @@ test("every live badge on every built page goes through /api/go/ to that page's 
     for (const href of hrefs(s)) {
       const kind = href.startsWith("/api/go/app-store") ? "ios" : href.startsWith("/api/go/google-play") ? "play" : null;
       assert.ok(kind, `${rel}: a badge that skips /api/go/ (${href})`);
-      const want = listingHref(kind, store, sourceOf(rel), rel, doorOf(s), storefrontOf(s));
+      const source = href.includes("ct=top-") ? `top-${sourceOf(rel)}` : sourceOf(rel);
+      const want = listingHref(kind, store, source, rel, doorOf(s), storefrontOf(s));
       assert.ok(want, `${rel}: a ${kind} badge while store.json has no ${kind} URL`);
       assert.equal(follow(href, store), want, `${rel}: /api/go/ does not land on the page's own listing`);
       if (want.includes("ppid=")) custom++;

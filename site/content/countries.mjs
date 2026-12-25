@@ -143,9 +143,9 @@ ${headerHtml(s.lang, null, "neutral", [twin.path, twin.tag, twin.T.words({ F, ap
   <div class="wrap hero solo">
     <div class="hero-text">
       <h1>${w.h1}</h1>
-      <!-- hero-cta:start --><!-- hero-cta:end -->
       <!-- claim:start --><!-- claim:end -->
       <p class="lead" id="what">${w.lead}</p>
+      <!-- hero-cta:start --><!-- hero-cta:end -->
     </div>
   </div>
   <section class="wrap" aria-labelledby="doors-h">
