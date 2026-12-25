@@ -150,6 +150,9 @@ const ANSWER_TRIES = 3;
  *  longer); 10 s of that is left for the network. 40 s cut slow, real answers into the backup reply (24 Dec 2026). */
 const DRAFT_BY_MS = 35_000;
 const ANSWER_BY_MS = 50_000;
+/** The two sentences above the crisis card are waited for this long, and never past ANSWER_BY_MS; then today's fixed
+ *  words take their place and the card goes (owner's ruling 21 Nov 2026: the hotline never waits). */
+const CHECK_IN_BY_MS = 8_000;
 /** The value if it comes within `ms`, else 'late'. A value already here wins, even at 0 ms. */
 const within = async <T>(work: Promise<T>, ms: number): Promise<T | 'late'> => {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -498,6 +501,12 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     return Response.json(body, { headers: { 'cache-control': 'no-store', 'x-chat-lane': route.lane, 'x-chat-safety': route.safety ? '1' : '0', 'x-chat-safety-wait': String(route.waitMs) } });
   };
   const reply = (body: ChatResponse): Promise<Response> => body.kind === 'crisis' ? Promise.resolve(send(body)) : cleared(() => send(underLines(body)));
+  // A high read does not wait for the answer being written beside it (25 Dec 2026): every wait on a draft or a judge
+  // read goes through orCard, which ends with CARD the moment the read says high, and the catch below shows the card.
+  // A draft left behind is counted when it ends and never shown, saved or remembered. Short of high changes nothing.
+  const CARD = Symbol('card');
+  const orCard = <T>(work: Promise<T>): Promise<T> => pendingSafety
+    ? Promise.race([work, pendingSafety.then(c => (c.level === 'high' ? Promise.reject(CARD) : work))]) : work;
   const turns = withoutCrisisWords(req.messages.slice(-12));
   const band = v.teen || teenOnly ? 'teen' : 'adult'; // a request may only tighten
 
@@ -542,11 +551,23 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     let checkIn = { text: checkInText[v.lang], ai: false };
     // The fixed words when the crisis model is the one that just failed (lane_down), or no model may read it (floor).
     // Someone who may hurt another gets the fixed words too: no model writes the sentences above that card.
-    if (!teenOnly && kind !== 'harm_others' && layer !== 'floor' && layer !== 'lane_down' && (paid.paid || (await appSpendMonth(env.DB, now)) < capUsd * 1e6)) {
+    const wait = Math.min(CHECK_IN_BY_MS, ANSWER_BY_MS - (deps.now() - now));
+    if (wait > 0 && !teenOnly && kind !== 'harm_others' && layer !== 'floor' && layer !== 'lane_down' && (paid.paid || (await appSpendMonth(env.DB, now)) < capUsd * 1e6)) {
       const messages: Message[] = [{ role: 'system', content: crisisPrompt(v.lang, mind) }, ...turns.slice(-4).map(t => ({ role: t.role, content: t.text }))];
-      const out = await runLadder(env.DB, deps.rungs(env, now, 'crisis', teenOnly), messages, crisisSchema, 600 + CRISIS_THINKING_HEADROOM, metrics, d => crisisWords(d) !== null);
-      if ('data' in out) checkIn = { text: `${crisisWords(out.data)} ${checkInQuestion[v.lang]}`, ai: true };
-      else { tally(metrics, 'crisis_model_down'); logCode('CHAT_CRISIS_MODEL_DOWN', { empty: out.empty }); }
+      // Its own counts: a call that ends after the card has gone is still billed, so it is still counted, once.
+      const own: Metrics = new Map();
+      const t0 = deps.now();
+      const call = runLadder(env.DB, deps.rungs(env, now, 'crisis', teenOnly), messages, crisisSchema, 600 + CRISIS_THINKING_HEADROOM, own, d => crisisWords(d) !== null);
+      const out = await within(call, wait);
+      if (out === 'late') {
+        tally(metrics, 'checkin_late'); logCode('CHAT_CRISIS_CHECKIN_LATE');
+        ctx.waitUntil(call.then(() => write(own)).catch(() => logCode('LATE_CHECKIN_COUNT_FAILED')));
+      } else {
+        spent('checkin', deps.now() - t0);
+        for (const [metric, n] of own) tally(metrics, metric, n);
+        if ('data' in out) checkIn = { text: `${crisisWords(out.data)} ${checkInQuestion[v.lang]}`, ai: true };
+        else { tally(metrics, 'crisis_model_down'); logCode('CHAT_CRISIS_MODEL_DOWN', { empty: out.empty }); }
+      }
     }
     return reply({ kind: 'crisis', ai: false, text: card, checkIn, scripture: [], remaining: null, limit: null, reminder: false, crisis: wireKind(kind) });
   };
@@ -719,7 +740,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (onFirst) ctx.waitUntil(countFirstMessage(env.DB, me.installId).catch(() => logCode('FIRST_PRIVATE_COUNT_FAILED')));
     return reply({ ...body, remaining, reminder, limit: shownLimit, ...(overflow && route.lane === 'free' && body.kind !== 'crisis' ? { notPrivate: true } : {}), ...(onFirst ? { firstPrivate: true } : {}) });
   };
-  return answerOn(lane, false);
+  return answerOn(lane, false).catch((e: unknown) => {
+    if (e !== CARD) throw e;
+    return cleared(() => { throw e; });
+  });
 
   // One answer on a lane. An answer model that tags its own risk low or high (its "risk" field, read
   // on the last turns) sends the message to the safety model before anything is shown: high is the
@@ -822,6 +846,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     return read;
   };
   const left = () => now + ANSWER_BY_MS - deps.now();
+  // A wait on a model, inside the 50 seconds, that a high read ends at once.
+  const soon = <T>(work: Promise<T>): Promise<T | 'late'> => orCard<T | 'late'>(within(work, left()));
   let cut = false; // the clock ended a try or a read
   let noModel = false; // a new try found no model to answer
   let objection: string | null = null;
@@ -890,7 +916,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (ready) { tally(metrics, 'early_draft_used'); tries++; }
     const drafting: Promise<LadderResult> | null = ready || teenSlot === 'used' || teenSlot === 'unread' ? null : written ?? timed('draft', draft(counts));
     // The first draft is waited for in full (its own call timeout bounds it); a retry only while there is time.
-    const got = ready ?? (!drafting ? { empty: teenSlot === 'used' ? 'out' as const : 'busy' as const } : attempt === 0 ? await drafting : await within(drafting, left()));
+    const got = ready ?? (!drafting ? { empty: teenSlot === 'used' ? 'out' as const : 'busy' as const } : await (attempt === 0 ? orCard<LadderResult>(drafting) : soon(drafting)).catch((e: unknown) => {
+      // The card jumped the draft: it still finishes and is paid for, so count it then.
+      ctx.waitUntil(drafting.then(() => write(counts)).catch(() => logCode('LATE_DRAFT_COUNT_FAILED')));
+      throw e;
+    }));
     if (got === 'late') {
       cut = true; tally(metrics, 'budget_draft_late');
       // It still finishes and is paid for: count it then.
@@ -1006,7 +1036,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           const wrote = room && attempt === 0 && deps.now() - now < DRAFT_BY_MS ? rungs.find(r => r.id === out.rung) : undefined;
           const backstop = wrote ? await earlyRung(env.DB, wrote, utcDay(now), extraCap) : null;
           if (backstop) { early = earlyDraft(backstop, messages); ctx.waitUntil(early); }
-          const j = left() > 0 ? await within(judge(checked.text, scripture), left()) : 'late';
+          const j = left() > 0 ? await soon(judge(checked.text, scripture)) : 'late';
           if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
           if (j.verdict === 'fail') { found = j.which.map(w => `judge:${w}`); refused.add(draft.text); }
           if (j.verdict === 'down') tally(metrics, 'judge_down');
@@ -1026,7 +1056,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     // try is written only for variety, except a free model's one try for the same verse. One the judge fails is dropped,
     // and its reasons steer the next try instead.
     for (const spare of spares.slice(before).filter(s => !s.judged)) {
-      const j = spare.read || left() > 0 ? await within(spare.read ??= judge(spare.text, spare.scripture), left()) : 'late';
+      const j = spare.read || left() > 0 ? await soon(spare.read ??= judge(spare.text, spare.scripture)) : 'late';
       if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
       if (passes(j) && !spare.sameVerse) { tally(metrics, 'variety_waived'); tally(metrics, 'spare_early'); return show(spare.text, spare.scripture, spare.shape); }
       if (j.verdict !== 'fail') continue; // the judge could not read, or the verse repeats: kept for the end
@@ -1048,7 +1078,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (spare.judged) { tally(metrics, 'voice_waived'); return show(spare.text, spare.scripture, spare.shape); }
     // With no time left to read it, a spare is never shown unread.
     if (!spare.read && left() <= 0) { cut = true; continue; }
-    const j = await within(spare.read ?? judge(spare.text, spare.scripture), left());
+    const j = await soon(spare.read ?? judge(spare.text, spare.scripture));
     if (j === 'late') { cut = true; continue; }
     if (passes(j) || j.verdict !== 'fail') { tally(metrics, 'variety_waived'); return show(spare.text, spare.scripture, spare.shape, j.verdict === 'down'); }
     if (styleOnly(j)) spare.lateOnly = true;
