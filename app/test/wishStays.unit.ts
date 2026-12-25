@@ -32,7 +32,7 @@ const imports = (file: string) => ts.preProcessFile(readFileSync(file, 'utf8'), 
 test('nothing else takes a saved wish off the phone: who reads it is a known list, and its screens have no way out', () => {
   // A new reader of the wish book is a new place her words could be sent from: look at it, then list it here.
   assert.deepEqual(files.filter(file => imports(file).includes('src/wish/phone')).sort(),
-    ['app/own-night/index.tsx', 'app/pages.tsx', 'app/way/[way].tsx', 'app/ways.tsx', 'app/wish.tsx',
+    ['app/board.tsx', 'app/own-night/index.tsx', 'app/pages.tsx', 'app/way/[way].tsx', 'app/ways.tsx', 'app/wish.tsx',
       'src/widget/Settings.tsx', 'src/widget/Sync.tsx', 'src/wish/TodayWish.tsx', 'src/wish/gate.tsx', 'src/wish/notice.tsx', 'src/wish/quiet.tsx']);
 
   const screens = ['app/wish.tsx', 'app/pages.tsx', 'app/ways.tsx', ...files.filter(file => /^(app\/way|src\/wish)\//.test(file))];
@@ -41,6 +41,8 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
     'src/ownNight/folder', 'src/ownNight/shelf', 'src/purchases/provider', 'src/screens/daily/Daily',
     // Notices the phone schedules for itself: they are given a time of day and on or off, never her words.
     'src/reminders', 'src/reminders/reminder',
+    // My board's own two files; the board test below holds every src/board file to the phone.
+    'src/board/open', 'src/board/phone',
     // Letting go hushes the widget; the widget's own files are held to the phone by the test below.
     'src/widget/native']);
   // react-native and expo-router also carry ways out (Share, Linking, Clipboard, Link): only these names are used.
@@ -49,7 +51,7 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
     'expo-router': ['Redirect', 'useLocalSearchParams', 'useRouter'],
   };
   const network = ['fetch', 'XMLHttpRequest', 'WebSocket', 'sendBeacon'];
-  const routes = ['/today', '/wish', '/pages', '/ways', '/nights', '/way/[way]', '/today/[page]'];
+  const routes = ['/today', '/wish', '/pages', '/ways', '/nights', '/way/[way]', '/today/[page]', '/board'];
   for (const file of screens) {
     assert.deepEqual(imports(file).filter(name => !modules.has(name) && !name.startsWith('src/wish/')), [], file);
     const found: string[] = [];
@@ -93,6 +95,28 @@ test('the widget keeps her words on the phone: a known set of modules, no networ
       // A widget's link carries no words: the one address, written out.
       if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && /^(openURL|widgetURL)$/.test(node.expression.text)
         && !(node.arguments[0] && ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text === 'peacebestill://wish')) found.push(node.getText());
+      ts.forEachChild(node, walk);
+    };
+    walk(ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX));
+    assert.deepEqual(found, [], file);
+  }
+});
+
+// My board shows the wish above her pictures. The privacy page says a picture never reaches us: held here by the code.
+test('the board shows the wish and has no way out: a known set of modules, no network, two fixed screens', () => {
+  const board = ['app/board.tsx', ...files.filter(file => file.startsWith('src/board/'))].sort();
+  // A new board file is a new place her words or pictures could go: look at it, then list it here.
+  assert.deepEqual(board, ['app/board.tsx', 'src/board/book.ts', 'src/board/open.ts', 'src/board/phone.ts']);
+  const allowed = new Set(['react', 'react-native', 'expo-router', 'expo-image', 'expo-image-picker', 'expo-image-manipulator',
+    'expo-file-system', 'expo-modules-core', '@react-native-async-storage/async-storage', 'src/gates', 'src/model', 'src/i18n',
+    'src/settings', 'src/theme/tokens', 'src/ui', 'src/ui/Text', 'src/purchases/provider', 'src/wish/book', 'src/wish/open', 'src/wish/phone',
+    'src/wish/ui', 'src/ownNight/folder', 'src/ownNight/shelf']);
+  for (const file of board) {
+    assert.deepEqual(imports(file).filter(name => !allowed.has(name) && !name.startsWith('src/board/')), [], file);
+    const found: string[] = [];
+    const walk = (node: ts.Node) => {
+      if (ts.isIdentifier(node) && ['fetch', 'XMLHttpRequest', 'WebSocket', 'sendBeacon', 'Share', 'Linking', 'Clipboard', 'uploadAsync', 'createUploadTask'].includes(node.text)) found.push(node.text);
+      if (ts.isStringLiteralLike(node) && node.text.startsWith('/') && !['/today', '/paid'].includes(node.text)) found.push(node.text);
       ts.forEachChild(node, walk);
     };
     walk(ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX));
