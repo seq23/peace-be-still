@@ -695,7 +695,7 @@ for (const shot of RUN) {
   const chat = await page.evaluate(() => { const els = window.__pbsWhole(); if (!els.length) return null; let top = 0, bottom = innerHeight;
     for (let p = els[0].parentElement; p; p = p.parentElement) { if (!/auto|scroll/.test(getComputedStyle(p).overflowY)) continue; const r = p.getBoundingClientRect(); top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
     return { top, bottom, boxes: els.map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom]; }) }; });
-  const cut = cutAtEdges(lineBoxes, VH, { ...edges, listEnd: chat?.bottom ?? null });
+  const cut = cutAtEdges(lineBoxes, VH, { ...edges, listEnd: null });
   // What the small line promises is looked for on the screen as framed, the one the picture shows.
   if (shot.route === '/today/story') { const problem = artProblem(await page.evaluate(paintingOnPage)); if (problem) errors.push(problem); }
   if (cardWords) { const problem = cardProblem(await page.evaluate(cardOnPage, cardWords)); if (problem) errors.push(problem); }
