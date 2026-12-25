@@ -573,17 +573,17 @@
       "native_only": "paid chat past the day's 50 paid-service messages"
     },
     {
-      "text": "A chat that picks up where you left off, because it remembers what you share.",
+      "text": "A chat that remembers what you share, so you don't have to start over.",
       "on": "paywall:plans",
       "built": "chat-memory:memory"
     },
     {
-      "text": "A sleep session every night, plus sessions made from your own words.",
+      "text": "A whispered sleep session every night instead of one a week, plus sessions made from your own words.",
       "on": "paywall:plans",
       "built": "paid-night:open"
     },
     {
-      "text": "A sleep session every night, plus sessions made from your own words.",
+      "text": "A whispered sleep session every night instead of one a week, plus sessions made from your own words.",
       "on": "paywall:plans",
       "built": "made-for-you:form"
     },
@@ -593,12 +593,12 @@
       "built": "made-for-you:form"
     },
     {
-      "text": "Every past story, ready to play, plus reading plans of 30 days and longer.",
+      "text": "Every past story and every Story Short, plus reading plans of 30 days and longer.",
       "on": "paywall:plans",
       "built": "paid-stories:past-story"
     },
     {
-      "text": "Every past story, ready to play, plus reading plans of 30 days and longer.",
+      "text": "Every past story and every Story Short, plus reading plans of 30 days and longer.",
       "on": "paywall:plans",
       "built": "paid-plan:day-30"
     },
