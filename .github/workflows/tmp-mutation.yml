@@ -1,0 +1,69 @@
+name: tmp mutation proof
+
+# Temporary, on a tmp/ branch only: each fix of PR 292 is undone in turn and its own test must go red.
+on:
+  push:
+    branches: ['tmp/mutation-292**']
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mutation: none, tests: status, red: '' }
+          - { mutation: root, tests: status, red: 'the clock and battery follow the app' }
+          - { mutation: giveback, tests: status, red: 'go back after' }
+          - { mutation: pillow, tests: status, red: 'pillow: the clock and battery' }
+          - { mutation: none, tests: widget, red: '' }
+          - { mutation: languages, tests: widget, red: 'Android has a picture of the widget' }
+          - { mutation: nowish, tests: widget, red: 'Android has a picture of the widget' }
+          - { mutation: none, tests: copies, red: '' }
+          - { mutation: tmpcopies, tests: copies, red: '' }
+    name: undo ${{ matrix.mutation }} (${{ matrix.tests }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --omit=dev --no-audit --no-fund
+        working-directory: .
+      - run: npm ci --no-audit --no-fund && npm run -s library
+      - name: Undo one fix
+        run: node ../.github/proof/mutate.mjs '${{ matrix.mutation }}'
+      - name: Status bar tests
+        if: matrix.tests == 'status'
+        env: { RED: '${{ matrix.red }}' }
+        run: |
+          node test/support/render-build.mjs --test-reporter=spec --test-name-pattern='clock and battery' > run.log 2>&1 && code=0 || code=$?
+          grep -E '^ *(✔|✖|ℹ (tests|pass|fail) )' run.log | head -30
+          grep -m2 -E 'AssertionError|Error:' run.log | cut -c1-300 || true
+          if [ -z "$RED" ]; then [ "$code" = 0 ] && grep -qE '^ℹ pass 3$' run.log; else [ "$code" != 0 ] && grep -F "$RED" run.log | grep -q '✖'; fi
+      - name: Widget preview test
+        if: matrix.tests == 'widget'
+        env: { RED: '${{ matrix.red }}' }
+        run: |
+          npx tsx --test --test-reporter=spec test/widget.unit.ts > run.log 2>&1 && code=0 || code=$?
+          grep -E '^ *(✖|ℹ (tests|pass|fail) )' run.log | head -30
+          grep -m2 -E 'AssertionError|Error:' run.log | cut -c1-300 || true
+          if [ -z "$RED" ]; then [ "$code" = 0 ]; else [ "$code" != 0 ] && grep -F "$RED" run.log | grep -q '✖'; fi
+      - name: Temp copies left after the Bible open tests
+        if: matrix.tests == 'copies'
+        env: { MUTATION: '${{ matrix.mutation }}' }
+        run: |
+          export TMPDIR="$RUNNER_TEMP/bo" && mkdir -p "$TMPDIR"
+          npx tsx --test --test-reporter=dot test/bibleOpen.unit.ts > run.log 2>&1 || { tail -20 run.log; exit 1; }
+          left=$(find "$TMPDIR" -maxdepth 1 -name 'bible-open-*' | wc -l | tr -d ' ')
+          echo "LEFT BEHIND: $left"
+          if [ "$MUTATION" = none ]; then [ "$left" = 0 ]; else [ "$left" != 0 ]; fi
