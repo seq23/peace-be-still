@@ -22,12 +22,6 @@ export const PICK_EN = (lead) => `<p><strong>${lead}</strong></p>
 <li>Hush Harbor · Black Bible Chat &amp; Stories, in a Black church voice, and Mi Refugio in Spanish, both in the app.</li>
 <li>Cancel any time, from a link on the paid screen. {{stores.line}}</li>
 </ul>`;
-// Competitor pages only: one short block, and each shared question (no trial, no ads, cancelling)
-// is answered on one page of its own and linked, so these pages stay mostly their own words.
-export const PICK_APP = (lead) => `<p><strong>${lead}</strong></p>
-<p>Peace Be Still: $7.99 a month or $39.99 a year in the US, no trial and no ads, with a free version that stays free. {{stores.line}}</p>
-<p><a href="/free-bible-chat/">What is free every day, with no trial</a> · <a href="/questions/how-to-cancel-bible-app-subscription/">How to cancel a Bible app subscription</a></p>`;
-
 export const PICK_ES = (lead) => `<p><strong>${lead}</strong></p>
 <ul>
 <li>Sin prueba y sin plan semanal: $7.99 al mes o $39.99 al año en EE. UU., con el precio a la vista antes de tocar.</li>

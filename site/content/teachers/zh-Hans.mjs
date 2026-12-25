@@ -15,7 +15,7 @@ export const words = ({ F, NIGHTS, app, say, topics }) => {
       words: `<li><strong>Morning Word（早晨的一句话）：</strong>每天早上给你一句可以大声说出来的话，比如${say("mindset.begin.1")}App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（${topics}）。</li>`,
       nights: `<li><strong>${app("journey.imaginationNights.name")}（Imagination Nights）：</strong>${NIGHTS}个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。<strong>语音目前只有英文和西班牙文。</strong>第一晚免费，之后每周一个；订阅后每晚都能打开一个。</li>`,
       chat: `<li><strong>心态聊天：</strong>说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 ${F.free} 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天最多 ${F.paid} 条消息，AI 服务不会用来改进它的 AI。</li>`,
-      journal: `<li><strong>只留在你手机上的日记：</strong>你写的内容不会传给 Peace Be Still（<a href="/privacy" hreflang="en">隐私政策，英文</a>）。</li>`,
+      journal: `<li><strong>我们从不接收的私人日记：</strong>你写的内容不会传给 Peace Be Still（<a href="/zh/privacy/">隐私政策</a>）。</li>`,
       own: `<li><strong>${app("ownNight.title")}</strong>（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。</li>`,
     },
     honest: `<p class="muted">这是为你自己的心做的练习，不是对任何结果的承诺。它不能代替工作、理财建议和医疗照顾，也不能代替别人自己的选择。</p>`,

@@ -1,0 +1,19 @@
+# Walks journeys.json in Chromium and WebKit (phone, tablet, desktop) on every pull request, against the site
+# Worker running locally with a local database, and crawls for dead ends. It never presses pay or send.
+# Pinned to the seq-bin commit that has the scroll check and the timeout_minutes input; move both pins together.
+name: journeys
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  journeys:
+    uses: seq23/seq-bin/.github/workflows/journeys.yml@c456e07cce2722e27b532127c6ce4a4d611a4350
+    with:
+      server_command: "npm ci --prefix worker --no-audit --no-fund && cd site && ../worker/node_modules/.bin/wrangler d1 migrations apply DB --local && ../worker/node_modules/.bin/wrangler dev --port 8787 --local-upstream localhost:8787"
+      server_url: "http://localhost:8787"
+      base: "pbs=http://localhost:8787"
+      dead_ends: true
+      strict: false
+      tool_ref: c456e07cce2722e27b532127c6ce4a4d611a4350
+      timeout_minutes: 40

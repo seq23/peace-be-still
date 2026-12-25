@@ -16,7 +16,8 @@ export function hreflangIssues(pages) {
   for (const [file, html] of pages) {
     const alts = altsOf(html);
     if (!alts.length) continue;
-    const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    // Our builder and the search-loop engine write the canonical's attributes in different orders.
+    const canon = html.match(/<link\b[^>]*\brel="canonical"[^>]*>/)?.[0].match(/\bhref="([^"]+)"/)?.[1];
     const lang = html.match(/<html lang="([^"]+)"/)?.[1];
     if (!alts.some(([l, h]) => l === lang && h === canon)) bad.push(`${file}: does not list itself (${lang} ${canon})`);
     if (alts.filter(([l]) => l === "x-default").length > 1) bad.push(`${file}: more than one x-default`);
@@ -38,6 +39,17 @@ test("a one-way or wrong-language hreflang pair is caught", () => {
   assert.ok(hreflangIssues(pages).some((x) => x.includes("does not list the same languages back")));
   pages.set(fileOf("https://peacebestillapp.com/zh/"), a.replace('lang="en"><link rel="canonical" href="https://peacebestillapp.com/"', 'lang="zh-Hans"><link rel="canonical" href="https://peacebestillapp.com/zh/"'));
   assert.deepEqual(hreflangIssues(pages), []);
+});
+
+test("a Chinese question page with an English page of the same name is paired with it", () => {
+  let paired = 0;
+  for (const slug of readdirSync(join(pub, "zh/questions"))) {
+    const zh = join(pub, "zh/questions", slug, "index.html"), en = join(pub, "questions", slug, "index.html");
+    if (!existsSync(zh) || !existsSync(en)) continue;
+    paired++;
+    assert.ok(altsOf(readFileSync(zh, "utf8")).some(([l, h]) => l === "en" && h === `${BASE}/questions/${slug}/`), `zh/questions/${slug}: no hreflang to its English page`);
+  }
+  assert.ok(paired >= 5, `only ${paired} Chinese pages had an English page to check`);
 });
 
 test("every built page's language links are valid and reciprocal", () => {

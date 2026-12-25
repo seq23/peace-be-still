@@ -38,13 +38,13 @@ export const FEAT = {
     words: `<li><strong>Morning Word · Daily Declarations:</strong> one line to say out loud each morning, such as ${say("mindset.begin.1")} Free every day; a plan adds topics (${TOPICS("en")}).</li>`,
     nights: `<li><strong>Imagination Nights:</strong> ${NIGHTS} whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.</li>`,
     chat: `<li><strong>Mindset chat:</strong> say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to ${F.free} messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to ${F.paid} messages a day that the AI service does not use to improve its AI.</li>`,
-    journal: `<li><strong>A journal that stays on your phone:</strong> Peace Be Still never receives your entries (<a href="/privacy">privacy policy</a>).</li>`,
+    journal: `<li><strong>A private journal:</strong> Peace Be Still never receives your entries (<a href="/privacy">privacy policy</a>).</li>`,
   },
   es: {
     words: `<li><strong>Morning Word · Daily Declarations:</strong> una frase para decir en voz alta cada mañana, como ${say("mindset.begin.1", "es")} Gratis cada día; un plan suma temas (${TOPICS("es")}).</li>`,
     nights: `<li><strong>Imagination Nights:</strong> ${NIGHTS} sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.</li>`,
     chat: `<li><strong>Chat de Mentalidad:</strong> escribe lo que tienes en mente y recibe una respuesta corta y tranquila, marcada como IA; no es un consejero ni una persona. El chat gratis (uno al día, hasta ${F.free} mensajes; de 13 a 17 años: una respuesta de la IA al día) usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero. Con un plan de pago, hasta ${F.paid} mensajes al día que el servicio de IA no usa para mejorar su IA.</li>`,
-    journal: `<li><strong>Un diario que se queda en tu teléfono:</strong> Peace Be Still nunca recibe lo que escribes (<a href="/es/privacidad">privacidad</a>).</li>`,
+    journal: `<li><strong>Un diario privado:</strong> Peace Be Still nunca recibe lo que escribes (<a href="/es/privacidad">privacidad</a>).</li>`,
   },
 };
 const PRICE = {
@@ -363,7 +363,7 @@ ${CRISIS}`],
 <li>Negatives (“I am not scared”) keep the word “scared” in your head; say what you are instead.</li>
 <li>Too many lines: one you use beats ten you forget.</li>
 </ul>`],
-      app("Can you write your own in Peace Be Still?", "Peace Be Still's Mindset declarations were written with these same rules, and its journal stays on your phone for your own lines.", ["words", "journal"]),
+      app("Can you write your own in Peace Be Still?", "Peace Be Still's Mindset declarations were written with these same rules, and its journal is there for your own lines, which we never receive.", ["words", "journal"]),
     ],
     faq: [
       ["Should affirmations be in the present tense?", "Yes, usually. Present tense describes you now, so you can act on it today."],
@@ -601,7 +601,7 @@ ${CRISIS}`],
 <li>Promised results: money, a partner, better health.</li>
 <li>No way to try anything before paying.</li>
 </ul>`],
-      app("How does Peace Be Still do it?", "Peace Be Still's Mindset door was built against this checklist: your journal stays on your phone, there is no trial, and the free version stays free.", ["nights", "words", "chat", "journal"]),
+      app("How does Peace Be Still do it?", "Peace Be Still's Mindset door was built against this checklist: we never receive your journal, there is no trial, and the free version stays free.", ["nights", "words", "chat", "journal"]),
     ],
     faq: [
       ["Do manifestation apps work?", "An app is a tool for a personal practice. It can make the habit easier; it cannot promise an outcome."],
@@ -650,7 +650,7 @@ ${CRISIS}`],
 <li>What advice am I grateful someone gave me?</li>
 <li>What would I want to remember about this season?</li>
 </ol>`],
-      app("Can you keep a gratitude journal in Peace Be Still?", "Peace Be Still's Mindset door has a journal that stays on your phone, and a night session, “Thank You, Already”, for ending the day on thanks.", ["journal", "nights"]),
+      app("Can you keep a gratitude journal in Peace Be Still?", "Peace Be Still's Mindset door has a private journal we never receive, and a night session, “Thank You, Already”, for ending the day on thanks.", ["journal", "nights"]),
     ],
     faq: [
       ["How often should I write in a gratitude journal?", "Daily is ideal, but three times a week that you actually keep is better than daily that you abandon."],
@@ -725,7 +725,7 @@ ${CRISIS}`],
 </ol>
 ${CRISIS}`],
       ["How do you close the loop?", `<p>End every entry the same way, with one line such as “I have written it down. I can put it away until morning.” A fixed ending tells your mind the session is over. Writing earlier in the evening, not in bed, keeps the bed for sleep.</p>`],
-      app("Where can you write it down in Peace Be Still?", "Peace Be Still's Mindset door has a journal that stays on your phone, a Calm topic for its daily lines, and a chat that shows the 988 Lifeline straight away if you mention self-harm.", ["journal", "chat"]),
+      app("Where can you write it down in Peace Be Still?", "Peace Be Still's Mindset door has a private journal we never receive, a Calm topic for its daily lines, and a chat that shows the 988 Lifeline straight away if you mention self-harm.", ["journal", "chat"]),
     ],
     faq: [
       ["Is journaling good for anxiety?", "Many people find that writing a worry down makes it feel smaller and easier to sort. It is a helpful habit, not medical care."],
@@ -752,8 +752,8 @@ ${CRISIS}`],
 <li><strong>Delete and export:</strong> can you get your words out, and delete them for good?</li>
 </ol>`],
       ["Where should you look?", `<p>The App Store's privacy label is a summary written by the developer. The privacy policy is the binding text: search it for “store”, “server”, “train”, “third party” and “delete”.</p>`],
-      ["What is a simple rule to follow?", `<p>If you would not want it read aloud, keep it in a journal that stays on your phone, and keep it out of any free AI chat.</p>`],
-      app("How does Peace Be Still handle your journal's privacy?", "Peace Be Still keeps the journal on your phone: its privacy policy says journal entries stay there and are never received. The chat is the part that leaves your phone, and the app says so before your first one.", ["journal", "chat"]),
+      ["What is a simple rule to follow?", `<p>If you would not want it read aloud, keep it in a journal the company never receives, and keep it out of any free AI chat.</p>`],
+      app("How does Peace Be Still handle your journal's privacy?", "Peace Be Still keeps the journal on your phone: its privacy policy says journal entries are saved on your phone and never received. The chat is the part that leaves your phone, and the app says so before your first one.", ["journal", "chat"]),
     ],
     faq: [
       ["Are AI journal apps private?", "Only as private as the AI service they send your words to. Check whether that service may keep your text or use it for training."],
@@ -830,7 +830,7 @@ ${CRISIS}`],
     description: "A mindset app helps you practise calmer thinking: daily lines, imagination at night, a journal, a chat. What a good one does, and what to watch out for.",
     h1: "Mindset app: what a good one does, and what it shouldn't",
     definition: "A mindset app helps you practise the way you think: daily affirmations or declarations, guided visualization or imagination at night, a journal, and sometimes an AI chat to talk thoughts through. The good ones are calm, honest about what they can and cannot do, and clear about where your words go.",
-    quick: "Look for short daily lines you can say out loud, night sessions that end in quiet, a journal that stays on your phone, honest wording (no promised results), clear prices with no trial trap, and a privacy policy that says what happens to anything you type.",
+    quick: "Look for short daily lines you can say out loud, night sessions that end in quiet, a journal the company never receives, honest wording (no promised results), clear prices with no trial trap, and a privacy policy that says what happens to anything you type.",
     bestFor: "people looking for one app for daily affirmations and calm nights.",
     sections: [
       ["What does a good mindset app do?", `<ul>
@@ -1088,7 +1088,7 @@ const ES = [
 <li>“Doy gracias por una cosa que no salió mal.”</li>
 </ul>`],
       ["¿Cómo usarlas?", `<p>Elige un momento fijo, mejor en la noche, y di o escribe una sola frase con un detalle de hoy. Un nombre, un lugar o un minuto concreto hacen que la gratitud se sienta de verdad.</p>`],
-      app("¿Dónde está la gratitud en Peace Be Still?", "La puerta de Mentalidad de Peace Be Still tiene un diario que se queda en tu teléfono y una sesión nocturna sobre la gratitud, “Gracias desde ahora”.", ["journal", "nights"], "es"),
+      app("¿Dónde está la gratitud en Peace Be Still?", "La puerta de Mentalidad de Peace Be Still tiene un diario privado que nunca recibimos y una sesión nocturna sobre la gratitud, “Gracias desde ahora”.", ["journal", "nights"], "es"),
     ],
     faq: [
       ["¿Cuántas frases de gratitud por día?", "Una concreta basta. Tres es un hábito común si te gustan las listas."],
@@ -1127,7 +1127,7 @@ const ES = [
 <li>¿Qué lugar me da calma?</li>
 <li>¿Qué quiero recordar de esta temporada?</li>
 </ol>`],
-      app("¿Se puede llevar un diario de gratitud en Peace Be Still?", "La puerta de Mentalidad de Peace Be Still tiene un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes.", ["journal", "nights"], "es"),
+      app("¿Se puede llevar un diario de gratitud en Peace Be Still?", "La puerta de Mentalidad de Peace Be Still tiene un diario privado: Peace Be Still nunca recibe lo que escribes.", ["journal", "nights"], "es"),
     ],
     faq: [
       ["¿Cuántas cosas escribo?", "De una a tres, con una frase sobre por qué te importó cada una."],
@@ -1247,7 +1247,7 @@ const HUB_EN = {
     ["How do writing, saying and sleeping on it fit together?", `<p>Mindset is one of the two doors in Peace Be Still, for calm words in the morning and imagination at night, with no religious content unless you choose to add it. One day with it looks like this:</p>
 <ul>
 <li><strong>Morning:</strong> say one line out loud with Morning Word. The daily line is free.</li>
-<li><strong>Any time:</strong> write your scene in the journal, as if it is true now. The journal is free and stays on your phone.</li>
+<li><strong>Any time:</strong> write your scene in the journal, as if it is true now. The journal is free, and we never receive it.</li>
 <li><strong>Night:</strong> fall asleep to an Imagination Night, a scene read softly on a dark screen. With a paid plan, adults can also write their own night.</li>
 </ul>
 <p>Nothing here promises a result. It is a few quiet minutes with what you want.</p>`],
@@ -1259,7 +1259,7 @@ const HUB_EN = {
 <li><strong>With a paid plan</strong>, up to ${F.paid} messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available.</li>
 </ul>`],
     ["What is free, and what does a plan add?", `<ul>
-<li><strong>Free, for good:</strong> the daily declaration, your first Imagination Night then one a week, one chat a day, and a journal that stays on your phone. No ads.</li>
+<li><strong>Free, for good:</strong> the daily declaration, your first Imagination Night then one a week, one chat a day, and a private journal we never receive. No ads.</li>
 <li><strong>A plan (${F.monthly} a month or ${F.yearly} a year):</strong> chat that remembers what you share, a session every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
 </ul>`],
   ],
@@ -1286,7 +1286,7 @@ const HUB_ES = {
     ["¿Cómo se juntan escribirlo, decirlo y dormirte con él?", `<p>Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas en la mañana e imaginación en la noche, sin contenido religioso salvo que decidas añadirlo. Un día con ella es así:</p>
 <ul>
 <li><strong>Mañana:</strong> di una frase en voz alta con Morning Word. La frase del día es gratis.</li>
-<li><strong>Cuando quieras:</strong> escribe tu escena en el diario, como si ya fuera cierta. El diario es gratis y se queda en tu teléfono.</li>
+<li><strong>Cuando quieras:</strong> escribe tu escena en el diario, como si ya fuera cierta. El diario es gratis y nunca lo recibimos.</li>
 <li><strong>Noche:</strong> duérmete con una Imagination Night, una escena leída en voz baja con la pantalla oscura. Con un plan de pago, las personas adultas además pueden escribir su propia noche.</li>
 </ul>
 <p>Nada de esto promete un resultado. Son unos minutos tranquilos con lo que quieres.</p>`],
@@ -1298,7 +1298,7 @@ const HUB_ES = {
 <li><strong>Con un plan de pago</strong>, hasta ${F.paid} mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles.</li>
 </ul>`],
     ["¿Qué es gratis y qué suma un plan?", `<ul>
-<li><strong>Gratis, para siempre:</strong> la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario que se queda en tu teléfono. Sin anuncios.</li>
+<li><strong>Gratis, para siempre:</strong> la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario privado que nunca recibimos. Sin anuncios.</li>
 <li><strong>Un plan (${F.monthly} al mes o ${F.yearly} al año):</strong> chat que recuerda lo que compartes, una sesión cada noche y otras hechas para ti, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.</li>
 </ul>`],
   ],

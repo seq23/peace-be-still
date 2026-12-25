@@ -43,7 +43,7 @@ export const words = ({ F, app, cc }) => {
       h: "What is free, and what a plan adds",
       free: [
         "Free to download, with a free part that stays free: no ads, no trial that turns into a charge.",
-        "The whole Bible to read, a daily line each morning, a journal that stays on your phone.",
+        "The whole Bible to read, a daily line each morning, a private journal we never receive.",
         "The first night session free, then one a week.",
         `Chat: up to ${F.free} messages a day, free (ages 13 to 17: one AI answer a day).`,
       ],

@@ -356,11 +356,11 @@ export const pages = {
 </ul>
 {{HONEST}}`],
     ],
-    app: ["Do the 369 method with Peace Be Still", "Do this in the app: write your 3, 6 and 9 lines in the journal (it is free and stays on your phone; it does not count them for you), say your line out loud with Morning Word, and end the night inside the scene with an Imagination Night."],
+    app: ["Do the 369 method with Peace Be Still", "Do this in the app: write your 3, 6 and 9 lines in the journal (it is free and we never receive it; it does not count them for you), say your line out loud with Morning Word, and end the night inside the scene with an Imagination Night."],
     faq: [
       ["Did Nikola Tesla create the 369 method?", "There is no reliable record of it. Tesla is quoted online about 3, 6 and 9, but the method itself spread on social media around 2020."],
       ["How many days do you do the 369 method?", "Most versions say 33 or 45 days."],
-      ["Is there a 369 method app?", "Peace Be Still has a journal for your lines that stays on your phone, a daily line to say out loud and night sessions, on the App Store and Google Play. Paper counts too."],
+      ["Is there a 369 method app?", "Peace Be Still has a private journal for your lines that we never receive, a daily line to say out loud and night sessions, on the App Store and Google Play. Paper counts too."],
     ],
   },
   "whisper-method": {

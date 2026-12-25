@@ -29,6 +29,10 @@ const ZQ = {
   insomnia: "/zh/questions/prayer-when-you-cannot-sleep/",
 };
 const ALL_Q = Object.values(ZQ);
+// The Chinese pages with an English page on the same question (hreflang both ways, 24 Dec 2026). The other
+// four have no real English counterpart and carry none.
+export const EN_TWIN = { [ZQ.bedtime]: "/questions/bedtime-prayer/", [ZQ.verses]: "/questions/bible-verses-for-sleepless-nights/" };
+export const twinAlts = (zh) => ({ alts: [["zh-Hans", zh], ["en", EN_TWIN[zh]]], xDefault: EN_TWIN[zh] });
 export const CUV_CREDIT = "和合本（1919年版，公有领域）";
 export const CUV_SRC = [`经文：${CUV_CREDIT}，维基文库《圣经（和合本）》，按1919年版用字`, "https://zh.wikisource.org/wiki/%E8%81%96%E7%B6%93_(%E5%92%8C%E5%90%88%E6%9C%AC)"];
 export const CUV_SRC2 = ["对照本：信望爱圣经网《官话和合本》（1919年）", "https://bible.fhl.net/"];
@@ -101,7 +105,7 @@ ${TODAY_TABLE}
     sources: [CUV_SRC, CUV_SRC2, LIFELINE_SRC],
   },
   {
-    ...BASE_ZH, path: ZQ.bedtime,
+    ...BASE_ZH, path: ZQ.bedtime, ...twinAlts(ZQ.bedtime),
     title: "睡前祷告怎么做：五个步骤和三段祷告词 · Peace Be Still",
     description: "睡前祷告不用很长。感恩、认罪、交托、为家人代祷、安静，十分钟就够。这里有五个步骤，三段可以照着念的睡前祷告词，还有几节睡前读的经文。关灯前先读一节经文，然后按顺序祷告：为今天感恩，承认今天的软弱，把放不下的事交给神，为家人代祷，最后安静。想不出话的时候，可以照着祷告词念。",
     h1: "睡前祷告怎么做：五个步骤，十分钟就够",
@@ -134,7 +138,7 @@ ${V("PSA 3:5", "zh-Hans")}
     related: [LANDING, ZQ.evening, ZQ.verses, ZQ.insomnia],
   },
   {
-    ...BASE_ZH, path: ZQ.verses,
+    ...BASE_ZH, path: ZQ.verses, ...twinAlts(ZQ.verses),
     title: "失眠时读的圣经经文12节（和合本） · Peace Be Still",
     description: "睡不着的时候可以读的12节圣经经文，附章节，用1919年和合本原文。分成躺下的平安、把重担交给神、夜里的倚靠、早晨的盼望四组。躺下前读诗篇4:8或箴言3:24；心里有重担时读马太福音11:28或彼得前书5:7；半夜醒来时读诗篇121:3-4；天亮前读耶利米哀歌3:22-23。一次读一节就够。",
     h1: "睡不着的时候读的12节经文",

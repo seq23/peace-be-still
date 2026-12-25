@@ -2,13 +2,16 @@
 // App Store listing, linked, "checked 18 Nov 2026"; no logos; the not-affiliated line), and the
 // "best ... app" landing pages. Owner 18 Nov 2026: Peace Be Still is our pick, with provable facts and
 // the disclosure line; no ratings, user counts or testimonials for Peace Be Still (it is new; none are quoted).
-import { D, V, Q, F, bg, PICK_EN, PICK_APP, CHECKED } from "./blitz-common.mjs";
-import { claimText } from "./parts.mjs";
+import { D, V, Q, F, bg, CHECKED } from "./blitz-common.mjs";
+import { claimText, facts, priceLine } from "./parts.mjs";
 import { HALLOW_PROMO, GLORIFY_PROMO } from "./promo-code.mjs";
 const D1219 = { updated: "2026-12-19", updatedText: "19 Dec 2026" };
 // Hallow, Creed and Haven listings read again 23 Dec 2026: the pages whose titles carry a price say that date.
 const RE_READ = "23 Dec 2026";
 const D1223 = { updated: "2026-12-23", updatedText: RE_READ };
+// Creed and Haven listings read again on 24 Dec 2026 for their price lists and features.
+const READ_24 = "24 Dec 2026";
+const D1224 = { updated: "2026-12-24", updatedText: READ_24 };
 
 const G = "Bible apps compared";
 const L = {
@@ -23,7 +26,11 @@ const src = (k, name, on = CHECKED) => [`${name}: App Store listing (US), checke
 const a = (k, text = "App Store listing") => `<a class="src" rel="nofollow noopener" href="${L[k]}">${text}</a>`;
 const APPLE_CANCEL = ["Apple Support: Cancel a subscription from Apple", "https://support.apple.com/en-us/118428"];
 const PLAY_CANCEL = ["Google Play Help: Cancel, pause, or change a subscription", "https://support.google.com/googleplay/answer/7018481"];
-const PBS_ROW = `<tr><td>Peace Be Still</td><td>$7.99 a month or $39.99 a year</td><td>No trial</td><td>Free version forever: whole KJV to read, most chapters read aloud, today's story, 1 chat a day (5 messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week, daily declaration</td><td>This site</td></tr>`;
+// Prices and the free message count come from the app's own config (facts()), never typed here.
+// Each page writes its own sales block and its own row, so no two rival pages read the same.
+const P = facts();
+const PICK = (lead, body) => `<p><strong>${lead}</strong></p>\n${body}`;
+const pbsRow = (free) => `<tr><td>Peace Be Still</td><td>${P.monthly} a month or ${P.yearly} a year</td><td>No trial</td><td>${free}</td><td>This site</td></tr>`;
 const HEAD = `<table class="t"><thead><tr><th>App</th><th>Prices listed</th><th>Trial</th><th>What is free</th><th>Source</th></tr></thead><tbody>`;
 const CANCEL_STEPS = `<ol>
 <li>iPhone: Settings › your name › Subscriptions › the app › Cancel Subscription.</li>
@@ -50,11 +57,13 @@ export const APPS = [
     definition: "Hallow costs $9.99 a month or $69.99 a year in the United States, according to the subscription terms in its own App Store description (checked 23 Dec 2026). Hallow's daily prayers, including the rosary, and its 9-day Intro Prayer Challenge are free.",
     quick: "Hallow: $9.99 a month or $69.99 a year (listing, US). Over a year, monthly billing comes to $119.88, so the yearly plan saves $49.89. For comparison, Peace Be Still ({{stores.short}}) is $7.99 a month or $39.99 a year, with no trial and a free version that stays free.",
     bestFor: "people deciding whether to pay for Hallow, and anyone wanting a lower yearly price.",
-    pick: PICK_APP("For a lower yearly price and a free version that stays free, our pick is Peace Be Still: $39.99 a year against Hallow's listed $69.99."),
+    pick: PICK(`${P.yearly} a year against Hallow's listed $69.99: our pick is Peace Be Still.`,
+      `<p>That is $30 kept every year, or ${P.monthly} a month against Hallow's $9.99. No trial, so no trial charge to watch for. {{stores.line}}</p>
+<p><a href="/free-bible-chat/">See what you get free tonight</a></p>`),
     sections: [
       ["What Hallow's listing says it costs", `${HEAD}
 <tr><td>Hallow: Prayer &amp; Meditation (Hallow, Inc.)</td><td>$9.99 a month or $69.99 a year (description)</td><td>Not stated in the description</td><td>Daily prayers (including the rosary) and the 9-day Intro Prayer Challenge</td><td>${a("hallow")}, checked ${RE_READ}</td></tr>
-${PBS_ROW}
+${pbsRow(`Daily declaration, today's story, the whole King James Bible to read with most chapters read aloud, 1 chat a day (${P.free} messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week`)}
 </tbody></table>
 <p class="muted">Prices are for the United States and change. Check the listing before you pay.</p>`],
       ["Is Hallow free?", `<p>Partly. Hallow's own description: “Users can access our daily prayers (including the rosary) and the 9-day Intro Prayer Challenge for free. To access the full suite of Hallow, Hallow offers two auto-renewing subscription options: $9.99 per month, $69.99 per year.” Source: ${a("hallow")}, checked ${RE_READ}.</p>
@@ -89,7 +98,9 @@ ${PBS_ROW}
     definition: "Hallow is a Catholic prayer and meditation app with audio-guided sessions: the rosary, Lectio Divina, the Examen, Night Prayer, chant and Bible stories read by guests. Its App Store listing shows 4.9 out of 5 from 384,119 ratings (checked 21 Nov 2026). It suits Catholics who want guided audio prayer and will use it often enough to pay $69.99 a year.",
     quick: "If you are Catholic and want guided audio prayer with many voices, Hallow's own description shows that is its focus. If you want the King James Bible, whispered psalms for sleep or a Bible chat with no trial, look at Peace Be Still, {{stores.short}}, at $39.99 a year.",
     bestFor: "people reading reviews before paying for Hallow.",
-    pick: PICK_APP("If you want the King James Bible, whispered psalms and a Bible chat for less, our pick is Peace Be Still."),
+    pick: PICK(`For King James psalms whispered at bedtime and a Bible chat that hands you the verse, our pick is Peace Be Still.`,
+      `<p>Your first whispered Psalm Night is free, with a sleep timer. All of it is ${P.yearly} a year or ${P.monthly} a month, and there is no trial to cancel. {{stores.line}}</p>
+<p><a href="/bible-verses-for-sleep/">Read the verses people take to bed</a></p>`),
     sections: [
       ["What does Hallow offer, according to its listing?", `<ul>
 <li>Over 10,000 sessions on contemplative prayer, meditation, Catholic Bible readings and music.</li>
@@ -117,10 +128,10 @@ ${PBS_ROW}
     ],
     sources: [src("hallow", "Hallow: Prayer & Meditation")],
     notAffiliated: "Hallow",
-    related: ["/questions/hallow-app-cost/", "/questions/is-hallow-only-for-catholics/", "/questions/how-to-cancel-bible-app-subscription/"],
+    related: ["/questions/hallow-app-cost/", "/questions/is-hallow-only-for-catholics/", "/questions/how-to-cancel-bible-app-subscription/", "/free-bible-chat/"],
   },
   {
-    ...D, ...D1223, lang: "en", door: "neutral", group: G, path: "/questions/is-creed-bible-app-free/",
+    ...D, ...D1224, lang: "en", door: "neutral", group: G, path: "/questions/is-creed-bible-app-free/",
     title: "Is Creed Free? Partly. The Rest Is $9.99 to $69.99", plainTitle: true,
     description: "Is Creed: Bible Chat & Companion free? Its listing says free users get limited AI chat and voice; unlimited needs a subscription. Checked 23 Dec 2026.",
     h1: "Is the Creed Bible app free?",
@@ -129,13 +140,24 @@ ${PBS_ROW}
     definition: "Creed: Bible Chat & Companion is free to download with limited use. Its App Store description says free users get limited access to AI chat and voice features and need a subscription for unlimited access. Its In-App Purchases list prices from $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99 (US, checked 23 Dec 2026).",
     quick: "Creed: limited free chat, then a subscription (listed from $9.99 to $69.99). Peace Be Still, {{stores.short}}: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day) free for good, with every verse pasted from a stored King James Bible.",
     bestFor: "people trying Creed who want to know where free ends.",
-    pick: PICK_APP("For a Bible chat whose free part is spelled out and stays free, our pick is Peace Be Still."),
+    pick: PICK(`Know exactly what you get free: our pick is Peace Be Still.`,
+      `<p>One chat a day of up to ${P.free} messages, free for good (ages 13 to 17: one AI answer a day), with the whole King James Bible beside it. Want more? ${P.monthly} a month or ${P.yearly} a year, both periods named. {{stores.line}}</p>
+<p><a href="/free-bible-chat/">The full free list</a></p>`),
     sections: [
       ["What does Creed's listing say about free use?", `<p>From Creed's description: “Free users get limited access to AI Chat and Voice features, and require a subscription for unlimited access.” The listing does not say how many messages are free. Source: ${a("creed")}, checked ${RE_READ}.</p>`],
-      ["Prices side by side", `${HEAD}
-<tr><td>Creed: Bible Chat &amp; Companion (Lemon Tree Labs, Inc.)</td><td>From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99; billing periods mostly not named</td><td>Not stated in the description</td><td>Limited AI chat and voice</td><td>${a("creed")}, ${RE_READ}</td></tr>
-${PBS_ROW}
+      ["Every price on Creed's listing", `<table class="t"><thead><tr><th>Name in the list</th><th>Prices shown</th></tr></thead><tbody>
+<tr><td>Creed Unlimited</td><td>$9.99, $49.99, $59.99 and $69.99</td></tr>
+<tr><td>Creed Plus</td><td>$69.99</td></tr>
+<tr><td>Annual - Discounted</td><td>$34.99 and $44.99</td></tr>
+</tbody></table>
+<p class="muted">Creed's In-App Purchases list, ${a("creed")}, read ${READ_24}. Only the discounted entries name a period.</p>`],
+      ["Free in Creed, and free in Peace Be Still", `<table class="t"><thead><tr><th>You get, without paying</th><th>Creed, per its listing</th><th>Peace Be Still</th></tr></thead><tbody>
+<tr><td>Chat</td><td>“Limited access”, with no number given</td><td>1 chat a day of up to ${P.free} messages (ages 13 to 17: one AI answer a day)</td></tr>
+<tr><td>The Bible</td><td>Not stated on the listing</td><td>Whole King James Version to read, most chapters read aloud</td></tr>
+<tr><td>At bedtime</td><td>Not stated on the listing</td><td>Your first sleep night, then one a week</td></tr>
+<tr><td>Each day</td><td>Not stated on the listing</td><td>Today's story and a daily declaration</td></tr>
 </tbody></table>`],
+      ["What is inside Creed?", `<p>Its listing, subtitled “Faith Mentor &amp; Bible Bff”, describes a companion named Lenny for faith-based conversation and comfort, daily devotionals, personalised prayers, a private space for your worries, reflections on scripture and a voice feature. Source: ${a("creed")}, read ${READ_24}.</p>`],
       ["What else does Creed's listing show?", `<table class="t"><tbody>
 <tr><th>Developer</th><td>Lemon Tree Labs, Inc.</td></tr>
 <tr><th>Rating shown</th><td>4.9 out of 5, from about 80,000 ratings</td></tr>
@@ -145,7 +167,7 @@ ${PBS_ROW}
 <tr><th>Version read</th><td>1.1.59, dated 10 Dec 2026</td></tr>
 <tr><th>Privacy label</th><td>Used to track you: identifiers. Linked to you: name and device ID. Not linked to you: device ID. The developer supplies this label and Apple says it has not verified it.</td></tr>
 </tbody></table>
-<p class="muted">All from ${a("creed")}, checked ${RE_READ}. Ratings and versions change often.</p>`],
+<p class="muted">Creed's details come from ${a("creed")} as it stood on ${RE_READ}; its rating moves daily.</p>`],
       ["What should you check before you pay for Creed?", `<p>Its In-App Purchases list shows “Annual - Discounted” at two different prices, $34.99 and $44.99, and most entries name no billing period. Read the period and the renewal price on the payment sheet before you confirm.</p>`],
       ["How do the chats handle scripture?", `<p>Creed's listing describes a companion called Lenny who offers “scripture-inspired guidance”. In Peace Be Still, the AI only names the reference, and the app pastes the stored King James text word for word, so a verse can never be made up. You can test any Bible chat by asking for a verse you know by heart:</p>
 ${V("PHI 4:13")}`],
@@ -153,14 +175,14 @@ ${V("PHI 4:13")}`],
     faq: [
       ["Is Creed free?", "Partly. Its App Store description says free users get limited AI chat and voice, and need a subscription for unlimited access (checked 23 Dec 2026)."],
       ["How much is Creed?", "Its In-App Purchases list shows prices from $9.99 to $69.99, including annual discounted options at $34.99 and $44.99, on the US App Store, checked 23 Dec 2026."],
-      ["Is Creed in Spanish?", "Its listing shows English as the only language (checked 23 Dec 2026). Peace Be Still has Mi Refugio, a Spanish journey with the Reina-Valera 1909, at launch."],
+      ["Is Creed in Spanish?", "Its listing shows English as the only language (checked 23 Dec 2026). In Peace Be Still, Spanish readers have Mi Refugio today: screens, chat, stories and whispered audio in Spanish, with the Reina-Valera 1909."],
     ],
     sources: [src("creed", "Creed: Bible Chat & Companion", RE_READ)],
     notAffiliated: "Creed",
-    related: ["/bible-chat-promo-code/", "/questions/is-the-haven-bible-app-free/", "/questions/haven-bible-chat/", "/free-bible-chat/", "/ai-bible/"],
+    related: ["/bible-chat-promo-code/", "/questions/is-the-haven-bible-app-free/", "/questions/haven-bible-chat/", "/free-bible-chat/", "/ai-bible/", "/questions/how-to-cancel-bible-app-subscription/"],
   },
   {
-    ...D, ...D1223, lang: "en", door: "neutral", group: G, path: "/questions/is-the-haven-bible-app-free/",
+    ...D, ...D1224, lang: "en", door: "neutral", group: G, path: "/questions/is-the-haven-bible-app-free/",
     title: "Is the Haven Bible App Free? No: $4.99 to $19.99", plainTitle: true,
     description: "Is Haven - Bible Chat free? Its App Store listing says access needs a paid subscription, with purchases from $4.99 to $19.99. Checked 23 Dec 2026.",
     h1: "Is the Haven Bible app free?",
@@ -169,13 +191,24 @@ ${V("PHI 4:13")}`],
     definition: "No, not beyond the download. The App Store description for Haven - Bible Chat (E12 Holdings LLC) ends with “Access to Haven requires a paid subscription”. Its In-App Purchases list “Unlimited” options from $4.99 to $19.99 without naming the billing periods (US, checked 23 Dec 2026).",
     quick: "Haven - Bible Chat: free to download, paid to use, per its listing. If you want a Bible chat you can use without paying, Peace Be Still ({{stores.short}}) gives one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day) free, for good.",
     bestFor: "people who downloaded Haven and want to know what it costs, or want a free option.",
-    pick: PICK_APP("For a Bible chat you can use free every day, our pick is Peace Be Still."),
+    pick: PICK(`Haven asks you to subscribe. Peace Be Still chats with you free every day.`,
+      `<p>Ask what is on your heart once a day, up to ${P.free} messages (ages 13 to 17: one AI answer a day), and pay nothing. When you want the rest it is ${P.yearly} a year or ${P.monthly} a month. {{stores.line}}</p>
+<p><a href="/free-bible-chat/">Start with the free chat</a></p>`),
     sections: [
       ["Does the Haven Bible chat app cost money?", `<p>Yes. The last line of its description reads “Access to Haven requires a paid subscription”. Source: ${a("haven")}, checked ${RE_READ}.</p>`],
-      ["Prices side by side", `${HEAD}
-<tr><td>Haven - Bible Chat (E12 Holdings LLC)</td><td>“Unlimited” options from $4.99 to $19.99; billing periods not listed</td><td>Not stated in the description</td><td>Not listed; “Access to Haven requires a paid subscription”</td><td>${a("haven")}, ${RE_READ}</td></tr>
-${PBS_ROW}
+      ["Every price on Haven's listing", `<table class="t"><thead><tr><th>“Unlimited” price</th><th>Entries in the list</th></tr></thead><tbody>
+<tr><td>$4.99</td><td>1</td></tr>
+<tr><td>$5.99</td><td>2</td></tr>
+<tr><td>$6.99</td><td>4</td></tr>
+<tr><td>$12.99</td><td>1</td></tr>
+<tr><td>$14.99</td><td>1</td></tr>
+<tr><td>$19.99</td><td>1</td></tr>
 </tbody></table>
+<p class="muted">Ten entries at six prices, none naming weekly, monthly or yearly. ${a("haven")}, read ${READ_24}.</p>`],
+      ["What does $0 get you?", `<ul>
+<li><strong>In Haven:</strong> the download. Its listing says access requires a paid subscription.</li>
+<li><strong>In Peace Be Still:</strong> the whole King James Bible to read, most chapters read aloud, today's story, a daily declaration, a daily chat and your first sleep night, then one a week.</li>
+</ul>
 <p class="muted">Two apps on the App Store are called “Haven: Bible Chat”. This page is about the one by E12 Holdings LLC. The other, by Appki Limited, lists weekly, monthly and yearly “Premium” access from $4.99 to $99.99 (${a("haven2", "its listing")}, ${RE_READ}).</p>`],
       ["What else does Haven's listing show?", `<table class="t"><tbody>
 <tr><th>Developer</th><td>E12 Holdings LLC</td></tr>
@@ -186,7 +219,8 @@ ${PBS_ROW}
 <tr><th>Version read</th><td>2.13.40</td></tr>
 <tr><th>Privacy label</th><td>Lists only “Data Not Linked to You”: usage data, name, user content, device ID, sensitive info and diagnostics. The developer supplies this label and Apple says it has not verified it.</td></tr>
 </tbody></table>
-<p class="muted">All from ${a("haven")}, checked ${RE_READ}. Ratings and versions change often.</p>`],
+<p class="muted">Haven's details come from ${a("haven")} as it stood on ${RE_READ}; expect the version number to move.</p>`],
+      ["What is inside Haven once you pay?", `<p>Its listing, subtitled “Daily Guidance, Study &amp; Prayer”, names hand-picked daily verses, devotionals and prayers, Bible reading with verse citations, a chat for your questions and a streak. Source: ${a("haven")}, read ${READ_24}.</p>`],
       ["What should you check before you pay for Haven?", `<p>No “Unlimited” price in its In-App Purchases list names a billing period, so a $4.99 and a $19.99 entry cannot be compared from the listing alone. Read the period and the renewal price on the payment sheet before you confirm.</p>`],
     ],
     faq: [
@@ -196,7 +230,7 @@ ${PBS_ROW}
     ],
     sources: [src("haven", "Haven - Bible Chat", RE_READ), src("haven2", "Haven: Bible Chat (Appki Limited)", RE_READ)],
     notAffiliated: "Haven",
-    related: ["/bible-chat-promo-code/", "/questions/haven-bible-chat/", "/questions/how-to-cancel-haven-subscription/", "/free-bible-chat/", "/questions/is-creed-bible-app-free/"],
+    related: ["/bible-chat-promo-code/", "/questions/haven-bible-chat/", "/questions/how-to-cancel-haven-subscription/", "/free-bible-chat/", "/questions/is-creed-bible-app-free/", "/questions/how-to-cancel-bible-app-subscription/"],
   },
   {
     ...D, ...D1223, lang: "en", door: "neutral", group: G, path: "/questions/haven-bible-chat/",
@@ -206,9 +240,11 @@ ${PBS_ROW}
     indexLabel: "Haven Bible Chat and alternatives",
     indexNote: "What the listing says, the cost, cancelling, and alternatives.",
     definition: "Haven - Bible Chat is an iPhone app by E12 Holdings LLC with daily verses, devotionals, prayers, a streak and a chat you can “ask Haven anything”. Its listing says access requires a paid subscription, shows a 13+ age rating and lists Spanish among 11 languages (checked 23 Dec 2026). Alternatives include Bible chat apps with a free version, such as Peace Be Still, {{stores.short}}.",
-    quick: "Haven: daily verses, devotionals and a chat, paid subscription required, per its listing. Peace Be Still: a Bible chat with verses pasted from a stored King James Bible, one free chat a day for good, Spanish at launch, no trial, no ads.",
+    quick: "Haven: daily verses, devotionals and a chat, paid subscription required, per its listing. Peace Be Still: a Bible chat with verses pasted from a stored King James Bible, one free chat a day for good, Spanish with the Reina-Valera 1909, no trial, no ads.",
     bestFor: "people comparing Haven with other Bible chat apps.",
-    pick: PICK_APP("Our pick for a Bible chat alternative: Peace Be Still, for its free version and word-for-word verses."),
+    pick: PICK(`Looking past Haven? Start free with Peace Be Still.`,
+      `<p>Every verse arrives word for word from a stored King James Bible, and Mi Refugio speaks Spanish with the Reina-Valera 1909. ${P.monthly} a month or ${P.yearly} a year when you want more. {{stores.line}}</p>
+<p><a href="/black-bible-chat/">Hear the Bible chat in a Black church voice</a></p>`),
     sections: [
       ["What is Haven Bible Chat?", `<p>Its listing describes hand-picked daily verses, devotionals and prayers, verse citations, a daily streak, and a chat: “ask Haven anything”. Subtitle on the listing: “Bible Widget, Verse, Pet, Grow”. Source: ${a("haven")}, checked ${CHECKED}.</p>`],
       ["Haven and Peace Be Still, fact by fact", `<table class="t"><thead><tr><th></th><th>Haven - Bible Chat</th><th>Peace Be Still</th></tr></thead><tbody>
@@ -227,7 +263,7 @@ ${PBS_ROW}
     ],
     sources: [src("haven", "Haven - Bible Chat"), src("haven2", "Haven: Bible Chat (Appki Limited)")],
     notAffiliated: "Haven",
-    related: ["/questions/is-the-haven-bible-app-free/", "/questions/how-to-cancel-haven-subscription/", "/bible-chat-alternative/", "/black-bible-chat/"],
+    related: ["/questions/is-the-haven-bible-app-free/", "/black-bible-chat/", "/questions/how-to-cancel-haven-subscription/", "/bible-chat-alternative/", "/free-bible-chat/", "/questions/how-to-cancel-bible-app-subscription/"],
   },
   {
     ...D, ...D21, ...D1219, lang: "en", door: "neutral", group: G, path: "/questions/glorify-app-reviews/",
@@ -239,7 +275,9 @@ ${PBS_ROW}
     definition: "Glorify: Devotional & Prayer (TUPOE LTD) shows 4.9 out of 5 from 101,475 ratings on the US App Store (checked 21 Nov 2026). Its listing describes daily devotionals, guided Christian meditation, sleep meditations, courses and several Bible translations including the KJV. Glorify Plus is listed at $6.99 to $9.99 monthly and $41.99 to $69.99 yearly.",
     quick: "Glorify suits people who want a 10-minute daily routine (quote, passage, devotional, meditation), per its listing. Its lowest listed monthly price ($6.99) is below Peace Be Still's $7.99; its listed yearly prices ($41.99 and $69.99) are above Peace Be Still's $39.99.",
     bestFor: "people reading Glorify reviews before subscribing.",
-    pick: PICK_APP("For the lowest yearly price here and a free version that stays free, our pick is Peace Be Still."),
+    pick: PICK(`The lowest yearly price on this page is ${P.yearly}, and it is ours.`,
+      `<p>Glorify lists its years at $41.99 and $69.99. In Peace Be Still, most Bible chapters are read aloud to you free, no subscription needed. {{stores.line}}</p>
+<p><a href="/daily-bible-verse-app/">Get a verse every day</a></p>`),
     sections: [
       ["What does Glorify offer, according to its listing?", `<ul>
 <li>A daily quiet time: an inspiring quote, a Bible passage, a devotional, and a “Daily Walk with God”.</li>
@@ -251,7 +289,7 @@ ${PBS_ROW}
 <p class="muted">From Glorify's ${a("glorify")}, checked ${CHECKED}.</p>`],
       ["What does Glorify cost?", `${HEAD}
 <tr><td>Glorify: Devotional &amp; Prayer (TUPOE LTD)</td><td>Glorify Plus monthly $6.99 or $9.99; annual $41.99 or $69.99; “Pay it Forward” $4.99</td><td>Not stated in the description; the In-App Purchases list includes “Intro Offer” items</td><td>Not stated in the description</td><td>${a("glorify")}, ${CHECKED}</td></tr>
-${PBS_ROW}
+${pbsRow(`Listening is included: most chapters read aloud, the whole King James Bible to read, today's story, a daily declaration, 1 chat a day (${P.free} messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week`)}
 </tbody></table>`],
       ["What App Store reviewers report (Nov 2026)", `<p>Among Glorify's 500 most recent US App Store reviews (15 Nov 2025 to 18 Nov 2026), 440 gave 4 or 5 stars and 41 gave 1 or 2. The most common theme in those 41 is audio: reviewers say listening to the devotionals and passages used to be free and now needs Glorify Plus, and several who listen because of dyslexia or ADHD describe it as an access problem. Four mention the Glorify Ring advertisement shown in the app in July 2026.</p>
 <p>Glorify's help page says to cancel through the App Store or Google Play, and that deleting your Glorify account does not cancel: <a href="/questions/how-to-cancel-bible-app-subscription/">the steps are here</a>.</p>
@@ -266,7 +304,7 @@ ${PBS_ROW}
     ],
     sources: [src("glorify", "Glorify: Devotional & Prayer")],
     notAffiliated: "Glorify",
-    related: ["/questions/hallow-app-review/", "/daily-bible-verse-app/", "/bible-app-for-women/", "/questions/how-to-cancel-bible-app-subscription/"],
+    related: ["/questions/hallow-app-review/", "/daily-bible-verse-app/", "/bible-app-for-women/", "/questions/how-to-cancel-bible-app-subscription/", "/free-bible-chat/"],
   },
   {
     ...D, lang: "en", door: "neutral", group: G, path: "/questions/is-duomo-bible-app-free/",
@@ -278,12 +316,14 @@ ${PBS_ROW}
     definition: "No. Duomo's App Store description says “Duomo is a paid-access app. All features are available through in-app subscription. A free trial is offered.” Its In-App Purchases list weekly ($9.99), monthly ($19.99), 3-month ($39.99) and yearly ($69.99 and $89.99) plans on the US App Store (checked 18 Nov 2026).",
     quick: "Duomo: paid access after a free trial; plans from $9.99 a week. Peace Be Still, {{stores.short}}: no trial, no weekly plan, and a free version that stays free, or $7.99 a month or $39.99 a year.",
     bestFor: "people who saw Duomo and want to know the cost before the trial ends.",
-    pick: PICK_APP("For no trial and no weekly plan, our pick is Peace Be Still."),
+    pick: PICK(`No trial and no weekly plan: our pick is Peace Be Still.`,
+      `<p>Paid weekly, Duomo's $9.99 comes to about $519 a year. A whole year of Peace Be Still is ${P.yearly}, and the free version has no end date. {{stores.line}}</p>
+<p><a href="/questions/how-to-cancel-bible-app-subscription/">Cancel a Bible app before its trial charges</a></p>`),
     sections: [
       ["What does Duomo's listing say about price?", `<p>“Duomo is a paid-access app. All features are available through in-app subscription. A free trial is offered so you can experience the journey before committing.” Source: ${a("duomo")}, checked ${CHECKED}.</p>`],
       ["Prices side by side", `${HEAD}
-<tr><td>Duomo: Daily Prayer &amp; Bible (DUOMO APP LIMITED)</td><td>Weekly $9.99; monthly $19.99; 3-month $39.99; yearly $69.99 or $89.99; “Premium Listening mode” $19.99</td><td>Yes, “A free trial is offered”</td><td>Not listed; paid access</td><td>${a("duomo")}, ${CHECKED}</td></tr>
-${PBS_ROW}
+<tr><td>Duomo: Daily Prayer &amp; Bible (DUOMO APP LIMITED)</td><td>Weekly $9.99; monthly $19.99; 3-month $39.99; yearly $69.99 or $89.99; “Premium Listening mode” $19.99</td><td>Yes, “A free trial is offered”</td><td>Not listed; paid access</td><td>${a("duomo")}, read on ${CHECKED}</td></tr>
+${pbsRow(`No end date: the whole King James Bible, most chapters read aloud, today's story, 1 chat a day (${P.free} messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week, daily declaration`)}
 </tbody></table>
 <p>A weekly plan adds up: $9.99 a week is about $519 over a year.</p>`],
       ["How do I cancel before a trial ends?", `<p>Apple advises cancelling at least 24 hours before a trial ends. <a href="/questions/how-to-cancel-bible-app-subscription/">The steps are here</a>.</p>`],
@@ -308,7 +348,12 @@ ${PBS_ROW}
     definition: "An AI Bible is an app where you ask questions about faith or scripture and an AI answers. The risk is that a language model can invent a verse that sounds right. The safe design lets the AI choose only references, then pastes the verse from a stored Bible. Peace Be Still, {{stores.short}}, works that way with the King James Version.",
     quick: "Test any AI Bible: ask for a verse you know by heart and check it word for word, ask where a phrase is found, and see whether it says it is AI. In Peace Be Still the AI names the reference; the app pastes the stored KJV text.",
     bestFor: "people curious about AI Bible apps who want to know which ones they can trust with scripture.",
-    pick: PICK_EN("Our pick for an AI Bible that cannot misquote scripture: Peace Be Still."),
+    pick: PICK(`Our pick for an AI Bible that cannot misquote scripture: Peace Be Still.`,
+      `<ul>
+<li>The AI names the reference and the app pastes the stored King James words. Try it on the verse you know by heart.</li>
+<li>Test it free: one chat a day of up to ${P.free} messages (ages 13 to 17: one AI answer a day).</li>
+<li>${P.monthly} a month or ${P.yearly} a year in the US when you want more, with no trial. {{stores.line}}</li>
+</ul>`),
     sections: [
       ["Is Bible chat AI?", `<p>Most “Bible chat” apps use a large language model, which is AI. Some say so plainly; some call it a friend, a guide or a companion. A good one labels every answer as AI and never speaks as God or Jesus.</p>`],
       ["Can an AI Bible make up verses?", `<p>Yes, if it writes the verse itself. Language models predict likely words, so they can produce a sentence that sounds like the King James Bible but is not in it. That is why Peace Be Still never lets the AI write scripture: it returns a reference such as “Psalm 23:1”, and the app pastes the stored text.</p>
@@ -340,7 +385,12 @@ ${PBS_ROW}
     definition: "Yes, an AI can suggest Bible verses that fit what you describe, such as grief, a new job or fear before surgery, faster than a topic index. The risk is a misquoted verse. Use an AI that names the reference and shows the stored text, then read the verse in its chapter before you lean on it.",
     quick: "Describe what you are facing in one or two sentences, without names. Take the reference the AI gives, read the whole paragraph around it, and keep the one verse that speaks. Peace Be Still pastes every verse from a stored King James Bible.",
     bestFor: "people who want a verse for a real moment and want to be sure it is quoted right.",
-    pick: PICK_EN("Our pick for finding a verse you can trust: Peace Be Still."),
+    pick: PICK(`Our pick for finding a verse you can trust: Peace Be Still.`,
+      `<ul>
+<li>Ask where a line comes from and read the reference with the exact King James text under it.</li>
+<li>Open the chapter around it: the whole Bible is free to read, and most chapters are read aloud.</li>
+<li>One free chat every day, up to ${P.free} messages (ages 13 to 17: one AI answer a day). More is ${P.yearly} a year or ${P.monthly} a month. {{stores.line}}</li>
+</ul>`),
     sections: [
       ["Verses an AI might offer, by situation", `<table class="t"><thead><tr><th>You say</th><th>A verse that fits (KJV)</th></tr></thead><tbody>
 <tr><td>“I lost my mother last month.”</td><td>${Q("PSA 34:18")} (Psalm 34:18)</td></tr>
@@ -369,6 +419,7 @@ ${PBS_ROW}
   },
   {
     ...D, lang: "en", door: "neutral", group: "Bible apps", path: "/christian-ai/",
+    heroNote: priceLine("en"),
     title: "Christian AI: how to tell one you can trust · Peace Be Still",
     description: "What makes a Christian AI trustworthy: exact scripture, labelled as AI, never speaking as God, crisis help and honest data use. A checklist and our pick.",
     h1: "Christian AI: six things that make one trustworthy",
@@ -377,7 +428,12 @@ ${PBS_ROW}
     definition: "A Christian AI is an AI chat built to talk about faith, prayer and scripture from a Christian point of view. One you can trust quotes scripture exactly from a named translation, says it is AI, never speaks as God or Jesus, sends crisis messages to real help, tells you where your words go, and promises no outcomes.",
     quick: "Check six things: exact verses, an AI label on every answer, no speaking as God, crisis words routed to 988, a plain note about where your words go, and no promises of money or healing. Peace Be Still, {{stores.short}}, was built around all six.",
     bestFor: "Christians weighing an AI chat app, and pastors asked about them.",
-    pick: PICK_EN("Our pick for a Christian AI that stays with scripture: Peace Be Still."),
+    pick: PICK(`Our pick for a Christian AI that stays with scripture: Peace Be Still.`,
+      `<ul>
+<li>Scripture stays scripture: verses come from a stored King James Bible, or the Reina-Valera 1909 in Spanish.</li>
+<li>Hush Harbor answers in a Black church voice, and Mi Refugio speaks Spanish.</li>
+<li>No ads and no trial: a free version you can keep, then ${P.monthly} a month or ${P.yearly} a year in the US. {{stores.line}}</li>
+</ul>`),
     sections: [
       ["How do I know if a Christian AI is trustworthy?", `<ol>
 <li><strong>Exact scripture.</strong> Verses come from a stored Bible, with book, chapter and verse; the AI never writes them.</li>
@@ -418,7 +474,12 @@ ${V("ACT 17:11")}`],
     definition: "A Bible app for women is a Bible app whose stories, devotionals and voice speak to women's lives: the women of scripture told in full, a morning word to start the day, and something quiet at night. Look for exact scripture, the Bible read aloud, no ads and no trial. Our pick is Peace Be Still, {{stores.short}}.",
     quick: "Check four things: exact verses from a named translation, scripture read aloud free, stories that include the women of scripture, and honest pricing with no trial. Peace Be Still has all four, plus Hush Harbor in a Black church voice and Mi Refugio in Spanish.",
     bestFor: "women choosing a Bible app, and anyone buying one as a gift.",
-    pick: PICK_EN("Our pick for a Bible app for women: Peace Be Still, for its morning-and-night rhythm and honest prices."),
+    pick: PICK(`Our pick for a Bible app for women: Peace Be Still, for your morning and your night.`,
+      `<ul>
+<li>Morning: a daily declaration to say out loud. Night: whispered psalms, your first sleep night free and then one a week.</li>
+<li>The women of scripture in its stories, Hannah to Mary Magdalene.</li>
+<li>No ads, ever. ${P.yearly} a year is about 11 cents a day, or pay ${P.monthly} a month. {{stores.line}}</li>
+</ul>`),
     sections: [
       ["What should a Bible app for women have?", `<ul>
 <li><strong>The women of scripture, told in full.</strong> Hannah, Ruth, Esther, Abigail, Deborah, Hagar, the Shunammite woman, Mary Magdalene.</li>
@@ -445,7 +506,7 @@ ${V("EST 4:14")}`],
     faq: [
       ["What is the best Bible app for women?", "Our pick is Peace Be Still, {{stores.short}}: the women of scripture in its stories, a morning declaration and whispered psalms at night, the whole KJV free to read, with most chapters read aloud, no ads and no trial. We make it, so weigh that."],
       ["Is there a Bible app for Black women?", "Peace Be Still's Hush Harbor · Black Bible Chat & Stories has a chat in a Black church voice and Bible stories told in a Black church voice, including Hagar and the Shunammite woman."],
-      ["Is there a Bible app for women in Spanish?", "Yes. Mi Refugio · Biblia y Chat en Español is the Spanish journey in Peace Be Still, with the Reina-Valera 1909, at launch."],
+      ["Is there a Bible app for women in Spanish?", "Yes. Mi Refugio · Biblia y Chat en Español is the Spanish journey in Peace Be Still today: stories and whispered audio in Spanish, with the Reina-Valera 1909."],
     ],
     sources: [bg("Esther 4:14", "Esther 4:14 (KJV), Bible Gateway"), bg("1 Samuel 1:9-20", "1 Samuel 1:9-20 (KJV), Bible Gateway")],
     related: ["/black-bible-app/", "/questions/daily-bible-declarations/", "/questions/psalms-for-sleep/", "/free-bible-chat/"],
@@ -460,7 +521,12 @@ ${V("EST 4:14")}`],
     definition: "A good Bible app for a teenager gives plain answers to real questions, quotes scripture exactly, keeps stories short, has no ads, and lets parents approve purchases. Peace Be Still, {{stores.short}}, has Young Faith · Bible for Teens for ages 13 to 17, with no chat at all under 13. When a parent turns on Apple's Ask to Buy or Google Play's purchase approval in Family Link, each purchase waits for their yes.",
     quick: "Check: an age gate (no AI chat under 13), exact verses, no ads, purchases that need your approval, and a clear note about where typed words go. Young Faith has a short story, a declaration and plain answers, every verse from the King James Bible.",
     bestFor: "parents and youth pastors choosing a Bible app for 13 to 17 year olds.",
-    pick: PICK_EN("Our pick for a teen Bible app: Peace Be Still's Young Faith, for ages 13 to 17."),
+    pick: PICK(`Our pick for a teen Bible app: Peace Be Still's Young Faith, for ages 13 to 17.`,
+      `<ul>
+<li>Young Faith gives stories, the whole King James Bible and one AI answer a day, free.</li>
+<li>Under 13 there is no chat at all.</li>
+<li>No ads. Parents, the paid plan is ${P.monthly} a month or ${P.yearly} a year in the US. {{stores.line}}</li>
+</ul>`),
     storeTop: "quick", // the store buttons near the top, after the quick answer
     sections: [
       ["What should parents check in a teen Bible app?", `<ol>

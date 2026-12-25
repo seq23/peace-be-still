@@ -1,5 +1,5 @@
 // The Bible Chat pages (panel 22 Dec 2026): the one cancel page, what it shares with the promo-code and free
-// Bible chat pages, and the Spanish cancel page, which is built as a draft until a native reader passes it.
+// Bible chat pages, and the Spanish cancel page.
 // Cancel steps come first; every price is beside its source and date; nothing promises a refund.
 // The sign-up blocks are the empty <!-- signup --> markers: apply-cta.mjs fills them (parts.mjs signupHtml).
 import { claimText, facts } from "./parts.mjs";
@@ -97,8 +97,9 @@ const CANCEL_CHAT = `<p><strong>You can keep asking after you cancel. Peace Be S
 const D = { published: "2026-11-18", updated: "2026-12-22", publishedText: "18 Nov 2026", updatedText: BC_READ };
 
 export const CANCEL_PATH = "/questions/how-to-cancel-bible-chat-subscription/";
+export const ES_CANCEL_PATH = "/es/preguntas/como-cancelar-bible-chat/";
 export const CANCEL_PAGE = {
-  ...D, lang: "en", door: "neutral", group: "Cancelling a subscription", path: CANCEL_PATH, plainTitle: true,
+  ...D, lang: "en", door: "neutral", group: "Cancelling a subscription", path: CANCEL_PATH, alt: ES_CANCEL_PATH, plainTitle: true,
   title: "How to Cancel Bible Chat (iPhone, Android) + Refund Steps",
   description: "Stop the next Bible Chat charge in about a minute: exact iPhone and Android steps, how to ask for a refund, and a free Bible chat with no trial.",
   h1: "How to cancel Bible Chat on iPhone or Android",
@@ -172,14 +173,13 @@ ${legal()}`],
   related: ["/bible-chat-promo-code/", "/free-bible-chat/", "/compare/peace-be-still-vs-bible-chat/", "/bible-chat-alternative/"],
 };
 
-// The Spanish cancel page (panel: published once a native reader passes it, then this object moves into
-// questions.mjs PAGES). Built to site/drafts/ only. Steps: Apple's es-MX and Google's es-419 help pages.
+// The Spanish cancel page (approved 23 Dec 2026; sources re-read 24 Dec 2026). Steps: Apple's es-MX and Google's es-419 help pages.
 const APPLE_ES = "https://support.apple.com/es-mx/118428";
 const PLAY_ES = "https://support.google.com/googleplay/answer/7018481?hl=es-419";
 const esListing = `<a class="src" rel="nofollow noopener" href="${BIBLE_CHAT}">la ficha de Bible Chat en la App Store</a>`;
-export const ES_CANCEL_DRAFT = {
-  published: "2026-12-22", updated: "2026-12-22", publishedText: "22 dic 2026", updatedText: "22 dic 2026",
-  lang: "es", door: "neutral", group: "Cancelar una suscripci\u00f3n", path: "/es/preguntas/como-cancelar-bible-chat/", plainTitle: true,
+export const ES_CANCEL_PAGE = {
+  published: "2026-12-24", updated: "2026-12-24", publishedText: "24 dic 2026", updatedText: "24 dic 2026",
+  lang: "es", door: "neutral", group: "Cancelar una suscripci\u00f3n", path: ES_CANCEL_PATH, alt: CANCEL_PATH, plainTitle: true,
   title: "Cómo cancelar Bible Chat (iPhone, Android) y el reembolso",
   description: "Detén el próximo cobro de Bible Chat en un minuto: pasos en iPhone y Android, cómo pedir un reembolso y un chat bíblico gratis sin prueba.",
   h1: "Cómo cancelar Bible Chat en iPhone o Android",
@@ -187,7 +187,7 @@ export const ES_CANCEL_DRAFT = {
   definition: "<strong>Cancela donde pagaste. Borrar la app no detiene el cobro.</strong>",
   notAffiliated: "Bible Chat (Book Vitals Inc.)",
   sections: [
-    ["Cancelar Bible Chat en iPhone o iPad", `<p class="fine">${out(APPLE_ES, "Los pasos de Apple")}, leídos el 22 dic 2026:</p>
+    ["Cancelar Bible Chat en iPhone o iPad", `<p class="fine">${out(APPLE_ES, "Los pasos de Apple")}, leídos el 24 dic 2026:</p>
 <ol>
 <li>En Configuración, toca tu nombre.</li>
 <li>Toca Suscripciones.</li>
@@ -195,7 +195,7 @@ export const ES_CANCEL_DRAFT = {
 <li>Toca Cancelar suscripción. Es posible que debas desplazarte hacia abajo para ver el botón.</li>
 </ol>
 <p>¿No hay botón Cancelar, o ves un mensaje de vencimiento en texto rojo? Ya está cancelada.</p>`],
-    ["Cancelar Bible Chat en Android", `<p class="fine">${out(PLAY_ES, "Los pasos de Google Play")}, leídos el 22 dic 2026:</p>
+    ["Cancelar Bible Chat en Android", `<p class="fine">${out(PLAY_ES, "Los pasos de Google Play")}, leídos el 24 dic 2026:</p>
 <ol>
 <li>En tu dispositivo Android, ve a tus suscripciones en Google Play.</li>
 <li>Selecciona la suscripción de Bible Chat.</li>
@@ -213,17 +213,17 @@ export const ES_CANCEL_DRAFT = {
 ${shot("app-screen-es-chat", "La pantalla del chat de Peace Be Still en español: una respuesta con su versículo de la Reina-Valera 1909, marcada IA, no es un pastor ni una persona", "Tu chat gratis, con el versículo a la vista.", true, 650)}
 </section>`],
     ["Lo que pagas: Bible Chat y Peace Be Still", `<p class="price-line"><strong>$4.99 a la semana son unos $259 al año. Peace Be Still cuesta ${yearly} por todo el año.</strong></p>
-<p class="fine">Bible Chat también lista planes anuales de $39.99 y $59.99. Precios de la App Store de EE. UU., leídos el 22 dic 2026 (${esListing}).</p>
+<p class="fine">Bible Chat también lista planes anuales de $39.99 y $59.99. Precios de la App Store de EE. UU., leídos el 24 dic 2026 (${esListing}).</p>
 <table class="t cmp"><thead><tr><td></td><th scope="col">Bible Chat</th><th scope="col">Peace Be Still</th></tr></thead><tbody>
 ${row("Semanal", "$4.99 después de su prueba. Su lista también muestra de $2.99 a $6.99.", "No hay")}
 ${row("Mensual", "De $4.99 a $19.99", monthly)}
 ${row("Anual", "$39.99 y $59.99", yearly)}
 ${row("Prueba gratis que se vuelve plan", "7 días", "No hay. Lo gratis sigue gratis")}
-${row("Chat gratis", `Su sitio habla de un número limitado de conversaciones con IA; no hallamos la cifra`, `Hasta ${N} mensajes al día (de 13 a 17 años: una respuesta de IA)`)}
+${row("Chat gratis", `Su sitio habla de un número limitado de conversaciones con IA; no hallamos la cifra`, `Hasta ${N} mensajes al día (de 13 a 17 años: una respuesta de la IA al día)`)}
 ${row("Chat de pago", "Ver su ficha", claimText("es"))}
 </tbody></table>`],
-    [`Chat bíblico gratis: hasta ${N} mensajes cada día`, `<p><strong>Hasta ${N} mensajes gratis de chat bíblico cada día. Sin prueba. Sin anuncios.</strong> El chat en español responde con la Reina-Valera 1909.</p>
-<p class="fine">Un chat al día. De 13 a 17 años: una respuesta de IA al día. El chat gratis es compartido, así que en un día muy ocupado puede acabarse hasta mañana. Va a un servicio de IA gratuito que puede guardar y usar lo que escribes, así que no pongas nombres.</p>`],
+    [`Chat bíblico gratis, sin prueba`, `<p><strong>Hasta ${N} mensajes gratis de chat bíblico cada día (de 13 a 17 años: una respuesta de la IA al día). Sin prueba. Sin anuncios.</strong> El chat en español responde con la Reina-Valera 1909.</p>
+<p class="fine">Un chat al día. El chat gratis es compartido, así que en un día muy ocupado puede acabarse hasta mañana. Va a un servicio de IA gratuito que puede guardar y usar lo que escribes, así que no pongas nombres.</p>`],
     [null, `<section class="qa">${signup("middle")}
 ${shot("app-screen-es-story", "Una historia de Peace Be Still en español, La hija de Jairo, con su pintura y el versículo de la Reina-Valera 1909", "La historia de hoy, gratis.", false, 650)}
 </section>`],
@@ -241,12 +241,11 @@ ${shot("app-screen-es-story", "Una historia de Peace Be Still en español, La hi
     ["¿Puedo pedir un reembolso de Bible Chat?", "Puedes pedirlo en la tienda que te cobró. Cancelar no devuelve el último cobro. Apple o Google deciden."],
   ],
   sources: [
-    ["Bible Chat: ficha de la App Store (EE. UU.), leída el 22 dic 2026", BIBLE_CHAT],
-    ["Bible Chat: términos y condiciones (en inglés), leídos el 22 dic 2026", BC_TERMS, "nofollow"],
+    ["Bible Chat: ficha de la App Store (EE. UU.), leída el 24 dic 2026", BIBLE_CHAT],
+    ["Bible Chat: términos y condiciones (en inglés), leídos el 24 dic 2026", BC_TERMS, "nofollow"],
     ["Soporte de Apple: cancela una suscripción de Apple", APPLE_ES],
     ["Ayuda de Google Play: cancela, pausa o cambia una suscripción", PLAY_ES],
   ],
   relatedTitle: "Sigue leyendo",
   related: ["/es/chat-biblico-gratis/"],
 };
-export const DRAFTS = [ES_CANCEL_DRAFT];

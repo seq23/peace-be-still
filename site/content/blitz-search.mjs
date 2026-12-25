@@ -8,7 +8,7 @@
 //   is on main; then CHAT_VERSES becomes "quotes Scripture word for word".
 // - Grief and caregiver pages promise no outcome and carry 988 and findahelpline.com.
 import { V, Q, F, bg, KJV_SRC, RV_SRC } from "./blitz-common.mjs";
-import { claimText } from "./parts.mjs";
+import { claimText, priceLine } from "./parts.mjs";
 
 const D21 = { published: "2026-11-21", updated: "2026-11-21", publishedText: "21 Nov 2026", updatedText: "21 Nov 2026" };
 const DES21 = { published: "2026-11-21", updated: "2026-11-21", publishedText: "21 nov 2026", updatedText: "21 nov 2026" };
@@ -317,6 +317,7 @@ ${PLAY_STEPS}`],
   // ---- 6a. Daily Bible verse app (1,900 a month)
   {
     ...D21, lang: "en", door: "neutral", group: "Bible apps", path: "/daily-bible-verse-app/",
+    heroNote: priceLine("en"),
     title: "Daily Bible verse app: free, with no ads · Peace Be Still",
     description: "What a daily Bible verse app should do: one verse each morning from a named translation, no pop-ups, no ads, easy sharing, and at most one gentle reminder.",
     h1: "Daily Bible verse app: one verse a morning, and nothing in the way",

@@ -24,7 +24,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { ORG_SPLIT, TOKEN_ENV } from '../threads/buffer.mjs';
 import { SPLIT, quotedVerses, slotUtc } from '../threads/threads_loop.mjs';
-import { frameHash, frameHtml, postFrames } from './frames.mjs';
+import { frameHash, frameHtml, frameText, postFrames } from './frames.mjs';
 import { FB_LINK, HH_AI, HH_FULL, fbText, igProblems, igStoreText, italicProblem, main, planRun, postInput, slotsAhead } from './ig_loop.mjs';
 
 const bank = JSON.parse(fs.readFileSync('data/instagram/posts.json', 'utf8'));
@@ -35,6 +35,8 @@ const LIVE = { app_store_url: 'https://apps.apple.com/app/id0000000000' };
 const STORE_NOW = JSON.parse(fs.readFileSync('site/config/store.json', 'utf8'));
 const soonLock = { frames: Object.fromEntries(bank.posts.flatMap((p) => postFrames(p).map(({ file, frame }) => [file, { hash: frameHash(frame, p.lang, false) }]))) };
 const SENSITIVE = /\b(?:died|dies|death|dead|funeral|grie(?:f|ving)|passed away|cancer|hospital|diagnos\w*|chemo|sick|illness|abus\w*|police|cops?|arrest\w*|missing child|kidnap\w*|overdose|suicid\w*|murder\w*|shot|muri[óo]|polic[íi]a|c[áa]ncer)\b/i;
+const SOON = /coming (?:to iphone )?soon|muy pronto/i;
+const STORE_HELD = /: store wording before the store link is set|: no "coming soon"/;
 const fails = [];
 const check = async (name, fn) => { try { await fn(); } catch (e) { fails.push(`${name}: ${e.message.split('\n')[0]}`); } };
 
@@ -55,7 +57,14 @@ await check('bank shape', () => {
 });
 for (const p of bank.posts) await check(p.id, () => {
   assert.ok(['Chat', 'Story', 'Verse', 'About'].includes(p.kind), p.kind);
-  assert.deepEqual(igProblems(p, {}, soonLock), [], 'queue-time check (coming soon)');
+  // A post written since the app reached both stores says so in its own words, so with no store link it
+  // must be held for that and for nothing else; an older one (written "coming soon") passes as it is.
+  const off = igProblems(p, {}, soonLock);
+  if (SOON.test(p.caption)) assert.deepEqual(off, [], 'queue-time check (coming soon)');
+  else {
+    assert.ok(off.some((x) => STORE_HELD.test(x)), 'not held with no store link');
+    assert.deepEqual(off.filter((x) => !STORE_HELD.test(x)), [], 'queue-time check (no store link)');
+  }
   assert.deepEqual(igProblems(p, LIVE), [], 'queue-time check (store live)');
   assert.deepEqual(igProblems(p, STORE_NOW, lock), [], 'the committed pictures match store.json (run npm run ig:render)');
   if (p.kind === 'Chat' || p.kind === 'Story' || p.kind === 'Verse') assert.ok(quotedVerses(p.caption).length >= 1, 'no verse in the caption');
@@ -63,6 +72,18 @@ for (const p of bank.posts) await check(p.id, () => {
     const words = `${p.caption}\n${JSON.stringify(p.frames)}`;
     assert.ok(!SENSITIVE.test(words), `sensitive subject: ${words.match(SENSITIVE)?.[0]}`);
   }
+});
+
+// A post that has gone out is history; one that has not may not still promise the app "soon".
+const posted = JSON.parse(fs.readFileSync('data/instagram/posted.json', 'utf8')).posts;
+await check('nothing unpublished still says coming soon', () => {
+  if (!STORE_NOW.app_store_url) return;
+  for (const p of bank.posts.filter((x) => !posted[x.id])) {
+    const words = [p.caption, p.reel?.caption ?? '', ...postFrames(p).map(({ frame }) => frameText(frame, p.lang, false))].join('\n');
+    assert.ok(!SOON.test(words), `${p.id}: ${words.match(SOON)?.[0]}`);
+  }
+  const newest = bank.posts.find((x) => x.id === 'p18');
+  assert.match(frameText(newest.frames[0], newest.lang, false), /On the App Store and Google Play/, 'the foot a picture gets when its post names none');
 });
 
 // 2. the check catches what must never go out

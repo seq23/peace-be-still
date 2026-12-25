@@ -113,7 +113,7 @@ export function frameHtml(frame, { lang = 'en', live = false, fontsCss = '' } = 
   const main = `<div class="main${frame.chat ? ' chat' : ''}"${frame.mainStyle ? ` style="${frame.mainStyle}"` : ''}>${frame.blocks.map((b) => block(b, ctx)).join('')}</div>`;
   const foot = frame.foot && !Array.isArray(frame.foot) && frame.foot.only
     ? `<div class="foot"><span class="soon" style="margin-left:0;text-align:left">${esc(frame.foot.only)}</span></div>`
-    : `<div class="foot">${mark(dark, 64)}<span class="wm">Peace Be Still</span><span class="soon">${(frame.foot ?? ['Coming soon', 'to iPhone']).map(esc).join('<br>')}</span></div>`;
+    : `<div class="foot">${mark(dark, 64)}<span class="wm">Peace Be Still</span><span class="soon">${(frame.foot ?? ['On the App Store', 'and Google Play']).map(esc).join('<br>')}</span></div>`;
   const inner = `${label}${main}${frame.wave ? WAVE(dark) : ''}${foot}`;
   const html = storeFrameText(`<!doctype html><html><head><meta charset="utf-8"><style>:root{--h:${h}px}\n${fontsCss}${CSS}${frame.css ?? ''}</style></head><body class="${frame.theme}">${inner}</body></html>`, live);
   return { html, verses: ctx.verses, h };

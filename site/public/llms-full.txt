@@ -2,7 +2,7 @@
 
 > Every public page of https://peacebestillapp.com, one section per page, built from the pages themselves each time the site is built (the page list is https://peacebestillapp.com/sitemap.xml). The short guide is https://peacebestillapp.com/llms.txt.
 
-263 pages.
+264 pages.
 
 <!-- page: https://peacebestillapp.com/ door=neutral -->
 Title: Peace Be Still: Bible and Manifesting App for iPhone and Android
@@ -11,9 +11,11 @@ Updated: 2026-11-21
 
 # Peace Be Still · on the App Store and Google PlayThe Bible or manifesting: a great calm, every night.
 
-With a paid plan: unlimited chat. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI.
-
 Calm nights and daily words, in the way that fits you: the Bible, or manifesting. Peace Be Still is a phone app for the end of the day: it asks one question, “What do you need tonight?”, and opens one of two doors. It is free to start, with no ads and no trial.
+
+Free to start. A paid plan is $7.99 a month or $39.99 a year in the US, with no trial.
+
+With a paid plan: unlimited chat. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI.
 
 ## Two doors. Pick yours.
 
@@ -185,7 +187,7 @@ $0
 
 - A daily declaration
 
-- A journal that stays on your phone, and share cards
+- A private journal we never receive, and share cards
 
 - In God's Word: the whole King James Bible to read, chapters read aloud, and today's Bible story
 
@@ -274,7 +276,7 @@ Free to start. $7.99 a month or $39.99 a year, no trial. It is one app with two 
 
 ## Quick answer
 
-Choose Peace Be Still to picture what you hope for at night and say it out loud in the morning, with the King James Bible in the same app: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a journal that stays on your phone, and nothing billed by the week. No ads, no trial.
+Choose Peace Be Still to picture what you hope for at night and say it out loud in the morning, with the King James Bible in the same app: 30 whispered Imagination Nights, Morning Word · Daily Declarations, a private journal we never receive, and nothing billed by the week. No ads, no trial.
 
 Every fact about another app here is from its own US App Store listing, linked, with the day it was read.
 
@@ -284,7 +286,7 @@ Our pick
 
 Our pick: Peace Be Still.
 
-- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. On the App Store and Google Play.
+- A free version that stays free: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a private journal we never receive. On the App Store and Google Play.
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -304,7 +306,7 @@ A practice for your own mind, not a promise of any result.
 
 ## Write it, say it, sleep on it
 
-- Write it: your scene in the journal, as if it is true now. Free, and it stays on your phone.
+- Write it: your scene in the journal, as if it is true now. Free, and we never receive it.
 
 - Say it: one Morning Word line out loud. Free every day.
 
@@ -486,11 +488,11 @@ Manifest, by Transcend Labs Inc..
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 ## What is free in Peace Be Still, and what a plan adds
 
-- Free, for good: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a journal that stays on your phone. No ads.
+- Free, for good: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a private journal we never receive. No ads.
 
 - A plan ($7.99 a month or $39.99 a year): chat that remembers what you share, an Imagination Night every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.
 
@@ -858,17 +860,11 @@ Our pick
 
 Our pick for finding a verse you can trust: Peace Be Still.
 
-- No trial and no weekly plan: $7.99 a month or $39.99 a year in the US, the price shown before you tap.
+- Ask where a line comes from and read the reference with the exact King James text under it.
 
-- A free version that stays free: the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night and then one a week, and a daily declaration.
+- Open the chapter around it: the whole Bible is free to read, and most chapters are read aloud.
 
-- No ads, ever.
-
-- Every verse pasted word for word from a stored King James Version (Reina-Valera 1909 in Spanish). The AI never writes a verse.
-
-- Hush Harbor · Black Bible Chat & Stories, in a Black church voice, and Mi Refugio in Spanish, both in the app.
-
-- Cancel any time, from a link on the paid screen. On the App Store and Google Play.
+- One free chat every day, up to 5 messages (ages 13 to 17: one AI answer a day). More is $39.99 a year or $7.99 a month. On the App Store and Google Play.
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -955,17 +951,11 @@ Our pick
 
 Our pick for an AI Bible that cannot misquote scripture: Peace Be Still.
 
-- No trial and no weekly plan: $7.99 a month or $39.99 a year in the US, the price shown before you tap.
+- The AI names the reference and the app pastes the stored King James words. Try it on the verse you know by heart.
 
-- A free version that stays free: the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night and then one a week, and a daily declaration.
+- Test it free: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
 
-- No ads, ever.
-
-- Every verse pasted word for word from a stored King James Version (Reina-Valera 1909 in Spanish). The AI never writes a verse.
-
-- Hush Harbor · Black Bible Chat & Stories, in a Black church voice, and Mi Refugio in Spanish, both in the app.
-
-- Cancel any time, from a link on the paid screen. On the App Store and Google Play.
+- $7.99 a month or $39.99 a year in the US when you want more, with no trial. On the App Store and Google Play.
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -1045,17 +1035,11 @@ Our pick
 
 Our pick for a teen Bible app: Peace Be Still's Young Faith, for ages 13 to 17.
 
-- No trial and no weekly plan: $7.99 a month or $39.99 a year in the US, the price shown before you tap.
+- Young Faith gives stories, the whole King James Bible and one AI answer a day, free.
 
-- A free version that stays free: the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night and then one a week, and a daily declaration.
+- Under 13 there is no chat at all.
 
-- No ads, ever.
-
-- Every verse pasted word for word from a stored King James Version (Reina-Valera 1909 in Spanish). The AI never writes a verse.
-
-- Hush Harbor · Black Bible Chat & Stories, in a Black church voice, and Mi Refugio in Spanish, both in the app.
-
-- Cancel any time, from a link on the paid screen. On the App Store and Google Play.
+- No ads. Parents, the paid plan is $7.99 a month or $39.99 a year in the US. On the App Store and Google Play.
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -1136,19 +1120,13 @@ What this page is best for: women choosing a Bible app, and anyone buying one as
 
 Our pick
 
-Our pick for a Bible app for women: Peace Be Still, for its morning-and-night rhythm and honest prices.
+Our pick for a Bible app for women: Peace Be Still, for your morning and your night.
 
-- No trial and no weekly plan: $7.99 a month or $39.99 a year in the US, the price shown before you tap.
+- Morning: a daily declaration to say out loud. Night: whispered psalms, your first sleep night free and then one a week.
 
-- A free version that stays free: the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night and then one a week, and a daily declaration.
+- The women of scripture in its stories, Hannah to Mary Magdalene.
 
-- No ads, ever.
-
-- Every verse pasted word for word from a stored King James Version (Reina-Valera 1909 in Spanish). The AI never writes a verse.
-
-- Hush Harbor · Black Bible Chat & Stories, in a Black church voice, and Mi Refugio in Spanish, both in the app.
-
-- Cancel any time, from a link on the paid screen. On the App Store and Google Play.
+- No ads, ever. $39.99 a year is about 11 cents a day, or pay $7.99 a month. On the App Store and Google Play.
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -1214,7 +1192,7 @@ Peace Be Still's Hush Harbor · Black Bible Chat & Stories has a chat in a Black
 
 ### Is there a Bible app for women in Spanish?
 
-Yes. Mi Refugio · Biblia y Chat en Español is the Spanish journey in Peace Be Still, with the Reina-Valera 1909, at launch.
+Yes. Mi Refugio · Biblia y Chat en Español is the Spanish journey in Peace Be Still today: stories and whispered audio in Spanish, with the Reina-Valera 1909.
 
 ## Keep reading
 
@@ -1238,6 +1216,8 @@ Updated: 2026-12-19
 # Looking for a Bible chat alternative? What to compare first
 
 A Bible chat alternative is another app you can switch to when the one you use costs too much, starts with a trial you did not want, or gets scripture wrong. Before switching, compare five things: the price in dollars, whether there is a trial, whether there is a weekly plan, whether there are ads, and whether the verses come from a real stored Bible.
+
+Free to start. A paid plan is $7.99 a month or $39.99 a year in the US, with no trial.
 
 ## Quick answer
 
@@ -1605,6 +1585,8 @@ Updated: 2026-11-18
 
 A Black Bible chat is a Bible chat app that talks the way the Black church talks: warm, plain, with the cadence of a Sunday sermon and the wisdom of the church mothers, and with verses quoted exactly. In Peace Be Still, that is the journey called Hush Harbor · Black Bible Chat & Stories, on the App Store and Google Play.
 
+Free to start. A paid plan is $7.99 a month or $39.99 a year in the US, with no trial.
+
 ## Quick answer
 
 Hush Harbor is a chat in a Black church voice that answers with King James verses pasted word for word from a stored copy, plus a daily Bible story told in that voice. The free version includes one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day) and today's story.
@@ -1679,6 +1661,8 @@ Updated: 2026-11-18
 
 A Christian AI is an AI chat built to talk about faith, prayer and scripture from a Christian point of view. One you can trust quotes scripture exactly from a named translation, says it is AI, never speaks as God or Jesus, sends crisis messages to real help, tells you where your words go, and promises no outcomes.
 
+Free to start. A paid plan is $7.99 a month or $39.99 a year in the US, with no trial.
+
 ## Quick answer
 
 Check six things: exact verses, an AI label on every answer, no speaking as God, crisis words routed to 988, a plain note about where your words go, and no promises of money or healing. Peace Be Still, on the App Store and Google Play, was built around all six.
@@ -1689,17 +1673,11 @@ Our pick
 
 Our pick for a Christian AI that stays with scripture: Peace Be Still.
 
-- No trial and no weekly plan: $7.99 a month or $39.99 a year in the US, the price shown before you tap.
+- Scripture stays scripture: verses come from a stored King James Bible, or the Reina-Valera 1909 in Spanish.
 
-- A free version that stays free: the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night and then one a week, and a daily declaration.
+- Hush Harbor answers in a Black church voice, and Mi Refugio speaks Spanish.
 
-- No ads, ever.
-
-- Every verse pasted word for word from a stored King James Version (Reina-Valera 1909 in Spanish). The AI never writes a verse.
-
-- Hush Harbor · Black Bible Chat & Stories, in a Black church voice, and Mi Refugio in Spanish, both in the app.
-
-- Cancel any time, from a link on the paid screen. On the App Store and Google Play.
+- No ads and no trial: a free version you can keep, then $7.99 a month or $39.99 a year in the US. On the App Store and Google Play.
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -1784,6 +1762,8 @@ Updated: 2026-11-21
 # Daily Bible verse app: one verse a morning, and nothing in the way
 
 A daily Bible verse app gives you one verse of scripture each day, usually in the morning, with its book, chapter and verse. The good ones get out of the way: the verse comes first, there are no pop-ups or ads in front of it, you can share it, and the reminder is one gentle nudge you chose, not a stream of notifications.
+
+Free to start. A paid plan is $7.99 a month or $39.99 a year in the US, with no trial.
 
 ## Quick answer
 
@@ -1880,9 +1860,11 @@ Updated: 2026-11-21
 
 # Peace Be Still · en el App Store y Google PlayLa Biblia o la manifestación: una gran calma, cada noche.
 
-Con un plan de pago: chat ilimitado. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
-
 Noches tranquilas y palabras para el día, a tu manera: la Biblia, o la manifestación. Peace Be Still es una app para el final del día que hace una sola pregunta, “¿Qué necesitas esta noche?”, y abre una de dos puertas. Empezar es gratis, sin anuncios y sin prueba.
+
+Gratis para empezar. El plan de pago cuesta $7.99 al mes o $39.99 al año en EE. UU., sin prueba.
+
+Con un plan de pago: chat ilimitado. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
 
 ## Dos puertas. Elige la tuya.
 
@@ -2038,7 +2020,7 @@ $0
 
 - Una declaración diaria
 
-- Un diario que se queda en tu teléfono, y tarjetas para compartir
+- Un diario privado que nunca recibimos, y tarjetas para compartir
 
 - En la Palabra de Dios: la Biblia completa para leer y la historia bíblica de hoy
 
@@ -2206,7 +2188,7 @@ Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas
 
 - Mañana: di una frase en voz alta con Morning Word. La frase del día es gratis.
 
-- Cuando quieras: escribe tu escena en el diario, como si ya fuera cierta. El diario es gratis y se queda en tu teléfono.
+- Cuando quieras: escribe tu escena en el diario, como si ya fuera cierta. El diario es gratis y nunca lo recibimos.
 
 - Noche: duérmete con una Imagination Night, una escena leída en voz baja con la pantalla oscura. Con un plan de pago, las personas adultas además pueden escribir su propia noche.
 
@@ -2230,7 +2212,7 @@ Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada re
 
 ## ¿Qué es gratis y qué suma un plan?
 
-- Gratis, para siempre: la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario que se queda en tu teléfono. Sin anuncios.
+- Gratis, para siempre: la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario privado que nunca recibimos. Sin anuncios.
 
 - Un plan ($7.99 al mes o $39.99 al año): chat que recuerda lo que compartes, una sesión cada noche y otras hechas para ti, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.
 
@@ -2287,11 +2269,15 @@ Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualiza
 <!-- page: https://peacebestillapp.com/es/preguntas/ door=neutral -->
 Title: Preguntas sobre la Biblia y el sueño · Peace Be Still
 URL: https://peacebestillapp.com/es/preguntas/
-Updated: 2026-12-22
+Updated: 2026-12-24
 
 # Preguntas
 
 Respuestas claras, con versículos citados palabra por palabra.
+
+## Cancelar una suscripción
+
+- Para todosCómo cancelar Bible ChatDetén el próximo cobro de Bible Chat en un minuto: pasos en iPhone y Android, cómo pedir un reembolso y un chat bíblico gratis sin prueba.
 
 ## Chat bíblico
 
@@ -2383,7 +2369,7 @@ Respuestas claras, con versículos citados palabra por palabra.
 
 - Palabra de DiosDeclaraciones de feDeclaraciones para decir con fe, cada una con su versículo.
 
-Por Peace Be Still · una app de Spry Labs · Actualizado el 22 dic 2026
+Por Peace Be Still · una app de Spry Labs · Actualizado el 24 dic 2026
 
 <!-- page: https://peacebestillapp.com/es/preguntas/abraham-hicks-ensenanzas/ door=mindset -->
 Title: Las enseñanzas de Abraham-Hicks · Peace Be Still
@@ -2434,7 +2420,7 @@ Aquí nombramos a Abraham-Hicks solo para explicar una enseñanza pública. Peac
 
 - Chat de Mentalidad: escribe lo que tienes en mente y recibe una respuesta corta y tranquila, marcada como IA; no es un consejero ni una persona. El chat gratis (uno al día, hasta 5 mensajes; de 13 a 17 años: una respuesta de la IA al día) usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero. Con un plan de pago, hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -2718,7 +2704,7 @@ La puerta de Mentalidad de Peace Be Still te da una frase cada mañana y la mism
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -2932,7 +2918,7 @@ Las declaraciones de Mentalidad de Peace Be Still usan esta misma voz en present
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -3186,6 +3172,154 @@ Vuelve a empezar en la próxima comida o al día siguiente. El ayuno no es un ex
 - Mateo 6:16-18 (RVES), Bible Gateway
 
 Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualizado 21 nov 2026
+
+<!-- page: https://peacebestillapp.com/es/preguntas/como-cancelar-bible-chat/ door=neutral -->
+Title: Cómo cancelar Bible Chat (iPhone, Android) y el reembolso
+URL: https://peacebestillapp.com/es/preguntas/como-cancelar-bible-chat/
+Updated: 2026-12-24
+
+# Cómo cancelar Bible Chat en iPhone o Android
+
+Cancela donde pagaste. Borrar la app no detiene el cobro.
+
+## Cancelar Bible Chat en iPhone o iPad
+
+Los pasos de Apple, leídos el 24 dic 2026:
+
+- En Configuración, toca tu nombre.
+
+- Toca Suscripciones.
+
+- Toca la suscripción de Bible Chat.
+
+- Toca Cancelar suscripción. Es posible que debas desplazarte hacia abajo para ver el botón.
+
+¿No hay botón Cancelar, o ves un mensaje de vencimiento en texto rojo? Ya está cancelada.
+
+## Cancelar Bible Chat en Android
+
+Los pasos de Google Play, leídos el 24 dic 2026:
+
+- En tu dispositivo Android, ve a tus suscripciones en Google Play.
+
+- Selecciona la suscripción de Bible Chat.
+
+- Presiona Cancelar suscripción.
+
+- Sigue las instrucciones.
+
+## ¿Pagaste con tarjeta en la web?
+
+Los términos de Bible Chat (en inglés) dicen que si pagaste con Stripe, cancelas desde su app. Si no funciona, escribe a support@thebiblechat.com.
+
+## ¿Te acaban de cobrar? Cómo pedir un reembolso
+
+Cancelar detiene el próximo cobro. No devuelve el último. Apple o Google deciden.
+
+- Si pagaste por Apple: entra en reportaproblem.apple.com y pide el reembolso de ese cobro.
+
+- Si pagaste por Google Play: sigue las políticas de reembolso de Google Play.
+
+- Si pagaste con tarjeta en la web: escribe a support@thebiblechat.com. Sus términos dicen que, por lo demás, los pagos no se reembolsan, salvo que la ley diga otra cosa.
+
+## ¿Ya basta de pagar por semana? Chatea gratis esta noche.
+
+Hasta 5 mensajes gratis cada día (de 13 a 17 años: una respuesta de la IA al día). Sin prueba, sin plan semanal, sin tarjeta para empezar.
+
+-
+
+-
+
+De 13 a 17 años: una respuesta de la IA al día.
+
+Tu chat gratis, con el versículo a la vista.
+
+## Lo que pagas: Bible Chat y Peace Be Still
+
+$4.99 a la semana son unos $259 al año. Peace Be Still cuesta $39.99 por todo el año.
+
+Bible Chat también lista planes anuales de $39.99 y $59.99. Precios de la App Store de EE. UU., leídos el 24 dic 2026 (la ficha de Bible Chat en la App Store).
+
+| Bible Chat | Peace Be Still
+
+Semanal | $4.99 después de su prueba. Su lista también muestra de $2.99 a $6.99. | No hay
+
+Mensual | De $4.99 a $19.99 | $7.99
+
+Anual | $39.99 y $59.99 | $39.99
+
+Prueba gratis que se vuelve plan | 7 días | No hay. Lo gratis sigue gratis
+
+Chat gratis | Su sitio habla de un número limitado de conversaciones con IA; no hallamos la cifra | Hasta 5 mensajes al día (de 13 a 17 años: una respuesta de la IA al día)
+
+Chat de pago | Ver su ficha | Con un plan de pago: chat bíblico ilimitado. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
+
+## Chat bíblico gratis, sin prueba
+
+Hasta 5 mensajes gratis de chat bíblico cada día (de 13 a 17 años: una respuesta de la IA al día). Sin prueba. Sin anuncios. El chat en español responde con la Reina-Valera 1909.
+
+Un chat al día. El chat gratis es compartido, así que en un día muy ocupado puede acabarse hasta mañana. Va a un servicio de IA gratuito que puede guardar y usar lo que escribes, así que no pongas nombres.
+
+## Escucha la Biblia en español.
+
+La historia de hoy y la Biblia completa son gratis.
+
+-
+
+-
+
+De 13 a 17 años: una respuesta de la IA al día.
+
+La historia de hoy, gratis.
+
+## ¿Por qué Bible Chat me sigue cobrando?
+
+- Borraste la app, pero no cancelaste.
+
+- Está en otra cuenta. Revisa cada Cuenta de Apple o de Google que uses.
+
+- Pagaste en la web. Ese cobro no aparece en las suscripciones del teléfono.
+
+- Se renovó antes de que cancelaras. Sus términos piden al menos 24 horas antes de la renovación.
+
+## Quédate con tus $4.99 esta semana.
+
+Empieza gratis y sigue gratis. ¿Quieres chat bíblico sin límite? $7.99 al mes o $39.99 al año, con el precio a la vista antes de tocar.
+
+Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles.
+
+-
+
+-
+
+De 13 a 17 años: una respuesta de la IA al día.
+
+Nosotros hacemos Peace Be Still, así que toma nuestra recomendación con eso en mente. No estamos afiliados con Bible Chat ni con Book Vitals Inc.; los nombres solo identifican las apps. Las respuestas del chat son de IA, no de un pastor, terapeuta ni médico. Si estás pensando en hacerte daño, llama o envía un texto al 988 (EE. UU.).
+
+## ¿Qué más se pregunta?
+
+### ¿Borrar Bible Chat cancela mi suscripción?
+
+No. Borrar la app no detiene el cobro. Cancélala en la Configuración del iPhone o en Google Play, donde hayas pagado.
+
+### ¿Puedo pedir un reembolso de Bible Chat?
+
+Puedes pedirlo en la tienda que te cobró. Cancelar no devuelve el último cobro. Apple o Google deciden.
+
+## Sigue leyendo
+
+- Chat bíblico gratis: qué es gratis de verdad, y por cuánto tiempo
+
+## Fuentes
+
+- Bible Chat: ficha de la App Store (EE. UU.), leída el 24 dic 2026
+- Bible Chat: términos y condiciones (en inglés), leídos el 24 dic 2026
+- Soporte de Apple: cancela una suscripción de Apple
+- Ayuda de Google Play: cancela, pausa o cambia una suscripción
+
+Peace Be Still no está afiliada con Bible Chat (Book Vitals Inc.) ni con ninguna app nombrada aquí. Los nombres se usan solo para identificar las apps.
+
+Por Peace Be Still · una app de Spry Labs · Publicado 24 dic 2026 · Actualizado 24 dic 2026
 
 <!-- page: https://peacebestillapp.com/es/preguntas/como-manifestar/ door=mindset -->
 Title: Cómo manifestar: un método tranquilo y honesto · Peace Be Still
@@ -3677,9 +3811,9 @@ Para quién es esta página: quien empieza un diario de gratitud o quiere retoma
 
 ## ¿Se puede llevar un diario de gratitud en Peace Be Still?
 
-La puerta de Mentalidad de Peace Be Still tiene un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes.
+La puerta de Mentalidad de Peace Be Still tiene un diario privado: Peace Be Still nunca recibe lo que escribes.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 - Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
 
@@ -3752,7 +3886,7 @@ Aquí nombramos a Abraham-Hicks solo para explicar una enseñanza pública. Peac
 
 - Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -3827,9 +3961,9 @@ Elige un momento fijo, mejor en la noche, y di o escribe una sola frase con un d
 
 ## ¿Dónde está la gratitud en Peace Be Still?
 
-La puerta de Mentalidad de Peace Be Still tiene un diario que se queda en tu teléfono y una sesión nocturna sobre la gratitud, “Gracias desde ahora”.
+La puerta de Mentalidad de Peace Be Still tiene un diario privado que nunca recibimos y una sesión nocturna sobre la gratitud, “Gracias desde ahora”.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 - Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
 
@@ -4016,7 +4150,7 @@ Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Pe
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -4095,7 +4229,7 @@ Peace Be Still tiene noches susurradas como Someone Glad to See You, The Talk Th
 
 - Chat de Mentalidad: escribe lo que tienes en mente y recibe una respuesta corta y tranquila, marcada como IA; no es un consejero ni una persona. El chat gratis (uno al día, hasta 5 mensajes; de 13 a 17 años: una respuesta de la IA al día) usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero. Con un plan de pago, hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -4171,7 +4305,7 @@ Aquí nombramos a Abraham-Hicks solo para explicar una enseñanza pública. Peac
 
 - Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -4321,9 +4455,9 @@ Es una práctica para tu propia mente, no la promesa de ningún resultado. No re
 
 ## Haz el método 369 con Peace Be Still
 
-Hazlo en la app: escribe tus frases de 3, 6 y 9 en el diario (es gratis y se queda en tu teléfono; no las cuenta por ti), di tu frase en voz alta con Morning Word y termina la noche dentro de la escena con una Imagination Night.
+Hazlo en la app: escribe tus frases de 3, 6 y 9 en el diario (es gratis y nunca lo recibimos; no las cuenta por ti), di tu frase en voz alta con Morning Word y termina la noche dentro de la escena con una Imagination Night.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
@@ -4347,7 +4481,7 @@ La mayoría de las versiones dicen 33 o 45 días.
 
 ### ¿Hay una app para el método 369?
 
-Peace Be Still tiene un diario para tus frases que se queda en tu teléfono, una frase diaria para decir en voz alta y sesiones nocturnas, en el App Store y en Google Play. El papel también cuenta.
+Peace Be Still tiene un diario privado para tus frases que nunca recibimos, una frase diaria para decir en voz alta y sesiones nocturnas, en el App Store y en Google Play. El papel también cuenta.
 
 ## Sigue leyendo
 
@@ -4476,7 +4610,7 @@ Es una práctica para tu propia mente, no la promesa de ningún resultado. No re
 
 Guarda tu deseo en el diario de Peace Be Still, dilo en voz alta cada mañana con Morning Word y, de noche, escucha una Imagination Night mientras descansas con él.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
@@ -4554,7 +4688,7 @@ Las Imagination Nights de Peace Be Still son sesiones tranquilas y susurradas pa
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -4626,7 +4760,7 @@ Hazlo en la app: pon Someone Glad to See You o The Talk That Went Well, Imaginat
 
 - Chat de Mentalidad: escribe lo que tienes en mente y recibe una respuesta corta y tranquila, marcada como IA; no es un consejero ni una persona. El chat gratis (uno al día, hasta 5 mensajes; de 13 a 17 años: una respuesta de la IA al día) usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero. Con un plan de pago, hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -4694,7 +4828,7 @@ Las Imagination Nights de Peace Be Still te llevan a una relajación profunda y 
 
 - Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -4772,7 +4906,7 @@ Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Pe
 
 - Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -4859,7 +4993,7 @@ Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Pe
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -5512,7 +5646,7 @@ Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Pe
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -5589,7 +5723,7 @@ Aquí nombramos a Abraham-Hicks solo para explicar una enseñanza pública. Peac
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 - Imagination Nights: 30 sesiones nocturnas susurradas. Cada una trae una enseñanza corta, una escena leída en voz baja y luego silencio, con la pantalla oscura y un temporizador que baja el volumen. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
 
@@ -5668,7 +5802,7 @@ Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Pe
 
 - Escribe tu propia noche (plan de pago): escribe tu propio momento y escúchalo leído en voz baja mientras te duermes.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -5739,7 +5873,7 @@ Escribe tu rueda en el diario de Peace Be Still, di una frase en voz alta cada m
 
 Aquí nombramos a Abraham-Hicks solo para explicar una enseñanza pública. Peace Be Still no tiene ningún vínculo con Esther Hicks, Abraham-Hicks Publications ni ninguna editorial de la obra, y no cuenta con su respaldo. Abraham-Hicks es una marca registrada de su dueño.
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
@@ -6202,7 +6336,7 @@ Aquí nombramos a Neville Goddard solo para explicar una enseñanza pública. Pe
 
 - Morning Word · Daily Declarations: una frase para decir en voz alta cada mañana, como “Ayer no decide quién soy esta mañana.” Gratis cada día; un plan suma temas (Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar).
 
-- Un diario que se queda en tu teléfono: Peace Be Still nunca recibe lo que escribes (privacidad).
+- Un diario privado: Peace Be Still nunca recibe lo que escribes (privacidad).
 
 Ya está en el App Store y en Google Play. Es gratis para descargar, con una versión gratis que sigue gratis. Un plan cuesta $7.99 al mes o $39.99 al año: sin prueba, sin anuncios, y se cancela cuando quieras desde la pantalla de pago.
 
@@ -6792,7 +6926,7 @@ En un teléfono nuevo, o después de volver a instalar la app:
 
 - Inicia sesión en la tienda con la cuenta con la que pagaste: la misma Cuenta de Apple (ID de Apple) en el App Store, o la misma cuenta de Google en Google Play.
 
-- Abre Peace Be Still y toca Ajustes dentro de la app.
+- Abre Peace Be Still, toca Más y luego Ajustes.
 
 - Toca el botón del plan, el que tiene los precios debajo. Si tu plan ya está activo, esa fila dice Tu plan.
 
@@ -6814,7 +6948,11 @@ Si tienes entre 13 y 17 años y tu mamá, tu papá o tu tutor aprueba las compra
 
 ## Tus datos
 
-Tus versículos guardados, tu diario y tus ajustes se quedan en tu teléfono. Si tienes la suscripción, puedes borrar lo que el chat recuerda de ti, y las sesiones que la app hizo para ti, en los Ajustes de la app cuando quieras. Para saber qué guardamos de ti en la app, o para que lo borremos, escribe a info@peacebestillapp.com.
+Tus versículos guardados y tu diario se guardan en tu teléfono, y nunca los recibimos. Si tienes la suscripción, puedes borrar lo que el chat recuerda de ti, y las sesiones que la app hizo para ti, en los Ajustes de la app cuando quieras. Para saber qué guardamos de ti en la app, o para que lo borremos, escribe a info@peacebestillapp.com.
+
+### Tus grabaciones
+
+Lo que grabes en Escribe tu propia noche en un iPhone se queda en ese iPhone: nunca se sube, y queda fuera de las copias de iCloud y del dispositivo. Si borras la noche, su grabación se borra con ella. Si borras la app, se borran todas.
 
 ## Políticas
 
@@ -7057,7 +7195,7 @@ Peace Be Still 取自耶穌平靜風浪時說的話。夜裡睡前，很多人�
 
 - 免費下載，免費的部分一直免費：沒有廣告，也沒有到期自動扣款的免費試用。
 
-- 整本聖經可以讀，每天早上一句話，日記只存在你的手機裡。
+- 整本聖經可以讀，每天早上一句話，日記內容我們從不接收。
 
 - 第一個夜間音訊免費，之後每星期一個。
 
@@ -7353,7 +7491,7 @@ Updated: 2026-11-29
 
 3번, 6번, 9번 문장은 Peace Be Still의 나만 보는 일기에 쓰고, Morning Word로 그 문장을 소리 내어 말하고, 밤에는 상상의 밤을 들으며 그 장면 안에서 잠들어요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 - Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일, 내 삶의 사람들, 집, 다시 시작하기).
 
@@ -7437,7 +7575,7 @@ Peace Be Still에는 아침을 기분 좋게 여는 한 문장과, 마음을 가
 
 - 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -7519,7 +7657,7 @@ Peace Be Still에는 하루를 채우는 조각들이 있어요. 아침을 기�
 
 - 마인드셋 채팅: 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 5개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 하루 최대 50개의 메시지는 AI 서비스가 AI 개선에 쓰지 않아요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -8009,7 +8147,7 @@ Updated: 2026-11-29
 
 - 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -8172,7 +8310,7 @@ Peace Be Still의 일기에 휠을 적고, 아침마다 Morning Word로 한 문�
 
 에이브러햄 힉스(Abraham-Hicks)는 공개된 가르침을 설명하려고 이름만 적었어요. Peace Be Still은 에스더 힉스, Abraham-Hicks Publications나 그 책을 펴낸 어떤 출판사와도 관련이 없고, 그들의 추천을 받지도 않았어요. Abraham-Hicks는 해당 소유자의 상표예요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 - Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일, 내 삶의 사람들, 집, 다시 시작하기).
 
@@ -8326,7 +8464,7 @@ Peace Be Still의 상상의 밤은 소원이 이루어진 모습을 그리고 �
 
 - Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일, 내 삶의 사람들, 집, 다시 시작하기).
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -8400,7 +8538,7 @@ Peace Be Still에는 Someone Glad to See You, The Talk That Went Well, A Friend 
 
 - 마인드셋 채팅: 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 5개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 하루 최대 50개의 메시지는 AI 서비스가 AI 개선에 쓰지 않아요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -8482,7 +8620,7 @@ Peace Be Still은 문이 두 개인 앱이에요. 하나는 밤에 바라는 장
 
 - Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일, 내 삶의 사람들, 집, 다시 시작하기).
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -8559,7 +8697,7 @@ Peace Be Still에는 리비전을 위한 밤 세션이 두 편 있어요. Rewrit
 
 - 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -8641,7 +8779,7 @@ Peace Be Still에는 기법마다 상상의 밤이 있어요. Living in the End,
 
 - Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일, 내 삶의 사람들, 집, 다시 시작하기).
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -8727,7 +8865,7 @@ Peace Be Still은 문이 두 개인 앱이에요. 하나는 밤에 바라는 장
 
 - Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일, 내 삶의 사람들, 집, 다시 시작하기).
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -8960,7 +9098,7 @@ Peace Be Still의 상상의 밤은 깊은 이완으로 이끌고, 소원이 이�
 
 - 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -9033,7 +9171,7 @@ Peace Be Still의 Morning Word가 감사 폭주를 여는 소리 내어 말할 �
 
 - Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일, 내 삶의 사람들, 집, 다시 시작하기).
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 - 상상의 밤 (Imagination Nights): 속삭이듯 들려주는 밤 세션 30편이에요. 짧은 설명, 부드럽게 읽어 주는 장면, 그다음엔 고요함이 이어지고, 화면은 어둡게, 수면 타이머는 소리를 천천히 줄여요. 음성은 지금 영어와 스페인어로만 나와요. 첫 밤은 무료, 그다음은 일주일에 한 편, 플랜을 쓰면 매일 밤 열려요.
 
@@ -9342,7 +9480,7 @@ Peace Be Still의 상상의 밤은 SATS에 맞게 만들었어요. The Drowsy Mo
 
 - 나만의 밤 쓰기 (유료 플랜): 나만의 장면을 쓰면 잠들 때 부드럽게 읽어 줘요. 읽어 주는 휴대폰 음성은 지금 영어와 스페인어예요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -9410,7 +9548,7 @@ Updated: 2026-11-29
 
 소원은 Peace Be Still의 일기에 간직하고, 아침마다 Morning Word로 소리 내어 말하고, 밤에는 상상의 밤을 들으며 그 소원과 함께 쉬어요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 - Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일, 내 삶의 사람들, 집, 다시 시작하기).
 
@@ -9583,7 +9721,7 @@ Peace Be Still의 마인드셋 문은 바로 이 연습을 위해 만들었어�
 
 - Morning Word (아침 한 줄): 아침마다 소리 내어 말할 한 문장을 줘요. 예를 들면 “어제가 오늘 아침의 나를 정하지는 못해요.” 같은 문장이에요(App Store와 Google Play의 최신 버전에서는 휴대폰 언어가 한국어이면 한국어로 나와요). 매일 무료이고, 플랜을 쓰면 주제가 늘어나요(고요함, 자신감, 일, 내 삶의 사람들, 집, 다시 시작하기).
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -9657,7 +9795,7 @@ Peace Be Still의 상상의 밤에는 Someone Glad to See You, The Talk That Wen
 
 - 마인드셋 채팅: 마음에 걸리는 걸 말하면 짧고 차분한 답이 와요. 답에는 늘 AI라고 표시되고, 상담사나 사람이 아니에요. 무료 채팅(하루 한 번, 메시지 5개까지, 13~17세는 하루 한 번 답을 받아요)은 입력한 내용을 보관할 수 있는 무료 AI 서비스를 써서, 첫 채팅 전에 앱이 먼저 물어봐요. 유료 플랜에서는 하루 최대 50개의 메시지는 AI 서비스가 AI 개선에 쓰지 않아요.
 
-- 휴대폰에만 남는 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침, 영문).
+- 저희가 받지 않는 나만의 일기: 쓰신 내용은 Peace Be Still로 보내지지 않아요(개인정보 처리방침).
 
 Peace Be Still은 App Store와 Google Play에 있어요. 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 플랜은 한 달 $7.99, 1년 $39.99(미국 기준)이고, 무료 체험도 광고도 없어요. 결제 화면에서 언제든 해지할 수 있어요.
 
@@ -9747,7 +9885,7 @@ Peace Be Still은 예수님께서 풍랑을 잠잠하게 하신 말씀에서 이
 
 - 무료로 내려받을 수 있고, 무료로 쓰는 부분은 계속 무료예요. 광고도, 자동 결제로 넘어가는 무료 체험도 없어요.
 
-- 성경 전체 읽기, 아침마다 한 줄, 휴대폰에만 남는 일기.
+- 성경 전체 읽기, 아침마다 한 줄, 저희가 받지 않는 나만의 일기.
 
 - 밤 세션은 첫 번째가 무료이고, 그다음은 일주일에 한 편이에요.
 
@@ -9806,7 +9944,7 @@ Mindset is one of the two doors in Peace Be Still, for calm words in the morning
 
 - Morning: say one line out loud with Morning Word. The daily line is free.
 
-- Any time: write your scene in the journal, as if it is true now. The journal is free and stays on your phone.
+- Any time: write your scene in the journal, as if it is true now. The journal is free, and we never receive it.
 
 - Night: fall asleep to an Imagination Night, a scene read softly on a dark screen. With a paid plan, adults can also write their own night.
 
@@ -9830,7 +9968,7 @@ Say what is on your mind and get a short, calm answer. Every answer is marked AI
 
 ## What is free, and what does a plan add?
 
-- Free, for good: the daily declaration, your first Imagination Night then one a week, one chat a day, and a journal that stays on your phone. No ads.
+- Free, for good: the daily declaration, your first Imagination Night then one a week, one chat a day, and a private journal we never receive. No ads.
 
 - A plan ($7.99 a month or $39.99 a year): chat that remembers what you share, a session every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.
 
@@ -10005,7 +10143,7 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/ door=neutral -->
 Title: Bible, sleep and app questions · Peace Be Still
 URL: https://peacebestillapp.com/questions/
-Updated: 2026-12-23
+Updated: 2026-12-24
 
 # Questions
 
@@ -10287,7 +10425,7 @@ Plain answers, with every verse quoted word for word.
 
 - God's Word21-day fastKinds of fast, a fasting prayer, and a plan for every day.
 
-By Peace Be Still · a Spry Labs app · Updated 23 Dec 2026
+By Peace Be Still · a Spry Labs app · Updated 24 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/21-day-fast/ door=faith -->
 Title: 21-day fast: a day-by-day prayer plan (KJV) · Peace Be Still
@@ -10563,9 +10701,9 @@ A practice for your own mind, not a promise of any result. It does not replace w
 
 ## Do the 369 method with Peace Be Still
 
-Do this in the app: write your 3, 6 and 9 lines in the journal (it is free and stays on your phone; it does not count them for you), say your line out loud with Morning Word, and end the night inside the scene with an Imagination Night.
+Do this in the app: write your 3, 6 and 9 lines in the journal (it is free and we never receive it; it does not count them for you), say your line out loud with Morning Word, and end the night inside the scene with an Imagination Night.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
@@ -10589,7 +10727,7 @@ Most versions say 33 or 45 days.
 
 ### Is there a 369 method app?
 
-Peace Be Still has a journal for your lines that stays on your phone, a daily line to say out loud and night sessions, on the App Store and Google Play. Paper counts too.
+Peace Be Still has a private journal for your lines that we never receive, a daily line to say out loud and night sessions, on the App Store and Google Play. Paper counts too.
 
 ## Keep reading
 
@@ -10651,7 +10789,7 @@ Abraham-Hicks is named here only to explain a public teaching. Peace Be Still ha
 
 - Write your own night (paid plan): write your own moment and hear it read softly as you fall asleep.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -10734,7 +10872,7 @@ Abraham-Hicks is named here only to explain a public teaching. Peace Be Still ha
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -12238,7 +12376,7 @@ Peace Be Still is one app with two doors: Mindset, for picturing what you hope f
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -13523,7 +13661,7 @@ In its Mindset door, Peace Be Still gives you one line each morning and the same
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -13893,7 +14031,7 @@ Abraham-Hicks is named here only to explain a public teaching. Peace Be Still ha
 
 - Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -14130,7 +14268,7 @@ Write your wheel in Peace Be Still's journal, say one line out loud each morning
 
 Abraham-Hicks is named here only to explain a public teaching. Peace Be Still has no link with Esther Hicks, Abraham-Hicks Publications or any publisher of the work, and is not endorsed by them. Abraham-Hicks is a trademark of its owner.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
@@ -14403,11 +14541,11 @@ What this page is best for: people reading Glorify reviews before subscribing.
 
 Our pick
 
-For the lowest yearly price here and a free version that stays free, our pick is Peace Be Still.
+The lowest yearly price on this page is $39.99, and it is ours.
 
-Peace Be Still: $7.99 a month or $39.99 a year in the US, no trial and no ads, with a free version that stays free. On the App Store and Google Play.
+Glorify lists its years at $41.99 and $69.99. In Peace Be Still, most Bible chapters are read aloud to you free, no subscription needed. On the App Store and Google Play.
 
-What is free every day, with no trial · How to cancel a Bible app subscription
+Get a verse every day
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -14431,7 +14569,7 @@ App | Prices listed | Trial | What is free | Source
 
 Glorify: Devotional & Prayer (TUPOE LTD) | Glorify Plus monthly $6.99 or $9.99; annual $41.99 or $69.99; “Pay it Forward” $4.99 | Not stated in the description; the In-App Purchases list includes “Intro Offer” items | Not stated in the description | App Store listing, 18 Nov 2026
 
-Peace Be Still | $7.99 a month or $39.99 a year | No trial | Free version forever: whole KJV to read, most chapters read aloud, today's story, 1 chat a day (5 messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week, daily declaration | This site
+Peace Be Still | $7.99 a month or $39.99 a year | No trial | Listening is included: most chapters read aloud, the whole King James Bible to read, today's story, a daily declaration, 1 chat a day (5 messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week | This site
 
 ## What App Store reviewers report (Nov 2026)
 
@@ -14473,6 +14611,7 @@ Its listing says it offers multiple Bible translations including the King James 
 - Daily Bible verse app
 - Bible app for women
 - How to cancel a Bible app subscription (7 apps)
+- Bible chat (free)
 
 ## Sources
 
@@ -14523,7 +14662,7 @@ Peace Be Still's Mindset door includes a night session called “Thank You, Alre
 
 - Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -14623,9 +14762,9 @@ What this page is best for: people starting a gratitude journal, or restarting o
 
 ## Can you keep a gratitude journal in Peace Be Still?
 
-Peace Be Still's Mindset door has a journal that stays on your phone, and a night session, “Thank You, Already”, for ending the day on thanks.
+Peace Be Still's Mindset door has a private journal we never receive, and a night session, “Thank You, Already”, for ending the day on thanks.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 - Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
 
@@ -14749,11 +14888,11 @@ What this page is best for: people deciding whether to pay for Hallow, and anyon
 
 Our pick
 
-For a lower yearly price and a free version that stays free, our pick is Peace Be Still: $39.99 a year against Hallow's listed $69.99.
+$39.99 a year against Hallow's listed $69.99: our pick is Peace Be Still.
 
-Peace Be Still: $7.99 a month or $39.99 a year in the US, no trial and no ads, with a free version that stays free. On the App Store and Google Play.
+That is $30 kept every year, or $7.99 a month against Hallow's $9.99. No trial, so no trial charge to watch for. On the App Store and Google Play.
 
-What is free every day, with no trial · How to cancel a Bible app subscription
+See what you get free tonight
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -14763,7 +14902,7 @@ App | Prices listed | Trial | What is free | Source
 
 Hallow: Prayer & Meditation (Hallow, Inc.) | $9.99 a month or $69.99 a year (description) | Not stated in the description | Daily prayers (including the rosary) and the 9-day Intro Prayer Challenge | App Store listing, checked 23 Dec 2026
 
-Peace Be Still | $7.99 a month or $39.99 a year | No trial | Free version forever: whole KJV to read, most chapters read aloud, today's story, 1 chat a day (5 messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week, daily declaration | This site
+Peace Be Still | $7.99 a month or $39.99 a year | No trial | Daily declaration, today's story, the whole King James Bible to read with most chapters read aloud, 1 chat a day (5 messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week | This site
 
 Prices are for the United States and change. Check the listing before you pay.
 
@@ -14853,11 +14992,11 @@ What this page is best for: people reading reviews before paying for Hallow.
 
 Our pick
 
-If you want the King James Bible, whispered psalms and a Bible chat for less, our pick is Peace Be Still.
+For King James psalms whispered at bedtime and a Bible chat that hands you the verse, our pick is Peace Be Still.
 
-Peace Be Still: $7.99 a month or $39.99 a year in the US, no trial and no ads, with a free version that stays free. On the App Store and Google Play.
+Your first whispered Psalm Night is free, with a sleep timer. All of it is $39.99 a year or $7.99 a month, and there is no trial to cancel. On the App Store and Google Play.
 
-What is free every day, with no trial · How to cancel a Bible app subscription
+Read the verses people take to bed
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -14924,6 +15063,7 @@ Its listing names Night Prayer from the Liturgy of the Hours and Catholic Bible 
 - Hallow app cost
 - Is Hallow only for Catholics?
 - How to cancel a Bible app subscription (7 apps)
+- Bible chat (free)
 
 ## Sources
 
@@ -14944,17 +15084,17 @@ Haven - Bible Chat is an iPhone app by E12 Holdings LLC with daily verses, devot
 
 ## Quick answer
 
-Haven: daily verses, devotionals and a chat, paid subscription required, per its listing. Peace Be Still: a Bible chat with verses pasted from a stored King James Bible, one free chat a day for good, Spanish at launch, no trial, no ads.
+Haven: daily verses, devotionals and a chat, paid subscription required, per its listing. Peace Be Still: a Bible chat with verses pasted from a stored King James Bible, one free chat a day for good, Spanish with the Reina-Valera 1909, no trial, no ads.
 
 What this page is best for: people comparing Haven with other Bible chat apps.
 
 Our pick
 
-Our pick for a Bible chat alternative: Peace Be Still, for its free version and word-for-word verses.
+Looking past Haven? Start free with Peace Be Still.
 
-Peace Be Still: $7.99 a month or $39.99 a year in the US, no trial and no ads, with a free version that stays free. On the App Store and Google Play.
+Every verse arrives word for word from a stored King James Bible, and Mi Refugio speaks Spanish with the Reina-Valera 1909. $7.99 a month or $39.99 a year when you want more. On the App Store and Google Play.
 
-What is free every day, with no trial · How to cancel a Bible app subscription
+Hear the Bible chat in a Black church voice
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -14997,9 +15137,11 @@ Yes. One is by E12 Holdings LLC; another “Haven: Bible Chat” is by Appki Lim
 ## Keep reading
 
 - Is the Haven Bible app free?
+- Black Bible chat: a Bible chat in a Black church voice
 - How to cancel a Haven subscription on iPhone or Android
 - Looking for a Bible chat alternative? What to compare first
-- Black Bible chat: a Bible chat in a Black church voice
+- Bible chat (free)
+- How to cancel a Bible app subscription (7 apps)
 
 ## Sources
 
@@ -16138,11 +16280,11 @@ I will be successful. | I start with the task I have been avoiding and give it t
 
 ## Can you write your own in Peace Be Still?
 
-Peace Be Still's Mindset declarations were written with these same rules, and its journal stays on your phone for your own lines.
+Peace Be Still's Mindset declarations were written with these same rules, and its journal is there for your own lines, which we never receive.
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -16290,7 +16432,7 @@ Peace Be Still's Mindset declarations use the same present-tense voice, and you 
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -16320,7 +16462,7 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/is-creed-bible-app-free/ door=neutral -->
 Title: Is Creed Free? Partly. The Rest Is $9.99 to $69.99
 URL: https://peacebestillapp.com/questions/is-creed-bible-app-free/
-Updated: 2026-12-23
+Updated: 2026-12-24
 
 # Is the Creed Bible app free?
 
@@ -16334,11 +16476,11 @@ What this page is best for: people trying Creed who want to know where free ends
 
 Our pick
 
-For a Bible chat whose free part is spelled out and stays free, our pick is Peace Be Still.
+Know exactly what you get free: our pick is Peace Be Still.
 
-Peace Be Still: $7.99 a month or $39.99 a year in the US, no trial and no ads, with a free version that stays free. On the App Store and Google Play.
+One chat a day of up to 5 messages, free for good (ages 13 to 17: one AI answer a day), with the whole King James Bible beside it. Want more? $7.99 a month or $39.99 a year, both periods named. On the App Store and Google Play.
 
-What is free every day, with no trial · How to cancel a Bible app subscription
+The full free list
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -16346,13 +16488,33 @@ We make Peace Be Still, so weigh our pick accordingly; every fact about other ap
 
 From Creed's description: “Free users get limited access to AI Chat and Voice features, and require a subscription for unlimited access.” The listing does not say how many messages are free. Source: App Store listing, checked 23 Dec 2026.
 
-## Prices side by side
+## Every price on Creed's listing
 
-App | Prices listed | Trial | What is free | Source
+Name in the list | Prices shown
 
-Creed: Bible Chat & Companion (Lemon Tree Labs, Inc.) | From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99; billing periods mostly not named | Not stated in the description | Limited AI chat and voice | App Store listing, 23 Dec 2026
+Creed Unlimited | $9.99, $49.99, $59.99 and $69.99
 
-Peace Be Still | $7.99 a month or $39.99 a year | No trial | Free version forever: whole KJV to read, most chapters read aloud, today's story, 1 chat a day (5 messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week, daily declaration | This site
+Creed Plus | $69.99
+
+Annual - Discounted | $34.99 and $44.99
+
+Creed's In-App Purchases list, App Store listing, read 24 Dec 2026. Only the discounted entries name a period.
+
+## Free in Creed, and free in Peace Be Still
+
+You get, without paying | Creed, per its listing | Peace Be Still
+
+Chat | “Limited access”, with no number given | 1 chat a day of up to 5 messages (ages 13 to 17: one AI answer a day)
+
+The Bible | Not stated on the listing | Whole King James Version to read, most chapters read aloud
+
+At bedtime | Not stated on the listing | Your first sleep night, then one a week
+
+Each day | Not stated on the listing | Today's story and a daily declaration
+
+## What is inside Creed?
+
+Its listing, subtitled “Faith Mentor & Bible Bff”, describes a companion named Lenny for faith-based conversation and comfort, daily devotionals, personalised prayers, a private space for your worries, reflections on scripture and a voice feature. Source: App Store listing, read 24 Dec 2026.
 
 ## What else does Creed's listing show?
 
@@ -16370,7 +16532,7 @@ Version read | 1.1.59, dated 10 Dec 2026
 
 Privacy label | Used to track you: identifiers. Linked to you: name and device ID. Not linked to you: device ID. The developer supplies this label and Apple says it has not verified it.
 
-All from App Store listing, checked 23 Dec 2026. Ratings and versions change often.
+Creed's details come from App Store listing as it stood on 23 Dec 2026; its rating moves daily.
 
 ## What should you check before you pay for Creed?
 
@@ -16396,7 +16558,7 @@ Its In-App Purchases list shows prices from $9.99 to $69.99, including annual di
 
 ### Is Creed in Spanish?
 
-Its listing shows English as the only language (checked 23 Dec 2026). Peace Be Still has Mi Refugio, a Spanish journey with the Reina-Valera 1909, at launch.
+Its listing shows English as the only language (checked 23 Dec 2026). In Peace Be Still, Spanish readers have Mi Refugio today: screens, chat, stories and whispered audio in Spanish, with the Reina-Valera 1909.
 
 ## Keep reading
 
@@ -16405,6 +16567,7 @@ Its listing shows English as the only language (checked 23 Dec 2026). Peace Be S
 - Haven Bible Chat and alternatives
 - Bible chat (free)
 - AI Bible
+- How to cancel a Bible app subscription (7 apps)
 
 ## Sources
 
@@ -16412,7 +16575,7 @@ Its listing shows English as the only language (checked 23 Dec 2026). Peace Be S
 
 Peace Be Still is not affiliated with Creed or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 23 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 24 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/is-duomo-bible-app-free/ door=neutral -->
 Title: Is the Duomo Bible app free? · Peace Be Still
@@ -16431,11 +16594,11 @@ What this page is best for: people who saw Duomo and want to know the cost befor
 
 Our pick
 
-For no trial and no weekly plan, our pick is Peace Be Still.
+No trial and no weekly plan: our pick is Peace Be Still.
 
-Peace Be Still: $7.99 a month or $39.99 a year in the US, no trial and no ads, with a free version that stays free. On the App Store and Google Play.
+Paid weekly, Duomo's $9.99 comes to about $519 a year. A whole year of Peace Be Still is $39.99, and the free version has no end date. On the App Store and Google Play.
 
-What is free every day, with no trial · How to cancel a Bible app subscription
+Cancel a Bible app before its trial charges
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -16447,9 +16610,9 @@ We make Peace Be Still, so weigh our pick accordingly; every fact about other ap
 
 App | Prices listed | Trial | What is free | Source
 
-Duomo: Daily Prayer & Bible (DUOMO APP LIMITED) | Weekly $9.99; monthly $19.99; 3-month $39.99; yearly $69.99 or $89.99; “Premium Listening mode” $19.99 | Yes, “A free trial is offered” | Not listed; paid access | App Store listing, 18 Nov 2026
+Duomo: Daily Prayer & Bible (DUOMO APP LIMITED) | Weekly $9.99; monthly $19.99; 3-month $39.99; yearly $69.99 or $89.99; “Premium Listening mode” $19.99 | Yes, “A free trial is offered” | Not listed; paid access | App Store listing, read on 18 Nov 2026
 
-Peace Be Still | $7.99 a month or $39.99 a year | No trial | Free version forever: whole KJV to read, most chapters read aloud, today's story, 1 chat a day (5 messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week, daily declaration | This site
+Peace Be Still | $7.99 a month or $39.99 a year | No trial | No end date: the whole King James Bible, most chapters read aloud, today's story, 1 chat a day (5 messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week, daily declaration | This site
 
 A weekly plan adds up: $9.99 a week is about $519 over a year.
 
@@ -16635,7 +16798,7 @@ Peace Be Still is one app with two doors: Mindset, for picturing what you hope f
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -16710,7 +16873,7 @@ Peace Be Still's Mindset chat says where your words go before you type anything,
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -16745,7 +16908,7 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/is-the-haven-bible-app-free/ door=neutral -->
 Title: Is the Haven Bible App Free? No: $4.99 to $19.99
 URL: https://peacebestillapp.com/questions/is-the-haven-bible-app-free/
-Updated: 2026-12-23
+Updated: 2026-12-24
 
 # Is the Haven Bible app free?
 
@@ -16759,11 +16922,11 @@ What this page is best for: people who downloaded Haven and want to know what it
 
 Our pick
 
-For a Bible chat you can use free every day, our pick is Peace Be Still.
+Haven asks you to subscribe. Peace Be Still chats with you free every day.
 
-Peace Be Still: $7.99 a month or $39.99 a year in the US, no trial and no ads, with a free version that stays free. On the App Store and Google Play.
+Ask what is on your heart once a day, up to 5 messages (ages 13 to 17: one AI answer a day), and pay nothing. When you want the rest it is $39.99 a year or $7.99 a month. On the App Store and Google Play.
 
-What is free every day, with no trial · How to cancel a Bible app subscription
+Start with the free chat
 
 We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing.
 
@@ -16771,13 +16934,29 @@ We make Peace Be Still, so weigh our pick accordingly; every fact about other ap
 
 Yes. The last line of its description reads “Access to Haven requires a paid subscription”. Source: App Store listing, checked 23 Dec 2026.
 
-## Prices side by side
+## Every price on Haven's listing
 
-App | Prices listed | Trial | What is free | Source
+“Unlimited” price | Entries in the list
 
-Haven - Bible Chat (E12 Holdings LLC) | “Unlimited” options from $4.99 to $19.99; billing periods not listed | Not stated in the description | Not listed; “Access to Haven requires a paid subscription” | App Store listing, 23 Dec 2026
+$4.99 | 1
 
-Peace Be Still | $7.99 a month or $39.99 a year | No trial | Free version forever: whole KJV to read, most chapters read aloud, today's story, 1 chat a day (5 messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week, daily declaration | This site
+$5.99 | 2
+
+$6.99 | 4
+
+$12.99 | 1
+
+$14.99 | 1
+
+$19.99 | 1
+
+Ten entries at six prices, none naming weekly, monthly or yearly. App Store listing, read 24 Dec 2026.
+
+## What does $0 get you?
+
+- In Haven: the download. Its listing says access requires a paid subscription.
+
+- In Peace Be Still: the whole King James Bible to read, most chapters read aloud, today's story, a daily declaration, a daily chat and your first sleep night, then one a week.
 
 Two apps on the App Store are called “Haven: Bible Chat”. This page is about the one by E12 Holdings LLC. The other, by Appki Limited, lists weekly, monthly and yearly “Premium” access from $4.99 to $99.99 (its listing, 23 Dec 2026).
 
@@ -16797,7 +16976,11 @@ Version read | 2.13.40
 
 Privacy label | Lists only “Data Not Linked to You”: usage data, name, user content, device ID, sensitive info and diagnostics. The developer supplies this label and Apple says it has not verified it.
 
-All from App Store listing, checked 23 Dec 2026. Ratings and versions change often.
+Haven's details come from App Store listing as it stood on 23 Dec 2026; expect the version number to move.
+
+## What is inside Haven once you pay?
+
+Its listing, subtitled “Daily Guidance, Study & Prayer”, names hand-picked daily verses, devotionals and prayers, Bible reading with verse citations, a chat for your questions and a streak. Source: App Store listing, read 24 Dec 2026.
 
 ## What should you check before you pay for Haven?
 
@@ -16824,6 +17007,7 @@ On iPhone: Settings › your name › Subscriptions › Haven › Cancel Subscri
 - How to cancel a Haven subscription on iPhone or Android
 - Bible chat (free)
 - Is the Creed Bible app free?
+- How to cancel a Bible app subscription (7 apps)
 
 ## Sources
 
@@ -16832,7 +17016,7 @@ On iPhone: Settings › your name › Subscriptions › Haven › Cancel Subscri
 
 Peace Be Still is not affiliated with Haven or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 23 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 24 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/is-there-a-bible-app-that-doesnt-require-internet/ door=neutral -->
 Title: Bible apps that work offline — Peace Be Still
@@ -17028,7 +17212,7 @@ Use the same six questions again in a month; changed answers are often the most 
 
 Peace Be Still's Mindset door keeps your journal on your phone, never on our servers, and pairs it with a daily line and nightly sessions.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
@@ -17100,9 +17284,9 @@ End every entry the same way, with one line such as “I have written it down. I
 
 ## Where can you write it down in Peace Be Still?
 
-Peace Be Still's Mindset door has a journal that stays on your phone, a Calm topic for its daily lines, and a chat that shows the 988 Lifeline straight away if you mention self-harm.
+Peace Be Still's Mindset door has a private journal we never receive, a Calm topic for its daily lines, and a chat that shows the 988 Lifeline straight away if you mention self-harm.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
@@ -17408,7 +17592,7 @@ Peace Be Still is one app with two doors: Mindset, for picturing what you hope f
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -17481,7 +17665,7 @@ Peace Be Still's Imagination Nights are calm, whispered sessions for picturing y
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -17557,7 +17741,7 @@ Peace Be Still has whispered nights such as Someone Glad to See You, The Talk Th
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -17635,7 +17819,7 @@ What this page is best for: people comparing manifestation, affirmation or law o
 
 ## How does Peace Be Still do it?
 
-Peace Be Still's Mindset door was built against this checklist: your journal stays on your phone, there is no trial, and the free version stays free.
+Peace Be Still's Mindset door was built against this checklist: we never receive your journal, there is no trial, and the free version stays free.
 
 - Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
 
@@ -17643,7 +17827,7 @@ Peace Be Still's Mindset door was built against this checklist: your journal sta
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -17735,7 +17919,7 @@ What this page is best for: people who keep a journal and want prompts for the w
 
 Peace Be Still's Mindset door turns your answer to “the moment after” into your nightly scene, and keeps the rest in a journal on your phone.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 - Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
 
@@ -17835,7 +18019,7 @@ Peace Be Still is one app with two doors: Mindset, for picturing what you hope f
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -17878,7 +18062,7 @@ A mindset app helps you practise the way you think: daily affirmations or declar
 
 ## Quick answer
 
-Look for short daily lines you can say out loud, night sessions that end in quiet, a journal that stays on your phone, honest wording (no promised results), clear prices with no trial trap, and a privacy policy that says what happens to anything you type.
+Look for short daily lines you can say out loud, night sessions that end in quiet, a journal the company never receives, honest wording (no promised results), clear prices with no trial trap, and a privacy policy that says what happens to anything you type.
 
 What this page is best for: people looking for one app for daily affirmations and calm nights.
 
@@ -17916,7 +18100,7 @@ Peace Be Still opens with “What do you need tonight?” and one of the two doo
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -17990,7 +18174,7 @@ Peace Be Still's Mindset door opens each morning on one line to say out loud, an
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -18070,7 +18254,7 @@ Neville Goddard is named here only to explain a public teaching. Peace Be Still 
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -18148,7 +18332,7 @@ Neville Goddard is named here only to explain a public teaching. Peace Be Still 
 
 - Write your own night (paid plan): write your own moment and hear it read softly as you fall asleep.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -18232,7 +18416,7 @@ Neville Goddard is named here only to explain a public teaching. Peace Be Still 
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -18320,7 +18504,7 @@ Neville Goddard is named here only to explain a public teaching. Peace Be Still 
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -18628,7 +18812,7 @@ Peace Be Still's Imagination Nights walk you into deep relaxation and read a sce
 
 - Write your own night (paid plan): write your own moment and hear it read softly as you fall asleep.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -18774,7 +18958,7 @@ Peace Be Still's Mindset door gives you a steady line each day, a journal on you
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
@@ -19371,13 +19555,13 @@ The App Store's privacy label is a summary written by the developer. The privacy
 
 ## What is a simple rule to follow?
 
-If you would not want it read aloud, keep it in a journal that stays on your phone, and keep it out of any free AI chat.
+If you would not want it read aloud, keep it in a journal the company never receives, and keep it out of any free AI chat.
 
 ## How does Peace Be Still handle your journal's privacy?
 
-Peace Be Still keeps the journal on your phone: its privacy policy says journal entries stay there and are never received. The chat is the part that leaves your phone, and the app says so before your first one.
+Peace Be Still keeps the journal on your phone: its privacy policy says journal entries are saved on your phone and never received. The chat is the part that leaves your phone, and the app says so before your first one.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
@@ -19755,7 +19939,7 @@ Abraham-Hicks is named here only to explain a public teaching. Peace Be Still ha
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 - Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
 
@@ -19838,7 +20022,7 @@ Neville Goddard is named here only to explain a public teaching. Peace Be Still 
 
 - Write your own night (paid plan): write your own moment and hear it read softly as you fall asleep.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -19918,7 +20102,7 @@ Do this in the app: write your script as your scene (“Write it as if it is tru
 
 - Imagination Nights: 30 whispered night sessions. Each is a short teaching, a scene read softly, then quiet, on a dark screen with a sleep timer that fades out. Your first night is free, then one a week; a plan opens one every night.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -20145,7 +20329,7 @@ A practice for your own mind, not a promise of any result. It does not replace w
 
 Keep your wish in Peace Be Still's journal, say it out loud each morning with Morning Word, and at night listen to an Imagination Night while you rest with it.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
@@ -20671,7 +20855,7 @@ Neville Goddard is named here only to explain a public teaching. Peace Be Still 
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -20968,7 +21152,7 @@ Do this in the app: play Someone Glad to See You or The Talk That Went Well, Ima
 
 - Mindset chat: say what is on your mind and get a short, calm answer, marked AI every time; it is not a counselor or a person. Free chat (one a day, up to 5 messages; ages 13 to 17: one AI answer a day) uses a free AI service that may keep what you type, so the app asks before your first one. With a paid plan, up to 50 messages a day that the AI service does not use to improve its AI.
 
-- A journal that stays on your phone: Peace Be Still never receives your entries (privacy policy).
+- A private journal: Peace Be Still never receives your entries (privacy policy).
 
 Peace Be Still is on the App Store and Google Play. It is free to download, with a free version that stays free. A plan is $7.99 a month or $39.99 a year: no trial, no ads, and you can cancel any time from the paid screen.
 
@@ -21431,7 +21615,7 @@ Peace Be Still 取自耶稣平静风浪时说的话。夜里睡前，很多人�
 
 - 免费下载，免费的部分一直免费：没有广告，也没有到期自动扣费的免费试用。
 
-- 整本圣经可以读，每天早上一句话，日记只存在你的手机里。
+- 整本圣经可以读，每天早上一句话，日记内容我们从不接收。
 
 - 第一个夜间音频免费，之后每周一个。
 
@@ -21536,7 +21720,7 @@ On a new phone, or after you reinstall the app:
 
 - Sign in to the store with the account you paid with: the same Apple Account (Apple ID) in the App Store, or the same Google account in Google Play.
 
-- Open Peace Be Still and tap Settings inside the app.
+- Open Peace Be Still, tap More, then Settings.
 
 - Tap the plan button, the one with the prices under it. If your plan is already on, that row says Your plan instead.
 
@@ -21558,7 +21742,11 @@ If you are 13 to 17 and a parent approves purchases with Ask to Buy or Google Fa
 
 ## Your data
 
-Your saved verses, journal and settings stay on your phone. If you subscribe, you can delete what the chat remembers about you, and the sessions the app made for you, in the app’s Settings at any time. To ask what we keep about you from the app, or to have it deleted, write to info@peacebestillapp.com.
+Your saved verses and journal are saved on your phone, and we never receive them. If you subscribe, you can delete what the chat remembers about you, and the sessions the app made for you, in the app’s Settings at any time. To ask what we keep about you from the app, or to have it deleted, write to info@peacebestillapp.com.
+
+### Your recordings
+
+A recording you make in Write your own night on an iPhone stays on that iPhone: it is never uploaded, and it is left out of your iCloud and device backups. Delete the night and its recording is deleted with it. Delete the app and they are all gone.
 
 ## Policies
 
@@ -21623,7 +21811,7 @@ Peace Be Still 取自耶穌平靜風浪時說的話。夜裡睡前，很多人�
 
 - 免費下載，免費的部分一直免費：沒有廣告，也沒有到期自動扣款的免費試用。
 
-- 整本聖經可以讀，每天早上一句話，日記只存在你的手機裡。
+- 整本聖經可以讀，每天早上一句話，日記內容我們從不接收。
 
 - 第一個夜間音訊免費，之後每週一個。
 
@@ -21812,7 +22000,7 @@ Updated: 2026-11-29
 
 把3、6、9遍的句子写进 Peace Be Still 的存在手机上的日记，用 Morning Word 把你的句子大声说出来，晚上听一个想象之夜，在场景里睡着。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 - Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作、你生命中的人、家、重新开始）。
 
@@ -21896,7 +22084,7 @@ Peace Be Still 有让早上从好感觉开始的一句话，也有让心静下�
 
 - 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -21978,7 +22166,7 @@ Peace Be Still 给你每天需要的几样东西：早上大声说出来的一�
 
 - 心态聊天：说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 5 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天最多 50 条消息，AI 服务不会用来改进它的 AI。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -22535,7 +22723,7 @@ Updated: 2026-11-29
 
 - 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -22779,7 +22967,7 @@ Updated: 2026-11-29
 
 这里提到亚伯拉罕-希克斯（Abraham-Hicks），只是为了讲解一种公开的教导。Peace Be Still 和埃丝特·希克斯、Abraham-Hicks Publications 以及任何出版这些作品的出版社都没有任何关系，也没有得到他们的认可。Abraham-Hicks 是其所有者的商标。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 - Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作、你生命中的人、家、重新开始）。
 
@@ -22933,7 +23121,7 @@ Peace Be Still 的想象之夜是平静、轻声的练习，帮你想象愿望�
 
 - Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作、你生命中的人、家、重新开始）。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -23007,7 +23195,7 @@ Peace Be Still 有 Someone Glad to See You、The Talk That Went Well、A Friend 
 
 - 心态聊天：说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 5 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天最多 50 条消息，AI 服务不会用来改进它的 AI。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -23206,7 +23394,7 @@ Peace Be Still 是一个有两扇门的应用：一扇是心态，晚上想象�
 
 - Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作、你生命中的人、家、重新开始）。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -23283,7 +23471,7 @@ Peace Be Still 有两个修正之夜：Rewriting Today 和 Revising an Old Memor
 
 - 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -23365,7 +23553,7 @@ Peace Be Still 为每个方法准备了一个想象之夜：Living in the End、
 
 - Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作、你生命中的人、家、重新开始）。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -23451,7 +23639,7 @@ Peace Be Still 是一个有两扇门的应用：一扇是心态，晚上想象�
 
 - Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作、你生命中的人、家、重新开始）。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -23519,7 +23707,7 @@ Peace Be Still 的想象之夜带你进入深度放松，轻声读一个愿望�
 
 - 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -23668,7 +23856,7 @@ Peace Be Still 的 Morning Word 给你一句可以大声说出来的话，帮你
 
 - Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作、你生命中的人、家、重新开始）。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 - 想象之夜（Imagination Nights）：30个轻声的夜间练习。每个都是一小段讲解，再轻轻读一个场景，然后安静下来；屏幕保持暗色，睡眠定时器会让声音慢慢变小。语音目前只有英文和西班牙文。第一晚免费，之后每周一个；订阅后每晚都能打开一个。
 
@@ -23750,7 +23938,7 @@ Peace Be Still 的想象之夜就是为 SATS 做的：The Drowsy Moment 带你�
 
 - 写下你自己的夜晚（订阅）：写下你自己的场景，入睡时轻声读给你听。朗读用的手机语音目前是英文和西班牙文。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -23818,7 +24006,7 @@ Updated: 2026-11-29
 
 把愿望存在 Peace Be Still 的日记里，每天早上用 Morning Word 大声说出来，晚上一边休息一边听一个想象之夜。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 - Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作、你生命中的人、家、重新开始）。
 
@@ -23914,7 +24102,7 @@ Peace Be Still 的心态这扇门，就是为这种练习做的：有 Living in 
 
 - Morning Word（早晨的一句话）：每天早上给你一句可以大声说出来的话，比如“昨天决定不了今天早上的我是谁。”App Store 和 Google Play 上的最新版本，手机语言设为中文时显示中文；每天免费；订阅后可以选更多主题（平静、自信、工作、你生命中的人、家、重新开始）。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 
@@ -23988,7 +24176,7 @@ Peace Be Still 的想象之夜有 Someone Glad to See You、The Talk That Went W
 
 - 心态聊天：说说心里的事，得到一个简短、平静的回答，每次都标明是 AI；它不是心理咨询师，也不是真人。免费聊天（每天一次，最多 5 条消息；13 至 17 岁每天可以得到一次回答）用的是免费的 AI 服务，可能会保留你输入的内容，所以第一次聊天前应用会先问你。订阅后，每天最多 50 条消息，AI 服务不会用来改进它的 AI。
 
-- 只留在你手机上的日记：你写的内容不会传给 Peace Be Still（隐私政策，英文）。
+- 我们从不接收的私人日记：你写的内容不会传给 Peace Be Still（隐私政策）。
 
 Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费的部分一直免费。订阅是每月 $7.99 或每年 $39.99（美国价格），没有免费试用，没有广告，随时可以在付费页面取消。
 

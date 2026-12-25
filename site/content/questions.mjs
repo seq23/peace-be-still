@@ -22,9 +22,9 @@ import { SEASON } from "./season.mjs";
 import { comparePages, mindsetComparePages } from "./compare.mjs";
 import { BRIDGE } from "./bridge.mjs";
 import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS, TEACHER_I18N, TEACHER_PATHS_ES } from "./teachers.mjs";
-import { claimText } from "./parts.mjs";
+import { claimText, priceLine } from "./parts.mjs";
 import { PROMO_PAGES } from "./promo-code.mjs";
-import { CANCEL_PAGE, SHOTS, VIDEO, VIDEO_H, videoBlock, HUSH, freeCompare, freeChat, legal, signup, BIBLE_CHAT, BC_READ } from "./bible-chat.mjs";
+import { CANCEL_PAGE, ES_CANCEL_PAGE, SHOTS, VIDEO, VIDEO_H, videoBlock, HUSH, freeCompare, freeChat, legal, signup, BIBLE_CHAT, BC_READ } from "./bible-chat.mjs";
 
 // A page with a MOVED line (site/src/app.js) is retired: its source stays, it is not built.
 const ALL = [
@@ -101,6 +101,7 @@ ${V("PSA 4:8")}`],
     sources: [],
   },
   CANCEL_PAGE,
+  ES_CANCEL_PAGE,
   {
     ...D, updated: "2026-11-21", updatedText: "21 Nov 2026", lang: "en", door: "neutral", group: "Cancelling a subscription", path: "/questions/how-to-cancel-haven-subscription/",
     title: "How to Cancel Haven on iPhone and Android", plainTitle: true,
@@ -146,6 +147,7 @@ ${V("PSA 4:8")}`],
   // their own App Store listings, checked 18 Nov 2026; unknown = "not listed". Nominative use only.
   {
     ...D, lang: "en", door: "faith", group: "Bible apps", path: "/black-bible-chat/",
+    heroNote: priceLine("en"),
     title: "Black Bible chat: the Hush Harbor journey · Peace Be Still",
     description: "A Black Bible chat that talks like the Black church and answers with exact KJV verses: Hush Harbor, in Peace Be Still, {{stores.short}}.",
     h1: "Black Bible chat: a Bible chat in a Black church voice",
@@ -235,6 +237,7 @@ ${legal()}`],
   },
   {
     ...D, updated: "2026-12-19", updatedText: "19 Dec 2026", lang: "en", door: "neutral", group: "Bible apps compared", path: "/bible-chat-alternative/",
+    heroNote: priceLine("en"),
     title: "Bible Chat Alternative: No Trial, No Weekly Plan", plainTitle: true,
     description: "What to check in any Bible chat app (price, trial, weekly plans, ads, renewal, verse accuracy) and a sourced comparison of four apps, checked 19 Dec 2026.",
     h1: "Looking for a Bible chat alternative? What to compare first",

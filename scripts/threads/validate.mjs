@@ -25,6 +25,8 @@ const bank = JSON.parse(fs.readFileSync('data/threads/posts.json', 'utf8'));
 const LIVE = { app_store_url: 'https://apps.apple.com/app/id0000000000' };
 const FULL_NAME = 'Hush Harbor · Black Bible Chat & Stories';
 const SENSITIVE = /\b(?:died|dies|death|dead|funeral|grie(?:f|ving)|passed away|cancer|hospital|diagnos\w*|chemo|sick|illness|abus\w*|police|cops?|arrest\w*|missing child|kidnap\w*|overdose|suicid\w*|murder\w*|shot|muri[óo]|funeral|hospital|polic[íi]a|c[áa]ncer)\b/i;
+const SOON = /coming (?:to iphone )?soon/i;
+const STORE_NOW = JSON.parse(fs.readFileSync('site/config/store.json', 'utf8'));
 const fails = [];
 const check = async (name, fn) => { try { await fn(); } catch (e) { fails.push(`${name}: ${e.message.split('\n')[0]}`); } };
 
@@ -43,9 +45,17 @@ await check('bank shape', () => {
     assert.ok(run.includes('Hush Harbor is AI') || /Young Faith is the teen voice of an AI/.test(run), `Hush Harbor not called AI in days ${end - 5}-${end + 1}`);
   }
 });
+// A post that has gone out is history; one that has not may not still promise the app "soon".
+const posted = JSON.parse(fs.readFileSync('data/threads/posted.json', 'utf8')).posts;
+await check('nothing unpublished still says coming soon', () => {
+  if (!STORE_NOW.app_store_url) return;
+  for (const p of bank.posts.filter((x) => !posted[x.id])) assert.ok(!SOON.test(p.text), `${p.id}: ${p.text.match(SOON)?.[0]}`);
+});
 for (const p of bank.posts) await check(p.id, () => {
   assert.ok(['Chat', 'Question', 'Story', 'About'].includes(p.type), p.type);
-  assert.deepEqual(contentProblems(p, p.text, {}), [], 'content check (coming soon)');
+  // Written since the app reached both stores: with no store link it must be held for that alone.
+  if (/App Store/.test(p.text)) assert.deepEqual(contentProblems(p, p.text, {}), ['store wording before the store link is set (say coming soon)'], 'content check (no store link)');
+  else assert.deepEqual(contentProblems(p, p.text, {}), [], 'content check (coming soon)');
   assert.deepEqual(contentProblems(p, storeText(p.text, LIVE), LIVE), [], 'content check (store live)');
   if (p.type === 'Chat') assert.ok(quotedVerses(p.text).length >= 1, 'a Chat with no verse');
   if (p.link) assert.ok(p.text.includes(LINK), 'no tagged link');

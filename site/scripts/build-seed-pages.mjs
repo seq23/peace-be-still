@@ -7,10 +7,10 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
 import { ENGINE_GROUPS, ENGINE_NOTES, GENERAL_GROUPS, LIST_CHANGED } from "../content/question-groups.mjs";
-import { DRAFTS } from "../content/bible-chat.mjs";
 import { storeCtaHtml, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSameAs, storeConfig, storeWords, INDEX_WORDS, STORE_STATES, snippetFindings, signupHtml, sourceOf } from "../content/parts.mjs";
 import { applyCta } from "./apply-cta.mjs";
 import { legalPages } from "../content/legal.mjs";
+import { EN_TWIN, twinAlts } from "../content/diaspora-zh.mjs";
 import { homeHtml } from "../content/home.mjs";
 import { countryPages } from "../content/countries.mjs";
 
@@ -268,18 +268,8 @@ if (PAGES.length === 0) { console.error("NAMED STOP [NO_SEED_PAGES] content/ques
 }
 // Every {{stores.*}} token (the launch state, from store.json) is filled here, per page language.
 for (const p of PAGES) write(p.path, fillStores(render(p), p.lang));
-// Drafts (bible-chat.mjs ES_CANCEL_DRAFT) are built outside public/: no address, no sitemap, no link, until
-// a native reader passes them and the page moves to PAGES.
-for (const p of DRAFTS) {
-  const door = p.door, store = storeConfig();
-  const html = fillStores(render(p), p.lang).replace(/<!-- signup:start (\w+) --><!-- signup:end -->/g, (_, kind) => signupHtml(kind, p.lang, store, sourceOf(p.path), p.path, door));
-  const file = new URL(`../drafts${p.path}index.html`, import.meta.url).pathname;
-  if (process.env.PBS_SITE_OUT) continue; // a test's copy of the build: the drafts stay as committed
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, html);
-}
 write("/questions/", fillStores(renderIndex("en", [...PAGES.filter((p) => p.lang === "en" && p.listed !== false), ...enginePages("en")]), "en"));
-write("/es/preguntas/", fillStores(renderIndex("es", [...PAGES.filter((p) => p.lang === "es" && p.listed !== false), ...enginePages("es")]), "es"));
+write("/es/preguntas/", fillStores(renderIndex("es",[...PAGES.filter((p) => p.lang === "es" && p.listed !== false), ...enginePages("es")]), "es"));
 // The two home pages (two equal doors), from site/content/home.mjs.
 writeFileSync(join(pub, "index.html"), homeHtml("en"));
 writeFileSync(join(pub, "es/index.html"), homeHtml("es"));
@@ -298,9 +288,9 @@ for (const [f, lang, path, updated] of STATIC) {
   if (!s.includes("<!-- footer:start -->")) { console.error(`NAMED STOP [NO_FOOTER_MARKER] ${f}`); process.exit(1); }
   if (s !== before) { writeFileSync(file, s); filled++; }
 }
-// The legal pages, rendered from legal/*.md and legal/es/*.md (site/content/legal.mjs).
+// The legal pages, rendered from legal/*.md, legal/es, legal/ko and legal/zh (site/content/legal.mjs).
 const legal = legalPages();
-for (const [f, html] of legal) writeFileSync(join(pub, f), html);
+for (const [f, html] of legal) { mkdirSync(dirname(join(pub, f)), { recursive: true }); writeFileSync(join(pub, f), html); }
 // llms.txt: the store line (launch state and listing links, from store.json) and the question and
 // landing pages list (from PAGES), each between markers.
 {
@@ -326,6 +316,16 @@ for (const [f, html] of legal) writeFileSync(join(pub, f), html);
   if (!out.includes("<!-- countries:start -->") || COUNTRY.length < 8) { console.error("NAMED STOP [NO_LLMS_MARKER] llms.txt has no countries markers, or fewer than 8 country pages were built"); process.exit(1); }
   if (!out.includes("<!-- stores:start -->")) { console.error("NAMED STOP [NO_LLMS_MARKER] llms.txt has no stores markers"); process.exit(1); }
   writeFileSync(f, out);
+}
+// An English twin the search-loop engine writes (not one of ours) gets the same language links here; its
+// post_build_command runs this builder, so a rewrite of the page keeps them.
+for (const [zh, en] of Object.entries(EN_TWIN)) {
+  if (PAGES.some((p) => p.path === en)) continue;
+  const f = join(pub, `${en.slice(1)}index.html`);
+  const html = readFileSync(f, "utf8").replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n/g, "");
+  const links = hreflangs({ ...twinAlts(zh), path: en }, `${BASE}${en}`).trim();
+  if (!/<link\b[^>]*rel="canonical"[^>]*>\n?/.test(html)) { console.error(`NAMED STOP [TWIN_NO_CANONICAL] ${en}`); process.exit(1); }
+  writeFileSync(f, html.replace(/<link\b[^>]*rel="canonical"[^>]*>\n?/, (c) => `${c.trimEnd()}\n${links}\n`));
 }
 const cta = applyCta();
 console.log(`OUTPUT build-seed-pages: ${PAGES.length} pages + ${COUNTRY.length} country pages + 2 indexes + ${legal.length} legal pages; store CTA on ${cta} pages`);

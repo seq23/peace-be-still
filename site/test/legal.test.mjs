@@ -35,7 +35,7 @@ const SPANISH = {
   AI: /\bIA\b/, SDKs: /\bSDK\b/, "Apple-branded": /marca Apple/, Bible: /Biblia|bíblic[oa]/, God: /Dios/, Settings: /Configuración/, Payments: /Pagos/, Terms: /Condiciones/, Service: /Servicio/,
   United: /Estados Unidos|Reino Unido/, States: /Estados/, Kingdom: /Reino/, European: /Europeo/, Economic: /Económico/,
   Area: /Espacio/, Switzerland: /Suiza/, State: /Estado/, November: /noviembre/, December: /diciembre/, Spanish: /español/,
-  Scripture: /Escrituras/, Government: /Gobierno/, Pictures: /[Ff]otos/,
+  Scripture: /Escrituras/, Government: /Gobierno/, Today: /\bHoy\b/, Pictures: /[Ff]otos/,
   Mexico: /México/, Spain: /España/, South: /del Sur/, Korea: /Corea/, Taiwan: /Taiwán/, Hong: /Hong Kong/, Kong: /Hong Kong/, China: /China/,
 };
 // A capitalised word counts as a name when it sits mid-sentence, or when the English texts never
@@ -52,7 +52,7 @@ const names = (raw) => {
 
 test("every legal page on the site is built from the current legal/*.md text", () => {
   const pages = legalPages();
-  assert.equal(pages.length, 6);
+  assert.equal(pages.length, 8); // English and Spanish of three documents, Korean and Chinese of privacy
   for (const [file, html] of pages) assert.equal(readFileSync(new URL(file, pub), "utf8"), html, `${file} is stale: run node site/scripts/build-seed-pages.mjs`);
 });
 
@@ -103,6 +103,81 @@ test("the Spanish privacy policy names every AI provider on the chat ladder", ()
   const es = readLegal(LEGAL.find((e) => e.key === "privacy").es.file);
   assert.ok(providers.length > 0);
   for (const p of providers) for (const n of p.disclosedAs.match(/\p{Lu}[\p{L}]*(?:\s\p{Lu}[\p{L}]*)*/gu)) assert.ok(es.includes(n), `"${n}" (${p.disclosedAs}) is not in legal/es/privacidad.md`);
+});
+
+// Korean and Chinese carry the privacy policy only (owner 24 Dec 2026). The same clause by clause
+// holds: English stays the version that rules and each page says so.
+const privacy = LEGAL.find((e) => e.key === "privacy");
+const CONTROLS = { ko: /영어 원문.*우선/, zh: /英文原文.*为准/ };
+// English writes months as words, Korean and Chinese as numbers ("December 24" / "12월 24일").
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const monthNumbers = (t) => MONTHS.reduce((s, m, i) => s.replace(new RegExp(`\\b${m}\\b`, "g"), ` ${i + 1} `), t);
+// Numbers as a set: a language may repeat one where English uses "it", but none may appear or vanish.
+const uniq = (list) => [...new Set(list)].sort();
+
+const appWords = (file) => JSON.parse(readFileSync(new URL(`../../app/src/i18n/${file}.json`, import.meta.url), "utf8"));
+// Screen names, as the app shows them in each language, keyed by the English name.
+// "Ask to Buy" is Apple's, written with Apple's own name for it (support.apple.com/ko-kr/105055, zh-cn/105055).
+const screenNames = (app, askToBuy) => ({ "My wish": appWords(app)["wish.today.label"], "My board": appWords(app)["board.title"], "Rewrite today": appWords(app)["quiet.rewrite.name"], "Ask to Buy": askToBuy });
+const SCREENS = { ko: screenNames("ko", "구입 요청"), zh: screenNames("zh-Hans", "购买前询问") };
+// The English and Spanish pages also carry one paragraph in Korean and one in Chinese ("{ko} ...");
+// those pages say the same in their own body, so the tagged copies are left out of the comparison.
+const own = (d) => clauses(d).filter((c) => !c.lang);
+
+test("Korean and Chinese privacy: English controls, same clauses, numbers, emails, links and brands", () => {
+  const en = parseLegal(readLegal(privacy.en.file)), es = parseLegal(readLegal(privacy.es.file));
+  for (const lang of ["ko", "zh"]) {
+    const file = privacy[lang].file, d = parseLegal(readLegal(file)), a = own(en), b = clauses(d), s = own(es);
+    assert.match(d.note, CONTROLS[lang], `${file}: no "English controls" line`);
+    assert.deepEqual(links(d.note), [`${BASE}${privacy.en.path}`], `${file}: the note must link the English page`);
+    assert.deepEqual(b.map((c) => c.where.replace(/\(.*\)/, "")), a.map((c) => c.where.replace(/\(.*\)/, "")), `${file}: clause layout`);
+    let brands = 0;
+    a.forEach((c, i) => {
+      assert.deepEqual(uniq(numbers(b[i].text)), uniq(numbers(monthNumbers(c.text))), `${file} ${c.where}: numbers differ`);
+      assert.deepEqual(emails(b[i].text), emails(c.text), `${file} ${c.where}: email addresses differ`);
+      assert.deepEqual(links(b[i].text), links(c.text), `${file} ${c.where}: links differ`);
+      // A brand is a name Spanish keeps as written too (Cloudflare, RevenueCat, Apple...).
+      for (const n of names(c.text).filter((w) => !SPANISH[w] && s[i].text.includes(w))) {
+        // A screen or feature name ("My wish", "Rewrite today", "Ask to Buy") is written as the app shows it in that language, not left in English.
+        const screens = Object.entries(SCREENS[lang]).filter(([name]) => name.split(" ").includes(n) && c.text.includes(name));
+        if (screens.length) {
+          for (const [name, local] of screens) assert.ok(local && b[i].text.includes(local), `${file} ${c.where}: the app's own name for the "${name}" screen is missing`);
+          continue;
+        }
+        brands++;
+        assert.ok(b[i].text.includes(n), `${file} ${c.where}: "${n}" is missing`);
+      }
+    });
+    assert.ok(brands > 30, `${file}: only ${brands} brand names were compared`);
+    for (const p of providers) for (const n of p.disclosedAs.match(/\p{Lu}[\p{L}]*(?:\s\p{Lu}[\p{L}]*)*/gu)) assert.ok(readLegal(file).includes(n), `"${n}" is not in legal/${file}`);
+  }
+});
+
+// One promise, two places: what a Korean or Chinese reader is told about crash reports on the
+// English and Spanish pages is, word for word, what their own page says.
+test("the crash report paragraph in Korean and Chinese reads the same on every page that carries it", () => {
+  const flat = (s) => s.replace(/\s+/g, "");
+  for (const [lang, tag] of [["ko", "ko"], ["zh", "zh-Hans"]]) {
+    const body = flat(clauses(parseLegal(readLegal(privacy[lang].file))).map((c) => c.text).join(""));
+    for (const side of ["en", "es"]) {
+      const copies = clauses(parseLegal(readLegal(privacy[side].file))).filter((c) => c.lang === tag);
+      assert.equal(copies.length, 1, `${privacy[side].file}: expected one {${tag}} paragraph`);
+      assert.ok(body.includes(flat(copies[0].text)), `${privacy[lang].file} and ${privacy[side].file} say different things about crash reports`);
+    }
+  }
+});
+
+test("the Korean and Chinese privacy pages are linked both ways and from those languages' pages", () => {
+  const page = (f) => readFileSync(new URL(f, pub), "utf8");
+  const want = { en: `${BASE}/privacy`, es: `${BASE}/es/privacidad`, ko: `${BASE}/ko/privacy/`, "zh-Hans": `${BASE}/zh/privacy/`, "x-default": `${BASE}/privacy` };
+  for (const f of ["privacy.html", "es/privacidad.html", "ko/privacy/index.html", "zh/privacy/index.html"]) {
+    const got = Object.fromEntries([...page(f).matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]));
+    assert.deepEqual(got, want, `${f}: hreflang set`);
+  }
+  for (const [home, path] of [["ko/index.html", "/ko/privacy/"], ["zh/index.html", "/zh/privacy/"]]) {
+    assert.match(page(home), new RegExp(`href="${path}"`), `${home}: footer does not link ${path}`);
+    assert.doesNotMatch(page(home), /href="\/privacy"/, `${home}: still links the English privacy page`);
+  }
 });
 
 test("the checks can fail: a changed number, a dropped name and a dropped clause are caught", () => {

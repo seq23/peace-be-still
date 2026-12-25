@@ -53,6 +53,8 @@ jobs:
       - run: node --test scripts/test/site-gap.test.mjs
       # A site change runs the app tests: they read the built pages (main red, 22 Dec 2026).
       - run: node --test scripts/test/app-check-area.test.mjs
+      # The privacy line "we never receive your journal or saved verses" is held to the app code on every PR.
+      - run: node --test site/test/journal-stays.test.mjs
   # The HTML text helper on htmlparser2 and the KRV importer that keeps every word of a verse (engfix #216, #225).
   html-text:
     runs-on: ubuntu-latest

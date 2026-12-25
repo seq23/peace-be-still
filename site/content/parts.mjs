@@ -104,6 +104,14 @@ export function facts() {
   const products = JSON.parse(readFileSync(new URL("../../app/src/config/products.json", import.meta.url), "utf8")).products;
   return { free: num("FREE_CHAT_MESSAGES"), paid: num("PAID_CHAT_MESSAGES"), monthly: `$${products.monthly.usPrice}`, yearly: `$${products.yearly.usPrice}` };
 }
+// The price beside the first store buttons (24 Dec 2026): on the home pages and the four search pages whose
+// buttons were only at the foot, she reads what it costs before she taps.
+export function priceLine(lang) {
+  const { monthly, yearly } = facts();
+  return lang === "es"
+    ? `<p class="muted store-price">Gratis para empezar. El plan de pago cuesta ${monthly} al mes o ${yearly} al año en EE. UU., sin prueba.</p>`
+    : `<p class="muted store-price">Free to start. A paid plan is ${monthly} a month or ${yearly} a year in the US, with no trial.</p>`;
+}
 // kind "bible": the God's Word claim ("unlimited Bible chat"); kind "any": the same claim with no faith
 // words (the app's Mindset headline), for Mindset pages and the two-door home pages.
 export function privacyClaim(lang, kind = "bible") {
@@ -257,8 +265,8 @@ const SIGNUP = {
   },
   // The Spanish cancel draft: store badges only (the /open/ page it would point to is the English one).
   es: {
-    age: "De 13 a 17 a\u00f1os: una respuesta de IA al d\u00eda.",
-    top: () => ({ h: "\u00bfYa basta de pagar por semana? Chatea gratis esta noche.", p: `Hasta ${facts().free} mensajes gratis cada d\u00eda. Sin prueba, sin plan semanal, sin tarjeta para empezar.` }),
+    age: "De 13 a 17 a\u00f1os: una respuesta de la IA al d\u00eda.",
+    top: () => ({ h: "\u00bfYa basta de pagar por semana? Chatea gratis esta noche.", p: `Hasta ${facts().free} mensajes gratis cada d\u00eda (de 13 a 17 a\u00f1os: una respuesta de la IA al d\u00eda). Sin prueba, sin plan semanal, sin tarjeta para empezar.` }),
     middle: () => ({ h: "Escucha la Biblia en espa\u00f1ol.", p: "La historia de hoy y la Biblia completa son gratis." }),
     end: () => ({ h: "Qu\u00e9date con tus $4.99 esta semana.", p: `Empieza gratis y sigue gratis. \u00bfQuieres chat b\u00edblico sin l\u00edmite? ${facts().monthly} al mes o ${facts().yearly} al a\u00f1o, con el precio a la vista antes de tocar.`, small: paidSmallPrint("es") }),
   },
@@ -289,16 +297,16 @@ export function storeHeroHtml(lang, store = storeConfig(), source = "", page = "
 }
 
 // The landing-only languages (a landing page and its question pages, no app screens yet): the words of
-// their header and footer. Their footers link the English legal pages, marked as English: no
-// machine-translated legal text (owner ruling 6 Nov 2026, the KeepMyProof precedent).
+// their header and footer. Their footers link the Korean or Simplified Chinese privacy policy (built from
+// legal/ko, legal/zh; asked for 24 Dec 2026) and the English terms, about and help pages, marked as English.
 const LOCAL = {
   ko: { home: "/ko/", skip: "본문으로 건너뛰기", brand: "Peace Be Still, 한국어 첫 페이지", foot: (d) => `Peace Be Still · Spry Labs가 만든 앱 · ${d} 업데이트`, nav: "바닥글", homeName: "새벽기도",
-    legal: [["/about", "소개 (영문)"], ["/privacy", "개인정보 처리방침 (영문)"], ["/terms", "이용약관 (영문)"], ["/support", "도움말 (영문)"]] },
+    legal: [["/about", "소개 (영문)"], ["/ko/privacy/", "개인정보 처리방침", "ko"], ["/terms", "이용약관 (영문)"], ["/support", "도움말 (영문)"]] },
   "zh-Hans": { home: "/zh/", skip: "跳到正文", brand: "Peace Be Still 中文首页", foot: (d) => `Peace Be Still · Spry Labs 出品的应用 · ${d}更新`, nav: "页脚", homeName: "中文首页",
-    legal: [["/about", "关于我们（英文）"], ["/privacy", "隐私政策（英文）"], ["/terms", "使用条款（英文）"], ["/support", "帮助（英文）"]] },
+    legal: [["/about", "关于我们（英文）"], ["/zh/privacy/", "隐私政策", "zh-Hans"], ["/terms", "使用条款（英文）"], ["/support", "帮助（英文）"]] },
   // No Traditional landing of its own yet: the brand goes to the two-door home and the footer has no home link.
   "zh-Hant": { home: null, skip: "跳到正文", brand: "Peace Be Still", foot: (d) => `Peace Be Still · Spry Labs 出品的應用程式 · ${d}更新`, nav: "頁尾",
-    legal: [["/about", "關於我們（英文）"], ["/privacy", "隱私權政策（英文）"], ["/terms", "使用條款（英文）"], ["/support", "說明（英文）"]] },
+    legal: [["/about", "關於我們（英文）"], ["/zh/privacy/", "隱私權政策（簡體中文）", "zh-Hans"], ["/terms", "使用條款（英文）"], ["/support", "說明（英文）"]] },
 };
 export const isLocal = (lang) => Boolean(LOCAL[lang]);
 
@@ -370,7 +378,7 @@ export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral", noMi
     <span>${loc.foot(updatedText(updated, lang))}</span>
     <nav aria-label="${loc.nav}">
 ${door === "mindset" || !loc.home ? "" : `      <a href="${loc.home}">${loc.homeName}</a>
-`}${loc.legal.map(([h, n]) => `      <a href="${h}" hreflang="en">${n}</a>`).join("\n")}
+`}${loc.legal.map(([h, n, l = "en"]) => `      <a href="${h}" hreflang="${l}">${n}</a>`).join("\n")}
       <a href="/" hreflang="en" lang="en">English</a>
     </nav>
 ${careLineHtml(lang, door)}  </div>
