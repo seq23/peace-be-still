@@ -2,7 +2,7 @@
   "_comment": "Written by scripts/instagram/render.mjs: the hash of each picture's HTML when its PNG was rendered. scripts/instagram/validate.mjs fails when a post changed without a re-render.",
   "frames": {
     "p1-1": {
-      "hash": "907340105270f5bf",
+      "hash": "c82b97173bfdbda4",
       "store_live": true
     },
     "p1-2": {
@@ -10,7 +10,7 @@
       "store_live": false
     },
     "p1-3": {
-      "hash": "132632a32f0597d7",
+      "hash": "d36fedd31b43f8c8",
       "store_live": true
     },
     "p3-1": {
@@ -18,39 +18,39 @@
       "store_live": false
     },
     "p3-2": {
-      "hash": "0fbaff8c852b444e",
+      "hash": "ccf6a7879a3bbc61",
       "store_live": true
     },
     "p2-1": {
-      "hash": "820c574baa097ec2",
+      "hash": "34c57e1b443aa37b",
       "store_live": true
     },
     "p5-1": {
-      "hash": "418cc8a63da35b22",
+      "hash": "869f3d2c93930203",
       "store_live": true
     },
     "p5-2": {
-      "hash": "2032ad390ccb8448",
+      "hash": "df7d0334c68026aa",
       "store_live": true
     },
     "p5-3": {
-      "hash": "f9264c5ef4f59456",
+      "hash": "1e36302fc5c9bbe9",
       "store_live": true
     },
     "p6-1": {
-      "hash": "faa38e9c510258f8",
+      "hash": "75d3fb28c7dd6e87",
       "store_live": true
     },
     "p4-1": {
-      "hash": "564b792f494e76e4",
+      "hash": "a66c91c094bc1655",
       "store_live": true
     },
     "p4-reel": {
-      "hash": "3510af7308f21dd7",
+      "hash": "39a30515c4679c8a",
       "store_live": true
     },
     "p7-1": {
-      "hash": "a7d2c35fe68d873d",
+      "hash": "a2a551342519a32f",
       "store_live": true
     },
     "p8-1": {
@@ -58,15 +58,15 @@
       "store_live": false
     },
     "p9-1": {
-      "hash": "475d9312361cedc4",
+      "hash": "e85baede9e358df0",
       "store_live": true
     },
     "p9-2": {
-      "hash": "99d4b82a725a2df1",
+      "hash": "fa5aef77143a6be9",
       "store_live": true
     },
     "p10-1": {
-      "hash": "bf1fdd2f85324d72",
+      "hash": "da6ac078abba3405",
       "store_live": true
     },
     "p11-1": {
@@ -74,23 +74,23 @@
       "store_live": false
     },
     "p11-2": {
-      "hash": "a0e0f66cd18d382d",
+      "hash": "1cdd7b88d1dd6ea9",
       "store_live": true
     },
     "p12-1": {
-      "hash": "07c93f646e1a65dd",
+      "hash": "22a7718f630290ea",
       "store_live": true
     },
     "p13-1": {
-      "hash": "65e70df55f59ed22",
+      "hash": "3ccc8ea66fb86bd5",
       "store_live": true
     },
     "p14-1": {
-      "hash": "40fb64603d9b1c02",
+      "hash": "ea806b84f1ac553a",
       "store_live": true
     },
     "p15-1": {
-      "hash": "6ffa531a6742eeeb",
+      "hash": "0c0f29c08c01dc5f",
       "store_live": true
     },
     "p16-1": {
