@@ -1,9 +1,33 @@
-// The day every store picture is taken on, and the story paintings on it.
+// The days the store pictures are taken on, and what a story picture must show.
 // An ordinary Monday, not a feast, so no picture dates itself to Christmas or Easter. That day's story has an approved
-// painting on every shelf a story picture uses: Jesus walks on the water (the plain and Spanish tellings), the washing
-// of feet (Hush Harbor) and Hannah (the teen shelf).
+// painting on the teen shelf (Hannah) and the plain one (Jesus walks on the water).
 export const SHOT_DAY = '2027-01-11';
-export const SHOT_NOW = new Date(`${SHOT_DAY}T18:00:00Z`); // noon in Chicago, the pictures' time zone
+export const noonOn = (day) => new Date(`${day}T18:00:00Z`); // midday in Chicago, the pictures' time zone
+export const SHOT_NOW = noonOn(SHOT_DAY);
+
+// A story picture whose small line promises call and response is taken on a day whose story puts the "Say it with me"
+// card right under the painting: Jairus' daughter in Spanish, Nicodemus on the Hush Harbor shelf. Painted, not feasts.
+export const CARD_DAY = { es: '2027-01-29', hush: '2027-03-20' };
+
+// In the page: the "Say it with me" card's title and its first line to say back, and the edges of the list they are in.
+export const cardOnPage = ([title, youSay]) => {
+  const leaf = (is) => [...document.querySelectorAll('div,span')].find((e) => e.childElementCount === 0 && is(e.textContent.trim()));
+  const label = leaf((text) => text === title), say = leaf((text) => text.startsWith(youSay.trim()));
+  let top = 0, bottom = innerHeight;
+  for (let p = label?.parentElement; p; p = p.parentElement) {
+    if (!/auto|scroll/.test(getComputedStyle(p).overflowY)) continue;
+    const r = p.getBoundingClientRect(); top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom);
+  }
+  const box = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; };
+  return { label: box(label), say: box(say), top, bottom };
+};
+
+// A line that promises call and response over a screen that shows none fails the run. null = both are on screen.
+export function cardProblem(seen) {
+  if (!seen.label || !seen.say) return 'no call-and-response card on the story';
+  if (seen.label.top < seen.top || seen.say.bottom > seen.bottom) return 'the call and response is off the screen';
+  return null;
+}
 
 // The preview build asks the staging Worker for story art, which holds one painting. A person's app asks the live one.
 export const liveArt = (url) => url.replace(/^https:\/\/[^/]+/, 'https://peacebestillapp.com');

@@ -2,7 +2,8 @@
 // a list that scrolls on under the tab bar is not, and the nearest clean scroll position is found.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanAt, cleanScroll, cutAtEdges, inkOf } from '../store-shots/frame.mjs';
+import { readFileSync } from 'node:fs';
+import { cleanAt, cleanScroll, cutAtEdges, halfShown, inkOf } from '../store-shots/frame.mjs';
 
 const H = 800;
 test('a Bible line sliced by the top of the frame is cut', () => {
@@ -74,4 +75,21 @@ test("keep: never a frame that loses the shot's own line (run 46494538895: the F
   assert.equal(cleanAt(lines, 48, 800, true, true, { keep: [24, 48] }), false);
   assert.equal(cleanAt([[24, 48], [700, 722]], 0, 800, true, true, { keep: [24, 48] }), true);
   assert.equal(cleanScroll([[0, 900]], 0, 100, 800, true, true, { keep: [0, 900] }), null);
+});
+
+test('a message box cut by the tab bar is half shown; whole, or out of sight, is not', () => {
+  assert.equal(halfShown([730, 790], 0, 760), true);
+  assert.equal(halfShown([-20, 40], 0, 760), true);
+  assert.equal(halfShown([700, 760], 0, 760), false);
+  assert.equal(halfShown([760, 820], 0, 760), false);
+  assert.equal(halfShown([-60, 0], 0, 760), false);
+});
+
+test('the frame moves until the message box is whole or gone', () => {
+  const whole = [730, 790]; // scroll content coordinates
+  assert.equal(cleanAt([], 0, 760, false, false), true);
+  assert.equal(cleanAt([], 0, 760, false, false, { whole }), false);
+  assert.equal(cleanAt([], 30, 760, false, false, { whole }), true);
+  assert.equal(cleanScroll([], 0, 30, 760, false, false, { whole }), 30);
+  assert.match(readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8'), /whole: geo\.whole[\s\S]*the message box is cut in half/);
 });

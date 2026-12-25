@@ -29,10 +29,10 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
-import { cleanScroll, cutAtEdges, BUTTON_MAX, SAFE } from './frame.mjs';
+import { cleanScroll, cutAtEdges, halfShown, BUTTON_MAX, SAFE } from './frame.mjs';
 import { uncounted, asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
 import { badOnScreen } from './badScreen.mjs';
-import { SHOT_DAY, SHOT_NOW, liveArt, paintingOnPage, artProblem } from './day.mjs';
+import { SHOT_DAY, SHOT_NOW, CARD_DAY, noonOn, liveArt, paintingOnPage, artProblem, cardOnPage, cardProblem } from './day.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -126,7 +126,7 @@ const APPLE = {
     ['01', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to the Psalms', 'Whispered, word for word from the King James Bible', 'my shepherd', night],
     ['02', 'chat', '/chat', 'light', 'Bring what keeps you up at night', 'Bible chat answers with Scripture, day or night. Every answer is marked AI.', ASK.en, { chat: ASK.en }],
     ['03', 'morning', '/today/declaration', 'light', 'A word for every morning', 'One verse, one line to say out loud, and a short prayer', 'Daily declaration', { hour: '7' }],
-    ['04', 'story', '/today/story', 'light', 'A new Bible story every day', 'Say it back, call and response, the way church does', 'Retold with AI help'],
+    ['04', 'story', '/today/story', 'light', 'A new Bible story every day', 'Say it back, call and response, the way church does', 'Retold with AI help', { day: CARD_DAY.hush, sayCard: true }],
     ['05', 'stories', '/nights', 'dark', 'Bible stories told in a Black church voice', 'Hush Harbor: read aloud, every verse King James', 'Hush Harbor', { tap: ['Hush Harbor · Black Bible Chat & Stories'], scroll: 'Hush Harbor · Black Bible Chat & Stories', gap: 16 }],
     ['06', 'bible', BIBLE_23, 'light', 'The whole King James Bible, free', 'Read every chapter. Hear most of them read aloud.', 'my shepherd'],
     ['07', 'psalms', '/nights', 'dark', 'A whispered Psalm for each night', 'Psalm Nights · Whispered Scripture for Sleep', 'Psalm 1', { tap: ['Psalm Nights'] }],
@@ -138,7 +138,7 @@ const APPLE = {
     ['01', 'night', NIGHT.psalm23es, 'dark', 'Duérmete con los Salmos', 'Susurrados, palabra por palabra de la Reina-Valera 1909', 'JEHOVÁ es mi pastor', night],
     ['02', 'chat', '/chat', 'light', 'Trae lo que no te deja dormir', 'El chat bíblico responde con la Escritura, de día o de noche. Cada respuesta va marcada como IA.', ASK.es, { chat: ASK.es }],
     ['03', 'morning', '/today/declaration', 'light', 'Una palabra para cada mañana', 'Un versículo, una frase para decir en voz alta y una oración corta', 'Declaración diaria', { hour: '7' }],
-    ['04', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA'],
+    ['04', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA', { day: CARD_DAY.es, sayCard: true }],
     ['05', 'stories', '/nights', 'dark', 'Historias de la Biblia, en español', 'Mi Refugio: leídas en voz alta', 'Mi Refugio', { tap: ['Mi Refugio'] }],
     ['06', 'bible', BIBLE_23, 'light', 'Toda la Reina-Valera 1909, gratis', 'Cada capítulo, palabra por palabra', 'JEHOVÁ es mi pastor'],
     ['07', 'psalms', '/nights', 'dark', 'Un Salmo susurrado para cada noche', 'Salmos para dormir: Escritura susurrada', 'Salmo 1', { tap: ['Salmos para dormir'] }],
@@ -219,7 +219,7 @@ const PLAY_CUSTOM = {
     ['08', 'today', '/today', 'light', 'Encuéntralo cualquier día, desde Hoy', 'Gratis y sin anuncios', 'has perdido a alguien', { hideOffer: true, scroll: 'Escrituras susurradas. Tu primera noche es gratis.', gap: 44 }],
   ]),
   'hush-harbor en-US': shots(S.hush, [
-    ['01', 'story', '/today/story', 'light', 'A new Bible story every day', 'Told in a Black church voice, with call and response', 'Retold with AI help'],
+    ['01', 'story', '/today/story', 'light', 'A new Bible story every day', 'Told in a Black church voice, with call and response', 'Retold with AI help', { day: CARD_DAY.hush, sayCard: true }],
     ['02', 'stories', '/nights', 'dark', 'Bible stories told in a Black church voice', 'Hush Harbor: read aloud, every verse King James', 'Hush Harbor', { tap: ['Hush Harbor · Black Bible Chat & Stories'], scroll: 'Hush Harbor · Black Bible Chat & Stories', gap: 16 }],
     ['03', 'chat', '/chat', 'light', 'Bring what keeps you up at night', 'Bible chat in a Black church voice. Every answer is marked AI.', ASK.en, { chat: ASK.en }],
     ['04', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to the Psalms', 'Whispered, word for word from the King James Bible', 'my shepherd', night],
@@ -233,7 +233,7 @@ const PLAY_CUSTOM = {
     ['02', 'bible', BIBLE_23, 'light', 'Toda la Reina-Valera 1909, gratis', 'Cada capítulo, palabra por palabra', 'JEHOVÁ es mi pastor'],
     ['03', 'chat', '/chat', 'light', 'Trae lo que no te deja dormir', 'El chat bíblico responde con la Escritura. Cada respuesta va marcada como IA.', ASK.es, { chat: ASK.es }],
     ['04', 'stories', '/nights', 'dark', 'Historias de la Biblia, en español', 'Mi Refugio: leídas en voz alta', 'Mi Refugio', { tap: ['Mi Refugio'] }],
-    ['05', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA'],
+    ['05', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA', { day: CARD_DAY.es, sayCard: true }],
     ['06', 'morning', '/today/declaration', 'light', 'Una palabra para cada mañana', 'Un versículo, una frase para decir en voz alta y una oración corta', 'Declaración diaria', { hour: '7' }],
     ['07', 'grief', '/grief', 'light', 'Para los días después de una pérdida', 'Versículos y unas palabras tranquilas para decir. Gratis.', 'Para cuando has perdido a alguien'],
     ['08', 'free', '/today', 'light', 'Sin anuncios. Sin prueba. Lo gratis sigue gratis.', 'La Biblia, la historia de hoy y un chat cada día', 'Abrir declaración'],
@@ -530,8 +530,8 @@ for (const shot of RUN) {
     await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' } }));
     await ctx.route('**/api/own-night/scene', (r) => r.fulfill({ json: { kind: 'scene', scene: MOMENT, remaining: 49 } }));
   }
-  // The app reads the same day in every picture (day.mjs); timers keep running.
-  await ctx.clock.setFixedTime(SHOT_NOW);
+  // The app reads the same day in every picture, or the shot's own day (day.mjs); timers keep running.
+  await ctx.clock.setFixedTime(shot.day ? noonOn(shot.day) : SHOT_NOW);
   const page = await ctx.newPage();
   const errors = [];
   let answer = null;
@@ -616,8 +616,6 @@ for (const shot of RUN) {
   if (shot.route === '/today/story') {
     await page.waitForFunction(() => document.querySelector('[data-testid="story-art"] img')?.naturalWidth > 0, null, { timeout: 30000 }).catch(() => undefined);
     await page.waitForTimeout(1000); // the painting fades in
-    const problem = artProblem(await page.evaluate(paintingOnPage));
-    if (problem) errors.push(problem);
   }
   // The web preview's sample nights (app/src/screens/listen/preview.ts) are never listed on a phone or store build.
   await page.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), rows = [];
@@ -661,14 +659,16 @@ for (const shot of RUN) {
     for (const e of sc.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
       const control = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x, true); }
-    return { view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines, keep };
+    const box = sc.querySelector('[data-testid="composer"]')?.getBoundingClientRect();
+    const whole = box ? [box.top - r.top + sc.scrollTop, box.bottom - r.top + sc.scrollTop] : null;
+    return { view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines, keep, whole };
   }, [BUTTON_MAX, shot.must]);
   const edges = VH < 800 ? { safeBottom: 0 } : {};
   // A box counts only with an edge you can see (a border or a fill); a whole verse row you can tap has neither, and its
   // text lines count. The nearest clean position within FRAME_MOVE px; past that the shot fails, never reframed blind.
   let framedAt = null;
   if (geo) {
-    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, keep: geo.keep });
+    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, keep: geo.keep, whole: geo.whole });
     if (framedAt !== null && Math.abs(framedAt - geo.scroll) > FRAME_MOVE) { errors.push(`clean edges only ${Math.round(framedAt - geo.scroll)} px from the asked position`); framedAt = null; }
     if (framedAt !== null && framedAt !== Math.round(geo.scroll)) { await page.evaluate((y) => { document.querySelector('[data-pbs-frame]').scrollTop = y; }, framedAt); await page.waitForTimeout(600); }
   }
@@ -684,6 +684,13 @@ for (const shot of RUN) {
     return out;
   }, BUTTON_MAX);
   const cut = cutAtEdges(lineBoxes, VH, edges);
+  // What the small line promises is looked for on the screen as framed, the one the picture shows.
+  if (shot.route === '/today/story') { const problem = artProblem(await page.evaluate(paintingOnPage)); if (problem) errors.push(problem); }
+  if (shot.sayCard) { const problem = cardProblem(await page.evaluate(cardOnPage, [t['story.sayWithMe'], t['story.yourLine'].split('%{line}')[0]])); if (problem) errors.push(problem); }
+  const composer = await page.evaluate(() => { const el = document.querySelector('[data-testid="composer"]'); if (!el) return null; let top = 0, bottom = innerHeight;
+    for (let p = el.parentElement; p; p = p.parentElement) { if (!/auto|scroll/.test(getComputedStyle(p).overflowY)) continue; const r = p.getBoundingClientRect(); top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
+    const r = el.getBoundingClientRect(); return { box: [r.top, r.bottom], top, bottom }; });
+  if (composer && halfShown(composer.box, composer.top, composer.bottom)) errors.push('the message box is cut in half');
   const png = await page.screenshot({ fullPage: false });
   writeFileSync(join(OUT, 'raw', `${shot.id}.png`), png);
   const text = await page.evaluate(() => document.body.innerText);

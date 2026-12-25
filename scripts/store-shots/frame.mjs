@@ -45,7 +45,8 @@ export function inkOf(top, bottom, m) {
 
 /** True when no line is cut at a scroll position s. lines: [top, bottom] in the scroll content's own coordinates;
  *  view: the scroll area's height; topEdge / bottomEdge: whether that side of the scroll area is the frame's edge. */
-export function cleanAt(lines, s, view, topEdge, bottomEdge, { tol = TOL, safeTop = SAFE, safeBottom = SAFE, keep = null } = {}) {
+export function cleanAt(lines, s, view, topEdge, bottomEdge, { tol = TOL, safeTop = SAFE, safeBottom = SAFE, keep = null, whole = null } = {}) {
+  if (whole && halfShown(whole, s, s + view)) return false;
   // keep: the shot's own line [top, bottom] in the same coordinates; a position that does not show it whole and clear
   // of both edges is no frame for this shot (run 46494538895 framed "the Father of mercies" off the screen).
   if (keep && (keep[0] < s + safeTop || keep[1] > s + view - safeBottom)) return false;
@@ -55,6 +56,12 @@ export function cleanAt(lines, s, view, topEdge, bottomEdge, { tol = TOL, safeTo
     if (bottomEdge && a < s + view - t && b > s + view - safeBottom) return false;
   }
   return true;
+}
+
+/** A box that must show whole or not at all (the chat's message box): true when only part of it is between top and
+ *  bottom, the edges of the list it scrolls in. A half box above the tab bar reads as cut, unlike a list that scrolls on. */
+export function halfShown([a, b], top, bottom, tol = 0.5) {
+  return b > top + tol && a < bottom - tol && (a < top - tol || b > bottom + tol);
 }
 
 /** The scroll position nearest the one the shot asked for (s0) at which no line is cut; null when there is none. */

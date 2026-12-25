@@ -1,8 +1,8 @@
 // The pictures' day, and the rule that a story picture without its painting fails the run (day.mjs).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { SHOT_DAY, SHOT_NOW, liveArt, artProblem } from '../store-shots/day.mjs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { SHOT_DAY, SHOT_NOW, CARD_DAY, liveArt, artProblem, cardProblem } from '../store-shots/day.mjs';
 
 const onScreen = { natural: 1200, top: 150, bottom: 430, screen: 800 };
 
@@ -26,5 +26,33 @@ test('the pictures are taken on an ordinary day, and the dawn journey starts on 
   assert.ok(!['12-24', '12-25'].includes(SHOT_DAY.slice(5)));
   const shots = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
   assert.match(shots, /dawnStart: SHOT_DAY/);
-  assert.match(shots, /clock\.setFixedTime\(SHOT_NOW\)/);
+  assert.match(shots, /clock\.setFixedTime\(shot\.day \? noonOn\(shot\.day\) : SHOT_NOW\)/);
+});
+
+const seen = { label: { top: 560, bottom: 578 }, say: { top: 610, bottom: 634 }, top: 0, bottom: 760 };
+
+test('a story with the card and its line to say back on screen passes', () => assert.equal(cardProblem(seen), null));
+
+test('a story page with no card, or a card with no line to say back, fails', () => {
+  assert.match(cardProblem({ ...seen, label: null }), /no call-and-response card/);
+  assert.match(cardProblem({ ...seen, say: null }), /no call-and-response card/);
+});
+
+test('a card under the tab bar or above the screen fails', () => {
+  assert.match(cardProblem({ ...seen, say: { top: 750, bottom: 774 } }), /off the screen/);
+  assert.match(cardProblem({ ...seen, label: { top: -10, bottom: 8 } }), /off the screen/);
+});
+
+test('every story picture that promises call and response is checked for it, on a day whose story has it', () => {
+  const rows = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8').split('\n')
+    .filter((l) => l.includes("'/today/story'") && /call and response|llamada y respuesta/.test(l));
+  assert.equal(rows.length >= 4, true);
+  for (const row of rows) assert.match(row, /day: CARD_DAY\.(es|hush), sayCard: true/);
+  for (const [telling, day] of [['mi-refugio', CARD_DAY.es], ['hush-harbor', CARD_DAY.hush]]) {
+    const dir = new URL(`../../content/stories/${telling}/`, import.meta.url);
+    const files = readdirSync(dir).sort();
+    const file = files[Math.round((Date.parse(day) - Date.UTC(2026, 0, 1)) / 86400000) % files.length];
+    assert.ok(JSON.parse(readFileSync(new URL(file, dir), 'utf8')).blocks.some((b) => b.type === 'call_response'), `${telling} ${day} ${file}`);
+    assert.ok(!['12-24', '12-25'].includes(day.slice(5)));
+  }
 });
