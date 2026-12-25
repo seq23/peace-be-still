@@ -9,7 +9,7 @@ import { Redirect, useIsFocused, useLocalSearchParams, useRouter } from 'expo-ro
 import { VideoView, useVideoPlayer, type VideoThumbnail } from 'expo-video';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, FlatList, Platform, Pressable, View, useWindowDimensions,
+  AccessibilityInfo, ActivityIndicator, FlatList, Platform, Pressable, ScrollView, View, useWindowDimensions,
 } from 'react-native';
 import { Text } from '../../src/ui/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -30,9 +30,13 @@ import {
 } from '../../src/shorts/catalog';
 import { fitVideo, holdAt, nextHeld } from '../../src/shorts/logic';
 import { dawn, fonts, night } from '../../src/theme/tokens';
-import { PillButton, NightStatusBar } from '../../src/ui';
+import { PillButton, NightStatusBar, NAME_SCALE } from '../../src/ui';
 
 const FILL = { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 } as const;
+
+/** How long a film asked to play may take to start before the slide says it can't. Long on purpose: a slow phone
+ *  must not be told this falsely, and a film that starts after it takes the message away. */
+export const START_WAIT_MS = 20_000;
 
 /** The playing video and, for its last seconds, a still of its last story frame: the drawn end card names the app
  *  stores, which the app must not show. The sound is left to finish, so no word is cut. */
@@ -44,6 +48,9 @@ function ActiveVideo({
   muted,
   replays,
   onEnded,
+  onFailed,
+  onShown,
+  onBlocked,
 }: {
   uri: string;
   durationS: number;
@@ -52,18 +59,77 @@ function ActiveVideo({
   muted: boolean;
   replays: number;
   onEnded: () => void;
+  /** True when the film cannot play; false again when it starts after all. */
+  onFailed: (failed: boolean) => void;
+  /** The film has a frame on screen, so the story's picture can come off it. */
+  onShown: () => void;
+  /** A browser that will not start sound by itself: not a failure, the person presses Play. */
+  onBlocked: () => void;
 }) {
   const player = useVideoPlayer(uri, p => {
     p.loop = false;
     p.muted = muted;
     p.timeUpdateEventInterval = 0.1;
-    if (!paused) p.play();
+    if (!paused && Platform.OS !== 'web') p.play();
   });
   const [held, setHeld] = useState(false);
   const [still, setStill] = useState<VideoThumbnail | null>(null);
   const asked = useRef(false);
+  const [started, setStarted] = useState(false);
+  const broken = useRef(false);
+  const alive = useRef(true);
+  const host = useRef<View>(null);
+
+  const begun = () => {
+    setStarted(true);
+    onFailed(false);
+  };
+  const broke = () => {
+    broken.current = true;
+    onFailed(true);
+  };
+  // On web expo-video calls video.play() and drops what it rejects with, so there the app asks the element itself.
+  const start = () => {
+    if (Platform.OS !== 'web') return player.play();
+    const video = (host.current as unknown as HTMLElement | null)?.querySelector('video');
+    video?.play()?.catch((why: { name?: string }) => {
+      if (!alive.current || why.name === 'AbortError') return;
+      if (why.name === 'NotAllowedError') onBlocked();
+      else broke();
+    });
+  };
+
+  useEffect(() => {
+    alive.current = true;
+    return () => { alive.current = false; };
+  }, []);
+
+  // The wait counts only while the film is meant to be playing: not while paused, or behind the story page.
+  useEffect(() => {
+    if (started || paused) return;
+    const wait = setTimeout(() => onFailed(true), START_WAIT_MS);
+    return () => clearTimeout(wait);
+  }, [started, paused]);
+
+  // The player is made while the slide renders, so it may have its answer before anything listens.
+  useEffect(() => {
+    if (player.status === 'error') broke();
+    else if (player.status === 'readyToPlay') begun();
+  }, [player]);
+
+  useEventListener(player, 'statusChange', ({ status }) => {
+    if (status === 'error') return broke();
+    if (status !== 'readyToPlay') return;
+    broken.current = false;
+    begun();
+  });
 
   useEventListener(player, 'timeUpdate', ({ currentTime }) => {
+    // A film that broke part way still reports the time it stopped at; that is not a start.
+    if (currentTime > 0 && !broken.current) {
+      begun();
+      onShown();
+    }
     const total = player.duration > 0 ? player.duration : durationS;
     setHeld(was => nextHeld(was, currentTime, total));
     if (asked.current || !(player.duration > 0)) return;
@@ -85,18 +151,23 @@ function ActiveVideo({
 
   useEffect(() => {
     if (paused) player.pause();
-    else player.play();
+    else start();
   }, [player, paused]);
 
   useEffect(() => {
     if (!replays) return;
-    player.replay();
-    player.play();
+    // player.replay() plays by itself on web, so there the film is only wound back.
+    if (Platform.OS === 'web') player.currentTime = 0;
+    else player.replay();
+    start();
   }, [player, replays]);
+
+  const film = <VideoView player={player} contentFit="contain" nativeControls={false} onFirstFrameRender={onShown} style={FILL} />;
+
 
   return (
     <>
-      <VideoView player={player} contentFit="contain" nativeControls={false} style={FILL} />
+      {Platform.OS === 'web' ? <View ref={host} style={FILL}>{film}</View> : film}
       {/* Mounted from the start and only shown when held: nothing has to load at the moment it is needed. */}
       <Image
         testID="short-still"
@@ -228,16 +299,35 @@ function ShortSlide({
   const [paused, setPaused] = useState(false);
   const [ended, setEnded] = useState(false);
   const [replays, setReplays] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const [shown, setShown] = useState(false);
+  // Each try is a new player, so "Try again" loads the film afresh.
+  const [attempt, setAttempt] = useState(0);
   // What the bars leave for the picture; a first guess until the phone has measured it.
   const [area, setArea] = useState({ width, height: height - topInset - bottomInset - 140 });
   const box = fitVideo(area.width, area.height);
 
-  useEffect(() => {
-    if (active) return;
+  const fromTheStart = () => {
     setPaused(false);
     setEnded(false);
     setReplays(0);
+    setFailed(false);
+    setShown(false);
+  };
+
+  useEffect(() => {
+    if (!active) fromTheStart();
   }, [active]);
+
+  const retry = () => {
+    fromTheStart();
+    setAttempt(n => n + 1);
+  };
+
+  // iOS reads nothing out by itself; Android and web announce the alert below.
+  useEffect(() => {
+    if (failed && focused && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(t('shorts.cantPlay'));
+  }, [failed, focused]);
 
   const toggle = () => {
     if (!ended) return setPaused(p => !p);
@@ -264,11 +354,13 @@ function ShortSlide({
         <Pressable testID="shorts-close" accessibilityRole="button" accessibilityLabel={t('shorts.close')} onPress={onClose} style={barButton}>
           <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: night.ink }}>{t('shorts.close')}</Text>
         </Pressable>
-        <Pressable testID="shorts-mute" accessibilityRole="button" accessibilityLabel={muted ? t('shorts.unmute') : t('shorts.mute')} onPress={onToggleMute} style={barButton}>
-          <Text style={{ fontFamily: fonts.strong, fontSize: 14, color: night.ink }}>
-            {muted ? t('shorts.unmute') : t('shorts.mute')}
-          </Text>
-        </Pressable>
+        {!failed && (
+          <Pressable testID="shorts-mute" accessibilityRole="button" accessibilityLabel={muted ? t('shorts.unmute') : t('shorts.mute')} onPress={onToggleMute} style={barButton}>
+            <Text style={{ fontFamily: fonts.strong, fontSize: 14, color: night.ink }}>
+              {muted ? t('shorts.unmute') : t('shorts.mute')}
+            </Text>
+          </Pressable>
+        )}
       </View>
 
       <View
@@ -280,6 +372,7 @@ function ShortSlide({
           <Image source={{ uri: posterUri }} cachePolicy="disk" contentFit="cover" style={FILL} />
           {active && (
             <ActiveVideo
+              key={attempt}
               uri={shortVideoUrl(item.id, version)}
               durationS={item.durationS}
               posterUri={posterUri}
@@ -287,29 +380,55 @@ function ShortSlide({
               muted={muted}
               replays={replays}
               onEnded={() => setEnded(true)}
+              onFailed={setFailed}
+              onShown={() => setShown(true)}
+              onBlocked={() => setPaused(true)}
             />
           )}
+          {/* Over the player until it has a frame to show, and while it cannot play: never a dark screen. */}
+          {active && (!shown || failed) && (
+            <Image testID="short-cover" source={{ uri: posterUri }} cachePolicy="disk" contentFit="cover" style={FILL} />
+          )}
         </View>
-        <Pressable
-          testID={`short-toggle-${item.id}`}
-          accessibilityRole="button"
-          accessibilityLabel={[state, item.title, refLabel].filter(Boolean).join(', ')}
-          onPress={toggle}
-          style={FILL}
-        />
-        {(paused || ended) && (
-          <View pointerEvents="none" style={[FILL, { alignItems: 'center', justifyContent: 'center' }]}>
-            <View
-              style={{
-                backgroundColor: 'rgba(14, 26, 34, 0.76)',
-                paddingHorizontal: 18,
-                paddingVertical: 10,
-                borderRadius: 999,
-              }}
-            >
-              <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: night.ink }}>{state}</Text>
+        {failed ? (
+          // Scrolls, so the largest text on the smallest phone loses no word and the button is always reachable.
+          <ScrollView testID="short-failed" style={FILL} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 12 }}>
+            <View style={{ backgroundColor: night.raised, borderRadius: 20, borderWidth: 1, borderColor: night.line, padding: 16, gap: 12 }}>
+              <Text
+                accessibilityRole="alert"
+                accessibilityLiveRegion="polite"
+                maxFontSizeMultiplier={NAME_SCALE}
+                style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 24, textAlign: 'center', color: night.ink }}
+              >
+                {t('shorts.cantPlay')}
+              </Text>
+              <PillButton onPress={retry}>{t('listen.retry')}</PillButton>
             </View>
-          </View>
+          </ScrollView>
+        ) : (
+          <>
+          <Pressable
+            testID={`short-toggle-${item.id}`}
+            accessibilityRole="button"
+            accessibilityLabel={[state, item.title, refLabel].filter(Boolean).join(', ')}
+            onPress={toggle}
+            style={FILL}
+          />
+          {(paused || ended) && (
+            <View pointerEvents="none" style={[FILL, { alignItems: 'center', justifyContent: 'center' }]}>
+              <View
+                style={{
+                  backgroundColor: 'rgba(14, 26, 34, 0.76)',
+                  paddingHorizontal: 18,
+                  paddingVertical: 10,
+                  borderRadius: 999,
+                }}
+              >
+                <Text style={{ fontFamily: fonts.strong, fontSize: 15, color: night.ink }}>{state}</Text>
+              </View>
+            </View>
+          )}
+          </>
         )}
       </View>
 

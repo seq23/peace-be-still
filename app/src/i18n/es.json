@@ -741,6 +741,7 @@
   "shorts.duration": "%{seconds}s",
   "shorts.close": "Cerrar",
   "shorts.readFull": "Leer historia completa",
+  "shorts.cantPlay": "Esta historia no se puede reproducir en este momento. Revisa tu conexión e inténtalo de nuevo.",
   "shorts.mute": "Silenciar",
   "shorts.unmute": "Activar sonido",
   "shorts.pause": "Pausar",
