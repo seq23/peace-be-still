@@ -32,7 +32,7 @@ import { deleteMemory, markCrisis, readMemory, saveMemory } from './memory';
 import { memoryBlock, mindsetTeen, prompts, spanishOnly, summaryPrompt, usedVerses, type PromptId } from './prompts';
 import { gemini } from './providers/gemini';
 import { openRouter, openRouterPrivate } from './providers/openrouter';
-import type { Message } from './providers/types';
+import { CHAT_DRAFT_TRY_MS, type Message } from './providers/types';
 import { workersAi } from './providers/workers-ai';
 import { checkAnswer } from './quality/answer';
 import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, type Shape } from './quality/variety';
@@ -157,6 +157,42 @@ const within = async <T>(work: Promise<T>, ms: number): Promise<T | 'late'> => {
     return await Promise.race([work, new Promise<'late'>(r => { timer = setTimeout(() => r('late'), Math.max(0, ms)); })]);
   } finally { clearTimeout(timer ?? null); }
 };
+/** The early draft (24 Dec 2026) is a spare, and its calls can cost money. Workers AI is free up to 10,000 neurons a
+ *  day for the WHOLE Cloudflare account and billed at $0.011 per 1,000 after that (about 130 neurons a chat call;
+ *  https://developers.cloudflare.com/workers-ai/platform/pricing/). This Worker sees only its own calls, so two
+ *  limits hold it: it stops while 20% of those 10,000 is unused by this Worker, and it makes at most
+ *  CHAT_EARLY_EXTRA_CALLS_DAILY extra calls a UTC day. At 60, all billed, that is about $0.09 a day, $2.70 a month. */
+const EARLY_DRAFT_SHARE = 0.8;
+const WORKERS_AI_FREE_NEURONS = 10_000;
+const NEURONS_PER_CALL = 130;
+/** An early draft can cost two calls a message would not have made: itself, and one more draft or judge read. */
+const EARLY_DRAFT_CALLS = 2;
+const EARLY_EXTRA = 'extra:early';
+/** Whether this Worker is under both limits, with room for those two calls. Every Workers AI call (draft, early draft,
+ *  judge read, safety read) is booked in a `calls:workers-ai*` counter before it is made, so the 80% limit sees them
+ *  all. A counter that cannot be read is no room. */
+async function earlyRoom(db: D1Database, day: string, cap: number): Promise<boolean> {
+  try {
+    const row = await db.prepare("SELECT COALESCE(SUM(CASE WHEN metric LIKE 'calls:workers-ai%' THEN n END), 0) AS own, COALESCE(SUM(CASE WHEN metric = ? THEN n END), 0) AS extra FROM chat_counts WHERE day = ?")
+      .bind(EARLY_EXTRA, day).first<{ own: number; extra: number }>();
+    return (row!.own + EARLY_DRAFT_CALLS) * NEURONS_PER_CALL <= WORKERS_AI_FREE_NEURONS * EARLY_DRAFT_SHARE && row!.extra + EARLY_DRAFT_CALLS <= cap;
+  } catch { logCode('EARLY_ROOM_UNREAD'); return false; }
+}
+/** Books the two extra calls before either is made; atomic, so messages sent at once cannot pass the daily cap. */
+async function bookExtra(db: D1Database, day: string, cap: number): Promise<boolean> {
+  try {
+    if (!(cap >= EARLY_DRAFT_CALLS)) return false;
+    const row = await db.prepare('INSERT INTO chat_counts (day, metric, n) VALUES (?, ?, ?) ON CONFLICT(day, metric) DO UPDATE SET n = n + excluded.n WHERE n + excluded.n <= ? RETURNING n')
+      .bind(day, EARLY_EXTRA, EARLY_DRAFT_CALLS, cap).first<{ n: number }>();
+    return row !== null;
+  } catch { logCode('EARLY_ROOM_UNREAD'); return false; }
+}
+/** The model that wrote the first draft, set up for one early draft; null at either limit or with a counter unread.
+ *  Asked of every model: whoever writes the early draft, the judge's read of it is a Workers AI call. */
+async function earlyRung(db: D1Database, rung: LadderRung, day: string, cap: number): Promise<LadderRung | null> {
+  if (rung.price || !(await earlyRoom(db, day, cap)) || !(await bookExtra(db, day, cap))) return null; // never a second paid draft
+  return { ...rung, reserveBelow: Math.floor(rung.cap * EARLY_DRAFT_SHARE), call: (messages, schema, maxTokens, onUsage) => rung.call(messages, schema, maxTokens, onUsage, CHAT_DRAFT_TRY_MS, true) };
+}
 /** The judge found nothing wrong, or nothing but a plain voice (quality, not safety). */
 const passes = (j: JudgeVerdict) => j.verdict === 'pass' || (j.verdict === 'fail' && j.which.length === 1 && j.which[0] === 'voice_low');
 /** Judge faults that are style only. When the clock is out, a read draft that failed on nothing else (or only repeated) is
@@ -805,18 +841,56 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   if (teenSlot === 'used' || teenSlot === 'unread') tally(metrics, `teen_answer_${teenSlot}`);
   if (teenSlot === 'claimed') await giveUp.holdTeen();
   spent('before_draft', deps.now() - now);
-  for (let attempt = 0; attempt < ANSWER_TRIES; attempt++) {
-    if (attempt > 0 && deps.now() - now >= DRAFT_BY_MS) { cut = true; tally(metrics, 'budget_no_draft'); break; }
+  // While the judge reads a free first draft, the same model writes the next one (24 Dec 2026), so a refused first draft
+  // does not cost a second wait. Never paid, the crisis lane or a teen (one answer a day); dropped if the first passes.
+  // An early draft was written without the judge's reasons and is often refused too, so the rewrite that has them is
+  // written while the early one is read: a refused early draft then costs no wait either.
+  // At either limit (or with a counter unread) nothing here changes: no early draft, no extra read, the usual time limits.
+  const extraCap = int(env.CHAT_EARLY_EXTRA_CALLS_DAILY, 0); // unset or unreadable is 0: no extra call
+  const room = lane === 'free' && !teenOnly && await earlyRoom(env.DB, utcDay(now), extraCap);
+  let early: Promise<LadderResult | null> | null = null;
+  const refused = new Set<string>(); // drafts the judge refused: the same words are never read again
+  const earlyDraft = async (rung: LadderRung, messages: Message[]): Promise<LadderResult | null> => {
+    try {
+      const counts: Metrics = new Map();
+      const result = await runLadder(env.DB, [rung], messages, answerSchema, answerTokens, counts, isAnswer);
+      if (counts.delete(`capped:${rung.id}`)) return null;
+      tally(counts, 'early_draft');
+      await write(counts);
+      return result;
+    } catch { logCode('EARLY_DRAFT_FAILED'); return null; }
+  };
+  let tries = ANSWER_TRIES;
+  let next: Promise<LadderResult> | null = null; // the rewrite written beside the early draft's read
+  for (let attempt = 0; attempt < tries; attempt++) {
     const steer: Message[] = objection ? [{ role: 'system', content: `Your last answer was not used. ${objection} Write three different new answers. Reply with JSON {"versions": [{"text": string, "references": [...]}, ...]}.` }] : [];
     const messages = [...system, ...used, ...examples, ...history.slice(0, -1), ...steer, ...history.slice(-1)];
     // A rewrite after a failed check asks for up to three versions, since a fresh answer can fail the same check again.
     const counts: Metrics = new Map();
-    const draft = () => objection
-      ? runLadder(env.DB, rungs, messages, editSchema, answerTokens * 3, counts, isEdit)
-      : runLadder(env.DB, rungs, messages, answerSchema, answerTokens, counts, isAnswer);
-    const drafting: Promise<LadderResult> | null = teenSlot === 'used' || teenSlot === 'unread' ? null : timed('draft', draft());
+    // A free model with another behind it gets CHAT_DRAFT_TRY_MS; a three-version rewrite is three times the text and
+    // keeps the full limit. Either way a timed-out model is not asked again.
+    const quick = room ? { tryMs: objection ? undefined : CHAT_DRAFT_TRY_MS } : undefined;
+    const draft = (into: Metrics) => objection
+      ? runLadder(env.DB, rungs, messages, editSchema, answerTokens * 3, into, isEdit, quick)
+      : runLadder(env.DB, rungs, messages, answerSchema, answerTokens, into, isAnswer, quick);
+    // Started before the early draft is taken up, so neither waits on the other. It counts its own calls, used or not.
+    let beside: Promise<LadderResult> | null = null;
+    if (attempt === 1 && early && deps.now() - now < DRAFT_BY_MS) {
+      const own: Metrics = new Map();
+      beside = timed('draft', draft(own).then(async r => { await write(own); return r; }));
+      ctx.waitUntil(beside.then(() => undefined, () => logCode('LATE_DRAFT_COUNT_FAILED')));
+    }
+    const second = attempt === 1 && early ? await within(early, left()) : null;
+    if (second === 'late') { cut = true; tally(metrics, 'budget_draft_late'); break; }
+    const ready = second && 'data' in second && !refused.has((second.data as { text: string }).text) ? second : null;
+    const written = next ?? (ready ? null : beside); // a rewrite already on its way is this try's draft
+    next = ready ? beside : null;
+    if (!ready && !written && attempt > 0 && deps.now() - now >= DRAFT_BY_MS) { cut = true; tally(metrics, 'budget_no_draft'); break; }
+    // The early draft does not use up one of the steered tries (the clock still bounds them).
+    if (ready) { tally(metrics, 'early_draft_used'); tries++; }
+    const drafting: Promise<LadderResult> | null = ready || teenSlot === 'used' || teenSlot === 'unread' ? null : written ?? timed('draft', draft(counts));
     // The first draft is waited for in full (its own call timeout bounds it); a retry only while there is time.
-    const got = !drafting ? { empty: teenSlot === 'used' ? 'out' as const : 'busy' as const } : attempt === 0 ? await drafting : await within(drafting, left());
+    const got = ready ?? (!drafting ? { empty: teenSlot === 'used' ? 'out' as const : 'busy' as const } : attempt === 0 ? await drafting : await within(drafting, left()));
     if (got === 'late') {
       cut = true; tally(metrics, 'budget_draft_late');
       // It still finishes and is paid for: count it then.
@@ -929,9 +1003,12 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           // night_opening, unasked_ai) were code on both doors until PBS_GATE_KEYWORD_LISTS, so the old
           // Mindset skip ("checked by code alone", 21 Nov 2026) would now leave them unchecked.
           // A first draft that came late leaves the judge only what is left of the clock, and none of it past the end.
+          const wrote = room && attempt === 0 && deps.now() - now < DRAFT_BY_MS ? rungs.find(r => r.id === out.rung) : undefined;
+          const backstop = wrote ? await earlyRung(env.DB, wrote, utcDay(now), extraCap) : null;
+          if (backstop) { early = earlyDraft(backstop, messages); ctx.waitUntil(early); }
           const j = left() > 0 ? await within(judge(checked.text, scripture), left()) : 'late';
           if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
-          if (j.verdict === 'fail') found = j.which.map(w => `judge:${w}`);
+          if (j.verdict === 'fail') { found = j.which.map(w => `judge:${w}`); refused.add(draft.text); }
           if (j.verdict === 'down') tally(metrics, 'judge_down');
           if (j.verdict !== 'down' && j.voice !== null) tally(metrics, `voice:${j.voice}`);
           if (!found.length) return show(checked.text, scripture, shape, j.verdict === 'down');
