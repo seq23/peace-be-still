@@ -31,11 +31,17 @@ export function preloadFonts(directory) {
   return found.length;
 }
 
+// What the built app needs before any server serves it: the assets moved, the fonts preloaded. The browser check
+// on a pull request runs this on its own build (--prepare), so it judges what would be published.
+export function prepare(directory) {
+  moveBundledAssets(directory);
+  if (preloadFonts(directory) < FONTS.length) throw new Error('NAMED STOP [PREVIEW_HOST_FAILED]');
+}
+
 // App-only preparation, then the repo's one Pages publisher (scripts/lib/pages-publish.mjs).
 export function publish({ project, branch, directory = 'dist', env = process.env, run = spawnSync }) {
   if (!env.CLOUDFLARE_API_TOKEN || !env.CLOUDFLARE_ACCOUNT_ID || !branch || !existsSync(resolve(directory, 'index.html'))) throw new Error('NAMED STOP [PREVIEW_HOST_FAILED]');
-  moveBundledAssets(directory);
-  if (preloadFonts(directory) < FONTS.length) throw new Error('NAMED STOP [PREVIEW_HOST_FAILED]');
+  prepare(directory);
   // The two cross-origin headers let SQLite (the Bible) run in the browser.
   noindex(directory, '  Cross-Origin-Embedder-Policy: require-corp\n  Cross-Origin-Opener-Policy: same-origin\n  Cross-Origin-Resource-Policy: same-origin\n');
   const url = publishPages({ project, branch, directory, env, run });
@@ -44,6 +50,9 @@ export function publish({ project, branch, directory = 'dist', env = process.env
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {
-  try { console.log(publish({ project: process.argv[2], branch: process.env.PREVIEW_BRANCH })); }
+  try {
+    if (process.argv[2] === '--prepare') prepare(process.argv[3]);
+    else console.log(publish({ project: process.argv[2], branch: process.env.PREVIEW_BRANCH }));
+  }
   catch { console.error('NAMED STOP [PREVIEW_HOST_FAILED]'); process.exitCode = 1; }
 }
