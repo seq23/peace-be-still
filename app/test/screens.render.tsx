@@ -2487,10 +2487,11 @@ test('the rendered paid lane discloses benefits, actual store prices, renewal te
       assert.ok(renewal.length > 0);
       for (const n of renewal) assert.ok([n.props.style].flat(9).filter(Boolean).every((x: any) => x.fontSize === undefined || x.fontSize <= 12));
       for (const meaning of es
-        ? [/recuerda/, /cada noche/, /historias anteriores/, /sin señal/, /cancela cuando quieras/, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles\\.`), /servicios de IA gratis, que pueden usarlo para mejorar su IA/, /24 horas/]
-        : [/remembers/, /every night/, /past story/, /no signal/, /cancel any time/, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available\\.`), /free AI services first, and they may use it to improve their AI/, /24 hours/]) {
+        ? [/recuerda/, /cada noche/, /historias anteriores/, /sin señal/, /cancela cuando quieras/, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles\\.`), /24 horas/]
+        : [/remembers/, /every night/, /past story/, /no signal/, /cancel any time/, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available\\.`), /24 hours/]) {
         assert.match(strings(tree), meaning);
       }
+      assert.doesNotMatch(strings(tree), es ? /servicios de IA gratis, que pueden usarlo para mejorar su IA/ : /free AI services first, and they may use it to improve their AI/, 'nothing you write is sent, so nothing says it is');
       await press(tree, /\$6\.29/);
       assert.equal(choices()[1].props['aria-checked'], true);
       assert.match(textOf(paidControls(tree)[0]), /\$6\.29/);
@@ -2585,7 +2586,7 @@ test('an adult on the paywall reads the owner\'s sentence about training in ever
             assert.equal(strings(tree).includes('$38.49'), state === 'loaded', `${where}: the prices`);
             assert.ok(shown.includes(line('paid.fairUse')), `${where}: the owner's sentence`);
             assert.ok(shown.includes(line('paid.madeForYouNote')), `${where}: the own-words note`);
-            assert.equal(shown.indexOf(line('paid.madeForYouNote')), shown.indexOf(line('paid.nights')) + 1, `${where}: under its bullet`);
+            assert.equal(shown.indexOf(line('paid.madeForYouNote')), shown.indexOf(line('paid.nightsMadeForYou')) + 1, `${where}: under its bullet`);
             for (const gone of ['paid.noTraining', 'paid.noTrainingTeen', 'paid.fairUseTeen', 'paid.madeForYouNoteTeen']) {
               assert.ok(!strings(tree).includes(line(gone)), `${where}: ${gone}`);
             }
