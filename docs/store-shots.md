@@ -40,6 +40,10 @@ sizes, the word rules for every headline and sub line, and checks that each chat
   chapters for a night worry stand in (Psalm 4, Psalm 91, Matthew 6:34) beside the chat, the dawn word and grief.
 - No Bible search shot in Korean or Chinese: the search matches whole words only (FTS), so a word inside a longer
   Korean or Chinese word finds nothing. The app's search needs a fix before it is shown there.
+- Every picture is taken on one pinned day (`scripts/store-shots/day.mjs`), an ordinary Monday, so none dates itself to a
+  feast; a story picture without its painting fails the run. The paintings are read from the live Worker, because the
+  staging one the preview names holds only one.
+
 - The web preview's sample nights ("Sample grief night (preview)") are hidden: a phone or store build never lists them.
 - The Korean and Chinese community listings' chat screen replays the real answer saved in
   `scripts/store-shots/chat/<language>.json` (checked word for word by the release gate). Every other chat shot

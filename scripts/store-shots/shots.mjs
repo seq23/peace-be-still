@@ -32,6 +32,7 @@ import { join, resolve } from 'node:path';
 import { cleanScroll, cutAtEdges, BUTTON_MAX, SAFE } from './frame.mjs';
 import { uncounted, asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
 import { badOnScreen } from './badScreen.mjs';
+import { SHOT_DAY, SHOT_NOW, liveArt, paintingOnPage, artProblem } from './day.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -40,7 +41,6 @@ const ONLY = args.find(a => a.startsWith('--only='))?.slice(7);
 if (!/^https:\/\//.test(BASE ?? '') || !OUT_ARG || !MODE) { console.error('usage: node scripts/store-shots/shots.mjs <preview url> <out dir> --apple|--play-main|--play-custom [--only=<id piece>[,<id piece>]]'); process.exit(2); }
 const PLAY = MODE !== 'apple';
 const OUT = resolve(OUT_ARG);
-const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
 const I18N = Object.fromEntries(['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => [l, JSON.parse(readFileSync(fileURLToPath(new URL(`../../app/src/i18n/${l}.json`, import.meta.url)), 'utf8'))]));
 
 // The community listings' chat screen replays one real answer per language, saved from the live chat worker on
@@ -58,7 +58,7 @@ const S = {
   teen: { door: 'faith', age: 'teen', ageSetAt: 0, voice: 'teen', language: 'en', journey: 'young-faith' },
   es: { door: 'faith', ...adult, voice: 'spanish', language: 'es', journey: 'mi-refugio' },
   esPsalms: { door: 'faith', ...adult, voice: 'spanish', language: 'es', journey: 'psalm-nights' },
-  ko: { door: 'faith', ...adult, voice: 'plain', language: 'ko', journey: 'saebyeok', dawnStart: today },
+  ko: { door: 'faith', ...adult, voice: 'plain', language: 'ko', journey: 'saebyeok', dawnStart: SHOT_DAY },
   zhHans: { door: 'faith', ...adult, voice: 'plain', language: 'zh-Hans', journey: 'psalm-nights' },
   zhHant: { door: 'faith', ...adult, voice: 'plain', language: 'zh-Hant', journey: 'psalm-nights' },
   mindset: { door: 'mindset', ...adult, voice: 'plain', language: 'en', journey: 'living-in-the-end' },
@@ -502,6 +502,11 @@ for (const shot of RUN) {
     for (let i = 0; i < 3 && !(res && res.status() < 500); i++) { if (i) await new Promise(ok => setTimeout(ok, 4000)); res = await r.fetch({ timeout: 90000, headers: TEST_KEY ? { ...r.request().headers(), 'x-pbs-test-key': TEST_KEY } : undefined }).catch(() => res); }
     return res ? r.fulfill({ response: res, headers: { ...res.headers(), ...cors } }) : r.abort();
   });
+  // Story paintings come from the live Worker (day.mjs): a read, the same files her phone would load.
+  await ctx.route('**/api/story-art/**', async (r) => {
+    const res = await r.fetch({ url: liveArt(r.request().url()), timeout: 60000 }).catch(() => null);
+    return res?.ok() ? r.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } }) : r.abort();
+  });
   if (shot.replay) {
     const reply = (json) => (r) => r.request().method() === 'OPTIONS'
       ? r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'POST, OPTIONS' } })
@@ -523,6 +528,8 @@ for (const shot of RUN) {
     await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' } }));
     await ctx.route('**/api/own-night/scene', (r) => r.fulfill({ json: { kind: 'scene', scene: MOMENT, remaining: 49 } }));
   }
+  // The app reads the same day in every picture (day.mjs); timers keep running.
+  await ctx.clock.setFixedTime(SHOT_NOW);
   const page = await ctx.newPage();
   const errors = [];
   let answer = null;
@@ -604,6 +611,12 @@ for (const shot of RUN) {
   }
   // The Android build has no voice choice on this screen (recording is iPhone only); the web preview offers its TEST recording.
   if (shot.noRecording) await page.evaluate(() => document.querySelector('[role=radiogroup][aria-label="Voice"]')?.parentElement?.remove());
+  if (shot.route === '/today/story') {
+    await page.waitForFunction(() => document.querySelector('[data-testid="story-art"] img')?.naturalWidth > 0, null, { timeout: 30000 }).catch(() => undefined);
+    await page.waitForTimeout(1000); // the painting fades in
+    const problem = artProblem(await page.evaluate(paintingOnPage));
+    if (problem) errors.push(problem);
+  }
   // The web preview's sample nights (app/src/screens/listen/preview.ts) are never listed on a phone or store build.
   await page.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), rows = [];
     for (let n; (n = w.nextNode());) if (/\((preview|vista previa)\)\s*$/.test(n.nodeValue)) rows.push(n.parentElement?.closest('[role=button],[role=link],a,[tabindex]') ?? n.parentElement);
