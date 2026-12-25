@@ -33,7 +33,8 @@ export function MadeForYouScreen({ paid, context, close, plans, play, api = made
   if (!paid) return <Screen>
     <BackLink onPress={close}>{back}</BackLink>
     <Title>{copy('title')}</Title>
-    {madeForYou.offered && <Body>{copy(plans ? 'locked' : 'free')}</Body>}
+    {/* Switched off: an old link or notification still lands here, so it says so. */}
+    <Body>{copy(!madeForYou.offered ? 'unavailable' : plans ? 'locked' : 'free')}</Body>
     {madeForYou.offered && plans && <PillButton onPress={plans}>{copy('plans')}</PillButton>}
   </Screen>;
   return <Sessions context={context} close={close} play={play} api={api} crisis={crisis} ui={ui} />;
@@ -142,6 +143,7 @@ function Sessions({ context, close, play, api, crisis: shownCrisis, ui }: Pick<P
     </>}
     {(loadFailed || pending) && <TextLink onPress={() => refresh(value => value + 1)}>{copy('refresh')}</TextLink>}
     {!shelf && !loadFailed && <Body>{copy('loading')}</Body>}
+    {!madeForYou.offered && shelf && !pending && !shelf.ended && !shelf.ready.length && <Body>{copy('unavailable')}</Body>}
     {crisis ? <View style={{ gap: 10 }}>
       <Text accessibilityRole="alert" style={{ color: palette.ink, fontFamily: fonts.body, fontSize: 17, lineHeight: 25 }}>{crisis}</Text>
       {/* The same one-tap help as chat: nobody in crisis at bedtime should have to copy a number. */}

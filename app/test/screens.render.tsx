@@ -2219,6 +2219,7 @@ test('Made for you ships off: nothing offers it, and a person who has a session 
     const tree = paidPerson ? await asPaid(open) : await open();
     await settle();
     nothingSold(strings(tree), `its own screen, paid ${paidPerson}`);
+    assert.ok(strings(tree).includes(en['madeForYou.unavailable']), `paid ${paidPerson}: an old link is told it is not available`);
     assert.equal(host(tree, 'TextInput').length, 0, 'no form');
     await act(async () => tree.unmount());
   }
@@ -2230,6 +2231,7 @@ test('Made for you ships off: nothing offers it, and a person who has a session 
   assert.ok(strings(kept).includes(en['madeForYou.shelf']), strings(kept));
   assert.match(strings(kept), /12 min/);
   assert.equal(host(kept, 'TextInput').length, 0, 'no form beside a kept session');
+  assert.ok(!strings(kept).includes(en['madeForYou.unavailable']), 'a kept session is not called unavailable');
   nothingSold(strings(kept), 'the kept shelf');
   await act(async () => kept.unmount());
 });
