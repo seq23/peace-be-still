@@ -2280,7 +2280,8 @@ test('Settings deletes every made-for-you session after asking', async t => {
   t.after(() => { sessionToken = false; });
   const deletes: string[] = [];
   const fetchMock = mock.method(globalThis, 'fetch', async (input: string, init: RequestInit) => {
-    deletes.push(`${init.method} ${new URL(input).pathname}${new URL(input).search}`);
+    // With the switch off Settings also reads the list; this answer carries none, and no link may come of it.
+    if (init.method === 'DELETE') deletes.push(`${init.method} ${new URL(input).pathname}${new URL(input).search}`);
     return Response.json({ deleted: 2 });
   });
   const tree = await mount('settings', { ...base, journey: 'psalm-nights' });
