@@ -29,6 +29,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: app/package-lock.json
+      - run: npm ci --omit=dev --no-audit --no-fund
+        working-directory: .
       - run: npm ci --no-audit --no-fund && npm run -s library
       - name: The old tests (main before this change)
         if: matrix.tests == 'old'
