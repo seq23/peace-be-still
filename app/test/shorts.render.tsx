@@ -170,21 +170,28 @@ test('if the still cannot be made, the story art is held instead; a clip too sho
 const announced: string[] = [];
 (globalThis as any).__pbsAnnounced = announced;
 
-/** The 20 second wait for a film to start, held so a test can let it run out. */
-async function withWaits(run: (waits: { armed: () => number; elapse: () => Promise<void> }) => Promise<void>) {
+type Waits = { armed: () => number; elapse: () => Promise<void>; holding: () => number; release: () => Promise<void> };
+
+/** The 20 second wait for a film to start, and the 1 second "Try again" shows it loading, held so a test can let
+ *  each run out. */
+async function withWaits(run: (waits: Waits) => Promise<void>) {
   const real = { set: globalThis.setTimeout, clear: globalThis.clearTimeout };
-  const held = new Map<unknown, () => void>();
+  const held = new Map<unknown, { fn: () => void; ms: number }>();
   globalThis.setTimeout = ((fn: () => void, ms?: number, ...rest: unknown[]) => {
-    if (ms !== 20_000) return (real.set as any)(fn, ms, ...rest);
+    if (ms !== 20_000 && ms !== 1_000) return (real.set as any)(fn, ms, ...rest);
     const id = {};
-    held.set(id, fn);
+    held.set(id, { fn, ms });
     return id;
   }) as any;
   globalThis.clearTimeout = ((id: any) => { if (!held.delete(id)) real.clear(id); }) as any;
+  const waiting = (ms: number) => [...held].filter(([, wait]) => wait.ms === ms);
+  const fire = (ms: number) => act(async () => { for (const [id, { fn }] of waiting(ms)) { held.delete(id); fn(); } });
   try {
     await run({
-      armed: () => held.size,
-      elapse: () => act(async () => { for (const [id, fn] of [...held]) { held.delete(id); fn(); } }),
+      armed: () => waiting(20_000).length,
+      elapse: () => fire(20_000),
+      holding: () => waiting(1_000).length,
+      release: () => fire(1_000),
     });
   } finally { globalThis.setTimeout = real.set; globalThis.clearTimeout = real.clear; }
 }
@@ -222,8 +229,28 @@ test("a film the player cannot play says so over the story's picture, and Try ag
     assert.ok(!says(s) && covered(s));
     assert.equal(byId(s.tree, 'shorts-mute').length, 1);
     assert.equal(waits.armed(), 1, 'the new try is waited for too');
+    await waits.release();
     await status(players[1], 'error');
     assertCantPlay(s);
+  } finally { await s.done(); }
+}));
+
+test('Try again shows the film loading before the message can come back, even when it fails at once', () => withWaits(async waits => {
+  announced.length = 0;
+  const s = await slide();
+  try {
+    await status(s.player, 'error');
+    assert.equal(byId(s.tree, 'short-loading').length, 0);
+    await retry(s);
+    await status(players[1], 'error');
+    assert.ok(!says(s), 'the press is seen to do something');
+    assert.equal(byId(s.tree, 'short-loading').length, 1);
+    assert.ok(covered(s), "the story's picture, not the broken player");
+    assert.equal(waits.holding(), 1);
+    await waits.release();
+    assertCantPlay(s);
+    assert.equal(byId(s.tree, 'short-loading').length, 0);
+    assert.deepEqual(announced, [en['shorts.cantPlay'], en['shorts.cantPlay']], 'read out again');
   } finally { await s.done(); }
 }));
 
@@ -338,7 +365,7 @@ test('a browser that will not start a film by itself gets a Play button, not the
   } finally { await s.done(); }
 })));
 
-test('a browser that cannot play the film says so, with nothing left unhandled', () => onWeb(async () => {
+test('a browser that cannot play the film says so, with nothing left unhandled', () => onWeb(() => withWaits(async waits => {
   const web = browser();
   const s = await slide({}, web.options);
   try {
@@ -348,11 +375,12 @@ test('a browser that cannot play the film says so, with nothing left unhandled',
     assert.equal(web.asked.length, 2, 'Try again asks the new film');
     assert.ok(players.every(player => !player.calls.includes('play')));
     await web.refuse(1, 'NotSupportedError');
+    await waits.release();
     assertCantPlay(s);
   } finally { await s.done(); }
-}));
+})));
 
-test('a late refusal from a film already replaced, or one only interrupted, changes nothing', () => onWeb(async () => {
+test('a late refusal from a film already replaced, or one only interrupted, changes nothing', () => onWeb(() => withWaits(async waits => {
   const web = browser();
   const s = await slide({}, web.options);
   try {
@@ -363,9 +391,10 @@ test('a late refusal from a film already replaced, or one only interrupted, chan
     await status(s.player, 'error');
     await retry(s);
     await web.refuse(1, 'NotSupportedError');
+    await waits.release();
     assert.ok(!says(s), 'the old film has nothing more to say');
   } finally { await s.done(); }
-}));
+})));
 
 test('on web, Replay winds the film back and asks the element to play it', () => onWeb(async () => {
   const web = browser();
