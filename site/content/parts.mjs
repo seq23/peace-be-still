@@ -3,6 +3,7 @@ export const BASE = "https://peacebestillapp.com";
 
 import { readFileSync } from "node:fs";
 import { appStoreHref, goHref } from "./store-links.mjs";
+import { askLine } from "./ask.mjs";
 
 // THE store call to action (owner 18 Nov 2026: no waitlist). Every page renders it through this one
 // function, between <!-- cta:start --> and <!-- cta:end -->. Per store, from site/config/store.json:
@@ -150,6 +151,17 @@ export function ctaClaimHtml(lang, kind = "bible") {
 // Which page sent a buyer: the page's path as a campaign name on each store link (Apple App Analytics
 // reads ct, with pt = her provider token from App Store Connect once store.json has it; Google Play
 // reads the referrer's utm fields).
+/** The top ask's campaign name: a prefix, so it is counted apart from the end block's. Apple's campaign token is
+ *  40 bytes (StoreKit AdCampaignIdentifier / campaignToken docs), so a long page path keeps its start and a short
+ *  hash of the whole path (two long paths never share a name). */
+export const topSource = (source) => {
+  if (!source) return "";
+  const name = `top-${source}`;
+  if (name.length <= 40) return name;
+  let h = 0;
+  for (const ch of source) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return `${name.slice(0, 33)}-${h.toString(36).padStart(6, "0").slice(-6)}`;
+};
 export function sourceOf(relPath) {
   const p = String(relPath).replace(/^\/+/, "").replace(/(?:^|\/)index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
   return (p || "home").replace(/[^a-z0-9]+/gi, "-").toLowerCase();
@@ -242,9 +254,11 @@ ${[ios, play].filter(Boolean).map((x) => `      <li>${x}</li>`).join("\n")}
 export function storeCtaHtml(lang, store = storeConfig(), source = "", page = "", door = "neutral", sf = "") {
   const t = CTA[PAGE_LANGS.includes(lang) ? lang : "en"];
   const h = store.app_store_url || store.play_url ? t.liveH : t.soonH;
+  const line = store.app_store_url || store.play_url ? askLine(lang, page, door) : null;
   return `<!-- cta:start --><section class="wrap" id="get-the-app" aria-labelledby="cta-h">
   <div class="card cta-card">
-    <h2 id="cta-h">${h}</h2>
+    <h2 id="cta-h">${h}</h2>${line ? `
+    <p><strong>${line}</strong></p>` : ""}
     <p>${t.p}</p>${ctaClaimHtml(lang, claimKind(page, door))}
     ${storeListHtml(t, lang, store, source, page, door, false, sf)}
   </div>
@@ -289,10 +303,13 @@ ${c.b ? `<p><a class="btn" href="/open/hush-harbor?ct=${source}">${c.b}</a></p>\
 export function storeHeroHtml(lang, store = storeConfig(), source = "", page = "", door = "neutral", sf = "") {
   const t = CTA[PAGE_LANGS.includes(lang) ? lang : "en"], w = storeWords(lang, store);
   const live = Boolean(store.app_store_url || store.play_url);
+  // A topic page says what this reader gets; a home or hub page says where the app is (content/ask.mjs).
+  // The top ask carries its own campaign name (topSource), so it is counted apart from the end block.
+  const line = live ? askLine(lang, page, door) : null;
   return `<!-- hero-cta:start --><div class="soon${live ? " live" : ""}" role="note">
         <img src="/brand/pbs-mark-dark.svg" alt="" aria-hidden="true" width="44" height="44">
-        <p><b>${w.heroB}</b><span>${w.heroS}</span></p>${live ? `
-        ${storeListHtml(t, lang, store, source, page, door, true, sf)}` : ""}
+        <p><b>${line || w.heroB}</b><span>${line ? w.heroB : w.heroS}</span></p>${live ? `
+        ${storeListHtml(t, lang, store, topSource(source), page, door, true, sf)}` : ""}
       </div><!-- hero-cta:end -->`;
 }
 
