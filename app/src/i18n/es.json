@@ -740,6 +740,7 @@
   "shorts.unmute": "Activar sonido",
   "shorts.pause": "Pausar",
   "shorts.play": "Reproducir",
+  "shorts.replay": "Ver de nuevo",
   "shorts.lockedLabel": "Miembros",
   "shorts.upgradeTitle": "Mira todas las historias breves",
   "shorts.upgradeBody": "Únete y ten todas las historias breves, una sesión para dormir cada noche y todas las historias anteriores. La de hoy y las primeras %{count} siguen gratis.",

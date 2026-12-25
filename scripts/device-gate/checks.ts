@@ -691,8 +691,9 @@ const RAW_CHECKS: Record<string, Check> = {
     const firstId = cutoff.firstFree.id.slice('story-short-card-'.length);
     const firstTitle = shortCardTitle(cutoff.firstFree.text);
     tap(c, cutoff.firstFree.id, `the first free short "${firstTitle}"`);
-    expect(c, `short-toggle-${firstId}`, 30_000, `the open free short "${firstTitle}"`);
-    look(c, { text: firstTitle }, 15_000, `the short's title "${firstTitle}"`);
+    // The title is in the video's own picture; a screen reader hears it on the video's pause control.
+    const toggle = expect(c, `short-toggle-${firstId}`, 30_000, `the open free short "${firstTitle}"`);
+    if (!new RegExp(esc(firstTitle)).test(toggle.text)) miss(c, `the open short's video control does not say its title "${firstTitle}" (it says "${toggle.text}")`);
     look(c, button(t('shorts.readFull')), 15_000, `"${t('shorts.readFull')}" button`);
     if (visibleOnScreen(c.ui.tree(), { text: t('shorts.upgradeTitle') })) {
       miss(c, `free short #1 "${firstTitle}" showed the upgrade card`);

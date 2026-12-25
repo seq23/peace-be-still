@@ -740,6 +740,7 @@
   "shorts.unmute": "소리 켜기",
   "shorts.pause": "일시정지",
   "shorts.play": "재생",
+  "shorts.replay": "다시 보기",
   "shorts.lockedLabel": "유료 플랜",
   "shorts.upgradeTitle": "모든 짧은 이야기 보기",
   "shorts.upgradeBody": "가입하면 모든 짧은 이야기, 매일 밤 수면 세션, 지난 모든 이야기를 누려요. 오늘의 짧은 이야기와 처음 %{count}편은 계속 무료예요.",

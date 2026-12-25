@@ -26,6 +26,9 @@ const ART_BASE = 'https://peacebestillapp.com/api/story-art';
 const AUDIO_BASE = 'https://pbs-audio.professionalresourcelibrary.com';
 
 export const DURATION_BOUNDS = { min: 45, max: 60 };
+// The closing card names the app stores, so the app never shows it: inside the app the picture holds on the last story
+// frame from just before the card (app/src/shorts/logic.ts HOLD_BEFORE_END_S) while the audio plays to the end.
+// NEW VIDEOS SHOULD END THE READING BEFORE THE CARD. The first 20 read 1.9 to 3.7 s into it, under the card.
 export const END_CARD_SECONDS = 4.0;
 
 // Curated 20-story launch batch: 10 Hush Harbor, 5 Mi Refugio (Spanish), 5 Plain English.
