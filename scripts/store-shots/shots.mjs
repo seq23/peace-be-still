@@ -31,6 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { cleanScroll, cutAtEdges, BUTTON_MAX, SAFE } from './frame.mjs';
 import { asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
+import { badOnScreen } from './badScreen.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -244,12 +245,12 @@ const PLAY_CUSTOM = {
     ['04', 'today', '/today', 'light', 'Everything for today on one screen', 'Today’s verse, story and reading plans', 'Open declaration', { hour: '7' }],
     ['05', 'plans', '/today/plans', 'light', 'Seven-day plans, free', 'A week of rest, of courage, of mercy', 'A week of rest'],
     ['06', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to a whispered Psalm', 'Your first night is free, then one a week', 'my shepherd', night],
-    ['07', 'stories', '/nights', 'dark', 'Bible stories to read or hear', 'Read aloud, every verse King James', 'Bible Stories', { tap: ['Bible Stories'] }],
+    ['07', 'stories', '/nights', 'dark', 'Bible stories to read or hear', 'Read aloud, every verse King James', 'Bible Stories', { tap: ['Bible Stories'], scroll: 'Bible Stories', gap: 50 }],
     ['08', 'grief', '/grief', 'light', 'For when you’ve lost someone', 'Verses and a few quiet words to say', "For when you've lost someone"],
   ]),
   'imagination-nights en-US': shots(S.mindset, [
     ['01', 'night', NIGHT.drowsy, 'dark', 'Fall asleep inside the scene you hope for', 'Whispered scenes to rest in as you drift off', 'The Drowsy Moment', night],
-    ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { wish: 'my son calling to tell me about his new hospital job', noRecording: true }],
+    ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { wish: 'my son calling to tell me about his new hospital job', noRecording: true, scroll: 'YOUR MOMENT', gap: 8 }],
     ['03', 'nights', '/nights', 'dark', 'A new scene for each night', 'Imagination Nights, whispered', 'The Drowsy Moment', { tap: ['Imagination Nights'] }],
     ['04', 'walk', NIGHT.walk, 'dark', 'Settle in. Breathe slower.', 'Every scene is read softly, with a sleep timer', 'Sleep timer', night],
     ['05', 'today', '/today', 'light', 'A calm start, every morning', 'One line for the day and a scene to write', 'Open declaration', { hour: '7' }],
@@ -332,15 +333,39 @@ const PLAY_CUSTOM = {
 };
 
 const fromPlay = (key, keep, page, locale) => PLAY_CUSTOM[key].filter(s => keep.includes(s.n)).map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), page, locale }));
+// Each adult custom product page's LAST picture (24 Dec 2026). No price in a screenshot (Apple guideline 2.3.7), so it
+// is a screen a free user has, taken from that page's own Play set; a chat replays that shot's recorded answer.
+// Headline only, and true for a free user. Hush Harbor and Morning Word show a screen other than
+// chat: their chat answers are short, so "N of 5 messages left today" is on screen. 'default' is the night chat of the
+// default page, for a set with no chat of its own. Young Faith has none. Each row: page, store language, its place on
+// the page, headline, Play set, that set's shot number, extra settings.
+const CUSTOM_LAST = [
+  ['grief', 'en-US', '04', 'Talk it through, any hour', 'grief en-US', '05'],
+  ['grief', 'es-MX', '04', 'Habla de lo que sientes, a cualquier hora', 'grief es-US', '05'],
+  // Its Nights list, not its Bible reader: the public page already shows that Psalm 23 reader as picture 2.
+  ['hush-harbor', 'en-US', '04', 'Bible stories told in a Black church voice', 'hush-harbor en-US', '02'],
+  ['mi-refugio', 'en-US', '04', 'Trae lo que no te deja dormir', 'mi-refugio es-US', '03'],
+  ['mi-refugio', 'es-MX', '04', 'Trae lo que no te deja dormir', 'mi-refugio es-US', '03'],
+  ['morning-word', 'en-US', '03', 'The whole King James Bible, free to read', 'morning-word en-US', '03'],
+  ['psalm-nights', 'en-US', '03', 'Bring what keeps you up at night', 'psalm-nights en-US', 'default'],
+  ['psalm-nights', 'es-MX', '03', '¿Despierto a las 3 de la mañana? Tráelo aquí.', 'psalm-nights es-US', '07'],
+  ['whispered-bible', 'en-US', '03', 'Bring what keeps you up at night', 'whispered-bible en-US', 'default'],
+].map(([page, locale, n, caption, from, shot, extra = {}]) => {
+  const { settings } = PLAY_CUSTOM[from][0];
+  const own = shot === 'default' ? APPLE['en-US'].find(s => s.n === '02') : PLAY_CUSTOM[from].find(s => s.n === shot);
+  const record = !own.chat ? undefined : shot === 'default' ? `en-US-${own.n}-${own.key}` : `${from.replace(' ', '-')}-${own.n}-${own.key}`;
+  return { ...own, ...extra, settings, n, caption, sub: '', record, page, locale };
+});
 // Imagination Nights custom product page, screenshot 2 (store/custom/imagination-nights.md): adults on the Mindset door only.
 const APPLE_CUSTOM = [...shots(S.mindset, [
-  ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { page: 'imagination-nights', locale: 'en-US', wish: 'my son calling to tell me about his new hospital job', scroll: 'YOUR MOMENT', gap: 16 }],
+  ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { page: 'imagination-nights', locale: 'en-US', wish: 'my son calling to tell me about his new hospital job', scroll: 'YOUR MOMENT', gap: 8 }],
 ]),
   // The Korean and Chinese community product pages (store/custom/saebyeok.md, chinese-bible.md): 5 shots each, the
   // same screens and captions as their Google Play listings, so the whole store/ set comes from one proven run.
   ...fromPlay('saebyeok ko-KR', ['01', '02', '03', '05', '06'], 'saebyeok', 'ko'),
   ...fromPlay('chinese-bible zh-CN', ['01', '02', '03', '05', '06'], 'chinese-bible', 'zh-Hans'),
   ...fromPlay('chinese-bible zh-TW', ['01', '02', '03', '05', '06'], 'chinese-bible', 'zh-Hant'),
+  ...CUSTOM_LAST,
 ];
 
 // Each Play listing's 1024x500 feature graphic: its name and one line, on the night tile of the app icon. God's Word
@@ -373,8 +398,6 @@ const FEATURE_MAIN = {
 // "My voice" / "Mi voz" is the iPhone-only recording choice, a label on its own line; Psalm 5:3 ("My voice shalt thou hear") in a chat answer is Scripture, not that label.
 const NOT_ON_ANDROID = /\bApple\b|App Store|iPhone|Restore Purchases|Restaurar compras|Ask to Buy|^\s*(?:My voice|Mi voz)\s*$/m;
 const PREVIEW_LABEL = /^(Preview|Vista previa|미리보기|预览|預覽) · /;
-// TEST is the preview's own label (the TEST recording), matched as a whole word so "Testament" is not one.
-const BAD = /could not be loaded|no se pudo cargar|not available here|no está disponible|\bTEST\b|\(preview\)|\(vista previa\)/i;
 const T = { light: { bg: '#F4F0E6', ink: '#0E1A22', muted: '#4F5B63', line: '#DCD5C6' }, dark: { bg: '#0E1A22', ink: '#F4F0E6', muted: '#A9B6BC', line: '#2A3B46' } };
 const SIZES = [{ type: 'APP_IPHONE_67', w: 1320, h: 2868 }, { type: 'APP_IPHONE_65', w: 1284, h: 2778 }];
 const serif = (locale) => SCRIPT[locale] ? `Noto Serif ${SCRIPT[locale]}` : 'Libre Caslon Text';
@@ -457,7 +480,8 @@ const { chromium } = require('playwright-core');
 const browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
 const log = [], bad = [];
 for (const shot of RUN) {
-  const t = I18N[langOf(shot.locale)];
+  // The app's own buttons speak the app's language, which on a Spanish app's English store page is not the page's.
+  const t = I18N[shot.settings.language ?? langOf(shot.locale)];
   const VH = 800 - (shot.playAt || shot.wish ? HOME_BAR : 0);
   const ctx = await browser.newContext({ viewport: { width: 390, height: VH }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
   const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
@@ -486,7 +510,9 @@ for (const shot of RUN) {
     await ctx.route('**/api/chat', reply(CHAT[shot.replay].response));
   }
   // A chat shot with a recorded real answer to this exact question replays it: no live model call (chatRetry.mjs).
-  const recorded = shot.chat ? recordedFor(RECORDED, shot.id, shot.chat) : null;
+  const recorded = shot.chat ? recordedFor(RECORDED, shot.record ?? shot.id, shot.chat) : null;
+  // A shot that borrows another's recording never asks live.
+  if (shot.record && !recorded) throw new Error(`NAMED STOP [NO_RECORDING] ${shot.id} has no recorded answer under ${shot.record}`);
   if (recorded) {
     await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' }, headers: { 'access-control-allow-origin': '*' } }));
     await ctx.route('**/api/chat', (r) => r.request().method() === 'OPTIONS'
@@ -648,7 +674,7 @@ for (const shot of RUN) {
   const chatBad = shot.chat && (answer?.kind !== 'answer' || !answer?.ai || !answer?.text) ? `chat answered ${answer?.kind ?? 'nothing'}` : null;
   const playBad = shot.playAt && position !== 'not started' && !(position ?? []).some(p => p >= shot.playAt - 5) ? `night not moved to ${shot.playAt}s (${JSON.stringify(position)})` : null;
   const english = /^(?:ko|zh)/.test(shot.locale) ? onScreen.replace(/Peace Be Still|\bAI\b/g, '').match(/[A-Za-z]{2,}(?:[ '’-]+[A-Za-z]+)*/)?.[0] : null;
-  const notReady = english ? `English on a ${shot.locale} screen: ${english}` : BAD.test(onScreen) ? onScreen.match(BAD)?.[0] : PLAY && NOT_ON_ANDROID.test(`${onScreen}\n${shot.caption}\n${shot.sub}`) ? `${`${onScreen}\n${shot.caption}\n${shot.sub}`.match(NOT_ON_ANDROID)?.[0]} (not on Android)` : chatBad ?? playBad;
+  const notReady = english ? `English on a ${shot.locale} screen: ${english}` : badOnScreen(onScreen) ?? (PLAY && NOT_ON_ANDROID.test(`${onScreen}\n${shot.caption}\n${shot.sub}`) ? `${`${onScreen}\n${shot.caption}\n${shot.sub}`.match(NOT_ON_ANDROID)?.[0]} (not on Android)` : chatBad ?? playBad);
   const cutBad = cut.length ? `cut at the ${cut[0].edge} edge: "${cut[0].text}" (${cut[0].top}..${cut[0].bottom})` : null;
   if (missing || notReady || cutBad || errors.length) bad.push({ id: shot.id, missing, notReady: notReady ?? cutBad, cut, errors });
   await ctx.close();

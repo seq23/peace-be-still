@@ -22,8 +22,12 @@ sizes, the word rules for every headline and sub line, and checks that each chat
   question (the live free-lane answer, kept in `shots.json`), and the Morning Word declaration.
 - One benefit headline and one sub line per shot, in the brand's type (Libre Caslon Text, Figtree; Noto Serif and Sans
   in Korean and Chinese), on linen for light screens and night for sleep screens.
-- No price screen anywhere in a default set or on Play. "Write your own night" (paid, 18+) appears only on the
-  Imagination Nights pages, never on a default page a teen sees.
+- No price screen and no amount of money in any picture, default or custom, Apple or Play: Apple guideline 2.3.7
+  says screenshots carry no prices. A release-gate test reads each shot's on-screen text. "Write your own night"
+  (paid, 18+) appears only on the Imagination Nights pages, never on a default page a teen sees.
+- Each adult custom product page ends on a screen a free user has, never "unlimited" (`CUSTOM_LAST` in `shots.mjs`).
+  Imagination Nights is the exception: it ends on "Write your own night" (paid and 18+, said on the picture). Its
+  old price picture is dropped when the draft is arranged: the order is 01, 03, then 02-own-night.
 - The "why us" shot says only what the built app does: no ads, no trial, the free part stays free (the listing's own
   promotional text). It names no competitor.
 - Korean and Chinese captions say when the audio is in English (the app says so on the Nights screen).
