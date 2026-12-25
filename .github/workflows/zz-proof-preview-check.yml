@@ -1,0 +1,44 @@
+# TEMPORARY, on the proof/preview-check branch only, never merged: the preview check at an overnight
+# clock and a daytime one, then its mutants.
+name: proof preview check
+on:
+  push:
+    branches: [proof/preview-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        zone: [America/Chicago, Asia/Tokyo]
+    name: check ${{ matrix.zone }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_PUBLIC_PBS_PREVIEW: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: app
+      - run: npm run preview:web
+        working-directory: app
+        env:
+          EXPO_PUBLIC_CHAT_API: https://peace-be-still-chat-staging.seq-taylor.workers.dev/api
+      - name: What publishing does to dist, without publishing
+        working-directory: app
+        run: |
+          node --input-type=module -e "import {moveBundledAssets, preloadFonts} from './scripts/preview/host.mjs'; moveBundledAssets('dist'); if (preloadFonts('dist') < 4) process.exit(1)"
+          npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright-core@1.62.1
+      - name: Check the preview in a browser
+        working-directory: app
+        run: |
+          TZ='${{ matrix.zone }}' date
+          TZ='${{ matrix.zone }}' PW_DIR="$RUNNER_TEMP/pw" SHOTS_DIR="$RUNNER_TEMP/shots" node scripts/preview/check.mjs dist

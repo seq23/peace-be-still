@@ -1,0 +1,42 @@
+# TEMPORARY, on the proof/preview-check branch only, never merged: the tap-through jobs of
+# mobile-preview.yml against the published preview of main 82eb314c (same app as this branch;
+# only main can publish a preview). Second round: staging Story Shorts test values.
+name: proof tap-through
+on:
+  push:
+    branches: [proof/preview-check]
+    paths: ['.github/workflows/zz-proof-tap.yml']
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  core:
+    uses: seq23/boss-os/.github/workflows/tap-through.yml@main
+    with:
+      target: https://737f6edc.peace-be-still-app-preview.pages.dev
+      flow_file: tap-through.json
+      label: ${{ github.run_id }}-core
+  own-night:
+    uses: seq23/boss-os/.github/workflows/tap-through.yml@main
+    with:
+      target: https://737f6edc.peace-be-still-app-preview.pages.dev
+      flow_file: tap-through-own-night.json
+      label: ${{ github.run_id }}-own-night
+  moments:
+    uses: seq23/boss-os/.github/workflows/tap-through.yml@main
+    with:
+      target: https://737f6edc.peace-be-still-app-preview.pages.dev
+      flow_file: tap-through-moments.json
+      label: ${{ github.run_id }}-moments
+  ko:
+    uses: seq23/boss-os/.github/workflows/tap-through.yml@main
+    with:
+      target: https://737f6edc.peace-be-still-app-preview.pages.dev
+      flow_file: tap-through-ko.json
+      label: ${{ github.run_id }}-ko
+  zh:
+    uses: seq23/boss-os/.github/workflows/tap-through.yml@main
+    with:
+      target: https://737f6edc.peace-be-still-app-preview.pages.dev
+      flow_file: tap-through-zh.json
+      label: ${{ github.run_id }}-zh
