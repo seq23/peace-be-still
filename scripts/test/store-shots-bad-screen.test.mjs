@@ -42,7 +42,8 @@ test('a replayed answer is shown with no count, and a written night is pictured 
   const shots = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
   assert.match(shots, /json: uncounted\(recorded\)/);
   assert.match(shots, /reply\(uncounted\(CHAT\[shot\.replay\]\.response\)\)/);
-  assert.match(shots, /await page\.reload\(/);
+  // Reloading lands on the list of nights, so the kept draft has to be opened again before the picture.
+  assert.match(shots, /await page\.reload\([^\n]*\n\s*await settle\(page\);\n(?:\s*\/\/[^\n]*\n)?\s*await page\.getByRole\('button', \{ name: 'Write a new night' \}\)\.click\(\);/);
 });
 
 test('no committed store picture shows a message count, an error line or a TEST label', () => {

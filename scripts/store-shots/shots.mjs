@@ -538,6 +538,10 @@ for (const shot of RUN) {
     // Picture it as she finds it when she comes back: the draft is kept, and the count of paid messages left is not.
     await page.reload({ waitUntil: 'load', timeout: 60000 });
     await settle(page);
+    // She comes back to the list; opening a new night puts her kept words back.
+    await page.getByRole('button', { name: 'Write a new night' }).click();
+    await page.getByText(MOMENT.slice(0, 40)).first().waitFor({ timeout: 15000 }).catch(() => undefined);
+    await page.waitForTimeout(1200);
   }
   if (shot.chat) {
     // The real chat: her one-time yes to free chat, the question, and the live answer.
