@@ -137,6 +137,7 @@ export default {
         await env.AUDIO.put(to, await object.arrayBuffer());
       },
       runnerSecret: example.secret,
+      open: true,
     });
     if (url.pathname === '/_test-cleanup') return Response.json(await service.scheduled());
     if (url.pathname === '/api/report' && request.method === 'POST') {

@@ -14,6 +14,8 @@ export type StoryShortItem = {
   durationS: number;
   lane?: string;
   lang?: string;
+  /** false: the video has no title or verse of its own, so the app writes them. Left out: the video has them. */
+  wordsInVideo?: boolean;
 };
 
 export type StoryShortsManifest = {
@@ -44,6 +46,7 @@ function validItem(raw: unknown): StoryShortItem | null {
   };
   if (typeof r.lane === 'string' && r.lane.trim()) item.lane = r.lane.trim();
   if (typeof r.lang === 'string' && r.lang.trim()) item.lang = r.lang.trim();
+  if (r.wordsInVideo === false) item.wordsInVideo = false;
   return item;
 }
 
@@ -107,4 +110,24 @@ export function shortsForLanguage(items: StoryShortItem[], language: string | nu
  */
 export function startsMuted(platform: string, nav?: { userActivation?: { hasBeenActive?: boolean } }): boolean {
   return platform === 'web' && nav?.userActivation?.hasBeenActive === false;
+}
+
+/** The 9:16 box that fits an area whole: the video is never cropped and nothing is drawn over it. */
+export function fitVideo(areaWidth: number, areaHeight: number): { width: number; height: number } {
+  const width = Math.max(0, Math.min(areaWidth, (areaHeight * 9) / 16));
+  return { width, height: (width * 16) / 9 };
+}
+
+/** The videos end on a drawn card naming both app stores (END_CARD_SECONDS in scripts/shorts/render-story-shorts.mjs).
+ *  The app holds the picture a second before it, so a slow phone never shows it. The sound plays on to the end. */
+export const END_CARD_SECONDS = 4;
+export const HOLD_BEFORE_END_S = END_CARD_SECONDS + 1;
+export const holdAt = (durationS: number): number => Math.max(0, durationS - HOLD_BEFORE_END_S);
+
+/** Is the held picture up? Asked with where the player really is, never with a timer. */
+export function nextHeld(held: boolean, currentTime: number, durationS: number): boolean {
+  if (!(durationS > HOLD_BEFORE_END_S * 2)) return false; // too short to be one of these videos: play it whole
+  if (currentTime >= holdAt(durationS)) return true;
+  // Replay: the video surface still shows the end card until the first frames are drawn.
+  return held && currentTime < 0.2;
 }

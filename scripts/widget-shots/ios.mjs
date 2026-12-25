@@ -89,23 +89,20 @@ async function press(hit) {
   await sleep(2500);
 }
 
-// Hold an empty part of the home screen until the icons jiggle, then Edit, Add Widget. iOS leaves this mode on its
-// own after a while, so Edit is tapped from the same look that found it, and the accessibility tree is not asked in
-// between (one slow look on a runner outlasted it: run 51631604969).
+// Hold an empty part of the home screen until the icons jiggle, then Edit, Add Widget. Edit is tapped at its own
+// place (top left) straight after the hold, with no look in between: the text reader misses the pale word on the
+// light wallpaper, and iOS leaves this mode on its own while it reads (run 51648297885). Outside this mode a tap
+// there lands on the clock and does nothing.
 async function openWidgetGallery() {
   read(); // The first text recognition loads slowly; take that hit before the icons jiggle.
   const x = String(Math.round(glassSize.width / 2));
   const y = String(Math.round(glassSize.height * 0.68));
-  let edit;
+  const edit = { x: Math.round(glassSize.width * 0.175), y: Math.round(glassSize.height * 0.037) };
   for (let tries = 1; tries <= 5; tries++) {
     home();
     await sleep(2000);
     axe('touch', '-x', x, '-y', y, '--down', '--up', '--delay', String(2 + Math.min(tries, 4) / 2));
-    await sleep(2000);
-    picture(`ios-step-edit-${tries}`);
-    // Edit stays where it is: once seen, a later try taps it at once.
-    edit ??= read().find(element => says(element, /^Edit$/));
-    if (!edit) continue;
+    await sleep(500);
     await press(edit);
     picture(`ios-step-edit-menu-${tries}`);
     const menu = read();
@@ -213,3 +210,46 @@ await press(widget() ?? fail('widget-gone-before-tap'));
 await until('tap-opened-her-wish', () => GLIMPSE.test(drawn()), 60);
 picture('ios-tap-opened');
 console.log('OUTPUT ios: hidden and shown, light and dark, en and es; her words absent from the App Group while hidden and after letting go; a tap on the hidden widget opened her wish');
+
+// The phone's clock and battery follow the app's own light or dark: the phone stays on its light setting
+// throughout, so a light clock below can only come from the app. The pictures are looked at.
+// A time zone where it is now that hour, so the app's own night (midnight to dawn) can be pictured on any runner.
+const zoneAt = hour => { const offset = ((hour - new Date().getUTCHours() + 36) % 24) - 12; return offset >= 0 ? `Etc/GMT-${offset}` : `Etc/GMT+${-offset}`; };
+async function openAt(hour, path) {
+  quietly(() => sim('terminate', udid, PKG));
+  // Xcode 26 refuses a bare "12:00" ("Invalid, non-ISO date/time string"): the clock takes a full date.
+  sim('status_bar', udid, 'override', '--time', `2026-01-09T${String(hour).padStart(2, '0')}:00:00.000+00:00`);
+  execFileSync('xcrun', ['simctl', 'launch', udid, PKG], { env: { ...process.env, SIMCTL_CHILD_TZ: zoneAt(hour) } });
+  await sleep(8000);
+  sim('openurl', udid, `peacebestill://${path}`);
+  await sleep(4000);
+  const ask = find(/^Open$/);
+  if (ask) await press(ask);
+  await sleep(5000);
+}
+sim('ui', udid, 'appearance', 'light');
+await show('en', 'shown');
+await openAt(12, 'today');
+await until('status-light', () => /Nights/.test(drawn()), 30);
+picture('ios-status-day');
+await openAt(2, 'today');
+await until('status-night', () => /Nights/.test(drawn()), 30);
+picture('ios-status-after-midnight');
+await openAt(12, 'way/pillow');
+await tap(/Show my line in the dark/, 'pillow-button');
+await until('pillow-dim', () => /Touch anywhere to come back/.test(drawn()), 30);
+await sleep(2000);
+picture('ios-status-pillow-dim');
+await press(find(/Touch anywhere to come back/) ?? fail('pillow-gone'));
+await until('pillow-closed', () => !/Touch anywhere to come back/.test(drawn()), 30);
+await sleep(2000);
+picture('ios-status-pillow-closed');
+quietly(() => sim('terminate', udid, PKG));
+sim('launch', udid, PKG, '-pbsShot', 'en-faith');
+await sleep(8000);
+await openAt(12, 'shorts/first');
+await until('shorts-player', () => find(/^Close$/) !== undefined, 60);
+await sleep(3000);
+picture('ios-status-shorts-player');
+sim('status_bar', udid, 'clear');
+console.log('OUTPUT ios status bar: day, after midnight, the dimmed pillow and the story player, phone on light throughout');

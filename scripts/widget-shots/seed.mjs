@@ -25,9 +25,12 @@ export function ShotSeed() {
   useEffect(() => {
     if (!ready) return;
     const run = async (mode: string) => {
-      const [, lang, state] = mode.match(/^(en|es)-(shown|long|hidden|erased)$/) ?? [];
+      const [, lang, state] = mode.match(/^(en|es)-(shown|long|hidden|erased|faith)$/) ?? [];
       if (!lang) return;
       if (state === 'erased') { await letWishGo(); return; }
+      // Story Shorts, the full-screen player, is behind the God's Word door.
+      // save() replaces the whole settings: a door alone drops age and journey, and the app asks for them again.
+      if (state === 'faith') { save({ door: 'faith', age: 'adult', voice: 'plain', language: lang as 'en' | 'es', journey: 'hush-harbor' }); return; }
       // The longest a wish can be (140 characters), to look for a cut line at large text.
       const long = 'TEST: una casa tranquila para mis hijos, donde cada noche podamos comer juntos sin prisa, reír otra vez y dormir en paz hasta la mañana';
       await wishBook.keepWish(state === 'long' ? long : WORDS[lang as 'en' | 'es']);

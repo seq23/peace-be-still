@@ -10,6 +10,7 @@ import { View } from 'react-native';
 import { Text } from '../ui/Text';
 import { offersPlans, PAID_CHAT_MESSAGES } from '../gates';
 import type { Key } from '../i18n';
+import { madeForYou } from '../madeForYou/switch';
 import { showsOwnNight } from '../ownNight/Entry';
 import { useSettings, useT } from '../settings';
 import { fonts } from '../theme/tokens';
@@ -29,8 +30,11 @@ export function offerAction(settings: Who): Key {
 
 /** The card's words: a headline and the paid things that matter on her door (each one built: app-review check 13). */
 function offerWords(settings: Who): { head: Key; body: Key } {
-  if (settings.door !== 'mindset') return { head: 'paid.offer.head.faith', body: 'paid.offer.body.faith' };
-  return { head: 'paid.offer.head.mindset', body: showsOwnNight(settings) ? 'paid.offer.body.mindsetOwnNight' : 'paid.offer.body.mindset' };
+  const on = madeForYou.offered;
+  if (settings.door !== 'mindset') return { head: 'paid.offer.head.faith', body: on ? 'paid.offer.body.faithMadeForYou' : 'paid.offer.body.faith' };
+  return { head: 'paid.offer.head.mindset', body: showsOwnNight(settings)
+    ? (on ? 'paid.offer.body.mindsetOwnNightMadeForYou' : 'paid.offer.body.mindsetOwnNight')
+    : (on ? 'paid.offer.body.mindsetMadeForYou' : 'paid.offer.body.mindset') };
 }
 
 /** Her ruling 24 Dec 2026: the word "Unlimited" never shows without this whole line beside it. One text key per

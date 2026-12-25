@@ -508,6 +508,9 @@ export type MadeForYouDependencies<CrisisKind = string> = {
   deleteAudio(path: string): Promise<void>;
   copyAudio(from: string, to: string): Promise<void>;
   runnerSecret: string | undefined;
+  // False while anything a session needs is missing: nothing new is accepted, so no night is ever promised
+  // that nobody will keep. Her crisis reply, playing, reporting and deleting work either way.
+  open: boolean;
 };
 
 const root = '/api/made-for-you';
@@ -964,11 +967,14 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
       nextDue(now),
     ]);
     const waiting = latest && (latest.state === 'queued' || latest.state === 'scripted');
+    // Closed and nothing of hers to show: the released app (1.0.3) then shows no form and no promised time.
+    if (!deps.open && !waiting && !ready.results.length) return error(503, 'NOT_AVAILABLE');
     return json({
+      open: deps.open,
       pending: waiting ? { id: latest.id, day: latest.day, dueAt: latest.due_at, late: now > latest.due_at, retrying: !!latest.retry_code } : null,
       ended: latest && (latest.state === 'stopped' || latest.state === 'expired') ? latest.state : null,
       requestedToday: !!today,
-      next,
+      next: deps.open ? next : null,
       ready: ready.results,
     });
   }
@@ -984,6 +990,8 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
     const shown = typeof input.shown === 'string' && Object.hasOwn(TRANSLATION_OF, input.shown) ? input.shown as ReplyLang : note.lang;
     if (safety.fired) return json({ status: 'crisis', kind: safety.kind, text: deps.crisisText(safety.kind, shown, who.age, note.text, note.kind === 'psalm' ? 'faith' : 'mindset', country) });
     if (safety.read === 'down') return error(503, 'SAFETY_UNAVAILABLE');
+    // After her safety read, before anything is stored: a refused request costs her nothing (no daily request used).
+    if (!deps.open) return error(503, 'NOT_AVAILABLE');
     const id = crypto.randomUUID();
     const day = deps.centralDay(now);
     const p = promise(now);

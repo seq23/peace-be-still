@@ -42,11 +42,23 @@ export async function check(target) {
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   const failures = [];
   let passed = 0;
-  const expect = (ok, what) => { if (ok) passed++; else failures.push(what); };
+  // Every screen and check is printed as it happens (24 Dec 2026: the CI job was killed at its limit having
+  // printed nothing). The last line before a kill names where it stood.
+  const began = Date.now();
+  let current = 'start';
+  const say = line => console.log(`[${((Date.now() - began) / 1000).toFixed(1)}s] ${line}`);
+  const expect = (ok, what) => { if (ok) say(`  ok ${++passed}`); else { failures.push(what); say(`  FAIL ${what}`); } };
+  // A wait that never ends throws: it becomes a failure that names the section, and the next one still runs.
+  const section = async (name, run) => {
+    current = name;
+    say(name);
+    try { await run(); } catch (error) { expect(false, `${current}: ${String(error.message).split('\n').slice(0, 4).join(' ')}`); }
+  };
   const shots = process.env.SHOTS_DIR ? resolve(process.env.SHOTS_DIR) : null;
   if (shots) mkdirSync(shots, { recursive: true });
   const shot = async (page, name) => { if (shots) await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true }).catch(() => undefined); };
   async function open(path, settings, scheme = 'light', extra = {}, at = null) {
+    say(`  open ${path} (${settings ? [settings.door, settings.age, settings.language].join(' ') : 'fresh'}, ${scheme})`);
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: scheme, ...extra });
     // A fixed clock where the check is about the daytime screen: from midnight to 5 AM Today is the one
     // back-to-sleep button (its own render tests), so a run after midnight UTC failed on the week count.
@@ -62,6 +74,7 @@ export async function check(target) {
   try {
     // 1. Tab labels fit (light and dark, English and Mi Refugio's Spanish), and the week count is live.
     for (const [settings, labels, scheme, name] of [[adult, ['Today', 'Chat', 'Bible', 'Nights', 'More'], 'light', '01-today-faith'], [{ ...adult, journey: 'mi-refugio', voice: 'spanish' }, ['Hoy', 'Chat', 'Biblia', 'Noches', 'Más'], 'dark', '02-today-mirefugio-dark']]) {
+      await section(name, async () => {
       const noon = new Date(); noon.setHours(12, 0, 0, 0);
       const { page, context } = await open('/today', settings, scheme, {}, noon);
       await page.getByText(labels[3], { exact: true }).last().waitFor({ timeout: 30000 });
@@ -76,9 +89,10 @@ export async function check(target) {
       if (settings.journey === 'mi-refugio') expect(/Salmos para dormir/.test(text) && !/Psalm Nights/.test(text), `${name}: Mi Refugio Today names Psalm Nights in English`);
       await shot(page, name);
       await context.close();
+      });
     }
     // 2. Radios announce their state; one checked per group. Inside Mi Refugio the back link says Más.
-    {
+    await section('2. settings radios', async () => {
       const { page, context } = await open('/settings', adult);
       await page.getByText('Plain modern', { exact: true }).waitFor({ timeout: 30000 });
       const groups = await page.evaluate(() => [...document.querySelectorAll('[role=radiogroup]')].map(g => [...g.querySelectorAll('[role=radio]')].map(r => r.getAttribute('aria-checked'))));
@@ -91,10 +105,11 @@ export async function check(target) {
       expect(/Español \(Mi Refugio\)/.test(await body(refugio.page)), 'Settings: the Spanish chat voice is not "Español (Mi Refugio)"');
       await shot(refugio.page, '04-settings-mirefugio');
       await refugio.context.close();
-    }
+    });
     // 3. Mindset Settings and picker: the "Weave scripture in" switch is there exactly once (put back and made to work
     // in #179: on, Mindset Today shows a stored verse), and every switch there is labelled once.
     for (const [path, name, ready] of [['/settings', '05-settings-mindset-dark', 'Daily reminder'], ['/journeys?door=mindset&change=1', '06-picker-mindset-dark', 'Imagination Nights']]) {
+      await section(`3. ${path}`, async () => {
       const { page, context } = await open(path, mindset, 'dark');
       await page.getByText(ready).first().waitFor({ timeout: 30000 });
       expect((await page.getByText('Weave scripture in').count()) === 1, `${path}: the "Weave scripture in" switch is not shown exactly once`);
@@ -103,9 +118,10 @@ export async function check(target) {
       expect(labels.length === new Set(labels).size, `${path}: one row drawn as two switches (${JSON.stringify(labels)})`);
       await shot(page, name);
       await context.close();
+      });
     }
     // 3b. The daily reminder in Settings: one labelled switch; on shows the time, off hides it.
-    {
+    await section('3b. daily reminder', async () => {
       const { page, context } = await open('/settings', adult);
       const reminder = page.locator('[role=switch][aria-label="Daily reminder"]');
       await reminder.waitFor({ timeout: 30000 });
@@ -118,18 +134,20 @@ export async function check(target) {
       await reminder.click();
       expect((await reminder.getAttribute('aria-checked')) === 'false' && (await page.locator('input[type=time]').count()) === 0, 'turning the reminder off left it on or kept the time row');
       await context.close();
-    }
+    });
     // 4. The onboarding guard.
     for (const [path, settings, want] of [['/journeys', null, '/door'], ['/door', adult, '/today'], ['/age', adult, '/today']]) {
+      await section(`4. guard ${path}`, async () => {
       const { page, context } = await open(path, settings);
       const arrived = await page.waitForURL(url => new URL(url).pathname === want, { timeout: 30000 }).then(() => true, () => false);
       expect(arrived, `${path} (${settings ? 'onboarded' : 'fresh install'}) stayed on ${new URL(page.url()).pathname}, want ${want}`);
       if (!settings) await shot(page, '07-fresh-journeys-to-door');
       await context.close();
+      });
     }
     // 5. A first run end to end; back from Today never shows the front door. The greeting agrees with
     //    "tonight": none at 2 pm Chicago, "Good evening." at 8 pm London.
-    {
+    await section('5. first run', async () => {
       const { page, context } = await open('/', null, 'light', { timezoneId: 'America/Chicago' });
       await page.getByText("With God's Word", { exact: false }).first().waitFor({ timeout: 30000 });
       const hour = await page.evaluate(() => new Date().getHours());
@@ -172,9 +190,9 @@ export async function check(target) {
       expect(/Good evening\./.test(await body(evening.page)) === (h >= 17 || h < 5), `the door at ${h}:00 London greets wrongly`);
       await shot(evening.page, '10-door-london-dark');
       await evening.context.close();
-    }
+    });
     // 6. Age bands: a teen opens on Young Faith; a child (Spanish) never sees it.
-    {
+    await section('6. age bands', async () => {
       const teen = await open('/journeys', { ...adult, age: 'teen', voice: 'teen', journey: undefined });
       expect(await shows(teen.page, 'Choose a journey to start'), 'a teen\'s picker preselects a journey');
       expect(/^Young Faith/.test((await teen.page.locator('[role=radio]').first().innerText()).trim()), 'a teen\'s picker does not list Young Faith first');
@@ -185,9 +203,9 @@ export async function check(target) {
       expect(!/Young Faith|13 a 17/.test(await body(child.page)), 'a child is offered Young Faith');
       await shot(child.page, '12-picker-child-es');
       await child.context.close();
-    }
+    });
     // 7. The age-correction wait: said once, muted (wine is only for a wrong year).
-    {
+    await section('7. age wait', async () => {
       const { page, context } = await open('/age?correct=1', { ...adult, age: 'teen', voice: 'teen', ageSetAt: Date.now() });
       expect(await shows(page, 'once, 7 days after'), 'the correction screen does not show the rule');
       await page.getByRole('textbox').fill('1990');
@@ -199,9 +217,9 @@ export async function check(target) {
       expect(colour !== 'rgb(163, 48, 58)', `the wait is in wine (${colour})`);
       await shot(page, '13-age-wait');
       await context.close();
-    }
+    });
     // 8. A slow phone's first paint is the mark (50 KB/s, 400 ms).
-    {
+    await section('8. slow first paint', async () => {
       const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       const page = await context.newPage();
       const cdp = await context.newCDPSession(page);
@@ -214,7 +232,7 @@ export async function check(target) {
       expect(preloads >= 4, `the page preloads ${preloads} fonts (want 4)`);
       await shot(page, '14-slow-first-paint');
       await context.close();
-    }
+    });
     // 15. "3 AM, back to sleep" (21 Nov 2026): with ?hour=3 Nights and Today are one calm button on night, nothing
     // wider than the phone; at ?hour=22 and ?hour=6 there is no button and the screen follows the light phone.
     // "For when you've lost someone" fits the phone too. (Preview only: the sample night stands in for the audio.)
@@ -223,6 +241,7 @@ export async function check(target) {
       return bg === 'rgb(14, 26, 34)';
     });
     for (const tab of ['nights', 'today']) {
+      await section(`15. ${tab} at 3 AM`, async () => {
       const { page, context } = await open(`/${tab}?hour=3`, adult);
       expect(await shows(page, 'Go back to sleep'), `${tab} at 3 AM: no back-to-sleep button`);
       const text = await body(page);
@@ -237,18 +256,19 @@ export async function check(target) {
         expect(!/Go back to sleep/.test(await body(later.page)), `${tab} at ${hour}:00 shows the back-to-sleep button`);
         await later.context.close();
       }
+      });
     }
-    {
+    await section('16. grief', async () => {
       const { page, context } = await open('/grief', adult);
       expect(await shows(page, "For when you've lost someone"), 'the grief page did not open');
       expect(await shows(page, 'The LORD is nigh unto them that are of a broken heart'), 'the grief page has no stored KJV verse');
       expect(await fits(page), 'the grief page is wider than 390 px');
       await shot(page, '16-grief');
       await context.close();
-    }
+    });
     // 17. Two tabs (21 Nov 2026): with the app open in one tab and a verse loaded, a second tab of the same site
     // loads its verses too. Each tab keeps its own copy of the Bible in memory; nothing is locked to one tab.
-    {
+    await section('17. two tabs', async () => {
       const first = await open('/grief', adult);
       const verse = 'The LORD is nigh unto them that are of a broken heart';
       expect(await shows(first.page, verse), 'two tabs: the first tab has no verse');
@@ -259,21 +279,23 @@ export async function check(target) {
       expect(await shows(first.page, verse), 'two tabs: the first tab lost its verses');
       await shot(second, '17-grief-second-tab');
       await first.context.close();
-    }
+    });
     // 18. More (her catch 24 Nov 2026: the App Store app showed rows tagged "Soon" that opened nothing). On both
-    // doors, English and Spanish, 320 and 390 px, light and dark: exactly the rows that open a real screen, none
+    // doors, English and Spanish, 320 and 390 px, light and dark: exactly the rows that open a real screen (My board
+    // is the Mindset door's only), none
     // says Soon / Pronto, nothing wider than the phone; each row opens its screen (its heading, its URL) and the
     // way back returns to More.
     {
       const SOON = /(?<![\p{L}])(?:soon|pronto|pr[oó]ximamente)(?![\p{L}])/iu;
       const doors = [
-        ['faith-en', adult, [['Settings', '/settings', 'Settings', '←  More'], ['Saved verses', '/bible/saved', 'Saved and highlighted', '←  Back'], ['Journal', '/today/journal', 'Journal', 'Back']]],
-        ['faith-es', { ...adult, journey: 'mi-refugio', voice: 'spanish' }, [['Ajustes', '/settings', 'Settings', '←  Más'], ['Versículos guardados', '/bible/saved', 'Guardados y resaltados', '←  Volver'], ['Diario', '/today/journal', 'Diario', 'Volver']]],
-        ['mindset-en', mindset, [['Settings', '/settings', 'Settings', '←  More'], ['Journal', '/today/journal', 'Journal', 'Back']]],
-        ['mindset-es', { ...mindset, language: 'es' }, [['Ajustes', '/settings', 'Ajustes', '←  Más'], ['Diario', '/today/journal', 'Diario', 'Volver']]],
+        ['faith-en', adult, [['Settings', '/settings', 'Settings', '←  More'], ['Saved verses', '/bible/saved', 'Saved and highlighted', '←  Back'], ['Journal', '/today/journal', 'Journal', '←  Back']]],
+        ['faith-es', { ...adult, journey: 'mi-refugio', voice: 'spanish' }, [['Ajustes', '/settings', 'Settings', '←  Más'], ['Versículos guardados', '/bible/saved', 'Guardados y resaltados', '←  Volver'], ['Diario', '/today/journal', 'Diario', '←  Volver']]],
+        ['mindset-en', mindset, [['Settings', '/settings', 'Settings', '←  More'], ['My board', '/board', 'My board', '←  Back'], ['Journal', '/today/journal', 'Journal', '←  Back']]],
+        ['mindset-es', { ...mindset, language: 'es' }, [['Ajustes', '/settings', 'Ajustes', '←  Más'], ['Mi tablero', '/board', 'Mi tablero', '←  Volver'], ['Diario', '/today/journal', 'Diario', '←  Volver']]],
       ];
       for (const [name, settings, rows] of doors) {
         for (const [width, scheme] of [[320, 'light'], [390, 'dark'], [320, 'dark'], [390, 'light']]) {
+          await section(`18. More ${name} ${width} ${scheme}`, async () => {
           const { page, context } = await open('/more', settings, scheme, { viewport: { width, height: 844 } });
           const ready = await page.getByRole('button', { name: rows[0][0], exact: true }).first().waitFor({ timeout: 30000 }).then(() => true, () => false);
           expect(ready, `More (${name}, ${width} px ${scheme}) has no "${rows[0][0]}" row: ${(await body(page)).slice(0, 200)}`);
@@ -283,12 +305,14 @@ export async function check(target) {
           expect(await fits(page), `More (${name}) is wider than ${width} px`);
           await shot(page, `18-more-${name}-${width}-${scheme}`);
           await context.close();
+          });
         }
         // Each row opens its own screen and Back comes home, at 390 px light.
         for (const [label, path, heading, back] of rows) {
+          await section(`18. More ${name} row ${label}`, async () => {
           const { page, context } = await open('/more', settings);
           const row = page.getByRole('button', { name: label, exact: true }).first();
-          if (!await row.waitFor({ timeout: 30000 }).then(() => true, () => false)) { expect(false, `More (${name}): no "${label}" row to tap`); await context.close(); continue; }
+          if (!await row.waitFor({ timeout: 30000 }).then(() => true, () => false)) { expect(false, `More (${name}): no "${label}" row to tap`); await context.close(); return; }
           await row.click();
           const arrived = await page.waitForURL(url => new URL(url).pathname === path, { timeout: 30000 }).then(() => true, () => false);
           expect(arrived, `More (${name}): "${label}" went to ${new URL(page.url()).pathname}, want ${path}`);
@@ -296,10 +320,13 @@ export async function check(target) {
           expect(titled, `More (${name}): "${label}" opened no "${heading}" heading: ${(await body(page)).slice(0, 200)}`);
           expect(!SOON.test(await body(page)), `${path} (${name}) says Soon or Pronto`);
           await shot(page, `18-more-${name}-open-${path.replaceAll('/', '-').slice(1)}`);
-          await page.getByText(back, { exact: true }).first().click().catch(() => undefined);
+          const tapped = await page.getByText(back, { exact: true }).first().click({ timeout: 10000 }).then(() => true, () => false);
+          expect(tapped, `More (${name}): ${path} has no "${back}" to tap`);
+          if (!tapped) { await context.close(); return; }
           const home = await page.waitForURL(url => new URL(url).pathname === '/more', { timeout: 30000 }).then(() => true, () => false);
           expect(home, `More (${name}): Back from ${path} went to ${new URL(page.url()).pathname}, not /more`);
           await context.close();
+          });
         }
       }
     }

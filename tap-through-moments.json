@@ -251,7 +251,7 @@
     },
     {
       "name": "made-for-you",
-      "start": "/made-for-you?paid=1",
+      "start": "/made-for-you?paid=1&state=ready",
       "storage": {
         "peace-be-still-settings": {
           "door": "faith",
@@ -265,12 +265,8 @@
       },
       "steps": [
         {
-          "fill": "What’s on your mind tonight?",
-          "value": "TEST tap-through note, never sent"
-        },
-        {
-          "see": "/^Make my session/",
-          "id": "form"
+          "see": "Your sessions",
+          "id": "shelf"
         }
       ]
     }
@@ -287,12 +283,7 @@
       "built": "paid-night:open"
     },
     {
-      "text": "Whispered sessions made for you",
-      "on": "today-paid-card:card",
-      "built": "made-for-you:form"
-    },
-    {
-      "text": "a chat that remembers what you share",
+      "text": "A chat that remembers what you share",
       "on": "today-paid-card:card",
       "built": "chat-memory:memory"
     },

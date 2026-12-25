@@ -403,7 +403,7 @@
   "native_only": [
     {
       "feature": "her own pictures on her board",
-      "why": "held: the board and its paywall line show only once the privacy words are public (boardRelease.boardWordsPublic is false), and the photo picker is the phone's own",
+      "why": "the photo picker is the phone's own, so the web walk cannot choose pictures (the board itself is on: boardRelease.boardWordsPublic is true)",
       "simulator": "screen tests (app/test/screens.render.tsx, board:) and an iPhone build on a real phone (reviewer device step, ## Not built)"
     },
     {

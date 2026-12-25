@@ -11,6 +11,7 @@ on:
       - 'app/src/widget/**'
       - 'app/src/wish/phone.ts'
       - 'app/plugins/wish-widget.js'
+      - 'app/assets/widget-preview/**'
       - 'app/app.config.ts'
       - 'app/package-lock.json'
       - 'scripts/widget-shots/**'

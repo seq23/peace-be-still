@@ -1,6 +1,7 @@
 // The real screens and layouts, rendered (test/support/render-build.mjs supplies host primitives and an
 // expo-router recorder). Each test drives a screen the way a person would and checks what is shown, what is
 // saved and where the app goes next.
+import { machineNow, oneClock } from './support/one-clock'; // first: see the file
 import React from 'react';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,7 +11,7 @@ import { BOOKS, displayRuns, formatReference, parseReference, splitTitle, TRANSL
 import { mindsetDeclarations, mindsetTopics, plans } from '../src/screens/daily/content';
 import { byTopic, dailyDeclaration, momentLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
 import type { DailyPage } from '../src/screens/daily/Daily';
-import { test, beforeEach, mock } from 'node:test';
+import { test, beforeEach, afterEach, mock } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { create, act, type ReactTestRenderer, type ReactTestInstance } from 'react-test-renderer';
 import products from '../src/config/products.json';
@@ -133,6 +134,12 @@ const en = require('../src/i18n/en.json');
 const es = require('../src/i18n/es.json');
 const ko = require('../src/i18n/ko.json');
 const { madeForYouCopy } = require('../src/madeForYou/copy') as typeof import('../src/madeForYou/copy');
+const { madeForYou } = require('../src/madeForYou/switch') as typeof import('../src/madeForYou/switch');
+// Made for you ships switched off. The tests of the kept code turn it on for themselves and put it back.
+const offerMadeForYou = (t: { after: (done: () => void) => void }) => {
+  madeForYou.offered = true;
+  t.after(() => { madeForYou.offered = false; });
+};
 const { colors } = require('../src/theme/tokens') as typeof import('../src/theme/tokens');
 const screens = {
   root: require('../app/_layout'),
@@ -166,6 +173,8 @@ const { shelfOf } = require('../src/screens/listen/catalog') as typeof import('.
 const realNow = clock.now;
 /** The phone's clock at this hour today (the small hours are 12 AM to 4:59 AM). */
 const setHour = (hour: number) => { clock.now = () => { const d = realNow(); d.setHours(hour, 12, 0, 0); return d; }; };
+/** No test is left on the hour another one set. */
+afterEach(() => { clock.now = realNow; });
 type Name = Exclude<keyof typeof screens, 'root'>;
 
 const base: Settings = { door: 'faith', age: 'adult', ageSetAt: 0, voice: 'plain', language: 'en' };
@@ -827,31 +836,67 @@ test('a settings read failure shows only the message: nothing can be tapped, so 
   assert.equal(host(tree, 'Stack').length, 0);
 });
 
-test('status bar icons are dark on a cream screen and light on a dark or night one', async () => {
-  const bars = (tree: ReactTestRenderer) => host(tree, 'StatusBar').map(n => n.props.barStyle);
+// The clock and battery are drawn by the phone. iOS asks the screen in front (react-native-screens, from the Stack's
+// own option) and lets React Native's <StatusBar> speak only for a modal; Android follows <StatusBar>.
+const drawn = (tree: ReactTestRenderer) => [host(tree, 'Stack')[0]?.props.screenOptions.statusBarStyle, ...host(tree, 'StatusBar').map(n => n.props.barStyle)];
+const LIGHT = ['light', 'light-content'], DARK = ['dark', 'dark-content'];
+/** A screen with the root layout beside it, as in the app. */
+const underRoot = (Screen: React.ComponentType) => () => <><screens.root.Root fontsLoaded /><Screen /></>;
+// Earlier tests leave their night screens mounted; each test below starts with none in front.
+const { nightScreens } = require('../src/ui') as typeof import('../src/ui');
+
+test('the clock and battery follow the app\'s own light or dark, whatever the phone says', async () => {
+  nightScreens.clear();
+  (globalThis as any).__pbsPlatform = 'ios';
   const root = async () => {
     let tree!: ReactTestRenderer;
     await act(async () => { tree = create(<SettingsProvider><screens.root.Root fontsLoaded /></SettingsProvider>); });
-    return bars(tree);
+    const seen = drawn(tree);
+    await act(async () => tree.unmount());
+    return seen;
   };
-  assert.deepEqual(await root(), ['dark-content']);
-  (globalThis as any).__pbsScheme = 'dark';
-  assert.deepEqual(await root(), ['light-content']);
-  (globalThis as any).__pbsScheme = 'light';
-  setHour(3);
-  assert.deepEqual(await root(), ['light-content']);
-  setHour(14);
-  // The player is night even on a light phone, and only speaks for the bar while it is the screen in front.
-  const psalm = audioTracks.find(track => track.kind === 'psalms')!;
-  testPlayer(psalm, null);
-  const player = () => mount('listen', { ...base, journey: 'psalm-nights' }, { track: psalm.sha256 });
-  assert.deepEqual(bars(await player()), ['light-content']);
-  (globalThis as any).__pbsFocused = false;
   try {
-    assert.deepEqual(bars(await player()), []);
+    assert.deepEqual(await root(), DARK);
+    (globalThis as any).__pbsScheme = 'dark';
+    assert.deepEqual(await root(), LIGHT);
+    // A light phone in the small hours: the app is night, so the clock must be light.
+    (globalThis as any).__pbsScheme = 'light';
+    setHour(3);
+    assert.deepEqual(await root(), LIGHT);
+    (globalThis as any).__pbsPlatform = 'android';
+    assert.deepEqual(await root(), [undefined, 'light-content']);
+    (globalThis as any).__pbsPlatform = 'ios';
+    setHour(14);
+    // The player is night even on a light phone, and only speaks for the bar while it is the screen in front.
+    const psalm = audioTracks.find(track => track.kind === 'psalms')!;
+    testPlayer(psalm, null);
+    const player = () => mount('listen', { ...base, journey: 'psalm-nights' }, { track: psalm.sha256 }, underRoot(screens.listen));
+    let tree = await player();
+    assert.deepEqual(drawn(tree), LIGHT);
+    await act(async () => tree.unmount());
+    assert.deepEqual(await root(), DARK, 'the player gives the bar back when it goes');
+    (globalThis as any).__pbsFocused = false;
+    tree = await player();
+    assert.deepEqual(drawn(tree), DARK);
+    await act(async () => tree.unmount());
   } finally {
     delete (globalThis as any).__pbsFocused;
+    (globalThis as any).__pbsPlatform = 'web';
   }
+});
+
+test('the clock and battery are right before the app is: the spinner and a failed read in the small hours', async () => {
+  nightScreens.clear();
+  setHour(3);
+  let tree!: ReactTestRenderer;
+  await act(async () => { tree = create(<SettingsProvider><screens.root.Root fontsLoaded={false} /></SettingsProvider>); });
+  assert.deepEqual(host(tree, 'StatusBar').map(n => n.props.barStyle), ['light-content']);
+  await act(async () => tree.unmount());
+  readFails = true;
+  await act(async () => { tree = create(<SettingsProvider><screens.root.Root fontsLoaded /></SettingsProvider>); });
+  assert.match(strings(tree), /saved settings could not be read/);
+  assert.deepEqual(host(tree, 'StatusBar').map(n => n.props.barStyle), ['light-content']);
+  await act(async () => tree.unmount());
 });
 
 test('settings has help, privacy, terms and the version; a child gets no page that shows prices', async () => {
@@ -954,7 +999,8 @@ const PLAN_OFFERS = ['declaration.topicsPaid', 'story.pastPaid', 'plan.paidNote'
   'listen.everyNight', 'listen.paidDownload', 'shorts.upgradeCta', 'shorts.upgradeBody', 'shorts.lockedLabel', 'madeForYou.plans', 'madeForYou.locked',
   'memory.intro.free', 'chat.free.makePrivate', 'chat.limit.upgradeNoPrice'] as const;
 
-test('A teen\'s screens in English and Spanish carry the same plan offers and prices as an adult\'s; a child\'s carry none', async () => {
+test('A teen\'s screens in English and Spanish carry the same plan offers and prices as an adult\'s; a child\'s carry none', async t => {
+  offerMadeForYou(t);
   for (const [language, words] of [['en', en], ['es', es]] as const) {
     const teen = { ...base, language, age: 'teen', voice: 'plain', journey: 'psalm-nights' };
     const offered = async (name: Name, person: object, params: Record<string, string>) => {
@@ -1027,7 +1073,8 @@ test('Short covers on Today: a teen hears the same plan label as an adult; a chi
   await (globalThis as any).__pbsStorage.removeItem('peace-be-still-story-shorts-manifest');
 });
 
-test('A locked Made for you session tells a teen what it tells an adult: a subscription includes it', async () => {
+test('A locked Made for you session tells a teen what it tells an adult: a subscription includes it', async t => {
+  offerMadeForYou(t);
   for (const age of ['teen', 'adult'] as const) {
     const player = testPlayer(audioTracks[0], null);
     const tree = await mount('listen', { ...base, age, journey: 'psalm-nights' }, { track: 'made-for-you-preview-session' });
@@ -1921,7 +1968,8 @@ test('Hush Harbor cues follow the real pause positions and the Spanish player re
 });
 
 
-test('the Nights entry leads to the subscription gate, and children cannot open a direct link', async () => {
+test('the Nights entry leads to the subscription gate, and children cannot open a direct link', async t => {
+  offerMadeForYou(t);
   const person = { ...base, journey: 'psalm-nights' };
   const nights = await mount('nights', person);
   await press(nights, 'Made for you');
@@ -1951,6 +1999,7 @@ test('the promise is shown as a real time in her own time zone and language', ()
 });
 
 test('paid sessions render every state, then play, report and delete in the shared player, in both languages', async t => {
+  offerMadeForYou(t);
   sessionToken = true;
   t.after(() => { sessionToken = false; });
   const { MadeForYouScreen } = require('../src/madeForYou/Screen') as typeof import('../src/madeForYou/Screen');
@@ -2107,7 +2156,8 @@ test('paid sessions render every state, then play, report and delete in the shar
   }
 });
 
-test('a crisis note gets the chat’s fixed reply with one-tap 988 help, and nothing is queued', async () => {
+test('a crisis note gets the chat’s fixed reply with one-tap 988 help, and nothing is queued', async t => {
+  offerMadeForYou(t);
   const { MadeForYouScreen } = require('../src/madeForYou/Screen') as typeof import('../src/madeForYou/Screen');
   const replies = {
     en: 'Please reach out right now to the 988 Suicide & Crisis Lifeline. Call or text 988, any time, day or night. If you are in danger now, call 911.',
@@ -2147,12 +2197,92 @@ test('a crisis note gets the chat’s fixed reply with one-tap 988 help, and not
   }
 });
 
+test('Made for you ships off: nothing offers it, and a person who has a session still sees it', async t => {
+  assert.equal(madeForYou.offered, false, 'the switch ships off');
+  sessionToken = true;
+  let shelf: object | null = null;
+  const fetchMock = mock.method(globalThis, 'fetch', async () => shelf ? Response.json(shelf) : Response.json({ error: 'NOT_AVAILABLE' }, { status: 503 }));
+  t.after(() => { sessionToken = false; fetchMock.mock.restore(); });
+  const settle = () => act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+  const person = { ...base, journey: 'psalm-nights' };
+  const nothingSold = (shown: string, where: string) => {
+    for (const key of ['madeForYou.locked', 'madeForYou.free', 'madeForYou.plans', 'madeForYou.description', 'madeForYou.submit', 'madeForYou.usedToday', 'madeForYou.full', 'madeForYou.error',
+      'paid.madeForYouNote', 'paid.madeForYouNoteTeen', 'paid.nightsMadeForYou'] as const) assert.ok(!shown.includes(en[key]), `${where}: ${key}`);
+  };
+
+  const nights = await mount('nights', person);
+  assert.ok(!strings(nights).includes(en['madeForYou.title']), 'no Nights card');
+  await act(async () => nights.unmount());
+
+  for (const paidPerson of [false, true]) {
+    const open = () => mount('madeForYou', person);
+    const tree = paidPerson ? await asPaid(open) : await open();
+    await settle();
+    nothingSold(strings(tree), `its own screen, paid ${paidPerson}`);
+    assert.ok(strings(tree).includes(en['madeForYou.unavailable']), `paid ${paidPerson}: an old link is told it is not available`);
+    assert.equal(host(tree, 'TextInput').length, 0, 'no form');
+    await act(async () => tree.unmount());
+  }
+
+  // A session made before shows and plays with no form, even if the server says it is open and has room:
+  // this version ships with the feature off.
+  shelf = { open: true, next: Date.now() + 86_400_000, pending: null, ended: null, requestedToday: false, ready: [{ id: 'kept-night', day: '2026-12-20', seconds: 720, sha256: 'a'.repeat(64) }] };
+  const kept = await asPaid(() => mount('madeForYou', person));
+  await settle();
+  assert.ok(strings(kept).includes(en['madeForYou.shelf']), strings(kept));
+  assert.match(strings(kept), /12 min/);
+  assert.equal(host(kept, 'TextInput').length, 0, 'no form beside a kept session');
+  assert.ok(!strings(kept).includes(en['madeForYou.unavailable']), 'a kept session is not called unavailable');
+  nothingSold(strings(kept), 'the kept shelf');
+  await act(async () => kept.unmount());
+});
+
+test('Made for you off: Settings links to the sessions she has and still deletes them', async t => {
+  sessionToken = true;
+  const ready = [{ id: 'kept-night', day: '2026-12-20', seconds: 720, sha256: 'a'.repeat(64) }];
+  let answer = () => Response.json({ open: false, next: null, pending: null, ready });
+  const sent: string[] = [];
+  const fetchMock = mock.method(globalThis, 'fetch', async (input: string, init: RequestInit) => {
+    if (init.method === 'DELETE') { sent.push(new URL(input).pathname); return Response.json({ deleted: 1 }); }
+    return answer();
+  });
+  t.after(() => { sessionToken = false; fetchMock.mock.restore(); });
+  const person = { ...base, journey: 'psalm-nights' };
+  const open = async () => {
+    const tree = await mount('settings', person);
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    return tree;
+  };
+  const linked = (tree: ReactTestRenderer) => host(tree, 'Pressable').some(n => textOf(n) === en['madeForYou.shelf']);
+
+  const has = await open();
+  assert.ok(linked(has), strings(has));
+  await press(has, en['madeForYou.shelf']);
+  assert.deepEqual(calls.pop(), ['push', '/made-for-you']);
+  await press(has, en['madeForYou.settingsDelete']);
+  await press(has, /^Delete$/);
+  assert.deepEqual(sent, ['/api/made-for-you']);
+  assert.ok(!linked(has), 'the link goes with the sessions');
+  await act(async () => has.unmount());
+
+  // None, closed, refused or unreadable: no link, and the delete control is still there.
+  for (const other of [() => Response.json({ open: false, next: null, pending: null, ready: [] }), () => Response.json({ error: 'NOT_AVAILABLE' }, { status: 503 }),
+    () => Response.json({ error: 'PAID_REQUIRED' }, { status: 403 }), () => { throw new Error('offline'); }]) {
+    answer = other;
+    const tree = await open();
+    assert.ok(!linked(tree), strings(tree));
+    assert.ok(strings(tree).includes(en['madeForYou.settingsDelete']), strings(tree));
+    await act(async () => tree.unmount());
+  }
+});
+
 test('Settings deletes every made-for-you session after asking', async t => {
   sessionToken = true;
   t.after(() => { sessionToken = false; });
   const deletes: string[] = [];
   const fetchMock = mock.method(globalThis, 'fetch', async (input: string, init: RequestInit) => {
-    deletes.push(`${init.method} ${new URL(input).pathname}${new URL(input).search}`);
+    // With the switch off Settings also reads the list; this answer carries none, and no link may come of it.
+    if (init.method === 'DELETE') deletes.push(`${init.method} ${new URL(input).pathname}${new URL(input).search}`);
     return Response.json({ deleted: 2 });
   });
   const tree = await mount('settings', { ...base, journey: 'psalm-nights' });
@@ -2171,6 +2301,7 @@ test('Settings deletes every made-for-you session after asking', async t => {
 // Made for you on a Korean or Chinese phone: every state in the phone's own language with no raw key (the copy was
 // en/es only, so these phones showed "[missing ...]"), and it says plainly the session itself is in English.
 test('web preview: Made for you in Korean and Chinese shows every state in that language, says the session is in English, and never a missing key', async t => {
+  offerMadeForYou(t);
   const previous = process.env.EXPO_PUBLIC_PBS_PREVIEW;
   process.env.EXPO_PUBLIC_PBS_PREVIEW = '1';
   const location = Object.getOwnPropertyDescriptor(globalThis, 'location');
@@ -2209,6 +2340,7 @@ test('web preview: Made for you in Korean and Chinese shows every state in that 
 });
 
 test('web preview: Made for you is locked until the preview\'s ?paid=1, then renders every paid state, including stopped, full and used, and plays a public fixture', async t => {
+  offerMadeForYou(t);
   const previous = process.env.EXPO_PUBLIC_PBS_PREVIEW;
   process.env.EXPO_PUBLIC_PBS_PREVIEW = '1';
   const location = Object.getOwnPropertyDescriptor(globalThis, 'location');
@@ -2356,10 +2488,13 @@ test('the rendered paid lane discloses benefits, actual store prices, renewal te
       assert.ok(renewal.length > 0);
       for (const n of renewal) assert.ok([n.props.style].flat(9).filter(Boolean).every((x: any) => x.fontSize === undefined || x.fontSize <= 12));
       for (const meaning of es
-        ? [/recuerda/, /cada noche/, /historias anteriores/, /sin señal/, /cancela cuando quieras/, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles\\.`), /servicios de IA gratis, que pueden usarlo para mejorar su IA/, /24 horas/]
-        : [/remembers/, /every night/, /past story/, /no signal/, /cancel any time/, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available\\.`), /free AI services first, and they may use it to improve their AI/, /24 hours/]) {
+        ? [/recuerda/, /cada noche/, /historias anteriores/, /sin señal/, /cancela cuando quieras/, /gratis sigue siendo gratis/, /precio no sube/, /Chat bíblico ilimitado/, new RegExp(`Hasta ${PAID_CHAT_MESSAGES} mensajes al día que el servicio de IA no usa para mejorar su IA\\. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles\\.`), /24 horas/]
+        : [/remembers/, /every night/, /past story/, /no signal/, /cancel any time/, /free is ever taken back/, /price never rises/, /Unlimited Bible chat/, new RegExp(`Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI\\. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available\\.`), /24 hours/]) {
         assert.match(strings(tree), meaning);
       }
+      assert.ok(texts(tree).includes(i18n.t('paid.nights', { locale })), 'the nights line is the one without made for you');
+      assert.ok(!strings(tree).includes(i18n.t('paid.nightsMadeForYou', { locale })), 'own-words sessions are not sold');
+      assert.doesNotMatch(strings(tree), es ? /servicios de IA gratis, que pueden usarlo para mejorar su IA/ : /free AI services first, and they may use it to improve their AI/, 'nothing you write is sent, so nothing says it is');
       await press(tree, /\$6\.29/);
       assert.equal(choices()[1].props['aria-checked'], true);
       assert.match(textOf(paidControls(tree)[0]), /\$6\.29/);
@@ -2412,7 +2547,8 @@ test('restore checks the store and grants access only when paid is active', asyn
   } finally { await closePaid(tree); }
 });
 
-test('a teen on the paywall sees each plan and price and reaches the store\'s purchase sheet; Write your own night is never promised to her', async () => {
+test('a teen on the paywall sees each plan and price and reaches the store\'s purchase sheet; Write your own night is never promised to her', async t => {
+  offerMadeForYou(t);
   for (const door of ['faith', 'mindset'] as const) {
     const person: Settings = { ...readyForPaid, age: 'teen', voice: 'plain', ...(door === 'mindset' ? { door, journey: 'imagination-nights' } : {}) };
     const tree = await mountPaid(person);
@@ -2432,7 +2568,8 @@ test('a teen on the paywall sees each plan and price and reaches the store\'s pu
 });
 
 
-test('an adult on the paywall reads the owner\'s sentence about training in every state the screen opens in', async () => {
+test('an adult on the paywall reads the owner\'s sentence about training in every state the screen opens in', async t => {
+  offerMadeForYou(t);
   const store = (globalThis as any).__pbsPurchases;
   const real = store.getOfferings;
   // Prices loaded, still loading, and never loaded.
@@ -2452,7 +2589,7 @@ test('an adult on the paywall reads the owner\'s sentence about training in ever
             assert.equal(strings(tree).includes('$38.49'), state === 'loaded', `${where}: the prices`);
             assert.ok(shown.includes(line('paid.fairUse')), `${where}: the owner's sentence`);
             assert.ok(shown.includes(line('paid.madeForYouNote')), `${where}: the own-words note`);
-            assert.equal(shown.indexOf(line('paid.madeForYouNote')), shown.indexOf(line('paid.nights')) + 1, `${where}: under its bullet`);
+            assert.equal(shown.indexOf(line('paid.madeForYouNote')), shown.indexOf(line('paid.nightsMadeForYou')) + 1, `${where}: under its bullet`);
             for (const gone of ['paid.noTraining', 'paid.noTrainingTeen', 'paid.fairUseTeen', 'paid.madeForYouNoteTeen']) {
               assert.ok(!strings(tree).includes(line(gone)), `${where}: ${gone}`);
             }
@@ -2463,7 +2600,8 @@ test('an adult on the paywall reads the owner\'s sentence about training in ever
   } finally { store.getOfferings = real; }
 });
 
-test('Made for you: the line under a teen\'s note says AI services do not train on it; an adult\'s is unchanged', async () => {
+test('Made for you: the line under a teen\'s note says AI services do not train on it; an adult\'s is unchanged', async t => {
+  offerMadeForYou(t);
   const { MadeForYouScreen } = require('../src/madeForYou/Screen') as typeof import('../src/madeForYou/Screen');
   type Api = NonNullable<React.ComponentProps<typeof MadeForYouScreen>['api']>;
   const api = { async list() { return { ready: [], pending: null, ended: null, requestedToday: false, next: Date.now() + 3_600_000 }; } } as unknown as Api;
@@ -4638,6 +4776,7 @@ test('Today and the empty chat: an adult or a teen on the free lane sees one cal
       for (const key of ['paid.offer.head.faith', 'paid.offer.body.faith']) assert.ok(words.includes(en[key]), key);
       assert.ok(words.includes(en['paid.offer.price'].replace('%{monthly}', '$6.29').replace('%{yearly}', '$38.49')));
       assert.deepEqual(faithContentIssues(words), []);
+      assert.ok(!words.includes(en['paid.offer.body.faithMadeForYou']), words);
       assert.doesNotMatch(words, /trial|week|today only|hurry|ends soon|guarantee/i);
       // Below today's own items (the declaration and the night), never above them.
       const all = texts(faith);
@@ -5134,7 +5273,10 @@ function wishTest(name: string, run: () => Promise<void>) {
     // The wish screens are tested with the release hold off; the hold has its own test below.
     const shipped = release.privacyWordsPublic, shippedHeld = [...HELD_LANGUAGES];
     release.privacyWordsPublic = true;
-    try { await run(); } finally { release.privacyWordsPublic = shipped; HELD_LANGUAGES.splice(0, HELD_LANGUAGES.length, ...shippedHeld); await watch.terminate(); }
+    // One clock: what the wish book stamps (Date.now) is what the screen reads (clock.now), whatever hour the test sets.
+    const since = machineNow();
+    oneClock.at = () => clock.now().getTime() + (machineNow() - since);
+    try { await run(); } finally { oneClock.at = undefined; release.privacyWordsPublic = shipped; HELD_LANGUAGES.splice(0, HELD_LANGUAGES.length, ...shippedHeld); await watch.terminate(); }
   });
 }
 
@@ -5725,6 +5867,20 @@ wishTest('two cups: one step at a time, and today is marked only when she says s
   await press(way, en['quiet.cups.done']);
   await later(30);
   assert.equal(quietDay()?.quiet, 1);
+  await closePaid(way);
+});
+
+wishTest('pillow: the clock and battery are light over the black screen, and go back after', async () => {
+  await phoneWithWish(); setHour(12);
+  nightScreens.clear();
+  const way = await asPaid(() => mount('today', wishMindset, { way: 'pillow' }, underRoot(wayScreens.way)));
+  assert.deepEqual(host(way, 'StatusBar').map(n => n.props.barStyle), ['dark-content']);
+  await press(way, en['quiet.pillow.dim']);
+  await later(30);
+  assert.equal(host(way, 'Modal').length, 1);
+  assert.deepEqual(host(way, 'StatusBar').map(n => n.props.barStyle), ['light-content']);
+  await press(way, en['quiet.pillow.back']);
+  assert.deepEqual(host(way, 'StatusBar').map(n => n.props.barStyle), ['dark-content']);
   await closePaid(way);
 });
 

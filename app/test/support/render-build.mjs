@@ -72,6 +72,7 @@ const MOCKS = {
     exports.useRouter = () => r();
     exports.useLocalSearchParams = () => globalThis.__pbsParams || {};
     exports.useIsFocused = () => globalThis.__pbsFocused ?? true;
+    exports.usePathname = () => '/';
     exports.useGlobalSearchParams = () => globalThis.__pbsParams || {};
     exports.useSegments = () => globalThis.__pbsSegments || [];
     exports.Redirect = props => React.createElement('Redirect', props);
@@ -105,7 +106,27 @@ const MOCKS = {
       },
     }) };`,
   'expo-video': `exports.VideoView = 'ExpoVideoView';
-    exports.useVideoPlayer = (source, setup) => { const p = { source, loop: false, muted: false, play() {}, pause() {} }; setup?.(p); return p; };`,
+    const React = require('react');
+    // One player per mounted view, as on a phone: tests read what was asked of it (p.calls) and send its events (p.emit).
+    exports.useVideoPlayer = (source, setup) => {
+      const [p] = React.useState(() => {
+        const listeners = new Map(), calls = [];
+        const p = { source, loop: false, muted: false, timeUpdateEventInterval: 0, duration: 0, calls,
+          play() { calls.push('play'); }, pause() { calls.push('pause'); }, replay() { calls.push('replay'); },
+          generateThumbnailsAsync(time) { calls.push('still@' + time); return globalThis.__pbsStill ? globalThis.__pbsStill(time) : Promise.reject(new Error('no still')); },
+          on(name, fn) { (listeners.get(name) ?? listeners.set(name, new Set()).get(name)).add(fn); return () => listeners.get(name).delete(fn); },
+          emit(name, event) { for (const fn of [...(listeners.get(name) ?? [])]) fn(event); } };
+        setup?.(p);
+        (globalThis.__pbsPlayers ??= []).push(p);
+        return p;
+      });
+      return p;
+    };`,
+  'expo': `const React = require('react');
+    exports.useEventListener = (emitter, name, listener) => {
+      const latest = React.useRef(listener); latest.current = listener;
+      React.useEffect(() => emitter.on(name, event => latest.current(event)), [emitter, name]);
+    };`,
   'expo-modules-core': `exports.requireOptionalNativeModule = name => globalThis.__pbsNative?.[name] ?? null;`,
   'expo-updates': `exports.__esModule = true; exports.updateId = undefined;`,
   'expo-font': `exports.useFonts = () => globalThis.__pbsFonts || [true, null];`,
@@ -162,7 +183,7 @@ for (const file of files) await build({
     b.onResolve({ filter: /\/player\/usePlayer$/ }, () => ({ path: 'player-hook', namespace: 'mock' }));
     b.onResolve({ filter: /\.(db|wasm|mp3)$/ }, args => ({ path: args.path.split('/').at(-1), namespace: 'bible-asset' }));
     b.onLoad({ filter: /.*/, namespace: 'bible-asset' }, args => ({ contents: `module.exports = ${JSON.stringify(args.path)}` }));
-    b.onResolve({ filter: /^(expo-image|expo-image-picker|expo-image-manipulator|expo-video|expo-updates|expo-modules-core|@react-native-community\/datetimepicker|expo-notifications|expo-audio|expo-speech|expo-brightness|expo-sharing|expo-store-review|expo-asset|expo-file-system|sql\.js|react-native|react-native-safe-area-context|react-native-svg|expo-router|expo-constants|expo-font|expo-localization|expo-crypto|@react-native-async-storage\/async-storage|react-native-purchases|@expo-google-fonts\/.*)$/ }, args => ({ path: args.path, namespace: 'mock' }));
+    b.onResolve({ filter: /^(expo|expo-image|expo-image-picker|expo-image-manipulator|expo-video|expo-updates|expo-modules-core|@react-native-community\/datetimepicker|expo-notifications|expo-audio|expo-speech|expo-brightness|expo-sharing|expo-store-review|expo-asset|expo-file-system|sql\.js|react-native|react-native-safe-area-context|react-native-svg|expo-router|expo-constants|expo-font|expo-localization|expo-crypto|@react-native-async-storage\/async-storage|react-native-purchases|@expo-google-fonts\/.*)$/ }, args => ({ path: args.path, namespace: 'mock' }));
     b.onLoad({ filter: /.*/, namespace: 'mock' }, args => ({
       contents: MOCKS[args.path] ?? `module.exports = new Proxy({}, { get: (_, key) => key === '__esModule' ? false : String(key) });`,
       loader: 'js', resolveDir: process.cwd(),

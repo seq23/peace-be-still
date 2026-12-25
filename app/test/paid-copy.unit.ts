@@ -183,10 +183,12 @@ test('every selling line on the paywall is mapped to a tap-through step, and its
   const source = read('app/app/paid/index.tsx');
   const end = source.indexOf('{paid ? <Body');
   assert.ok(end > 0 && source.indexOf("'paid.madeForYouNote'") < end, 'the selling lines are on the paywall');
+  // Made for you ships off (src/madeForYou/switch.ts): its two lines are not on the paywall the tap-through walks.
+  assert.match(read('app/src/madeForYou/switch.ts'), /offered: false/, 'switched on: map its lines in the tap-through flows and drop this filter');
   const block = source.slice(source.indexOf('<View style={{ gap: 8 }}>'), end);
   const faith = /faith: \[([^\]]+)\]/.exec(source)![1];
   const keys = [...new Set([...block.matchAll(/'(paid\.[A-Za-z.]+)'/g), ...faith.matchAll(/'(paid\.[A-Za-z.]+)'/g)].map(m => m[1]))]
-    .filter(k => k !== 'paid.chatHeadlineMindset');
+    .filter(k => k !== 'paid.chatHeadlineMindset' && !/MadeForYou/i.test(k));
   // A teen reads her own words for three of these lines. The tap-through walks an adult, so hers are held by the
   // render test (screens.render.tsx, "a teen on the paywall"); each one stands beside the adult line it replaces.
   const teenKeys = keys.filter(k => k.endsWith('Teen'));
@@ -337,7 +339,9 @@ test('one word for the paid plan in each language; only the store\'s own lines s
 });
 
 test('only these strings say "Unlimited", in all five languages: each is shown beside paid.fairUse (render tests)', () => {
-  const beside = ['chat.limit.upgrade', 'chat.limit.upgradeNoPrice', 'paid.chatHeadline', 'paid.chatHeadlineMindset', 'paid.offer.head.faith', 'paid.offer.body.mindset', 'paid.offer.body.mindsetOwnNight', 'paid.offer.cta.faith'];
+  const beside = ['chat.limit.upgrade', 'chat.limit.upgradeNoPrice', 'paid.chatHeadline', 'paid.chatHeadlineMindset', 'paid.offer.head.faith', 'paid.offer.body.mindset', 'paid.offer.body.mindsetOwnNight', 'paid.offer.cta.faith',
+    // The same two card lines with Made for you in them: shown only when that switch is on.
+    'paid.offer.body.mindsetMadeForYou', 'paid.offer.body.mindsetOwnNightMadeForYou'];
   for (const lang of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant']) {
     const all = JSON.parse(read(`app/src/i18n/${lang}.json`)) as Record<string, string>;
     assert.deepEqual(Object.keys(all).filter(key => /unlimited|ilimitad|무제한|无限|無限/i.test(all[key]!)).sort(), [...beside].sort(), lang);

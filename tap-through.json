@@ -395,7 +395,7 @@
     },
     {
       "name": "made-for-you",
-      "start": "/made-for-you?paid=1",
+      "start": "/made-for-you?paid=1&state=ready",
       "storage": {
         "peace-be-still-settings": {
           "door": "faith",
@@ -409,12 +409,8 @@
       },
       "steps": [
         {
-          "fill": "What’s on your mind tonight?",
-          "value": "TEST tap-through note, never sent"
-        },
-        {
-          "see": "/^Make my session/",
-          "id": "form"
+          "see": "Your sessions",
+          "id": "shelf"
         }
       ]
     },
@@ -573,32 +569,22 @@
       "native_only": "paid chat past the day's 50 paid-service messages"
     },
     {
-      "text": "A chat that picks up where you left off, because it remembers what you share.",
+      "text": "A chat that remembers what you share, so you don't have to start over.",
       "on": "paywall:plans",
       "built": "chat-memory:memory"
     },
     {
-      "text": "A sleep session every night, plus sessions made from your own words.",
+      "text": "A whispered sleep session every night instead of one a week.",
       "on": "paywall:plans",
       "built": "paid-night:open"
     },
     {
-      "text": "A sleep session every night, plus sessions made from your own words.",
-      "on": "paywall:plans",
-      "built": "made-for-you:form"
-    },
-    {
-      "text": "To make a session from your own words, what you write goes to free AI services first, and they may use it to improve their AI.",
-      "on": "paywall:plans",
-      "built": "made-for-you:form"
-    },
-    {
-      "text": "Every past story, ready to play, plus reading plans of 30 days and longer.",
+      "text": "Every past story and every Story Short, plus reading plans of 30 days and longer.",
       "on": "paywall:plans",
       "built": "paid-stories:past-story"
     },
     {
-      "text": "Every past story, ready to play, plus reading plans of 30 days and longer.",
+      "text": "Every past story and every Story Short, plus reading plans of 30 days and longer.",
       "on": "paywall:plans",
       "built": "paid-plan:day-30"
     },

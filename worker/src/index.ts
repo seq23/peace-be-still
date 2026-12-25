@@ -695,10 +695,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     // which is left off when her words sound unsafe.
     return reply({ kind: 'limit', ai: false, helpLines: true, ...(soundsUnsafe() ? { text: limitText(v.lang, region, door, band) } : { upgrade: true, text: `${limitText(v.lang, region, door, band)}\n\n${upgradeInviteAdult[v.lang]}` }), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
   }
-  // Her message is counted: if her phone gives up before the reply leaves, a free message comes back and the same
+  // Her message is counted: if her phone gives up before the reply leaves, it comes back and the same
   // words sent again are no repeat (giveUp.ts). Nothing below stops for it: the answer and the safety read
   // finish as they would.
-  giveUp.watch(request.signal, { hash: abuse.hash, free: !paid.paid });
+  giveUp.watch(request.signal, { hash: abuse.hash });
   const row = await env.DB.prepare('SELECT messages, first_msg_at, last_reminder_at FROM chat_device_day WHERE day = ? AND device = ?').bind(day, who.installId)
     .first<{ messages: number; first_msg_at: number; last_reminder_at: number | null }>();
   // Paid: private messages left today (none counted on the free lane she chose after them).
