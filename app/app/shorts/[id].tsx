@@ -78,7 +78,7 @@ function ActiveVideo({
   const [started, setStarted] = useState(false);
   const broken = useRef(false);
   const alive = useRef(true);
-  const host = useRef<View>(null);
+  const host = useRef<React.ComponentRef<typeof View>>(null);
 
   const begun = () => {
     setStarted(true);
@@ -163,7 +163,6 @@ function ActiveVideo({
   }, [player, replays]);
 
   const film = <VideoView player={player} contentFit="contain" nativeControls={false} onFirstFrameRender={onShown} style={FILL} />;
-
 
   return (
     <>
