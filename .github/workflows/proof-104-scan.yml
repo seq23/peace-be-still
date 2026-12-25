@@ -1,0 +1,33 @@
+name: Read the text in today's store pictures (throwaway)
+on:
+  push:
+    branches: ['proof/104-scan']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: Fetch pull request heads (older captures live only there)
+        run: git fetch -q origin '+refs/pull/*/head:refs/remotes/pull/*'
+      - name: Put the pictures out by their id
+        run: |
+          total=0
+          while read -r oid path; do
+            out="live-blobs/${oid:0:8}/$path"
+            mkdir -p "$(dirname "$out")"
+            git cat-file blob "$oid" > "$out"
+            total=$((total+1))
+          done < scripts/proof-scan/live-oids.txt
+          echo "pictures put out: $total"
+      - name: Read them
+        run: |
+          swiftc -O scripts/proof-scan/scan-104.swift -o scan
+          ./scan live-blobs | tee scan.txt
+          test "${PIPESTATUS[0]}" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: scan, path: scan.txt }
