@@ -19,6 +19,8 @@
 import { logCode, reserve } from './counts';
 import { centralDay } from './day';
 import { ipHash, keyedHash } from './iphash';
+import { fileLoop } from './openloops';
+import { noSuchCustomer, rcFetch } from './revenuecat';
 
 export const REVIEW_LIMITS = { perInstallDaily: 10, perIpDaily: 20, globalDaily: 1000, newSlotsPerIpDaily: 2, maxDevices: 10 };
 const CODE = /^\d{10}$/;
@@ -26,8 +28,6 @@ const VERSION = /^[A-Za-z0-9._-]{1,32}$/;
 const DAY = 86400_000;
 const WEEK = 7 * DAY;
 export const REVIEW_MAX_BODY = 1024;
-const RC = 'https://api.revenuecat.com/v1/subscribers';
-const OPEN_LOOPS_INTAKE = 'https://boss.sequoiataylor.com/api/boss/open-loops/intake';
 
 type ReviewEnv = Pick<Env, 'REVIEW_CODE' | 'REVIEW_UNTIL' | 'REVIEW_CODE_VERSION' | 'IP_HASH_SECRET' | 'REVENUECAT_SECRET_KEY'>;
 /** The window is open only with a 10-digit code, a future end date, a code version and both keys it needs. */
@@ -117,20 +117,24 @@ export async function reviewUnlock(env: Env, installId: string, raw: string, { n
     return tryAgain();
   }
 
-  const rc = (path: string, payload: unknown) => fetcher(`${RC}/${encodeURIComponent(installId)}/entitlements/${encodeURIComponent(env.REVENUECAT_ENTITLEMENT)}/${path}`, {
-    method: 'POST',
-    headers: { authorization: `Bearer ${env.REVENUECAT_SECRET_KEY}`, 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(8000),
-  });
+  // Her plan for the week is a promotional grant of the paid entitlement (RevenueCat v2). The app has
+  // usually logged in already; a customer RevenueCat has not seen is created first.
+  // Copied from: approvalprep functions/_runtime/review.js @ bcc12b9d
+  const rc = (action: string, payload: unknown) => rcFetch(env, fetcher, `/customers/${encodeURIComponent(installId)}/actions/${action}`, payload);
+  const grant = () => rc('grant_entitlement', { entitlement_id: env.REVENUECAT_ENTITLEMENT_ID, expires_at: expires });
   try {
-    const res = await rc('promotional', { end_time_ms: expires });
+    let res = await grant();
+    if (await noSuchCustomer(res)) {
+      const made = await rcFetch(env, fetcher, '/customers', { id: installId });
+      if (!made.ok && made.status !== 409) throw new Error(`HTTP_${made.status}`);
+      res = await grant();
+    }
     if (res.status === 403) logCode('REVIEW_RC_KEY_READONLY');
     if (!res.ok) throw new Error(`HTTP_${res.status}`);
   } catch {
-    // A timeout may still have granted: revoke this install's promotional grants (never a purchase), give the slot
+    // A timeout may still have granted: revoke this install's grant (never a purchase), give the slot
     // back, answer "try again". Nothing is ever half-granted.
-    await rc('revoke_promotionals', {}).catch(() => {});
+    await rc('revoke_granted_entitlement', { entitlement_id: env.REVENUECAT_ENTITLEMENT_ID }).catch(() => {});
     if (newSlot) await db.prepare('DELETE FROM review_grant WHERE window_id = ? AND id_hash = ?').bind(version, idKey).run().catch(() => {});
     if (ipSlot) await giveBackSlot(db, day, ipKey).catch(() => {});
     logCode('REVIEW_RC_UNAVAILABLE');
@@ -145,17 +149,6 @@ export async function reviewUnlock(env: Env, installId: string, raw: string, { n
 
 /** The cap was hit: a row on Boss OS's Open Loops list, so it is seen and the code rotated, not only logged. */
 async function fileCapLoop(env: Env, fetcher: typeof fetch): Promise<void> {
-  if (!env.BOSS_OPEN_LOOPS_TOKEN) { logCode('OPEN_LOOPS_TOKEN_MISSING'); return; }
-  try {
-    const r = await fetcher(OPEN_LOOPS_INTAKE, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${env.BOSS_OPEN_LOOPS_TOKEN}` },
-      body: JSON.stringify({ repo: 'seq23/peace-be-still', stop: 'REVIEW_DEVICE_CAP', business: 'spry', owner: 'claude',
-        finish_line: 'Peace Be Still: live in both stores, selling',
-        title: 'Peace Be Still: the Play review code is used up',
-        next_step: `All ${maxDevices(env)} review slots for code version ${env.REVIEW_CODE_VERSION} are taken. Rotate: new PBS_PLAY_REVIEW_CODE in the vault, new REVIEW_CODE secret and REVIEW_CODE_VERSION var on the Worker, then the new code goes in Play Console > App access.` }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!r.ok) logCode('OPEN_LOOPS_REFUSED');
-  } catch { logCode('OPEN_LOOPS_UNREACHABLE'); }
+  await fileLoop(env, fetcher, { stop: 'REVIEW_DEVICE_CAP', title: 'Peace Be Still: the Play review code is used up',
+    next_step: `All ${maxDevices(env)} review slots for code version ${env.REVIEW_CODE_VERSION} are taken. Rotate: new PBS_PLAY_REVIEW_CODE in the vault, new REVIEW_CODE secret and REVIEW_CODE_VERSION var on the Worker, then the new code goes in Play Console > App access.` });
 }

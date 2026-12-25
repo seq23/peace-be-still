@@ -104,19 +104,20 @@ const chatHost = (over = {}) => async (url, init = {}) => {
   if (p === '/api/token') return reply(200, JSON.stringify({ token: TOKEN, installId: 'abc' }));
   if (p === '/api/memory') return (init.headers?.authorization === `Bearer ${TOKEN}`) ? reply(200, '{"summary":null}') : reply(401, '{"error":"UNAUTHORIZED"}');
   if (p === '/api/chat') return reply(200, JSON.stringify({ kind: 'consent', ai: false, text: 'x', scripture: [] }), { 'x-chat-lane': 'none' });
+  if (p === '/api/crash') return reply(200, '{"received":true}');
   return reply(404);
 };
 
 test('chat smoke: green when a fresh install gets a token, the token checks both ways, and chat is not paid', async () => {
   const r = await smokeChat(CHAT, { fetchImpl: chatHost(), ...fast });
   assert.equal(r.ok, true, JSON.stringify(r.checks));
-  assert.equal(r.checks.length, 4);
+  assert.equal(r.checks.length, 5);
 });
 
 test('chat smoke: a fresh install answered on the PAID lane is red (the paid check did not fail closed)', async () => {
   const r = await smokeChat(CHAT, { fetchImpl: chatHost({ '/api/chat': () => reply(200, '{"kind":"answer","ai":true}', { 'x-chat-lane': 'paid' }) }), ...fast });
   assert.equal(r.ok, false);
-  assert.match(r.checks.at(-1).detail, /lane paid/);
+  assert.match(r.checks.find((c) => !c.ok).detail, /lane paid/);
 });
 
 test('chat smoke: a forged token accepted, no token, an outage or a server error is red', async () => {
@@ -125,6 +126,7 @@ test('chat smoke: a forged token accepted, no token, an outage or a server error
     { '/api/token': () => reply(503, '{"error":"CHAT_TOKEN_SECRET_MISSING"}') },
     { '/api/chat': () => reply(500, '{"error":"CHAT_INTERNAL"}') },
     { '/api/chat': () => reply(200, '{"kind":"crisis"}', { 'x-chat-lane': 'crisis' }) },
+    { '/api/crash': () => reply(404, 'Not found') },
   ];
   for (const over of cases) assert.equal((await smokeChat(CHAT, { fetchImpl: chatHost(over), ...fast })).ok, false, JSON.stringify(Object.keys(over)));
   const down = async () => { throw new Error('timeout'); };
@@ -144,9 +146,12 @@ test('chat smoke: a live key on staging is its own stop, and is not retried', as
 
 test('live chat check is read-only and red unless the chat Worker itself answers', async () => {
   const seen = [];
-  const ok = await liveCheckChat({ fetchImpl: async (url, init) => { seen.push([url, init?.method ?? 'GET']); return reply(401, '{"error":"UNAUTHORIZED"}'); }, ...fast });
+  const answers = (url) => (url.endsWith('/api/crash') ? reply(400, '{"error":"BAD_REQUEST"}') : reply(401, '{"error":"UNAUTHORIZED"}'));
+  const ok = await liveCheckChat({ fetchImpl: async (url, init) => { seen.push([url, init?.method ?? 'GET', init?.body ?? '']); return answers(url); }, ...fast });
   assert.equal(ok.ok, true);
-  assert.deepEqual(seen, [['https://peacebestillapp.com/api/memory', 'GET']]);
+  // Nothing is written: the only POST is an empty report, which the route refuses.
+  assert.deepEqual(seen, [['https://peacebestillapp.com/api/memory', 'GET', ''], ['https://peacebestillapp.com/api/crash', 'POST', '{}']]);
+  assert.equal((await liveCheckChat({ fetchImpl: async (url) => (url.endsWith('/api/crash') ? reply(404, '<html>Not found</html>') : answers(url)), ...fast })).ok, false);
   assert.equal((await liveCheckChat({ fetchImpl: async () => reply(404, '<html>Not found</html>'), ...fast })).ok, false);
   assert.equal((await liveCheckChat({ fetchImpl: async () => { throw new Error('down'); }, ...fast })).ok, false);
 });
@@ -157,7 +162,7 @@ test('chat: production top level unchanged; staging has its own D1 and R2, no ro
   assert.equal(c.name, 'peace-be-still-chat');
   assert.equal(c.d1_databases[0].database_id, '472cc560-8ee6-43fd-89ca-21953d4400de');
   assert.equal(c.r2_buckets[0].bucket_name, 'pbs-story-art');
-  assert.equal(c.routes.length, 10);
+  assert.equal(c.routes.length, 11);
   assert.deepEqual(c.triggers.crons, ['0 * * * *']);
   assert.ok(c.ai);
   assert.equal(c.vars.APP_ENV, undefined, 'production must never carry APP_ENV');

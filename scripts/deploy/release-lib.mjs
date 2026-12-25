@@ -153,7 +153,8 @@ export async function smokeSite(baseUrl, { fetchImpl = fetch, tries = 6, pauseMs
  * The chat Worker's TEST smoke on its staging copy: a token, the signed-token check both ways, and one
  * marked TEST chat message on a fresh install, which must NOT be answered on the paid lane (staging has
  * no live RevenueCat key, so the paid check must fail closed to free). Staging has no model keys and no
- * Workers AI binding, so the message costs nothing. A 503 STAGING_LIVE_KEY is its own stop.
+ * Workers AI binding, so the message costs nothing. One marked TEST crash report must be taken. A 503
+ * STAGING_LIVE_KEY is its own stop.
  */
 export async function smokeChat(baseUrl, { fetchImpl = fetch, tries = 6, pauseMs = 5000, uuid = crypto.randomUUID() } = {}) {
   if (!isStagingHost(baseUrl, WORKERS.chat.staging)) return { ok: false, stop: 'STAGING_HOST_REFUSED', checks: [{ name: 'host', ok: false, detail: `${baseUrl} is not the chat Worker's staging host` }] };
@@ -191,18 +192,31 @@ export async function smokeChat(baseUrl, { fetchImpl = fetch, tries = 6, pauseMs
       return { name: 'chat (TEST, fresh install is not paid)', ok, detail: r.error || `status ${r.res?.status}, kind ${b?.kind ?? 'none'}, lane ${lane || 'none'}` };
     }, tries, pauseMs));
   }
-  const ok = checks.length === 4 && checks.every((c) => c.ok);
+  if (!liveKey) checks.push(await retry(async () => {
+    const r = seen(await call(fetchImpl, `${base}/api/crash`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-pbs-smoke': MARK },
+      body: JSON.stringify({ type: 'Error', frames: [], appVersion: '0', update: null, model: 'TEST staging release', os: 'ios', osVersion: '0', at: new Date().toISOString() }),
+    }));
+    return { name: 'crash report (TEST) taken', ok: r.res?.status === 200 && parse(r.text)?.received === true, detail: r.error || `status ${r.res?.status}` };
+  }, tries, pauseMs));
+  const ok = checks.length === 5 && checks.every((c) => c.ok);
   return { ok, stop: ok ? null : liveKey ? 'STAGING_LIVE_KEY' : 'STAGING_SMOKE_RED', checks };
 }
 
 /**
- * Read-only check of the production chat Worker after its deploy: its own route answers (a request with no
- * token is refused with its JSON 401, which the site Worker never sends). Never a token, chat or write.
+ * Read-only check of the production chat Worker after its deploy: its own routes answer (a request with no
+ * token is refused with its JSON 401, and an empty crash report with its JSON 400, neither of which the site
+ * Worker sends). Never a token, chat or write.
  */
 export async function liveCheckChat({ fetchImpl = fetch, tries = 6, pauseMs = 10000 } = {}) {
   const r = await retry(async () => {
     const x = await call(fetchImpl, `${PRODUCTION_URL}/api/memory`);
     return { name: 'live chat route', ok: x.res?.status === 401 && parse(x.text)?.error === 'UNAUTHORIZED', detail: x.error || `status ${x.res?.status}` };
   }, tries, pauseMs);
-  return { ok: r.ok, checks: [r] };
+  const crash = await retry(async () => {
+    const x = await call(fetchImpl, `${PRODUCTION_URL}/api/crash`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    return { name: 'live crash route', ok: x.res?.status === 400 && parse(x.text)?.error === 'BAD_REQUEST', detail: x.error || `status ${x.res?.status}` };
+  }, tries, pauseMs);
+  return { ok: r.ok && crash.ok, checks: [r, crash] };
 }

@@ -21,6 +21,7 @@
     { "pattern": "peacebestillapp.com/api/token*", "zone_name": "peacebestillapp.com" },
     { "pattern": "peacebestillapp.com/api/chat*", "zone_name": "peacebestillapp.com" },
     { "pattern": "peacebestillapp.com/api/report", "zone_name": "peacebestillapp.com" },
+    { "pattern": "peacebestillapp.com/api/crash", "zone_name": "peacebestillapp.com" },
     { "pattern": "peacebestillapp.com/api/memory", "zone_name": "peacebestillapp.com" },
     { "pattern": "peacebestillapp.com/api/story-art/*", "zone_name": "peacebestillapp.com" },
     { "pattern": "peacebestillapp.com/api/story-shorts/*", "zone_name": "peacebestillapp.com" },
@@ -135,7 +136,8 @@
     "APPLE_SHARE": "0.30",
     "CHAT_USER_MONTHLY_USD_YEARLY": "1.33",
     "CHAT_USER_MONTHLY_USD_MONTHLY": "4.59",
-    "REVENUECAT_ENTITLEMENT": "paid",
+    "REVENUECAT_PROJECT_ID": "proj312ddde4",
+    "REVENUECAT_ENTITLEMENT_ID": "entl350110f128",
     "REVIEW_CODE_VERSION": "v1",
     "CHAT_TOKEN_KID": "k1"
   },
@@ -203,7 +205,8 @@
       "APPLE_SHARE": "0.30",
       "CHAT_USER_MONTHLY_USD_YEARLY": "1.33",
       "CHAT_USER_MONTHLY_USD_MONTHLY": "4.59",
-      "REVENUECAT_ENTITLEMENT": "paid",
+      "REVENUECAT_PROJECT_ID": "proj312ddde4",
+      "REVENUECAT_ENTITLEMENT_ID": "entl350110f128",
       "REVIEW_CODE_VERSION": "v1",
       "CHAT_TOKEN_KID": "k1",
       "APP_ENV": "staging"

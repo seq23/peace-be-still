@@ -34,7 +34,11 @@ export function parseLegal(md) {
     else if (chunk.startsWith("## ")) { const s = { h: chunk.slice(3).trim(), blocks: [] }; doc.sections.push(s); blocks = s.blocks; }
     else if (chunk.startsWith("- ")) blocks.push({ type: "li", text: chunk.slice(2).replace(/\s+/g, " ").trim() });
     else if (/^[#>]/.test(chunk)) throw new Error(`legal markdown: unsupported line "${chunk.slice(0, 40)}"`);
-    else blocks.push({ type: "p", text: chunk.replace(/\s+/g, " ") });
+    else {
+      // "{ko} ..." marks a paragraph in another language, so a screen reader reads it in that voice.
+      const [, lang, text] = /^(?:\{([a-z]{2}(?:-[A-Z][a-z]{3})?)\} )?([\s\S]*)$/.exec(chunk);
+      blocks.push({ type: "p", text: text.replace(/\s+/g, " "), ...(lang && { lang }) });
+    }
   }
   if (!doc.title || !doc.effective || !doc.sections.length) throw new Error("legal markdown: a title, an effective line and sections are required");
   return doc;
@@ -89,7 +93,7 @@ export function renderLegal(entry, lang) {
   const blocks = (list) => {
     const out = [];
     for (let i = 0; i < list.length; i++) {
-      if (list[i].type === "p") { out.push(`  <p>${inline(list[i].text)}</p>`); continue; }
+      if (list[i].type === "p") { out.push(`  <p${list[i].lang ? ` lang="${list[i].lang}"` : ""}>${inline(list[i].text)}</p>`); continue; }
       const items = [];
       while (i < list.length && list[i].type === "li") items.push(`    <li>${inline(list[i++].text)}</li>`);
       i--;
