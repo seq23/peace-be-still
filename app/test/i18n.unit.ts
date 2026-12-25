@@ -200,7 +200,7 @@ test('a sleep session is 助眠音频 / 音频 in Chinese, never 时段 ("time s
     assert.deepEqual(Object.keys(values).filter(key => /[时時]段/.test(values[key])), [], file);
   }
   const hans = JSON.parse(readFileSync('src/i18n/zh-Hans.json', 'utf8')) as Record<string, string>;
-  assert.equal(hans['paid.nights'], '每晚一段睡前轻声音频（而不是每周一段），还有用你自己的话做成的音频（均为英语朗读）。');
+  assert.equal(hans['paid.nights'], '每晚一段睡前轻声音频（而不是每周一段），均为英语朗读。');
   assert.equal(hans['madeForYou.shelf'], '你的音频');
 });
 

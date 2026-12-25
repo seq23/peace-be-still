@@ -9,6 +9,7 @@ import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, usePa
 import { madeForYouApi, SessionError, type Ready, type SessionContext, type Shelf } from './api';
 import { playedSessionKey } from './played';
 import { madeForYouCopy, readyWhen } from './copy';
+import { madeForYou } from './switch';
 import { crisisLinks } from '../chat/crisisLines';
 import { lineLinkProps } from '../chat/HelpLine';
 
@@ -32,8 +33,8 @@ export function MadeForYouScreen({ paid, context, close, plans, play, api = made
   if (!paid) return <Screen>
     <BackLink onPress={close}>{back}</BackLink>
     <Title>{copy('title')}</Title>
-    <Body>{copy(plans ? 'locked' : 'free')}</Body>
-    {plans && <PillButton onPress={plans}>{copy('plans')}</PillButton>}
+    {madeForYou.offered && <Body>{copy(plans ? 'locked' : 'free')}</Body>}
+    {madeForYou.offered && plans && <PillButton onPress={plans}>{copy('plans')}</PillButton>}
   </Screen>;
   return <Sessions context={context} close={close} play={play} api={api} crisis={crisis} ui={ui} />;
 }
@@ -70,8 +71,11 @@ function Sessions({ context, close, play, api, crisis: shownCrisis, ui }: Pick<P
     setLoadFailed(false);
     void api.list({ age, door, kind, lang }, controller.signal).then(result => {
       if (!controller.signal.aborted && version === requestVersion.current) setShelf(result);
-    }, () => {
-      if (!controller.signal.aborted && version === requestVersion.current) setLoadFailed(true);
+    }, error => {
+      if (controller.signal.aborted || version !== requestVersion.current) return;
+      // A server that says the feature is closed (she has no session) is an empty shelf, not a failed load.
+      if (error instanceof SessionError && error.code === 'NOT_AVAILABLE') setShelf({ ready: [], pending: null, ended: null, requestedToday: false, next: null });
+      else setLoadFailed(true);
     });
     return () => controller.abort();
   }, [age, api, door, focused, kind, lang, revision]);
@@ -112,7 +116,7 @@ function Sessions({ context, close, play, api, crisis: shownCrisis, ui }: Pick<P
   const pending = shelf?.pending;
   const alert = (message: string) => <Text accessibilityRole="alert" style={{ color: palette.wine, fontFamily: fonts.body }}>{message}</Text>;
   // The form shows only when a request can really be taken: none waiting, none today, and a night with room.
-  const canAsk = !!shelf && !pending && !shelf.requestedToday && shelf.next !== null;
+  const canAsk = madeForYou.offered && !!shelf && !pending && !shelf.requestedToday && shelf.next !== null;
 
   return <Screen>
     <BackLink onPress={close}>{t('common.back', { locale: ui })}</BackLink>
@@ -151,7 +155,7 @@ function Sessions({ context, close, play, api, crisis: shownCrisis, ui }: Pick<P
         <Text style={{ color: palette.accent, fontFamily: fonts.strong, fontSize: 16 }}>{copy('writeAgain')}</Text>
       </Pressable>
     </View>
-      : shelf && !pending && !canAsk ? <Body>{copy(shelf.requestedToday ? 'usedToday' : 'full')}</Body>
+      : madeForYou.offered && shelf && !pending && !canAsk ? <Body>{copy(shelf.requestedToday ? 'usedToday' : 'full')}</Body>
       : canAsk && <React.Fragment>
         <Body>{copy('description')}</Body>
         <Body muted={false}>{copy('note')}</Body>

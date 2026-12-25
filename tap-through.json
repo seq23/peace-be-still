@@ -395,7 +395,7 @@
     },
     {
       "name": "made-for-you",
-      "start": "/made-for-you?paid=1",
+      "start": "/made-for-you?paid=1&state=ready",
       "storage": {
         "peace-be-still-settings": {
           "door": "faith",
@@ -409,12 +409,8 @@
       },
       "steps": [
         {
-          "fill": "What’s on your mind tonight?",
-          "value": "TEST tap-through note, never sent"
-        },
-        {
-          "see": "/^Make my session/",
-          "id": "form"
+          "see": "Your sessions",
+          "id": "shelf"
         }
       ]
     },
@@ -578,19 +574,9 @@
       "built": "chat-memory:memory"
     },
     {
-      "text": "A whispered sleep session every night instead of one a week, plus sessions made from your own words.",
+      "text": "A whispered sleep session every night instead of one a week.",
       "on": "paywall:plans",
       "built": "paid-night:open"
-    },
-    {
-      "text": "A whispered sleep session every night instead of one a week, plus sessions made from your own words.",
-      "on": "paywall:plans",
-      "built": "made-for-you:form"
-    },
-    {
-      "text": "To make a session from your own words, what you write goes to free AI services first, and they may use it to improve their AI.",
-      "on": "paywall:plans",
-      "built": "made-for-you:form"
     },
     {
       "text": "Every past story and every Story Short, plus reading plans of 30 days and longer.",
