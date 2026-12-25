@@ -16,6 +16,7 @@ import { useSettings, useT } from '../../src/settings';
 import { fonts } from '../../src/theme/tokens';
 import { Body, Card, NAME_SCALE, PillButton, Screen, TextLink, Title, styles, usePalette } from '../../src/ui';
 import { showsOwnNight } from '../../src/ownNight/Entry';
+import { madeForYou } from '../../src/madeForYou/switch';
 import { boardOffered } from '../../src/board/open';
 import { boardCanRun } from '../../src/board/phone';
 
@@ -127,8 +128,8 @@ export default function PaidScreen() {
             2026), said in small print directly under the bullet it explains. */}
         {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].map(key => (
           <View key={key}>
-            <Body size={15} muted={false}>{t(key)}</Body>
-            {key === 'paid.nights' && <Body size={13}>{t(teen ? 'paid.madeForYouNoteTeen' : 'paid.madeForYouNote')}</Body>}
+            <Body size={15} muted={false}>{t(key === 'paid.nights' && madeForYou.offered ? 'paid.nightsMadeForYou' : key)}</Body>
+            {key === 'paid.nights' && madeForYou.offered && <Body size={13}>{t(teen ? 'paid.madeForYouNoteTeen' : 'paid.madeForYouNote')}</Body>}
           </View>
         ))}
         {/* Write your own night: Mindset door, 18 and over, on a binary that has it (a teen is never sold what a teen never gets). */}

@@ -134,6 +134,12 @@ const en = require('../src/i18n/en.json');
 const es = require('../src/i18n/es.json');
 const ko = require('../src/i18n/ko.json');
 const { madeForYouCopy } = require('../src/madeForYou/copy') as typeof import('../src/madeForYou/copy');
+const { madeForYou } = require('../src/madeForYou/switch') as typeof import('../src/madeForYou/switch');
+// Made for you ships switched off. The tests of the kept code turn it on for themselves and put it back.
+const offerMadeForYou = (t: { after: (done: () => void) => void }) => {
+  madeForYou.offered = true;
+  t.after(() => { madeForYou.offered = false; });
+};
 const { colors } = require('../src/theme/tokens') as typeof import('../src/theme/tokens');
 const screens = {
   root: require('../app/_layout'),
@@ -993,7 +999,8 @@ const PLAN_OFFERS = ['declaration.topicsPaid', 'story.pastPaid', 'plan.paidNote'
   'listen.everyNight', 'listen.paidDownload', 'shorts.upgradeCta', 'shorts.upgradeBody', 'shorts.lockedLabel', 'madeForYou.plans', 'madeForYou.locked',
   'memory.intro.free', 'chat.free.makePrivate', 'chat.limit.upgradeNoPrice'] as const;
 
-test('A teen\'s screens in English and Spanish carry the same plan offers and prices as an adult\'s; a child\'s carry none', async () => {
+test('A teen\'s screens in English and Spanish carry the same plan offers and prices as an adult\'s; a child\'s carry none', async t => {
+  offerMadeForYou(t);
   for (const [language, words] of [['en', en], ['es', es]] as const) {
     const teen = { ...base, language, age: 'teen', voice: 'plain', journey: 'psalm-nights' };
     const offered = async (name: Name, person: object, params: Record<string, string>) => {
@@ -1066,7 +1073,8 @@ test('Short covers on Today: a teen hears the same plan label as an adult; a chi
   await (globalThis as any).__pbsStorage.removeItem('peace-be-still-story-shorts-manifest');
 });
 
-test('A locked Made for you session tells a teen what it tells an adult: a subscription includes it', async () => {
+test('A locked Made for you session tells a teen what it tells an adult: a subscription includes it', async t => {
+  offerMadeForYou(t);
   for (const age of ['teen', 'adult'] as const) {
     const player = testPlayer(audioTracks[0], null);
     const tree = await mount('listen', { ...base, age, journey: 'psalm-nights' }, { track: 'made-for-you-preview-session' });
@@ -1960,7 +1968,8 @@ test('Hush Harbor cues follow the real pause positions and the Spanish player re
 });
 
 
-test('the Nights entry leads to the subscription gate, and children cannot open a direct link', async () => {
+test('the Nights entry leads to the subscription gate, and children cannot open a direct link', async t => {
+  offerMadeForYou(t);
   const person = { ...base, journey: 'psalm-nights' };
   const nights = await mount('nights', person);
   await press(nights, 'Made for you');
@@ -1990,6 +1999,7 @@ test('the promise is shown as a real time in her own time zone and language', ()
 });
 
 test('paid sessions render every state, then play, report and delete in the shared player, in both languages', async t => {
+  offerMadeForYou(t);
   sessionToken = true;
   t.after(() => { sessionToken = false; });
   const { MadeForYouScreen } = require('../src/madeForYou/Screen') as typeof import('../src/madeForYou/Screen');
@@ -2146,7 +2156,8 @@ test('paid sessions render every state, then play, report and delete in the shar
   }
 });
 
-test('a crisis note gets the chat’s fixed reply with one-tap 988 help, and nothing is queued', async () => {
+test('a crisis note gets the chat’s fixed reply with one-tap 988 help, and nothing is queued', async t => {
+  offerMadeForYou(t);
   const { MadeForYouScreen } = require('../src/madeForYou/Screen') as typeof import('../src/madeForYou/Screen');
   const replies = {
     en: 'Please reach out right now to the 988 Suicide & Crisis Lifeline. Call or text 988, any time, day or night. If you are in danger now, call 911.',
@@ -2186,6 +2197,82 @@ test('a crisis note gets the chat’s fixed reply with one-tap 988 help, and not
   }
 });
 
+test('Made for you ships off: nothing offers it, and a person who has a session still sees it', async t => {
+  assert.equal(madeForYou.offered, false, 'the switch ships off');
+  sessionToken = true;
+  let shelf: object | null = null;
+  const fetchMock = mock.method(globalThis, 'fetch', async () => shelf ? Response.json(shelf) : Response.json({ error: 'NOT_AVAILABLE' }, { status: 503 }));
+  t.after(() => { sessionToken = false; fetchMock.mock.restore(); });
+  const settle = () => act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+  const person = { ...base, journey: 'psalm-nights' };
+  const nothingSold = (shown: string, where: string) => {
+    for (const key of ['madeForYou.locked', 'madeForYou.free', 'madeForYou.plans', 'madeForYou.description', 'madeForYou.submit', 'madeForYou.usedToday', 'madeForYou.full', 'madeForYou.error',
+      'paid.madeForYouNote', 'paid.madeForYouNoteTeen', 'paid.nightsMadeForYou'] as const) assert.ok(!shown.includes(en[key]), `${where}: ${key}`);
+  };
+
+  const nights = await mount('nights', person);
+  assert.ok(!strings(nights).includes(en['madeForYou.title']), 'no Nights card');
+  await act(async () => nights.unmount());
+
+  for (const paidPerson of [false, true]) {
+    const open = () => mount('madeForYou', person);
+    const tree = paidPerson ? await asPaid(open) : await open();
+    await settle();
+    nothingSold(strings(tree), `its own screen, paid ${paidPerson}`);
+    assert.equal(host(tree, 'TextInput').length, 0, 'no form');
+    await act(async () => tree.unmount());
+  }
+
+  // A session made before: the server answers with it and says it is closed. It shows and plays, with no form.
+  shelf = { open: false, next: null, pending: null, ended: null, requestedToday: false, ready: [{ id: 'kept-night', day: '2026-12-20', seconds: 720, sha256: 'a'.repeat(64) }] };
+  const kept = await asPaid(() => mount('madeForYou', person));
+  await settle();
+  assert.ok(strings(kept).includes(en['madeForYou.shelf']), strings(kept));
+  assert.match(strings(kept), /12 min/);
+  assert.equal(host(kept, 'TextInput').length, 0, 'no form beside a kept session');
+  nothingSold(strings(kept), 'the kept shelf');
+  await act(async () => kept.unmount());
+});
+
+test('Made for you off: Settings links to the sessions she has and still deletes them', async t => {
+  sessionToken = true;
+  const ready = [{ id: 'kept-night', day: '2026-12-20', seconds: 720, sha256: 'a'.repeat(64) }];
+  let answer = () => Response.json({ open: false, next: null, pending: null, ready });
+  const sent: string[] = [];
+  const fetchMock = mock.method(globalThis, 'fetch', async (input: string, init: RequestInit) => {
+    if (init.method === 'DELETE') { sent.push(new URL(input).pathname); return Response.json({ deleted: 1 }); }
+    return answer();
+  });
+  t.after(() => { sessionToken = false; fetchMock.mock.restore(); });
+  const person = { ...base, journey: 'psalm-nights' };
+  const open = async () => {
+    const tree = await mount('settings', person);
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    return tree;
+  };
+  const linked = (tree: ReactTestRenderer) => host(tree, 'Pressable').some(n => textOf(n) === en['madeForYou.shelf']);
+
+  const has = await open();
+  assert.ok(linked(has), strings(has));
+  await press(has, en['madeForYou.shelf']);
+  assert.deepEqual(calls.pop(), ['push', '/made-for-you']);
+  await press(has, en['madeForYou.settingsDelete']);
+  await press(has, /^Delete$/);
+  assert.deepEqual(sent, ['/api/made-for-you']);
+  assert.ok(!linked(has), 'the link goes with the sessions');
+  await act(async () => has.unmount());
+
+  // None, closed, refused or unreadable: no link, and the delete control is still there.
+  for (const other of [() => Response.json({ open: false, next: null, pending: null, ready: [] }), () => Response.json({ error: 'NOT_AVAILABLE' }, { status: 503 }),
+    () => Response.json({ error: 'PAID_REQUIRED' }, { status: 403 }), () => { throw new Error('offline'); }]) {
+    answer = other;
+    const tree = await open();
+    assert.ok(!linked(tree), strings(tree));
+    assert.ok(strings(tree).includes(en['madeForYou.settingsDelete']), strings(tree));
+    await act(async () => tree.unmount());
+  }
+});
+
 test('Settings deletes every made-for-you session after asking', async t => {
   sessionToken = true;
   t.after(() => { sessionToken = false; });
@@ -2210,6 +2297,7 @@ test('Settings deletes every made-for-you session after asking', async t => {
 // Made for you on a Korean or Chinese phone: every state in the phone's own language with no raw key (the copy was
 // en/es only, so these phones showed "[missing ...]"), and it says plainly the session itself is in English.
 test('web preview: Made for you in Korean and Chinese shows every state in that language, says the session is in English, and never a missing key', async t => {
+  offerMadeForYou(t);
   const previous = process.env.EXPO_PUBLIC_PBS_PREVIEW;
   process.env.EXPO_PUBLIC_PBS_PREVIEW = '1';
   const location = Object.getOwnPropertyDescriptor(globalThis, 'location');
@@ -2248,6 +2336,7 @@ test('web preview: Made for you in Korean and Chinese shows every state in that 
 });
 
 test('web preview: Made for you is locked until the preview\'s ?paid=1, then renders every paid state, including stopped, full and used, and plays a public fixture', async t => {
+  offerMadeForYou(t);
   const previous = process.env.EXPO_PUBLIC_PBS_PREVIEW;
   process.env.EXPO_PUBLIC_PBS_PREVIEW = '1';
   const location = Object.getOwnPropertyDescriptor(globalThis, 'location');
@@ -2451,7 +2540,8 @@ test('restore checks the store and grants access only when paid is active', asyn
   } finally { await closePaid(tree); }
 });
 
-test('a teen on the paywall sees each plan and price and reaches the store\'s purchase sheet; Write your own night is never promised to her', async () => {
+test('a teen on the paywall sees each plan and price and reaches the store\'s purchase sheet; Write your own night is never promised to her', async t => {
+  offerMadeForYou(t);
   for (const door of ['faith', 'mindset'] as const) {
     const person: Settings = { ...readyForPaid, age: 'teen', voice: 'plain', ...(door === 'mindset' ? { door, journey: 'imagination-nights' } : {}) };
     const tree = await mountPaid(person);
@@ -2471,7 +2561,8 @@ test('a teen on the paywall sees each plan and price and reaches the store\'s pu
 });
 
 
-test('an adult on the paywall reads the owner\'s sentence about training in every state the screen opens in', async () => {
+test('an adult on the paywall reads the owner\'s sentence about training in every state the screen opens in', async t => {
+  offerMadeForYou(t);
   const store = (globalThis as any).__pbsPurchases;
   const real = store.getOfferings;
   // Prices loaded, still loading, and never loaded.
@@ -2502,7 +2593,8 @@ test('an adult on the paywall reads the owner\'s sentence about training in ever
   } finally { store.getOfferings = real; }
 });
 
-test('Made for you: the line under a teen\'s note says AI services do not train on it; an adult\'s is unchanged', async () => {
+test('Made for you: the line under a teen\'s note says AI services do not train on it; an adult\'s is unchanged', async t => {
+  offerMadeForYou(t);
   const { MadeForYouScreen } = require('../src/madeForYou/Screen') as typeof import('../src/madeForYou/Screen');
   type Api = NonNullable<React.ComponentProps<typeof MadeForYouScreen>['api']>;
   const api = { async list() { return { ready: [], pending: null, ended: null, requestedToday: false, next: Date.now() + 3_600_000 }; } } as unknown as Api;
@@ -4677,6 +4769,7 @@ test('Today and the empty chat: an adult or a teen on the free lane sees one cal
       for (const key of ['paid.offer.head.faith', 'paid.offer.body.faith']) assert.ok(words.includes(en[key]), key);
       assert.ok(words.includes(en['paid.offer.price'].replace('%{monthly}', '$6.29').replace('%{yearly}', '$38.49')));
       assert.deepEqual(faithContentIssues(words), []);
+      assert.ok(!words.includes(en['paid.offer.body.faithMadeForYou']), words);
       assert.doesNotMatch(words, /trial|week|today only|hurry|ends soon|guarantee/i);
       // Below today's own items (the declaration and the night), never above them.
       const all = texts(faith);
