@@ -181,7 +181,7 @@ ${V("MAR 4:39")}`],
   {
     // Retargeted 21 Nov 2026 at "bible chat" (3,600 a month, KD 27) and "bible chat app" (1,900), same URL.
     // The verse claim stays soft (CHAT_VERSES) until the chat answer gate (PR #52) is on main.
-    ...D, updated: "2026-12-22", updatedText: BC_READ, lang: "en", door: "neutral", group: "Bible apps", path: "/free-bible-chat/", claim: true, ldName: "Free Bible chat app with no trial", h1Note: "Ages 13 to 17: one AI answer a day",
+    ...D, updated: "2026-12-24", updatedText: "24 Dec 2026", lang: "en", door: "neutral", group: "Bible apps", path: "/free-bible-chat/", claim: true, ldName: "Free Bible chat app with no trial", h1Note: "Ages 13 to 17: one AI answer a day",
     title: "Free Bible Chat App: 5 Free Messages a Day, No Trial", plainTitle: true,
     description: "Up to 5 free Bible chat messages every day, with the King James verse shown. No trial, no ads, no weekly plan. Ages 13 to 17: one AI answer a day.",
     h1: "Free Bible chat: up to 5 messages a day, no trial",
@@ -215,7 +215,7 @@ ${V("PRO 30:5-6")}`],
 <tr><td>One chat a day, up to 5 messages, with a count of what is left (ages 13 to 17: one AI answer a day, no count)</td><td>${claimText("en")}</td></tr>
 <tr><td>The whole King James Bible to read, and most chapters read aloud</td><td>Chat that remembers what you are carrying</td></tr>
 <tr><td>Today's Bible story</td><td>Every past story and longer reading plans</td></tr>
-<tr><td>Your first sleep night free, then one a week</td><td>A sleep session every night, plus ones made for you</td></tr>
+<tr><td>Your first sleep night free, then one a week</td><td>A sleep session every night</td></tr>
 <tr><td>A daily declaration, basic 7-day plans, saved verses, journal, streak and share cards</td><td>Declaration topics and offline downloads</td></tr>
 </tbody></table>
 <p>There is no trial at all: the free version does not end, and a paid plan starts only when you choose it, with the price shown before you tap. No ads, free or paid.</p>`],
