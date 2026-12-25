@@ -3,7 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cleanAt, cleanScroll, cutAtEdges, halfShown, inkOf } from '../store-shots/frame.mjs';
+import { cleanAt, cleanScroll, cutAtEdges, halfShown, inkOf, spanOf } from '../store-shots/frame.mjs';
+import { cardSpan } from '../store-shots/day.mjs';
 
 const H = 800;
 test('a Bible line sliced by the top of the frame is cut', () => {
@@ -92,4 +93,20 @@ test('the frame moves until the message box is whole or gone', () => {
   assert.equal(cleanAt([], 30, 760, false, false, { whole }), true);
   assert.equal(cleanScroll([], 0, 30, 760, false, false, { whole }), 30);
   assert.match(readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8'), /whole: geo\.whole[\s\S]*the message box is cut in half/);
+});
+
+test('a story is framed with its line to say back on screen, the line the shot asked for kept', () => {
+  // The Play screen of run 51823241258, in scroll content coordinates: the AI note, then the card below the fold.
+  const note = [413, 437], card = cardSpan({ label: { top: 727, bottom: 743 }, say: { top: 811, bottom: 835 } }, 0, 0);
+  assert.deepEqual(card, [727, 835]);
+  assert.deepEqual(spanOf(note, card), [413, 835]);
+  assert.deepEqual(spanOf(null, card), card);
+  assert.equal(spanOf(null, null), null);
+  assert.equal(cardSpan({ label: { top: 1, bottom: 2 }, say: null }, 0, 0), null);
+  assert.equal(cardSpan({ label: null, say: { top: 1, bottom: 2 } }, 0, 0), null);
+  assert.deepEqual(cardSpan({ label: { top: 60, bottom: 76 }, say: { top: 100, bottom: 120 } }, 50, 300), [310, 370]);
+  const framed = cleanScroll([], 0, 900, 800, true, true, { keep: spanOf(note, card) });
+  assert.equal(cleanAt([], framed, 800, true, true, { keep: card }), true);
+  assert.equal(cleanAt([], 0, 800, true, true, { keep: card }), false);
+  assert.match(readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8'), /const card = geo && cardWords \? cardSpan\([\s\S]*keep: spanOf\(geo\.keep, card\)/);
 });

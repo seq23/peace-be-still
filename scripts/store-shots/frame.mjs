@@ -58,6 +58,12 @@ export function cleanAt(lines, s, view, topEdge, bottomEdge, { tol = TOL, safeTo
   return true;
 }
 
+/** One [top, bottom] around every range given (the shot's own line, and what its small line promises); null for none. */
+export function spanOf(...ranges) {
+  const real = ranges.filter(Boolean);
+  return real.length ? [Math.min(...real.map((r) => r[0])), Math.max(...real.map((r) => r[1]))] : null;
+}
+
 /** A box that must show whole or not at all (the chat's message box): true when only part of it is between top and
  *  bottom, the edges of the list it scrolls in. A half box above the tab bar reads as cut, unlike a list that scrolls on. */
 export function halfShown([a, b], top, bottom, tol = 0.5) {

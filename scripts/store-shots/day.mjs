@@ -22,6 +22,12 @@ export const cardOnPage = ([title, youSay]) => {
   return { label: box(label), say: box(say), top, bottom };
 };
 
+// The card's title to its line to say back, in the scrolling list's own coordinates, for framing; null when either is
+// missing (cardProblem then fails the run).
+export function cardSpan(seen, listTop, scroll) {
+  return seen.label && seen.say ? [seen.label.top - listTop + scroll, seen.say.bottom - listTop + scroll] : null;
+}
+
 // A line that promises call and response over a screen that shows none fails the run. null = both are on screen.
 export function cardProblem(seen) {
   if (!seen.label || !seen.say) return 'no call-and-response card on the story';

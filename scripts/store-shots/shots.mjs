@@ -29,10 +29,10 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
-import { cleanScroll, cutAtEdges, halfShown, BUTTON_MAX, SAFE } from './frame.mjs';
+import { cleanScroll, cutAtEdges, halfShown, spanOf, BUTTON_MAX, SAFE } from './frame.mjs';
 import { uncounted, asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
 import { badOnScreen } from './badScreen.mjs';
-import { SHOT_DAY, SHOT_NOW, CARD_DAY, noonOn, liveArt, paintingOnPage, artProblem, cardOnPage, cardProblem } from './day.mjs';
+import { SHOT_DAY, SHOT_NOW, CARD_DAY, noonOn, liveArt, paintingOnPage, artProblem, cardOnPage, cardProblem, cardSpan } from './day.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -661,14 +661,18 @@ for (const shot of RUN) {
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x, true); }
     const box = sc.querySelector('[data-testid="composer"]')?.getBoundingClientRect();
     const whole = box ? [box.top - r.top + sc.scrollTop, box.bottom - r.top + sc.scrollTop] : null;
-    return { view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines, keep, whole };
+    return { top: r.top, view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines, keep, whole };
   }, [BUTTON_MAX, shot.must]);
+  // A story whose small line promises call and response is framed with the card's title and its line to say back on
+  // screen: a shorter screen (Play) otherwise ends above that line (run 51823241258).
+  const cardWords = shot.sayCard ? [t['story.sayWithMe'], t['story.yourLine'].split('%{line}')[0]] : null;
+  const card = geo && cardWords ? cardSpan(await page.evaluate(cardOnPage, cardWords), geo.top, geo.scroll) : null;
   const edges = VH < 800 ? { safeBottom: 0 } : {};
   // A box counts only with an edge you can see (a border or a fill); a whole verse row you can tap has neither, and its
   // text lines count. The nearest clean position within FRAME_MOVE px; past that the shot fails, never reframed blind.
   let framedAt = null;
   if (geo) {
-    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, keep: geo.keep, whole: geo.whole });
+    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, keep: spanOf(geo.keep, card), whole: geo.whole });
     if (framedAt !== null && Math.abs(framedAt - geo.scroll) > FRAME_MOVE) { errors.push(`clean edges only ${Math.round(framedAt - geo.scroll)} px from the asked position`); framedAt = null; }
     if (framedAt !== null && framedAt !== Math.round(geo.scroll)) { await page.evaluate((y) => { document.querySelector('[data-pbs-frame]').scrollTop = y; }, framedAt); await page.waitForTimeout(600); }
   }
@@ -686,7 +690,7 @@ for (const shot of RUN) {
   const cut = cutAtEdges(lineBoxes, VH, edges);
   // What the small line promises is looked for on the screen as framed, the one the picture shows.
   if (shot.route === '/today/story') { const problem = artProblem(await page.evaluate(paintingOnPage)); if (problem) errors.push(problem); }
-  if (shot.sayCard) { const problem = cardProblem(await page.evaluate(cardOnPage, [t['story.sayWithMe'], t['story.yourLine'].split('%{line}')[0]])); if (problem) errors.push(problem); }
+  if (cardWords) { const problem = cardProblem(await page.evaluate(cardOnPage, cardWords)); if (problem) errors.push(problem); }
   const composer = await page.evaluate(() => { const el = document.querySelector('[data-testid="composer"]'); if (!el) return null; let top = 0, bottom = innerHeight;
     for (let p = el.parentElement; p; p = p.parentElement) { if (!/auto|scroll/.test(getComputedStyle(p).overflowY)) continue; const r = p.getBoundingClientRect(); top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
     const r = el.getBoundingClientRect(); return { box: [r.top, r.bottom], top, bottom }; });
