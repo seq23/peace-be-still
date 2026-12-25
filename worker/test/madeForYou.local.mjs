@@ -117,7 +117,7 @@ test('requests are paid-only, crisis-checked first, one a day, and promised a re
   assert.equal(await count(), 0, 'nothing is stored before the crisis and shape checks pass');
 
   const before = await (await call(id.owner)).json();
-  assert.deepEqual(before, { pending: null, ended: null, requestedToday: false, next: tonight, ready: [] });
+  assert.deepEqual(before, { open: true, pending: null, ended: null, requestedToday: false, next: tonight, ready: [] });
   const sent = await call(id.owner, { body: note });
   assert.equal(sent.status, 202);
   const receipt = await sent.json();
