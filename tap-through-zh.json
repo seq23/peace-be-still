@@ -22,6 +22,11 @@
     "/today/[page]": "/today/stories",
     "/way/[way]": "/way/369"
   },
+  "mocks": [
+    {"url": "https://peace-be-still-chat-staging.seq-taylor.workers.dev/api/story-shorts/manifest.json", "method": "GET", "why": "test value: the staging chat the preview talks to has no Story Shorts, so the player sends the walk back to Today; one Short, named as the live list names it", "json": {"version": 1, "items": [{"id": "hh-core-001-peace-be-still", "storyId": "core-001-peace-be-still", "posterId": "hh-core-001-peace-be-still", "title": "Peace, Be Still", "passageRef": "Mark 4:35–41", "translation": "KJV", "durationS": 55.4, "lang": "en"}]}},
+    {"url": "https://peace-be-still-chat-staging.seq-taylor.workers.dev/api/story-shorts/hh-core-001-peace-be-still.mp4", "method": "GET", "why": "test value: staging has no film for that Short; an empty answer, so the player opens with no film"},
+    {"url": "https://peace-be-still-chat-staging.seq-taylor.workers.dev/api/story-art/hh-core-001-peace-be-still.webp", "method": "GET", "why": "test value: staging has no picture for that Short; an empty answer"}
+  ],
   "journeys": [
     {
       "name": "first-open-zh-hans",
@@ -110,7 +115,7 @@
       },
       "steps": [
         {
-          "see": "付费方案",
+          "see": "每一晚的平安",
           "id": "plans"
         },
         {
@@ -311,7 +316,7 @@
       },
       "steps": [
         {
-          "see": "付費方案",
+          "see": "每一晚的平安",
           "id": "plans"
         },
         {
