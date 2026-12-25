@@ -51,7 +51,7 @@ jobs:
           grep -a -E '(✔|✖|ℹ (tests|pass|fail) )' run.log | cut -c1-200 | head -30
           grep -a -m3 -E 'AssertionError|Error:' run.log | cut -c1-300 || true
           echo "EXIT $code"
-          if [ -z "$RED" ]; then [ "$code" = 0 ] && grep -a -qE 'ℹ pass 3$' run.log; else [ "$code" != 0 ] && grep -a -F "$RED" run.log | grep -a -q '✖'; fi
+          if [ -z "$RED" ]; then [ "$code" = 0 ] && [ "$(grep -a -cE '✔ (the clock and battery|pillow: the clock and battery)' run.log)" = 3 ]; else [ "$code" != 0 ] && grep -a -F "$RED" run.log | grep -a -q '✖'; fi
       - name: Widget preview test
         if: matrix.tests == 'widget'
         env: { RED: '${{ matrix.red }}' }
