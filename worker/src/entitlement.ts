@@ -19,7 +19,8 @@ import { centralDay } from './day';
 import { fileLoop } from './openloops';
 import { noSuchCustomer, rcFetch } from './revenuecat';
 
-export type Paid = { paid: boolean; paidUntil: number | null };
+/** unread: the check failed, so "not paid" here means "could not check". */
+export type Paid = { paid: boolean; paidUntil: number | null; unread?: true };
 const HOUR = 3600_000;
 const DAY = 24 * HOUR;
 const CACHE_PAID = HOUR;
@@ -27,6 +28,8 @@ const CACHE_NO_PLAN = 5 * 60_000;
 /** How long past its end a verified plan is kept while RevenueCat cannot be read (a renewal in an outage). */
 const UNREAD_GRACE = 72 * HOUR;
 const READ_ALARM_AFTER = 5;
+/** Failed reads in one Central day that raise the same alarm, however many good reads fell between them. */
+const READ_ALARM_DAY = 20;
 // RevenueCat `store` values that are real money or a grant from the dashboard. Anything else
 // (test_store, a store added later, a missing field) is not paid until it is named here on purpose.
 const PAID_STORES = new Set(['app_store', 'mac_app_store', 'play_store', 'promotional']);
@@ -84,7 +87,7 @@ const fresh = (c: Cached, now: number): boolean => c.paid === 1
   ? now - c.checked_at < CACHE_PAID && (c.paid_until === null || c.paid_until > now)
   : now - c.checked_at < CACHE_NO_PLAN;
 
-/** Keeps the status code (only the code) and files one Open Loops row a day after several failures in a row. */
+/** Keeps the status code (only the code) and files one Open Loops row a day: after several failures in a row, or many in one day. */
 async function noteReadFailure(env: Env, now: number, status: string, fetcher: typeof fetch): Promise<void> {
   logCode('REVENUECAT_UNAVAILABLE', { status });
   try {
@@ -92,18 +95,21 @@ async function noteReadFailure(env: Env, now: number, status: string, fetcher: t
     const results = await env.DB.batch<{ n: number }>([
       env.DB.prepare('INSERT INTO chat_counts (day, metric, n) VALUES (?, ?, 1) ON CONFLICT(day, metric) DO UPDATE SET n = n + 1 RETURNING n').bind(day, 'paid_read_streak'),
       bumpStatement(env.DB, day, `paid_read_failed_${status}`),
+      env.DB.prepare('INSERT INTO chat_counts (day, metric, n) VALUES (?, ?, 1) ON CONFLICT(day, metric) DO UPDATE SET n = n + 1 RETURNING n').bind(day, 'paid_reads_failed'),
     ]);
-    if ((results[0]?.results[0]?.n ?? 0) < READ_ALARM_AFTER || !(await reserve(env.DB, day, 'paid_read_alarm', 1))) return;
+    const streak = results[0]?.results[0]?.n ?? 0;
+    const today = results[2]?.results[0]?.n ?? 0;
+    if ((streak < READ_ALARM_AFTER && today < READ_ALARM_DAY) || !(await reserve(env.DB, day, 'paid_read_alarm', 1))) return;
     const sent = await fileLoop(env, fetcher, {
       stop: 'REVENUECAT_UNAVAILABLE',
       title: 'Peace Be Still: the chat server cannot read who has paid',
-      next_step: `RevenueCat read failed ${READ_ALARM_AFTER} times in a row (code ${status}). Until it reads, a plan already verified is kept and everyone else is free. Check the key with scripts/revenuecat-probe.mjs.`,
+      next_step: `RevenueCat reads are failing: ${streak} in a row, ${today} today (code ${status}). While a read fails, a plan already verified is kept; anyone else gets free chat only on her own free-chat yes, otherwise the could-not-check-your-plan words, and is not asked to buy. Check the key with scripts/revenuecat-probe.mjs.`,
     }, 3000);
     if (!sent) await env.DB.prepare('UPDATE chat_counts SET n = 0 WHERE day = ? AND metric = ?').bind(day, 'paid_read_alarm').run();
   } catch { logCode('PAID_READ_ALARM_FAILED'); }
 }
 
-export async function paidStatus(env: Env, installId: string, now: number, fetcher: typeof fetch = fetch): Promise<Paid & { source: 'cache' | 'revenuecat' | 'stop' | 'unknown'; unread?: true }> {
+export async function paidStatus(env: Env, installId: string, now: number, fetcher: typeof fetch = fetch): Promise<Paid & { source: 'cache' | 'revenuecat' | 'stop' | 'unknown' }> {
   const cached = await env.DB.prepare('SELECT paid, paid_until, checked_at FROM chat_entitlement WHERE install_id = ?').bind(installId).first<Cached>();
   if (cached && fresh(cached, now)) return { ...fromCache(cached, now), source: 'cache' };
   let read: Read;
@@ -118,7 +124,8 @@ export async function paidStatus(env: Env, installId: string, now: number, fetch
     // rows do not fill the hourly recheck's batch and stop it reaching anyone else. paid and
     // paid_until are never written and the memory clock is never touched.
     if (status === 'body') {
-      await env.DB.prepare('INSERT INTO chat_entitlement (install_id, paid, paid_until, checked_at) VALUES (?, 0, NULL, ?) ON CONFLICT(install_id) DO UPDATE SET checked_at = excluded.checked_at').bind(installId, now).run();
+      // A row with no plan is left already stale for chat, so her next message reads again.
+      await env.DB.prepare('INSERT INTO chat_entitlement (install_id, paid, paid_until, checked_at) VALUES (?, 0, NULL, ?) ON CONFLICT(install_id) DO UPDATE SET checked_at = CASE WHEN paid = 1 THEN ? ELSE excluded.checked_at END').bind(installId, now - CACHE_NO_PLAN, now).run();
       return { ...stood, source: 'unknown', unread: true };
     }
     return { ...stood, source: cached ? 'cache' : 'stop', unread: true };
