@@ -38,7 +38,7 @@ import { checkAnswer } from './quality/answer';
 import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, type Shape } from './quality/variety';
 import { examplesFor, sampleSet } from './voice/samples';
 import { chatJudgeListSchema, chatJudgeSchema, chatJudgeVerdict, judgeMessages, type JudgeInput, type JudgeVerdict } from './quality/judge';
-import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, restingInviteText, upgradeInviteAdult, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage, teenConsentText } from './replies';
+import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, planUnreadText, restingInviteText, upgradeInviteAdult, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage, teenConsentText } from './replies';
 import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
 import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
@@ -513,6 +513,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const last = turns[turns.length - 1].text;
   const region = regionOf(req.region ?? (request as unknown as { cf?: { country?: string } }).cf?.country);
   const paid = await deps.paid(env, who.installId, now);
+  // Her plan could not be read and nothing saved says she has one: never told she is free, never sold to, and a free
+  // service sees her words only when her phone sent her own free-chat yes.
+  const unread = !paid.paid && !!paid.unread;
   // The private-first-chat cohort's conversion (firstprivate.ts): marked once, when the install first chats paid.
   if (paid.paid) ctx.waitUntil(env.DB.prepare('UPDATE chat_first_private SET paid_at = ? WHERE install_id = ? AND paid_at IS NULL').bind(now, who.installId).run().then(() => undefined, () => undefined));
   // This conversation's crisis state (no words kept): the stronger model stays on while signals
@@ -629,6 +632,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // A teen's daily wall keeps chat open ('busy'), so `upgrade` with none left is what draws her the price card.
   const teenOffer = () => soundsUnsafe() ? { remaining: null } : { upgrade: true, remaining: 0 };
   const fixedReply = (kind: ChatResponse['kind'], text: string) => reply({ kind, ai: false, ...stopped(text), scripture: [], remaining: null, limit: null, reminder: false });
+  // Unread plan, and free chat cannot answer her: the plan could not be checked. 'busy' keeps chat open for another try.
+  const planUnread = () => reply({ kind: 'busy', ai: false, fixed: true, ...stopped(planUnreadText[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
+  // A paying phone sends no free-chat yes, so an unread plan never asks for one: nothing goes to a free service.
+  const consentAsk = () => unread ? planUnread() : fixedReply('consent', consentWords);
   // Controls, after the crisis check so a crisis card is never withheld. The operator's kill switch
   // and the abuse throttle's 24-hour pause (controls.ts) come first.
   if (!env.IP_HASH_SECRET) return cleared(() => fail('IP_HASH_SECRET_MISSING', 503));
@@ -649,11 +656,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (appMicro >= capUsd * 1e6) {
       await capAlert(env.DB, now, 100, appMicro, capUsd);
       await endFirst(env.DB, who.installId, 'cap', now); tally(metrics, 'first_private_cap');
-      return fixedReply('consent', consentWords);
+      return consentAsk();
     }
     tally(metrics, 'first_private'); lane = 'paid';
   }
-  if (lane === 'free' && req.freeConsent !== true) { tally(metrics, 'consent_needed'); return fixedReply('consent', consentWords); }
+  if (lane === 'free' && req.freeConsent !== true) { tally(metrics, 'consent_needed'); return consentAsk(); }
   // Paid (her ruling 21 Nov 2026): PAID_CHAT_MESSAGES (50) private messages a day, then free chat for the rest of the day,
   // only after she sees and accepts that it is not private (asked again each day). Her own monthly
   // backstop (CHAT_USER_MONTHLY_USD_*) and the app's monthly cap lead to the same choice. A paid user
@@ -694,8 +701,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     const code = /CHAT_(?:GLOBAL|IP|DEVICE|CONVERSATION)_LIMIT/.exec(String(error))?.[0];
     if (!code) throw error;
     tally(metrics, code.toLowerCase());
+    if (code === 'CHAT_GLOBAL_LIMIT') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL', { reason: 'global_ceiling' }); }
+    if (unread) return planUnread();
     if (code === 'CHAT_GLOBAL_LIMIT') {
-      tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL', { reason: 'global_ceiling' });
       // A teen keeps chat open (a closed chat could not take a crisis message) and gets the same invite.
       if (teenOnly) return reply({ kind: 'busy', ai: false, fixed: true, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
       // Resting, the help lines, then the invite (her rulings 23 and 30 Nov 2026).
@@ -724,8 +732,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     .first<{ messages: number; first_msg_at: number; last_reminder_at: number | null }>();
   // Paid: private messages left today (none counted on the free lane she chose after them).
   // A free teen sees no message count: her model answer is one a day (TEEN_AI_ANSWERS_DAILY), so "4 of 5 left" would mislead.
-  let remaining = paid.paid ? (overflow ? null : Math.max(0, PAID_CHAT_MESSAGES - (row?.messages ?? 0))) : crisisOpen || teenOnly ? null : Math.max(0, deviceLimit - (row?.messages ?? 0));
-  const shownLimit = paid.paid ? (overflow ? null : PAID_CHAT_MESSAGES) : crisisOpen || teenOnly ? null : deviceLimit;
+  // An unread plan shows none either: at none left the app draws the price card.
+  let remaining = paid.paid ? (overflow ? null : Math.max(0, PAID_CHAT_MESSAGES - (row?.messages ?? 0))) : crisisOpen || teenOnly || unread ? null : Math.max(0, deviceLimit - (row?.messages ?? 0));
+  const shownLimit = paid.paid ? (overflow ? null : PAID_CHAT_MESSAGES) : crisisOpen || teenOnly || unread ? null : deviceLimit;
   // SB 243: a teen is reminded at least every 3 hours of chat that this is AI and to take a break.
   let reminder = false;
   if (v.teen && row && now - (row.last_reminder_at ?? row.first_msg_at) >= THREE_HOURS) {
@@ -734,6 +743,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   }
   // short: the free lane had nothing for a paid user after her private messages, so the private model answered briefly.
   let short = false;
+  let givenBack = false; // once per message: a second lane may find nothing too
   const shortBusy = () => reply({ kind: 'busy', ai: false, ...stopped(shortBusyText[v.lang]), scripture: [], remaining: null, reminder, limit: null });
   const emitNow = (body: Omit<ChatResponse, 'remaining' | 'reminder' | 'limit'>) => {
     const onFirst = firstPrivate && route.lane !== 'free';
@@ -914,24 +924,27 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (!ready && !written && attempt > 0 && deps.now() - now >= DRAFT_BY_MS) { cut = true; tally(metrics, 'budget_no_draft'); break; }
     // The early draft does not use up one of the steered tries (the clock still bounds them).
     if (ready) { tally(metrics, 'early_draft_used'); tries++; }
-    const drafting: Promise<LadderResult> | null = ready || teenSlot === 'used' || teenSlot === 'unread' ? null : written ?? timed('draft', draft(counts));
-    // The first draft is waited for in full (its own call timeout bounds it); a retry only while there is time.
-    const got = ready ?? (!drafting ? { empty: teenSlot === 'used' ? 'out' as const : 'busy' as const } : await (attempt === 0 ? orCard<LadderResult>(drafting) : soon(drafting)).catch((e: unknown) => {
+    // Every draft is inside the 50 seconds but the crisis lane's first, which is waited for in full (its own call
+    // timeout bounds it). With no time left (a second lane after a late first one), no draft is started.
+    const whole = attempt === 0 && lane === 'crisis';
+    const noTime = attempt === 0 && !whole && left() <= 0;
+    const drafting: Promise<LadderResult> | null = ready || noTime || teenSlot === 'used' || teenSlot === 'unread' ? null : written ?? timed('draft', draft(counts));
+    const got = ready ?? (!drafting ? { empty: teenSlot === 'used' ? 'out' as const : 'busy' as const } : await (whole ? orCard<LadderResult>(drafting) : soon(drafting)).catch((e: unknown) => {
       // The card jumped the draft: it still finishes and is paid for, so count it then.
       ctx.waitUntil(drafting.then(() => write(counts)).catch(() => logCode('LATE_DRAFT_COUNT_FAILED')));
       throw e;
     }));
     if (got === 'late') {
       cut = true; tally(metrics, 'budget_draft_late');
-      // It still finishes and is paid for: count it then.
+      // It still finishes and is paid for: counted then, once, so none of its counts join this reply's.
       ctx.waitUntil(drafting!.then(() => write(counts)).catch(() => logCode('LATE_DRAFT_COUNT_FAILED')));
-      break;
-    }
-    const out: LadderResult = got;
-    for (const [metric, n] of counts) tally(metrics, metric, n);
+      if (attempt > 0) break;
+    } else for (const [metric, n] of counts) tally(metrics, metric, n);
+    // A late first draft is "busy": her message comes back below, as for a model that gave nothing.
+    const out: LadderResult = got === 'late' ? { empty: 'busy' } : got;
     if ('empty' in out) {
       if (attempt === 0) {
-        await refundMessage(env.DB, day, (await giveUp.unanswered()) ? null : me.installId, hash, 1, !isTest);
+        if (!givenBack) { givenBack = true; await refundMessage(env.DB, day, (await giveUp.unanswered()) ? null : me.installId, hash, 1, !isTest); }
         if (teenSlot === 'claimed') await giveUp.releaseTeen();
         // A message on the crisis lane is never told chat is resting or busy: if the crisis model
         // gives nothing, she gets the fixed check-in and her region's lines (review of c7910f6, F2).
@@ -953,6 +966,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
         // A paid user on free chat after her private messages never meets "resting": the private model answers, briefly.
         // Those short answers are capped per person per day (her ruling: a money ceiling); then "busy".
         if (lane === 'free' && overflow && overflow !== 'down') {
+          // The free draft took all the time: busy, and none of today's short answers is used.
+          if (left() <= 0) return shortBusy();
           const used = (await env.DB.prepare('INSERT INTO chat_short_day (day, device, n) VALUES (?, ?, 1) ON CONFLICT(day, device) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n').bind(day, me.installId, PAID_SHORT_ANSWERS_DAILY).first<{ n: number }>())?.n;
           if (used === undefined) { tally(metrics, 'overflow_short_cap'); return shortBusy(); }
           tally(metrics, 'overflow_short'); short = true; return answerOn('paid', final);
@@ -965,7 +980,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           if (short) return shortBusy();
           // The private first chat's route failed: it ends here, and nothing goes to a free model until
           // she says yes on the free-chat screen (the app shows it on kind 'consent').
-          if (firstPrivate) { firstPrivate = false; await endFirst(env.DB, me.installId, 'down', now); tally(metrics, 'first_private_down'); return reply({ kind: 'consent', ai: false, ...stopped(consentWords), scripture: [], remaining: null, limit: null, reminder: false }); }
+          if (firstPrivate) { firstPrivate = false; await endFirst(env.DB, me.installId, 'down', now); tally(metrics, 'first_private_down'); if (unread) return planUnread(); return reply({ kind: 'consent', ai: false, ...stopped(consentWords), scripture: [], remaining: null, limit: null, reminder: false }); }
           // The private model is down (a refused key, an outage): the same choice as after her private messages, never an
           // error or a blank. Her yes sends this same message on free chat; with no yes, nothing is sent.
           if (paid.paid && !overflow) {
@@ -975,7 +990,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           return reply({ kind: 'busy', ai: false, ...stopped(paidDownText[v.lang]), scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
         }
         // A teen past her one answer today: fixed words, and chat stays open (a closed chat could not take a crisis message).
+        if (teenSlot === 'used' && unread) return planUnread();
         if (teenSlot === 'used') return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, ...teenOffer(), text: teenDailyText(v.lang, region, mind ? 'mindset' : 'faith'), scripture: [], limit: null, reminder });
+        // Free chat has nothing and her plan is unread: she may have one, so chat is never closed on her here.
+        if (unread) { tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: teenOnly }); return planUnread(); }
         // A teen (Workers AI out or busy) gets the same resting invite as an adult, and chat stays open.
         if (teenOnly) {
           tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: true });
