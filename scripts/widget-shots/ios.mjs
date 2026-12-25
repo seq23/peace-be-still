@@ -217,7 +217,8 @@ console.log('OUTPUT ios: hidden and shown, light and dark, en and es; her words 
 const zoneAt = hour => { const offset = ((hour - new Date().getUTCHours() + 36) % 24) - 12; return offset >= 0 ? `Etc/GMT-${offset}` : `Etc/GMT+${-offset}`; };
 async function openAt(hour, path) {
   quietly(() => sim('terminate', udid, PKG));
-  sim('status_bar', udid, 'override', '--time', `${hour}:00`);
+  // Xcode 26 refuses a bare "12:00" ("Invalid, non-ISO date/time string"): the clock takes a full date.
+  sim('status_bar', udid, 'override', '--time', `2026-01-09T${String(hour).padStart(2, '0')}:00:00.000+00:00`);
   execFileSync('xcrun', ['simctl', 'launch', udid, PKG], { env: { ...process.env, SIMCTL_CHILD_TZ: zoneAt(hour) } });
   await sleep(8000);
   sim('openurl', udid, `peacebestill://${path}`);
