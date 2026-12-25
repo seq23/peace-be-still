@@ -102,7 +102,7 @@ export function Title({ children, maxScale = TITLE_SCALE }: { children: React.Re
 export function Body({ children, muted = true, size = 16, style, capped = false, maxScale }: { children: React.ReactNode; muted?: boolean; size?: number; style?: StyleProp<TextStyle>; capped?: boolean; maxScale?: number }) {
   const c = usePalette();
   const words = hangulWords(children);
-  return <Text maxFontSizeMultiplier={maxScale ?? (capped ? NAME_SCALE : undefined)}lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.body, fontSize: size, lineHeight: Math.round(size * 1.45), color: muted ? c.muted : c.ink }, words.style, style]}>{children}</Text>;
+  return <Text maxFontSizeMultiplier={maxScale ?? (capped ? NAME_SCALE : undefined)} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.body, fontSize: size, lineHeight: Math.round(size * 1.45), color: muted ? c.muted : c.ink }, words.style, style]}>{children}</Text>;
 }
 
 export function Card({ children, onPress, label, selected, expanded, role, style }: { children: React.ReactNode; onPress?: () => void; label?: string; selected?: boolean; expanded?: boolean; role?: 'button' | 'radio' | 'link'; style?: StyleProp<ViewStyle> }) {
