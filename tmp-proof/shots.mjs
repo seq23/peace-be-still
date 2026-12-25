@@ -42,9 +42,9 @@ async function open(language, scheme, width) {
 }
 /** Twice the text, the nearest the web preview comes to the phone's large text sizes. */
 const larger = page => page.evaluate(() => {
-  const all = [...document.querySelectorAll('[dir], input, textarea')];
+  const all = [...document.querySelectorAll('[dir], input, textarea')].filter(el => !el.dataset.big);
   const sizes = all.map(el => { const s = getComputedStyle(el); return [parseFloat(s.fontSize), parseFloat(s.lineHeight)]; });
-  all.forEach((el, i) => { el.style.fontSize = `${sizes[i][0] * 2}px`; if (sizes[i][1]) el.style.lineHeight = `${sizes[i][1] * 2}px`; });
+  all.forEach((el, i) => { el.dataset.big = '1'; el.style.fontSize = `${sizes[i][0] * 2}px`; if (sizes[i][1]) el.style.lineHeight = `${sizes[i][1] * 2}px`; });
 });
 // The screen scrolls inside itself, so the window is made as tall as what it holds before each picture.
 async function picture(page, name, width) {
