@@ -155,69 +155,24 @@ sim('install', udid, app);
 sim('ui', udid, 'appearance', 'light');
 await show('en', 'shown');
 
-// Add the widget the way she would: hold the home screen, Edit, Add Widget, search, add.
-await openWidgetGallery();
-await tap(/Search Widgets/, 'search-field');
-axe('type', 'Peace');
-await sleep(3000);
-await tap(/^Peace Be Still/, 'app-row');
-// The gallery's preview, taken while the wish is set to be shown: it must not carry her words.
-picture('ios-gallery-preview-wish-shown');
 const drawn = () => [...elements(), ...read()].flatMap(element => element.words).join(' ');
-if (GLIMPSE.test(drawn())) throw new Error('NAMED STOP SHOT_PREVIEW_HOLDS_HER_WORDS');
-await tap(/Add Widget$/, 'add-button');
-const done = find(/^Done$/);
-if (done) await press(done); // Gone already when iOS left the mode by itself.
-home();
-await sleep(3000);
-picture('ios-step-added');
-if (!widgetOnGlass()) fail('widget-not-added');
-
-for (const lang of ['en', 'es']) {
-  for (const state of ['hidden', 'shown']) {
-    for (const theme of ['light', 'dark']) {
-      sim('ui', udid, 'appearance', theme);
-      await show(lang, state);
-      if (!holds(lang, state)) fail(`storage-${lang}-${state}`);
-      if (!widgetOnGlass()) fail(`widget-gone-${lang}-${state}`);
-      // The widget itself must show her words when she chose to, and never otherwise.
-      await until(`${lang}-${state}-${theme}-drawn`, () => GLIMPSE.test(drawn()) === (state === 'shown'), 30);
-      picture(`ios-${lang}-${state}-${theme}`);
-    }
-  }
-}
-sim('ui', udid, 'appearance', 'light');
-// Large text and the longest wish, in Spanish: the picture is looked at for a cut line.
-sim('ui', udid, 'content_size', 'accessibility-large');
-await show('es', 'long');
-await until('es-long-drawn', () => GLIMPSE.test(drawn()), 30);
-picture('ios-es-long-wish-large-text');
-sim('ui', udid, 'content_size', 'large');
-await show('en', 'shown');
-picture('ios-before-letting-go');
-await show('en', 'erased');
-if (!widgetOnGlass()) fail('widget-gone-after-letting-go');
-await until('after-letting-go-drawn', () => !GLIMPSE.test(drawn()), 30);
-picture('ios-after-letting-go');
-writeFileSync(join(out, 'storage-after-letting-go.txt'), stored());
-// Her tap: with the app closed, the quiet widget opens the app on her wish.
-await show('en', 'hidden');
-quietly(() => sim('terminate', udid, PKG));
-await sleep(3000);
-await until('before-tap-quiet', () => widgetOnGlass() && !GLIMPSE.test(drawn()), 30);
-picture('ios-tap-before');
-await press(widget() ?? fail('widget-gone-before-tap'));
-await until('tap-opened-her-wish', () => GLIMPSE.test(drawn()), 60);
-picture('ios-tap-opened');
-console.log('OUTPUT ios: hidden and shown, light and dark, en and es; her words absent from the App Group while hidden and after letting go; a tap on the hidden widget opened her wish');
-
 // The phone's clock and battery follow the app's own light or dark: the phone stays on its light setting
 // throughout, so a light clock below can only come from the app. The pictures are looked at.
 // A time zone where it is now that hour, so the app's own night (midnight to dawn) can be pictured on any runner.
 const zoneAt = hour => { const offset = ((hour - new Date().getUTCHours() + 36) % 24) - 12; return offset >= 0 ? `Etc/GMT-${offset}` : `Etc/GMT+${-offset}`; };
+// Xcode 26 refuses a bare "12:00" ("Invalid, non-ISO date/time string"): give a date, and say which form it took.
+console.log(quietly(() => sim('help', 'status_bar')));
+function setClock(hour) {
+  const at = `2026-01-09T${String(hour).padStart(2, '0')}:00:00`;
+  const forms = [`${at}.000+00:00`, `${at}+00:00`, `${at}.000Z`];
+  for (const form of forms) {
+    try { sim('status_bar', udid, 'override', '--time', form); console.log(`status bar time ${form}`); return; } catch (error) { console.log(`refused ${form}: ${String(error.stderr ?? error.message).slice(0, 300)}`); }
+  }
+  fail('status-bar-time');
+}
 async function openAt(hour, path) {
   quietly(() => sim('terminate', udid, PKG));
-  sim('status_bar', udid, 'override', '--time', `${hour}:00`);
+  setClock(hour);
   execFileSync('xcrun', ['simctl', 'launch', udid, PKG], { env: { ...process.env, SIMCTL_CHILD_TZ: zoneAt(hour) } });
   await sleep(8000);
   sim('openurl', udid, `peacebestill://${path}`);

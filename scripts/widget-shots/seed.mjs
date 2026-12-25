@@ -29,7 +29,8 @@ export function ShotSeed() {
       if (!lang) return;
       if (state === 'erased') { await letWishGo(); return; }
       // Story Shorts, the full-screen player, is behind the God's Word door.
-      if (state === 'faith') { save({ door: 'faith' }); return; }
+      // save() replaces the whole settings: a door alone drops age and journey, and the app asks for them again.
+      if (state === 'faith') { save({ door: 'faith', age: 'adult', voice: 'plain', language: lang as 'en' | 'es', journey: 'hush-harbor' }); return; }
       // The longest a wish can be (140 characters), to look for a cut line at large text.
       const long = 'TEST: una casa tranquila para mis hijos, donde cada noche podamos comer juntos sin prisa, reír otra vez y dormir en paz hasta la mañana';
       await wishBook.keepWish(state === 'long' ? long : WORDS[lang as 'en' | 'es']);
