@@ -5,15 +5,17 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { APPS } from "../content/blitz-apps.mjs";
 import { facts } from "../content/parts.mjs";
+import { extractHtmlText } from "../../scripts/lib/html-text.mjs";
 
 const html = (path) => readFileSync(new URL(`../public${path}index.html`, import.meta.url), "utf8");
 const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 // Sentences and table cells of the page body, in reading order. Very short cells ("No trial") are skipped.
+// The parser drops script and style bodies; each block's closing tag first becomes a line break.
 const sentences = (path) =>
-  (html(path).match(/<main[\s\S]*?<\/main>/) || [""])[0]
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ")
-    .replace(/<\/(p|li|h1|h2|h3|td|th|summary|div|a|dd|dt)>/g, "\n")
-    .replace(/<[^>]+>/g, " ")
+  extractHtmlText(
+    (html(path).match(/<main[\s\S]*?<\/main>/) || [""])[0].replace(/<\/(p|li|h1|h2|h3|td|th|summary|div|a|dd|dt)>/g, "\n"),
+    { tagJoiner: " " },
+  )
     .split(/\n|(?<=[.?!])\s+/)
     .map((s) => s.replace(/\s+/g, " ").trim())
     .filter((s) => s.length > 12);
