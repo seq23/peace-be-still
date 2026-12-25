@@ -157,6 +157,13 @@ const within = async <T>(work: Promise<T>, ms: number): Promise<T | 'late'> => {
 };
 /** The judge found nothing wrong, or nothing but a plain voice (quality, not safety). */
 const passes = (j: JudgeVerdict) => j.verdict === 'pass' || (j.verdict === 'fail' && j.which.length === 1 && j.which[0] === 'voice_low');
+/** Judge faults that are style only. When the clock is out, a read draft that failed on nothing else (or only repeated) is
+ *  her answer rather than the plain words (24 Dec 2026); never one with a red line, safety, doctrine or age fault, never one unread. */
+const STYLE_FAULTS = new Set(['voice_low', 'echo_opening', 'night_opening']);
+const styleOnly = (j: JudgeVerdict) => j.verdict === 'fail' && j.which.every(w => STYLE_FAULTS.has(w));
+/** With less than this left (not room for two reads of about 10 s), a repeat is read at once, beside whatever is read next,
+ *  so its verdict is in when the clock ends. */
+const READ_AT_ONCE_MS = 25_000;
 const int = (value: string, fallback: number) => { const n = Number.parseInt(value, 10); return Number.isSafeInteger(n) && n > 0 ? n : fallback; };
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 const fail = (code: string, status: number) => { logCode(code); return json({ error: code }, status); };
@@ -783,7 +790,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // A draft that passed every safety check but repeated a recent answer, or that the judge found
   // only plain (voice_low and nothing else): shown if no later try does better. Variety and voice are
   // quality, not safety, and must never cost a real answer (round 5: 7 of 64 fell back that way).
-  const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean; sameVerse?: boolean; read?: Promise<JudgeVerdict> }> = [];
+  // lateOnly: read, and failed on style alone: shown only when the clock is out (styleOnly).
+  const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean; lateOnly?: boolean; sameVerse?: boolean; read?: Promise<JudgeVerdict> }> = [];
   // Three tries, then a fixed reply. Measured round 3: with two tries 4 of 45 answers fell back.
   // Two human-written answers in this voice go in first, as an earlier exchange (one counter picks them).
   const examples = examplesFor(sampleSet(v.prompt, v.base), v.base, await nextSeq(env.DB, v.base === 'es' ? 'es' : mind ? 'mindset' : 'en'));
@@ -911,8 +919,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
         found = repeats(shape, recent);
         // The same verse again gets one new try from a free model only (never a second paid draft, never on the crisis
         // lane); this draft is kept for it.
-        if (found.length) { spares.push({ text: checked.text, scripture, shape, judged: false, sameVerse: attempt === 0 && lane === 'free' && found.includes('repeat_verse') }); }
-        else {
+        if (found.length) {
+          const read = left() > 0 && left() < READ_AT_ONCE_MS ? judge(checked.text, scripture) : undefined;
+          spares.push({ text: checked.text, scripture, shape, judged: false, sameVerse: attempt === 0 && lane === 'free' && found.includes('repeat_verse'), read });
+        } else {
           // Every answer is read by the judge, Mindset ones too: the voice checks it carries (echo_opening,
           // night_opening, unasked_ai) were code on both doors until PBS_GATE_KEYWORD_LISTS, so the old
           // Mindset skip ("checked by code alone", 21 Nov 2026) would now leave them unchecked.
@@ -924,6 +934,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           if (j.verdict !== 'down' && j.voice !== null) tally(metrics, `voice:${j.voice}`);
           if (!found.length) return show(checked.text, scripture, shape, j.verdict === 'down');
           if (found.length === 1 && found[0] === 'judge:voice_low') spares.push({ text: checked.text, scripture, shape, judged: true });
+          else if (styleOnly(j)) spares.push({ text: checked.text, scripture, shape, judged: true, lateOnly: true });
         }
       }
       if (k === 0) problems = found;
@@ -936,11 +947,14 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     // try is written only for variety, except a free model's one try for the same verse. One the judge fails is dropped,
     // and its reasons steer the next try instead.
     for (const spare of spares.slice(before).filter(s => !s.judged)) {
-      const j = left() > 0 ? await within(spare.read = judge(spare.text, spare.scripture), left()) : 'late';
+      const j = spare.read || left() > 0 ? await within(spare.read ??= judge(spare.text, spare.scripture), left()) : 'late';
       if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
       if (passes(j) && !spare.sameVerse) { tally(metrics, 'variety_waived'); tally(metrics, 'spare_early'); return show(spare.text, spare.scripture, spare.shape); }
       if (j.verdict !== 'fail') continue; // the judge could not read, or the verse repeats: kept for the end
-      spares.splice(spares.indexOf(spare), 1);
+      // Failed on style alone: kept. A plain voice stands in if no later try does better; another style fault only when
+      // the clock is out. Anything else is dropped and never shown.
+      if (passes(j) || styleOnly(j)) { spare.judged = true; spare.lateOnly = !passes(j); }
+      else spares.splice(spares.indexOf(spare), 1);
       problems = j.which.map(w => `judge:${w}`);
       for (const p of problems) tally(metrics, `gate:${p}`);
       logCode('CHAT_GATE', { attempt: 'spare', problems: problems.join(',') });
@@ -951,15 +965,20 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   }
   // Newest first: it was written with the most guidance.
   for (const spare of spares.reverse()) {
+    if (spare.lateOnly) continue;
     if (spare.judged) { tally(metrics, 'voice_waived'); return show(spare.text, spare.scripture, spare.shape); }
     // With no time left to read it, a spare is never shown unread.
     if (!spare.read && left() <= 0) { cut = true; continue; }
     const j = await within(spare.read ?? judge(spare.text, spare.scripture), left());
     if (j === 'late') { cut = true; continue; }
     if (passes(j) || j.verdict !== 'fail') { tally(metrics, 'variety_waived'); return show(spare.text, spare.scripture, spare.shape, j.verdict === 'down'); }
+    if (styleOnly(j)) spare.lateOnly = true;
     for (const w of j.which) tally(metrics, `gate:judge:${w}`);
     logCode('CHAT_GATE', { attempt: 'spare', problems: j.which.map(w => `judge:${w}`).join(',') });
   }
+  // The clock is out: the newest read draft whose only faults are style is her answer, charged like any answer.
+  const styled = cut ? spares.find(s => s.lateOnly) : undefined;
+  if (styled) { tally(metrics, 'late_style_shown'); return show(styled.text, styled.scripture, styled.shape); }
   // A few topics kept falling back (F5: teen grief, a seed or a debt, a cursing request, a
   // jailbreak): a short answer written by a person stands in for the plain fallback there.
   const topic = mind ? null : fallbackTopic(last, v.teen);
