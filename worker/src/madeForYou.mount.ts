@@ -117,5 +117,8 @@ export function madeForYou(env: Env & MadeForYouEnv, deps: Deps, install: Instal
     deleteAudio: storage.deleteAudio,
     copyAudio: storage.copyAudio,
     runnerSecret: env.PBS_MADE_FOR_YOU_RUNNER_SECRET,
+    // Open only with the runner's key and the private bucket's four values; one missing means closed.
+    open: !!(env.PBS_MADE_FOR_YOU_RUNNER_SECRET && env.CF2_ACCOUNT_ID && env.PBS_MFY_R2_ACCESS_KEY_ID &&
+      env.PBS_MFY_R2_SECRET_ACCESS_KEY && env.PBS_MFY_R2_BUCKET),
   });
 }
