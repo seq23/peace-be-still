@@ -1023,7 +1023,7 @@ Updated: 2026-12-25
 
 # What is the best Bible app for sleep?
 
-For psalms whispered to you at bedtime, our pick is Peace Be Still, which we make. Free tonight: your first whispered psalm night, and nearly every chapter of the King James Bible read aloud. A psalm night every night costs $7.99 a month or $39.99 a year. To pay nothing, use YouVersion. For 365+ bedtime stories, look at Abide.
+For psalms whispered to you at bedtime, our pick is Peace Be Still, which we make. Free tonight: your first whispered psalm night, and nearly every chapter of the King James Bible read aloud. A psalm night every night costs $7.99 a month or $39.99 a year. Also free: YouVersion's audio Bible. For 365+ bedtime stories, look at Abide.
 
 ## Quick answer
 
@@ -1069,9 +1069,9 @@ Hallow | At bedtime: Night Prayer and Catholic Bible stories for sleep | Free: d
 
 ## What does each app do better than the others?
 
-- Most to choose from at night: Abide. Its listed library of bedtime stories is far bigger than ours.
+- Most to choose from at night: Abide, with 365+ bedtime stories to choose from.
 
-- Your translation and your narrator: Dwell. Our English Bible is the King James only.
+- Your translation and your narrator: Dwell.
 
 - Paying nothing, ever: YouVersion, with more than 3,500 Bible versions.
 
@@ -1101,13 +1101,13 @@ Peace Be Still whispers King James psalms with a sleep timer. Dwell lists a slee
 
 ### Is a Bible sleep app better than a free psalm video?
 
-Not always. A free video costs nothing. YouTube lists watching without ads and listening with the screen off as Premium benefits, so an app with a sleep timer and a dark screen can be the quieter choice.
+It can be the quieter choice: YouTube lists watching without ads and listening with the screen off as Premium benefits, so an app with a sleep timer and a dark screen can suit bedtime better. A free video costs nothing.
 
 ## Keep reading
 
 - Psalms for sleep
 - Whispered Bible for sleep: what it is and how to use it
-- Hallow alternatives for Protestants
+- Is Hallow only for Catholics, and what should Protestants use?
 - How to cancel a Bible app subscription (7 apps)
 
 ## Sources
@@ -10377,7 +10377,7 @@ Plain answers, with every verse quoted word for word.
 
 - For everyoneBible Chat promo code or discount code?No public code found; no trial and no weekly plan here. Bible Chat's own prices, dated.
 
-- For everyoneHallow alternatives for ProtestantsWhich parts are Catholic, and which app fits your church.
+- For everyoneIs Hallow only for Catholics, and what should Protestants use?Which parts are Catholic, and which app fits your church.
 
 - God's WordPeace Be Still vs Bible ChatSide by side, from each app's own pages: privacy, price and the free version.
 
@@ -15080,7 +15080,7 @@ No. Peace Be Still is not affiliated with Hallow or any app named here.
 
 - Bible Chat promo code or discount code?
 - Hallow app review
-- Hallow alternatives for Protestants
+- Is Hallow only for Catholics, and what should Protestants use?
 - How to cancel a Bible app subscription (7 apps)
 
 ## Sources
@@ -15177,7 +15177,7 @@ Its listing names Night Prayer from the Liturgy of the Hours and Catholic Bible 
 ## Keep reading
 
 - Hallow app cost
-- Hallow alternatives for Protestants
+- Is Hallow only for Catholics, and what should Protestants use?
 - How to cancel a Bible app subscription (7 apps)
 - Bible chat (free)
 
@@ -16766,13 +16766,13 @@ Peace Be Still is not affiliated with Duomo or any app named here. Names are use
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
 
 <!-- page: https://peacebestillapp.com/questions/is-hallow-only-for-catholics/ door=neutral -->
-Title: Hallow alternatives for Protestants · Peace Be Still
+Title: Is Hallow only for Catholics? Protestant options · Peace Be Still
 URL: https://peacebestillapp.com/questions/is-hallow-only-for-catholics/
 Updated: 2026-12-25
 
-# What are good Hallow alternatives for Protestants?
+# Is Hallow only for Catholics? And good alternatives for Protestants
 
-Good Hallow alternatives for Protestants: YouVersion (free; KJV, ESV, NIV and more), Abide (bedtime stories and meditations), Dwell (audio Bible, paid), Lectio 365 (free daily prayer) and Peace Be Still, which we make (King James, whispered psalms at night). Hallow says anyone may use it, but its rosary, saints and Catholic Bible are Catholic.
+No, by Hallow's own answer, but its rosary, saints and Catholic Bible are Catholic. Good Hallow alternatives for Protestants: YouVersion (free; KJV, ESV, NIV and more), Abide (bedtime stories and meditations), Dwell (audio Bible, paid), Lectio 365 (free daily prayer) and Peace Be Still, which we make (King James, whispered psalms at night).
 
 ## Quick answer
 
@@ -16804,7 +16804,7 @@ No app here replaces your church. For a question about your own life, ask your p
 
 ## When are YouVersion or Abide the better pick?
 
-YouVersion is the better pick when you want your church's translation, reading plans and no bill at all. Abide is the better pick when you want many different things to hear at night: its listed library is far bigger than ours. Peace Be Still is narrower on purpose: the King James in English, whispered psalms, and a Bible chat.
+YouVersion is the better pick when you want your church's translation, reading plans and no bill at all. Abide is the better pick when you want many different things to hear at night: it lists 365+ bedtime stories to choose from. Peace Be Still is narrower on purpose: the King James in English, whispered psalms, and a Bible chat.
 
 ## What does Hallow say about non-Catholics?
 
@@ -16851,6 +16851,10 @@ A Protestant who wants only a Protestant Bible and teaching | Much of the librar
 $9.99 a month or $69.99 a year in the United States, per the subscription terms in its App Store description (read 25 December 2026). Its daily prayers, including the rosary, and a 9-day intro challenge are free. See Hallow app cost
 
 ## What else do people ask?
+
+### Is Hallow only for Catholics?
+
+No, according to Hallow itself: its help page (read 25 December 2026) answers that question with “No.” It says it welcomes people from every faith background, and its content is Catholic.
 
 ### Can a Protestant use Hallow?
 

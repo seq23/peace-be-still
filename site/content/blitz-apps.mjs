@@ -360,7 +360,7 @@ ${pbsRow(`No end date: the whole King James Bible, most chapters read aloud, tod
     h1: "What is the best Bible app for sleep?",
     indexLabel: "Best Bible app for sleep",
     indexNote: "What reads scripture at bedtime, what is free tonight, what costs money.",
-    definition: `For psalms whispered to you at bedtime, our pick is Peace Be Still, which we make. Free tonight: your first whispered psalm night, and nearly every chapter of the King James Bible read aloud. A psalm night every night costs ${P.monthly} a month or ${P.yearly} a year. To pay nothing, use YouVersion. For 365+ bedtime stories, look at Abide.`,
+    definition: `For psalms whispered to you at bedtime, our pick is Peace Be Still, which we make. Free tonight: your first whispered psalm night, and nearly every chapter of the King James Bible read aloud. A psalm night every night costs ${P.monthly} a month or ${P.yearly} a year. Also free: YouVersion's audio Bible. For 365+ bedtime stories, look at Abide.`,
     quick: `Free tonight in Peace Be Still: one whispered Psalm Night (an AI voice) with a sleep timer, and nearly every chapter of the King James Bible read aloud. After that the free version gives one sleep night a week. A paid plan gives one every night, with no trial. {{stores.line}}`,
     bestFor: "anyone awake late who wants scripture read to them, and the price up front.",
     pick: PICK(`For scripture whispered in the dark, our pick is Peace Be Still.`,
@@ -382,8 +382,8 @@ ${pbsRow(`No end date: the whole King James Bible, most chapters read aloud, tod
 <tr><td>Hallow</td><td>At bedtime: Night Prayer and Catholic Bible stories for sleep</td><td>Free: daily prayers including the rosary, and a 9-day intro challenge</td><td>Paid: $9.99 a month or $69.99 a year</td><td>${a("hallow")}, read 25 December 2026</td></tr>
 </tbody></table>`],
       ["What does each app do better than the others?", `<ul>
-<li><strong>Most to choose from at night:</strong> Abide. Its listed library of bedtime stories is far bigger than ours.</li>
-<li><strong>Your translation and your narrator:</strong> Dwell. Our English Bible is the King James only.</li>
+<li><strong>Most to choose from at night:</strong> Abide, with 365+ bedtime stories to choose from.</li>
+<li><strong>Your translation and your narrator:</strong> Dwell.</li>
 <li><strong>Paying nothing, ever:</strong> YouVersion, with more than 3,500 Bible versions.</li>
 <li><strong>A set night prayer, free:</strong> Lectio 365.</li>
 <li><strong>Catholic night prayer:</strong> Hallow. If you are a Protestant weighing it, read <a href="/questions/is-hallow-only-for-catholics/">Hallow alternatives for Protestants</a>.</li>
@@ -395,7 +395,7 @@ ${V("PSA 4:8")}`],
     faq: [
       ["Is there a free Bible app for sleep?", "Yes. YouVersion is free and its audio Bibles have timer controls for select versions, and Lectio 365 is free with a Night Prayer. Peace Be Still's free version gives your first whispered sleep night, then one a week, with nearly every chapter read aloud."],
       ["Which Bible app reads scripture to you while you fall asleep?", "Peace Be Still whispers King James psalms with a sleep timer. Dwell lists a sleep mode, Abide lists bedtime stories, and YouVersion's audio Bibles have timer controls."],
-      ["Is a Bible sleep app better than a free psalm video?", "Not always. A free video costs nothing. YouTube lists watching without ads and listening with the screen off as Premium benefits, so an app with a sleep timer and a dark screen can be the quieter choice."],
+      ["Is a Bible sleep app better than a free psalm video?", "It can be the quieter choice: YouTube lists watching without ads and listening with the screen off as Premium benefits, so an app with a sleep timer and a dark screen can suit bedtime better. A free video costs nothing."],
     ],
     sources: [
       rd("abide", "Abide"), ["Abide: pricing on abide.com, read " + READ_25, L.abideSite],

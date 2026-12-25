@@ -283,12 +283,12 @@ ${PLAY_STEPS}`],
   // Hallow facts read again 25 Dec 2026; the review quotes keep their own read date.
   {
     ...D21, updated: "2026-12-25", updatedText: "25 Dec 2026", lang: "en", door: "neutral", group: "Bible apps compared", path: "/questions/is-hallow-only-for-catholics/",
-    title: "Hallow alternatives for Protestants · Peace Be Still",
-    description: "Hallow alternatives for Protestants: which parts of Hallow are Catholic, which app fits your church, and when YouVersion or Abide is the better pick.",
-    h1: "What are good Hallow alternatives for Protestants?",
-    indexLabel: "Hallow alternatives for Protestants",
+    title: "Is Hallow only for Catholics? Protestant options",
+    description: "Is Hallow only for Catholics? Its help page says no. Which parts are Catholic, which app fits your church, and when YouVersion or Abide is the better pick.",
+    h1: "Is Hallow only for Catholics? And good alternatives for Protestants",
+    indexLabel: "Is Hallow only for Catholics, and what should Protestants use?",
     indexNote: "Which parts are Catholic, and which app fits your church.",
-    definition: "Good Hallow alternatives for Protestants: YouVersion (free; KJV, ESV, NIV and more), Abide (bedtime stories and meditations), Dwell (audio Bible, paid), Lectio 365 (free daily prayer) and Peace Be Still, which we make (King James, whispered psalms at night). Hallow says anyone may use it, but its rosary, saints and Catholic Bible are Catholic.",
+    definition: "No, by Hallow's own answer, but its rosary, saints and Catholic Bible are Catholic. Good Hallow alternatives for Protestants: YouVersion (free; KJV, ESV, NIV and more), Abide (bedtime stories and meditations), Dwell (audio Bible, paid), Lectio 365 (free daily prayer) and Peace Be Still, which we make (King James, whispered psalms at night).",
     quick: "Pay nothing: YouVersion. A big bedtime library: Abide. Your translation read aloud: Dwell. A set night prayer, free: Lectio 365. King James psalms whispered in the dark: Peace Be Still. Hallow is still a fair choice if you are comfortable with Catholic prayer.",
     bestFor: "Protestant, Baptist, Pentecostal, non-denominational and other Christians weighing Hallow or leaving it.",
     sections: [
@@ -303,7 +303,7 @@ ${PLAY_STEPS}`],
 </tbody></table>
 <p>Read 25 December 2026: ${a(L.youversion, "YouVersion listing")}, ${a(L.youversionSite, "YouVersion site")}, ${a(L.lifeChurch, "Life.Church beliefs")}, ${a(L.dwell, "Dwell listing")}, ${a(L.abide, "Abide listing")}, ${a(L.abideSite, "Abide site")}, ${a(L.lectio, "Lectio 365 listing")}.</p>
 <p>No app here replaces your church. For a question about your own life, ask your pastor.</p>`],
-      ["When are YouVersion or Abide the better pick?", `<p><strong>YouVersion</strong> is the better pick when you want your church's translation, reading plans and no bill at all. <strong>Abide</strong> is the better pick when you want many different things to hear at night: its listed library is far bigger than ours. Peace Be Still is narrower on purpose: the King James in English, whispered psalms, and a Bible chat.</p>`],
+      ["When are YouVersion or Abide the better pick?", `<p><strong>YouVersion</strong> is the better pick when you want your church's translation, reading plans and no bill at all. <strong>Abide</strong> is the better pick when you want many different things to hear at night: it lists 365+ bedtime stories to choose from. Peace Be Still is narrower on purpose: the King James in English, whispered psalms, and a Bible chat.</p>`],
       ["What does Hallow say about non-Catholics?", `<p>From Hallow's help page (${a(L.hallowFaq, "Frequently asked questions")}, read 25 December 2026): to “Is Hallow only for Catholics?” it answers “No.” It says Hallow “is built in close collaboration with leaders of the Catholic Church” to keep content faithful to Church teaching, that it “welcomes people from every faith background”, and that “many non-Catholics use the app as a resource for prayer, meditation, and finding peace.”</p>
 <p>Its ${a(L.hallow, "App Store listing")} (read 25 December 2026) says the same in other words: content is “based on content from the approved Catholic Bible” and reviewed by senior Church leaders, and “it is meant as a resource for people of all faiths &amp; religions.”</p>`],
       ["What is inside Hallow that is specifically Catholic?", `<p>Its listing names, among other things:</p>
@@ -325,6 +325,7 @@ ${PLAY_STEPS}`],
       ["What does Hallow cost?", `<p>$9.99 a month or $69.99 a year in the United States, per the subscription terms in its ${a(L.hallow, "App Store description")} (read 25 December 2026). Its daily prayers, including the rosary, and a 9-day intro challenge are free. See <a href="/questions/hallow-app-cost/">Hallow app cost</a></p>`],
     ],
     faq: [
+      ["Is Hallow only for Catholics?", "No, according to Hallow itself: its help page (read 25 December 2026) answers that question with “No.” It says it welcomes people from every faith background, and its content is Catholic."],
       ["Can a Protestant use Hallow?", "Yes. Hallow says it welcomes people from every faith background. Expect Catholic devotions such as the rosary and the Liturgy of the Hours beside Scripture readings and Christian meditation."],
       ["Is Hallow a Catholic app?", "Yes. Its App Store listing calls it the “#1 Catholic App” and says its content is reviewed by senior leaders within the Church and based on the approved Catholic Bible."],
       ["Is Hallow a Christian app?", "Yes. Its listing describes it as a Christian prayer app; it is Catholic in its teaching and content."],
