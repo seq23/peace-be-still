@@ -648,6 +648,7 @@
   "madeForYou.title": "나를 위한 세션",
   "madeForYou.locked": "내 말이 약 12분의 속삭이는 세션이 돼요. 영어로 들려 드립니다. 유료 플랜에 포함되어 있습니다.",
   "madeForYou.free": "‘나를 위한 세션’은 무료 버전에 없어요. 오늘의 선포는 무료이고, 내일 새 선포가 와요.",
+  "madeForYou.unavailable": "지금은 이용할 수 없어요.",
   "madeForYou.description": "내가 쓴 글로 만드는 약 12분의 속삭이는 세션으로, 영어로 들려 드립니다.",
   "madeForYou.shelf": "내 세션",
   "madeForYou.new": "새로 만들기",
