@@ -1,0 +1,60 @@
+name: Take the 299 pictures (throwaway)
+# Not for merging. Brings one green Store screenshots run's pictures into store/104-capture with the repo's own
+# take.mjs (on a runner, so nothing is downloaded to the Mac), then reads them and draws one sheet of the 21.
+on:
+  push:
+    branches: ['proof/299-take']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  take:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: ask }
+      - uses: actions/checkout@v4
+        with: { ref: store/104-capture, path: repo, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Take the run and commit it
+        working-directory: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(cat ../ask/scripts/proof-take/run)
+          node scripts/store-shots/take.mjs "$run"
+          git add -A store
+          git diff --cached --stat | tail -3
+          git -c user.name=sequoia-bot -c user.email=actions@users.noreply.github.com commit -q \
+            -m "Store pictures from capture run $run (made-for-you row gone)" \
+            -m "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>" \
+            -m "Claude-Session: https://claude.ai/code/session_01CJ98gREEf9td87NQrb3BuY"
+          git push origin HEAD:store/104-capture
+          node scripts/store-shots/proof.mjs
+          git fetch -q origin store/104-listing
+          git merge-base --is-ancestor origin/store/104-listing HEAD && echo "DESCENDS from 299 head $(git rev-parse origin/store/104-listing): a plain fast-forward"
+          echo "TOOK $(git rev-parse HEAD)"
+  read:
+    needs: take
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: ask }
+      - uses: actions/checkout@v4
+        with: { ref: store/104-capture, path: repo, fetch-depth: 0 }
+      - name: Read every picture and draw the sheet
+        working-directory: repo
+        run: |
+          set -euo pipefail
+          git worktree add -q --detach ../old HEAD~1
+          swift ../ask/scripts/proof-take/read-299.swift ../old
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sheet
+          path: repo/sheet.jpg
+          if-no-files-found: error
