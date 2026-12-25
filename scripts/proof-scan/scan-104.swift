@@ -9,6 +9,7 @@ let want: [(String, String)] = [
   ("row", "made for (you|me)|(^| )para ti( |$)|为你定制|為你訂製|為你定製|나를 위한|나를 위해"),
   ("own-words", "your own words|your words|tus propias palabras|tus palabras|내 말로|你自己的话|你自己的話|用自己的话|用自己的話"),
   ("sleep-aid", "助眠"),
+  ("price-or-soon", "\\$\\s?[0-9]|[0-9]\\.99|US\\$|₩\\s?[0-9]|¥\\s?[0-9]|coming soon|próximamente|출시 예정|即将推出|即將推出"),
 ]
 let res = try want.map { ($0.0, try NSRegularExpression(pattern: $0.1, options: [.caseInsensitive])) }
 let root = URL(fileURLWithPath: rootPath)
@@ -36,6 +37,7 @@ for f in files {
     if lines.isEmpty { print("NO TEXT", f); return }
     read += 1
     let spaced = lines.joined(separator: " "), tight = lines.joined()
+    print("TEXT", f, "|", spaced)
     for (name, re) in res {
       let found = [spaced, tight].compactMap { s -> String? in
         guard let m = re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)), let r = Range(m.range, in: s) else { return nil }
