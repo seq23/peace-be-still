@@ -105,5 +105,5 @@ test('shots.mjs replays a recorded answer with no live retry, and asks live only
   const src = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
   assert.match(src, /recordedFor\(RECORDED, shot\.record \?\? shot\.id, shot\.chat\)/);
   assert.match(src, /attempt < \(recorded \? 1 : CHAT_ATTEMPTS\)/);
-  assert.match(src, /r\.fulfill\(\{ json: recorded/);
+  assert.match(src, /r\.fulfill\(\{ json: uncounted\(recorded\)/);
 });

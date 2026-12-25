@@ -30,7 +30,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { cleanScroll, cutAtEdges, BUTTON_MAX, SAFE } from './frame.mjs';
-import { asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
+import { uncounted, asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
 import { badOnScreen } from './badScreen.mjs';
 
 const args = process.argv.slice(2);
@@ -507,7 +507,7 @@ for (const shot of RUN) {
       ? r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'POST, OPTIONS' } })
       : r.fulfill({ json, headers: { 'access-control-allow-origin': '*' } });
     await ctx.route('**/api/token', reply({ token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' }));
-    await ctx.route('**/api/chat', reply(CHAT[shot.replay].response));
+    await ctx.route('**/api/chat', reply(uncounted(CHAT[shot.replay].response)));
   }
   // A chat shot with a recorded real answer to this exact question replays it: no live model call (chatRetry.mjs).
   const recorded = shot.chat ? recordedFor(RECORDED, shot.record ?? shot.id, shot.chat) : null;
@@ -517,7 +517,7 @@ for (const shot of RUN) {
     await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' }, headers: { 'access-control-allow-origin': '*' } }));
     await ctx.route('**/api/chat', (r) => r.request().method() === 'OPTIONS'
       ? r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'POST, OPTIONS' } })
-      : r.fulfill({ json: recorded, headers: { 'access-control-allow-origin': '*' } }));
+      : r.fulfill({ json: uncounted(recorded), headers: { 'access-control-allow-origin': '*' } }));
   } else if (shot.chat) { askedLive++; console.log('chat asks live (no recording for this question)', shot.id); }
   if (shot.wish) {
     await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' } }));
@@ -535,6 +535,9 @@ for (const shot of RUN) {
     await page.getByRole('button', { name: 'Write my moment' }).click();
     await page.getByText(MOMENT.slice(0, 40)).first().waitFor({ timeout: 15000 }).catch(() => undefined);
     await page.waitForTimeout(1200);
+    // Picture it as she finds it when she comes back: the draft is kept, and the count of paid messages left is not.
+    await page.reload({ waitUntil: 'load', timeout: 60000 });
+    await settle(page);
   }
   if (shot.chat) {
     // The real chat: her one-time yes to free chat, the question, and the live answer.
@@ -570,7 +573,7 @@ for (const shot of RUN) {
     await page.getByLabel(ui['chat.input']).first().fill(CHAT[shot.replay].request.messages[0].text).catch((e) => errors.push(`chat input: ${String(e).slice(0, 120)}`));
     await page.getByRole('button', { name: ui['chat.send'] }).first().click().catch((e) => errors.push(`chat send: ${String(e).slice(0, 120)}`));
     await page.getByText(chatMust(shot.replay)).first().waitFor({ timeout: 15000 }).catch((e) => errors.push(`chat answer: ${String(e).slice(0, 120)}`));
-    answer = CHAT[shot.replay].response;
+    answer = uncounted(CHAT[shot.replay].response);
     await page.waitForTimeout(1500);
     await scrollTo(page, CHAT[shot.replay].request.messages[0].text, 24, errors);
   }

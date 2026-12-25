@@ -30,6 +30,9 @@ sizes, the word rules for every headline and sub line, and checks that each chat
   old price picture is dropped when the draft is arranged: the order is 01, 03, then 02-own-night.
 - The "why us" shot says only what the built app does: no ads, no trial, the free part stays free (the listing's own
   promotional text). It names no competitor.
+- No message count in any picture ("3 of 5 messages left today"): a replayed answer is shown with no count, "Write
+  your own night" is pictured after the screen is opened again (the draft is kept, the count is not), and the capture
+  fails on the app's count words in any language (`scripts/store-shots/badScreen.mjs`).
 - Korean and Chinese captions say when the audio is in English (the app says so on the Nights screen).
 - No empty or near-empty screen. "Made for you" with one row is out.
 - No English on a Korean or Chinese screen (only the app's name and "AI"; the capture fails on any other English
