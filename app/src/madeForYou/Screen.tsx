@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useIsFocused } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text, TextInput } from '../ui/Text';
 import { t, type Language } from '../i18n';
 import { fonts } from '../theme/tokens';
 import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, usePalette } from '../ui';
@@ -160,10 +161,10 @@ function Sessions({ context, close, play, api, crisis: shownCrisis, ui }: Pick<P
             color: palette.ink, backgroundColor: palette.card, fontFamily: fonts.body, fontSize: 17, textAlignVertical: 'top',
           }} />
         <Body size={14}>{copy('counter', { count: text.length })}</Body>
-        <Body size={14}>{copy('privacy')}</Body>
+        <Body size={14}>{copy(age === 'teen' ? 'privacyTeen' : 'privacy')}</Body>
         <Body size={14}>{copy('formPromise', { when: readyWhen(shelf!.next!, ui) })}</Body>
         {notice === 'preview' ? <Body>{copy(notice)}</Body> : notice && alert(copy(notice))}
-        {sending ? <Body>{copy('sending')}</Body> : !!text.trim() && <PillButton onPress={() => void submit()}>{copy('submit')}</PillButton>}
+        {sending ? <Body>{copy('sending')}</Body> : <PillButton disabled={!text.trim()} onPress={() => void submit()}>{copy('submit')}</PillButton>}
       </React.Fragment>}
   </Screen>;
 }

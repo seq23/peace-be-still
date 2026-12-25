@@ -1,21 +1,23 @@
 // Today's Mindset card: "My wish", or `before` (the "Your scene" card) while her language waits and nothing is saved.
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { boardShown } from '../board/open';
+import { boardCanRun, useBoard } from '../board/phone';
+import { Text } from '../ui/Text';
 import { clock, inSmallHours } from '../clock';
-import { dayKey } from '../model';
 import { useReminder } from '../reminders';
 import { useSettings } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, Card, Label, TextLink, hangulWords, styles, usePalette } from '../ui';
-import { isMonthly } from './book';
+import { isMonthly, lettersReady } from './book';
 import { openWay, wayFor } from './go';
 import { isOn, wishShown } from './open';
 import { letWishGo, useCameBack, useWishBook, useWishWays, wishVisit } from './phone';
 import { Alert, Unreadable, useWishT } from './ui';
-import { offeredDone, practiceDay } from './ways';
+import { isQuiet, offeredDone, practiceDay } from './ways';
 
-export function TodayWish({ now, before }: { now: Date; before: React.ReactNode }) {
+export function TodayWish({ before }: { before: React.ReactNode }) {
   const { settings } = useSettings();
   const t = useWishT();
   const c = usePalette();
@@ -23,6 +25,7 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
   const { book, failed, retry } = useWishBook();
   const { ways } = useWishWays(book?.wish?.id);
   const reminder = useReminder();
+  const board = boardShown(settings, useBoard(), boardCanRun());
   const [letting, setLetting] = useState(false);
   const [notSaved, setNotSaved] = useState(false);
   const cameBack = useCameBack(book?.wish?.id, practiceDay(clock.now()));
@@ -35,6 +38,9 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
         <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: done ? c.accent : c.line, backgroundColor: done ? c.accent : undefined, marginTop: 2 }} />
         <View style={[styles.grow, { gap: 6 }]}>
           <Label>{t('wish.today.label')}</Label>
+          {/* A letter whose day has come is said first, whatever else the card holds. */}
+          {book && isOn('letter') && lettersReady(book.letters, practiceDay(clock.now())).length
+            ? <TextLink onPress={() => openWay(router, 'letter')}>{`${t('quiet.letter.ready')}  ›`}</TextLink> : null}
           {body}
         </View>
       </View>
@@ -47,20 +53,23 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
   // The question is never put to her in the small hours.
   const add = inSmallHours(clock.now()) ? null
     : <TextLink onPress={() => router.push({ pathname: '/wish', params: { mode: 'add' } })}>{`${t('wish.today.add')}  ›`}</TextLink>;
+  const myBoard = board ? <TextLink onPress={() => router.push('/board')}>{`${t('board.title')}  ›`}</TextLink> : null;
   if (!wish) return card(<>
     {add}
     {write(t('wish.today.write'))}
     {book.seen.length && isOn('showing') ? <TextLink onPress={() => openWay(router, 'showing')}>{`${t('wish.way.showing')}  ›`}</TextLink> : null}
+    {myBoard}
   </>);
 
   const day = practiceDay(clock.now());
   // On her monthly day Today offers the begin and let go, whatever else she chose.
   const way = isMonthly(book.monthly, clock.now()) && isOn('letgo') ? 'letgo' : wayFor(ways?.chosen, day);
-  const onDay = (at: number) => dayKey(new Date(at)) === dayKey(now);
+  const onDay = (at: number) => practiceDay(new Date(at)) === day;
   // A page written today counts, except for 3-6-9, which comes back for each part of the day. A line she noticed
   // today is what "It's showing up" asks for.
   const wrote = way !== '369' && book.pages.some(page => onDay(page.savedAt));
-  const done = wrote || (way === 'showing' && book.seen.some(line => onDay(line.at))) || (!!ways && offeredDone(ways, way, clock.now()));
+  const done = wrote || (way === 'showing' && book.seen.some(line => onDay(line.at))) || (way === 'letter' && book.letters.some(letter => onDay(letter.at)))
+    || (!!ways && offeredDone(ways, way, clock.now()));
   const words = hangulWords(wish.text);
   // "See you tonight" is said by day only; from 6 PM to dawn tonight has come.
   const hour = clock.now().getHours();
@@ -89,6 +98,7 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
     <Body muted={false} size={15}>{t('wish.today.arrived', { date: new Intl.DateTimeFormat(t.locale, { dateStyle: 'medium' }).format(new Date(wish.arrivedAt)) })}</Body>
     {add}
     {write(t('wish.today.write'))}
+    {myBoard}
     {confirm ?? letLink}
   </>, true);
 
@@ -100,14 +110,16 @@ export function TodayWish({ now, before }: { now: Date; before: React.ReactNode 
       {line ? <Body size={15}>{line.text}</Body> : null}
       {hers}
       <TextLink onPress={() => { wishVisit.dismiss(); openWay(router, way); }}>{`${t('wish.return.pick')}  ›`}</TextLink>
+      {myBoard}
       {confirm ?? <View style={[styles.row, { flexWrap: 'wrap' }]}>{change}{letLink}</View>}
     </>);
   }
 
   return card(<>
     {hers}
-    <Body muted={false} size={15}>{t(done ? doneLine : `wish.today.way.${way}`)}</Body>
+    <Body muted={false} size={15}>{t(done ? doneLine : isQuiet(way) ? `quiet.${way}.today` : `wish.today.way.${way}`)}</Body>
     {done ? write(t('wish.today.write')) : <TextLink onPress={() => openWay(router, way)}>{`${t('wish.today.begin')}  ›`}</TextLink>}
+    {myBoard}
     <TextLink onPress={() => router.push('/ways')}>{`${t('wish.ways.title')}  ›`}</TextLink>
     {confirm ?? <View style={[styles.row, { flexWrap: 'wrap' }]}>{change}{letLink}</View>}
   </>, done);

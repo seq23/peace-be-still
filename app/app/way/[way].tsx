@@ -3,7 +3,8 @@
 // rest are in src/wish/notice. No model reads anything here.
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Linking, Text, View } from 'react-native';
+import { AppState, Linking, View } from 'react-native';
+import { Text } from '../../src/ui/Text';
 import { clock, inSmallHours } from '../../src/clock';
 import { formatTime, useReminder } from '../../src/reminders';
 import { TIMES_369 } from '../../src/reminders/reminder';
@@ -12,14 +13,15 @@ import { BackLink, Body, Card, PillButton, Screen, SwitchRow, TextLink, Title, s
 import { WishGate } from '../../src/wish/gate';
 import { LetGo, OneThing, Showing, Thanks } from '../../src/wish/notice';
 import { isOn } from '../../src/wish/open';
+import { Cups, Letter, Minute, Pillow, Rewrite, Wheel } from '../../src/wish/quiet';
 import { useWishBook, useWishWays, wishWays } from '../../src/wish/phone';
 import { AboveKeyboard, Alert, Grid, HerLine, NeedPerson, Unreadable, useWishT, WritingBox } from '../../src/wish/ui';
 import {
-  DAYS_55, LINE_MAX, LINES_55, PARTS, partNow, practiceDay, ROUND_55, runFinished, SAY_TIMES, setDoneToday, TARGETS_369,
+  DAYS_55, isQuiet, LINE_MAX, LINES_55, PARTS, partNow, practiceDay, ROUND_55, runFinished, SAY_TIMES, setDoneToday, TARGETS_369,
   todayOf, type Ways,
 } from '../../src/wish/ways';
 
-const SCREENS = ['369', '55x5', 'repeat', 'mirror', 'whisper', 'thanks', 'one', 'showing', 'letgo'] as const;
+const SCREENS = ['369', '55x5', 'repeat', 'mirror', 'whisper', 'thanks', 'one', 'showing', 'letgo', 'letter', 'rewrite', 'wheel', 'minute', 'cups', 'pillow'] as const;
 type Way = (typeof SCREENS)[number];
 /** The line she is typing is on the phone within this long. */
 const DRAFT_EVERY_MS = 400;
@@ -51,23 +53,33 @@ function WayScreen({ way }: { way: Way }) {
   // These two need no wish: a thank you stands alone, and what she noticed stays after a wish is let go.
   else if (way === 'thanks') body = <Thanks onTyping={setTyping} onDone={close} />;
   else if (way === 'showing') body = book ? <Showing book={book} onTyping={setTyping} /> : null;
+  // A sealed letter outlives a wish let go, so this never asks for one.
+  else if (way === 'letter') body = book ? <Letter book={book} onTyping={setTyping} /> : null;
+  // A moment of today needs no wish either: it is a page like any other.
+  else if (way === 'rewrite') body = <Rewrite onTyping={setTyping} onDone={close} />;
   else if (book && !wish) body = <View style={{ gap: 6 }}>
     <Body muted={false}>{t('wish.ways.needsWish')}</Body>
     {/* The question is never put to her in the small hours. */}
     {inSmallHours(clock.now()) ? null : <TextLink onPress={() => router.push({ pathname: '/wish', params: { mode: 'add' } })}>{`${t('wish.ways.writeFirst')}  ›`}</TextLink>}
   </View>;
   else if (wish && counts.failed) body = <Damaged retry={() => void counts.retry()} />;
+  // The wheel keeps its lines as a page; the other three keep only that she did it today.
+  else if (way === 'wheel') body = wish ? <Wheel onTyping={setTyping} onDone={close} /> : null;
+  else if (way === 'minute') body = wish ? <Minute wishId={wish.id} /> : null;
+  else if (way === 'cups') body = wish ? <Cups wishId={wish.id} /> : null;
+  else if (way === 'pillow') body = wish ? <Pillow wishId={wish.id} wish={wish.text} /> : null;
   else if (wish && counts.ways) {
     const props = { wishId: wish.id, ways: counts.ways, onTyping: setTyping };
     body = way === '369' ? <ThreeSixNine {...props} /> : way === '55x5' ? <FiftyFive {...props} />
       : way === 'one' ? <OneThing {...props} /> : way === 'letgo' ? <LetGo {...props} book={book!} /> : <Say {...props} way={way} />;
   }
 
+  const copy = isQuiet(way) ? `quiet.${way}` as const : `wish.${way}` as const;
   return <AboveKeyboard>
     <Screen>
       <BackLink onPress={close}>{t('common.back')}</BackLink>
-      <Title>{t(`wish.${way}.title`)}</Title>
-      <Body>{t(`wish.${way}.body`)}</Body>
+      <Title>{t(`${copy}.title`)}</Title>
+      <Body>{t(`${copy}.body`)}</Body>
       {wish ? <HerLine text={wish.text} typing={typing} /> : null}
       {body}
       <NeedPerson />

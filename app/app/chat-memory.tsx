@@ -3,7 +3,8 @@
 // the server said so. Not offered under 13 (no chat memory exists there).
 import { Redirect, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Text } from 'react-native';
+import { ActivityIndicator } from 'react-native';
+import { Text } from '../src/ui/Text';
 import { deleteChatMemory, readChatMemory } from '../src/chat/api';
 import { onboarded, startRoute } from '../src/model';
 import { usePurchases } from '../src/purchases/provider';

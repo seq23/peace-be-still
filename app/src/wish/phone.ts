@@ -5,8 +5,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { File } from 'expo-file-system';
 import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
+import { hushWidget } from '../widget/native';
 import { ensureKeptFolder, excludeKeptFolder, keptFolder, WAYS_FILE, WISH_FILE } from '../ownNight/folder';
-import { safeFile } from '../ownNight/shelf';
+import { DRAFT_FILE, safeFile } from '../ownNight/shelf';
 import { createVisit } from './back';
 import { createBook, isWholeBook, type BookStorage } from './book';
 import { createWays, isWholeWays, wishIdOf } from './ways';
@@ -74,7 +75,24 @@ export function useWishWays(wishId: string | null | undefined) {
   return { ways: mine ? state.ways : null, failed: mine && state.failed, retry: () => wishId ? wishWays.load(wishId) : Promise.resolve() };
 }
 
-/** She lets this one go: the wish, then its counts (the line she was typing is in them). False: still here. */
+/** An unsaved night (ownNight/adapters nightDrafts keeps it under this key and file). */
+const nightDraft = kept('peace-be-still-own-night-draft', DRAFT_FILE, text => text !== null);
+/** A night she has not saved can still hold the wish in its box. It is not a saved night, so it goes with the wish.
+ *  A draft that cannot be read as one goes too: nothing says it is free of her words. */
+async function dropDraftOf(words: string) {
+  const raw = await nightDraft.read();
+  if (!raw) return;
+  let held = true;
+  try { held = String((JSON.parse(raw) as { wish?: unknown }).wish ?? '').includes(words); } catch { /* unreadable */ }
+  if (held) await nightDraft.remove();
+}
+
+/** She lets this one go: the draft night holding it, the wish, then its counts (the line she was typing is in them).
+ *  False: still here. */
 export async function letWishGo() {
+  // Her words leave the home screen before anything else; a phone with no widget, or a failed write, never stops this.
+  hushWidget();
+  const words = wishBook.state().book?.wish?.text.trim();
+  try { if (words) await dropDraftOf(words); } catch { return false; }
   return wishWays.clear(() => wishBook.letGo());
 }

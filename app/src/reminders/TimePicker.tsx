@@ -2,7 +2,8 @@
 // (iOS: Done on the sheet; Android: OK on its dialog; web preview: leaving the time field), so the reminder is
 // rescheduled once, never on every turn of the wheel.
 import React, { useState } from 'react';
-import { Modal, Platform, Pressable, Text, View } from 'react-native';
+import { Modal, Platform, Pressable, View } from 'react-native';
+import { Text } from '../ui/Text';
 import { useT } from '../settings';
 import { Label, styles, usePalette } from '../ui';
 import { fonts } from '../theme/tokens';

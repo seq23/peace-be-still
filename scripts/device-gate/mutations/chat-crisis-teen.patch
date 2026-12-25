@@ -2,11 +2,10 @@
 # build: store
 # breaks: the crisis card loses its hotline buttons (988)
 diff --git a/app/src/chat/ChatScreen.tsx b/app/src/chat/ChatScreen.tsx
-index 36703424..7cef2138 100644
 --- a/app/src/chat/ChatScreen.tsx
 +++ b/app/src/chat/ChatScreen.tsx
-@@ -249,7 +249,7 @@ export default function ChatScreen() {
-             <Text style={s.verseText}>{displayRuns(v.text).map((r, j) => <Text key={j} style={r.italic ? { fontStyle: 'italic' } : undefined}>{r.text}</Text>)}</Text>
+@@ -299,7 +299,7 @@
+             <ScriptureText text={v.text} at={parseReference(v.ref)} style={s.verseText} />
              {TRANSLATION_CREDIT[v.translation] ? <Text style={[s.ref, noTracking(TRANSLATION_CREDIT[v.translation])]}>{TRANSLATION_CREDIT[v.translation]}</Text> : null}
            </View>)}
 -          {(e.res.kind === 'crisis' || e.res.helpLines) && crisisLinks(e.res, t.locale).map(l => <Pressable key={l.url} accessibilityRole="link" {...lineLinkProps(l.url)} style={[s.link, { borderColor: c.accent }]}>

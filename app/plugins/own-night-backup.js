@@ -8,10 +8,12 @@ const path = require('path');
 const { withAndroidManifest, withDangerousMod } = require('expo/config-plugins');
 
 const FOLDER = 'own-nights/';
+// The home-screen widget's own copy of its line (expo-widgets keeps it here): it can hold her wish, so it stays out too.
+const WIDGET_PREFS = 'expo.modules.widgets.xml';
 const FULL_BACKUP = 'pbs_backup_rules';
 const EXTRACTION = 'pbs_data_extraction_rules';
 
-const exclude = `<exclude domain="file" path="${FOLDER}" />`;
+const exclude = `<exclude domain="file" path="${FOLDER}" /><exclude domain="sharedpref" path="${WIDGET_PREFS}" />`;
 const FILES = {
   [`${FULL_BACKUP}.xml`]: `<?xml version="1.0" encoding="utf-8"?>\n<full-backup-content>\n  ${exclude}\n</full-backup-content>\n`,
   [`${EXTRACTION}.xml`]: `<?xml version="1.0" encoding="utf-8"?>\n<data-extraction-rules>\n  <cloud-backup>\n    ${exclude}\n  </cloud-backup>\n  <device-transfer>\n    ${exclude}\n  </device-transfer>\n</data-extraction-rules>\n`,

@@ -1,6 +1,7 @@
 // The few pieces the wish screens share: the writing box, choices in a grid, her line, and the help link.
 import React, { useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Text, TextInput, View, useWindowDimensions, type TextInputProps } from 'react-native';
+import { KeyboardAvoidingView, View, useWindowDimensions, type TextInputProps } from 'react-native';
+import { Text, TextInput } from '../ui/Text';
 import { HelpLine, phoneRegion } from '../chat/HelpLine';
 import { t as translate, type Key } from '../i18n';
 import { journeyLanguage } from '../model';

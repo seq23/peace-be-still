@@ -4,7 +4,8 @@
 // a shelf of whispered nights only once their audio is published, and the region's crisis line where it can touch harm.
 import { contentLanguage, isCjk } from '../../i18n';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../../ui/Text';
 import { citation, formatReference, parseReference, translationFor } from '../../bible/core';
 import { momentLines, type MomentLine } from '../../content';
 import type { Key } from '../../i18n';

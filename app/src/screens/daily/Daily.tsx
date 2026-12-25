@@ -1,6 +1,7 @@
 import { isCjk, type Language } from '../../i18n';
 import React, { useState } from 'react';
-import { TextInput, View } from 'react-native';
+import { View } from 'react-native';
+import { TextInput } from '../../ui/Text';
 import { formatReference, parseReference } from '../../bible/core';
 import { mindsetVerseFor } from '../../mindsetVerses';
 import { byTopic, dailyDeclaration, dawnFor, dawnWords, pastStories, shelf, storyFor, tellingFor, topics as faithTopics, type Story } from '../../content';
@@ -8,7 +9,7 @@ import { offersPlans, type Feature } from '../../gates';
 import { usePurchases, useCanUse } from '../../purchases/provider';
 import { useSettings, useT } from '../../settings';
 import { fonts } from '../../theme/tokens';
-import { Body, Card, Label, PillButton, Screen, TextLink, Title, usePalette } from '../../ui';
+import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, usePalette } from '../../ui';
 import { ShareCard } from '../../share/ShareCard';
 import { dayKey, type Settings } from '../../model';
 import type { Key } from '../../i18n';
@@ -105,6 +106,8 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
   const stories = useStories(now);
   const word = useDeclaration(now);
   const line = word.key ? t(word.key) : word.text!;
+  // A Korean or Chinese card's line is a prayer, so it is never named a declaration.
+  const prayer = word.key === 'daily.prayer';
   const [note, edit] = useState<string>();
   const [share, setShare] = useState(false);
   const [selectedPlan, setPlan] = useState<string | undefined>(page === 'plans' ? id : undefined);
@@ -133,8 +136,8 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
     : [];
 
   return <Screen>
-    <TextLink onPress={back}>{t('common.back')}</TextLink>
-    <Title>{page === 'story' && story ? story.title : page === 'plans' && plan ? t(plan.title) : page === 'declaration' && word.dawn ? t('dawn.title') : t(pages[page].title)}</Title>
+    <BackLink onPress={back}>{t('common.back')}</BackLink>
+    <Title>{page === 'story' && story ? story.title : page === 'plans' && plan ? t(plan.title) : page === 'declaration' && word.dawn ? t('dawn.title') : page === 'declaration' && prayer ? t('daily.title.prayer') : t(pages[page].title)}</Title>
     {(page === 'story' || page === 'stories') && isCjk(t.locale) && <Body>{t('content.storyInEnglish')}</Body>}
     {state.failed && <Body>{t('reader.storageError')}</Body>}
     {state.failed && !state.ready && <TextLink onPress={() => void state.retry()}>{t('reader.retry')}</TextLink>}
@@ -144,15 +147,15 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
       {word.passage && <>
         <DeclarationVerse passage={word.passage} />
         {/* A Korean or Chinese card's line already is the prayer: it is said once, never twice. */}
-        {faith && word.key !== 'daily.prayer' && <Body>{t('daily.prayer')}</Body>}
+        {faith && !prayer && <Body>{t('daily.prayer')}</Body>}
       </>}
       {state.value.declarations.includes(today) ? <Label>{t('daily.done')}</Label> : state.ready && <PillButton onPress={said}>{t('daily.said')}</PillButton>}
       {canUse('shareCards') && !share && <TextLink onPress={() => setShare(true)}>{t('share.title')}</TextLink>}
     </Card>}
-    {page === 'declaration' && share && <ShareCard text={line} credit={t('daily.title.declaration')} close={() => setShare(false)} />}
+    {page === 'declaration' && share && <ShareCard text={line} credit={t(prayer ? 'daily.title.prayer' : 'daily.title.declaration')} close={() => setShare(false)} />}
     {page === 'declaration' && !word.dawn && (canUse('declarationTopics') ? <View style={{ gap: 10 }}>
       <Label>{t('declaration.topics')}</Label>
-      <Body size={14}>{t('declaration.topicsHint')}</Body>
+      <Body size={14}>{t(prayer ? 'daily.prayerTopicsHint' : 'declaration.topicsHint')}</Body>
       <View role="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         {[undefined, ...topicList].map(id => <Card key={id ?? 'any'} role="radio" selected={word.topic === id}
           label={t(id ? topicNames[id] : 'declaration.anyTopic')}
@@ -191,6 +194,9 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
       {!stories.list.length && <Body>{t('story.none')}</Body>}
     </> : offers ? <TextLink onPress={upgrade}>{t('story.pastPaid')}</TextLink> : <Body>{t('free.story')}</Body>)}
     {page === 'journal' && state.ready && <>
+      {/* Which day she is writing, and where it goes, before she types a word. */}
+      <Label>{new Intl.DateTimeFormat(t.locale, { dateStyle: 'medium' }).format(new Date(`${today}T12:00:00`))}</Label>
+      <Body>{t('daily.journalWhere')}</Body>
       <TextInput
         accessibilityLabel={t('daily.note')}
         placeholder={t('daily.note')}

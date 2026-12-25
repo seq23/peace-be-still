@@ -2,15 +2,14 @@
 # build: store
 # breaks: Today stops showing the daily declaration (Morning Word's verse)
 diff --git a/app/app/(tabs)/today.tsx b/app/app/(tabs)/today.tsx
-index ed00700d..290d8d1c 100644
 --- a/app/app/(tabs)/today.tsx
 +++ b/app/app/(tabs)/today.tsx
-@@ -69,7 +69,7 @@ export default function Today() {
+@@ -76,7 +76,7 @@
        <JourneyRow />
        {canUse('streak') && <WeekStrip />}
        <ReminderOffer />
--      {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t('today.declaration.label'), word.key ? t(word.key) : word.text!, <>
-+      {false && canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t('today.declaration.label'), word.key ? t(word.key) : word.text!, <>
+-      {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t(prayer ? 'daily.title.prayer' : 'today.declaration.label'), word.key ? t(word.key) : word.text!, <>
++      {false && canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t(prayer ? 'daily.title.prayer' : 'today.declaration.label'), word.key ? t(word.key) : word.text!, <>
          {word.passage && <DeclarationVerse passage={word.passage} />}
-         <TextLink onPress={() => open('declaration')}>{t(word.dawn ? 'dawn.open' : 'daily.openDeclaration')}</TextLink>
+         <TextLink onPress={() => open('declaration')}>{t(word.dawn ? 'dawn.open' : prayer ? 'daily.openPrayer' : 'daily.openDeclaration')}</TextLink>
        </>, record.value.declarations.includes(dayKey(now)))}

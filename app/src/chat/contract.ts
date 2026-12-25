@@ -4,9 +4,11 @@ import type { Translation } from '../bible/core';
 import type { Settings } from '../model';
 
 /** The privacy words on the first "answers are AI" card, true for who reads it: a plan, the private first
- *  chat, or the free chat already agreed to. */
-export const disclosureWords = (paid: boolean, freeOk: boolean) =>
-  paid ? 'chat.paid.private' : freeOk ? 'chat.free.body' : 'chat.first.private';
+ *  chat, or the free chat already agreed to. A teen gets one sentence for all three: no route that takes a teen's
+ *  words may train on them (worker test/teen-routing.test.ts holds the route list to that), so the adult words
+ *  about free services training would be false on her screen. */
+export const disclosureWords = (paid: boolean, freeOk: boolean, teen: boolean) =>
+  teen ? 'chat.teen.noTraining' : paid ? 'chat.paid.private' : freeOk ? 'chat.free.body' : 'chat.first.private';
 
 export type ChatTurn = { role: 'user' | 'assistant'; text: string };
 export type ChatRequest = {

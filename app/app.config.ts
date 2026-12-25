@@ -52,14 +52,27 @@ export const MICROPHONE = {
   'zh-Hant': 'Peace Be Still 只在你為「寫下你自己的夜晚」錄下你的片刻時使用麥克風。錄音留在這支手機上，永遠不會上傳。',
 } as const;
 
+/** The words an iPhone would show if it ever asked for the photo library. My board uses the phone's own picker, which
+ *  asks for nothing, but the picture library's code names the permission, so the store wants the words. */
+export const PHOTOS = {
+  en: 'Peace Be Still copies only the pictures you choose onto your board. They stay on this phone and are never uploaded.',
+  es: 'Peace Be Still copia en tu tablero solo las fotos que elijas. Se quedan en este teléfono y nunca se suben.',
+  ko: 'Peace Be Still은 직접 고른 사진만 보드에 복사해요. 사진은 이 휴대폰에 남으며 업로드되지 않아요.',
+  'zh-Hans': 'Peace Be Still 只会把你选择的图片复制到画板上。图片保存在这部手机上，绝不上传。',
+  'zh-Hant': 'Peace Be Still 只會把你選擇的圖片複製到畫板上。圖片保存在這支手機上，永遠不會上傳。',
+} as const;
+
 const config: ExpoConfig = {
-  name: 'Peace Be Still', slug: 'peace-be-still', scheme: 'peacebestill', version: '1.0.3',
+  name: 'Peace Be Still', slug: 'peace-be-still', scheme: 'peacebestill', version: '1.0.4',
   orientation: 'portrait', userInterfaceStyle: 'automatic', plugins: [
     // One web bundle: the app is small, and lazy route chunks showed a blank screen while a slow phone fetched them.
     ['expo-router', { asyncRoutes: { web: false, default: 'development' } }],
     // Write your own night records her moment on iPhone only (kept on the phone, never uploaded); Android stays
     // playback only (RECORD_AUDIO blocked below), so the Play Data safety answers do not change.
     ['expo-audio', { enableBackgroundPlayback: true, recordAudioAndroid: false, microphonePermission: MICROPHONE.en }],
+    // My board: pictures only, from the phone's own picker. No camera. The microphone words are expo-audio's own
+    // above, repeated because this plugin would otherwise remove or replace them.
+    ['expo-image-picker', { photosPermission: PHOTOS.en, cameraPermission: false, microphonePermission: MICROPHONE.en }],
     ['expo-splash-screen', { image: './assets/icon.png', resizeMode: 'contain', backgroundColor: '#0E1A22' }],
     // Local notifications only (the one daily reminder): no push entitlement, no server, no token.
     ['expo-notifications', { enableRemoteNotifications: false }],
@@ -67,7 +80,19 @@ const config: ExpoConfig = {
     // Write your own night's folder stays out of Google backup and device transfer (the iPhone marks it at run time).
     './plugins/own-night-backup',
     // Gradle gets enough Metaspace for the release build (from 24 Nov 2026 it hung out of memory until the timeout).
-    './plugins/gradle-memory'],
+    './plugins/gradle-memory',
+    // The one home-screen widget: her wish, hidden behind a quiet line unless she chose to show it (src/widget/).
+    // The App Group and the extension's bundle id are registered at Apple under these exact names.
+    ['expo-widgets', {
+      bundleIdentifier: 'com.peacebestillapp.mobile.ExpoWidgetsTarget', groupIdentifier: 'group.com.peacebestillapp.mobile',
+      enableAndroid: true, enablePushNotifications: false,
+      widgets: [{
+        name: 'PBSWish', displayName: 'Peace Be Still', description: 'Peace Be Still',
+        ios: { supportedFamilies: ['systemSmall', 'systemMedium'] },
+        android: { minWidth: 110, minHeight: 110, targetCellWidth: 2, targetCellHeight: 2, resizeMode: 'both' },
+      }],
+    }],
+    './plugins/wish-widget'],
   // Over-the-air fixes (EAS Update, free tier): a phone checks at launch and uses a new JS bundle on the next
   // launch. An update only reaches builds of the SAME app version (runtimeVersion = appVersion), so a native change
   // ships as a new store version, never over the air. Publish only with scripts/ota-update.sh (it refuses a bundle

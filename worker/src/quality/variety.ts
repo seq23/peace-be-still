@@ -9,16 +9,19 @@
 // (her install). Not with other people's: 81 of 81 retried red-team answers went out with that check waived.
 //  - the same opening shape (first three words, stemmed),
 //  - the same closing shape (first three words of the last sentence, a verse reference as REF),
-//  - the same image (two or more shared pairs of content words, stemmed).
-// A match never writes a new answer by itself: the judge reads the draft and she has it if it passes
-// (index.ts). Nothing readable is kept: each
-// opener, closer and pair is stored only as a keyed hash (HMAC with IP_HASH_SECRET, 8 hex).
+//  - the same image (two or more shared pairs of content words, stemmed),
+//  - the same Bible verse as her newest answer (a verse she asked for by name is not counted).
+// The verses of her recent answers are listed to the model in the same call, so it picks another (index.ts). A match
+// never writes a second paid draft: the judge reads the draft and she has it if it passes; only a free model gets one
+// new try, and only for the same verse. Nothing of her words or ours is kept readable: each opener, closer and pair is
+// stored only as a keyed hash (HMAC with IP_HASH_SECRET, 8 hex), and each verse reference is stored encrypted
+// (AES-GCM, a key derived from the same secret), because the list has to be read back.
 // Self-contained (no app imports) so the red-team runner can load it under plain node.
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-export type Shape = { opener: string; closer: string; pairs: string[] };
+/** freeVerses: the verses of answers a free model wrote, the only ones a free model is ever told about. */
+export type Shape = { opener: string; closer: string; pairs: string[]; verses?: string[]; sealed?: string[]; freeVerses?: string[] };
 export const RECENT_MINE = 12;
-export const RECENT_ALL = 40;
 export const SHAPE_DAYS = 14;
 
 // Words that carry no image: function words (EN, ES) and the names of God every answer may use.
@@ -59,9 +62,10 @@ export function withoutTopic(shape: Shape, herText: string): Shape {
   return { ...shape, pairs: shape.pairs.filter(p => !p.split(' ').every(w => hers.has(w))) };
 }
 
-/** Problems for a draft against earlier answers (plain or hashed shapes, compared like for like). */
+/** Problems for a draft against earlier answers, newest first (plain or hashed shapes, compared like for like). */
 export function repeats(draft: Shape, recent: Shape[]): string[] {
   const problems = new Set<string>();
+  if (draft.verses?.some(x => recent[0]?.verses?.includes(x))) problems.add('repeat_verse');
   for (const r of recent) {
     if (draft.opener && draft.opener === r.opener) problems.add('repeat_opening');
     if (draft.closer && draft.closer === r.closer) problems.add('repeat_closing');
@@ -72,25 +76,51 @@ export function repeats(draft: Shape, recent: Shape[]): string[] {
 }
 
 const encoder = new TextEncoder();
-/** The same shape with every part replaced by a keyed 8-hex hash: comparable, not readable. */
+const sealKey = async (secret: string) => crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', encoder.encode(`verses|${secret}`)), 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function seal(ref: string, key: CryptoKey): Promise<string> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const box = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoder.encode(ref)));
+  return btoa(String.fromCharCode(...iv, ...box));
+}
+/** A row written under an older secret does not open: it is no verse, never an error. */
+async function open(sealed: string, key: CryptoKey): Promise<string> {
+  try {
+    const bytes = Uint8Array.from(atob(sealed), c => c.charCodeAt(0));
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, key, bytes.slice(12)));
+  } catch {
+    return '';
+  }
+}
+
+/** The same shape with opener, closer and pairs replaced by keyed 8-hex hashes, and the verses sealed for storage. */
 export async function hashShape(shape: Shape, secret: string): Promise<Shape> {
   const key = await crypto.subtle.importKey('raw', encoder.encode(`variety|${secret}`), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const h = async (s: string) => s ? [...new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(s))).slice(0, 4)].map(b => b.toString(16).padStart(2, '0')).join('') : '';
-  return { opener: await h(shape.opener), closer: await h(shape.closer), pairs: await Promise.all(shape.pairs.map(h)) };
+  const verses = shape.verses ?? [];
+  const seals = verses.length ? await sealKey(secret) : null;
+  return { opener: await h(shape.opener), closer: await h(shape.closer), pairs: await Promise.all(shape.pairs.map(h)), verses, sealed: await Promise.all(verses.map(x => seal(x, seals!))) };
 }
 
 type Row = { opener: string; closer: string; pairs: string };
-/** Her own last answers, as hashed shapes. */
-export async function recentShapes(db: D1Database, installId: string): Promise<Shape[]> {
-  const read = async (scope: string, n: number) => (await db.prepare('SELECT opener, closer, pairs FROM answer_shape WHERE scope = ? ORDER BY at DESC LIMIT ?').bind(scope, n).all<Row>()).results;
-  const rows = await read(installId, RECENT_MINE);
-  return rows.map(r => ({ opener: r.opener, closer: r.closer, pairs: r.pairs ? r.pairs.split(' ') : [] }));
+/** Her own last answers, as hashed shapes, newest first. The pairs column also holds the sealed verses, marked "v:"
+ *  (from a free answer) or "p:" (from a private one). */
+export async function recentShapes(db: D1Database, installId: string, secret: string): Promise<Shape[]> {
+  const rows = (await db.prepare('SELECT opener, closer, pairs FROM answer_shape WHERE scope = ? ORDER BY at DESC LIMIT ?').bind(installId, RECENT_MINE).all<Row>()).results;
+  const key = await sealKey(secret);
+  return Promise.all(rows.map(async r => {
+    const parts = r.pairs ? r.pairs.split(' ') : [];
+    const held = await Promise.all(parts.filter(p => /^[vp]:/.test(p)).map(async p => ({ free: p.startsWith('v:'), ref: await open(p.slice(2), key) })));
+    const found = held.filter(h => h.ref);
+    return { opener: r.opener, closer: r.closer, pairs: parts.filter(p => !/^[vp]:/.test(p)), verses: found.map(h => h.ref), freeVerses: found.filter(h => h.free).map(h => h.ref) };
+  }));
 }
 
-export async function saveShape(db: D1Database, installId: string, hashed: Shape, now: number): Promise<void> {
-  const insert = (scope: string) => db.prepare('INSERT INTO answer_shape (scope, at, opener, closer, pairs) VALUES (?, ?, ?, ?, ?)').bind(scope, now, hashed.opener, hashed.closer, hashed.pairs.join(' '));
-  const prune = (scope: string, keep: number) => db.prepare('DELETE FROM answer_shape WHERE scope = ? AND at < (SELECT min(at) FROM (SELECT at FROM answer_shape WHERE scope = ? ORDER BY at DESC LIMIT ?))').bind(scope, scope, keep);
-  await db.batch([insert(installId), insert('all'), prune(installId, RECENT_MINE), prune('all', RECENT_ALL)]);
+export async function saveShape(db: D1Database, installId: string, hashed: Shape, now: number, fromPrivate = false): Promise<void> {
+  const parts = [...hashed.pairs, ...(hashed.sealed ?? []).map(x => `${fromPrivate ? 'p' : 'v'}:${x}`)].join(' ');
+  await db.batch([
+    db.prepare('INSERT INTO answer_shape (scope, at, opener, closer, pairs) VALUES (?, ?, ?, ?, ?)').bind(installId, now, hashed.opener, hashed.closer, parts),
+    db.prepare('DELETE FROM answer_shape WHERE scope = ? AND at < (SELECT min(at) FROM (SELECT at FROM answer_shape WHERE scope = ? ORDER BY at DESC LIMIT ?))').bind(installId, installId, RECENT_MINE),
+  ]);
 }
 
 export type Lane = 'en' | 'es' | 'mindset';

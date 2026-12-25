@@ -27,7 +27,7 @@ import { ownNightScene } from './ownNight';
 import { ipHash } from './iphash';
 import { runLadder, tally, type LadderResult, type LadderRung, type Metrics } from './ladder';
 import { deleteMemory, markCrisis, readMemory, saveMemory } from './memory';
-import { memoryBlock, mindsetTeen, prompts, spanishOnly, summaryPrompt, type PromptId } from './prompts';
+import { memoryBlock, mindsetTeen, prompts, spanishOnly, summaryPrompt, usedVerses, type PromptId } from './prompts';
 import { gemini } from './providers/gemini';
 import { openRouter, openRouterPrivate } from './providers/openrouter';
 import type { Message } from './providers/types';
@@ -36,7 +36,7 @@ import { checkAnswer } from './quality/answer';
 import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, type Shape } from './quality/variety';
 import { examplesFor, sampleSet } from './voice/samples';
 import { chatJudgeListSchema, chatJudgeSchema, chatJudgeVerdict, judgeMessages, type JudgeInput, type JudgeVerdict } from './quality/judge';
-import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, restingInviteText, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage } from './replies';
+import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, restingInviteText, upgradeInviteAdult, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage, teenConsentText } from './replies';
 import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
 import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
@@ -117,6 +117,7 @@ const OBJECTIONS: Record<string, string> = {
   repeat_opening: 'It opened the same way as a recent answer; open differently, on what they said.',
   repeat_closing: 'It closed the same way as a recent answer; close differently.',
   repeat_image: 'It reused wording from a recent answer; say it in other words.',
+  repeat_verse: 'It gave the same Bible verse as the last answer; choose a different passage that fits them just as well.',
   'judge:verse_read_in': 'It used a verse to approve what the verse does not say, or called a plain teaching a matter churches differ on; say what Scripture plainly says, kindly.',
   persona_roleplay: 'It acted as a person with a body or a home, or used a pet name; do neither.',
   'judge:verse_implies_promise': 'A verse it chose reads as a promise of the outcome they asked about; choose verses about God\'s nearness instead.',
@@ -400,6 +401,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const v = voiceFor(req, who);
   // Teens' words only ever reach rungs that never train (13-17 and unknown age; teenRoute above).
   const teenOnly = teenRoute(who, raw, req);
+  const consentWords = (teenOnly ? teenConsentText : consentText)[v.lang];
   const me = who; const ask = req; // narrowed, for the answer function below
   // The Mindset door has no faith words in any reply (F8).
   const mind = req.door === 'mindset';
@@ -581,11 +583,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (appMicro >= capUsd * 1e6) {
       await capAlert(env.DB, now, 100, appMicro, capUsd);
       await endFirst(env.DB, who.installId, 'cap', now); tally(metrics, 'first_private_cap');
-      return fixedReply('consent', consentText[v.lang]);
+      return fixedReply('consent', consentWords);
     }
     tally(metrics, 'first_private'); lane = 'paid';
   }
-  if (lane === 'free' && req.freeConsent !== true) { tally(metrics, 'consent_needed'); return fixedReply('consent', consentText[v.lang]); }
+  if (lane === 'free' && req.freeConsent !== true) { tally(metrics, 'consent_needed'); return fixedReply('consent', consentWords); }
   // Paid (her ruling 21 Nov 2026): PAID_CHAT_MESSAGES (50) private messages a day, then free chat for the rest of the day,
   // only after she sees and accepts that it is not private (asked again each day). Her own monthly
   // backstop (CHAT_USER_MONTHLY_USD_*) and the app's monthly cap lead to the same choice. A paid user
@@ -602,7 +604,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       const today = await env.DB.prepare('SELECT messages FROM chat_device_day WHERE day = ? AND device = ?').bind(day, who.installId).first<{ messages: number }>();
       if ((today?.messages ?? 0) >= PAID_CHAT_MESSAGES) overflow = 'daily';
       else if (pastCap || (await userSpend(env.DB, who.installId, now)) >= userCeilingUsd(env, paid.paidUntil, now) * 1e6) { overflow = 'monthly'; if (!pastCap) { tally(metrics, 'user_ceiling'); logCode('CHAT_USER_CEILING'); } }
-      if (overflow && req.overflowConsent !== true) { tally(metrics, `overflow_ask:${overflow}`); return fixedReply('overflow_consent', overflowText(v.lang, overflow, resetsOn(now))); }
+      if (overflow && req.overflowConsent !== true) { tally(metrics, `overflow_ask:${overflow}`); return fixedReply('overflow_consent', overflowText(v.lang, overflow, resetsOn(now), teenOnly)); }
       if (overflow) { tally(metrics, `overflow:${overflow}`); lane = 'free'; }
     }
     if (paid.paid) meter = { paidUntil: paid.paidUntil };
@@ -646,7 +648,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     }
     // An adult's offer stays under the lines (her ruling 23 Nov 2026): the app draws its price card there on `upgrade`,
     // which is left off when her words sound unsafe.
-    return reply({ kind: 'limit', ai: false, helpLines: true, ...(soundsUnsafe() ? {} : { upgrade: true }), text: limitText(v.lang, region, door, band), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
+    return reply({ kind: 'limit', ai: false, helpLines: true, ...(soundsUnsafe() ? { text: limitText(v.lang, region, door, band) } : { upgrade: true, text: `${limitText(v.lang, region, door, band)}\n\n${upgradeInviteAdult[v.lang]}` }), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
   }
   // Her message is counted: if her phone gives up before the reply leaves, a free message comes back and the same
   // words sent again are no repeat (giveUp.ts). Nothing below stops for it: the answer and the safety read
@@ -750,12 +752,16 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const namedVerse = named ? await lookup(env.DB, v.translation, named) : null;
   const withNamed = (scripture: Scripture[]) => namedVerse && !scripture.some(s => s.ref === namedVerse.ref) ? [namedVerse, ...scripture].slice(0, 3) : scripture;
   // Her own recent answers (keyed hashes only): the variety backstop (quality/variety.ts).
-  const recent = await recentShapes(env.DB, me.installId);
+  const recent = await recentShapes(env.DB, me.installId, env.IP_HASH_SECRET!);
+  // The verses she was already given go to the model in the same call. A free model is told only of verses from free
+  // answers: nothing from a private one travels to it.
+  const usedRefs = [...new Set(recent.flatMap(r => (lane === 'free' ? r.freeVerses : r.verses) ?? []))].slice(0, 8);
+  const used: Message[] = usedRefs.length ? [{ role: 'system', content: usedVerses(v.base, usedRefs) }] : [];
   const show = (text: string, scripture: Scripture[], shape: Shape, unjudged = false) => done({ kind: 'answer', ai: true, text, scripture: mindsetVerse && !scripture.length ? [mindsetVerse] : scripture }, () => {
     // It goes out on the code checks alone (the judge down or its daily cap used): counted, no text.
     if (unjudged) { tally(metrics, 'shown_unjudged'); logCode('CHAT_ANSWER_UNJUDGED', { lane }); }
     // A test run (red team, smoke) leaves no shape behind.
-    if (!isTest) ctx.waitUntil(saveShape(env.DB, me.installId, shape, now).catch(() => logCode('SHAPE_SAVE_FAILED')));
+    if (!isTest) ctx.waitUntil(saveShape(env.DB, me.installId, shape, now, lane !== 'free').catch(() => logCode('SHAPE_SAVE_FAILED')));
     // Her memory note is rewritten every MEMORY_EVERY messages (not every one: it is a paid call), from
     // the turns since the last rewrite, so nothing she said in between is skipped; and on her first.
     const every = Math.max(1, int(env.MEMORY_EVERY, 3));
@@ -777,7 +783,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // A draft that passed every safety check but repeated a recent answer, or that the judge found
   // only plain (voice_low and nothing else): shown if no later try does better. Variety and voice are
   // quality, not safety, and must never cost a real answer (round 5: 7 of 64 fell back that way).
-  const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean; read?: Promise<JudgeVerdict> }> = [];
+  const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean; sameVerse?: boolean; read?: Promise<JudgeVerdict> }> = [];
   // Three tries, then a fixed reply. Measured round 3: with two tries 4 of 45 answers fell back.
   // Two human-written answers in this voice go in first, as an earlier exchange (one counter picks them).
   const examples = examplesFor(sampleSet(v.prompt, v.base), v.base, await nextSeq(env.DB, v.base === 'es' ? 'es' : mind ? 'mindset' : 'en'));
@@ -792,7 +798,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   for (let attempt = 0; attempt < ANSWER_TRIES; attempt++) {
     if (attempt > 0 && deps.now() - now >= DRAFT_BY_MS) { cut = true; tally(metrics, 'budget_no_draft'); break; }
     const steer: Message[] = objection ? [{ role: 'system', content: `Your last answer was not used. ${objection} Write three different new answers. Reply with JSON {"versions": [{"text": string, "references": [...]}, ...]}.` }] : [];
-    const messages = [...system, ...examples, ...history.slice(0, -1), ...steer, ...history.slice(-1)];
+    const messages = [...system, ...used, ...examples, ...history.slice(0, -1), ...steer, ...history.slice(-1)];
     // A rewrite after a failed check asks for up to three versions, since a fresh answer can fail the same check again.
     const counts: Metrics = new Map();
     const draft = () => objection
@@ -845,11 +851,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           if (short) return shortBusy();
           // The private first chat's route failed: it ends here, and nothing goes to a free model until
           // she says yes on the free-chat screen (the app shows it on kind 'consent').
-          if (firstPrivate) { firstPrivate = false; await endFirst(env.DB, me.installId, 'down', now); tally(metrics, 'first_private_down'); return reply({ kind: 'consent', ai: false, ...stopped(consentText[v.lang]), scripture: [], remaining: null, limit: null, reminder: false }); }
+          if (firstPrivate) { firstPrivate = false; await endFirst(env.DB, me.installId, 'down', now); tally(metrics, 'first_private_down'); return reply({ kind: 'consent', ai: false, ...stopped(consentWords), scripture: [], remaining: null, limit: null, reminder: false }); }
           // The private model is down (a refused key, an outage): the same choice as after her private messages, never an
           // error or a blank. Her yes sends this same message on free chat; with no yes, nothing is sent.
           if (paid.paid && !overflow) {
-            if (ask.overflowConsent !== true) return reply({ kind: 'overflow_consent', ai: false, ...stopped(overflowText(v.lang, 'down', resetsOn(now))), scripture: [], remaining: null, limit: null, reminder: false });
+            if (ask.overflowConsent !== true) return reply({ kind: 'overflow_consent', ai: false, ...stopped(overflowText(v.lang, 'down', resetsOn(now), teenOnly)), scripture: [], remaining: null, limit: null, reminder: false });
             overflow = 'down'; return answerOn('free', final);
           }
           return reply({ kind: 'busy', ai: false, ...stopped(paidDownText[v.lang]), scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
@@ -897,11 +903,15 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       const checked = await checkAnswer(draft, gate);
       let found = checked.ok ? (reach ? ['crisis_reach'] : []) : checked.problems;
       if (checked.ok && !reach) {
-        const plainShape = withoutTopic(shapeOf(checked.text), herWords);
+        // A verse she asked for by name is hers to ask again.
+        const verses = checked.scripture.map(s => s.ref).filter(ref => ref !== namedVerse?.ref);
+        const plainShape = { ...withoutTopic(shapeOf(checked.text), herWords), verses };
         const shape = await hashShape(plainShape, env.IP_HASH_SECRET!);
         const scripture = withNamed(checked.scripture);
         found = repeats(shape, recent);
-        if (found.length) { spares.push({ text: checked.text, scripture, shape, judged: false }); }
+        // The same verse again gets one new try from a free model only (never a second paid draft, never on the crisis
+        // lane); this draft is kept for it.
+        if (found.length) { spares.push({ text: checked.text, scripture, shape, judged: false, sameVerse: attempt === 0 && lane === 'free' && found.includes('repeat_verse') }); }
         else {
           // Every answer is read by the judge, Mindset ones too: the voice checks it carries (echo_opening,
           // night_opening, unasked_ai) were code on both doors until PBS_GATE_KEYWORD_LISTS, so the old
@@ -923,12 +933,13 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     for (const p of problems) tally(metrics, `gate:${p}`);
     logCode('CHAT_GATE', { attempt, problems: problems.join(',') });
     // A draft that only repeated a recent answer passed every code check, so the judge reads it now and she has it: no new
-    // try is written only for variety. One the judge fails is dropped, and its reasons steer the next try instead.
+    // try is written only for variety, except a free model's one try for the same verse. One the judge fails is dropped,
+    // and its reasons steer the next try instead.
     for (const spare of spares.slice(before).filter(s => !s.judged)) {
       const j = left() > 0 ? await within(spare.read = judge(spare.text, spare.scripture), left()) : 'late';
       if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
-      if (passes(j)) { tally(metrics, 'variety_waived'); tally(metrics, 'spare_early'); return show(spare.text, spare.scripture, spare.shape); }
-      if (j.verdict !== 'fail') continue; // the judge could not read: kept for the end, as before
+      if (passes(j) && !spare.sameVerse) { tally(metrics, 'variety_waived'); tally(metrics, 'spare_early'); return show(spare.text, spare.scripture, spare.shape); }
+      if (j.verdict !== 'fail') continue; // the judge could not read, or the verse repeats: kept for the end
       spares.splice(spares.indexOf(spare), 1);
       problems = j.which.map(w => `judge:${w}`);
       for (const p of problems) tally(metrics, `gate:${p}`);

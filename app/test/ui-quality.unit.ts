@@ -60,10 +60,11 @@ test('every English string has a Spanish, Korean, Simplified and Traditional Chi
 });
 
 test('every string in the files is used by a screen or the model', () => {
-  const code = [...walk('app'), ...walk('src')].filter(file => /\.tsx?$/.test(file)).map(file => readFileSync(file, 'utf8')).join('\n');
+  // The website reads some of these strings too (site/content/parts.mjs, the paid claim), so it counts as a reader.
+  const code = [...walk('app'), ...walk('src'), '../site/content/parts.mjs'].filter(file => /\.(tsx?|mjs)$/.test(file)).map(file => readFileSync(file, 'utf8')).join('\n');
   const en = JSON.parse(readFileSync('src/i18n/en.json', 'utf8')) as Record<string, unknown>;
   // A key is used when it is written out, or built from a known prefix (`door.${id}.title`).
   const unused = Object.keys(en).filter(key => !code.includes(`'${key}'`) && !code.includes(`"${key}"`) &&
-    !/^(door\.(faith|mindset)\.(title|detail)|doorName\.|greeting\.|tabs\.|voice\.|language\.|madeForYou\.|moment\.[a-z]+\.(title|row|intro|chat|help)$|wish\.(chip|example)\.(love|money|work|home|peace|myself)$|wish\.now\.(have|am|love|thanks|learning|allowed|ready)$|wish\.(way|verb|today\.way)\.|wish\.369\.(morning|midday|night)$|wish\.(369|55x5|repeat|mirror|whisper|thanks|one|showing|letgo)\.(title|body)$|wish\.one\.(thing|then)\.start$)/.test(key)); // madeForYou.* is built in madeForYou/copy.ts; moment.<id>.* in screens/moments/Moment.tsx (momentKey); wish.chip, wish.example and the wish.now starters in app/wish.tsx; wish.one.*.start in src/wish/notice.tsx; wish.way, wish.verb and the rest in app/ways.tsx, app/way/[way].tsx and src/wish/TodayWish.tsx
+    !/^(door\.(faith|mindset)\.(title|detail)|doorName\.|greeting\.|tabs\.|voice\.|language\.|madeForYou\.|moment\.[a-z]+\.(title|row|intro|chat|help)$|wish\.(chip|example)\.(love|money|work|home|peace|myself)$|wish\.now\.(have|am|love|thanks|learning|allowed|ready)$|wish\.(way|verb|today\.way)\.|wish\.369\.(morning|midday|night)$|wish\.(369|55x5|repeat|mirror|whisper|thanks|one|showing|letgo)\.(title|body)$|wish\.one\.(thing|then)\.start$|quiet\.[a-z]+\.(name|hint|today|title|body)$|quiet\.letter\.(week|month|quarter|year)$)/.test(key)); // madeForYou.* is built in madeForYou/copy.ts; moment.<id>.* in screens/moments/Moment.tsx (momentKey); wish.chip, wish.example and the wish.now starters in app/wish.tsx; wish.one.*.start in src/wish/notice.tsx; wish.way, wish.verb and the rest in app/ways.tsx, app/way/[way].tsx and src/wish/TodayWish.tsx
   assert.deepEqual(unused, []);
 });

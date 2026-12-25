@@ -181,10 +181,18 @@ test('every selling line on the paywall is mapped to a tap-through step, and its
   const flows = ['tap-through.json', 'tap-through-own-night.json'].map(f => JSON.parse(read(f)));
   const flow = { journeys: flows.flatMap(f => f.journeys), promises: flows.flatMap(f => f.promises), native_only: flows.flatMap(f => f.native_only ?? []) };
   const source = read('app/app/paid/index.tsx');
-  const block = source.slice(source.indexOf('<View style={{ gap: 8 }}>'), source.indexOf("t('paid.madeForYouNote')") + 30);
+  const end = source.indexOf('{paid ? <Body');
+  assert.ok(end > 0 && source.indexOf("'paid.madeForYouNote'") < end, 'the selling lines are on the paywall');
+  const block = source.slice(source.indexOf('<View style={{ gap: 8 }}>'), end);
   const faith = /faith: \[([^\]]+)\]/.exec(source)![1];
   const keys = [...new Set([...block.matchAll(/'(paid\.[A-Za-z.]+)'/g), ...faith.matchAll(/'(paid\.[A-Za-z.]+)'/g)].map(m => m[1]))]
     .filter(k => k !== 'paid.chatHeadlineMindset');
+  // A teen reads her own words for three of these lines. The tap-through walks an adult, so hers are held by the
+  // render test (screens.render.tsx, "a teen on the paywall"); each one stands beside the adult line it replaces.
+  const teenKeys = keys.filter(k => k.endsWith('Teen'));
+  // An adult's words about training are the fair-use sentence, so it is the line beside the teen's.
+  for (const k of teenKeys) assert.ok(keys.includes(k === 'paid.noTrainingTeen' ? 'paid.fairUse' : k.slice(0, -4)), `${k} has no adult line beside it`);
+  for (const k of teenKeys) keys.splice(keys.indexOf(k), 1);
   assert.ok(keys.length >= 8, `only ${keys.length} selling lines read from the paywall`);
   // The faith door's price screen (paywall) and the Mindset door's (paywall-mindset: Write your own night, adults only).
   const mapped = (flow.promises as Array<{ text: string; on: string; built?: string; native_only?: string }>).filter(p => p.on === 'paywall:plans' || p.on === 'paywall-mindset:plans');
@@ -213,15 +221,26 @@ const AFTER: Record<string, RegExp> = {
   'zh-Hant': /免費 AI 服務可能會使用你輸入的內容，使用前我們會先問你/,
 };
 
+// The free-chat card names a plan with the fair-use line itself (her ruling 24 Dec 2026), which says it this way.
+const IF_YES: Record<string, RegExp> = {
+  en: /After that, if you say yes, chat keeps going on free AI services that may use what you type/,
+  es: /Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes/,
+  ko: /그 뒤에는 동의하면, 이용할 수 있을 때 무료 AI 서비스에서 대화가 이어져요\. 이 서비스는 내가 쓴 내용을 사용할 수 있어요/,
+  'zh-Hans': /之后，如果你同意，聊天会在可用的免费 AI 服务上继续，这些服务可能会使用你输入的内容/,
+  'zh-Hant': /之後，如果你同意，聊天會在可用的免費 AI 服務上繼續，這些服務可能會使用你輸入的內容/,
+};
+
 test('every consent line names the daily count of a plan and what the free services may do after it', () => {
   for (const [lang, after] of Object.entries(AFTER)) {
     const words = JSON.parse(read(`app/src/i18n/${lang}.json`));
-    for (const key of ['chat.free.private', 'chat.paid.private', 'chat.limit.firstPrivate', 'chat.limit.firstPrivateNoPrice']) {
+    for (const key of ['paid.fairUse', 'chat.paid.private', 'chat.limit.firstPrivate', 'chat.limit.firstPrivateNoPrice']) {
       assert.ok(String(words[key]).includes('%{count}'), `${lang} ${key} names no count`);
     }
-    for (const key of ['chat.free.private', 'chat.paid.private', 'chat.first.private']) {
+    for (const key of ['chat.paid.private', 'chat.first.private']) {
       assert.match(String(words[key]), after, `${lang} ${key} does not say what comes after`);
     }
+    assert.ok(String(words['chat.free.private']).includes('%{line}'), `${lang} chat.free.private does not carry the fair-use line`);
+    assert.match(String(words['paid.fairUse']), IF_YES[lang], `${lang} paid.fairUse does not say what comes after`);
     const reply = lang === 'en' || lang === 'es' ? read('worker/src/replies.ts') : String(JSON.parse(read(`worker/src/replies.${lang}.json`)).consent);
     assert.match(reply, after, `${lang}: the Worker's consent reply does not say what comes after`);
   }
@@ -262,10 +281,12 @@ test('NEGATIVE: no app line, server reply, legal page or store text promises pri
 });
 
 test('the first card shows the words that are true for who reads it, and a yes to the old words is asked again', () => {
-  assert.equal(disclosureWords(true, false), 'chat.paid.private');
-  assert.equal(disclosureWords(true, true), 'chat.paid.private');
-  assert.equal(disclosureWords(false, true), 'chat.free.body');
-  assert.equal(disclosureWords(false, false), 'chat.first.private'); // only the private first chat reaches here
+  assert.equal(disclosureWords(true, false, false), 'chat.paid.private');
+  assert.equal(disclosureWords(true, true, false), 'chat.paid.private');
+  assert.equal(disclosureWords(false, true, false), 'chat.free.body');
+  assert.equal(disclosureWords(false, false, false), 'chat.first.private'); // only the private first chat reaches here
+  // A teen: one sentence in all three, never words about a service training on hers.
+  for (const [paid, freeOk] of [[true, false], [false, true], [false, false]]) assert.equal(disclosureWords(paid, freeOk, true), 'chat.teen.noTraining');
   assert.doesNotMatch(read('app/src/chat/api.ts'), /'peace-be-still-chat-disclosure'/);
   assert.doesNotMatch(read('app/src/chat/ChatScreen.tsx'), /'peace-be-still-free-chat-consent'/);
 });
@@ -301,4 +322,24 @@ test('the price screen, legal pages and site say "up to" the paid count, never a
   const line = `Up to ${PAID_CHAT_MESSAGES} messages a day that the AI service does not use to improve its AI`;
   assert.ok(read('legal/terms.md').includes(line), 'terms');
   assert.ok(read('site/public/llms-full.txt').includes(line), 'the built site');
+});
+
+test('one word for the paid plan in each language; only the store\'s own lines say "subscription"', () => {
+  // paid.apple and paid.play.* quote the stores' terms; the night consent names Google's own paid tier.
+  const theirs = /^paid\.(apple|play\.)|nothingToRestore$|^ownNight\.consent\.body$/;
+  const other: Record<string, RegExp> = { en: /subscri|\bmembers?\b/i, es: /suscri|membres/i, ko: /구독|요금제|멤버십/, 'zh-Hans': /订阅|会员/, 'zh-Hant': /訂閱|會員/ };
+  for (const [lang, word] of Object.entries(other)) {
+    // A counted line is an object (one, other): read all of its words.
+    const lines = Object.entries(JSON.parse(read(`app/src/i18n/${lang}.json`)) as Record<string, string | object>).filter(([key]) => !theirs.test(key)).map(([key, v]) => [key, typeof v === 'string' ? v : Object.values(v).join(' ')] as const);
+    assert.ok(lines.length > 300, `${lang}: ${lines.length} lines read`);
+    for (const [key, line] of lines) assert.doesNotMatch(line, word, `${lang} ${key}`);
+  }
+});
+
+test('only these strings say "Unlimited", in all five languages: each is shown beside paid.fairUse (render tests)', () => {
+  const beside = ['chat.limit.upgrade', 'chat.limit.upgradeNoPrice', 'paid.chatHeadline', 'paid.chatHeadlineMindset', 'paid.offer.head.faith', 'paid.offer.body.mindset', 'paid.offer.body.mindsetOwnNight', 'paid.offer.cta.faith'];
+  for (const lang of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant']) {
+    const all = JSON.parse(read(`app/src/i18n/${lang}.json`)) as Record<string, string>;
+    assert.deepEqual(Object.keys(all).filter(key => /unlimited|ilimitad|무제한|无限|無限/i.test(all[key]!)).sort(), [...beside].sort(), lang);
+  }
 });

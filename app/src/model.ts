@@ -76,6 +76,9 @@ export type Settings = {
   dawnStart?: string;
   /** Mindset door only: she turned on "Weave scripture in" (a stored verse with her morning line and chat answers). */
   scripture?: boolean;
+  /** Mindset door only: the id of the wish whose words she chose to show on the home-screen widget. Absent, or
+   * any other wish's id, keeps the widget on its quiet line. */
+  widgetWish?: string;
 };
 
 export const initial: Settings = { door: null, age: null, voice: 'plain', language: 'en' };
@@ -103,6 +106,7 @@ export function migrateSettings(raw: unknown, now = Date.now()): Settings {
     opened: Array.isArray(saved.opened) ? saved.opened.filter(day => typeof day === 'string' && DAY.test(day)) : undefined,
     dawnStart: typeof saved.dawnStart === 'string' && DAY.test(saved.dawnStart) ? saved.dawnStart : undefined,
     scripture: saved.scripture === true || undefined,
+    widgetWish: typeof saved.widgetWish === 'string' && saved.widgetWish ? saved.widgetWish : undefined,
   };
 }
 

@@ -90,7 +90,10 @@ test('the upgrade card states the free count the gate really uses, in every lang
   for (const [key, locale] of keys.flatMap(k => ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => [k, l] as const))) {
     const body = t(key, { count: FREE_SHORTS_LIMIT, locale });
     assert.ok(body.includes(String(FREE_SHORTS_LIMIT)), `${locale}: "${body}" does not state ${FREE_SHORTS_LIMIT}`);
-    assert.doesNotMatch(body, /%\{|missing|\b10\b|\bten\b|\bdiez\b|열 편|十/, `${locale}: "${body}"`);
+    // "ten" is the Spanish imperative of "tener" ("Únete y ten…"), so each number word is read in its own language.
+    const word = locale === 'en' ? /\bten\b/i : locale === 'es' ? /\bdiez\b/i : /$^/;
+    assert.doesNotMatch(body, /%\{|missing|\b10\b|열 편|十/, `${locale}: "${body}"`);
+    assert.doesNotMatch(body, word, `${locale}: "${body}"`);
   }
 });
 

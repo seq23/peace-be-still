@@ -12,6 +12,8 @@ const chapters: Array<[string, number]> = [['PSA', 46], ['PSA', 130], ['PSA', 34
   ['MAT', 11], ['MAT', 6], ['MAT', 24], ['ROM', 8], ['ROM', 6], ['ROM', 10], ['1PE', 5], ['2SA', 13], ['2CO', 12], ['HEB', 13], ['1TI', 4], ['PRO', 3], ['ECC', 3], ['EPH', 2], ['1JO', 1],
   ['1CO', 12], ['2CO', 9], ['PSA', 37], ['PSA', 13], ['PSA', 55], ['MAT', 9], ['MAT', 22], ['ROM', 1], ['PRO', 22], ['PSA', 101], ['1TH', 4],
   ['1CO', 6], ['1CO', 7], ['SOL', 2], ['SOL', 8], ['LAM', 3], ['MAT', 5], ['MAT', 21],
+  // The passages for real messes (real-messes.test.ts) not already above.
+  ['MAR', 5], ['MAT', 1], ['LUK', 12], ['PRO', 12],
   // The Mindset door's optional verses (app/src/mindsetVerses.ts) not already above.
   ['ROM', 12], ['HEB', 11], ['ISA', 26], ['2TI', 1], ['PRO', 4], ['2CO', 4], ['JOS', 1]];
 const seed = Number(process.env.PBS_SEED ?? Date.now() % 2147483647);

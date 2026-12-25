@@ -2,7 +2,8 @@
 import { contentLanguage, isCjk } from '../../src/i18n';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from '../../src/ui/Text';
 import { dayKey, journeyById } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { Body, Card, Chevron, Label, NAME_SCALE, Screen, TextLink, hangulWords, styles, useBigText, usePalette } from '../../src/ui';
@@ -38,6 +39,7 @@ export default function Today() {
   const record = daily.useRecord();
   const { today: story } = useStories(now);
   const word = useDeclaration(now);
+  const prayer = word.key === 'daily.prayer';
   const open = (page: DailyPage) => router.push({ pathname: '/today/[page]', params: { page } });
   const faith = settings.door !== 'mindset';
   const nights = faith ? journeyById('psalm-nights')! : journeyById('imagination-nights')!;
@@ -75,16 +77,16 @@ export default function Today() {
       <JourneyRow />
       {canUse('streak') && <WeekStrip />}
       <ReminderOffer />
-      {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t('today.declaration.label'), word.key ? t(word.key) : word.text!, <>
+      {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t(prayer ? 'daily.title.prayer' : 'today.declaration.label'), word.key ? t(word.key) : word.text!, <>
         {word.passage && <DeclarationVerse passage={word.passage} />}
-        <TextLink onPress={() => open('declaration')}>{t(word.dawn ? 'dawn.open' : 'daily.openDeclaration')}</TextLink>
+        <TextLink onPress={() => open('declaration')}>{t(word.dawn ? 'dawn.open' : prayer ? 'daily.openPrayer' : 'daily.openDeclaration')}</TextLink>
       </>, record.value.declarations.includes(dayKey(now)))}
       {faith && canUse(pages.story.feature) && story && item(t('today.story.label'), story.title, <>
         {isCjk(t.locale) && <Body size={14}>{t('content.storyInEnglish')}</Body>}
         <TextLink onPress={() => open('story')}>{t('daily.openStory')}</TextLink>
       </>)}
       {faith && canUse(pages.story.feature) && <ShortsRow todayStoryId={story?.id} />}
-      {!faith && canUse(pages.journal.feature) && <TodayWish now={now}
+      {!faith && canUse(pages.journal.feature) && <TodayWish
         before={item(t('today.scene.label'), t('today.scene.text'), <TextLink onPress={() => open('journal')}>{t('daily.title.journal')}</TextLink>)} />}
       {settings.journey === 'living-in-the-end' && <OwnNightEntry />}
       <Card style={{ paddingVertical: 12 }}>

@@ -25,6 +25,16 @@ const isList = (text: string | null) => {
   try { return Array.isArray(JSON.parse(text)); } catch { return false; }
 };
 
+/** Words typed in the editor and not saved yet: in the same kept-out folder, so "Delete all" takes them too. */
+export const DRAFT_FILE = 'draft.json';
+export const DRAFT_NEXT = 'draft.json.tmp';
+export interface DraftShelf { load(): Promise<string | null>; keep(text: string): Promise<void> }
+
+const isRecord = (text: string | null) => {
+  if (text === null) return false;
+  try { const value: unknown = JSON.parse(text); return typeof value === 'object' && value !== null && !Array.isArray(value); } catch { return false; }
+};
+
 /** The one safe way to keep a whole file: a new copy is written beside it and then moved into place, so a write
  *  that fails (a full phone) or is cut off never touches the good one. `whole` says a text is complete.
  *  Saved nights (below) and My wish (../wish/phone.ts) both keep their file this way. */
@@ -76,5 +86,13 @@ export function createShelf(files: ShelfFiles) {
       list.write(value);
     },
   };
-  return { ready, storage };
+  const typed = safeFile(files, DRAFT_FILE, DRAFT_NEXT, isRecord);
+  const drafts: DraftShelf = {
+    async load() {
+      try { ready(); } catch { /* as for the list: reading writes nothing */ }
+      return typed.read();
+    },
+    async keep(text) { ready(); typed.write(text); },
+  };
+  return { ready, storage, drafts };
 }

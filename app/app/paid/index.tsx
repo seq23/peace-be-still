@@ -1,18 +1,23 @@
 import { Redirect, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Linking, Platform, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, View } from 'react-native';
+import { Text, TextInput } from '../../src/ui/Text';
 import type { PurchasesPackage } from 'react-native-purchases';
 import { reviewOpen, type ReviewResult } from '../../src/chat/api';
 import { PAID_CHAT_MESSAGES } from '../../src/gates';
 import { onboarded, startRoute } from '../../src/model';
 import { usePurchases } from '../../src/purchases/provider';
 import { plansFrom, type Plan } from '../../src/purchases/revenuecat';
+import { yearlySaving } from '../../src/purchases/saving';
 import { APPLE_SUBSCRIPTIONS, PLAY_SUBSCRIPTIONS } from '../../src/purchases/subscriptions';
 import type { Key } from '../../src/i18n';
+import { siteLinks } from '../../src/links';
 import { useSettings, useT } from '../../src/settings';
 import { fonts } from '../../src/theme/tokens';
 import { Body, Card, NAME_SCALE, PillButton, Screen, TextLink, Title, styles, usePalette } from '../../src/ui';
 import { showsOwnNight } from '../../src/ownNight/Entry';
+import { boardOffered } from '../../src/board/open';
+import { boardCanRun } from '../../src/board/phone';
 
 const planOrder = ['yearly', 'monthly'] as const;
 const planCopy = {
@@ -86,6 +91,8 @@ export default function PaidScreen() {
   if (settings.age === 'child') return <Redirect href="/settings" />;
 
   const busy = status === 'buying' || status === 'restoring';
+  // A teen's words are never training data on any route (see chat/contract disclosureWords).
+  const teen = settings.age === 'teen';
   const offers = plans?.preview ?? plans?.live;
   const pkg = plans?.live?.[selected];
   const values = { price: offers?.[selected].product.priceString ?? '' };
@@ -93,8 +100,7 @@ export default function PaidScreen() {
     setLinkFailed(false);
     void Linking.openURL(url).catch(() => setLinkFailed(true));
   };
-  const site = 'https://peacebestillapp.com';
-  const spanish = t.locale === 'es';
+  const links = siteLinks(t.locale);
   const shop = Platform.OS === 'android' ? playCopy : appleCopy;
   const message = status === 'pending' && settings.age === 'teen' ? 'paid.askToBuy' : statusCopy[status](shop);
 
@@ -102,24 +108,32 @@ export default function PaidScreen() {
     <Screen>
       <TextLink onPress={() => router.canGoBack() ? router.back() : router.replace('/settings')}>{t('paid.close')}</TextLink>
       <View style={{ gap: 6 }}>
-        <Title>{t('paid.title')}</Title>
+        {/* At the largest iOS text the words under it pass the usual title cap, so this one may grow as far as the names do. */}
+        <Title maxScale={NAME_SCALE}>{t('paid.title')}</Title>
         <Body size={15}>{t('paid.intro')}</Body>
       </View>
       <View style={{ gap: 8 }}>
         {/* Her ruling 24 Nov 2026: "Unlimited" is the headline, like the competitors; the private limit is the small
             print right under it (smaller, muted, from PAID_CHAT_MESSAGES), then the training promise. */}
         <Body size={16} muted={false}>{t(settings.door === 'mindset' ? 'paid.chatHeadlineMindset' : 'paid.chatHeadline')}</Body>
-        <Body size={13}>{t('paid.fairUse', { count: PAID_CHAT_MESSAGES })}</Body>
-        {/* paid.noTraining says "never used to train AI", not "not kept": Google's Gemini API Additional Terms
+        <Body size={13}>{t(teen ? 'paid.fairUseTeen' : 'paid.fairUse', { count: PAID_CHAT_MESSAGES })}</Body>
+        {/* A teen's line. An adult's training words are the fair-use sentence above (main, 24 Dec 2026: the second
+            line repeated it). It says "not used to train AI", not "not kept": Google's Gemini API Additional Terms
             (effective 23 Mar 2026, aistudio.google.com/docs/terms, read 21 Nov 2026) say that for Paid Services
             "Google logs prompts and responses for a limited period of time" for abuse monitoring, and "doesn't use
             your prompts ... or responses to improve our products". Gemini is the paid backup and the crisis model. */}
-        <Body size={14} muted={false}>{t('paid.noTraining')}</Body>
-        {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].map(key => <Body key={key} size={15} muted={false}>{t(key)}</Body>)}
+        {teen && <Body size={14} muted={false}>{t('paid.noTrainingTeen')}</Body>}
+        {/* "Private" is the chat's promise, not Made for you's: its notes go to free models first (her ruling 21 Nov
+            2026), said in small print directly under the bullet it explains. */}
+        {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].map(key => (
+          <View key={key}>
+            <Body size={15} muted={false}>{t(key)}</Body>
+            {key === 'paid.nights' && <Body size={13}>{t(teen ? 'paid.madeForYouNoteTeen' : 'paid.madeForYouNote')}</Body>}
+          </View>
+        ))}
         {/* Write your own night: Mindset door, 18 and over, on a binary that has it (a teen is never sold what a teen never gets). */}
         {showsOwnNight(settings) && <Body size={15} muted={false}>{t('paid.ownNight')}</Body>}
-        {/* "Private" is the chat's promise, not Made for you's: its notes go to free models first (her ruling 21 Nov 2026). */}
-        <Body size={13}>{t('paid.madeForYouNote')}</Body>
+        {settings.door === 'mindset' && boardOffered(settings, boardCanRun()) && <Body size={15} muted={false}>{t('paid.board')}</Body>}
       </View>
       {paid ? <Body muted={false}>{t('paid.active')}</Body> : null}
       {!paid && offers ? (
@@ -131,9 +145,11 @@ export default function PaidScreen() {
             const equivalent = plan === 'yearly' && product.pricePerMonthString
               ? t('paid.equivalent', { price: product.pricePerMonthString })
               : null;
+            const percent = plan === 'yearly' ? yearlySaving(product.price, offers.monthly.product.price) : null;
+            const saving = percent === null ? null : t('paid.save', { percent });
             return (
               <Card key={plan} role="radio" selected={plan === selected} onPress={() => select(plan)}
-                label={`${name}, ${product.priceString} ${period}${equivalent ? `, ${equivalent}` : ''}`}
+                label={`${name}, ${product.priceString} ${period}${equivalent ? `, ${equivalent}` : ''}${saving ? `, ${saving}` : ''}`}
                 style={styles.row}>
                 <Text aria-hidden maxFontSizeMultiplier={NAME_SCALE} style={{ color: plan === selected ? c.accent : c.muted }}>{plan === selected ? '●' : '○'}</Text>
                 <View style={styles.grow}>
@@ -142,6 +158,8 @@ export default function PaidScreen() {
                     <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.mono, fontSize: 17, color: c.ink }}>{product.priceString}</Text>
                     {` ${period}${equivalent ? `, ${equivalent}` : ''}`}
                   </Body>
+                  {/* Smaller than the billed price above it (App Review 3.1.2: the billed amount is the largest). */}
+                  {saving ? <Text testID="yearly-saving" maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.strong, fontSize: 15, lineHeight: 20, color: c.accent }}>{saving}</Text> : null}
                 </View>
               </Card>
             );
@@ -180,8 +198,8 @@ export default function PaidScreen() {
       </Card>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 20 }}>
         <TextLink disabled={!store || busy} onPress={() => { void restore(); }}>{t('paid.restore')}</TextLink>
-        <TextLink onPress={() => open(site + (spanish ? '/es/terminos' : '/terms'))}>{t('paid.terms')}</TextLink>
-        <TextLink onPress={() => open(site + (spanish ? '/es/privacidad' : '/privacy'))}>{t('paid.privacy')}</TextLink>
+        <TextLink onPress={() => open(links.terms)}>{t('paid.terms')}</TextLink>
+        <TextLink onPress={() => open(links.privacy)}>{t('paid.privacy')}</TextLink>
       </View>
       {linkFailed ? <Body size={14}>{t('paid.linkFailed')}</Body> : null}
       {/* Google Play's reviewer only: App Review buys in the sandbox, and Apple forbids an own unlock (3.1.1). */}

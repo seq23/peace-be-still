@@ -1,15 +1,19 @@
 // Settings, pushed from More. App-level, so it follows the app language even inside Mi Refugio.
+import Constants from 'expo-constants';
 import { Redirect, useRouter } from 'expo-router';
-import React from 'react';
-import { Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Linking, View } from 'react-native';
+import { Text } from '../src/ui/Text';
 import { LANGUAGES } from '../src/i18n';
 import { onboarded, startRoute, voicesFor, type Language, type Voice } from '../src/model';
 import { useSettings, useT } from '../src/settings';
-import { BackLink, Card, Label, LinkRow, NAME_SCALE, Screen, SwitchRow, Title, usePalette } from '../src/ui';
+import { BackLink, Body, Card, Label, LinkRow, NAME_SCALE, Screen, SwitchRow, Title, usePalette } from '../src/ui';
 import { fonts } from '../src/theme/tokens';
 import { MadeForYouSettings } from '../src/madeForYou/Settings';
 import { ReminderSettings } from '../src/reminders';
 import { PaidButton } from '../src/purchases/PaidOffer';
+import { siteLinks } from '../src/links';
+import { WidgetSettings } from '../src/widget/Settings';
 
 export default function SettingsScreen() {
   const { settings, save } = useSettings();
@@ -18,8 +22,17 @@ export default function SettingsScreen() {
   const tabs = useT('journey');
   const c = usePalette();
   const router = useRouter();
+  const [linkFailed, setLinkFailed] = useState(false);
   const voices = voicesFor(settings.age);
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
+  const links = siteLinks(settings.language);
+  const open = (url: string) => {
+    setLinkFailed(false);
+    void Linking.openURL(url).catch(() => setLinkFailed(true));
+  };
+  // The help page and the terms talk about paid plans and prices, which a child is kept away from.
+  const grown = settings.age !== 'child';
+  const version = Constants.expoConfig?.version;
 
   const radio = (key: string, text: string, selected: boolean, onPress: () => void) => (
     <Card key={key} role="radio" selected={selected} onPress={onPress} label={text} style={{ paddingVertical: 14 }}>
@@ -46,11 +59,20 @@ export default function SettingsScreen() {
         </View>
       ) : null}
       <ReminderSettings />
+      <WidgetSettings />
       <View role="radiogroup" style={{ gap: 10, marginTop: 10 }}>
         <Label>{t('settings.language')}</Label>
         {LANGUAGES.map(language => radio(language, t(`language.${language}`), settings.language === language, () => save({ ...settings, language })))}
       </View>
       <MadeForYouSettings />
+      <View style={{ gap: 10, marginTop: 10 }}>
+        <Label>{t('settings.helpPrivacy')}</Label>
+        {grown ? <LinkRow label={t('settings.help')} onPress={() => open(links.help)} /> : null}
+        <LinkRow label={t('paid.privacy')} onPress={() => open(links.privacy)} />
+        {grown ? <LinkRow label={t('paid.terms')} onPress={() => open(links.terms)} /> : null}
+        {linkFailed ? <Body size={14}>{t('paid.linkFailed')}</Body> : null}
+        {version ? <Body size={14}>{t('settings.version', { version })}</Body> : null}
+      </View>
     </Screen>
   );
 }

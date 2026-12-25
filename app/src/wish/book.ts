@@ -13,7 +13,25 @@ export interface Page { id: string; wishId: string | null; prompt: number; text:
 /** One thing she noticed: her words, the wish they were for, and when. */
 export interface Seen { id: string; wishId: string | null; text: string; at: number }
 /** `monthly`: the day of the month she chose to begin and let go. */
-export interface Book { wish: Wish | null; pages: Page[]; seen: Seen[]; monthly: number | null }
+export interface Book { wish: Wish | null; pages: Page[]; seen: Seen[]; monthly: number | null; letters: Letter[]; letterDraft: string }
+
+/** A letter to her own later self, closed until the practice day `opensOn` ('YYYY-MM-DD'). `openedAt`: she opened
+ *  it, so it stays open whatever the phone's clock says afterwards. */
+export interface Letter { id: string; wishId: string | null; text: string; at: number; opensOn: string; openedAt?: number }
+export const SPANS = ['week', 'month', 'quarter', 'year'] as const;
+export type Span = (typeof SPANS)[number];
+const MONTHS = { month: 1, quarter: 3, year: 12 };
+
+/** The day a letter sealed on `today` opens: always a later day. A month too short ends on its last day. */
+export function opensOn(today: string, span: Span): string {
+  const [y, m, d] = today.split('-').map(Number);
+  const date = span === 'week' ? new Date(Date.UTC(y, m - 1, d + 7))
+    : new Date(Date.UTC(y, m - 1 + MONTHS[span], Math.min(d, new Date(Date.UTC(y, m + MONTHS[span], 0)).getUTCDate())));
+  return date.toISOString().slice(0, 10);
+}
+export const isSealed = (letter: Letter, today: string) => !letter.openedAt && today < letter.opensOn;
+/** Her letters whose day has come and that she has not opened yet. */
+export const lettersReady = (letters: Letter[], today: string) => letters.filter(l => !l.openedAt && today >= l.opensOn);
 
 export interface BookStorage {
   /** The whole file, or null when nothing was ever saved. Throws when the phone cannot read it. */
@@ -21,14 +39,16 @@ export interface BookStorage {
   write(text: string): Promise<void>;
 }
 
-type Raw = { v: 1; wish?: unknown; past?: unknown[]; pages: unknown[]; seen?: unknown[]; monthly?: unknown };
+type Raw = { v: 1; wish?: unknown; past?: unknown[]; pages: unknown[]; seen?: unknown[]; monthly?: unknown; letters?: unknown[]; letterDraft?: unknown };
 
 const row = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object';
 const isWish = (x: unknown): x is Wish => row(x) && typeof x.id === 'string' && typeof x.text === 'string' && !!x.text && typeof x.at === 'number';
 const isPage = (x: unknown): x is Page => row(x) && typeof x.id === 'string' && typeof x.text === 'string' && typeof x.savedAt === 'number';
 
 const isSeen = (x: unknown): x is Seen => row(x) && typeof x.id === 'string' && typeof x.text === 'string' && typeof x.at === 'number';
-const isDayOfMonth = (x: unknown): x is number => Number.isInteger(x) && (x as number) >= 1 && (x as number) <= 31;
+const isLetter = (x: unknown): x is Letter => row(x) && typeof x.id === 'string' && typeof x.text === 'string' && typeof x.at === 'number'
+  && typeof x.opensOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.opensOn);
+const isDayOfMonth =(x: unknown): x is number => Number.isInteger(x) && (x as number) >= 1 && (x as number) <= 31;
 
 /** Her monthly day. A month too short for it uses its last day, so the 31st is never skipped. */
 export function isMonthly(day: number | null, now: Date): boolean {
@@ -55,6 +75,8 @@ const view = (raw: Raw): Book => ({
   pages: raw.pages.filter(isPage).sort((a, b) => b.savedAt - a.savedAt),
   seen: (Array.isArray(raw.seen) ? raw.seen : []).filter(isSeen).sort((a, b) => b.at - a.at),
   monthly: isDayOfMonth(raw.monthly) ? raw.monthly : null,
+  letters: (Array.isArray(raw.letters) ? raw.letters : []).filter(isLetter).sort((a, b) => b.at - a.at),
+  letterDraft: typeof raw.letterDraft === 'string' ? raw.letterDraft : '',
 });
 
 /** At most `max` characters, never ending on half of an emoji. */
@@ -138,6 +160,31 @@ export function createBook(storage: BookStorage, now: () => number = Date.now) {
       });
     },
     deleteSeen: (id: string) => change(raw => ({ ...raw, seen: (raw.seen ?? []).filter(r => !(isSeen(r) && r.id === id)) })),
+    /** The letter she has not sealed yet, kept as she types. Clearing the box removes it. */
+    keepLetterDraft: (words: string) => change(raw => {
+      const next: Raw = { ...raw, letterDraft: cut(words, PAGE_MAX) };
+      if (!words.trim()) delete next.letterDraft;
+      return next;
+    }),
+    /** Closes the letter until its day. The same id never makes a second letter. False: nothing was sealed. */
+    sealLetter(id: string, words: string, span: Span, today: string) {
+      const text = cut(words, PAGE_MAX);
+      if (!text.trim()) return Promise.resolve(false);
+      return change(raw => {
+        const rows = Array.isArray(raw.letters) ? raw.letters : [];
+        const next: Raw = rows.some(r => isLetter(r) && r.id === id) ? { ...raw } : {
+          ...raw,
+          letters: [...rows, { id, text, at: now(), opensOn: opensOn(today, span), wishId: isWish(raw.wish) ? raw.wish.id : null } satisfies Letter],
+        };
+        delete next.letterDraft;
+        return next;
+      });
+    },
+    /** Opens a letter whose day has come. Before its day nothing changes. */
+    openLetter: (id: string, today: string) => change(raw => ({
+      ...raw, letters: (raw.letters ?? []).map(r => (isLetter(r) && r.id === id && !r.openedAt && today >= r.opensOn ? { ...r, openedAt: now() } : r)),
+    })),
+    deleteLetter: (id: string) => change(raw => ({ ...raw, letters: (raw.letters ?? []).filter(r => !(isLetter(r) && r.id === id)) })),
     /** "It's here". Only the wish she was looking at is marked, never one written since. */
     arrive: (wishId: string) => change(raw => (isWish(raw.wish) && raw.wish.id === wishId && !raw.wish.arrivedAt
       ? { ...raw, wish: { ...raw.wish, arrivedAt: now() } } : raw)),

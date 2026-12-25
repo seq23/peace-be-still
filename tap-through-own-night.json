@@ -390,12 +390,22 @@
   ],
   "promises": [
     {
-      "text": "Write your own night: your moment, read softly as you fall asleep.",
+      "text": "Write your own night: hear the moment you hope for, read softly as you fall asleep.",
       "on": "paywall-mindset:plans",
       "built": "own-night-write:playing"
+    },
+    {
+      "text": "More than six pictures on your board.",
+      "on": "paywall-mindset:plans",
+      "native_only": "her own pictures on her board"
     }
   ],
   "native_only": [
+    {
+      "feature": "her own pictures on her board",
+      "why": "held: the board and its paywall line show only once the privacy words are public (boardRelease.boardWordsPublic is false), and the photo picker is the phone's own",
+      "simulator": "screen tests (app/test/screens.render.tsx, board:) and an iPhone build on a real phone (reviewer device step, ## Not built)"
+    },
     {
       "feature": "recording her moment in her own voice",
       "why": "the web preview has no microphone; it offers the marked TEST recording instead, and a phone build never has that file",

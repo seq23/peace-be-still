@@ -2,8 +2,8 @@
 
 Name: Peace Be Still
 Subtitle: Whispered sleep & daily words
-Keywords: bible,black,women,stories,kids,psalms,asmr,kjv,declarations,teen,chat,prayer,manifest,assumption
-Unassigned keywords: bible,chat,prayer
+Keywords: bible,black,women,stories,psalms,asmr,kjv,teen,chat,prayer,manifest,assumption,shorts,video,adults
+Unassigned keywords: bible,chat,shorts,video,adults
 Promotional text: Whispered Bible ASMR sleep sessions, KJV Psalms, a morning word, and calm chat. Free forever tier. No trial. No ads, ever.
 Category: Reference (primary), Health & Fitness (secondary)
 Age rating: 13+ (questionnaire answers in store/privacy-label.md)
@@ -19,6 +19,7 @@ Description body:
 WHAT YOU GET FREE, AND IT STAYS FREE
 • Full Bible to read, with most chapters read aloud
 • Today's story and a fresh word for each morning
+• Story Shorts: Bible stories as one-minute videos, in English and Spanish. Today's and the first 3 are free
 • Your first whispered sleep night, then one every week
 • Calm chat: one chat a day, up to 5 messages (ages 13 to 17: one AI answer a day)
 • Basic 7-day plans, saved verses, a journal, a streak that never scolds, and verse cards to share
@@ -26,9 +27,20 @@ WHAT YOU GET FREE, AND IT STAYS FREE
 
 WHAT A PAID PLAN ADDS (MONTHLY OR YEARLY)
 • A whispered sleep session every night, plus sessions made for you
-• A night you write yourself to fall asleep to (ages 18 and over)
-• Unlimited Bible chat that remembers what you are carrying. Up to 50 messages a day that the AI service does not use to improve its AI. After that, chat keeps going on free AI services that may use what you type. What you type in messages the paid AI service answers is not used to improve its AI.
+• A night you write yourself to fall asleep to, which you can record in your own voice (ages 18 and over)
+• Every Story Short
+• Unlimited Bible chat that remembers what you are carrying. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI.
 • Every past story, longer plans, declaration topics, and offline listening
+
+STORIES TOLD YOUR WAY
+• Bible stories for adults and teens, each with its passage named, in plain words or in a Black church voice
+• Young Faith, for ages 13 to 17: a short story and a declaration every day
+• Hush Harbor, for when you want to talk it through the way you would with family
+• Mi Refugio: stories, nights and chat in Spanish
+
+FOR THE END OF THE DAY
+• Whispered Psalms from the King James Bible, with a sleep timer that fades out
+• A word for the morning, a journal that stays on your phone, and verses you can save and share
 
 SCRIPTURE & LANGUAGES
 Scripture is quoted word for word from the King James Version; in Spanish from the Reina-Valera 1909, in Korean from the 개역한글 (1961), and in Chinese from the 1919 Chinese Union Version. Screens and chat speak English, Spanish, Korean, and Chinese; whispered sleep audio and stories are in English and Spanish.
