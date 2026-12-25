@@ -210,3 +210,45 @@ await press(widget() ?? fail('widget-gone-before-tap'));
 await until('tap-opened-her-wish', () => GLIMPSE.test(drawn()), 60);
 picture('ios-tap-opened');
 console.log('OUTPUT ios: hidden and shown, light and dark, en and es; her words absent from the App Group while hidden and after letting go; a tap on the hidden widget opened her wish');
+
+// The phone's clock and battery follow the app's own light or dark: the phone stays on its light setting
+// throughout, so a light clock below can only come from the app. The pictures are looked at.
+// A time zone where it is now that hour, so the app's own night (midnight to dawn) can be pictured on any runner.
+const zoneAt = hour => { const offset = ((hour - new Date().getUTCHours() + 36) % 24) - 12; return offset >= 0 ? `Etc/GMT-${offset}` : `Etc/GMT+${-offset}`; };
+async function openAt(hour, path) {
+  quietly(() => sim('terminate', udid, PKG));
+  sim('status_bar', udid, 'override', '--time', `${hour}:00`);
+  execFileSync('xcrun', ['simctl', 'launch', udid, PKG], { env: { ...process.env, SIMCTL_CHILD_TZ: zoneAt(hour) } });
+  await sleep(8000);
+  sim('openurl', udid, `peacebestill://${path}`);
+  await sleep(4000);
+  const ask = find(/^Open$/);
+  if (ask) await press(ask);
+  await sleep(5000);
+}
+sim('ui', udid, 'appearance', 'light');
+await show('en', 'shown');
+await openAt(12, 'today');
+await until('status-light', () => /Nights/.test(drawn()), 30);
+picture('ios-status-day');
+await openAt(2, 'today');
+await until('status-night', () => /Nights/.test(drawn()), 30);
+picture('ios-status-after-midnight');
+await openAt(12, 'way/pillow');
+await tap(/Show my line in the dark/, 'pillow-button');
+await until('pillow-dim', () => /Touch anywhere to come back/.test(drawn()), 30);
+await sleep(2000);
+picture('ios-status-pillow-dim');
+await press(find(/Touch anywhere to come back/) ?? fail('pillow-gone'));
+await until('pillow-closed', () => !/Touch anywhere to come back/.test(drawn()), 30);
+await sleep(2000);
+picture('ios-status-pillow-closed');
+quietly(() => sim('terminate', udid, PKG));
+sim('launch', udid, PKG, '-pbsShot', 'en-faith');
+await sleep(8000);
+await openAt(12, 'shorts/first');
+await until('shorts-player', () => find(/^Close$/) !== undefined, 60);
+await sleep(3000);
+picture('ios-status-shorts-player');
+sim('status_bar', udid, 'clear');
+console.log('OUTPUT ios status bar: day, after midnight, the dimmed pillow and the story player, phone on light throughout');

@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { AccessibilityInfo, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
 import { Text } from '../ui/Text';
 import { clock } from '../clock';
-import { Body, Card, hangulWords, Label, PillButton, TextLink, usePalette } from '../ui';
+import { Body, Card, hangulWords, Label, NightStatusBar, PillButton, TextLink, usePalette } from '../ui';
 import { fonts, night } from '../theme/tokens';
 import { useAutosave } from './autosave';
 import { isSealed, lettersReady, newId, opensOn, PAGE_MAX, SEEN_MAX, SPANS, type Book, type Letter as Sealed, type Span } from './book';
@@ -246,6 +246,7 @@ export function Pillow({ wishId, wish }: { wishId: string; wish: string }) {
     {dim ? <Modal visible animationType="none" onRequestClose={() => setDim(false)}>
       <Pressable accessibilityRole="button" accessibilityLabel={`${wish}. ${t('quiet.pillow.back')}`} onPress={() => setDim(false)}
         style={{ flex: 1, backgroundColor: '#000000' }}>
+        <NightStatusBar />
         <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', gap: 24, padding: 32 }}>
           <Text lineBreakStrategyIOS={words.lineBreakStrategyIOS}
             style={[{ fontFamily: fonts.serif, fontSize: 24, lineHeight: 34, color: night.muted, textAlign: 'center' }, words.style]}>{wish}</Text>

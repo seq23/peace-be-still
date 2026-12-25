@@ -4,16 +4,16 @@ import { Figtree_400Regular, Figtree_600SemiBold } from '@expo-google-fonts/figt
 import { LibreCaslonText_400Regular, LibreCaslonText_400Regular_Italic } from '@expo-google-fonts/libre-caslon-text';
 import { SplineSansMono_500Medium } from '@expo-google-fonts/spline-sans-mono';
 import { useFonts } from 'expo-font';
-import { Stack, type ErrorBoundaryProps } from 'expo-router';
+import { Stack, usePathname, type ErrorBoundaryProps } from 'expo-router';
 import React from 'react';
-import { ActivityIndicator, StatusBar, View } from 'react-native';
+import { ActivityIndicator, Platform, StatusBar, View } from 'react-native';
 import { Text } from '../src/ui/Text';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { crashes } from '../src/crash';
 import { PurchasesProvider } from '../src/purchases/provider';
 import { ReminderSync } from '../src/reminders';
 import { SettingsProvider, useSettings, useT } from '../src/settings';
-import { Body, Screen, usePalette } from '../src/ui';
+import { Body, Screen, useLightStatusBar, usePalette } from '../src/ui';
 import { WidgetSync } from '../src/widget/Sync';
 import { ErrorScreen } from '../src/ui/ErrorScreen';
 import { fonts } from '../src/theme/tokens';
@@ -49,20 +49,25 @@ export function Root({ fontsLoaded }: { fontsLoaded: boolean }) {
   React.useEffect(() => { if (ready) void crashes.setAge(age); }, [ready, age]);
   const t = useT();
   const c = usePalette();
-  if (!ready || !fontsLoaded) return <View style={{ flex: 1, backgroundColor: c.bg, justifyContent: 'center' }}><ActivityIndicator color={c.accent} /></View>;
+  // Drawn again on every move between screens, so the clock follows the app past midnight and 5 AM.
+  usePathname();
+  // Both are needed. iOS asks the screen in front (react-native-screens: the Stack's statusBarStyle, or it follows
+  // the phone and ignores the app's own night); Android and an iOS modal follow <StatusBar>.
+  const light = useLightStatusBar() || saveFailed;
+  const bar = <StatusBar barStyle={light ? 'light-content' : 'dark-content'} />;
+  if (!ready || !fontsLoaded) return <View style={{ flex: 1, backgroundColor: c.bg, justifyContent: 'center' }}>{bar}<ActivityIndicator color={c.accent} /></View>;
   // Nothing can be tapped: a failed read must never let anyone redo an age restriction.
-  if (readFailed) return <Screen><Body muted={false} style={{ marginTop: 40 }}><Text accessibilityRole="alert">{t('error.read')}</Text></Body></Screen>;
+  if (readFailed) return <>{bar}<Screen><Body muted={false} style={{ marginTop: 40 }}><Text accessibilityRole="alert">{t('error.read')}</Text></Body></Screen></>;
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      {/* Android draws the status bar icons white unless told: invisible on cream. */}
-      <StatusBar barStyle={c.dark || saveFailed ? 'light-content' : 'dark-content'} />
+      {bar}
       <ReminderSync />
       {saveFailed ? (
         <SafeAreaView edges={['top']} style={{ backgroundColor: c.wine }}>
           <Text accessibilityRole="alert" style={{ color: c.on, padding: 12, textAlign: 'center', fontFamily: fonts.body }}>{t('error.save')}</Text>
         </SafeAreaView>
       ) : null}
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg }, ...(Platform.OS === 'ios' && { statusBarStyle: light ? 'light' as const : 'dark' as const }) }}>
         <Stack.Screen name="shorts/[id]" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
       </Stack>
     </View>
