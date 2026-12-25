@@ -24,7 +24,7 @@ export function MadeForYouSettings({ api = madeForYouApi }: { api?: Pick<typeof 
     const controller = new AbortController();
     const context = { age, door, kind: door === 'faith' ? 'psalm' : 'imagination', lang: contentLanguage(locale), shown: locale } as const;
     // A refusal (not subscribed, offline, never used) shows no link; the delete control below never depends on it.
-    void api.list(context, controller.signal).then(shelf => setHasSessions(!!shelf.ready.length || !!shelf.pending), () => undefined);
+    void api.list(context, controller.signal).then(shelf => setHasSessions(!!shelf.ready?.length || !!shelf.pending), () => undefined);
     return () => controller.abort();
   }, [age, api, door, locale]);
   if (!age || age === 'child') return null;
