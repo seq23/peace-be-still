@@ -116,14 +116,14 @@ jobs:
   # across tap-through*.json, one call each, each with its own label (artifact tap-through-<label>).
   # scripts/test/tap-through-flows.test.mjs fails a PR whose flow file is over 40 steps or has no call here.
   tap-through:
-    needs: preview
+    needs: [preview, check]
     uses: seq23/boss-os/.github/workflows/tap-through.yml@main
     with:
       target: ${{ needs.preview.outputs.url }}
       flow_file: tap-through.json
       label: ${{ github.run_id }}-core
   tap-through-own-night:
-    needs: preview
+    needs: [preview, check]
     uses: seq23/boss-os/.github/workflows/tap-through.yml@main
     with:
       target: ${{ needs.preview.outputs.url }}
@@ -131,7 +131,7 @@ jobs:
       label: ${{ github.run_id }}-own-night
   # The "For when…" moments, the journey picker from Today, and the paid button and card (her asks 29 Nov 2026).
   tap-through-moments:
-    needs: preview
+    needs: [preview, check]
     uses: seq23/boss-os/.github/workflows/tap-through.yml@main
     with:
       target: ${{ needs.preview.outputs.url }}
@@ -139,14 +139,14 @@ jobs:
       label: ${{ github.run_id }}-moments
   # Korean and Chinese screens (JOB 3), each on a phone set to that language.
   tap-through-ko:
-    needs: preview
+    needs: [preview, check]
     uses: seq23/boss-os/.github/workflows/tap-through.yml@main
     with:
       target: ${{ needs.preview.outputs.url }}
       flow_file: tap-through-ko.json
       label: ${{ github.run_id }}-ko
   tap-through-zh:
-    needs: preview
+    needs: [preview, check]
     uses: seq23/boss-os/.github/workflows/tap-through.yml@main
     with:
       target: ${{ needs.preview.outputs.url }}
