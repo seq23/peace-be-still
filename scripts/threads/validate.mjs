@@ -25,7 +25,7 @@ const bank = JSON.parse(fs.readFileSync('data/threads/posts.json', 'utf8'));
 const LIVE = { app_store_url: 'https://apps.apple.com/app/id0000000000' };
 const FULL_NAME = 'Hush Harbor · Black Bible Chat & Stories';
 const SENSITIVE = /\b(?:died|dies|death|dead|funeral|grie(?:f|ving)|passed away|cancer|hospital|diagnos\w*|chemo|sick|illness|abus\w*|police|cops?|arrest\w*|missing child|kidnap\w*|overdose|suicid\w*|murder\w*|shot|muri[óo]|funeral|hospital|polic[íi]a|c[áa]ncer)\b/i;
-const SOON = /coming (?:to iphone )?soon/i;
+const SOON = /coming (?:to iphone )?soon|coming to iphone/i;
 const STORE_NOW = JSON.parse(fs.readFileSync('site/config/store.json', 'utf8'));
 const fails = [];
 const check = async (name, fn) => { try { await fn(); } catch (e) { fails.push(`${name}: ${e.message.split('\n')[0]}`); } };
@@ -45,11 +45,11 @@ await check('bank shape', () => {
     assert.ok(run.includes('Hush Harbor is AI') || /Young Faith is the teen voice of an AI/.test(run), `Hush Harbor not called AI in days ${end - 5}-${end + 1}`);
   }
 });
-// A post that has gone out is history; one that has not may not still promise the app "soon".
+// Every post in the bank comes round again (recycling), so none may still say the app is coming.
 const posted = JSON.parse(fs.readFileSync('data/threads/posted.json', 'utf8')).posts;
-await check('nothing unpublished still says coming soon', () => {
+await check('no post source says the app is still coming', () => {
   if (!STORE_NOW.app_store_url) return;
-  for (const p of bank.posts.filter((x) => !posted[x.id])) assert.ok(!SOON.test(p.text), `${p.id}: ${p.text.match(SOON)?.[0]}`);
+  for (const p of bank.posts) assert.ok(!SOON.test(p.text), `${p.id}: ${p.text.match(SOON)?.[0]}`);
 });
 for (const p of bank.posts) await check(p.id, () => {
   assert.ok(['Chat', 'Question', 'Story', 'About'].includes(p.type), p.type);
@@ -93,10 +93,10 @@ await check('content check catches what must never go out', () => {
 
 // 3. store wording
 await check('store wording follows site/config/store.json', () => {
-  const free = bank.posts.find((p) => p.text.includes('Coming to iPhone soon'));
-  assert.ok(free, 'the approved free-forever post');
+  // The wording posts carried before the stores opened (no bank post carries it now).
+  const free = { text: 'No ads.\n\nMore if you want it: $7.99 a month. Coming to iPhone soon.' };
   assert.ok(storeText(free.text, LIVE).includes('Free on iPhone.') && !/coming/i.test(storeText(free.text, LIVE)));
-  const linked = bank.posts.find((p) => p.text.includes('is coming soon:'));
+  const linked = { text: 'Hush Harbor is coming soon: peacebestillapp.com/?utm_source=threads' };
   assert.ok(storeText(linked.text, LIVE).includes('Hush Harbor is free on iPhone: peacebestillapp.com'));
   assert.equal(storeText(linked.text, { app_store_url: null }), linked.text);
 });
@@ -179,9 +179,11 @@ await check('connected: 4 posts at 21:30 CT, only to @peacebestillapp, from the 
 await check('store link set: the job reads store.json and says Free on iPhone', async () => {
   const fb = fakeBuffer({ channels: [pbs] });
   const ledgerFile = path.join(tmp, 'store-ledger.json');
-  const free = bank.posts.findIndex((p) => p.text.includes('Coming to iPhone soon'));
+  const free = bank.posts.findIndex((p) => p.text.includes('More if you want it'));
+  const old = path.join(tmp, 'soon-bank.json');
+  fs.writeFileSync(old, JSON.stringify({ ...bank, posts: bank.posts.map((p, i) => (i === free ? { ...p, text: p.text.replace('On the App Store and Google Play.', 'Coming to iPhone soon.') } : p)) }));
   fs.writeFileSync(ledgerFile, JSON.stringify({ posts: Object.fromEntries(bank.posts.slice(0, free).map((p, i) => [p.id, { runs: [{ due_at: new Date(NOW - (30 - i) * 86_400_000).toISOString() }] }])) }));
-  const { e } = await run({ fetchImpl: fb.fetchImpl, storeFile: live, ledgerFile });
+  const { e } = await run({ bankFile: old, fetchImpl: fb.fetchImpl, storeFile: live, ledgerFile });
   assert.ok(!e, e?.message);
   assert.ok(fb.made[0].text.includes('Free on iPhone.') && !/coming/i.test(fb.made[0].text), fb.made[0].text);
 });
