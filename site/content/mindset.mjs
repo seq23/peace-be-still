@@ -1234,7 +1234,7 @@ const ES = [
 
 // ---- The hubs.
 const HUB_EN = {
-  ...D, lang: "en", door: "mindset", hub: true, claim: true, group: "Mindset", path: "/mindset/", alt: "/es/mentalidad/",
+  ...D, updated: "2026-12-24", updatedText: "24 Dec 2026", lang: "en", door: "mindset", hub: true, claim: true, group: "Mindset", path: "/mindset/", alt: "/es/mentalidad/",
   title: "Manifesting app: words and sleep nights · Peace Be Still",
   description: `A manifesting app with a quiet routine: a line to say in the morning, your scene in a journal, and ${NIGHTS} whispered Imagination Nights for sleep.`,
   h1: "Say it in the morning. Sleep on it at night.",
@@ -1260,7 +1260,7 @@ const HUB_EN = {
 </ul>`],
     ["What is free, and what does a plan add?", `<ul>
 <li><strong>Free, for good:</strong> the daily declaration, your first Imagination Night then one a week, one chat a day, and a private journal we never receive. No ads.</li>
-<li><strong>A plan (${F.monthly} a month or ${F.yearly} a year):</strong> chat that remembers what you share, a session every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
+<li><strong>A plan (${F.monthly} a month or ${F.yearly} a year):</strong> chat that remembers what you share, a session every night, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
 </ul>`],
   ],
   faq: [
@@ -1273,7 +1273,7 @@ const HUB_EN = {
   related: [...EN.map((p) => p.path), "/questions/law-of-assumption-sleep-meditation/"],
 };
 const HUB_ES = {
-  ...DES, lang: "es", door: "mindset", hub: true, claim: true, group: "Mentalidad", path: "/es/mentalidad/", alt: "/mindset/",
+  ...DES, updated: "2026-12-24", updatedText: "24 dic 2026", lang: "es", door: "mindset", hub: true, claim: true, group: "Mentalidad", path: "/es/mentalidad/", alt: "/mindset/",
   title: "App para manifestar: frases para dormir · Peace Be Still",
   description: `Una app para manifestar con calma: una frase para la mañana, tu escena en un diario y ${NIGHTS} Imagination Nights susurradas para dormir.`,
   h1: "Dilo en la mañana y duérmete imaginándolo.",
@@ -1299,7 +1299,7 @@ const HUB_ES = {
 </ul>`],
     ["¿Qué es gratis y qué suma un plan?", `<ul>
 <li><strong>Gratis, para siempre:</strong> la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario privado que nunca recibimos. Sin anuncios.</li>
-<li><strong>Un plan (${F.monthly} al mes o ${F.yearly} al año):</strong> chat que recuerda lo que compartes, una sesión cada noche y otras hechas para ti, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.</li>
+<li><strong>Un plan (${F.monthly} al mes o ${F.yearly} al año):</strong> chat que recuerda lo que compartes, una sesión cada noche, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.</li>
 </ul>`],
   ],
   faq: [

@@ -7,7 +7,7 @@
 <!-- page: https://peacebestillapp.com/ door=neutral -->
 Title: Peace Be Still: Bible and Manifesting App for iPhone and Android
 URL: https://peacebestillapp.com/
-Updated: 2026-11-21
+Updated: 2026-12-24
 
 # Peace Be Still · on the App Store and Google PlayThe Bible or manifesting: a great calm, every night.
 
@@ -197,7 +197,7 @@ $7.99 a month or $39.99 a year
 
 - Chat that remembers what you share. What you type in messages the paid AI service answers is not used to improve its AI. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available.
 
-- A sleep session every night, plus ones made for you
+- A sleep session every night
 
 - Every past story and the longer journeys
 
@@ -264,7 +264,7 @@ By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/compare/manifestation-apps/ door=mindset -->
 Title: Manifestation apps compared: Peace Be Still vs the top 10
 URL: https://peacebestillapp.com/compare/manifestation-apps/
-Updated: 2026-12-22
+Updated: 2026-12-24
 
 # The manifesting app with the Word beside it: Peace Be Still vs the top apps
 
@@ -494,7 +494,7 @@ Manifest, by Transcend Labs Inc..
 
 - Free, for good: the daily declaration, your first Imagination Night then one a week, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a private journal we never receive. No ads.
 
-- A plan ($7.99 a month or $39.99 a year): chat that remembers what you share, an Imagination Night every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.
+- A plan ($7.99 a month or $39.99 a year): chat that remembers what you share, an Imagination Night every night, declaration topics and offline downloads. No trial; cancel any time from the paid screen.
 
 ## How were these apps picked?
 
@@ -543,7 +543,7 @@ No. Peace Be Still is made by Spry Labs and is not affiliated with any app named
 
 Peace Be Still is not affiliated with I am, Mantra, Innertune, ThinkUp, Manifest Affirmations, Stella, Soul, Aya, Law of Attraction Toolbox, Manifest or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 22 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 24 Dec 2026
 
 <!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-bible-chat/ door=faith -->
 Title: Peace Be Still vs Bible Chat: which to choose · Peace Be Still
@@ -1856,7 +1856,7 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/es/ door=neutral -->
 Title: Peace Be Still: Biblia, manifestación, noches tranquilas y chat
 URL: https://peacebestillapp.com/es/
-Updated: 2026-11-21
+Updated: 2026-12-24
 
 # Peace Be Still · en el App Store y Google PlayLa Biblia o la manifestación: una gran calma, cada noche.
 
@@ -2030,7 +2030,7 @@ $7.99 al mes o $39.99 al año
 
 - Chat que recuerda lo que compartes. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles.
 
-- Una sesión de sueño cada noche, y otras hechas para ti
+- Una sesión de sueño cada noche
 
 - Todas las historias pasadas y los caminos más largos
 
@@ -2166,7 +2166,7 @@ Por Peace Be Still · una app de Spry Labs · Publicado 18 nov 2026 · Actualiza
 <!-- page: https://peacebestillapp.com/es/mentalidad/ door=mindset -->
 Title: App para manifestar: frases para dormir · Peace Be Still
 URL: https://peacebestillapp.com/es/mentalidad/
-Updated: 2026-11-21
+Updated: 2026-12-24
 
 # Dilo en la mañana y duérmete imaginándolo.
 
@@ -2214,7 +2214,7 @@ Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada re
 
 - Gratis, para siempre: la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario privado que nunca recibimos. Sin anuncios.
 
-- Un plan ($7.99 al mes o $39.99 al año): chat que recuerda lo que compartes, una sesión cada noche y otras hechas para ti, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.
+- Un plan ($7.99 al mes o $39.99 al año): chat que recuerda lo que compartes, una sesión cada noche, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.
 
 ## ¿Qué más se pregunta?
 
@@ -2264,7 +2264,7 @@ El chat es para mayores de 13 años.
 - ¿Quién fue Neville Goddard?
 - Los libros de Neville Goddard
 
-Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualizado 21 nov 2026
+Por Peace Be Still · una app de Spry Labs · Publicado 21 nov 2026 · Actualizado 24 dic 2026
 
 <!-- page: https://peacebestillapp.com/es/preguntas/ door=neutral -->
 Title: Preguntas sobre la Biblia y el sueño · Peace Be Still
@@ -6963,7 +6963,7 @@ Lo que grabes en Escribe tu propia noche en un iPhone se queda en ese iPhone: nu
 <!-- page: https://peacebestillapp.com/free-bible-chat/ door=neutral -->
 Title: Free Bible Chat App: 5 Free Messages a Day, No Trial
 URL: https://peacebestillapp.com/free-bible-chat/
-Updated: 2026-12-22
+Updated: 2026-12-24
 
 # Free Bible chat: up to 5 messages a day, no trial Ages 13 to 17: one AI answer a day
 
@@ -7071,7 +7071,7 @@ The whole King James Bible to read, and most chapters read aloud | Chat that rem
 
 Today's Bible story | Every past story and longer reading plans
 
-Your first sleep night free, then one a week | A sleep session every night, plus ones made for you
+Your first sleep night free, then one a week | A sleep session every night
 
 A daily declaration, basic 7-day plans, saved verses, journal, streak and share cards | Declaration topics and offline downloads
 
@@ -7136,7 +7136,7 @@ One conversation a day of up to 5 messages (ages 13 to 17: one AI answer a day).
 
 Peace Be Still is not affiliated with Bible Chat (Book Vitals Inc.) or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 22 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 24 Dec 2026
 
 <!-- page: https://peacebestillapp.com/hk/ door=neutral -->
 Title: Peace Be Still 應用程式免費下載 · 香港 App Store、Google Play
@@ -9922,7 +9922,7 @@ Peace Be Still은 예수님께서 풍랑을 잠잠하게 하신 말씀에서 이
 <!-- page: https://peacebestillapp.com/mindset/ door=mindset -->
 Title: Manifesting app: words and sleep nights · Peace Be Still
 URL: https://peacebestillapp.com/mindset/
-Updated: 2026-11-21
+Updated: 2026-12-24
 
 # Say it in the morning. Sleep on it at night.
 
@@ -9970,7 +9970,7 @@ Say what is on your mind and get a short, calm answer. Every answer is marked AI
 
 - Free, for good: the daily declaration, your first Imagination Night then one a week, one chat a day, and a private journal we never receive. No ads.
 
-- A plan ($7.99 a month or $39.99 a year): chat that remembers what you share, a session every night plus ones made for you, declaration topics and offline downloads. No trial; cancel any time from the paid screen.
+- A plan ($7.99 a month or $39.99 a year): chat that remembers what you share, a session every night, declaration topics and offline downloads. No trial; cancel any time from the paid screen.
 
 ## What else do people ask?
 
@@ -10039,7 +10039,7 @@ Chat is for ages 13 and up. Under 13, the app sends no chat to our service.
 - Who was Neville Goddard?
 - Neville Goddard books
 
-By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 2026
+By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 24 Dec 2026
 
 <!-- page: https://peacebestillapp.com/prayer-points/ door=faith -->
 Title: Prayer points and night vigils, with the KJV · Peace Be Still

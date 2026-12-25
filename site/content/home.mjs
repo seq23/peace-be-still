@@ -11,7 +11,7 @@ import { Q, cite } from "./scripture.mjs";
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
 const F = facts();
 const PUBLISHED = "2026-11-18";
-const UPDATED = "2026-11-21";
+const UPDATED = "2026-12-24";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 import { decodeEntities, extractHtmlText } from "../../scripts/lib/html-text.mjs";
 const plain = (html) => decodeEntities(extractHtmlText(html, { skipElements: [], quoteTags: true }), { amp: "&" }).replace(/\s+/g, " ").trim();
@@ -64,7 +64,7 @@ function words(lang) {
     priceH: "¿Peace Be Still es gratis?", priceP: "Sí. Hay una versión gratis que sigue gratis, y un plan de pago que eliges a propósito. Nunca hay anuncios.",
     freeLab: "Gratis · para siempre", paidLab: "De pago", price: `${F.monthly} al mes o ${F.yearly} al año`,
     free: [`Un chat al día, hasta ${F.free} mensajes (de 13 a 17 años: una respuesta de la IA al día)`, "Tu primera noche de sueño, luego una por semana", "Una declaración diaria", "Un diario privado que nunca recibimos, y tarjetas para compartir", "En la Palabra de Dios: la Biblia completa para leer y la historia bíblica de hoy"],
-    paid: [`Chat que recuerda lo que compartes. ${c.promise} ${c.small}`, "Una sesión de sueño cada noche, y otras hechas para ti", "Todas las historias pasadas y los caminos más largos", "Temas de declaraciones y descargas sin conexión"],
+    paid: [`Chat que recuerda lo que compartes. ${c.promise} ${c.small}`, "Una sesión de sueño cada noche", "Todas las historias pasadas y los caminos más largos", "Temas de declaraciones y descargas sin conexión"],
     promises: [["Sin prueba", "Nada se convierte en un cobro por sorpresa."], ["Cancela cuando quieras", "Desde un enlace en la misma pantalla de pago."], ["Lo gratis no se quita", "La versión gratis nunca se achica."]],
     priceNote: "Los precios de EE. UU. son en dólares; la tienda muestra tu propio precio en la app antes de tocar. Tu precio nunca sube mientras sigas.",
     faqH: "Preguntas frecuentes",
@@ -113,7 +113,7 @@ function words(lang) {
     priceH: "Is Peace Be Still free?", priceP: "Yes. There is a free version that stays free, and a paid plan you choose on purpose. No ads, ever.",
     freeLab: "Free version · forever", paidLab: "Paid plan", price: `${F.monthly} a month or ${F.yearly} a year`,
     free: [`One chat a day, up to ${F.free} messages (ages 13 to 17: one AI answer a day)`, "Your first sleep night, then one a week", "A daily declaration", "A private journal we never receive, and share cards", "In God's Word: the whole King James Bible to read, chapters read aloud, and today's Bible story"],
-    paid: [`Chat that remembers what you share. ${c.promise} ${c.small}`, "A sleep session every night, plus ones made for you", "Every past story and the longer journeys", "Declaration topics and offline downloads"],
+    paid: [`Chat that remembers what you share. ${c.promise} ${c.small}`, "A sleep session every night", "Every past story and the longer journeys", "Declaration topics and offline downloads"],
     promises: [["No trial", "Nothing turns into a charge by surprise."], ["Cancel any time", "From a link right on the paid screen."], ["Nothing free is taken back", "The free version never shrinks."]],
     priceNote: "US prices are in dollars; the store shows your own price in the app before you tap. Your price never rises while you stay.",
     faqH: "Frequently asked questions",
