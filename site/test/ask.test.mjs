@@ -61,7 +61,7 @@ test("the top ask says what this reader gets, in the page's language, under its 
     const hero = block(html, "hero-cta");
     if (!hero) continue;
     const lang = langOf(html), door = doorOf(html), line = askLine(lang, rel, door);
-    for (const href of goLinks(hero)) assert.equal(ct(href), topSource(sourceOf(rel)), `${rel}: top ask campaign`);
+    for (const href of goLinks(hero)) { assert.match(ct(href), /^top-/, `${rel}: the top ask is not counted apart from the end ask`); assert.equal(ct(href), topSource(sourceOf(rel)), `${rel}: top ask campaign`); }
     for (const href of goLinks(block(html, "cta"))) assert.equal(ct(href), sourceOf(rel), `${rel}: end ask campaign`);
     if (!line) continue;
     assert.ok(hero.includes(`<b>${line}</b>`), `${rel}: the top ask does not say its topic line`);
