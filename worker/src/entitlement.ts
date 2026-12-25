@@ -1,97 +1,139 @@
 // Paid status is verified on the server with RevenueCat, never taken from the app. The app's
-// RevenueCat app user id is the install id inside the signed token (phase 5 logs in with it).
-// Cached in D1 for an hour. No key or RevenueCat down = free (fail closed), counted and logged.
+// RevenueCat customer id is the install id inside the signed token (phase 5 logs in with it).
+// One read per person, kept in D1: a paid answer for an hour, a "no plan" answer for five minutes (so
+// a fresh purchase is not free for an hour), so one chat message is not one call.
 // Only a purchase from a store that takes real money (or a promotional grant, e.g. App Review's)
-// counts: RevenueCat's own `store` field on the purchase behind the entitlement decides. A RevenueCat
-// Test Store purchase (free, made with a test key) or a store we do not know is free here, so a
-// leaked test key never unlocks paid chat (PAID_STORE_REFUSED, counted as paid_store_refused).
-// A reply we cannot read (no `subscriber`, or an entitlement with no purchase behind it) is unknown,
-// never a verdict: the cached answer stands as in an outage (free with no cache), only its checked_at
-// moves so the hourly memory recheck goes on to the next member (PAID_STORE_UNKNOWN, paid_store_unknown).
-import { bumpStatement, logCode } from './counts';
+// counts: RevenueCat's own `store` field on the subscription decides. A RevenueCat Test Store purchase
+// (free, made with a test key) or a store we do not know is free here, so a leaked test key never
+// unlocks paid chat (PAID_STORE_REFUSED, counted as paid_store_refused). Apple's and Google's sandbox
+// purchases (TestFlight, store review) come with their store's name and unlock as they do in the app.
+// RevenueCat's `gives_access` decides whether a plan is on: true in a trial or a grace period, false
+// once expired, refunded, paused or in billing retry.
+// A read that fails (no key, an error status, a timeout, a reply we cannot read) is never a verdict:
+// the cached answer stands, a plan we once verified as paid is kept up to 72 hours past its end, and
+// with no cache she is free. The status code is logged and counted, and several failures in a row
+// file an Open Loops row. A customer RevenueCat has never seen is "no plan", not a failure.
+// Copied from: aplayer-mode services/api/src/billing.ts @ 40c34ed
+import { bumpStatement, logCode, reserve } from './counts';
 import { centralDay } from './day';
+import { fileLoop } from './openloops';
+import { noSuchCustomer, rcFetch } from './revenuecat';
 
 export type Paid = { paid: boolean; paidUntil: number | null };
 const HOUR = 3600_000;
 const DAY = 24 * HOUR;
-// RevenueCat REST v1 `store` values that are real money or a grant from the dashboard. Anything else
+const CACHE_PAID = HOUR;
+const CACHE_NO_PLAN = 5 * 60_000;
+/** How long past its end a verified plan is kept while RevenueCat cannot be read (a renewal in an outage). */
+const UNREAD_GRACE = 72 * HOUR;
+const READ_ALARM_AFTER = 5;
+// RevenueCat `store` values that are real money or a grant from the dashboard. Anything else
 // (test_store, a store added later, a missing field) is not paid until it is named here on purpose.
 const PAID_STORES = new Set(['app_store', 'mac_app_store', 'play_store', 'promotional']);
-type Purchase = { store?: string; purchase_date?: string };
-type Subscriber = {
-  entitlements?: Record<string, { expires_date?: string | null; grace_period_expires_date?: string | null; product_identifier?: string; purchase_date?: string }>;
-  subscriptions?: Record<string, Purchase>;
-  non_subscriptions?: Record<string, Purchase[]>;
-};
 
-/** The store of the purchase that backs this entitlement (its product), or null when RevenueCat names none. */
-function backingStore(sub: Subscriber, productId: string | undefined, entPurchased: string | undefined): string | null {
-  if (!productId) return null;
-  const s = sub.subscriptions?.[productId];
-  if (s) return s.store ?? null;
-  const one = sub.non_subscriptions?.[productId];
-  if (!one?.length) return null;
-  const match = one.find(p => p.purchase_date === entPurchased) ?? one[one.length - 1];
-  return match.store ?? null;
+type Subscription = {
+  store?: unknown; gives_access?: unknown;
+  current_period_ends_at?: number | null; ends_at?: number | null;
+  entitlements?: { items?: { id?: unknown }[] };
+};
+type Read = { paid: boolean; paidUntil: number | null; refused: boolean };
+class Unread extends Error {
+  constructor(readonly status: string) { super(status); }
+}
+
+async function readPlan(env: Env, installId: string, now: number, fetcher: typeof fetch): Promise<Read> {
+  let path: string | null = `/customers/${encodeURIComponent(installId)}/subscriptions?limit=100`;
+  const ends: (number | null)[] = [];
+  let refused = false;
+  let lastEnd: number | null = null; // when a plan that no longer gives access ended
+  for (let page = 0; path; page++) {
+    if (page === 5) throw new Unread('body');
+    const res: Response = await rcFetch(env, fetcher, path);
+    if (await noSuchCustomer(res)) return { paid: false, paidUntil: null, refused: false };
+    if (!res.ok) throw new Unread(String(res.status));
+    const body = (await res.json().catch(() => null)) as { items?: Subscription[]; next_page?: string | null } | null;
+    if (!body || !Array.isArray(body.items)) throw new Unread('body');
+    for (const sub of body.items) {
+      if (typeof sub?.gives_access !== 'boolean') throw new Unread('body');
+      const times = [sub.ends_at, sub.current_period_ends_at].filter((t): t is number => typeof t === 'number' && Number.isFinite(t));
+      if (!sub.gives_access) {
+        // An ended plan can list no entitlement; ours is the only one we sell, so its end is her plan's end.
+        if (times.length && typeof sub.store === 'string' && PAID_STORES.has(sub.store)) lastEnd = Math.max(lastEnd ?? 0, Math.min(times[0]!, now));
+        continue;
+      }
+      const held = sub.entitlements?.items;
+      if (!Array.isArray(held)) throw new Unread('body');
+      if (!held.some(e => e?.id === env.REVENUECAT_ENTITLEMENT_ID)) continue;
+      if (typeof sub.store !== 'string') throw new Unread('body');
+      if (!PAID_STORES.has(sub.store)) { logCode('PAID_STORE_REFUSED', { store: sub.store }); refused = true; continue; }
+      // Access with its end already past is a grace period: it holds for the next day, then is read again.
+      const end = times.length ? Math.max(...times) : null;
+      ends.push(end !== null && end <= now ? now + DAY : end);
+    }
+    path = body.next_page || null;
+  }
+  if (!ends.length) return { paid: false, paidUntil: lastEnd, refused };
+  return { paid: true, paidUntil: ends.includes(null) ? null : Math.max(...(ends as number[])), refused: false };
 }
 
 type Cached = { paid: number; paid_until: number | null; checked_at: number };
 const fromCache = (c: Cached, now: number): Paid => ({ paid: c.paid === 1 && (c.paid_until === null || c.paid_until > now), paidUntil: c.paid_until });
+/** The answer while RevenueCat cannot be read: a verified plan is kept a while past its end. */
+const whileUnread = (c: Cached, now: number): Paid => ({ paid: c.paid === 1 && (c.paid_until === null || c.paid_until + UNREAD_GRACE > now), paidUntil: c.paid_until });
+const fresh = (c: Cached, now: number): boolean => c.paid === 1
+  ? now - c.checked_at < CACHE_PAID && (c.paid_until === null || c.paid_until > now)
+  : now - c.checked_at < CACHE_NO_PLAN;
 
-export async function paidStatus(env: Env, installId: string, now: number, fetcher: typeof fetch = fetch): Promise<Paid & { source: 'cache' | 'revenuecat' | 'stop' | 'unknown' }> {
-  const cached = await env.DB.prepare('SELECT paid, paid_until, checked_at FROM chat_entitlement WHERE install_id = ?').bind(installId).first<Cached>();
-  if (cached && now - cached.checked_at < HOUR) return { ...fromCache(cached, now), source: 'cache' };
-  if (!env.REVENUECAT_SECRET_KEY) {
-    logCode('REVENUECAT_SECRET_KEY_MISSING');
-    return { paid: false, paidUntil: null, source: 'stop' };
-  }
-  let paid = false; let paidUntil: number | null = null; let unknown = false; let refused = false;
+/** Keeps the status code (only the code) and files one Open Loops row a day after several failures in a row. */
+async function noteReadFailure(env: Env, now: number, status: string, fetcher: typeof fetch): Promise<void> {
+  logCode('REVENUECAT_UNAVAILABLE', { status });
   try {
-    const res = await fetcher(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(installId)}`, {
-      headers: { authorization: `Bearer ${env.REVENUECAT_SECRET_KEY}`, accept: 'application/json' }, signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) throw new Error(`HTTP_${res.status}`);
-    const body = (await res.json()) as { subscriber?: Subscriber } | null;
-    const sub = body && typeof body === 'object' ? body.subscriber : undefined;
-    // No subscriber at all (`{}`) is not "she has no plan": RevenueCat always names the subscriber.
-    let ent: NonNullable<Subscriber['entitlements']>[string] | undefined;
-    if (!sub || typeof sub !== 'object') unknown = true;
-    else ent = sub.entitlements?.[env.REVENUECAT_ENTITLEMENT];
-    if (ent && sub) {
-      const store = backingStore(sub, ent.product_identifier, ent.purchase_date);
-      if (!store) { unknown = true; ent = undefined; }
-      else if (!PAID_STORES.has(store)) { logCode('PAID_STORE_REFUSED', { store }); refused = true; ent = undefined; }
-    }
-    if (ent) {
-      const ends = [ent.expires_date, ent.grace_period_expires_date].filter((d): d is string => !!d).map(d => Date.parse(d)).filter(Number.isFinite);
-      paidUntil = ent.expires_date === null ? null : ends.length ? Math.max(...ends) : null;
-      paid = ent.expires_date === null || (paidUntil !== null && paidUntil > now);
-    }
-  } catch {
-    logCode('REVENUECAT_UNAVAILABLE');
-    if (cached) return { ...fromCache(cached, now), source: 'cache' };
-    return { paid: false, paidUntil: null, source: 'stop' };
-  }
-  if (unknown) {
-    // The cached verdict stands (free with no cache); paid and paid_until are never written and the
-    // memory clock is never touched. Only checked_at moves (a free row when there was none), so the
-    // same rows do not fill the hourly recheck's batch and stop it reaching anyone else.
-    logCode('PAID_STORE_UNKNOWN');
-    await env.DB.batch([
-      env.DB.prepare('INSERT INTO chat_entitlement (install_id, paid, paid_until, checked_at) VALUES (?, 0, NULL, ?) ON CONFLICT(install_id) DO UPDATE SET checked_at = excluded.checked_at').bind(installId, now),
-      bumpStatement(env.DB, centralDay(now), 'paid_store_unknown'),
+    const day = centralDay(now);
+    const results = await env.DB.batch<{ n: number }>([
+      env.DB.prepare('INSERT INTO chat_counts (day, metric, n) VALUES (?, ?, 1) ON CONFLICT(day, metric) DO UPDATE SET n = n + 1 RETURNING n').bind(day, 'paid_read_streak'),
+      bumpStatement(env.DB, day, `paid_read_failed_${status}`),
     ]);
-    return { ...(cached ? fromCache(cached, now) : { paid: false, paidUntil: null }), source: 'unknown' };
+    if ((results[0]?.results[0]?.n ?? 0) < READ_ALARM_AFTER || !(await reserve(env.DB, day, 'paid_read_alarm', 1))) return;
+    const sent = await fileLoop(env, fetcher, {
+      stop: 'REVENUECAT_UNAVAILABLE',
+      title: 'Peace Be Still: the chat server cannot read who has paid',
+      next_step: `RevenueCat read failed ${READ_ALARM_AFTER} times in a row (code ${status}). Until it reads, a plan already verified is kept and everyone else is free. Check the key with scripts/revenuecat-probe.mjs.`,
+    }, 3000);
+    if (!sent) await env.DB.prepare('UPDATE chat_counts SET n = 0 WHERE day = ? AND metric = ?').bind(day, 'paid_read_alarm').run();
+  } catch { logCode('PAID_READ_ALARM_FAILED'); }
+}
+
+export async function paidStatus(env: Env, installId: string, now: number, fetcher: typeof fetch = fetch): Promise<Paid & { source: 'cache' | 'revenuecat' | 'stop' | 'unknown'; unread?: true }> {
+  const cached = await env.DB.prepare('SELECT paid, paid_until, checked_at FROM chat_entitlement WHERE install_id = ?').bind(installId).first<Cached>();
+  if (cached && fresh(cached, now)) return { ...fromCache(cached, now), source: 'cache' };
+  let read: Read;
+  try {
+    if (!env.REVENUECAT_SECRET_KEY) throw new Unread('no_key');
+    read = await readPlan(env, installId, now, fetcher);
+  } catch (e) {
+    const status = e instanceof Unread ? e.status : 'network';
+    await noteReadFailure(env, now, status, fetcher);
+    const stood = cached ? whileUnread(cached, now) : { paid: false, paidUntil: null };
+    // A reply we could not read: only checked_at moves (a free row when there was none), so the same
+    // rows do not fill the hourly recheck's batch and stop it reaching anyone else. paid and
+    // paid_until are never written and the memory clock is never touched.
+    if (status === 'body') {
+      await env.DB.prepare('INSERT INTO chat_entitlement (install_id, paid, paid_until, checked_at) VALUES (?, 0, NULL, ?) ON CONFLICT(install_id) DO UPDATE SET checked_at = excluded.checked_at').bind(installId, now).run();
+      return { ...stood, source: 'unknown', unread: true };
+    }
+    return { ...stood, source: cached ? 'cache' : 'stop', unread: true };
   }
+  const { paid, paidUntil, refused } = read;
   await env.DB.batch([
     env.DB.prepare('INSERT INTO chat_entitlement (install_id, paid, paid_until, checked_at) VALUES (?, ?, ?, ?) ON CONFLICT(install_id) DO UPDATE SET paid = excluded.paid, paid_until = excluded.paid_until, checked_at = excluded.checked_at')
       .bind(installId, paid ? 1 : 0, paidUntil, now),
     // Memory lives until 30 days after the paid plan ends; keep its clock current. Paid: the plan's
     // end (a lifetime plan: a year out, renewed by every check). Not paid (lapsed, refunded,
-    // revoked): the plan ended at its expiry, or now if RevenueCat no longer names one.
+    // revoked): the plan ended at its end, or now if RevenueCat no longer names one.
     paid
       ? env.DB.prepare('UPDATE chat_memory SET paid_until = ? WHERE install_id = ?').bind(paidUntil ?? now + 365 * DAY, installId)
       : env.DB.prepare('UPDATE chat_memory SET paid_until = min(paid_until, ?) WHERE install_id = ?').bind(paidUntil ?? now, installId),
+    env.DB.prepare('UPDATE chat_counts SET n = 0 WHERE day = ? AND metric = ?').bind(centralDay(now), 'paid_read_streak'),
     ...(refused ? [bumpStatement(env.DB, centralDay(now), 'paid_store_refused')] : []),
   ]);
   return { paid, paidUntil, source: 'revenuecat' };
