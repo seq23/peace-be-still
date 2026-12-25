@@ -88,6 +88,9 @@
     "TOKENS_PER_IPV4_DAILY": "20",
     "TOKENS_PER_IPV6_DAILY": "3",
     "WORKERS_AI_ANSWER_CALLS_DAILY": "220",
+    // Extra Workers AI calls a UTC day for the early draft (24 Dec 2026): its draft and its read, booked as two before
+    // either is made. Billed once the account is past its 10,000 neurons: at 60, about $0.09 a day. 0 turns it off.
+    "CHAT_EARLY_EXTRA_CALLS_DAILY": "60",
     "WORKERS_AI_RISK_CALLS_DAILY": "400",
     "WORKERS_AI_JUDGE_CALLS_DAILY": "250",
     "WORKERS_AI_RISK_CONFIRM_CALLS_DAILY": "100",
@@ -170,6 +173,9 @@
       "TOKENS_PER_IPV4_DAILY": "20",
       "TOKENS_PER_IPV6_DAILY": "3",
       "WORKERS_AI_ANSWER_CALLS_DAILY": "220",
+      // Extra Workers AI calls a UTC day for the early draft (24 Dec 2026): its draft and its read, booked as two before
+      // either is made. Billed once the account is past its 10,000 neurons: at 60, about $0.09 a day. 0 turns it off.
+      "CHAT_EARLY_EXTRA_CALLS_DAILY": "60",
       "WORKERS_AI_RISK_CALLS_DAILY": "400",
       "WORKERS_AI_JUDGE_CALLS_DAILY": "250",
       "WORKERS_AI_RISK_CONFIRM_CALLS_DAILY": "100",

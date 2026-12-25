@@ -11,9 +11,12 @@ export class RungError extends Error {
 /** cached: input tokens served from the route's prompt cache (part of in). */
 /** usd: what the route itself billed for the call (OpenRouter's usage.cost), when it says. */
 export type Usage = { in: number; out: number; think: number; cached?: number; usd?: number };
-/** timeoutMs: one HTTP try's limit (default CHAT_TIMEOUT_MS). Made for you, a background queue, passes its own longer one. */
-export type Rung = (messages: Message[], schema: JsonSchema, maxTokens: number, onUsage?: (u: Usage) => void, timeoutMs?: number) => Promise<unknown>;
+/** timeoutMs: one HTTP try's limit (default CHAT_TIMEOUT_MS). Made for you, a background queue, passes its own longer one.
+ *  moveOnTimeout: a try that ran out of time is not tried again on this model; the ladder goes to the next one. */
+export type Rung = (messages: Message[], schema: JsonSchema, maxTokens: number, onUsage?: (u: Usage) => void, timeoutMs?: number, moveOnTimeout?: boolean) => Promise<unknown>;
 export const CHAT_TIMEOUT_MS = 25_000;
+/** One free chat model's limit for one reply when another model stands behind it (24 Dec 2026). */
+export const CHAT_DRAFT_TRY_MS = 12_000;
 export function parseJson(value: unknown): unknown {
   if (value && typeof value === 'object') return value;
   if (typeof value !== 'string') throw new RungError('malformed', 'NO_CONTENT');
@@ -30,14 +33,18 @@ const TRANSIENT = new Set([500, 502, 503, 504]);
  * tried again after a short backoff (up to `retries` times). A 429 whose body says the DAILY quota
  * is used up is 'exhausted' at once (no retry): that is the only 429 that means "out for today".
  */
-export async function httpJson(url: string, init: RequestInit, opts: { retries?: number; daily?: RegExp; timeoutMs?: number } = {}): Promise<unknown> {
+export async function httpJson(url: string, init: RequestInit, opts: { retries?: number; daily?: RegExp; timeoutMs?: number; moveOnTimeout?: boolean } = {}): Promise<unknown> {
   const retries = opts.retries ?? 1;
   const daily = opts.daily ?? /PerDay|per day|per-day|daily/i;
   let last: RungError = new RungError('failed', 'NETWORK');
   for (let attempt = 0; attempt <= retries; attempt++) {
     if (attempt) await sleep(backoff.ms(attempt));
     let res: Response;
-    try { res = await fetch(url, { ...init, signal: AbortSignal.timeout(opts.timeoutMs ?? CHAT_TIMEOUT_MS) }); } catch { last = new RungError('failed', 'NETWORK'); continue; }
+    const signal = AbortSignal.timeout(opts.timeoutMs ?? CHAT_TIMEOUT_MS);
+    try { res = await fetch(url, { ...init, signal }); } catch {
+      if (opts.moveOnTimeout && signal.aborted) throw new RungError('failed', 'TIMEOUT');
+      last = new RungError('failed', 'NETWORK'); continue;
+    }
     if (res.ok) {
       try { return await res.json(); } catch { throw new RungError('malformed', 'NOT_JSON'); }
     }

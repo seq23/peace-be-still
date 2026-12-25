@@ -13,7 +13,7 @@ import { microCost } from './controls';
 /** price: per-million-token dollars for a billed rung (the paid lane); its cost is tallied as paid_spend_micro.
  *  google: the rung reaches a Gemini model (Google's API, or a google/ model through OpenRouter). Google's terms bar
  *  every Gemini route from a service likely used by under-18s, so a teen's words never reach such a rung (index.ts offGoogle). */
-export type LadderRung = { id: string; call: Rung; cap: number; day: string; price?: { in: number; out: number; cached?: number }; google?: boolean };
+export type LadderRung = { id: string; call: Rung; cap: number; day: string; reserveBelow?: number; price?: { in: number; out: number; cached?: number }; google?: boolean };
 export type Metrics = Map<string, number>;
 export const tally = (m: Metrics, key: string, by = 1) => m.set(key, (m.get(key) ?? 0) + by);
 export type LadderResult = { rung: string; data: unknown } | { empty: 'out' | 'busy' };
@@ -24,10 +24,12 @@ async function markOut(db: D1Database, rung: LadderRung): Promise<void> {
     .bind(rung.day, `calls:${rung.id}`, rung.cap).run();
 }
 
-export async function runLadder(db: D1Database, rungs: LadderRung[], messages: Message[], schema: JsonSchema, maxTokens: number, metrics: Metrics, valid: (data: unknown) => boolean): Promise<LadderResult> {
+export async function runLadder(db: D1Database, rungs: LadderRung[], messages: Message[], schema: JsonSchema, maxTokens: number, metrics: Metrics, valid: (data: unknown) => boolean, quick?: { tryMs?: number }): Promise<LadderResult> {
   let busy = false;
   for (const rung of rungs) {
-    if (!(await reserve(db, rung.day, `calls:${rung.id}`, rung.cap))) { tally(metrics, `capped:${rung.id}`); continue; }
+    // quick: a rung with another behind it gets tryMs and no second try after a timeout; the last one keeps its full time.
+    const ahead = quick && rung !== rungs[rungs.length - 1];
+    if (!(await reserve(db, rung.day, `calls:${rung.id}`, rung.reserveBelow ?? rung.cap))) { tally(metrics, `capped:${rung.id}`); continue; }
     try {
       const data = await rung.call(messages, schema, maxTokens, u => {
         tally(metrics, `tok_in:${rung.id}`, u.in); tally(metrics, `tok_out:${rung.id}`, u.out); tally(metrics, `tok_think:${rung.id}`, u.think);
@@ -38,7 +40,7 @@ export async function runLadder(db: D1Database, rungs: LadderRung[], messages: M
           // What the same call would have cost with no prompt cache: the saving is measured, not assumed.
           tally(metrics, 'paid_spend_nocache_micro', microCost(u, rung.price.in, rung.price.out));
         }
-      });
+      }, ahead ? quick.tryMs : undefined, ahead ? true : undefined);
       if (!valid(data)) throw new RungError('malformed', 'WRONG_SHAPE');
       tally(metrics, `ok:${rung.id}`);
       return { rung: rung.id, data };
