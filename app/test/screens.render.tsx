@@ -830,31 +830,67 @@ test('a settings read failure shows only the message: nothing can be tapped, so 
   assert.equal(host(tree, 'Stack').length, 0);
 });
 
-test('status bar icons are dark on a cream screen and light on a dark or night one', async () => {
-  const bars = (tree: ReactTestRenderer) => host(tree, 'StatusBar').map(n => n.props.barStyle);
+// The clock and battery are drawn by the phone. iOS asks the screen in front (react-native-screens, from the Stack's
+// own option) and lets React Native's <StatusBar> speak only for a modal; Android follows <StatusBar>.
+const drawn = (tree: ReactTestRenderer) => [host(tree, 'Stack')[0]?.props.screenOptions.statusBarStyle, ...host(tree, 'StatusBar').map(n => n.props.barStyle)];
+const LIGHT = ['light', 'light-content'], DARK = ['dark', 'dark-content'];
+/** A screen with the root layout beside it, as in the app. */
+const underRoot = (Screen: React.ComponentType) => () => <><screens.root.Root fontsLoaded /><Screen /></>;
+// Earlier tests leave their night screens mounted; each test below starts with none in front.
+const { nightScreens } = require('../src/ui') as typeof import('../src/ui');
+
+test('the clock and battery follow the app\'s own light or dark, whatever the phone says', async () => {
+  nightScreens.clear();
+  (globalThis as any).__pbsPlatform = 'ios';
   const root = async () => {
     let tree!: ReactTestRenderer;
     await act(async () => { tree = create(<SettingsProvider><screens.root.Root fontsLoaded /></SettingsProvider>); });
-    return bars(tree);
+    const seen = drawn(tree);
+    await act(async () => tree.unmount());
+    return seen;
   };
-  assert.deepEqual(await root(), ['dark-content']);
-  (globalThis as any).__pbsScheme = 'dark';
-  assert.deepEqual(await root(), ['light-content']);
-  (globalThis as any).__pbsScheme = 'light';
-  setHour(3);
-  assert.deepEqual(await root(), ['light-content']);
-  setHour(14);
-  // The player is night even on a light phone, and only speaks for the bar while it is the screen in front.
-  const psalm = audioTracks.find(track => track.kind === 'psalms')!;
-  testPlayer(psalm, null);
-  const player = () => mount('listen', { ...base, journey: 'psalm-nights' }, { track: psalm.sha256 });
-  assert.deepEqual(bars(await player()), ['light-content']);
-  (globalThis as any).__pbsFocused = false;
   try {
-    assert.deepEqual(bars(await player()), []);
+    assert.deepEqual(await root(), DARK);
+    (globalThis as any).__pbsScheme = 'dark';
+    assert.deepEqual(await root(), LIGHT);
+    // A light phone in the small hours: the app is night, so the clock must be light.
+    (globalThis as any).__pbsScheme = 'light';
+    setHour(3);
+    assert.deepEqual(await root(), LIGHT);
+    (globalThis as any).__pbsPlatform = 'android';
+    assert.deepEqual(await root(), [undefined, 'light-content']);
+    (globalThis as any).__pbsPlatform = 'ios';
+    setHour(14);
+    // The player is night even on a light phone, and only speaks for the bar while it is the screen in front.
+    const psalm = audioTracks.find(track => track.kind === 'psalms')!;
+    testPlayer(psalm, null);
+    const player = () => mount('listen', { ...base, journey: 'psalm-nights' }, { track: psalm.sha256 }, underRoot(screens.listen));
+    let tree = await player();
+    assert.deepEqual(drawn(tree), LIGHT);
+    await act(async () => tree.unmount());
+    assert.deepEqual(await root(), DARK, 'the player gives the bar back when it goes');
+    (globalThis as any).__pbsFocused = false;
+    tree = await player();
+    assert.deepEqual(drawn(tree), DARK);
+    await act(async () => tree.unmount());
   } finally {
     delete (globalThis as any).__pbsFocused;
+    (globalThis as any).__pbsPlatform = 'web';
   }
+});
+
+test('the clock and battery are right before the app is: the spinner and a failed read in the small hours', async () => {
+  nightScreens.clear();
+  setHour(3);
+  let tree!: ReactTestRenderer;
+  await act(async () => { tree = create(<SettingsProvider><screens.root.Root fontsLoaded={false} /></SettingsProvider>); });
+  assert.deepEqual(host(tree, 'StatusBar').map(n => n.props.barStyle), ['light-content']);
+  await act(async () => tree.unmount());
+  readFails = true;
+  await act(async () => { tree = create(<SettingsProvider><screens.root.Root fontsLoaded /></SettingsProvider>); });
+  assert.match(strings(tree), /saved settings could not be read/);
+  assert.deepEqual(host(tree, 'StatusBar').map(n => n.props.barStyle), ['light-content']);
+  await act(async () => tree.unmount());
 });
 
 test('settings has help, privacy, terms and the version; a child gets no page that shows prices', async () => {
@@ -5731,6 +5767,20 @@ wishTest('two cups: one step at a time, and today is marked only when she says s
   await press(way, en['quiet.cups.done']);
   await later(30);
   assert.equal(quietDay()?.quiet, 1);
+  await closePaid(way);
+});
+
+wishTest('pillow: the clock and battery are light over the black screen, and go back after', async () => {
+  await phoneWithWish(); setHour(12);
+  nightScreens.clear();
+  const way = await asPaid(() => mount('today', wishMindset, { way: 'pillow' }, underRoot(wayScreens.way)));
+  assert.deepEqual(host(way, 'StatusBar').map(n => n.props.barStyle), ['dark-content']);
+  await press(way, en['quiet.pillow.dim']);
+  await later(30);
+  assert.equal(host(way, 'Modal').length, 1);
+  assert.deepEqual(host(way, 'StatusBar').map(n => n.props.barStyle), ['light-content']);
+  await press(way, en['quiet.pillow.back']);
+  assert.deepEqual(host(way, 'StatusBar').map(n => n.props.barStyle), ['dark-content']);
   await closePaid(way);
 });
 
