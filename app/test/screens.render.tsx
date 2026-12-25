@@ -5905,7 +5905,10 @@ wishTest('letter notice: the daily reminder never wipes it', async () => {
 });
 
 wishTest('letter notice: a wish book the phone cannot read leaves the notices as they are', async () => {
-  await freshWish('TEST not a book'); onPhone();
+  await freshWish(); onPhone();
+  phoneFiles().set(WISH_FILE, '{"v":1,"wish":{"id":"w1","te');
+  await wishBook.load();
+  assert.equal(wishBook.state().failed, true, 'the phone really cannot read it');
   const phone = notificationPhone('granted');
   phone.schedule.set('pbs-letter-2999-01-01', { content: { body: '' }, trigger: {} });
   let sync!: ReactTestRenderer;
@@ -5951,7 +5954,7 @@ wishTest('letter copy: only an opened letter, only by the share sheet, only afte
     const words = 'TEST a copy I keep';
     const way = await wayMount('letter');
     await sealOne(way, words);
-    assert.equal(button(way, en['quiet.letter.share']), undefined, 'a sealed letter has no copy to share');
+    assert.ok(!button(way, en['quiet.letter.share']), 'a sealed letter has no copy to share');
     await closePaid(way);
     clock.now = () => new Date(`${storedWish().letters[0].opensOn}T12:00:00`);
     const again = await wayMount('letter');
