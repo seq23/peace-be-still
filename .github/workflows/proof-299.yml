@@ -1,0 +1,21 @@
+name: Proof for PR 299 (throwaway)
+on:
+  push:
+    branches: ['proof/299-tests']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: cd app && npm ci --no-audit --no-fund
+      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: node scripts/proof-299.mjs
