@@ -1,6 +1,7 @@
 // TEMPORARY, never merged: break one piece of the made-for-you switch so its test can be seen to go red.
 import { readFileSync, writeFileSync } from 'node:fs';
 
+if (process.argv[2] === 'none') process.exit(0); // the control: unbroken code must pass
 const M = {
   'switch-on': ['src/madeForYou/switch.ts', 'offered: false', 'offered: true'],
   'nights-card': ['src/madeForYou/Entry.tsx', '!madeForYou.offered || ', ''],

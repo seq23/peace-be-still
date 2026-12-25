@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        break: [switch-on, nights-card, form, upsell-words, price-line, no-list, settings-link, closed-answer, old-link-unpaid, old-link-paid]
+        break: [none, switch-on, nights-card, form, upsell-words, price-line, no-list, settings-link, closed-answer, old-link-unpaid, old-link-paid]
     defaults:
       run:
         working-directory: app
@@ -66,10 +66,18 @@ jobs:
       - run: npm ci --omit=dev --no-audit --no-fund
         working-directory: .
       - run: node ../scripts/leave-out-locked.mjs
+      - run: npm run -s library
       - name: The broken piece must turn a test red
         run: |
           node ../scripts/words-shots/mutate.mjs ${{ matrix.break }}
-          if (npx tsx --test test/*.unit.ts && node test/support/render-build.mjs) > out.log 2>&1; then
+          code=0
+          (npx tsx --test test/*.unit.ts; a=$?; node test/support/render-build.mjs; b=$?; exit $((a+b))) > out.log 2>&1 || code=$?
+          if [ "${{ matrix.break }}" = none ]; then
+            grep -E '^\s*(✖|ℹ (pass|fail))' out.log | cut -c1-160 | sort -u | head -20
+            [ "$code" = 0 ] || { echo "NAMED STOP BASELINE_RED"; exit 1; }
+            exit 0
+          fi
+          if [ "$code" = 0 ]; then
             echo "NAMED STOP MUTANT_SURVIVED ${{ matrix.break }}"; exit 1
           fi
           grep -E '^\s*(✖|ℹ (pass|fail))' out.log | cut -c1-160 | sort -u | head -20
