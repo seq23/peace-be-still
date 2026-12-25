@@ -75,6 +75,7 @@ async function walk(language, scheme, width, big) {
     await page.getByLabel(t['quiet.letter.box']).fill(WORDS[language]);
     await page.getByRole('button', { name: t['quiet.letter.seal'] }).click();
     await page.waitForTimeout(900);
+    if (big) await larger(page);
     await picture(page, `${tag}-3-just-sealed`, width);
   } catch (error) {
     problems.push(`${tag}: ${error.message.split('\n')[0]}`);

@@ -39,6 +39,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
       - run: npm ci --no-audit --no-fund
+      - run: mkdir -p "$HOME/.fonts" && curl -fsSL -o "$HOME/.fonts/NotoSansCJK.ttc" https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTC/NotoSansCJK-Regular.ttc && fc-cache -f && fc-list :lang=ko | head -1
       - run: npm run preview:web
       - run: node scripts/preview/host.mjs --prepare dist
       - run: |
