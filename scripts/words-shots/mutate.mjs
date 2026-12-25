@@ -9,6 +9,8 @@ const M = {
   'price-line': ['app/paid/index.tsx', "key === 'paid.nights' && madeForYou.offered ? 'paid.nightsMadeForYou'", "key === 'paid.nights' ? 'paid.nightsMadeForYou'"],
   'no-list': ['src/madeForYou/Settings.tsx', 'shelf.ready?.length', 'shelf.ready.length'],
   'settings-link': ['src/madeForYou/Settings.tsx', 'hasSessions && step', 'false && step'],
+  'old-link-unpaid': ['src/madeForYou/Screen.tsx', "!madeForYou.offered ? 'unavailable' : ", ''],
+  'old-link-paid': ['src/madeForYou/Screen.tsx', "<Body>{copy('unavailable')}</Body>", 'null'],
   'closed-answer': ['src/madeForYou/Screen.tsx', "error.code === 'NOT_AVAILABLE'", "error.code === 'NEVER'"],
 };
 const [file, from, to] = M[process.argv[2]];

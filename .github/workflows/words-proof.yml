@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        break: [switch-on, nights-card, form, upsell-words, price-line, no-list, settings-link, closed-answer]
+        break: [switch-on, nights-card, form, upsell-words, price-line, no-list, settings-link, closed-answer, old-link-unpaid, old-link-paid]
     defaults:
       run:
         working-directory: app
