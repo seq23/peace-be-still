@@ -5904,6 +5904,44 @@ wishTest('letter notice: the daily reminder never wipes it', async () => {
   assert.deepEqual([...phone.schedule.keys()], ['pbs-letter-2999-01-01']);
 });
 
+wishTest('letter notice: a wish book the phone cannot read leaves the notices as they are', async () => {
+  await freshWish('TEST not a book'); onPhone();
+  const phone = notificationPhone('granted');
+  phone.schedule.set('pbs-letter-2999-01-01', { content: { body: '' }, trigger: {} });
+  let sync!: ReactTestRenderer;
+  await act(async () => { sync = create(<SettingsProvider><LetterSync /></SettingsProvider>); });
+  await later(20);
+  assert.deepEqual(letterIds(phone), ['pbs-letter-2999-01-01']);
+  await act(async () => sync.unmount());
+});
+
+wishTest('letter notice: the app itself brings the notices into step when it opens', async () => {
+  await freshWish(); onPhone();
+  const phone = notificationPhone('granted');
+  phone.schedule.set('pbs-letter-2999-01-01', { content: { body: '' }, trigger: {} });
+  saved = JSON.stringify(wishMindset);
+  let tree!: ReactTestRenderer;
+  await act(async () => { tree = create(<SettingsProvider><screens.root.Root fontsLoaded /></SettingsProvider>); });
+  await later(20);
+  assert.deepEqual(letterIds(phone), [], 'no letter waits, so no notice is left');
+  await act(async () => tree.unmount());
+});
+
+wishTest('letter notice: turned off later in the phone Settings, the switch shows off', async () => {
+  await freshWish(); setHour(12); onPhone();
+  const phone = notificationPhone('granted');
+  const way = await wayMount('letter');
+  await sealOne(way, 'TEST later refused');
+  await act(async () => tellSwitch(way).props.onPress());
+  await later(20);
+  assert.equal(tellSwitch(way).props['aria-checked'], true);
+  phone.permission = 'denied';
+  await act(async () => { for (const listener of (globalThis as any).__pbsAppState) listener('active'); });
+  await later(20);
+  assert.equal(tellSwitch(way).props['aria-checked'], false, 'it promised a notice the phone will not show');
+  await closePaid(way);
+});
+
 wishTest('letter copy: only an opened letter, only by the share sheet, only after she is told it leaves the app', async () => {
   await freshWish(); setHour(12);
   const sharing = (globalThis as any).__pbsSharing;

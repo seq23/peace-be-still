@@ -21,6 +21,11 @@ test('a language with no notice in it cannot reach the one screen that sends a s
   }
   // The same rule does let a told language in, so a "no" above means something.
   assert.equal(mayWriteOwnNight({ age: 'adult', door: 'mindset', language: 'en' }), true);
+  // A copy of a letter leaves only by her own share sheet, and every language says so in its own words first.
+  const notice = (language: Language) => JSON.parse(readFileSync(`src/i18n/${language}.json`, 'utf8'))['quiet.letter.leaves'] as string;
+  for (const language of LANGUAGES.filter(language => language !== 'en')) {
+    assert.ok(notice(language) && notice(language) !== notice('en'), `${language}: no notice in ${language} before a letter's copy leaves`);
+  }
 });
 
 const files = ['app', 'src'].flatMap(root => (readdirSync(root, { recursive: true }) as string[])
@@ -33,13 +38,15 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
   // A new reader of the wish book is a new place her words could be sent from: look at it, then list it here.
   assert.deepEqual(files.filter(file => imports(file).includes('src/wish/phone')).sort(),
     ['app/board.tsx', 'app/own-night/index.tsx', 'app/pages.tsx', 'app/way/[way].tsx', 'app/ways.tsx', 'app/wish.tsx',
-      'src/widget/Settings.tsx', 'src/widget/Sync.tsx', 'src/wish/TodayWish.tsx', 'src/wish/gate.tsx', 'src/wish/notice.tsx', 'src/wish/quiet.tsx']);
+      'src/widget/Settings.tsx', 'src/widget/Sync.tsx', 'src/wish/LetterSync.tsx', 'src/wish/TodayWish.tsx', 'src/wish/gate.tsx', 'src/wish/notice.tsx',
+      'src/wish/quiet.tsx']);
 
   const screens = ['app/wish.tsx', 'app/pages.tsx', 'app/ways.tsx', ...files.filter(file => /^(app\/way|src\/wish)\//.test(file))];
   const modules = new Set(['react', 'react-native', 'expo-router', 'expo-file-system', '@react-native-async-storage/async-storage',
     'src/clock', 'src/model', 'src/i18n', 'src/settings', 'src/theme/tokens', 'src/ui', 'src/ui/Text', 'src/chat/HelpLine',
     'src/ownNight/folder', 'src/ownNight/shelf', 'src/purchases/provider', 'src/screens/daily/Daily',
-    // Notices the phone schedules for itself: they are given a time of day and on or off, never her words.
+    // Notices the phone schedules for itself: they are given a day or a time and fixed app text, never her words
+    // (notify.unit.ts holds a letter's notice to that).
     'src/reminders', 'src/reminders/reminder',
     // My board's own two files; the board test below holds every src/board file to the phone.
     'src/board/open', 'src/board/phone',
@@ -52,6 +59,11 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
   };
   const network = ['fetch', 'XMLHttpRequest', 'WebSocket', 'sendBeacon'];
   const routes = ['/today', '/wish', '/pages', '/ways', '/nights', '/way/[way]', '/today/[page]', '/board'];
+  // The one way out: a copy of one letter, through the phone's share sheet, after she is told it leaves the app and
+  // says yes (screens.render.tsx holds the order). Exactly this call, in this file; anything else that shares is found.
+  const shares: string[] = [];
+  const shareSheet = (node: ts.Node, file: string) => file === 'src/wish/quiet.tsx' && ts.isPropertyAccessExpression(node.parent)
+    && node.parent.expression === node && node.parent.name.text === 'share' && ts.isCallExpression(node.parent.parent);
   for (const file of screens) {
     assert.deepEqual(imports(file).filter(name => !modules.has(name) && !name.startsWith('src/wish/')), [], file);
     const found: string[] = [];
@@ -62,8 +74,13 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
           const clause = node.importClause, bound = clause?.namedBindings;
           if (bound && ts.isNamespaceImport(bound)) found.push(`* from ${from}`);
           if (bound && ts.isNamedImports(bound))
-            found.push(...bound.elements.map(e => (e.propertyName ?? e.name).text).filter(name => !names[from].includes(name)));
+            found.push(...bound.elements.map(e => (e.propertyName ?? e.name).text)
+              .filter(name => !names[from].includes(name) && !(name === 'Share' && file === 'src/wish/quiet.tsx')));
         }
+      }
+      if (ts.isIdentifier(node) && node.text === 'Share' && !ts.isImportSpecifier(node.parent)) {
+        if (shareSheet(node, file)) shares.push(node.parent.parent.getText());
+        else found.push('Share');
       }
       if (ts.isIdentifier(node) && network.includes(node.text)) found.push(node.text);
       // Linking also opens addresses that carry text: the one use allowed is the phone's own settings page for the app.
@@ -76,6 +93,7 @@ test('nothing else takes a saved wish off the phone: who reads it is a known lis
     walk(ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX));
     assert.deepEqual(found, [], file);
   }
+  assert.deepEqual(shares, ['Share.share({ message: words })']);
 });
 
 // The home screen widget is the one other place her words may be written: storage on the phone, and nowhere else.
