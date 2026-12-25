@@ -2,7 +2,7 @@
 
 > Esta es una traducción al español. Si esta versión y la [versión en inglés](https://peacebestillapp.com/terms) no dicen lo mismo, prevalece la versión en inglés.
 
-Vigente desde: 23 de diciembre de 2026
+Vigente desde: 25 de diciembre de 2026
 
 ## Con quién es este acuerdo
 
@@ -18,7 +18,7 @@ Usted debe tener al menos 13 años para usar el chat. Si tiene de 13 a 17 años,
 
 La versión gratis es gratis y sin límite de tiempo: toda la Biblia en texto y la mayoría de los capítulos en audio, la historia de hoy, un chat al día de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día; en un iPhone, su primer chat va al servicio de IA de pago, que no usa lo que usted escribe para mejorar su IA), la primera noche para dormir y después una por semana, una declaración diaria, planes básicos de 7 días, versículos guardados, el diario, la racha y las tarjetas para compartir.
 
-Un plan de pago agrega chat bíblico ilimitado, un chat que recuerda, una sesión cada noche, sesiones hechas para usted, todas las historias anteriores, planes más largos, temas para las declaraciones y descargas para usar sin conexión. Con un plan de pago: chat bíblico ilimitado. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA. Se vende por mes o por año.
+Un plan de pago agrega chat bíblico ilimitado, un chat que recuerda, una sesión cada noche, todas las historias anteriores, planes más largos, temas para las declaraciones y descargas para usar sin conexión. Con un plan de pago: chat bíblico ilimitado. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA. Se vende por mes o por año.
 
 Lo que es gratis sigue siendo gratis. Mientras siga suscrito, su precio no sube.
 
