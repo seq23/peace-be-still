@@ -17,7 +17,7 @@ export interface Book { wish: Wish | null; pages: Page[]; seen: Seen[]; monthly:
 
 /** A letter to her own later self, closed until the practice day `opensOn` ('YYYY-MM-DD'). `openedAt`: she opened
  *  it, so it stays open whatever the phone's clock says afterwards. */
-export interface Letter { id: string; wishId: string | null; text: string; at: number; opensOn: string; openedAt?: number }
+export interface Letter { id: string; wishId: string | null; text: string; at: number; opensOn: string; openedAt?: number; tell?: boolean }
 export const SPANS = ['week', 'month', 'quarter', 'year'] as const;
 export type Span = (typeof SPANS)[number];
 const MONTHS = { month: 1, quarter: 3, year: 12 };
@@ -183,6 +183,10 @@ export function createBook(storage: BookStorage, now: () => number = Date.now) {
     /** Opens a letter whose day has come. Before its day nothing changes. */
     openLetter: (id: string, today: string) => change(raw => ({
       ...raw, letters: (raw.letters ?? []).map(r => (isLetter(r) && r.id === id && !r.openedAt && today >= r.opensOn ? { ...r, openedAt: now() } : r)),
+    })),
+    /** Whether the phone shows a notice on this closed letter's day. Off unless she turns it on. */
+    tellLetter: (id: string, tell: boolean) => change(raw => ({
+      ...raw, letters: (raw.letters ?? []).map(r => (isLetter(r) && r.id === id && !r.openedAt ? { ...r, tell } : r)),
     })),
     deleteLetter: (id: string) => change(raw => ({ ...raw, letters: (raw.letters ?? []).filter(r => !(isLetter(r) && r.id === id)) })),
     /** "It's here". Only the wish she was looking at is marked, never one written since. */

@@ -7,6 +7,7 @@ import { Text } from '../ui/Text';
 import { useSettings, useT } from '../settings';
 import { Body, Card, Label, PillButton, SwitchRow, TextLink, styles, usePalette } from '../ui';
 import { fonts } from '../theme/tokens';
+import { LETTER_PREFIX, type LetterNotifications } from '../wish/notify';
 import { TimePicker, type Time } from './TimePicker';
 import {
   REMINDER_KEY, formatTime, initialReminder, reminderKind, timeOf, markFirstValue as withFirstValue, notNow as withNotNow, parseReminder,
@@ -16,13 +17,13 @@ import {
 const isPreview = () => Platform.OS === 'web' && process.env.EXPO_PUBLIC_PBS_PREVIEW === '1';
 
 /** Phones only. The CI web preview gets a stand-in that says yes, so reviewers can walk the flow; plain web has none. */
-export function reminderApi(): NotificationsApi | null {
+export function reminderApi(): (NotificationsApi & LetterNotifications) | null {
   if (Platform.OS === 'ios' || Platform.OS === 'android') return phoneApi();
   return isPreview() ? previewApi : null;
 }
 
-let phone: NotificationsApi | null = null;
-function phoneApi(): NotificationsApi {
+let phone: (NotificationsApi & LetterNotifications) | null = null;
+function phoneApi(): NotificationsApi & LetterNotifications {
   if (phone) return phone;
   // Loaded only on a phone: the web bundle never needs the native module.
   const Notifications = require('expo-notifications') as typeof import('expo-notifications');
@@ -35,7 +36,21 @@ function phoneApi(): NotificationsApi {
   phone = {
     getPermission: async () => read(await Notifications.getPermissionsAsync()),
     requestPermission: async () => read(await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowSound: false, allowBadge: false } })),
-    cancelAll: () => Notifications.cancelAllScheduledNotificationsAsync(),
+    // Everything but the letter notices: those follow the book (wish/notify), not the reminder.
+    cancelAll: async () => {
+      for (const { identifier } of await Notifications.getAllScheduledNotificationsAsync()) {
+        if (!identifier.startsWith(LETTER_PREFIX)) await Notifications.cancelScheduledNotificationAsync(identifier);
+      }
+    },
+    scheduled: async () => (await Notifications.getAllScheduledNotificationsAsync()).map(each => each.identifier),
+    cancel: identifier => Notifications.cancelScheduledNotificationAsync(identifier),
+    scheduleAt: async (identifier, content, date) => {
+      await Notifications.scheduleNotificationAsync({
+        identifier,
+        content: { title: content.title, body: content.body, sound: false },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
+      });
+    },
     scheduleDaily: async (identifier, content, hour, minute) => {
       await Notifications.scheduleNotificationAsync({
         identifier,
@@ -48,11 +63,14 @@ function phoneApi(): NotificationsApi {
 }
 
 let previewPermission: Permission = 'undetermined';
-const previewApi: NotificationsApi = {
+const previewApi: NotificationsApi & LetterNotifications = {
   getPermission: async () => previewPermission,
   requestPermission: async () => (previewPermission = 'granted'),
   cancelAll: async () => undefined,
   scheduleDaily: async () => undefined,
+  scheduled: async () => [],
+  cancel: async () => undefined,
+  scheduleAt: async () => undefined,
 };
 
 // One shared copy of the saved state, so the Today card, the declaration page and Settings agree at once.

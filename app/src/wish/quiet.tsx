@@ -2,13 +2,16 @@
 // No model reads anything here, and nothing here sends anything anywhere.
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { AccessibilityInfo, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
+import { AccessibilityInfo, AppState, Linking, Modal, Platform, Pressable, ScrollView, Share, View } from 'react-native';
 import { Text } from '../ui/Text';
 import { clock } from '../clock';
-import { Body, Card, hangulWords, Label, NightStatusBar, PillButton, TextLink, usePalette } from '../ui';
+import { reminderApi } from '../reminders';
+import type { Permission } from '../reminders/reminder';
+import { Body, Card, hangulWords, Label, NightStatusBar, PillButton, SwitchRow, TextLink, usePalette } from '../ui';
 import { fonts, night } from '../theme/tokens';
 import { useAutosave } from './autosave';
 import { isSealed, lettersReady, newId, opensOn, PAGE_MAX, SEEN_MAX, SPANS, type Book, type Letter as Sealed, type Span } from './book';
+import { syncLetterNotices } from './notify';
 import { wishBook, wishWays } from './phone';
 import { Alert, Grid, useWishT, WritingBox } from './ui';
 import { practiceDay } from './ways';
@@ -23,7 +26,7 @@ export function Letter({ book, onTyping }: { book: Book; onTyping: Typing }) {
   const [text, setText] = useState(book.letterDraft);
   const [span, setSpan] = useState<Span>('month');
   const [sealing, setSealing] = useState(false);
-  const [sealed, setSealed] = useState<string | null>(null);
+  const [sealed, setSealed] = useState<{ id: string; opens: string } | null>(null);
   const [failed, setFailed] = useState(false);
   const box = useAutosave(words => wishBook.keepLetterDraft(words));
 
@@ -33,6 +36,7 @@ export function Letter({ book, onTyping }: { book: Book; onTyping: Typing }) {
   const ready = lettersReady(book.letters, day);
   const waiting = book.letters.filter(letter => isSealed(letter, day)).sort((a, b) => a.opensOn.localeCompare(b.opensOn));
   const opened = book.letters.filter(letter => letter.openedAt);
+  const justSealed = waiting.find(letter => letter.id === sealed?.id);
 
   function write(words: string) {
     setText(words);
@@ -51,7 +55,7 @@ export function Letter({ book, onTyping }: { book: Book; onTyping: Typing }) {
       box.reset();
       setText('');
       setId(newId());
-      setSealed(opens);
+      setSealed({ id, opens });
     }
     setSealing(false);
   }
@@ -77,14 +81,17 @@ export function Letter({ book, onTyping }: { book: Book; onTyping: Typing }) {
     <PillButton disabled={!text.trim() || sealing} onPress={() => void seal()}>{t('quiet.letter.seal')}</PillButton>
     {failed || box.notSaved ? <Alert>{t('wish.notSaved')}</Alert> : null}
     <View accessibilityLiveRegion="polite">
-      {sealed ? <Body muted={false}>{t('quiet.letter.sealed', { date: date(sealed) })}</Body> : null}
+      {sealed ? <Body muted={false}>{t('quiet.letter.sealed', { date: date(sealed.opens) })}</Body> : null}
     </View>
+    {justSealed ? <Tell letter={justSealed} /> : null}
 
     {waiting.length ? <Label>{t('quiet.letter.waiting')}</Label> : null}
     {waiting.map(letter => <Kept key={letter.id} letter={letter} title={t('quiet.letter.waitingOne', { date: date(letter.opensOn) })}
-      note={t('quiet.letter.written', { date: date(letter.at) })} />)}
+      note={t('quiet.letter.written', { date: date(letter.at) })}
+      tell={letter === justSealed ? null : <Tell letter={letter} />} />)}
     {opened.length ? <Label>{t('quiet.letter.opened')}</Label> : null}
-    {opened.map(letter => <Kept key={letter.id} letter={letter} title={t('quiet.letter.written', { date: date(letter.at) })} body={letter.text} />)}
+    {opened.map(letter => <Kept key={letter.id} letter={letter} title={t('quiet.letter.written', { date: date(letter.at) })} body={letter.text}
+      copy={`${t('quiet.letter.written', { date: date(letter.at) })}\n\n${letter.text}`} />)}
 
     <Body size={13}>{t('quiet.letter.private')}</Body>
   </View>;
@@ -275,7 +282,7 @@ function Chip({ label, selected, onPress }: { label: string; selected: boolean; 
 }
 
 /** One sealed or opened letter. Deleting is asked twice; a sealed one never shows its words. */
-function Kept({ letter, title, note, body }: { letter: Sealed; title: string; note?: string; body?: string }) {
+function Kept({ letter, title, note, body, copy, tell }: { letter: Sealed; title: string; note?: string; body?: string; copy?: string; tell?: React.ReactNode }) {
   const t = useWishT();
   const [sure, setSure] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -286,10 +293,85 @@ function Kept({ letter, title, note, body }: { letter: Sealed; title: string; no
     <Label>{title}</Label>
     {note ? <Body size={14}>{note}</Body> : null}
     {body ? <Body muted={false}>{body}</Body> : null}
+    {tell}
+    {copy ? <Copy words={copy} /> : null}
     {sure ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}>
       <TextLink onPress={() => void remove()}>{t('quiet.letter.deleteYes')}</TextLink>
       <TextLink onPress={() => { setSure(false); setFailed(false); }}>{t('quiet.letter.keep')}</TextLink>
     </View> : <TextLink onPress={() => setSure(true)}>{t('quiet.letter.delete')}</TextLink>}
     {failed ? <Alert>{t('wish.notSaved')}</Alert> : null}
   </Card>;
+}
+
+/** The notice for one closed letter: off until she turns it on, asked for only then. On means the phone allows it and
+ *  has it set; anything that fails leaves the switch as it was and says so. */
+function Tell({ letter }: { letter: Sealed }) {
+  const t = useWishT();
+  const [permission, setPermission] = useState<Permission | null>(null);
+  const [problem, setProblem] = useState<'denied' | 'failed' | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    const read = () => { reminderApi()?.getPermission().then(setPermission, () => setPermission(null)); };
+    read();
+    const listening = AppState.addEventListener('change', next => { if (next === 'active') read(); });
+    return () => listening.remove();
+  }, []);
+  if (!reminderApi()) return null;
+  const on = !!letter.tell && permission === 'granted';
+
+  async function save(tell: boolean) {
+    if (!await wishBook.tellLetter(letter.id, tell)) throw new Error('NOT_SAVED');
+    await syncLetterNotices(reminderApi()!, wishBook.state().book!.letters, { title: t('reminder.title'), body: t('quiet.letter.notice') }, clock.now());
+  }
+  async function turn(want: boolean) {
+    if (busy) return;
+    setBusy(true);
+    setProblem(null);
+    try {
+      if (want) {
+        const api = reminderApi()!;
+        let now = await api.getPermission();
+        if (now === 'undetermined') now = await api.requestPermission();
+        setPermission(now);
+        if (now !== 'granted') setProblem('denied');
+        else await save(true);
+      } else await save(false);
+    } catch {
+      setProblem('failed');
+      await wishBook.tellLetter(letter.id, !want);
+    }
+    setBusy(false);
+  }
+
+  return <View style={{ gap: 8 }}>
+    <SwitchRow title={t('quiet.letter.tell')} detail={t('quiet.letter.tellDetail')} value={on} onChange={want => void turn(want)} />
+    {problem === 'denied' ? <>
+      <Alert>{t('quiet.letter.denied')}</Alert>
+      <TextLink onPress={() => void Linking.openSettings()}>{t('reminder.settings.openPhone')}</TextLink>
+    </> : null}
+    {problem === 'failed' ? <Alert>{t('quiet.letter.tellFailed')}</Alert> : null}
+  </View>;
+}
+
+/** A copy of one opened letter, by the phone's own share sheet: only after she is told it leaves the app, and taps. */
+function Copy({ words }: { words: string }) {
+  const t = useWishT();
+  const [asking, setAsking] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function share() {
+    setFailed(false);
+    try {
+      await Share.share({ message: words });
+      setAsking(false);
+    } catch { setFailed(true); }
+  }
+  if (!asking) return <TextLink onPress={() => setAsking(true)}>{t('quiet.letter.share')}</TextLink>;
+  return <View style={{ gap: 8 }}>
+    <Body size={14}>{t('quiet.letter.leaves')}</Body>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}>
+      <TextLink onPress={() => void share()}>{t('quiet.letter.shareYes')}</TextLink>
+      <TextLink onPress={() => { setAsking(false); setFailed(false); }}>{t('quiet.letter.shareNo')}</TextLink>
+    </View>
+    {failed ? <Alert>{t('quiet.letter.shareFailed')}</Alert> : null}
+  </View>;
 }

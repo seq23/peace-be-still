@@ -15,6 +15,7 @@ import { ReminderSync } from '../src/reminders';
 import { SettingsProvider, useSettings, useT } from '../src/settings';
 import { Body, Screen, useLightStatusBar, usePalette } from '../src/ui';
 import { WidgetSync } from '../src/widget/Sync';
+import { LetterSync } from '../src/wish/LetterSync';
 import { ErrorScreen } from '../src/ui/ErrorScreen';
 import { fonts } from '../src/theme/tokens';
 
@@ -62,6 +63,7 @@ export function Root({ fontsLoaded }: { fontsLoaded: boolean }) {
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       {bar}
       <ReminderSync />
+      <LetterSync />
       {saveFailed ? (
         <SafeAreaView edges={['top']} style={{ backgroundColor: c.wine }}>
           <Text accessibilityRole="alert" style={{ color: c.on, padding: 12, textAlign: 'center', fontFamily: fonts.body }}>{t('error.save')}</Text>
