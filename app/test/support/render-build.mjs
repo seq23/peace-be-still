@@ -14,6 +14,8 @@ const MOCKS = {
     exports.StyleSheet = { create: x => x, flatten: function flatten(s) { return Array.isArray(s) ? Object.assign({}, ...s.map(flatten)) : s || {}; } };
     exports.AccessibilityInfo = { announceForAccessibility: words => globalThis.__pbsAnnounced?.push(words) };
     exports.AppState = { currentState: 'active', addEventListener: (type, fn) => { const all = (globalThis.__pbsAppState ??= new Set()); all.add(fn); return { remove() { all.delete(fn); } }; } };
+    // The phone's share sheet for words: the test's fake keeps what she handed to it, or has no sheet.
+    exports.Share = { share: async content => { if (!globalThis.__pbsSharing) throw new Error('no share sheet'); globalThis.__pbsSharing.shared.push(content); return { action: 'sharedAction' }; } };
     exports.Linking = { openURL: async url => globalThis.__pbsOpenURL?.(url), openSettings: async () => globalThis.__pbsOpenURL?.('app-settings:') };
     exports.Platform = { get OS() { return globalThis.__pbsPlatform ?? 'web'; }, select: o => o.web ?? o.default };
     exports.useColorScheme = () => globalThis.__pbsScheme || 'light';
@@ -149,9 +151,9 @@ const MOCKS = {
   '@react-native-community/datetimepicker': `const React = require('react'); exports.__esModule = true; exports.default = props => React.createElement('DateTimePicker', props);`,
   // The phone's notification system: the test's fake phone (globalThis.__pbsNotifications) answers every call.
   'expo-notifications': `const n = () => globalThis.__pbsNotifications;
-    exports.SchedulableTriggerInputTypes = { DAILY: 'daily' };
+    exports.SchedulableTriggerInputTypes = { DAILY: 'daily', DATE: 'date' };
     exports.setNotificationHandler = () => {};
-    for (const name of ['getPermissionsAsync', 'requestPermissionsAsync', 'cancelAllScheduledNotificationsAsync', 'scheduleNotificationAsync'])
+    for (const name of ['getPermissionsAsync', 'requestPermissionsAsync', 'getAllScheduledNotificationsAsync', 'cancelScheduledNotificationAsync', 'scheduleNotificationAsync'])
       exports[name] = (...args) => n()[name](...args);`,
   'expo-brightness': '',
   // The phone's share sheet (a share card's picture): the test's fake records what was handed to it.

@@ -3156,7 +3156,8 @@ function notificationPhone(permission: 'granted' | 'denied' | 'undetermined' = '
     permission, asked: 0, booked: 0, schedule: new Map<string, { content: { body: string }; trigger: object }>(),
     getPermissionsAsync: async () => status(phone.permission),
     requestPermissionsAsync: async () => { phone.asked++; phone.permission = answer; return status(answer); },
-    cancelAllScheduledNotificationsAsync: async () => { phone.schedule.clear(); },
+    getAllScheduledNotificationsAsync: async () => [...phone.schedule.keys()].map(identifier => ({ identifier })),
+    cancelScheduledNotificationAsync: async (identifier: string) => { phone.schedule.delete(identifier); },
     scheduleNotificationAsync: async ({ identifier, content, trigger }: { identifier: string; content: { body: string }; trigger: object }) => {
       phone.booked++; phone.schedule.set(identifier, { content, trigger }); return identifier;
     },
@@ -5668,6 +5669,23 @@ wishTest('wish: nothing she writes leaves the phone before her yes: no request, 
     await press(night, 'Write a new night');
     await press(night, en['wish.night.use']);
     await act(async () => night.unmount());
+    onPhone(); setHour(12);
+    const phone = notificationPhone();
+    const letter = await wayMount('letter');
+    await type(letter, SECRET_PAGE);
+    await press(letter, en['quiet.letter.seal']);
+    await later(20);
+    await act(async () => tellSwitch(letter).props.onPress());
+    await later(20);
+    assert.equal(phone.schedule.size, 1, 'the notice was not set');
+    keep([...phone.schedule]);
+    await act(async () => letter.unmount());
+    clock.now = () => new Date(`${storedWish().letters[0].opensOn}T12:00:00`);
+    const ready = await wayMount('letter');
+    await press(ready, en['quiet.letter.open']);
+    await later(20);
+    assert.ok(strings(ready).includes(SECRET_PAGE), 'the letter did not open');
+    await act(async () => ready.unmount());
     keep(calls, (globalThis as any).__pbsSharing.shared);
   } finally {
     globalThis.fetch = sent; Object.assign(console, logs); (globalThis as any).__pbsSharing = sharing;
@@ -5780,6 +5798,187 @@ wishTest('letter: the words of a sealed letter are never drawn, and it opens on 
   await later(20);
   assert.ok(strings(again).includes(words), strings(again));
   await closePaid(again);
+});
+
+// A letter she keeps: a copy by the share sheet when she asks, and a quiet notice on its day when she turns one on.
+const { LetterSync } = require('../src/wish/LetterSync') as typeof import('../src/wish/LetterSync');
+const tellSwitch = (tree: ReactTestRenderer, label: string = en['quiet.letter.tell']) => switches(tree).find(n => n.props['aria-label'] === label)!;
+const letterIds = (phone: ReturnType<typeof notificationPhone>) => [...phone.schedule.keys()].filter(id => id.startsWith('pbs-letter-')).sort();
+/** Writes and seals one letter on the letter screen. */
+async function sealOne(way: ReactTestRenderer, words: string) {
+  await type(way, words);
+  await press(way, en['quiet.letter.seal']);
+  await later(20);
+}
+
+wishTest('letter notice: off until she turns it on, asked only then, and it shows none of her words', async () => {
+  await freshWish(); setHour(12); onPhone();
+  const phone = notificationPhone();
+  const way = await wayMount('letter');
+  await sealOne(way, 'TEST a letter about Larkspur Street');
+  assert.equal(tellSwitch(way).props['aria-checked'], false, 'off by default');
+  assert.equal(phone.asked, 0, 'no phone prompt before she asks');
+  assert.equal(phone.schedule.size, 0);
+  assert.equal(switches(way).length, 1, 'one switch for the letter just sealed, not two');
+  await act(async () => tellSwitch(way).props.onPress());
+  await later(20);
+  assert.equal(phone.asked, 1);
+  assert.equal(tellSwitch(way).props['aria-checked'], true);
+  const opens = storedWish().letters[0].opensOn as string;
+  assert.deepEqual(letterIds(phone), [`pbs-letter-${opens}`]);
+  const booked = phone.schedule.get(`pbs-letter-${opens}`) as { content: object; trigger: { type: string; date: Date } };
+  assert.deepEqual(booked.content, { title: en['reminder.title'], body: en['quiet.letter.notice'], sound: false }, 'no data, no words of hers');
+  assert.equal(booked.trigger.type, 'date');
+  assert.equal(booked.trigger.date.getTime(), new Date(`${opens}T12:00:00`).getTime(), 'midday on its day');
+  await act(async () => tellSwitch(way).props.onPress());
+  await later(20);
+  assert.equal(tellSwitch(way).props['aria-checked'], false);
+  assert.deepEqual(letterIds(phone), [], 'turned off, it is cancelled');
+  await closePaid(way);
+});
+
+wishTest('letter notice: refused permission leaves it off, says so and offers the phone Settings', async () => {
+  await freshWish(); setHour(12); onPhone();
+  const phone = notificationPhone('undetermined', 'denied');
+  const opened: string[] = [];
+  (globalThis as any).__pbsOpenURL = (url: string) => opened.push(url);
+  const way = await wayMount('letter');
+  await sealOne(way, 'TEST refused');
+  await act(async () => tellSwitch(way).props.onPress());
+  await later(20);
+  assert.equal(tellSwitch(way).props['aria-checked'], false);
+  assert.ok(strings(way).includes(en['quiet.letter.denied']), strings(way));
+  assert.equal(phone.schedule.size, 0);
+  assert.ok(!storedWish().letters[0].tell, 'nothing kept as on');
+  await press(way, en['reminder.settings.openPhone']);
+  assert.deepEqual(opened, ['app-settings:']);
+  (globalThis as any).__pbsOpenURL = undefined;
+  await closePaid(way);
+});
+
+wishTest('letter notice: a phone that cannot set it leaves the switch off and says so', async () => {
+  await freshWish(); setHour(12); onPhone();
+  const phone = notificationPhone('granted');
+  phone.scheduleNotificationAsync = async () => { throw new Error('unavailable'); };
+  const way = await wayMount('letter');
+  await sealOne(way, 'TEST cannot set');
+  await act(async () => tellSwitch(way).props.onPress());
+  await later(20);
+  assert.equal(tellSwitch(way).props['aria-checked'], false);
+  assert.ok(strings(way).includes(en['quiet.letter.tellFailed']), strings(way));
+  assert.equal(storedWish().letters[0].tell, false);
+  await closePaid(way);
+});
+
+wishTest('letter notice: deleting the letter cancels it, and the app keeps the notices in step at each open', async () => {
+  await freshWish(); setHour(12); onPhone();
+  const phone = notificationPhone('granted');
+  const way = await wayMount('letter');
+  await sealOne(way, 'TEST to be deleted');
+  await act(async () => tellSwitch(way).props.onPress());
+  await later(20);
+  assert.equal(letterIds(phone).length, 1);
+  let sync!: ReactTestRenderer;
+  await act(async () => { sync = create(<SettingsProvider><LetterSync /></SettingsProvider>); });
+  await later(20);
+  await press(way, en['quiet.letter.delete']);
+  await press(way, en['quiet.letter.deleteYes']);
+  await later(20);
+  assert.deepEqual(letterIds(phone), [], 'a deleted letter still has its notice');
+  // A notice left from a phone whose book is gone (an old install, a restore) is cancelled at the next open.
+  phone.schedule.set('pbs-letter-2999-01-01', { content: { body: '' }, trigger: {} });
+  phone.schedule.set('pbs-daily-reminder', { content: { body: '' }, trigger: {} });
+  await act(async () => { for (const listener of (globalThis as any).__pbsAppState) listener('active'); });
+  await later(20);
+  assert.deepEqual([...phone.schedule.keys()], ['pbs-daily-reminder'], 'only the letter notices are touched');
+  await act(async () => sync.unmount());
+  await closePaid(way);
+});
+
+wishTest('letter notice: the daily reminder never wipes it', async () => {
+  await freshWish(); onPhone();
+  const phone = notificationPhone('granted');
+  phone.schedule.set('pbs-letter-2999-01-01', { content: { body: '' }, trigger: {} });
+  phone.schedule.set('pbs-daily-reminder', { content: { body: '' }, trigger: {} });
+  await reminders.reminderApi()!.cancelAll();
+  assert.deepEqual([...phone.schedule.keys()], ['pbs-letter-2999-01-01']);
+});
+
+wishTest('letter notice: a wish book the phone cannot read leaves the notices as they are', async () => {
+  await freshWish(); onPhone();
+  phoneFiles().set(WISH_FILE, '{"v":1,"wish":{"id":"w1","te');
+  await wishBook.load();
+  assert.equal(wishBook.state().failed, true, 'the phone really cannot read it');
+  const phone = notificationPhone('granted');
+  phone.schedule.set('pbs-letter-2999-01-01', { content: { body: '' }, trigger: {} });
+  let sync!: ReactTestRenderer;
+  await act(async () => { sync = create(<SettingsProvider><LetterSync /></SettingsProvider>); });
+  await later(20);
+  assert.deepEqual(letterIds(phone), ['pbs-letter-2999-01-01']);
+  await act(async () => sync.unmount());
+});
+
+wishTest('letter notice: the app itself brings the notices into step when it opens', async () => {
+  await freshWish(); onPhone();
+  const phone = notificationPhone('granted');
+  phone.schedule.set('pbs-letter-2999-01-01', { content: { body: '' }, trigger: {} });
+  saved = JSON.stringify(wishMindset);
+  let tree!: ReactTestRenderer;
+  await act(async () => { tree = create(<SettingsProvider><screens.root.Root fontsLoaded /></SettingsProvider>); });
+  await later(20);
+  assert.deepEqual(letterIds(phone), [], 'no letter waits, so no notice is left');
+  await act(async () => tree.unmount());
+});
+
+wishTest('letter notice: turned off later in the phone Settings, the switch shows off', async () => {
+  await freshWish(); setHour(12); onPhone();
+  const phone = notificationPhone('granted');
+  const way = await wayMount('letter');
+  await sealOne(way, 'TEST later refused');
+  await act(async () => tellSwitch(way).props.onPress());
+  await later(20);
+  assert.equal(tellSwitch(way).props['aria-checked'], true);
+  phone.permission = 'denied';
+  await act(async () => { for (const listener of (globalThis as any).__pbsAppState) listener('active'); });
+  await later(20);
+  assert.equal(tellSwitch(way).props['aria-checked'], false, 'it promised a notice the phone will not show');
+  await closePaid(way);
+});
+
+wishTest('letter copy: only an opened letter, only by the share sheet, only after she is told it leaves the app', async () => {
+  await freshWish(); setHour(12);
+  const sharing = (globalThis as any).__pbsSharing;
+  const shared: { message: string }[] = [];
+  (globalThis as any).__pbsSharing = { available: true, shared };
+  try {
+    const words = 'TEST a copy I keep';
+    const way = await wayMount('letter');
+    await sealOne(way, words);
+    assert.ok(!button(way, en['quiet.letter.share']), 'a sealed letter has no copy to share');
+    await closePaid(way);
+    clock.now = () => new Date(`${storedWish().letters[0].opensOn}T12:00:00`);
+    const again = await wayMount('letter');
+    await press(again, en['quiet.letter.open']);
+    await later(20);
+    await press(again, en['quiet.letter.share']);
+    assert.ok(strings(again).includes(en['quiet.letter.leaves']), strings(again));
+    assert.equal(shared.length, 0, 'nothing leaves before her tap');
+    await press(again, en['quiet.letter.shareNo']);
+    assert.equal(shared.length, 0);
+    assert.ok(!strings(again).includes(en['quiet.letter.leaves']));
+    await press(again, en['quiet.letter.share']);
+    await press(again, en['quiet.letter.shareYes']);
+    await later(20);
+    assert.equal(shared.length, 1);
+    assert.ok(shared[0].message.endsWith(`\n\n${words}`), shared[0].message);
+    assert.deepEqual(Object.keys(shared[0]), ['message']);
+    (globalThis as any).__pbsSharing = undefined;
+    await press(again, en['quiet.letter.share']);
+    await press(again, en['quiet.letter.shareYes']);
+    await later(20);
+    assert.ok(strings(again).includes(en['quiet.letter.shareFailed']), strings(again));
+    await closePaid(again);
+  } finally { (globalThis as any).__pbsSharing = sharing; }
 });
 
 const quietDay = () => Object.values(JSON.parse(phoneFiles().get(WAYS_FILE) ?? '{"days":{}}').days)[0] as { quiet: number } | undefined;
