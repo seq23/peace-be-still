@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { appStoreHref, claimHtml, claimKind, facts, fillStores, storeCtaHtml, storeConfig, storeHeroHtml, storeWords, langOf, sourceOf, signupHtml } from "../content/parts.mjs";
+import { appStoreHref, claimHtml, claimKind, facts, fillStores, storeCtaHtml, storeConfig, storeHeroHtml, storeWords, langOf, sourceOf, signupHtml, topSource } from "../content/parts.mjs";
 import { customPage, goHref } from "../content/store-links.mjs";
 import { homeHtml } from "../content/home.mjs";
 import { check, launchFindings } from "../scripts/check-site.mjs";
@@ -283,7 +283,7 @@ test("every live badge on every built page goes through /api/go/ to that page's 
     for (const href of hrefs(s)) {
       const kind = href.startsWith("/api/go/app-store") ? "ios" : href.startsWith("/api/go/google-play") ? "play" : null;
       assert.ok(kind, `${rel}: a badge that skips /api/go/ (${href})`);
-      const source = href.includes("ct=top-") ? `top-${sourceOf(rel)}` : sourceOf(rel);
+      const source = href.includes("ct=top-") ? topSource(sourceOf(rel)) : sourceOf(rel);
       const want = listingHref(kind, store, source, rel, doorOf(s), storefrontOf(s));
       assert.ok(want, `${rel}: a ${kind} badge while store.json has no ${kind} URL`);
       assert.equal(follow(href, store), want, `${rel}: /api/go/ does not land on the page's own listing`);

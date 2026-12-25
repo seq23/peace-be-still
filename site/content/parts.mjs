@@ -151,8 +151,17 @@ export function ctaClaimHtml(lang, kind = "bible") {
 // Which page sent a buyer: the page's path as a campaign name on each store link (Apple App Analytics
 // reads ct, with pt = her provider token from App Store Connect once store.json has it; Google Play
 // reads the referrer's utm fields).
-/** The top ask's campaign name: a prefix, so it stays apart from the end block's even when a store cuts a long name short. */
-export const topSource = (source) => (source ? `top-${source}` : "");
+/** The top ask's campaign name: a prefix, so it is counted apart from the end block's. Apple's campaign token is
+ *  40 bytes (StoreKit AdCampaignIdentifier / campaignToken docs), so a long page path keeps its start and a short
+ *  hash of the whole path (two long paths never share a name). */
+export const topSource = (source) => {
+  if (!source) return "";
+  const name = `top-${source}`;
+  if (name.length <= 40) return name;
+  let h = 0;
+  for (const ch of source) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return `${name.slice(0, 33)}-${h.toString(36).padStart(6, "0").slice(-6)}`;
+};
 export function sourceOf(relPath) {
   const p = String(relPath).replace(/^\/+/, "").replace(/(?:^|\/)index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
   return (p || "home").replace(/[^a-z0-9]+/gi, "-").toLowerCase();

@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { LINES, askLine, topicOf } from "../content/ask.mjs";
-import { langOf, sourceOf } from "../content/parts.mjs";
+import { langOf, sourceOf, topSource } from "../content/parts.mjs";
 import { doorOf } from "../scripts/apply-cta.mjs";
 
 const PUB = new URL("../public/", import.meta.url);
@@ -61,7 +61,7 @@ test("the top ask says what this reader gets, in the page's language, under its 
     const hero = block(html, "hero-cta");
     if (!hero) continue;
     const lang = langOf(html), door = doorOf(html), line = askLine(lang, rel, door);
-    for (const href of goLinks(hero)) assert.equal(ct(href), `top-${sourceOf(rel)}`, `${rel}: top ask campaign`);
+    for (const href of goLinks(hero)) assert.equal(ct(href), topSource(sourceOf(rel)), `${rel}: top ask campaign`);
     for (const href of goLinks(block(html, "cta"))) assert.equal(ct(href), sourceOf(rel), `${rel}: end ask campaign`);
     if (!line) continue;
     assert.ok(hero.includes(`<b>${line}</b>`), `${rel}: the top ask does not say its topic line`);
@@ -90,4 +90,17 @@ test("the topic comes from the page and its door, and mindset pages are never gi
       assert.doesNotMatch(lines[topic], /Bible|Biblia|Psalm|salmo|God|Dios|pray|Scripture|성경|시편|圣经|聖經|诗篇|詩篇/, `${lang} ${topic}`);
     }
   }
+});
+
+test("every top campaign name fits Apple's 40 bytes and no two pages share one", () => {
+  const names = new Map();
+  for (const source of JSON.parse(readFileSync(new URL("../config/campaigns.json", import.meta.url), "utf8")).filter((c) => !c.startsWith("top-"))) {
+    const name = topSource(source);
+    assert.ok(Buffer.byteLength(name) <= 40, `${name}: ${Buffer.byteLength(name)} bytes`);
+    assert.ok(!names.has(name), `${source} and ${names.get(name)} share ${name}`);
+    names.set(name, source);
+  }
+  assert.ok(names.size >= 200, `only ${names.size} names read`);
+  assert.equal(topSource("a".repeat(36)).length, 40);
+  assert.notEqual(topSource(`${"a".repeat(50)}-one`), topSource(`${"a".repeat(50)}-two`));
 });
