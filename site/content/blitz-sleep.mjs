@@ -251,7 +251,7 @@ ${P("PSA 4:1-8")}`],
       ["Are these verses quoted exactly?", "Yes. Every verse on this page is pasted from a stored King James Version, word for word, with the psalm and verse number. The KJV is in the public domain in the United States."],
     ],
     sources: [bg("Psalm 4", "Psalm 4 (KJV), Bible Gateway"), bg("Psalm 91", "Psalm 91 (KJV), Bible Gateway")],
-    related: ["/questions/bible-verses-for-sleep/", "/questions/whispered-bible-for-sleep/", "/questions/prayer-for-sleep/", "/questions/bible-asmr/"],
+    related: ["/best-bible-app-for-sleep/", "/questions/bible-verses-for-sleep/", "/questions/whispered-bible-for-sleep/", "/questions/prayer-for-sleep/", "/questions/bible-asmr/"],
   },
   {
     ...D, lang: "en", door: "faith", group: "Bible stories", path: "/questions/bible-stories-for-adults/",
