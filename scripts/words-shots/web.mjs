@@ -25,14 +25,16 @@ const person = { door: 'faith', age: 'adult', ageSetAt: 0, voice: 'plain', journ
 const noon = new Date(); noon.setHours(12, 0, 0, 0);
 for (const [width, height, tall] of [[390, 844, 1900], [320, 568, 2400]]) {
   for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant']) {
-    for (const screen of ['paid', 'nights', 'today']) {
+    for (const screen of ['door', 'paid', 'nights', 'today']) {
       // "full" is the whole screen (a tall window), "first" what the phone shows before scrolling.
       for (const [kind, h] of [['first', height], ['full', tall]]) {
-        const context = await browser.newContext({ viewport: { width, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+        const locale = { en: 'en-US', es: 'es-ES', ko: 'ko-KR', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' }[language];
+        const context = await browser.newContext({ viewport: { width, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale });
         await context.clock.setFixedTime(noon);
-        await context.addInitScript(value => { localStorage.setItem('peace-be-still-settings', value); }, JSON.stringify({ ...person, language }));
+        // The door is what a new person sees: nothing saved, only the phone's language.
+        if (screen !== 'door') await context.addInitScript(value => { localStorage.setItem('peace-be-still-settings', value); }, JSON.stringify({ ...person, language }));
         const page = await context.newPage();
-        await page.goto(`${base}/${screen}`, { waitUntil: 'commit', timeout: 60000 });
+        await page.goto(`${base}/${screen === 'door' ? '' : screen}`, { waitUntil: 'commit', timeout: 60000 });
         await page.waitForTimeout(kind === 'first' ? 6000 : 7000);
         const facts = await page.evaluate(() => ({ text: document.body.innerText, wide: document.documentElement.scrollWidth > window.innerWidth, card: !!document.querySelector('[data-testid="paid-card"]') }));
         const sold = /made for you|hecha para ti|hecho para ti|맞춤|为你(制作|定制)|為你(製作|定製|客製)|8 AM|8:00/i.exec(facts.text);

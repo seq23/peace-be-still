@@ -45,7 +45,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick fonts-noto-cjk >/dev/null
           PW_DIR="$RUNNER_TEMP/pw" node ../scripts/words-shots/web.mjs
           cd ../web-shots
-          for screen in paid nights today; do
+          for screen in door paid nights today; do
             for w in 390 320; do
               for kind in first full; do
                 montage -label '%t' -pointsize 18 $(for l in en es ko zh-Hans zh-Hant; do echo "$screen-$w-$l-$kind.png"; done) \
