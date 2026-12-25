@@ -1,6 +1,7 @@
 // The real screens and layouts, rendered (test/support/render-build.mjs supplies host primitives and an
 // expo-router recorder). Each test drives a screen the way a person would and checks what is shown, what is
 // saved and where the app goes next.
+import { machineNow, oneClock } from './support/one-clock'; // first: see the file
 import React from 'react';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,7 +11,7 @@ import { BOOKS, displayRuns, formatReference, parseReference, splitTitle, TRANSL
 import { mindsetDeclarations, mindsetTopics, plans } from '../src/screens/daily/content';
 import { byTopic, dailyDeclaration, momentLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
 import type { DailyPage } from '../src/screens/daily/Daily';
-import { test, beforeEach, mock } from 'node:test';
+import { test, beforeEach, afterEach, mock } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { create, act, type ReactTestRenderer, type ReactTestInstance } from 'react-test-renderer';
 import products from '../src/config/products.json';
@@ -166,6 +167,8 @@ const { shelfOf } = require('../src/screens/listen/catalog') as typeof import('.
 const realNow = clock.now;
 /** The phone's clock at this hour today (the small hours are 12 AM to 4:59 AM). */
 const setHour = (hour: number) => { clock.now = () => { const d = realNow(); d.setHours(hour, 12, 0, 0); return d; }; };
+/** No test is left on the hour another one set. */
+afterEach(() => { clock.now = realNow; });
 type Name = Exclude<keyof typeof screens, 'root'>;
 
 const base: Settings = { door: 'faith', age: 'adult', ageSetAt: 0, voice: 'plain', language: 'en' };
@@ -5134,7 +5137,10 @@ function wishTest(name: string, run: () => Promise<void>) {
     // The wish screens are tested with the release hold off; the hold has its own test below.
     const shipped = release.privacyWordsPublic, shippedHeld = [...HELD_LANGUAGES];
     release.privacyWordsPublic = true;
-    try { await run(); } finally { release.privacyWordsPublic = shipped; HELD_LANGUAGES.splice(0, HELD_LANGUAGES.length, ...shippedHeld); await watch.terminate(); }
+    // One clock: what the wish book stamps (Date.now) is what the screen reads (clock.now), whatever hour the test sets.
+    const since = machineNow();
+    oneClock.at = () => clock.now().getTime() + (machineNow() - since);
+    try { await run(); } finally { oneClock.at = undefined; release.privacyWordsPublic = shipped; HELD_LANGUAGES.splice(0, HELD_LANGUAGES.length, ...shippedHeld); await watch.terminate(); }
   });
 }
 
