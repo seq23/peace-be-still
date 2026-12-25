@@ -1,0 +1,80 @@
+name: Story player pictures
+
+on:
+  push:
+    branches: ['tmp/pics-player']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: player-pictures-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXPO_NO_TELEMETRY: '1'
+  CI: '1'
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build the seeded app
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          npm run -s library
+          npx expo prebuild --platform android --no-install > prebuild.log 2>&1 || { tail -40 prebuild.log; exit 1; }
+          node ../scripts/widget-shots/seed.mjs android
+          node ../scripts/widget-shots/no-words.mjs
+          (cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon > ../gradle.log 2>&1) \
+            || { grep -E 'error:|^e: |FAILURE|What went wrong' -A3 gradle.log | head -60; exit 1; }
+          mkdir -p packed && cp android/app/build/outputs/apk/release/app-release.apk packed/app.apk
+      - name: A speaker to listen to
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio pulseaudio-utils ffmpeg imagemagick >/dev/null
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=emu
+          pactl set-default-sink emu
+          pactl list short sinks
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Pictures on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          QEMU_AUDIO_DRV: pa
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
+          script: node scripts/widget-shots/player-android.mjs app/packed/app.apk pictures
+      - name: The report
+        if: always()
+        run: cat pictures/report.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-sheets
+          path: |
+            pictures/sheet-*.jpg
+            pictures/report.txt
+            pictures/FAILED-*
+            pictures/all/FAILED-*
+          if-no-files-found: error
