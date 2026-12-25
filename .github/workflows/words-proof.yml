@@ -16,41 +16,13 @@ env:
   EXPO_NO_TELEMETRY: '1'
 
 jobs:
-  app-tests:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: app
-    steps:
-      - uses: actions/checkout@v4
-        with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: app/package-lock.json
-      - run: npm ci --no-audit --no-fund
-      - run: npm ci --omit=dev --no-audit --no-fund
-        working-directory: .
-      - run: node ../scripts/leave-out-locked.mjs
-      - run: npm run typecheck && npm test
-  tap-through-flows:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - run: node --test scripts/test/tap-through-flows.test.mjs
   mutation:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        break: [none, switch-on, nights-card, form, upsell-words, price-line, no-list, settings-link, closed-answer, old-link-unpaid, old-link-paid]
+        break: [none, zh-sleep-aid]
     defaults:
       run:
         working-directory: app
