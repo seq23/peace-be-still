@@ -35,8 +35,21 @@ export function cardProblem(seen) {
   return null;
 }
 
-// The preview build asks the staging Worker for story art, which holds one painting. A person's app asks the live one.
+// The preview build asks the staging Worker, which holds one painting and one English Story Short. A person's app asks
+// the live one, so those two public reads come from there.
 export const liveArt = (url) => url.replace(/^https:\/\/[^/]+/, 'https://peacebestillapp.com');
+
+// Registers both reads. A short list that did not load fails the shot: the app would hide the row without a word.
+export async function readLive(ctx, errors) {
+  for (const [pattern, lost] of [['**/api/story-art/**', null], ['**/api/story-shorts/manifest.json', 'the live Story Shorts list did not load']]) {
+    await ctx.route(pattern, async (r) => {
+      const res = await r.fetch({ url: liveArt(r.request().url()), timeout: 60000 }).catch(() => null);
+      if (res?.ok()) return r.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } });
+      if (lost) errors.push(lost);
+      return r.abort();
+    });
+  }
+}
 
 // In the page: the story's painting as it stands on the screen, or null when there is none.
 export const paintingOnPage = () => {

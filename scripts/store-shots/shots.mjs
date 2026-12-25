@@ -32,7 +32,7 @@ import { join, resolve } from 'node:path';
 import { cleanScroll, cutAtEdges, halfShown, headsOf, spanOf, BUTTON_MAX, SAFE } from './frame.mjs';
 import { uncounted, asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
 import { badOnScreen } from './badScreen.mjs';
-import { SHOT_DAY, SHOT_NOW, CARD_DAY, noonOn, liveArt, paintingOnPage, artProblem, cardOnPage, cardProblem, cardSpan } from './day.mjs';
+import { SHOT_DAY, SHOT_NOW, CARD_DAY, noonOn, readLive, paintingOnPage, artProblem, cardOnPage, cardProblem, cardSpan } from './day.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -504,11 +504,6 @@ for (const shot of RUN) {
     for (let i = 0; i < 3 && !(res && res.status() < 500); i++) { if (i) await new Promise(ok => setTimeout(ok, 4000)); res = await r.fetch({ timeout: 90000, headers: TEST_KEY ? { ...r.request().headers(), 'x-pbs-test-key': TEST_KEY } : undefined }).catch(() => res); }
     return res ? r.fulfill({ response: res, headers: { ...res.headers(), ...cors } }) : r.abort();
   });
-  // Story paintings come from the live Worker (day.mjs): a read, the same files her phone would load.
-  await ctx.route('**/api/story-art/**', async (r) => {
-    const res = await r.fetch({ url: liveArt(r.request().url()), timeout: 60000 }).catch(() => null);
-    return res?.ok() ? r.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } }) : r.abort();
-  });
   if (shot.replay) {
     const reply = (json) => (r) => r.request().method() === 'OPTIONS'
       ? r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'POST, OPTIONS' } })
@@ -534,6 +529,7 @@ for (const shot of RUN) {
   await ctx.clock.setFixedTime(shot.day ? noonOn(shot.day) : SHOT_NOW);
   const page = await ctx.newPage();
   const errors = [];
+  await readLive(ctx, errors);
   let answer = null;
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
   await page.goto(BASE + shot.route, { waitUntil: 'load', timeout: 60000 });
