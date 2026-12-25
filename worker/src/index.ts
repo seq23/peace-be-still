@@ -628,9 +628,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // region's help lines with no offer. It is not the card, because the matcher also hits "I don't know how to pray".
   const soundsUnsafe = () => crisisLevel(turns, { verdict: 'down' }).level !== 'none' || saysNotSafe(checkInQuestion[v.lang], last);
   // Free chat resting on the free lane: the help lines, then the invite (never on a reply to danger; upgradeInvite).
-  const invited = (text: string) => unread || soundsUnsafe() ? stopped(text) : { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text, band) };
+  const invited = (text: string) => soundsUnsafe() ? stopped(text) : { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text, band) };
   // A teen's daily wall keeps chat open ('busy'), so `upgrade` with none left is what draws her the price card.
-  const teenOffer = () => unread || soundsUnsafe() ? { remaining: null } : { upgrade: true, remaining: 0 };
+  const teenOffer = () => soundsUnsafe() ? { remaining: null } : { upgrade: true, remaining: 0 };
   const fixedReply = (kind: ChatResponse['kind'], text: string) => reply({ kind, ai: false, ...stopped(text), scripture: [], remaining: null, limit: null, reminder: false });
   // Unread plan, and free chat cannot answer her: the plan could not be checked. 'busy' keeps chat open for another try.
   const planUnread = () => reply({ kind: 'busy', ai: false, fixed: true, ...stopped(planUnreadText[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
