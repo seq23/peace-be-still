@@ -11,7 +11,7 @@ None. Tracking: No for every row below.
 | Apple category | Data type | What it is | Purpose | Linked to user | Tracking |
 | --- | --- | --- | --- | --- | --- |
 | User Content | Other User Content | Chat messages: free chat goes to free AI providers that may keep and use it (asked once, before the first free chat); paid chat goes to a paid AI service that does not train on it (or, if both paid AI providers are unavailable, to Cloudflare Workers AI, which does not retain inputs or outputs after answering and does not train on them), and any message the safety check flags goes to a paid AI service that does not train on it. Also the paid chat memory summary, words written for a made-for-you session, and the hope written for Write your own night (asked for once before the first one is sent; read by the safety model on Cloudflare Workers AI, then sent once to the paid AI service to write the moment, never stored by our service; the moment, saved nights and any voice recording stay on the phone, out of its iCloud or Google backup) | App Functionality | Yes (install id) | No |
-| Diagnostics | Crash Data | From an adult's phone only (a child's, a teen's or an unknown age sends nothing): the error's type and position in our code, the app version, the phone model, the system version and the time, to our own server; never anything typed or said, and no name, email, age, door or id; deleted after 90 days | App Functionality | No | No |
+| Diagnostics | Crash Data | From an adult's phone only (a child's, a teen's or an unknown age sends nothing): the error's type and position in our code, the app version and which update of it, the phone model, the system version and the time, to our own server; never anything typed or said, and no name, email, age, door or id; deleted after 90 days | App Functionality | No | No |
 | Identifiers | Device ID | The anonymous install id, created the first time someone chats | App Functionality | Yes | No |
 | Identifiers | User ID | RevenueCat's anonymous app user id | App Functionality | Yes | No |
 | Purchases | Purchase History | Subscription receipts read through Apple and RevenueCat | App Functionality | Yes | No |
@@ -32,9 +32,24 @@ None. Tracking: No for every row below.
 | User Content: Audio Data | Not collected. |
 | Browsing History, Search History | Not collected. Bible searches run on the phone. |
 | Usage Data: Advertising Data | Not collected. |
-| Diagnostics (crash, performance, other) | Not collected. There is no crash or analytics SDK, and RevenueCat diagnostics are off. |
+| Diagnostics: Performance Data, Other Diagnostic Data | Not collected. Crash Data is the row above, sent by our own code. There is no crash or analytics SDK, and RevenueCat diagnostics are off. |
 | Surroundings, Body | Not collected. |
 | Other Data | Not collected. Journal, saved verses, highlights, streak and birth year stay on the phone. |
+
+## Google Play data safety: crash reports
+
+Add this to the form in Play Console (App content, Data safety) before the version that sends the reports. Every other answer stays.
+
+| Question | Answer |
+| --- | --- |
+| Category and data type | App info and performance: Crash logs. Not Diagnostics, not Other app performance data, no Device or other IDs for this |
+| Collected, shared | Collected: yes. Shared: no |
+| Processed ephemerally | No (kept 90 days) |
+| Required or optional | Required: there is no switch (only an adult's phone ever sends) |
+| Purpose | Analytics (Google's own words for it include "to diagnose and fix bugs or crashes") |
+| Encrypted in transit | Yes (HTTPS) |
+
+Google's definitions: https://support.google.com/googleplay/android-developer/answer/10787469 . Apple's: https://developer.apple.com/app-store/app-privacy-details/ .
 
 ## Age rating questionnaire
 

@@ -21,6 +21,7 @@
     { "pattern": "peacebestillapp.com/api/token*", "zone_name": "peacebestillapp.com" },
     { "pattern": "peacebestillapp.com/api/chat*", "zone_name": "peacebestillapp.com" },
     { "pattern": "peacebestillapp.com/api/report", "zone_name": "peacebestillapp.com" },
+    { "pattern": "peacebestillapp.com/api/crash", "zone_name": "peacebestillapp.com" },
     { "pattern": "peacebestillapp.com/api/memory", "zone_name": "peacebestillapp.com" },
     { "pattern": "peacebestillapp.com/api/story-art/*", "zone_name": "peacebestillapp.com" },
     { "pattern": "peacebestillapp.com/api/story-shorts/*", "zone_name": "peacebestillapp.com" },
