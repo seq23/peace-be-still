@@ -42,7 +42,8 @@ const label = (s: string): Target => ({ text: new RegExp(`^${esc(s.trim())}$`, '
 const sameStart = (shown: string, copy: string) => shown.toLocaleUpperCase().startsWith(copy.toLocaleUpperCase());
 /** Settings' paid entry (app/src/purchases/PaidOffer.tsx): the free lane's button, by door and age, or "Your plan" once paid. */
 const PAID_ENTRY = ['paid.offer.cta.faith', 'paid.offer.cta.mindset', 'paid.yours'] as const;
-const button = (s: string): Target => ({ text: new RegExp(`^${esc(s.trim())}(\\s+›)?$`), type: /Button|Link/ });
+// A link's › and ← are drawn, never part of its name, so copy that carries one is matched without it.
+const button = (s: string): Target => ({ text: new RegExp(`^${esc(s.trim().replace(/\s*›$/, ''))}(\\s+›)?$`), type: /Button|Link/ });
 const TABS = ['today', 'chat', 'bible', 'nights', 'more'] as const;
 const tabNames = (lang: Lang) => TABS.map(k => tr(lang, `tabs.${k}`));
 const tab = (lang: Lang, k: typeof TABS[number]): Target => ({ text: new RegExp(`^${esc(tr(lang, `tabs.${k}`))}(,.*)?$`) });
@@ -180,7 +181,7 @@ function openPaidScreen(c: Ctx) {
 /** From the price screen opened in Settings: Close, then back to More, where the tab bar is (Settings has none). */
 function closePaidScreen(c: Ctx) {
   tap(c, button(t('paid.close')), 'Close the price screen');
-  const back: Target = { text: new RegExp(`^←\\s*${esc(t('tabs.more'))}$`), type: /Link|Button/ };
+  const back: Target = { text: new RegExp(`^(←\\s*)?${esc(t('tabs.more'))}$`), type: /Link|Button/ };
   const at = c.ui.waitFor(els => has(els, tab('en', 'today')) ? 'tabs' : has(els, back) ? 'settings' : null, 30_000, 'Settings or the tab bar after Close')!;
   if (at === 'settings') tap(c, back, 'back to More');
   see(c, tab('en', 'today'), 30_000, 'the tab bar');

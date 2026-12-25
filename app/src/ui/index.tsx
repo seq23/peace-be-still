@@ -95,11 +95,14 @@ export function Title({ children, maxScale = TITLE_SCALE }: { children: React.Re
   return <Text accessibilityRole="header" maxFontSizeMultiplier={maxScale} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[styles.title, { color: c.ink }, words.style]}>{children}</Text>;
 }
 
-/** `capped`: the words name a card or a row, so they stop growing with the other names (NAME_SCALE). */
-export function Body({ children, muted = true, size = 16, style, capped = false }: { children: React.ReactNode; muted?: boolean; size?: number; style?: StyleProp<TextStyle>; capped?: boolean }) {
+/**
+ * `capped`: the words name a card or a row, so they stop growing with the other names (NAME_SCALE).
+ * `maxScale`: a screen's own limit, past which its longest word would be split on the narrowest phone.
+ */
+export function Body({ children, muted = true, size = 16, style, capped = false, maxScale }: { children: React.ReactNode; muted?: boolean; size?: number; style?: StyleProp<TextStyle>; capped?: boolean; maxScale?: number }) {
   const c = usePalette();
   const words = hangulWords(children);
-  return <Text maxFontSizeMultiplier={capped ? NAME_SCALE : undefined} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.body, fontSize: size, lineHeight: Math.round(size * 1.45), color: muted ? c.muted : c.ink }, words.style, style]}>{children}</Text>;
+  return <Text maxFontSizeMultiplier={maxScale ?? (capped ? NAME_SCALE : undefined)}lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.body, fontSize: size, lineHeight: Math.round(size * 1.45), color: muted ? c.muted : c.ink }, words.style, style]}>{children}</Text>;
 }
 
 export function Card({ children, onPress, label, selected, expanded, role, style }: { children: React.ReactNode; onPress?: () => void; label?: string; selected?: boolean; expanded?: boolean; role?: 'button' | 'radio' | 'link'; style?: StyleProp<ViewStyle> }) {
@@ -154,8 +157,10 @@ export function PillButton({ children, onPress, disabled = false }: { children: 
 export function TextLink({ children, onPress, style, disabled = false, danger = false }: { children: string; onPress: () => void; style?: StyleProp<ViewStyle>; disabled?: boolean; danger?: boolean }) {
   const c = usePalette();
   const words = hangulWords(children);
+  // Its name is the words alone: an arrow is drawn, never read ("Back", not "left arrow Back").
+  const name = children.replace(/^←\s+/, '').replace(/\s+›$/, '');
   return (
-    <Pressable accessibilityRole="link" disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} hitSlop={10} style={[{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', maxWidth: '100%' }, danger && { borderWidth: 1.5, borderColor: c.wine, borderRadius: 22, paddingHorizontal: 18 }, style]}>
+    <Pressable accessibilityRole="link" accessibilityLabel={name} disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} hitSlop={10} style={[{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', maxWidth: '100%' }, danger && { borderWidth: 1.5, borderColor: c.wine, borderRadius: 22, paddingHorizontal: 18 }, style]}>
       <Text maxFontSizeMultiplier={NAME_SCALE} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.strong, fontSize: 15, color: disabled ? c.muted : danger ? c.wine : c.accent }, words.style]}>{children}</Text>
     </Pressable>
   );
