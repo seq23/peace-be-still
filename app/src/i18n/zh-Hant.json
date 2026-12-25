@@ -741,6 +741,7 @@
   "shorts.duration": "%{seconds}秒",
   "shorts.close": "關閉",
   "shorts.readFull": "閱讀完整故事",
+  "shorts.cantPlay": "這個故事暫時無法播放。請檢查網路連線後重試。",
   "shorts.mute": "靜音",
   "shorts.unmute": "取消靜音",
   "shorts.pause": "暫停",

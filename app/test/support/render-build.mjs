@@ -111,7 +111,7 @@ const MOCKS = {
     exports.useVideoPlayer = (source, setup) => {
       const [p] = React.useState(() => {
         const listeners = new Map(), calls = [];
-        const p = { source, loop: false, muted: false, timeUpdateEventInterval: 0, duration: 0, calls,
+        const p = { source, loop: false, muted: false, timeUpdateEventInterval: 0, duration: 0, currentTime: 0, status: globalThis.__pbsPlayerStatus ?? 'loading', calls,
           play() { calls.push('play'); }, pause() { calls.push('pause'); }, replay() { calls.push('replay'); },
           generateThumbnailsAsync(time) { calls.push('still@' + time); return globalThis.__pbsStill ? globalThis.__pbsStill(time) : Promise.reject(new Error('no still')); },
           on(name, fn) { (listeners.get(name) ?? listeners.set(name, new Set()).get(name)).add(fn); return () => listeners.get(name).delete(fn); },

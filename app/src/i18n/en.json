@@ -741,6 +741,7 @@
   "shorts.duration": "%{seconds}s",
   "shorts.close": "Close",
   "shorts.readFull": "Read full story",
+  "shorts.cantPlay": "This story can't play right now. Check your connection and try again.",
   "shorts.mute": "Mute",
   "shorts.unmute": "Unmute",
   "shorts.pause": "Pause",
