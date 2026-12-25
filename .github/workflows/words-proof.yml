@@ -1,0 +1,61 @@
+name: Words proof
+
+# Temporary, on a throwaway branch only: never merged. The Mac's heavy queue is full, so the app tests
+# (as ci.yml's app-pr runs them) and the web preview check (as mobile-preview.yml's check job) run here.
+on:
+  push:
+    branches: ['tmp/words-proof']
+
+permissions:
+  contents: read
+
+env:
+  CI: '1'
+  EXPO_NO_TELEMETRY: '1'
+
+jobs:
+  app-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --omit=dev --no-audit --no-fund
+        working-directory: .
+      - run: node ../scripts/leave-out-locked.mjs
+      - run: npm run typecheck && npm test
+  preview-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: app
+    env:
+      EXPO_PUBLIC_PBS_PREVIEW: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run preview:web
+        env:
+          EXPO_PUBLIC_CHAT_API: https://peace-be-still-chat-staging.seq-taylor.workers.dev/api
+      - run: node scripts/preview/host.mjs --prepare dist
+      - name: Check the preview in a browser
+        timeout-minutes: 4
+        run: |
+          npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright-core@1.62.1
+          PW_DIR="$RUNNER_TEMP/pw" node scripts/preview/check.mjs dist
