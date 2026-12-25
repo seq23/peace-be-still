@@ -290,6 +290,8 @@ const PLAY_CUSTOM = {
   ]),
   // The Korean and Chinese community listings (store/google-play/custom/saebyeok.md, chinese-bible.md): no English on
   // any screen. `verse` is a verse the screen shows, checked word for word against store/scripture.md.
+  // The reader sets a psalm's title above the number 1, so verse 1 with its title is not one run of text: the Chinese
+  // Bible screens declare verse 2 and require the whole of verse 1 as their `must` line.
   'saebyeok ko-KR': shots(S.ko, [
     ['01', 'dawn', '/today/declaration', 'dark', '새벽기도 40일, 매일 새벽 말씀과 기도', '개역한글판 (대한성서공회 번역, 1961)', '개역한글', { hour: '5', verse: 'PSA 5:3 KRV' }],
     ['02', 'chat', '/chat', 'light', '마음에 걸린 것은 한국어로 물어보세요', '말씀으로 답하는 성경 대화 · 모든 답변에 AI 표시', chatMust('ko'), { hour: '5', replay: 'ko', verse: 'PSA 56:3 KRV' }],
@@ -301,7 +303,7 @@ const PLAY_CUSTOM = {
     ['08', 'free', ISAIAH_55, 'light', '광고 없음. 체험판 없음. 무료는 계속 무료.', '성경, 새벽 말씀, 매일의 대화가 무료예요', '목마른', { hour: '5' }],
   ]),
   'chinese-bible zh-CN': shots(S.zhHans, [
-    ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '诗篇 23 篇 · 每一章逐字呈现', '耶和华是我的牧者', { verse: 'PSA 23:1 CUVS' }],
+    ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '诗篇 23 篇 · 每一章逐字呈现', '耶和华是我的牧者．我必不至缺乏。', { verse: 'PSA 23:2 CUVS' }],
     ['02', 'chat', '/chat', 'light', '心里有事，用中文聊一聊', '圣经聊天用经文回答 · 每个回答都标有 AI', chatMust('zh-Hans'), { replay: 'zh-Hans', verse: 'PSA 56:3 CUVS' }],
     ['03', 'declaration', '/today/declaration', 'light', '每天一节经文和一句祷告', '和合本（1919 年版，公有领域）', '和合本', { hour: '7' }],
     ['04', 'sleep', PSALM_4, 'light', '安然躺下，安然睡觉', '诗篇第 4 篇 · 睡前读的经文', '我必安然躺下睡觉', { scroll: '我必安然躺下睡觉', gap: 'end' }],
@@ -311,7 +313,7 @@ const PLAY_CUSTOM = {
     ['08', 'free', ISAIAH_55, 'light', '没有广告，没有试用期，免费的一直免费', '圣经、今日宣告和每天的聊天都免费', '干渴'],
   ]),
   'chinese-bible zh-TW': shots(S.zhHant, [
-    ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '詩篇 23 篇 · 每一章逐字呈現', '耶和華是我的牧者', { verse: 'PSA 23:1 CUV' }],
+    ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '詩篇 23 篇 · 每一章逐字呈現', '耶和華是我的牧者．我必不至缺乏。', { verse: 'PSA 23:2 CUV' }],
     ['02', 'chat', '/chat', 'light', '心裡有事，用中文聊一聊', '聖經聊天用經文回答 · 每個回答都標有 AI', chatMust('zh-Hant'), { replay: 'zh-Hant', verse: 'PSA 139:1-4 CUV' }],
     ['03', 'declaration', '/today/declaration', 'light', '每天一節經文和一句禱告', '和合本（1919 年版，公有領域）', '和合本', { hour: '7' }],
     ['04', 'sleep', PSALM_4, 'light', '安然躺下，安然睡覺', '詩篇第 4 篇 · 睡前讀的經文', '我必安然躺下睡覺', { scroll: '我必安然躺下睡覺', gap: 'end' }],
