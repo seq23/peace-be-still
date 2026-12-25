@@ -16,8 +16,10 @@ export const SAFE = 6;
  *  a line past the edge is cut; one in a scroll area (`scrolls`) is also cut when it is not safe* px clear of it (a
  *  tab bar or header pinned to the edge is laid out there on purpose). safeBottom is 0 under a home-indicator band.
  *  where clip* is the box of the nearest ancestors that clip it (a scroll area). A line cut by a scroll area's own edge
- *  inside the frame (under a header, above the tab bar) reads as a list that scrolls on; only the frame's edge counts. */
-export function cutAtEdges(items, h, { tol = TOL, safeTop = SAFE, safeBottom = SAFE } = {}) {
+ *  inside the frame (under a header, above the tab bar) reads as a list that scrolls on; only the frame's edge counts.
+ *  Not on a chat screen: there listEnd is where the list ends above the tab bar, and a line sliced there reads as cut
+ *  (the Korean "Report this answer" link, run 51825759034). */
+export function cutAtEdges(items, h, { tol = TOL, safeTop = SAFE, safeBottom = SAFE, listEnd = null } = {}) {
   const out = [];
   for (const it of items) {
     // A control's border shows even as a 1 px sliver (run 46478892620: 3 px of the Language chips), so a box has no
@@ -28,6 +30,7 @@ export function cutAtEdges(items, h, { tol = TOL, safeTop = SAFE, safeBottom = S
     if (visBottom - visTop <= t) continue; // not on screen
     if ((it.top < -t || (it.scrolls && it.top < safeTop)) && (it.clipTop ?? -Infinity) <= 1) out.push({ edge: 'top', text: it.text, top: Math.round(it.top), bottom: Math.round(it.bottom) });
     else if ((it.bottom > h + t || (it.scrolls && it.bottom > h - safeBottom)) && (it.clipBottom ?? Infinity) >= h - 1) out.push({ edge: 'bottom', text: it.text, top: Math.round(it.top), bottom: Math.round(it.bottom) });
+    else if (listEnd !== null && it.scrolls && it.top < listEnd - t && it.bottom > listEnd + t) out.push({ edge: 'tab bar', text: it.text, top: Math.round(it.top), bottom: Math.round(it.bottom) });
   }
   return out;
 }
@@ -45,7 +48,9 @@ export function inkOf(top, bottom, m) {
 
 /** True when no line is cut at a scroll position s. lines: [top, bottom] in the scroll content's own coordinates;
  *  view: the scroll area's height; topEdge / bottomEdge: whether that side of the scroll area is the frame's edge. */
-export function cleanAt(lines, s, view, topEdge, bottomEdge, { tol = TOL, safeTop = SAFE, safeBottom = SAFE, keep = null } = {}) {
+export function cleanAt(lines, s, view, topEdge, bottomEdge, { tol = TOL, safeTop = SAFE, safeBottom = SAFE, keep = null, whole = null } = {}) {
+  // whole: the boxes [top, bottom] that show whole or not at all (the chat's message box and message bubbles).
+  if (whole?.some((w) => halfShown(w, s, s + view))) return false;
   // keep: the shot's own line [top, bottom] in the same coordinates; a position that does not show it whole and clear
   // of both edges is no frame for this shot (run 46494538895 framed "the Father of mercies" off the screen).
   if (keep && (keep[0] < s + safeTop || keep[1] > s + view - safeBottom)) return false;
@@ -57,11 +62,38 @@ export function cleanAt(lines, s, view, topEdge, bottomEdge, { tol = TOL, safeTo
   return true;
 }
 
-/** The scroll position nearest the one the shot asked for (s0) at which no line is cut; null when there is none. */
+/** One [top, bottom] around every range given (the shot's own line, and what its small line promises); null for none. */
+export function spanOf(...ranges) {
+  const real = ranges.filter(Boolean);
+  return real.length ? [Math.min(...real.map((r) => r[0])), Math.max(...real.map((r) => r[1]))] : null;
+}
+
+/** A box that must show whole or not at all (the chat's message box, a message bubble): true when only part of it is
+ *  between top and bottom, the edges of the list it scrolls in. A half box reads as cut, unlike a list that scrolls on. */
+export function halfShown([a, b], top, bottom, tol = 0.5) {
+  return b > top + tol && a < bottom - tol && (a < top - tol || b > bottom + tol);
+}
+
+/** A painted card shows its first line of words or none of itself: a chat list ending just under a card's top edge left
+ *  an empty dark block over the tab bar (run 51836779536). cards and textLines are [top, bottom]; for each card that
+ *  holds words, [its top, its first line's bottom], a stretch the list's end may not fall inside. */
+export function headsOf(cards, textLines) {
+  return cards.flatMap(([top, bottom]) => {
+    const inside = textLines.filter(([a, b]) => a >= top - 1 && b <= bottom + 1);
+    return inside.length ? [[top, inside.reduce((first, l) => (l[0] < first[0] ? l : first))[1]]] : [];
+  });
+}
+
+/** The scroll position nearest the one the shot asked for (s0) at which no line is cut; null when there is none.
+ *  opts.listEnd: the bottom edge is a chat list's end above the tab bar, not the frame's edge. 6 px clear of it when
+ *  some position allows that; else a whole line may end right at it (a paragraph's line gaps are under 6 px, so a long
+ *  answer had no frame at all, run 51829130508). */
 export function cleanScroll(lines, s0, max, view, topEdge, bottomEdge, opts = {}) {
   const start = Math.max(0, Math.min(Math.round(s0), Math.floor(max)));
-  for (let d = 0; d <= Math.max(start, max - start); d++) {
-    for (const s of d ? [start - d, start + d] : [start]) if (s >= 0 && s <= max && cleanAt(lines, s, view, topEdge, bottomEdge, opts)) return s;
+  for (const o of opts.listEnd ? [opts, { ...opts, safeBottom: 0 }] : [opts]) {
+    for (let d = 0; d <= Math.max(start, max - start); d++) {
+      for (const s of d ? [start - d, start + d] : [start]) if (s >= 0 && s <= max && cleanAt(lines, s, view, topEdge, bottomEdge, o)) return s;
+    }
   }
   return null;
 }

@@ -22,10 +22,17 @@ sizes, the word rules for every headline and sub line, and checks that each chat
   question (the live free-lane answer, kept in `shots.json`), and the Morning Word declaration.
 - One benefit headline and one sub line per shot, in the brand's type (Libre Caslon Text, Figtree; Noto Serif and Sans
   in Korean and Chinese), on linen for light screens and night for sleep screens.
-- No price screen anywhere in a default set or on Play. "Write your own night" (paid, 18+) appears only on the
-  Imagination Nights pages, never on a default page a teen sees.
+- No price screen and no amount of money in any picture, default or custom, Apple or Play: Apple guideline 2.3.7
+  says screenshots carry no prices. A release-gate test reads each shot's on-screen text. "Write your own night"
+  (paid, 18+) appears only on the Imagination Nights pages, never on a default page a teen sees.
+- Each adult custom product page ends on a screen a free user has, never "unlimited" (`CUSTOM_LAST` in `shots.mjs`).
+  Imagination Nights is the exception: it ends on "Write your own night" (paid and 18+, said on the picture). Its
+  old price picture is dropped when the draft is arranged: the order is 01, 03, then 02-own-night.
 - The "why us" shot says only what the built app does: no ads, no trial, the free part stays free (the listing's own
   promotional text). It names no competitor.
+- No message count in any picture ("3 of 5 messages left today"): a replayed answer is shown with no count, "Write
+  your own night" is pictured after the screen is opened again (the draft is kept, the count is not), and the capture
+  fails on the app's count words in any language (`scripts/store-shots/badScreen.mjs`).
 - Korean and Chinese captions say when the audio is in English (the app says so on the Nights screen).
 - No empty or near-empty screen. "Made for you" with one row is out.
 - No English on a Korean or Chinese screen (only the app's name and "AI"; the capture fails on any other English
@@ -33,6 +40,10 @@ sizes, the word rules for every headline and sub line, and checks that each chat
   chapters for a night worry stand in (Psalm 4, Psalm 91, Matthew 6:34) beside the chat, the dawn word and grief.
 - No Bible search shot in Korean or Chinese: the search matches whole words only (FTS), so a word inside a longer
   Korean or Chinese word finds nothing. The app's search needs a fix before it is shown there.
+- Every picture is taken on one pinned day (`scripts/store-shots/day.mjs`), an ordinary Monday, so none dates itself to a
+  feast; a story picture without its painting fails the run. The paintings are read from the live Worker, because the
+  staging one the preview names holds only one.
+
 - The web preview's sample nights ("Sample grief night (preview)") are hidden: a phone or store build never lists them.
 - The Korean and Chinese community listings' chat screen replays the real answer saved in
   `scripts/store-shots/chat/<language>.json` (checked word for word by the release gate). Every other chat shot

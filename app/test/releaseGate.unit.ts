@@ -602,7 +602,7 @@ test('screenshots: both iPhone sizes in every store language, exact pixels, no a
   for (const [type, [w, h]] of Object.entries(APPLE_SIZES)) assert.deepEqual(Object.values(png(`${shotsDir}/custom/imagination-nights/en-US/${type}/02-own-night.png`)), [w, h, false]);
 });
 
-test('a sleep session is 助眠音频 / 音频 in every Chinese store file and shot, never 时段 ("time slot"), as in the app', () => {
+test('a sleep session is 睡前音频 in every Chinese store file, never 助眠 (a sleep aid), and never 时段 ("time slot") in a file or shot', () => {
   const files = ['store/listing-zh-Hans.md', 'store/listing-zh-Hant.md', 'store/google-play/listing-zh-CN.md', 'store/google-play/listing-zh-TW.md', 'store/whats-new.md'];
   for (const f of files) assert.doesNotMatch(read(f), /[时時]段/, f);
   const record = JSON.parse(read('store/app-store/shots.json')) as { log: { id: string; text: string; caption: string }[] };
@@ -614,7 +614,10 @@ test('a sleep session is 助眠音频 / 音频 in every Chinese store file and s
   const play = playShots.log.filter(l => /-zh-(?:CN|TW)-/.test(l.id));
   assert.equal(play.length, 16, 'the Play record has the 16 Chinese community-listing screens');
   for (const l of play) assert.doesNotMatch(`${l.caption}\n${l.onScreen}`, /[时時]段/, l.id);
-  for (const f of files.slice(0, 4)) assert.match(read(f), /助眠音[频訊頻]/, `${f} names the sleep audio`);
+  // PR 295 (24 Dec 2026): a selling line says 睡前音频 ("bedtime audio"), never 助眠 ("sleep aid"); a store page sells.
+  const pages = ['store/custom/chinese-bible.md', 'store/google-play/custom/chinese-bible.md'];
+  for (const f of [...files, ...pages]) assert.doesNotMatch(read(f), /助眠/, f);
+  for (const f of [...files.slice(0, 4), ...pages]) assert.match(read(f), /睡前音[频訊頻]/, `${f} names the sleep audio`);
 });
 
 test('Google Play custom listings: one per App Store custom page, true on Android, inside Play\'s limits', () => {

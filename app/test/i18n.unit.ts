@@ -202,7 +202,7 @@ test('a sleep session is 助眠音频 / 音频 in Chinese, never 时段 ("time s
   const hans = JSON.parse(readFileSync('src/i18n/zh-Hans.json', 'utf8')) as Record<string, string>;
   assert.equal(hans['paid.nights'], '每晚一段睡前轻声音频（而不是每周一段），均为英语朗读。');
   assert.equal(hans['madeForYou.shelf'], '你的音频');
-  // Owner ruling 24 Dec 2026: no door, price or upsell line calls a session a sleep aid (助眠).
+  // Wording call, 24 Dec 2026: no door, price or upsell line calls a session a sleep aid (助眠).
   const selling = (key: string) => /^(door|paid)\./.test(key) || key === 'shorts.upgradeBody' || key === 'listen.everyNight';
   for (const file of ['src/i18n/zh-Hans.json', 'src/i18n/zh-Hant.json']) {
     const values = JSON.parse(readFileSync(file, 'utf8')) as Record<string, string>;

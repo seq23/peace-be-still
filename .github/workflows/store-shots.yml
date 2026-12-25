@@ -43,7 +43,7 @@ jobs:
         env:
           PW_DIR: ${{ runner.temp }}/pw
           # On a pull request, the preview of main's current commit (the same app the store build carries).
-          PREVIEW: ${{ inputs.preview || vars.STORE_SHOTS_PREVIEW || 'https://0ba93159.peace-be-still-app-preview.pages.dev' }}
+          PREVIEW: ${{ inputs.preview || vars.STORE_SHOTS_PREVIEW || 'https://44c5e36a.peace-be-still-app-preview.pages.dev' }}
           ONLY: ${{ inputs.only }}
           # Keeps the captures' live chat calls out of the shared free budget; the script stops if it is empty.
           PBS_CHAT_TEST_KEY: ${{ secrets.PBS_CHAT_TEST_KEY }}

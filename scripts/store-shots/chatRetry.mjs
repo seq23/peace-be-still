@@ -34,6 +34,9 @@ export function recordedFor(book, id, question) {
   const a = r?.response;
   return r && r.question === question && a?.kind === 'answer' && a.ai === true && typeof a.text === 'string' && a.text.trim() ? a : null;
 }
+/** The answer as a store picture shows it: with no count, so the app draws no "N of 5 messages left today" line in
+ *  the picture. The app itself is unchanged; it takes a null count as "not counted" (app/src/chat/contract.ts). */
+export const uncounted = (response) => ({ ...response, remaining: null, limit: null });
 /** Folds runs' shots.json logs into the book: a clean real answer (kind answer, no errors on the shot) replaces the
  *  older one; a replayed answer is never recorded again as if it were new. */
 export function fold(book, runs) {

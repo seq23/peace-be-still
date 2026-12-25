@@ -103,7 +103,7 @@ test('recorded answers: a shot replays its own real answer, never a different qu
 
 test('shots.mjs replays a recorded answer with no live retry, and asks live only without one', () => {
   const src = readFileSync(new URL('../store-shots/shots.mjs', import.meta.url), 'utf8');
-  assert.match(src, /recordedFor\(RECORDED, shot\.id, shot\.chat\)/);
+  assert.match(src, /recordedFor\(RECORDED, shot\.record \?\? shot\.id, shot\.chat\)/);
   assert.match(src, /attempt < \(recorded \? 1 : CHAT_ATTEMPTS\)/);
-  assert.match(src, /r\.fulfill\(\{ json: recorded/);
+  assert.match(src, /r\.fulfill\(\{ json: uncounted\(recorded\)/);
 });

@@ -24,7 +24,7 @@ WHAT YOU GET FREE, AND IT STAYS FREE
 • No trial. No ads, ever.
 
 WHAT A PAID PLAN ADDS (MONTHLY OR YEARLY)
-• A whispered sleep session every night, plus sessions made for you
+• A whispered sleep session every night
 • A night you write yourself to fall asleep to (ages 18 and over)
 • Unlimited Bible chat that remembers what you are carrying. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI.
 • Every past story, longer plans, declaration topics, and offline listening

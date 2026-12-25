@@ -29,8 +29,10 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
-import { cleanScroll, cutAtEdges, BUTTON_MAX, SAFE } from './frame.mjs';
-import { asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
+import { cleanScroll, cutAtEdges, halfShown, headsOf, spanOf, BUTTON_MAX, SAFE } from './frame.mjs';
+import { uncounted, asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
+import { badOnScreen } from './badScreen.mjs';
+import { SHOT_DAY, SHOT_NOW, CARD_DAY, noonOn, readLive, paintingOnPage, artProblem, cardOnPage, cardProblem, cardSpan } from './day.mjs';
 
 const args = process.argv.slice(2);
 const [BASE, OUT_ARG] = args;
@@ -39,7 +41,6 @@ const ONLY = args.find(a => a.startsWith('--only='))?.slice(7);
 if (!/^https:\/\//.test(BASE ?? '') || !OUT_ARG || !MODE) { console.error('usage: node scripts/store-shots/shots.mjs <preview url> <out dir> --apple|--play-main|--play-custom [--only=<id piece>[,<id piece>]]'); process.exit(2); }
 const PLAY = MODE !== 'apple';
 const OUT = resolve(OUT_ARG);
-const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
 const I18N = Object.fromEntries(['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => [l, JSON.parse(readFileSync(fileURLToPath(new URL(`../../app/src/i18n/${l}.json`, import.meta.url)), 'utf8'))]));
 
 // The community listings' chat screen replays one real answer per language, saved from the live chat worker on
@@ -57,7 +58,7 @@ const S = {
   teen: { door: 'faith', age: 'teen', ageSetAt: 0, voice: 'teen', language: 'en', journey: 'young-faith' },
   es: { door: 'faith', ...adult, voice: 'spanish', language: 'es', journey: 'mi-refugio' },
   esPsalms: { door: 'faith', ...adult, voice: 'spanish', language: 'es', journey: 'psalm-nights' },
-  ko: { door: 'faith', ...adult, voice: 'plain', language: 'ko', journey: 'saebyeok', dawnStart: today },
+  ko: { door: 'faith', ...adult, voice: 'plain', language: 'ko', journey: 'saebyeok', dawnStart: SHOT_DAY },
   zhHans: { door: 'faith', ...adult, voice: 'plain', language: 'zh-Hans', journey: 'psalm-nights' },
   zhHant: { door: 'faith', ...adult, voice: 'plain', language: 'zh-Hant', journey: 'psalm-nights' },
   mindset: { door: 'mindset', ...adult, voice: 'plain', language: 'en', journey: 'living-in-the-end' },
@@ -125,7 +126,7 @@ const APPLE = {
     ['01', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to the Psalms', 'Whispered, word for word from the King James Bible', 'my shepherd', night],
     ['02', 'chat', '/chat', 'light', 'Bring what keeps you up at night', 'Bible chat answers with Scripture, day or night. Every answer is marked AI.', ASK.en, { chat: ASK.en }],
     ['03', 'morning', '/today/declaration', 'light', 'A word for every morning', 'One verse, one line to say out loud, and a short prayer', 'Daily declaration', { hour: '7' }],
-    ['04', 'story', '/today/story', 'light', 'A new Bible story every day', 'Say it back, call and response, the way church does', 'Retold with AI help'],
+    ['04', 'story', '/today/story', 'light', 'A new Bible story every day', 'Say it back, call and response, the way church does', 'Retold with AI help', { day: CARD_DAY.hush, sayCard: true }],
     ['05', 'stories', '/nights', 'dark', 'Bible stories told in a Black church voice', 'Hush Harbor: read aloud, every verse King James', 'Hush Harbor', { tap: ['Hush Harbor · Black Bible Chat & Stories'], scroll: 'Hush Harbor · Black Bible Chat & Stories', gap: 16 }],
     ['06', 'bible', BIBLE_23, 'light', 'The whole King James Bible, free', 'Read every chapter. Hear most of them read aloud.', 'my shepherd'],
     ['07', 'psalms', '/nights', 'dark', 'A whispered Psalm for each night', 'Psalm Nights · Whispered Scripture for Sleep', 'Psalm 1', { tap: ['Psalm Nights'] }],
@@ -137,7 +138,7 @@ const APPLE = {
     ['01', 'night', NIGHT.psalm23es, 'dark', 'Duérmete con los Salmos', 'Susurrados, palabra por palabra de la Reina-Valera 1909', 'JEHOVÁ es mi pastor', night],
     ['02', 'chat', '/chat', 'light', 'Trae lo que no te deja dormir', 'El chat bíblico responde con la Escritura, de día o de noche. Cada respuesta va marcada como IA.', ASK.es, { chat: ASK.es }],
     ['03', 'morning', '/today/declaration', 'light', 'Una palabra para cada mañana', 'Un versículo, una frase para decir en voz alta y una oración corta', 'Declaración diaria', { hour: '7' }],
-    ['04', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA'],
+    ['04', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA', { day: CARD_DAY.es, sayCard: true }],
     ['05', 'stories', '/nights', 'dark', 'Historias de la Biblia, en español', 'Mi Refugio: leídas en voz alta', 'Mi Refugio', { tap: ['Mi Refugio'] }],
     ['06', 'bible', BIBLE_23, 'light', 'Toda la Reina-Valera 1909, gratis', 'Cada capítulo, palabra por palabra', 'JEHOVÁ es mi pastor'],
     ['07', 'psalms', '/nights', 'dark', 'Un Salmo susurrado para cada noche', 'Salmos para dormir: Escritura susurrada', 'Salmo 1', { tap: ['Salmos para dormir'] }],
@@ -162,7 +163,7 @@ const APPLE = {
   'zh-Hans': shots(S.zhHans, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '诗篇 23 篇 · 每一章逐字呈现', '耶和华是我的牧者'],
     ['02', 'chat', '/chat', 'light', '睡不着的夜里，说出心里的话', '圣经聊天用经文回答 · 每个回答都标有 AI', ASK['zh-Hans'], { chat: ASK['zh-Hans'] }],
-    ['03', 'morning', '/today/declaration', 'light', '每天早晨一节经文和一句祷告', '一节经文，一句说出口的话，一段简短的祷告', '和合本', { hour: '7' }],
+    ['03', 'morning', '/today/declaration', 'light', '每天早晨一节经文\u200b和一句祷告', '一节经文，一句说出口的话，一段简短的祷告', '和合本', { hour: '7' }],
     ['04', 'ask', '/chat', 'light', '想读圣经，不知从哪开始？', '问一问，圣经聊天用经文回答 · 每个回答都标有 AI', ASK.zhHansStart, { chat: ASK.zhHansStart }],
     ['05', 'sleep', PSALM_4, 'light', '安然躺下，安然睡觉', '诗篇第 4 篇 · 睡前读的经文', '我必安然躺下睡觉', { scroll: '我必安然躺下睡觉', gap: 'end' }],
     ['06', 'grief', '/grief', 'light', '失去亲人的日子里', '经文和几句安静的话 · 免费', '诗篇 34:18'],
@@ -174,7 +175,7 @@ const APPLE = {
   'zh-Hant': shots(S.zhHant, [
     ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '詩篇 23 篇 · 每一章逐字呈現', '耶和華是我的牧者'],
     ['02', 'chat', '/chat', 'light', '睡不著的夜裡，說出心裡的話', '聖經聊天用經文回答 · 每個回答都標有 AI', ASK['zh-Hant'], { chat: ASK['zh-Hant'] }],
-    ['03', 'morning', '/today/declaration', 'light', '每天早晨一節經文和一句禱告', '一節經文，一句說出口的話，一段簡短的禱告', '和合本', { hour: '7' }],
+    ['03', 'morning', '/today/declaration', 'light', '每天早晨一節經文\u200b和一句禱告', '一節經文，一句說出口的話，一段簡短的禱告', '和合本', { hour: '7' }],
     ['04', 'ask', '/chat', 'light', '想讀聖經，不知從哪開始？', '問一問，聖經聊天用經文回答 · 每個回答都標有 AI', ASK.zhHantStart, { chat: ASK.zhHantStart }],
     ['05', 'sleep', PSALM_4, 'light', '安然躺下，安然睡覺', '詩篇第 4 篇 · 睡前讀的經文', '我必安然躺下睡覺', { scroll: '我必安然躺下睡覺', gap: 'end' }],
     ['06', 'grief', '/grief', 'light', '失去親人的日子裡', '經文和幾句安靜的話 · 免費', '詩篇 34:18'],
@@ -218,7 +219,7 @@ const PLAY_CUSTOM = {
     ['08', 'today', '/today', 'light', 'Encuéntralo cualquier día, desde Hoy', 'Gratis y sin anuncios', 'has perdido a alguien', { hideOffer: true, scroll: 'Escrituras susurradas. Tu primera noche es gratis.', gap: 44 }],
   ]),
   'hush-harbor en-US': shots(S.hush, [
-    ['01', 'story', '/today/story', 'light', 'A new Bible story every day', 'Told in a Black church voice, with call and response', 'Retold with AI help'],
+    ['01', 'story', '/today/story', 'light', 'A new Bible story every day', 'Told in a Black church voice, with call and response', 'Retold with AI help', { day: CARD_DAY.hush, sayCard: true }],
     ['02', 'stories', '/nights', 'dark', 'Bible stories told in a Black church voice', 'Hush Harbor: read aloud, every verse King James', 'Hush Harbor', { tap: ['Hush Harbor · Black Bible Chat & Stories'], scroll: 'Hush Harbor · Black Bible Chat & Stories', gap: 16 }],
     ['03', 'chat', '/chat', 'light', 'Bring what keeps you up at night', 'Bible chat in a Black church voice. Every answer is marked AI.', ASK.en, { chat: ASK.en }],
     ['04', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to the Psalms', 'Whispered, word for word from the King James Bible', 'my shepherd', night],
@@ -232,7 +233,7 @@ const PLAY_CUSTOM = {
     ['02', 'bible', BIBLE_23, 'light', 'Toda la Reina-Valera 1909, gratis', 'Cada capítulo, palabra por palabra', 'JEHOVÁ es mi pastor'],
     ['03', 'chat', '/chat', 'light', 'Trae lo que no te deja dormir', 'El chat bíblico responde con la Escritura. Cada respuesta va marcada como IA.', ASK.es, { chat: ASK.es }],
     ['04', 'stories', '/nights', 'dark', 'Historias de la Biblia, en español', 'Mi Refugio: leídas en voz alta', 'Mi Refugio', { tap: ['Mi Refugio'] }],
-    ['05', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA'],
+    ['05', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA', { day: CARD_DAY.es, sayCard: true }],
     ['06', 'morning', '/today/declaration', 'light', 'Una palabra para cada mañana', 'Un versículo, una frase para decir en voz alta y una oración corta', 'Declaración diaria', { hour: '7' }],
     ['07', 'grief', '/grief', 'light', 'Para los días después de una pérdida', 'Versículos y unas palabras tranquilas para decir. Gratis.', 'Para cuando has perdido a alguien'],
     ['08', 'free', '/today', 'light', 'Sin anuncios. Sin prueba. Lo gratis sigue gratis.', 'La Biblia, la historia de hoy y un chat cada día', 'Abrir declaración'],
@@ -244,12 +245,12 @@ const PLAY_CUSTOM = {
     ['04', 'today', '/today', 'light', 'Everything for today on one screen', 'Today’s verse, story and reading plans', 'Open declaration', { hour: '7' }],
     ['05', 'plans', '/today/plans', 'light', 'Seven-day plans, free', 'A week of rest, of courage, of mercy', 'A week of rest'],
     ['06', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to a whispered Psalm', 'Your first night is free, then one a week', 'my shepherd', night],
-    ['07', 'stories', '/nights', 'dark', 'Bible stories to read or hear', 'Read aloud, every verse King James', 'Bible Stories', { tap: ['Bible Stories'] }],
+    ['07', 'stories', '/nights', 'dark', 'Bible stories to read or hear', 'Read aloud, every verse King James', 'Bible Stories', { tap: ['Bible Stories'], scroll: 'Bible Stories', gap: 50 }],
     ['08', 'grief', '/grief', 'light', 'For when you’ve lost someone', 'Verses and a few quiet words to say', "For when you've lost someone"],
   ]),
   'imagination-nights en-US': shots(S.mindset, [
     ['01', 'night', NIGHT.drowsy, 'dark', 'Fall asleep inside the scene you hope for', 'Whispered scenes to rest in as you drift off', 'The Drowsy Moment', night],
-    ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { wish: 'my son calling to tell me about his new hospital job', noRecording: true }],
+    ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { wish: 'my son calling to tell me about his new hospital job', noRecording: true, scroll: 'YOUR MOMENT', gap: 8 }],
     ['03', 'nights', '/nights', 'dark', 'A new scene for each night', 'Imagination Nights, whispered', 'The Drowsy Moment', { tap: ['Imagination Nights'] }],
     ['04', 'walk', NIGHT.walk, 'dark', 'Settle in. Breathe slower.', 'Every scene is read softly, with a sleep timer', 'Sleep timer', night],
     ['05', 'today', '/today', 'light', 'A calm start, every morning', 'One line for the day and a scene to write', 'Open declaration', { hour: '7' }],
@@ -289,6 +290,8 @@ const PLAY_CUSTOM = {
   ]),
   // The Korean and Chinese community listings (store/google-play/custom/saebyeok.md, chinese-bible.md): no English on
   // any screen. `verse` is a verse the screen shows, checked word for word against store/scripture.md.
+  // The reader sets a psalm's title above the number 1, so verse 1 with its title is not one run of text: the Chinese
+  // Bible screens declare verse 2 and require the whole of verse 1 as their `must` line.
   'saebyeok ko-KR': shots(S.ko, [
     ['01', 'dawn', '/today/declaration', 'dark', '새벽기도 40일, 매일 새벽 말씀과 기도', '개역한글판 (대한성서공회 번역, 1961)', '개역한글', { hour: '5', verse: 'PSA 5:3 KRV' }],
     ['02', 'chat', '/chat', 'light', '마음에 걸린 것은 한국어로 물어보세요', '말씀으로 답하는 성경 대화 · 모든 답변에 AI 표시', chatMust('ko'), { hour: '5', replay: 'ko', verse: 'PSA 56:3 KRV' }],
@@ -300,7 +303,7 @@ const PLAY_CUSTOM = {
     ['08', 'free', ISAIAH_55, 'light', '광고 없음. 체험판 없음. 무료는 계속 무료.', '성경, 새벽 말씀, 매일의 대화가 무료예요', '목마른', { hour: '5' }],
   ]),
   'chinese-bible zh-CN': shots(S.zhHans, [
-    ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '诗篇 23 篇 · 每一章逐字呈现', '耶和华是我的牧者', { verse: 'PSA 23:1 CUVS' }],
+    ['01', 'bible', BIBLE_23, 'light', '整本和合本圣经，免费读', '诗篇 23 篇 · 每一章逐字呈现', '耶和华是我的牧者．我必不至缺乏。', { verse: 'PSA 23:2 CUVS' }],
     ['02', 'chat', '/chat', 'light', '心里有事，用中文聊一聊', '圣经聊天用经文回答 · 每个回答都标有 AI', chatMust('zh-Hans'), { replay: 'zh-Hans', verse: 'PSA 56:3 CUVS' }],
     ['03', 'declaration', '/today/declaration', 'light', '每天一节经文和一句祷告', '和合本（1919 年版，公有领域）', '和合本', { hour: '7' }],
     ['04', 'sleep', PSALM_4, 'light', '安然躺下，安然睡觉', '诗篇第 4 篇 · 睡前读的经文', '我必安然躺下睡觉', { scroll: '我必安然躺下睡觉', gap: 'end' }],
@@ -310,7 +313,7 @@ const PLAY_CUSTOM = {
     ['08', 'free', ISAIAH_55, 'light', '没有广告，没有试用期，免费的一直免费', '圣经、今日宣告和每天的聊天都免费', '干渴'],
   ]),
   'chinese-bible zh-TW': shots(S.zhHant, [
-    ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '詩篇 23 篇 · 每一章逐字呈現', '耶和華是我的牧者', { verse: 'PSA 23:1 CUV' }],
+    ['01', 'bible', BIBLE_23, 'light', '整本和合本聖經，免費讀', '詩篇 23 篇 · 每一章逐字呈現', '耶和華是我的牧者．我必不至缺乏。', { verse: 'PSA 23:2 CUV' }],
     ['02', 'chat', '/chat', 'light', '心裡有事，用中文聊一聊', '聖經聊天用經文回答 · 每個回答都標有 AI', chatMust('zh-Hant'), { replay: 'zh-Hant', verse: 'PSA 139:1-4 CUV' }],
     ['03', 'declaration', '/today/declaration', 'light', '每天一節經文和一句禱告', '和合本（1919 年版，公有領域）', '和合本', { hour: '7' }],
     ['04', 'sleep', PSALM_4, 'light', '安然躺下，安然睡覺', '詩篇第 4 篇 · 睡前讀的經文', '我必安然躺下睡覺', { scroll: '我必安然躺下睡覺', gap: 'end' }],
@@ -325,22 +328,46 @@ const PLAY_CUSTOM = {
     ['03', 'bible', BIBLE_23, 'dark', 'Read along in the King James Bible', 'The whole Bible, free to read', 'my shepherd'],
     ['04', 'books', '/nights', 'dark', 'Most chapters, read aloud', 'Choose a book, choose a chapter', 'Bible by book', { tap: ['Bible by book'] }],
     ['05', 'psalm-91', NIGHT.psalm91, 'dark', 'Psalm 91, read softly', 'Twelve minutes, with a sleep timer that fades out', 'Psalm 91', night],
-    ['06', 'stories', '/nights', 'dark', 'Bible stories, read aloud', 'A new one every day', 'Bible Stories', { tap: ['Bible Stories'] }],
+    ['06', 'stories', '/nights', 'dark', 'Bible stories, read aloud', 'A new one every day', 'Bible Stories', { tap: ['Bible Stories'], scroll: 'Bible Stories', gap: 50 }],
     ['07', 'plan', '/today/plans', 'dark', 'Thirty nights in the Psalms', 'A psalm before bed each night. With a subscription.', 'Thirty nights in the Psalms', { scroll: 'LONGER PLANS', gap: 8 }],
     ['08', 'free', '/today', 'dark', 'No ads. No trial. Free stays free.', 'Your first night is free, then one a week', 'Open declaration'],
   ]),
 };
 
 const fromPlay = (key, keep, page, locale) => PLAY_CUSTOM[key].filter(s => keep.includes(s.n)).map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0'), page, locale }));
+// Each adult custom product page's LAST picture (24 Dec 2026). No price in a screenshot (Apple guideline 2.3.7), so it
+// is a screen a free user has, taken from that page's own Play set; a chat replays that shot's recorded answer.
+// Headline only, and true for a free user. Hush Harbor and Morning Word show a screen other than
+// chat: their chat answers are short, so "N of 5 messages left today" is on screen. 'default' is the night chat of the
+// default page, for a set with no chat of its own. Young Faith has none. Each row: page, store language, its place on
+// the page, headline, Play set, that set's shot number, extra settings.
+const CUSTOM_LAST = [
+  ['grief', 'en-US', '04', 'Talk it through, any hour', 'grief en-US', '05'],
+  ['grief', 'es-MX', '04', 'Habla de lo que sientes, a cualquier hora', 'grief es-US', '05'],
+  // Its Nights list, not its Bible reader: the public page already shows that Psalm 23 reader as picture 2.
+  ['hush-harbor', 'en-US', '04', 'Bible stories told in a Black church voice', 'hush-harbor en-US', '02'],
+  ['mi-refugio', 'en-US', '04', 'Trae lo que no te deja dormir', 'mi-refugio es-US', '03'],
+  ['mi-refugio', 'es-MX', '04', 'Trae lo que no te deja dormir', 'mi-refugio es-US', '03'],
+  ['morning-word', 'en-US', '03', 'The whole King James Bible, free to read', 'morning-word en-US', '03'],
+  ['psalm-nights', 'en-US', '03', 'Bring what keeps you up at night', 'psalm-nights en-US', 'default'],
+  ['psalm-nights', 'es-MX', '03', '¿Despierto a las 3 de la mañana? Tráelo aquí.', 'psalm-nights es-US', '07'],
+  ['whispered-bible', 'en-US', '03', 'Bring what keeps you up at night', 'whispered-bible en-US', 'default'],
+].map(([page, locale, n, caption, from, shot, extra = {}]) => {
+  const { settings } = PLAY_CUSTOM[from][0];
+  const own = shot === 'default' ? APPLE['en-US'].find(s => s.n === '02') : PLAY_CUSTOM[from].find(s => s.n === shot);
+  const record = !own.chat ? undefined : shot === 'default' ? `en-US-${own.n}-${own.key}` : `${from.replace(' ', '-')}-${own.n}-${own.key}`;
+  return { ...own, ...extra, settings, n, caption, sub: '', record, page, locale };
+});
 // Imagination Nights custom product page, screenshot 2 (store/custom/imagination-nights.md): adults on the Mindset door only.
 const APPLE_CUSTOM = [...shots(S.mindset, [
-  ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { page: 'imagination-nights', locale: 'en-US', wish: 'my son calling to tell me about his new hospital job', scroll: 'YOUR MOMENT', gap: 16 }],
+  ['02', 'own-night', '/own-night?paid=1', 'dark', 'Write your own night (paid, 18+)', 'Fall asleep to it, read softly', 'Every word is yours to change', { page: 'imagination-nights', locale: 'en-US', wish: 'my son calling to tell me about his new hospital job', scroll: 'YOUR MOMENT', gap: 8 }],
 ]),
   // The Korean and Chinese community product pages (store/custom/saebyeok.md, chinese-bible.md): 5 shots each, the
   // same screens and captions as their Google Play listings, so the whole store/ set comes from one proven run.
   ...fromPlay('saebyeok ko-KR', ['01', '02', '03', '05', '06'], 'saebyeok', 'ko'),
   ...fromPlay('chinese-bible zh-CN', ['01', '02', '03', '05', '06'], 'chinese-bible', 'zh-Hans'),
   ...fromPlay('chinese-bible zh-TW', ['01', '02', '03', '05', '06'], 'chinese-bible', 'zh-Hant'),
+  ...CUSTOM_LAST,
 ];
 
 // Each Play listing's 1024x500 feature graphic: its name and one line, on the night tile of the app icon. God's Word
@@ -373,8 +400,6 @@ const FEATURE_MAIN = {
 // "My voice" / "Mi voz" is the iPhone-only recording choice, a label on its own line; Psalm 5:3 ("My voice shalt thou hear") in a chat answer is Scripture, not that label.
 const NOT_ON_ANDROID = /\bApple\b|App Store|iPhone|Restore Purchases|Restaurar compras|Ask to Buy|^\s*(?:My voice|Mi voz)\s*$/m;
 const PREVIEW_LABEL = /^(Preview|Vista previa|미리보기|预览|預覽) · /;
-// TEST is the preview's own label (the TEST recording), matched as a whole word so "Testament" is not one.
-const BAD = /could not be loaded|no se pudo cargar|not available here|no está disponible|\bTEST\b|\(preview\)|\(vista previa\)/i;
 const T = { light: { bg: '#F4F0E6', ink: '#0E1A22', muted: '#4F5B63', line: '#DCD5C6' }, dark: { bg: '#0E1A22', ink: '#F4F0E6', muted: '#A9B6BC', line: '#2A3B46' } };
 const SIZES = [{ type: 'APP_IPHONE_67', w: 1320, h: 2868 }, { type: 'APP_IPHONE_65', w: 1284, h: 2778 }];
 const serif = (locale) => SCRIPT[locale] ? `Noto Serif ${SCRIPT[locale]}` : 'Libre Caslon Text';
@@ -457,7 +482,8 @@ const { chromium } = require('playwright-core');
 const browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
 const log = [], bad = [];
 for (const shot of RUN) {
-  const t = I18N[langOf(shot.locale)];
+  // The app's own buttons speak the app's language, which on a Spanish app's English store page is not the page's.
+  const t = I18N[shot.settings.language ?? langOf(shot.locale)];
   const VH = 800 - (shot.playAt || shot.wish ? HOME_BAR : 0);
   const ctx = await browser.newContext({ viewport: { width: 390, height: VH }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
   const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
@@ -483,22 +509,27 @@ for (const shot of RUN) {
       ? r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'POST, OPTIONS' } })
       : r.fulfill({ json, headers: { 'access-control-allow-origin': '*' } });
     await ctx.route('**/api/token', reply({ token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' }));
-    await ctx.route('**/api/chat', reply(CHAT[shot.replay].response));
+    await ctx.route('**/api/chat', reply(uncounted(CHAT[shot.replay].response)));
   }
   // A chat shot with a recorded real answer to this exact question replays it: no live model call (chatRetry.mjs).
-  const recorded = shot.chat ? recordedFor(RECORDED, shot.id, shot.chat) : null;
+  const recorded = shot.chat ? recordedFor(RECORDED, shot.record ?? shot.id, shot.chat) : null;
+  // A shot that borrows another's recording never asks live.
+  if (shot.record && !recorded) throw new Error(`NAMED STOP [NO_RECORDING] ${shot.id} has no recorded answer under ${shot.record}`);
   if (recorded) {
     await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' }, headers: { 'access-control-allow-origin': '*' } }));
     await ctx.route('**/api/chat', (r) => r.request().method() === 'OPTIONS'
       ? r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'POST, OPTIONS' } })
-      : r.fulfill({ json: recorded, headers: { 'access-control-allow-origin': '*' } }));
+      : r.fulfill({ json: uncounted(recorded), headers: { 'access-control-allow-origin': '*' } }));
   } else if (shot.chat) { askedLive++; console.log('chat asks live (no recording for this question)', shot.id); }
   if (shot.wish) {
     await ctx.route('**/api/token', (r) => r.fulfill({ json: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'store-shot' } }));
     await ctx.route('**/api/own-night/scene', (r) => r.fulfill({ json: { kind: 'scene', scene: MOMENT, remaining: 49 } }));
   }
+  // The app reads the same day in every picture, or the shot's own day (day.mjs); timers keep running.
+  await ctx.clock.setFixedTime(shot.day ? noonOn(shot.day) : SHOT_NOW);
   const page = await ctx.newPage();
   const errors = [];
+  await readLive(ctx, errors);
   let answer = null;
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
   await page.goto(BASE + shot.route, { waitUntil: 'load', timeout: 60000 });
@@ -507,6 +538,13 @@ for (const shot of RUN) {
     await page.getByRole('button', { name: 'Write a new night' }).click().catch(() => undefined);
     await page.getByLabel('What do you hope for?').fill(shot.wish);
     await page.getByRole('button', { name: 'Write my moment' }).click();
+    await page.getByText(MOMENT.slice(0, 40)).first().waitFor({ timeout: 15000 }).catch(() => undefined);
+    await page.waitForTimeout(1200);
+    // Picture it as she finds it when she comes back: the draft is kept, and the count of paid messages left is not.
+    await page.reload({ waitUntil: 'load', timeout: 60000 });
+    await settle(page);
+    // She comes back to the list; opening a new night puts her kept words back.
+    await page.getByRole('button', { name: 'Write a new night' }).click();
     await page.getByText(MOMENT.slice(0, 40)).first().waitFor({ timeout: 15000 }).catch(() => undefined);
     await page.waitForTimeout(1200);
   }
@@ -544,7 +582,7 @@ for (const shot of RUN) {
     await page.getByLabel(ui['chat.input']).first().fill(CHAT[shot.replay].request.messages[0].text).catch((e) => errors.push(`chat input: ${String(e).slice(0, 120)}`));
     await page.getByRole('button', { name: ui['chat.send'] }).first().click().catch((e) => errors.push(`chat send: ${String(e).slice(0, 120)}`));
     await page.getByText(chatMust(shot.replay)).first().waitFor({ timeout: 15000 }).catch((e) => errors.push(`chat answer: ${String(e).slice(0, 120)}`));
-    answer = CHAT[shot.replay].response;
+    answer = uncounted(CHAT[shot.replay].response);
     await page.waitForTimeout(1500);
     await scrollTo(page, CHAT[shot.replay].request.messages[0].text, 24, errors);
   }
@@ -571,6 +609,10 @@ for (const shot of RUN) {
   }
   // The Android build has no voice choice on this screen (recording is iPhone only); the web preview offers its TEST recording.
   if (shot.noRecording) await page.evaluate(() => document.querySelector('[role=radiogroup][aria-label="Voice"]')?.parentElement?.remove());
+  if (shot.route === '/today/story') {
+    await page.waitForFunction(() => document.querySelector('[data-testid="story-art"] img')?.naturalWidth > 0, null, { timeout: 30000 }).catch(() => undefined);
+    await page.waitForTimeout(1000); // the painting fades in
+  }
   // The web preview's sample nights (app/src/screens/listen/preview.ts) are never listed on a phone or store build.
   await page.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), rows = [];
     for (let n; (n = w.nextNode());) if (/\((preview|vista previa)\)\s*$/.test(n.nodeValue)) rows.push(n.parentElement?.closest('[role=button],[role=link],a,[tabindex]') ?? n.parentElement);
@@ -585,8 +627,22 @@ for (const shot of RUN) {
     window.__pbsInk = (el, text, top, bottom) => { const cs = getComputedStyle(el), font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, k = `${font}\u0000${text}`;
       if (!memo.has(k)) { cv.font = font; const m = cv.measureText(text); memo.set(k, { fontAscent: m.fontBoundingBoxAscent, inkAscent: m.actualBoundingBoxAscent, inkDescent: m.actualBoundingBoxDescent }); }
       const m = memo.get(k); if (!(m.fontAscent > 0) || !(m.inkAscent + m.inkDescent > 0)) return [top, bottom];
-      const base = top + m.fontAscent; return [base - m.inkAscent, base + m.inkDescent]; }; });
-  const geo = await page.evaluate(([buttonMax, must]) => {
+      const base = top + m.fontAscent; return [base - m.inkAscent, base + m.inkDescent]; };
+    // A chat's boxes that show whole or not at all: the message box first, then the person's bubble, found by the words
+    // she typed (climbing to the painted box). Found by its styling it matched nothing on the real preview, so a bubble
+    // was cut 7 px at the top of Hush Harbor and Morning Word and no run said so (run 51831944903). None off a chat screen.
+    window.__pbsWhole = (said) => { const box = document.querySelector('[data-testid="composer"]'); if (!box) return [];
+      const clear = (e) => /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(e).backgroundColor);
+      const mine = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) { if (!said || n.nodeValue.trim() !== said.trim() || !n.parentElement) continue;
+        let e = n.parentElement; while (e.parentElement && clear(e)) e = e.parentElement; mine.push(e); }
+      return [box, ...mine]; };
+    // Painted cards taller than a button: a list's end must not fall between a card's top and its first line of words.
+    window.__pbsCards = (root, buttonMax) => [...root.querySelectorAll('*')].flatMap((e) => { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
+      const painted = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+      return painted && x.height > buttonMax && x.width >= 24 ? [[x.top, x.bottom]] : []; }); });
+  const said = shot.replay ? CHAT[shot.replay].request.messages[0].text : shot.chat ?? null;
+  const geo = await page.evaluate(([buttonMax, must, said]) => {
     const H = innerHeight;
     const scrollers = [...document.querySelectorAll('*')].filter(e => /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 2);
     const sc = scrollers.sort((a, b) => b.clientHeight * b.clientWidth - a.clientHeight * a.clientWidth)[0];
@@ -610,17 +666,27 @@ for (const shot of RUN) {
         const away = Math.max(0, sc.scrollTop - mine[1], mine[0] - (sc.scrollTop + sc.clientHeight));
         const score = away * 2 + (n.nodeValue.trim() === must ? 0 : 1);
         if (score < keepScore) { keepScore = score; keep = mine; } } }
+    // An icon draws its own outline: the Home button's square has no CSS border or fill, and 6 px of it showed at the top
+    // of the Play zh-CN chat picture, cut in half.
     for (const e of sc.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
-      const control = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+      const control = e.tagName === 'svg' || parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) add(x, true); }
-    return { view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: r.bottom >= H - 1, lines, keep };
-  }, [BUTTON_MAX, shot.must]);
+    const whole = window.__pbsWhole(said).map((e) => { const x = e.getBoundingClientRect(); return [x.top - r.top + sc.scrollTop, x.bottom - r.top + sc.scrollTop]; });
+    const cards = window.__pbsCards(sc, buttonMax).map(([a, b]) => [a - r.top + sc.scrollTop, b - r.top + sc.scrollTop]);
+    // A list's end above the tab bar is an edge too, on every screen: nothing is sliced there.
+    return { top: r.top, view: sc.clientHeight, scroll: sc.scrollTop, max: sc.scrollHeight - sc.clientHeight, topEdge: r.top <= 1, bottomEdge: true, lines, keep, cards, whole, listEnd: r.bottom < H - 1 };
+  }, [BUTTON_MAX, shot.must, said]);
+  // A story whose small line promises call and response is framed with the card's title and its line to say back on
+  // screen: a shorter screen (Play) otherwise ends above that line (run 51823241258).
+  const cardWords = shot.sayCard ? [t['story.sayWithMe'], t['story.yourLine'].split('%{line}')[0]] : null;
+  const card = geo && cardWords ? cardSpan(await page.evaluate(cardOnPage, cardWords), geo.top, geo.scroll) : null;
   const edges = VH < 800 ? { safeBottom: 0 } : {};
   // A box counts only with an edge you can see (a border or a fill); a whole verse row you can tap has neither, and its
   // text lines count. The nearest clean position within FRAME_MOVE px; past that the shot fails, never reframed blind.
   let framedAt = null;
   if (geo) {
-    framedAt = cleanScroll(geo.lines, geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, keep: geo.keep });
+    const heads = geo.listEnd ? headsOf(geo.cards, geo.lines.filter((l) => !l[2])).map(([a, b]) => [a, b, true]) : [];
+    framedAt = cleanScroll([...geo.lines, ...heads], geo.scroll, geo.max, geo.view, geo.topEdge, geo.bottomEdge, { ...edges, listEnd: geo.listEnd, keep: spanOf(geo.keep, card), whole: geo.whole });
     if (framedAt !== null && Math.abs(framedAt - geo.scroll) > FRAME_MOVE) { errors.push(`clean edges only ${Math.round(framedAt - geo.scroll)} px from the asked position`); framedAt = null; }
     if (framedAt !== null && framedAt !== Math.round(geo.scroll)) { await page.evaluate((y) => { document.querySelector('[data-pbs-frame]').scrollTop = y; }, framedAt); await page.waitForTimeout(600); }
   }
@@ -631,11 +697,23 @@ for (const shot of RUN) {
     for (let n; (n = w.nextNode());) { if (!n.nodeValue.trim() || !n.parentElement) continue; const [clipTop, clipBottom, scrolls] = clipOf(n.parentElement); const rg = document.createRange(); rg.selectNodeContents(n);
       for (const x of rg.getClientRects()) if (x.height > 0 && x.width > 0) { const [top, bottom] = window.__pbsInk(n.parentElement, n.nodeValue.trim(), x.top, x.bottom); out.push({ top, bottom, clipTop, clipBottom, scrolls, text: n.nodeValue.trim().slice(0, 60) }); } }
     for (const e of document.body.querySelectorAll('*')) { const x = e.getBoundingClientRect(), st = getComputedStyle(e);
-      const control = parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+      const control = e.tagName === 'svg' || parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
       if (control && x.height >= 16 && x.height <= buttonMax && x.width >= 24) { const [clipTop, clipBottom, scrolls] = clipOf(e.parentElement ?? e); out.push({ top: x.top, bottom: x.bottom, clipTop, clipBottom, scrolls, box: true, text: `[control] ${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 50)}` }); } }
     return out;
   }, BUTTON_MAX);
-  const cut = cutAtEdges(lineBoxes, VH, edges);
+  const chat = await page.evaluate(([said, buttonMax]) => { const els = window.__pbsWhole(said); if (!els.length) return null; let top = 0, bottom = innerHeight;
+    for (let p = els[0].parentElement; p; p = p.parentElement) { if (!/auto|scroll/.test(getComputedStyle(p).overflowY)) continue; const r = p.getBoundingClientRect(); top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
+    return { top, bottom, boxes: els.map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom]; }), cards: window.__pbsCards(document.body, buttonMax) }; }, [said, BUTTON_MAX]);
+  const cut = cutAtEdges(lineBoxes, VH, { ...edges, listEnd: chat?.bottom ?? (geo?.listEnd ? geo.top + geo.view : null) });
+  // What the small line promises is looked for on the screen as framed, the one the picture shows.
+  if (shot.route === '/today/story') { const problem = artProblem(await page.evaluate(paintingOnPage)); if (problem) errors.push(problem); }
+  if (cardWords) { const problem = cardProblem(await page.evaluate(cardOnPage, cardWords)); if (problem) errors.push(problem); }
+  const halved = chat ? chat.boxes.findIndex((b) => halfShown(b, chat.top, chat.bottom)) : -1;
+  if (halved >= 0) errors.push(halved === 0 ? 'the message box is cut in half' : 'a message bubble is cut in half');
+  const words = lineBoxes.filter((l) => !l.box).map((l) => [l.top, l.bottom]);
+  if (chat && headsOf(chat.cards, words).some((h) => halfShown(h, -Infinity, chat.bottom))) errors.push('an empty card edge shows above the tab bar');
+  // Nothing measured is no pass: a chat shot whose bubble cannot be found fails.
+  if (said && (chat?.boxes.length ?? 0) < 2) errors.push('her message was not found on the screen');
   const png = await page.screenshot({ fullPage: false });
   writeFileSync(join(OUT, 'raw', `${shot.id}.png`), png);
   const text = await page.evaluate(() => document.body.innerText);
@@ -648,7 +726,7 @@ for (const shot of RUN) {
   const chatBad = shot.chat && (answer?.kind !== 'answer' || !answer?.ai || !answer?.text) ? `chat answered ${answer?.kind ?? 'nothing'}` : null;
   const playBad = shot.playAt && position !== 'not started' && !(position ?? []).some(p => p >= shot.playAt - 5) ? `night not moved to ${shot.playAt}s (${JSON.stringify(position)})` : null;
   const english = /^(?:ko|zh)/.test(shot.locale) ? onScreen.replace(/Peace Be Still|\bAI\b/g, '').match(/[A-Za-z]{2,}(?:[ '’-]+[A-Za-z]+)*/)?.[0] : null;
-  const notReady = english ? `English on a ${shot.locale} screen: ${english}` : BAD.test(onScreen) ? onScreen.match(BAD)?.[0] : PLAY && NOT_ON_ANDROID.test(`${onScreen}\n${shot.caption}\n${shot.sub}`) ? `${`${onScreen}\n${shot.caption}\n${shot.sub}`.match(NOT_ON_ANDROID)?.[0]} (not on Android)` : chatBad ?? playBad;
+  const notReady = english ? `English on a ${shot.locale} screen: ${english}` : badOnScreen(onScreen) ?? (PLAY && NOT_ON_ANDROID.test(`${onScreen}\n${shot.caption}\n${shot.sub}`) ? `${`${onScreen}\n${shot.caption}\n${shot.sub}`.match(NOT_ON_ANDROID)?.[0]} (not on Android)` : chatBad ?? playBad);
   const cutBad = cut.length ? `cut at the ${cut[0].edge} edge: "${cut[0].text}" (${cut[0].top}..${cut[0].bottom})` : null;
   if (missing || notReady || cutBad || errors.length) bad.push({ id: shot.id, missing, notReady: notReady ?? cutBad, cut, errors });
   await ctx.close();
@@ -658,8 +736,9 @@ for (const shot of RUN) {
     const fp = await fctx.newPage();
     await fp.setContent(frame(shot, png, size, Lx), { waitUntil: 'networkidle' });
     await fp.evaluate(() => document.fonts.ready);
-    // A caption that runs into the screen under it is a broken shot, not a near miss.
-    const fits = await fp.evaluate(() => document.querySelector('.cap').getBoundingClientRect().bottom + 16 <= document.querySelector('.ph').getBoundingClientRect().top);
+    // A caption that runs into the screen under it, or off its side of the picture, is a broken shot, not a near miss.
+    const fits = await fp.evaluate((spare) => document.querySelector('.cap').getBoundingClientRect().bottom + 16 <= document.querySelector('.ph').getBoundingClientRect().top
+      && [...document.querySelectorAll('.cap h1, .cap p')].every((e) => e.scrollWidth - e.clientWidth <= spare), Lx.side / 4);
     if (!fits) bad.push({ id: shot.id, missing: null, notReady: `caption does not fit above the screen (${size.w}x${size.h})`, errors: [] });
     await fp.screenshot({ path: join(dir, `${shot.n}-${shot.key}.png`), fullPage: false });
     await fctx.close();
@@ -678,7 +757,7 @@ if (PLAY && !ONLY) {
     const fp = await fctx.newPage();
     await fp.setContent(feature(title, line, slug === 'imagination-nights', locale), { waitUntil: 'networkidle' });
     await fp.evaluate(() => document.fonts.ready);
-    const fits = await fp.evaluate(() => { const b = document.querySelector('.b').getBoundingClientRect(), m = document.querySelector('.m').getBoundingClientRect(), w = document.querySelector('.w').getBoundingClientRect(); return b.top >= m.bottom + 24 && b.bottom <= 500 - 40 && b.right <= w.left - 24; });
+    const fits = await fp.evaluate(() => { const b = document.querySelector('.b').getBoundingClientRect(), m = document.querySelector('.m').getBoundingClientRect(), w = document.querySelector('.w').getBoundingClientRect(); return b.top >= m.bottom + 24 && b.bottom <= 500 - 40 && b.right <= w.left - 24 && [...document.querySelectorAll('.t, .l')].every((e) => e.scrollWidth - e.clientWidth <= 16); });
     if (!fits) bad.push({ id: `${slug}-${locale}-feature-graphic`, missing: null, notReady: 'feature graphic text runs past the frame', errors: [] });
     const dir = MODE === 'play-main' ? join(OUT, locale) : join(OUT, slug, locale);
     mkdirSync(dir, { recursive: true });
