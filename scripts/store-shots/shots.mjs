@@ -486,7 +486,7 @@ for (const shot of RUN) {
   const t = I18N[shot.settings.language ?? langOf(shot.locale)];
   const VH = 800 - (shot.playAt || shot.wish ? HOME_BAR : 0);
   const ctx = await browser.newContext({ viewport: { width: 390, height: VH }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
-  const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
+  const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(PLAY ? { 'pbs-preview-store': 'play' } : {}), ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
   await ctx.addInitScript((entries) => {
     // Every audio element the player starts, so the run can move the night to a minute inside it.
     const play = HTMLMediaElement.prototype.play;
