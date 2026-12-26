@@ -34,7 +34,7 @@ KOREAN AND CHINESE
 14. 새벽기도 (Korean only): with Korean set, choose "With God's Word", birth year 1990, then 새벽기도 in the list. Today shows day 1 of 40.
 
 IN YOUR OWN VOICE (new; paid, 18+, iPhone)
-15. Either door, once paid: today's word on Today, "Record this in your own voice", "Record", "Stop", "Save". "Hear it tonight", or Nights > "In your own voice", plays it. Never backed up or uploaded.
+15. Once paid: today's word on Today, "Record this in your own voice", "Record", "Stop" (it saves itself). "Hear it tonight", or Nights > "In your own voice", plays it. Never backed up or uploaded.
 
 AI CONTENT (1.2, 5.1.2)
 - Every answer is labelled AI; the app says it is not a pastor or counselor. Each has "Report this answer".

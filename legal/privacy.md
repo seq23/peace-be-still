@@ -44,7 +44,7 @@ With a paid plan, adults (18 and over) can write what they hope for and get back
 
 ## Record in your own voice
 
-With a paid plan, adults (18 and over) on iPhone can record the day's declaration and its verse in their own voice and hear it softly at night, over a quiet sound. In Korean and Chinese it is the day's prayer and verse. Up to 20 recordings are kept. They stay on your phone: they are never uploaded, they are left out of your iCloud and device backups, and we cannot see or restore them. Delete one from Nights, or delete the app and they are all gone. If your plan ends, you can still play each one and delete it; playing them through the night and recording new ones need a plan. The app asks for the microphone only when you choose to record. Ages 13 to 17 are never offered it.
+With a paid plan, adults (18 and over) on iPhone can record the day's declaration and its verse in their own voice and hear it softly at night, over a quiet sound. In Korean and Chinese it is the day's prayer and verse. Up to 20 recordings are kept for each door. They stay on your phone: they are never uploaded, they are left out of your iCloud and device backups, and we cannot see or restore them. Delete one from Nights, or delete the app and they are all gone. If your plan ends, you can still play each one and delete it; playing them through the night and recording new ones need a plan. The app asks for the microphone only when you choose to record. Ages 13 to 17 are never offered it.
 
 ## Fair use and safety records
 

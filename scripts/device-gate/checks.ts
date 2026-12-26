@@ -687,10 +687,9 @@ const RAW_CHECKS: Record<string, Check> = {
     if (rec !== 'on') throw new AppFail('Record did not start recording');
     pause(4000);
     tap(c, button(t('ownVoice.stop')), 'Stop recording');
-    tap(c, button(t('ownVoice.save')), 'Save');
-    look(c, { text: t('ownVoice.saved') }, 30_000, 'the saved line');
+    look(c, { text: t('ownVoice.saved') }, 30_000, 'the saved line: a take she stops saves itself');
     const files = declarationFiles(c);
-    if (files.length !== 1) miss(c, `after Save, the phone holds ${files.length} recordings in own-nights/declarations/, not 1`);
+    if (files.length !== 1) miss(c, `after Stop, the phone holds ${files.length} recordings in own-nights/declarations/, not 1`);
     else step(c, `the recording is on the phone (${files[0]})`);
     relaunch(c); openOwnVoice(c); ownVoicePictures(c, 'list');
     tap(c, { text: t('ownNight.playBack'), type: /Button|Link/ }, 'Play it back');
