@@ -1,19 +1,77 @@
 # Walks journeys.json in Chromium and WebKit (phone, tablet, desktop) on every pull request, against the site
 # Worker running locally with a local database, and crawls for dead ends. It never presses pay or send.
-# Pinned to the seq-bin commit that has the scroll check and the timeout_minutes input; move both pins together.
+# The walk runs as seven jobs side by side so the pull-request checks stay under five minutes (search readiness
+# h5): the dead-end crawl in thirds, and the scroll check by browser and screen size. Run every part: a part checks
+# only its own share. The journeys themselves are walked in each. scripts/test/journeys-split.test.mjs holds the split.
+# The server and walk steps follow seq-bin's journeys.yml, which cannot pass --viewports or --shard.
 name: journeys
 on:
   pull_request:
 permissions:
   contents: read
+env:
+  # seq-bin at the commit that has the scroll check, --viewports and --shard (seq-bin #473).
+  JOURNEYS_REF: 2c3e0517d616452d474ad23ed4d53712f0e01843
 jobs:
-  journeys:
-    uses: seq23/seq-bin/.github/workflows/journeys.yml@c456e07cce2722e27b532127c6ce4a4d611a4350
-    with:
-      server_command: "npm ci --prefix worker --no-audit --no-fund && cd site && ../worker/node_modules/.bin/wrangler d1 migrations apply DB --local && ../worker/node_modules/.bin/wrangler dev --port 8787 --local-upstream localhost:8787"
-      server_url: "http://localhost:8787"
-      base: "pbs=http://localhost:8787"
-      dead_ends: true
-      strict: false
-      tool_ref: c456e07cce2722e27b532127c6ce4a4d611a4350
-      timeout_minutes: 40
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [pages-1, pages-2, pages-3, chromium-phone, chromium-wide, webkit-phone, webkit-wide]
+        include:
+          - { part: pages-1, flags: '--no-scroll --dead-ends --shard 1/3', browsers: chromium }
+          - { part: pages-2, flags: '--no-scroll --dead-ends --shard 2/3', browsers: chromium }
+          - { part: pages-3, flags: '--no-scroll --dead-ends --shard 3/3', browsers: chromium }
+          - { part: chromium-phone, flags: '--browsers chromium --viewports phone,small', browsers: chromium }
+          - { part: chromium-wide, flags: '--browsers chromium --viewports tablet,desktop', browsers: chromium }
+          - { part: webkit-phone, flags: '--browsers webkit --viewports phone,small', browsers: chromium webkit }
+          - { part: webkit-wide, flags: '--browsers webkit --viewports tablet,desktop', browsers: chromium webkit }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: seq23/seq-bin
+          ref: ${{ env.JOURNEYS_REF }}
+          path: .journeys-tool
+          sparse-checkout: journeys-lib
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install the tool and its browsers
+        run: |
+          set -euo pipefail
+          npm ci --prefix .journeys-tool/journeys-lib --no-audit --no-fund
+          npx --prefix .journeys-tool/journeys-lib playwright install --with-deps ${{ matrix.browsers }}
+      - name: Start the site
+        run: |
+          set -euo pipefail
+          nohup bash -c "npm ci --prefix worker --no-audit --no-fund && cd site && ../worker/node_modules/.bin/wrangler d1 migrations apply DB --local && ../worker/node_modules/.bin/wrangler dev --port 8787 --local-upstream localhost:8787" > server.log 2>&1 &
+          for _ in $(seq 1 60); do
+            if curl -fsS -o /dev/null --max-time 3 http://localhost:8787; then echo "site is up"; exit 0; fi
+            sleep 2
+          done
+          echo "NAMED STOP [JOURNEYS_SERVER_DOWN] the site did not answer within 120 s; last lines of server.log:"; tail -20 server.log; exit 1
+      - name: Walk the journeys, then dead ends or one browser's scroll check
+        run: node .journeys-tool/journeys-lib/journeys.mjs --file journeys.json --out journeys-out --base pbs=http://localhost:8787 ${{ matrix.flags }}
+      - name: Report in the job summary
+        if: always()
+        run: '[ ! -f journeys-out/report.md ] || cat journeys-out/report.md >> "$GITHUB_STEP_SUMMARY"'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: journeys-report-${{ matrix.part }}
+          path: |
+            journeys-out
+            !journeys-out/filmstrip
+          if-no-files-found: warn
+          retention-days: 5
+      # The filmstrip of the scroll check: look at it before calling a walk done.
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: journeys-filmstrip-${{ matrix.part }}
+          path: journeys-out/filmstrip
+          if-no-files-found: ignore
+          retention-days: 5

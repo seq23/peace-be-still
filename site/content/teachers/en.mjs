@@ -482,7 +482,12 @@ export const pages = {
     bestFor: "adults who have heard of the O method and want to understand it, or a calmer alternative.",
     sections: [
       ["What the O method is", "<p>This page is for adults. The idea is to hold one clear wish, as already done, at a moment of deep release and relaxation, then let it go. People who teach it say the point is the open, relaxed state, not the act itself.</p>"],
-      ["The calmer way to the same state", `<p>The state akin to sleep (SATS) gives the same deep relaxation every night: lie down, let your body get heavy, and loop one short scene of your wish fulfilled as you drift off.</p>
+      ["The calmer way to the same state", `<p>The state akin to sleep (SATS) gives the same deep relaxation every night:</p>
+<ol>
+<li>Lie down.</li>
+<li>Let your body get heavy.</li>
+<li>Loop one short scene of your wish fulfilled as you drift off.</li>
+</ol>
 {{HONEST}}`],
     ],
     app: ["Reach that open state with Peace Be Still", "Peace Be Still's Imagination Nights walk you into deep relaxation and read a scene of your wish fulfilled softly, so you can listen and let it sink in, on a dark screen with a sleep timer."],
