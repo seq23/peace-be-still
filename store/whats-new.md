@@ -1,35 +1,45 @@
-# What's new in 1.0.4
+# What's new in 1.1.0
 
 App Store "What's New in This Version" per locale (## en-US … ## zh-Hant), and Google Play release notes (## play-…).
-Play allows 500 characters each. These are the words loaded into both stores for 1.0.4. The App Store words leave the
-iPhone home screen widget out until a build that carries it is attached; app/test/releaseGate.unit.ts checks each one.
+Play allows 500 characters each. These are the words for 1.1.0, not yet loaded into either store. Recording in your own voice is
+iPhone only, so no Google Play note names it; app/test/releaseGate.unit.ts checks each one.
 
 ## en-US
-New in meditation & creating your reality: My wish, with six quiet ways to keep it, and My board for pictures, kept on your phone. In "With God's Word", Story Shorts now show the whole picture and can be replayed. The chat meets real-life messes with a verse about that very thing and one next step. The plan screen shows what yearly saves you, and large text reads whole.
+New: In your own voice. Record your declarations in your own voice and hear them softly at night, over a quiet sound. Record on Today; play them from Nights. With a paid plan, on iPhone, ages 18 and over. Your recordings stay on your phone.
+
+Also fixed: sleep nights no longer disappear when your connection stumbles.
 
 ## es-MX
-Nuevo en meditación y creando tu realidad: Mi deseo, con seis maneras de guardarlo, y Mi tablero para tus fotos, que se quedan en tu teléfono. En «Con la Palabra de Dios», las Historias breves ya se ven completas y se repiten. El chat responde a los líos de la vida real con un versículo sobre eso mismo y un siguiente paso. La pantalla de planes muestra lo que ahorras al año, y la letra grande se lee completa.
+Novedad: Con tu propia voz. Graba tus declaraciones con tu propia voz y escúchalas suavemente por la noche, sobre un sonido tranquilo. Graba en Hoy; escúchalas en Noches. Con un plan de pago, en iPhone, a partir de los 18 años. Tus grabaciones se quedan en tu teléfono.
+
+También: las noches para dormir ya no desaparecen cuando falla la conexión.
 
 ## ko
-"명상과 나의 현실 창조와 함께"에 "내 소원"(간직하는 방법 여섯 가지)과 사진을 휴대폰에만 두는 "나의 보드"가 생겼어요. "하나님의 말씀과 함께"의 "짧은 이야기"(영어)는 이제 화면 전체가 보이고 다시 볼 수 있어요. 채팅은 현실의 힘든 일에 그 상황에 맞는 말씀과 다음 한 걸음을 건네요. 요금 화면에서 연간 구독으로 아끼는 비율을 볼 수 있고, 큰 글씨도 잘리지 않아요.
+새로운 기능: 내 목소리로. 오늘의 기도와 말씀을 내 목소리로 녹음해, 밤에 조용한 소리와 함께 부드럽게 들어 보세요. 오늘 화면에서 녹음하고 밤 화면에서 들어요. 유료 구독, iPhone, 18세 이상. 녹음은 휴대폰에만 저장돼요.
+
+연결이 잠깐 끊겨도 수면 오디오가 사라지지 않아요.
 
 ## zh-Hans
-“借着冥想与创造自己的现实”新增“我的心愿”（六种安静的方式陪你守住它）和照片只留在手机上的“我的画板”。“借着神的话语”里的“故事短片”（英语）现在画面完整显示，并可重播。聊天会针对生活里的难事给出切题的经文和下一步。订阅页面会显示按年订阅能省多少，大字号也能完整显示。
+新功能：用你自己的声音。用自己的声音录下当天的祷告和经文，夜里配着安静的声音轻轻播放。在“今天”录音，在“夜晚”收听。需付费订阅，限 iPhone，18 岁及以上。录音只保存在你的手机上。
+
+另外修复：网络不稳时，助眠音频不会再消失。
 
 ## zh-Hant
-「藉著冥想與創造自己的現實」新增「我的心願」（六種安靜的方式陪你守住它）和照片只留在手機上的「我的畫板」。「藉著神的話語」裡的「故事短片」（英語）現在畫面完整顯示，並可重播。聊天會針對生活裡的難事給出切題的經文和下一步。訂閱頁面會顯示按年訂閱能省多少，大字級也能完整顯示。
+新功能：用你自己的聲音。用自己的聲音錄下當天的禱告和經文，夜裡配著安靜的聲音輕輕播放。在「今天」錄音，在「夜晚」收聽。需付費訂閱，限 iPhone，18 歲及以上。錄音只保存在你的手機上。
+
+另外修正：網路不穩時，助眠音訊不會再消失。
 
 ## play-en-US
-New in meditation & creating your reality: My wish, with six quiet ways to keep it, and My board for pictures, kept on your phone; a home screen widget shows your wish only if you choose. In "With God's Word", Story Shorts now show the whole picture and can be replayed. The chat meets real-life messes with a verse about that very thing and one next step. The plan screen shows what yearly saves you, and large text reads whole.
+Sleep nights no longer disappear from Nights when your connection stumbles: the app now reads the list a second time before hiding anything.
 
 ## play-es-MX
-Nuevo en meditación y creando tu realidad: Mi deseo, con seis maneras de guardarlo, y Mi tablero para tus fotos, que se quedan en tu teléfono; un widget muestra tu deseo solo si quieres. En «Con la Palabra de Dios», las Historias breves ya se ven completas y se repiten. El chat responde a los líos de la vida real con un versículo sobre eso mismo y un siguiente paso. La pantalla de planes muestra lo que ahorras al año, y la letra grande se lee completa.
+Las noches para dormir ya no desaparecen de Noches cuando falla la conexión: la app vuelve a leer la lista antes de ocultar algo.
 
 ## play-ko-KR
-"명상과 나의 현실 창조와 함께"에 "내 소원"(간직하는 방법 여섯 가지)과 사진을 휴대폰에만 두는 "나의 보드"가 생겼어요. 홈 화면 위젯은 직접 선택해야만 소원을 보여 줘요. "하나님의 말씀과 함께"의 "짧은 이야기"(영어)는 이제 화면 전체가 보이고 다시 볼 수 있어요. 채팅은 현실의 힘든 일에 그 상황에 맞는 말씀과 다음 한 걸음을 건네요. 요금 화면에서 연간 구독으로 아끼는 비율을 볼 수 있고, 큰 글씨도 잘리지 않아요.
+연결이 잠깐 끊겨도 밤 화면의 수면 오디오가 사라지지 않아요. 앱이 무언가를 숨기기 전에 목록을 한 번 더 확인해요.
 
 ## play-zh-CN
-“借着冥想与创造自己的现实”新增“我的心愿”（六种安静的方式陪你守住它）和照片只留在手机上的“我的画板”，还有只在你选择后才显示心愿的主屏幕小组件。“借着神的话语”里的“故事短片”（英语）现在画面完整显示，并可重播。聊天会针对生活里的难事给出切题的经文和下一步。订阅页面会显示按年订阅能省多少，大字号也能完整显示。
+网络不稳时，“夜晚”里的助眠音频不会再消失：应用在隐藏任何内容之前，会再读取一次列表。
 
 ## play-zh-TW
-「藉著冥想與創造自己的現實」新增「我的心願」（六種安靜的方式陪你守住它）和照片只留在手機上的「我的畫板」，還有只在你選擇後才顯示心願的主畫面小工具。「藉著神的話語」裡的「故事短片」（英語）現在畫面完整顯示，並可重播。聊天會針對生活裡的難事給出切題的經文和下一步。訂閱頁面會顯示按年訂閱能省多少，大字級也能完整顯示。
+網路不穩時，「夜晚」裡的助眠音訊不會再消失：應用程式在隱藏任何內容之前，會再讀取一次清單。

@@ -277,7 +277,7 @@ writeFileSync(join(pub, "es/index.html"), homeHtml("es"));
 const COUNTRY = countryPages();
 for (const [path, html] of COUNTRY) write(path, html);
 // Shared parts inside the hand-written pages, between markers.
-const STATIC = [["about.html", "en", "/about"], ["support.html", "en", "/support", "2026-12-24"], ["es/soporte.html", "es", "/es/soporte", "2026-12-24"], ["404.html", "en", "/404"]];
+const STATIC = [["about.html", "en", "/about"], ["support.html", "en", "/support", "2026-12-26"], ["es/soporte.html", "es", "/es/soporte", "2026-12-26"], ["404.html", "en", "/404"]];
 let filled = 0;
 for (const [f, lang, path, updated] of STATIC) {
   const file = join(pub, f);

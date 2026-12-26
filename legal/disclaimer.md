@@ -18,4 +18,4 @@ The sleep sessions and readings are for rest and reflection. They are not medica
 
 ## Voices
 
-The spoken voices in the app are made with AI voice engines. They are not recordings of real people reading.
+The spoken voices in the app are made with AI voice engines. They are not recordings of real people reading. The one exception is a recording you make yourself, which stays on your phone.

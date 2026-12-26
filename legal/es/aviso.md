@@ -20,4 +20,4 @@ Las sesiones y las lecturas para dormir son para descansar y reflexionar. No son
 
 ## Las voces
 
-Las voces habladas de la app se hacen con motores de voz de IA. No son grabaciones de personas reales leyendo.
+Las voces habladas de la app se hacen con motores de voz de IA. No son grabaciones de personas reales leyendo. La única excepción es una grabación que usted mismo haga, que se queda en su teléfono.
