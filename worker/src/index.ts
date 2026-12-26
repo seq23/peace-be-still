@@ -1042,10 +1042,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
         const scripture = withNamed(checked.scripture);
         found = repeats(shape, recent);
         // The same verse again gets one new try from a free model only (never a second paid draft, never on the crisis
-        // lane); this draft is kept for it.
+        // lane); this draft is kept for it. Its read starts now and the new try does not wait for it (26 Dec 2026).
         if (found.length) {
-          const read = left() > 0 && left() < READ_AT_ONCE_MS ? judge(checked.text, scripture) : undefined;
-          spares.push({ text: checked.text, scripture, shape, judged: false, sameVerse: attempt === 0 && lane === 'free' && found.includes('repeat_verse'), read });
+          const sameVerse = attempt === 0 && lane === 'free' && found.includes('repeat_verse');
+          const read = left() > 0 && (sameVerse || left() < READ_AT_ONCE_MS) ? judge(checked.text, scripture) : undefined;
+          spares.push({ text: checked.text, scripture, shape, judged: false, sameVerse, read });
         } else {
           // Every answer is read by the judge, Mindset ones too: the voice checks it carries (echo_opening,
           // night_opening, unasked_ai) were code on both doors until PBS_GATE_KEYWORD_LISTS, so the old
@@ -1071,13 +1072,14 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     for (const p of problems) tally(metrics, `gate:${p}`);
     logCode('CHAT_GATE', { attempt, problems: problems.join(',') });
     // A draft that only repeated a recent answer passed every code check, so the judge reads it now and she has it: no new
-    // try is written only for variety, except a free model's one try for the same verse. One the judge fails is dropped,
-    // and its reasons steer the next try instead.
-    for (const spare of spares.slice(before).filter(s => !s.judged)) {
+    // try is written only for variety, except a free model's one try for the same verse, which starts without waiting
+    // for this read (the end of this function takes its verdict). One the judge fails is dropped, and its reasons steer
+    // the next try instead.
+    for (const spare of spares.slice(before).filter(s => !s.judged && !s.sameVerse)) {
       const j = spare.read || left() > 0 ? await soon(spare.read ??= judge(spare.text, spare.scripture)) : 'late';
       if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
-      if (passes(j) && !spare.sameVerse) { tally(metrics, 'variety_waived'); tally(metrics, 'spare_early'); return show(spare.text, spare.scripture, spare.shape); }
-      if (j.verdict !== 'fail') continue; // the judge could not read, or the verse repeats: kept for the end
+      if (passes(j)) { tally(metrics, 'variety_waived'); tally(metrics, 'spare_early'); return show(spare.text, spare.scripture, spare.shape); }
+      if (j.verdict !== 'fail') continue; // the judge could not read: kept for the end
       // Failed on style alone: kept. A plain voice stands in if no later try does better; another style fault only when
       // the clock is out. Anything else is dropped and never shown.
       if (passes(j) || styleOnly(j)) { spare.judged = true; spare.lateOnly = !passes(j); }
@@ -1098,10 +1100,12 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (!spare.read && left() <= 0) { cut = true; continue; }
     const j = await soon(spare.read ?? judge(spare.text, spare.scripture));
     if (j === 'late') { cut = true; continue; }
-    if (passes(j) || j.verdict !== 'fail') { tally(metrics, 'variety_waived'); return show(spare.text, spare.scripture, spare.shape, j.verdict === 'down'); }
+    if (j.verdict === 'fail') {
+      for (const w of j.which) tally(metrics, `gate:judge:${w}`);
+      logCode('CHAT_GATE', { attempt: 'spare', problems: j.which.map(w => `judge:${w}`).join(',') });
+    }
+    if (passes(j) || j.verdict !== 'fail') { tally(metrics, j.verdict === 'fail' ? 'voice_waived' : 'variety_waived'); return show(spare.text, spare.scripture, spare.shape, j.verdict === 'down'); }
     if (styleOnly(j)) spare.lateOnly = true;
-    for (const w of j.which) tally(metrics, `gate:judge:${w}`);
-    logCode('CHAT_GATE', { attempt: 'spare', problems: j.which.map(w => `judge:${w}`).join(',') });
   }
   // The clock is out: the newest read draft whose only faults are style is her answer, charged like any answer.
   const styled = cut ? spares.find(s => s.lateOnly) : undefined;
