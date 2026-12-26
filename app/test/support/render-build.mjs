@@ -74,6 +74,7 @@ const MOCKS = {
     exports.useRouter = () => r();
     exports.useLocalSearchParams = () => globalThis.__pbsParams || {};
     exports.useIsFocused = () => globalThis.__pbsFocused ?? true;
+    exports.useFocusEffect = fn => React.useEffect(fn, [fn]);
     exports.usePathname = () => '/';
     exports.useGlobalSearchParams = () => globalThis.__pbsParams || {};
     exports.useSegments = () => globalThis.__pbsSegments || [];

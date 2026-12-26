@@ -159,6 +159,8 @@ const screens = {
   madeForYou: require('../app/made-for-you').default,
   ownNight: require('../app/own-night/index').default,
   ownNightPlay: require('../app/own-night/play').default,
+  ownVoice: require('../app/own-voice/index').default,
+  ownVoiceRecord: require('../app/own-voice/record').default,
   listen: require('../app/listen/[track]').default,
   more: require('../app/(tabs)/more').default,
   settings: require('../app/settings').default,
@@ -6860,4 +6862,93 @@ test('Android with its text turned up draws no line too short for its letters; n
   } finally {
     (globalThis as any).__pbsPlatform = undefined;
   }
+});
+
+// Record in your own voice (version 1.1.0): the way in, one take from Record to Delete, and a plan that ended.
+const voiceAt = (version: string, name: 'dailyPage' | 'nights' | 'ownVoice' | 'ownVoiceRecord' | 'paid', who: Settings) => () => {
+  (globalThis as any).__pbsExpoConfig = { ...(globalThis as any).__pbsExpoConfig, version };
+  return mount(name, who, name === 'dailyPage' ? { page: 'declaration' } : {});
+};
+const paidVoice = (name: Parameters<typeof voiceAt>[1], who: Settings = mindsetAdult, version = '1.1.0') => asPaid(voiceAt(version, name, who));
+const freeVoice = (name: Parameters<typeof voiceAt>[1], who: Settings = mindsetAdult) => {
+  (globalThis as any).__pbsPlatform = 'ios';
+  (globalThis as any).__pbsExpoConfig = {};
+  chatRecord = null;
+  storePaid = false;
+  return voiceAt('1.1.0', name, who)();
+};
+const declarationFiles = () => [...phoneFiles().keys()].filter(uri => /\/declarations\/[^/]+\.m4a$/.test(uri));
+const offered = [en['ownVoice.link'], en['ownVoice.offer'], en['ownVoice.title'], en['ownVoice.plan']];
+const none = async (tree: ReactTestRenderer) => {
+  for (const words of offered) assert.ok(!strings(tree).includes(words), `"${words}" is shown: ${strings(tree)}`);
+  await act(async () => tree.unmount());
+};
+
+test('own voice: a paying adult on 1.1.0 is offered it under Mark as said and on Nights; 1.0.4 and a teen see nothing of it', async () => {
+  clearNights();
+  calls = [];
+  const word = await paidVoice('dailyPage');
+  await press(word, en['ownVoice.link']);
+  assert.deepEqual(calls.filter(call => call[0] === 'push').pop(), ['push', '/own-voice/record']);
+  await act(async () => word.unmount());
+  const nights = await paidVoice('nights');
+  await tick();
+  assert.ok(strings(nights).includes(en['ownVoice.title']), strings(nights));
+  await act(async () => nights.unmount());
+  const teen: Settings = { ...mindsetAdult, age: 'teen' };
+  for (const name of ['dailyPage', 'nights'] as const) {
+    await none(await paidVoice(name, mindsetAdult, '1.0.4'));
+    await none(await paidVoice(name, teen));
+    await none(await freeVoice(name, teen));
+  }
+  for (const name of ['ownVoice', 'ownVoiceRecord'] as const) {
+    const route = await paidVoice(name, teen);
+    assert.equal(host(route, 'Redirect').length, 1, `a teen reaches ${name}`);
+    await act(async () => route.unmount());
+  }
+});
+
+test('own voice: a free adult sees the offer under Mark as said, and no card on Nights with nothing recorded', async () => {
+  clearNights();
+  calls = [];
+  const word = await freeVoice('dailyPage');
+  assert.ok(!strings(word).includes(en['ownVoice.link']), strings(word));
+  await press(word, en['ownVoice.offer']);
+  assert.deepEqual(calls.filter(call => call[0] === 'push').pop(), ['push', '/paid']);
+  await act(async () => word.unmount());
+  const nights = await freeVoice('nights');
+  await tick();
+  assert.ok(!strings(nights).includes(en['ownVoice.title']), strings(nights));
+  await act(async () => nights.unmount());
+});
+
+test('own voice: Record, Stop keeps one file; a lapsed plan can still hear and delete it, and Delete removes the audio', async () => {
+  ownPlayer();
+  clearNights();
+  const audio = fakeAudio();
+  const record = await paidVoice('ownVoiceRecord');
+  await tick();
+  await press(record, en['ownVoice.record']);
+  await tick();
+  assert.equal(audio.mic.on, true, 'Record starts the microphone');
+  await press(record, en['ownVoice.stop']);
+  await tick(5);
+  assert.ok(strings(record).includes(en['ownVoice.saved']), strings(record));
+  assert.equal(declarationFiles().length, 1, [...phoneFiles().keys()].join(', '));
+  await act(async () => record.unmount());
+  assert.equal(declarationFiles().length, 1, 'leaving the screen keeps a saved take');
+
+  const lapsed = await freeVoice('ownVoice');
+  await tick(5);
+  assert.ok(strings(lapsed).includes(en['ownVoice.locked']), strings(lapsed));
+  assert.ok(!strings(lapsed).includes(en['ownVoice.start']), 'a night needs a plan');
+  await press(lapsed, en['ownNight.playBack']);
+  await tick(5);
+  assert.deepEqual(audio.played.slice(-1), declarationFiles());
+  await press(lapsed, en['ownVoice.delete']);
+  await press(lapsed, en['ownVoice.deleteYes']);
+  await tick(5);
+  assert.deepEqual(declarationFiles(), []);
+  assert.ok(strings(lapsed).includes(en['ownVoice.empty']), strings(lapsed));
+  await finishUp(lapsed);
 });
