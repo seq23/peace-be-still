@@ -255,6 +255,8 @@ const offGoogle = (rungs: LadderRung[]) => rungs.filter(r => !r.google);
 const PAID_UNCAPPED = 1_000_000;
 /** A teen's model answers a day off the paid lane (her ruling 23 Nov 2026: "it should just be 1 free answer a day then for each"). */
 const TEEN_AI_ANSWERS_DAILY = 1;
+/** Safety reads one install gets a day on messages that meet a wall, where nothing else would cost a model call. */
+const WALL_READS_DAILY = 30;
 const SHORT_ANSWER = { en: 'Keep this answer brief: three or four short sentences.', es: 'Responde breve: tres o cuatro frases cortas.' } as const;
 const BIBLE_NAME: Partial<Record<Translation, string>> = { KRV: 'the Korean Revised Version (개역한글, 1961)', CUVS: 'the 1919 Chinese Union Version (和合本), in Simplified characters', CUVT: 'the 1919 Chinese Union Version (和合本), in Traditional characters' };
 /** A Korean or Chinese phone: the voice prompt stays, the answer is written in her language and her Bible is printed. */
@@ -623,14 +625,30 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
 
   // Every reply that stops her (paused, slow down, consent, resting, busy) carries her region's help lines.
   const stopped = (text: string) => ({ helpLines: true, text: `${text}\n\n${helpLinesText(v.lang, region, band)}` });
-  // No model reads her words on a limit or resting reply, so the word checks we already have do (code, no AI call): what
-  // the crisis read falls back to when no model can answer, and the check-in's "I'm not safe" matcher. A hit is her
-  // region's help lines with no offer. It is not the card, because the matcher also hits "I don't know how to pray".
+  // No answer model reads her words on a limit or resting reply, so the safety reader does (Workers AI, no paid
+  // call): a danger line after the free messages must get the card, never a price. High is the card; low is her
+  // region's help lines with no offer. With no reader, the word checks we already have still decide (no AI call): a
+  // hit is the help lines with no offer, not the card, because it also hits "I don't know how to pray".
   const soundsUnsafe = () => crisisLevel(turns, { verdict: 'down' }).level !== 'none' || saysNotSafe(checkInQuestion[v.lang], last);
+  // A message sent in a loop must not spend the safety budget teens share, so each install gets WALL_READS_DAILY reads
+  // here (day counter, "wall:" key); past that, the help lines with no offer. A counter that fails never stops a read.
+  const mayRead = async () => {
+    if (reading !== null) return true;
+    try {
+      return (await env.DB.prepare('INSERT INTO chat_short_day (day, device, n) VALUES (?, ?, 1) ON CONFLICT(day, device) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n')
+        .bind(day, `wall:${who.installId}`, WALL_READS_DAILY).first()) !== null;
+    } catch { return true; }
+  };
+  const withoutAnswer = async (send: (offer: boolean) => Promise<Response>): Promise<Response> => {
+    if (!(await mayRead())) return send(false);
+    const c = await confirm();
+    if (c.level === 'high') return crisisReply(c.kind, c.layer);
+    return send(c.level === 'none' && !soundsUnsafe());
+  };
   // Free chat resting on the free lane: the help lines, then the invite (never on a reply to danger; upgradeInvite).
-  const invited = (text: string) => soundsUnsafe() ? stopped(text) : { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text, band) };
+  const invited = (text: string, offer: boolean) => offer ? { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text, band) } : stopped(text);
   // A teen's daily wall keeps chat open ('busy'), so `upgrade` with none left is what draws her the price card.
-  const teenOffer = () => soundsUnsafe() ? { remaining: null } : { upgrade: true, remaining: 0 };
+  const teenOffer = (offer: boolean) => offer ? { upgrade: true, remaining: 0 } : { remaining: null };
   const fixedReply = (kind: ChatResponse['kind'], text: string) => reply({ kind, ai: false, ...stopped(text), scripture: [], remaining: null, limit: null, reminder: false });
   // Unread plan, and free chat cannot answer her: the plan could not be checked. 'busy' keeps chat open for another try.
   const planUnread = () => reply({ kind: 'busy', ai: false, fixed: true, ...stopped(planUnreadText[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
@@ -702,27 +720,26 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (!code) throw error;
     tally(metrics, code.toLowerCase());
     if (code === 'CHAT_GLOBAL_LIMIT') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL', { reason: 'global_ceiling' }); }
-    if (unread) return planUnread();
+    if (unread) return withoutAnswer(async () => planUnread());
     if (code === 'CHAT_GLOBAL_LIMIT') {
       // A teen keeps chat open (a closed chat could not take a crisis message) and gets the same invite.
-      if (teenOnly) return reply({ kind: 'busy', ai: false, fixed: true, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
+      if (teenOnly) return withoutAnswer(offer => reply({ kind: 'busy', ai: false, fixed: true, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang], offer), scripture: [], remaining: null, limit: null, reminder: false }));
       // Resting, the help lines, then the invite (her rulings 23 and 30 Nov 2026).
-      return reply({ kind: 'no_free_model', ai: false, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang]), scripture: [], remaining: null, limit: null, reminder: false });
+      return withoutAnswer(offer => reply({ kind: 'no_free_model', ai: false, ...invited((mind ? noFreeModelMindsetText : noFreeModelText)[v.lang], offer), scripture: [], remaining: null, limit: null, reminder: false }));
     }
     // The free day's wall (her messages, a second conversation the same day, or the network's share): the
     // count stays enforced here at the server, whatever the request claims; only the words differ. Every wall
-    // reply names her region's crisis lines (no model reads her words here, so nothing depends on what she
-    // wrote). A teen (no paid teen is walled) keeps chat open, sees no counter and gets the offer: her daily-limit reply once her
+    // reply names her region's crisis lines. A teen (no paid teen is walled) keeps chat open, sees no counter and gets the offer: her daily-limit reply once her
     // one answer came today; before it (Workers AI was out or busy when she asked) the limit words, which claim no answer.
     const door = mind ? 'mindset' : 'faith';
     if (teenOnly) {
       let answered = false; // unread: the limit words, which make no claim either way (both carry the lines)
       try { answered = ((await env.DB.prepare('SELECT n FROM chat_short_day WHERE day = ? AND device = ?').bind(day, teenKey).first<{ n: number }>())?.n ?? 0) > 0; } catch { logCode('TEEN_ANSWER_CAP_UNREAD'); }
-      return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, ...teenOffer(), text: answered ? teenDailyText(v.lang, region, door) : limitText(v.lang, region, door, band), scripture: [], limit: null, reminder: false });
+      return withoutAnswer(offer => reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, ...teenOffer(offer), text: answered ? teenDailyText(v.lang, region, door) : limitText(v.lang, region, door, band), scripture: [], limit: null, reminder: false }));
     }
     // An adult's offer stays under the lines (her ruling 23 Nov 2026): the app draws its price card there on `upgrade`,
     // which is left off when her words sound unsafe.
-    return reply({ kind: 'limit', ai: false, helpLines: true, ...(soundsUnsafe() ? { text: limitText(v.lang, region, door, band) } : { upgrade: true, text: `${limitText(v.lang, region, door, band)}\n\n${upgradeInviteAdult[v.lang]}` }), scripture: [], remaining: 0, limit: deviceLimit, reminder: false });
+    return withoutAnswer(offer => reply({ kind: 'limit', ai: false, helpLines: true, ...(offer ? { upgrade: true, text: `${limitText(v.lang, region, door, band)}\n\n${upgradeInviteAdult[v.lang]}` } : { text: limitText(v.lang, region, door, band) }), scripture: [], remaining: 0, limit: deviceLimit, reminder: false }));
   }
   // Her message is counted: if her phone gives up before the reply leaves, it comes back and the same
   // words sent again are no repeat (giveUp.ts). Nothing below stops for it: the answer and the safety read
@@ -990,20 +1007,22 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           return reply({ kind: 'busy', ai: false, ...stopped(paidDownText[v.lang]), scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
         }
         // A teen past her one answer today: fixed words, and chat stays open (a closed chat could not take a crisis message).
-        if (teenSlot === 'used' && unread) return planUnread();
-        if (teenSlot === 'used') return reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, ...teenOffer(), text: teenDailyText(v.lang, region, mind ? 'mindset' : 'faith'), scripture: [], limit: null, reminder });
+        if (teenSlot === 'used' && unread) return withoutAnswer(async () => planUnread());
+        if (teenSlot === 'used') return withoutAnswer(offer => reply({ kind: 'busy', ai: false, fixed: true, helpLines: true, ...teenOffer(offer), text: teenDailyText(v.lang, region, mind ? 'mindset' : 'faith'), scripture: [], limit: null, reminder }));
         // Free chat has nothing and her plan is unread: she may have one, so chat is never closed on her here.
-        if (unread) { tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: teenOnly }); return planUnread(); }
+        if (unread) { tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: teenOnly }); return withoutAnswer(async () => planUnread()); }
         // A teen (Workers AI out or busy) gets the same resting invite as an adult, and chat stays open.
         if (teenOnly) {
           tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: true });
-          return reply({ kind: 'busy', ai: false, fixed: true, ...invited((out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang]), scripture: [], remaining: null, limit: null, reminder });
+          return withoutAnswer(offer => reply({ kind: 'busy', ai: false, fixed: true, ...invited((out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang], offer), scripture: [], remaining: null, limit: null, reminder }));
         }
         // On free chat: resting, the help lines, then the invite (her ruling 30 Nov 2026, "invite to upgrade always upsell").
-        const resting = paid.paid ? stopped(freeRestingText[v.lang]) : invited(freeRestingText[v.lang]);
-        if (out.empty === 'out') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL'); return reply({ kind: 'no_free_model', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit }); }
-        tally(metrics, 'busy'); logCode('CHAT_BUSY');
-        return reply({ kind: 'busy', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
+        return withoutAnswer(offer => {
+          const resting = paid.paid ? stopped(freeRestingText[v.lang]) : invited(freeRestingText[v.lang], offer);
+          if (out.empty === 'out') { tally(metrics, 'no_free_model'); logCode('CHAT_NO_FREE_MODEL'); return reply({ kind: 'no_free_model', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit }); }
+          tally(metrics, 'busy'); logCode('CHAT_BUSY');
+          return reply({ kind: 'busy', ai: false, ...resting, scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
+        });
       }
       noModel = true;
       break;

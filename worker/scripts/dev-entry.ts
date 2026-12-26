@@ -2,8 +2,9 @@
 // reached over its REST API on the free second account only (DEV_AI_TOKEN / DEV_AI_ACCOUNT, written by
 // worker-dev.sh from the CF2 pair after worker/scripts/free-ai.mjs refused the main account).
 import { createApp, realDeps } from '../src/index';
+import { capPaidFetch } from './paid-cap';
 
-type DevEnv = Env & { DEV_AI_TOKEN: string; DEV_AI_ACCOUNT: string; DEV_LANE?: string };
+type DevEnv = Env & { DEV_AI_TOKEN: string; DEV_AI_ACCOUNT: string; DEV_LANE?: string; DEV_PAID_CAP_USD?: string };
 function restAi(token: string, account: string): Ai {
   return {
     async run(model: string, input: unknown) {
@@ -27,6 +28,15 @@ const app = { fetch: async (request: Request, env: DevEnv, ctx: ExecutionContext
   out.headers.set('x-dev-crisis-layer', layer);
   return out;
 } };
+// With DEV_PAID_CAP_USD set, every billed request this run makes stops at that many dollars (scripts/paid-cap.ts).
+let capped = false;
 export default {
-  fetch: (request, env, ctx) => app.fetch(request, { ...env, AI: restAi(env.DEV_AI_TOKEN, env.DEV_AI_ACCOUNT) }, ctx),
+  fetch: (request, env, ctx) => {
+    if (env.DEV_PAID_CAP_USD !== undefined && !capped) {
+      capped = true;
+      globalThis.fetch = capPaidFetch(globalThis.fetch.bind(globalThis), { db: env.DB, capUsd: Number(env.DEV_PAID_CAP_USD), freeGeminiKey: env.PBS_FREE_GEMINI_API_KEY });
+      console.log(`PAIDCAP on: $${env.DEV_PAID_CAP_USD}`);
+    }
+    return app.fetch(request, { ...env, AI: restAi(env.DEV_AI_TOKEN, env.DEV_AI_ACCOUNT) }, ctx);
+  },
 } satisfies ExportedHandler<DevEnv>;
