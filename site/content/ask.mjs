@@ -96,11 +96,12 @@ export const LINES = {
   },
 };
 
-/** The ask's line for a page, or null on a home or hub page. A language with no line for the topic stops the build. */
+/** The ask's line for a page, or null on a home or hub page. Use the localized reading line when the topic has no translation. */
 export function askLine(lang, page, door = "neutral") {
   const topic = topicOf(page, door);
   if (!topic) return null;
-  const line = (LINES[lang] || LINES.en)[topic];
+  const lines = LINES[lang] || LINES.en;
+  const line = lines[topic] ?? lines.reading;
   if (!line) throw new Error(`NAMED STOP [NO_ASK_LINE] ${page}: no ${lang} line for topic "${topic}"`);
   return line.replace("{n}", facts().free);
 }

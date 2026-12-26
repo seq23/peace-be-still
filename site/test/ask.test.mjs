@@ -104,3 +104,11 @@ test("every top campaign name fits Apple's 40 bytes and no two pages share one",
   assert.equal(topSource("a".repeat(36)).length, 40);
   assert.notEqual(topSource(`${"a".repeat(50)}-one`), topSource(`${"a".repeat(50)}-two`));
 });
+
+test("localized questions with an untranslated topic use the local reading ask", () => {
+  for (const lang of ["ko", "zh-Hans", "zh-Hant"]) {
+    for (const slug of ["bible-app-for-teens", "black-bible-app", "was-samson-black"]) {
+      assert.equal(askLine(lang, `questions/${slug}`), LINES[lang].reading);
+    }
+  }
+});
