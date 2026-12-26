@@ -1,4 +1,5 @@
 // The few building blocks every screen uses, so type, colour and spacing are decided once.
+import { widestWordEm, type ReadingFont } from './wordFit';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
 import { Text } from './Text';
@@ -99,24 +100,20 @@ export function Title({ children, maxScale = TITLE_SCALE }: { children: React.Re
  * `capped`: the words name a card or a row, so they stop growing with the other names (NAME_SCALE).
  * `maxScale`: a screen's own limit, past which its longest word would be split on the narrowest phone.
  */
-export function Body({ children, muted = true, size = 16, style, capped = false, maxScale }: { children: React.ReactNode; muted?: boolean; size?: number; style?: StyleProp<TextStyle>; capped?: boolean; maxScale?: number }) {
+export function Body({ children, muted = true, size = 16, style, capped = false, maxScale, readAs }: { children: React.ReactNode; muted?: boolean; size?: number; style?: StyleProp<TextStyle>; capped?: boolean; maxScale?: number; readAs?: string }) {
   const c = usePalette();
-  const words = hangulWords(children);
+  const words = hangulWords(readAs ?? children);
   return <Text maxFontSizeMultiplier={maxScale ?? (capped ? NAME_SCALE : undefined)} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.body, fontSize: size, lineHeight: Math.round(size * 1.45), color: muted ? c.muted : c.ink }, words.style, style]}>{children}</Text>;
 }
 
-// The widest a character of the serif font runs, in ems, over a long word; and the widest single word the app can
-// show (Spanish "preocupaciones,"). test/screens.render.tsx holds both over every line with the real font.
-const SERIF_EM = 0.66;
-const LONGEST_WORD_EM = 7.8;
-/** How far spoken words of `size` may grow on a phone `width` wide before their longest word would break in two. */
-export function spokenScale(text: string, size: number, width: number): number {
-  // Chinese breaks between any two characters, so each Han character counts alone; Korean keeps a word whole.
-  const longest = Math.max(...text.split(/\s+|(?=\p{Script=Han})/u)
-    .map(unit => /\p{Script=Hangul}|\p{Script=Han}/u.test(unit) ? unit.length : Math.min(unit.length * SERIF_EM, LONGEST_WORD_EM)));
-  const room = Math.min(width, styles.wrap.maxWidth) - 2 * (styles.wrap.paddingHorizontal + styles.card.padding + 1);
-  // Rounded down, so the word is never a fraction of a point wider than the card.
-  return Math.max(1, Math.floor(100 * room / (longest * size)) / 100);
+/**
+ * How far words of `size` may grow on a phone `width` wide before the longest of them would break in two. `inset`:
+ * the points their container takes beyond the screen's own padding; a card's, unless the words sit elsewhere.
+ */
+export function spokenScale(words: string, size: number, width: number, font: ReadingFont = 'serif', inset = CARD_INSET): number {
+  const room = Math.min(width, styles.wrap.maxWidth) - 2 * styles.wrap.paddingHorizontal - inset;
+  // Rounded down, so the word is never a fraction of a point wider than its place.
+  return Math.max(1, Math.floor(100 * room / (widestWordEm(words, font) * size)) / 100);
 }
 
 /**
@@ -261,3 +258,6 @@ export const styles = StyleSheet.create({
   t2: { fontFamily: fonts.serif, fontSize: 21, lineHeight: 27 },
   t3: { fontFamily: fonts.serif, fontSize: 17, lineHeight: 23 },
 });
+
+/** What a card takes from the words inside it, both sides: its padding and its border. */
+export const CARD_INSET = 2 * (styles.card.padding + 1);
