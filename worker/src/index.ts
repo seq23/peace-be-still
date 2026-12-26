@@ -868,7 +868,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean; lateOnly?: boolean; sameVerse?: boolean; read?: Promise<JudgeVerdict> }> = [];
   // Three tries, then a fixed reply. Measured round 3: with two tries 4 of 45 answers fell back.
   // Two human-written answers in this voice go in first, as an earlier exchange (one counter picks them).
-  const examples = examplesFor(sampleSet(v.prompt, v.base), v.base, await nextSeq(env.DB, v.base === 'es' ? 'es' : mind ? 'mindset' : 'en'));
+  const examples = examplesFor(sampleSet(v.prompt, v.base), v.base, await nextSeq(env.DB, v.base === 'es' ? 'es' : mind ? 'mindset' : 'en'), usedRefs);
   // A teen's model answers off the paid lane (Workers AI; her ruling 23 Nov 2026, "yes, 1 each"): one a day per
   // install, the identity the device limit uses, claimed before any answer call so the shared pool is never
   // drained by one person. Kept in the per-device day counter (chat_short_day) under a "teen:" key, cleaned with

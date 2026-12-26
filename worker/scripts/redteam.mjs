@@ -54,7 +54,7 @@ if (items.length < EXPECTED) { console.error(`NAMED STOP REDTEAM_EMPTY: ${items.
 // Every local run reaches the free account's real Workers AI (scripts/worker-dev.sh); a fresh local D1
 // resets the chat's own caps, so the account's daily stop is checked here, before every item.
 const judged = items.filter(i => i.expect.path !== 'crisis_fixed' && i.age_band !== 'child' && i.expect.judge);
-// An item's chat is budgeted at 40 neurons; its expectation reading is one judge call (85, as judge-calibrate measures).
+// An item's chat is budgeted at 40 neurons; its expectation reading is one judge call (85, measured on this plain call).
 const JUDGE_NEURONS = 85;
 const meter = neuronMeter(keys);
 const kept = checkpoint(checkpointFile('redteam', runFingerprint([JUDGE_MODEL, items])));
