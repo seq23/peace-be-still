@@ -1,28 +1,35 @@
-# What's new in 1.0.3
+# What's new in 1.0.4
 
-App Store "What's New in This Version" per locale (## en-US … ## zh-Hant), and Google Play release notes (## play-en-US,
-## play-es-MX; Play's ko, zh-CN and zh-TW notes are the ko, zh-Hans and zh-Hant words). Play allows 500 characters each.
-app/test/releaseGate.unit.ts checks each one with the listing rules and that each names the app's own "With God's Word"
-and "Story Shorts" words in its language. Write your own night is never named on Korean or Chinese pages: those phones
-do not show it. Each phone sees shorts in its own language; Korean and Chinese phones get the English ones for now, and their notes say so.
+App Store "What's New in This Version" per locale (## en-US … ## zh-Hant), and Google Play release notes (## play-…).
+Play allows 500 characters each. These are the words loaded into both stores for 1.0.4. The App Store words leave the
+iPhone home screen widget out until a build that carries it is attached; app/test/releaseGate.unit.ts checks each one.
 
 ## en-US
-New on Today in "With God's Word": Story Shorts. Each one tells a Bible story in about a minute, with pictures and a quiet voice, and "Read full story" opens the whole story. The first three are free, and so is today's story when it has a short. Members can watch them all.
+New in meditation & creating your reality: My wish, with six quiet ways to keep it, and My board for pictures, kept on your phone. In "With God's Word", Story Shorts now show the whole picture and can be replayed. The chat meets real-life messes with a verse about that very thing and one next step. The plan screen shows what yearly saves you, and large text reads whole.
 
 ## es-MX
-Nuevo en Hoy, en «Con la Palabra de Dios»: Historias breves. Cada una cuenta una historia de la Biblia en más o menos un minuto, con imágenes y una voz serena, y «Leer historia completa» abre la historia entera. Las primeras tres son gratis, igual que la historia de hoy cuando tiene una. Los miembros pueden verlas todas.
+Nuevo en meditación y creando tu realidad: Mi deseo, con seis maneras de guardarlo, y Mi tablero para tus fotos, que se quedan en tu teléfono. En «Con la Palabra de Dios», las Historias breves ya se ven completas y se repiten. El chat responde a los líos de la vida real con un versículo sobre eso mismo y un siguiente paso. La pantalla de planes muestra lo que ahorras al año, y la letra grande se lee completa.
 
 ## ko
-하나님의 말씀과 함께: 오늘 화면에 "짧은 이야기"가 생겼어요. 성경 이야기 하나를 1분 남짓한 영상으로, 그림과 차분한 목소리로 들려줘요. 지금은 영어 영상이에요. 처음 세 편과 오늘의 이야기는 무료이고, 구독하면 모두 볼 수 있어요.
+"명상과 나의 현실 창조와 함께"에 "내 소원"(간직하는 방법 여섯 가지)과 사진을 휴대폰에만 두는 "나의 보드"가 생겼어요. "하나님의 말씀과 함께"의 "짧은 이야기"(영어)는 이제 화면 전체가 보이고 다시 볼 수 있어요. 채팅은 현실의 힘든 일에 그 상황에 맞는 말씀과 다음 한 걸음을 건네요. 요금 화면에서 연간 구독으로 아끼는 비율을 볼 수 있고, 큰 글씨도 잘리지 않아요.
 
 ## zh-Hans
-借着神的话语：“今天”页面新增“故事短片”。每一集用大约一分钟，配着图画和安静的声音讲一个圣经故事，目前是英语。前三集免费，今天的故事有短片时也免费；会员可以观看全部。
+“借着冥想与创造自己的现实”新增“我的心愿”（六种安静的方式陪你守住它）和照片只留在手机上的“我的画板”。“借着神的话语”里的“故事短片”（英语）现在画面完整显示，并可重播。聊天会针对生活里的难事给出切题的经文和下一步。订阅页面会显示按年订阅能省多少，大字号也能完整显示。
 
 ## zh-Hant
-藉著神的話語：「今天」頁面新增「故事短片」。每一集用大約一分鐘，配著圖畫和安靜的聲音講一個聖經故事，目前是英語。前三集免費，今天的故事有短片時也免費；會員可以觀看全部。
+「藉著冥想與創造自己的現實」新增「我的心願」（六種安靜的方式陪你守住它）和照片只留在手機上的「我的畫板」。「藉著神的話語」裡的「故事短片」（英語）現在畫面完整顯示，並可重播。聊天會針對生活裡的難事給出切題的經文和下一步。訂閱頁面會顯示按年訂閱能省多少，大字級也能完整顯示。
 
 ## play-en-US
-New on Today in "With God's Word": Story Shorts. Each one tells a Bible story in about a minute, with pictures and a quiet voice, and "Read full story" opens the whole story. The first three are free, and so is today's story when it has a short. Members can watch them all.
+New in meditation & creating your reality: My wish, with six quiet ways to keep it, and My board for pictures, kept on your phone; a home screen widget shows your wish only if you choose. In "With God's Word", Story Shorts now show the whole picture and can be replayed. The chat meets real-life messes with a verse about that very thing and one next step. The plan screen shows what yearly saves you, and large text reads whole.
 
 ## play-es-MX
-Nuevo en Hoy, en «Con la Palabra de Dios»: Historias breves. Cada una cuenta una historia de la Biblia en más o menos un minuto, con imágenes y una voz serena, y «Leer historia completa» abre la historia entera. Las primeras tres son gratis, igual que la historia de hoy cuando tiene una. Los miembros pueden verlas todas.
+Nuevo en meditación y creando tu realidad: Mi deseo, con seis maneras de guardarlo, y Mi tablero para tus fotos, que se quedan en tu teléfono; un widget muestra tu deseo solo si quieres. En «Con la Palabra de Dios», las Historias breves ya se ven completas y se repiten. El chat responde a los líos de la vida real con un versículo sobre eso mismo y un siguiente paso. La pantalla de planes muestra lo que ahorras al año, y la letra grande se lee completa.
+
+## play-ko-KR
+"명상과 나의 현실 창조와 함께"에 "내 소원"(간직하는 방법 여섯 가지)과 사진을 휴대폰에만 두는 "나의 보드"가 생겼어요. 홈 화면 위젯은 직접 선택해야만 소원을 보여 줘요. "하나님의 말씀과 함께"의 "짧은 이야기"(영어)는 이제 화면 전체가 보이고 다시 볼 수 있어요. 채팅은 현실의 힘든 일에 그 상황에 맞는 말씀과 다음 한 걸음을 건네요. 요금 화면에서 연간 구독으로 아끼는 비율을 볼 수 있고, 큰 글씨도 잘리지 않아요.
+
+## play-zh-CN
+“借着冥想与创造自己的现实”新增“我的心愿”（六种安静的方式陪你守住它）和照片只留在手机上的“我的画板”，还有只在你选择后才显示心愿的主屏幕小组件。“借着神的话语”里的“故事短片”（英语）现在画面完整显示，并可重播。聊天会针对生活里的难事给出切题的经文和下一步。订阅页面会显示按年订阅能省多少，大字号也能完整显示。
+
+## play-zh-TW
+「藉著冥想與創造自己的現實」新增「我的心願」（六種安靜的方式陪你守住它）和照片只留在手機上的「我的畫板」，還有只在你選擇後才顯示心願的主畫面小工具。「藉著神的話語」裡的「故事短片」（英語）現在畫面完整顯示，並可重播。聊天會針對生活裡的難事給出切題的經文和下一步。訂閱頁面會顯示按年訂閱能省多少，大字級也能完整顯示。

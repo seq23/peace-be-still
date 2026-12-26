@@ -2,8 +2,8 @@
 
 Name: Peace Be Still
 Subtitle: Dormir en paz y palabra diaria
-Keywords: biblia,español,salmos,gratis,reina,valera,oración,devocional,cristiana,chat,versículos,jesús
-Unassigned keywords:
+Keywords: biblia,español,salmos,videos,reina,valera,oración,devocional,cristiana,chat,versículos,jesús
+Unassigned keywords: videos
 Promotional text: Una gran calma, cada noche. Sesiones susurradas para dormir, una palabra para la mañana y una versión gratis que sigue gratis. Sin prueba. Sin anuncios.
 Category: Reference (primary), Health & Fitness (secondary)
 Age rating: 13+ (questionnaire answers in store/privacy-label.md)
@@ -16,13 +16,18 @@ Peace Be Still es un lugar tranquilo para cerrar el día y empezar el siguiente:
 Elige tu camino: la Palabra de Dios, o meditación y creando tu realidad. Cada uno es su propio espacio, y puedes cambiar cuando quieras en Ajustes.
 
 Description body:
-Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Story Shorts: historias de la Biblia en videos de un minuto, en inglés y en español; el de hoy y los primeros 3 son gratis. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana. Planes básicos de 7 días, versículos guardados, un diario, una racha que nunca regaña y tarjetas para compartir.
+En meditación y creando tu realidad: Mi deseo, con seis maneras tranquilas de guardarlo, y Mi tablero para las fotos de lo que deseas (6 fotos gratis; un plan suma más). Tus fotos se quedan en tu teléfono y nunca se suben.
 
-Un plan de pago suma una sesión cada noche, todos los Story Shorts, una noche que escribes tú para dormirte escuchándola y que puedes grabar con tu propia voz (mayores de 18), todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Chat bíblico ilimitado que recuerda lo que cargas. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
+Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Historias breves, en «Con la Palabra de Dios»: historias de la Biblia en videos de un minuto, en inglés y en español; las primeras 3 son gratis, igual que la de hoy cuando hay una. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana. Planes básicos de 7 días, versículos guardados, un diario, una racha que nunca regaña y tarjetas para compartir.
+
+Un plan de pago suma una sesión cada noche, todas las historias breves, una noche que escribes tú para dormirte escuchándola y que puedes grabar con tu propia voz (mayores de 18), todas las historias anteriores, planes más largos, temas para las declaraciones y escuchar sin conexión. Chat bíblico ilimitado que recuerda lo que cargas. Hasta 50 mensajes al día que el servicio de IA no usa para mejorar su IA. Después, si dices que sí, el chat sigue en servicios de IA gratuitos que pueden usar lo que escribes, cuando estén disponibles. Lo que escribes en los mensajes que responde el servicio de IA de pago no se usa para mejorar su IA.
 
 HISTORIAS CONTADAS A TU MANERA
 • Historias de la Biblia para adultos y adolescentes, cada una con su pasaje, en palabras sencillas
 • Para adolescentes de 13 a 17: una historia corta y una declaración cada día
+• Mi Refugio: historias, noches y chat en español
+
+PARA CERRAR EL DÍA
 • Salmos susurrados de la Reina-Valera 1909, con un temporizador que baja la voz poco a poco
 • Una palabra para la mañana, un diario que se queda en tu teléfono y versículos que puedes guardar y compartir
 
