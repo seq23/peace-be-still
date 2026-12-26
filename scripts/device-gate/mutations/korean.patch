@@ -5,7 +5,7 @@ diff --git a/app/app/(tabs)/nights.tsx b/app/app/(tabs)/nights.tsx
 index e0796949..9847a890 100644
 --- a/app/app/(tabs)/nights.tsx
 +++ b/app/app/(tabs)/nights.tsx
-@@ -63,8 +63,8 @@ export default function Nights() {
+@@ -63,7 +63,7 @@ export default function Nights() {
      <Screen edges={['top']} onTouch={hold}>
        <HomeLink />
        <Title>{t('tabs.nights')}</Title>
@@ -14,4 +14,3 @@ index e0796949..9847a890 100644
        {failed && <View style={{ marginTop: 8 }}><Body>{t('listen.listFailed')}</Body><TextLink onPress={retry}>{t('listen.retry')}</TextLink></View>}
        <MadeForYouEntry />
        <OwnNightEntry />
-       {settings.door === 'mindset' ?
