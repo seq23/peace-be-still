@@ -435,6 +435,29 @@ export function largestTextPictures(c: Ctx): void {
     }
   } finally { size('large', false); }
 }
+/** Temp pictures for a person to look at: the screen on show, and after each of `n` scrolls. */
+function scrollPictures(c: Ctx, name: string, n: number): void {
+  for (let i = 0; i <= n; i++) {
+    pause(1500);
+    const file = join(c.work, `largest-text-${name}-${i}.png`);
+    c.sim.screenshot(file);
+    if (!existsSync(file) || !statSync(file).size) throw new TestError(`no picture of ${name}`);
+    step(c, `pictured ${name} ${i} at the largest text size`);
+    const view = c.ui.mainView(c.ui.tree());
+    if (view && i < n) c.ui.swipe(view, (view.y2 - view.y1) * 0.7);
+  }
+}
+/** Temp: verse card, declaration page and reader at the largest text size. */
+function versePictures(c: Ctx, lang: Lang): void {
+  const size = (v: string, ok: boolean) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v], ok);
+  size(LARGEST_TEXT, true);
+  try {
+    goTab(c, lang, 'today'); past3amIn(c, lang);
+    scrollPictures(c, `${lang}-today`, 4);
+    goTab(c, lang, 'bible');
+    scrollPictures(c, `${lang}-reader`, 3);
+  } finally { size('large', false); }
+}
 /** The own-voice screen on show, light and dark at the normal and the largest text size, for a person to look at. The
  *  phone redraws a changed size in place, so no taps happen at the large one; both settings are put back. */
 function ownVoicePictures(c: Ctx, screen: string): void {
@@ -470,6 +493,7 @@ const RAW_CHECKS: Record<string, Check> = {
     if (!page) miss(c, 'the declaration page has no line of 40+ characters (30 s)');
     else step(c, 'the declaration page has its words');
     largestTextPictures(c);
+    versePictures(c, 'en');
     return `Morning Word: Today shows "${ref?.text}"; the declaration page has ${page ? page.filter(e => e.text.length > 40).length : 0} lines of 40+ characters; Today and Chat pictured at the largest text size`;
   } },
   // tap-through.json settings: every row a person uses is there, and a language change sticks across a relaunch.
@@ -501,6 +525,7 @@ const RAW_CHECKS: Record<string, Check> = {
     onboard(c, { lang: 'ko', door: 'faith', band: 'adult', journey: tr('ko', 'journey.saebyeok.name') });
     goTab(c, 'ko', 'nights'); past3amIn(c, 'ko');
     expect(c, { text: tr('ko', 'content.audioInEnglish') }, 30_000, 'the Korean note that the audio is English');
+    versePictures(c, 'ko');
     return `Korean door, ${tr('ko', 'journey.saebyeok.name')}, Korean tabs, "${tr('ko', 'content.audioInEnglish')}"`;
   } },
   // tap-through-zh.json: a Chinese (Simplified) phone gets the Chinese door and tabs and the English-audio note.
@@ -508,6 +533,7 @@ const RAW_CHECKS: Record<string, Check> = {
     onboard(c, { lang: 'zh-Hans', door: 'faith', band: 'adult', journey: tr('zh-Hans', 'journey.psalmNights.name') });
     goTab(c, 'zh-Hans', 'nights'); past3amIn(c, 'zh-Hans');
     expect(c, { text: tr('zh-Hans', 'content.audioInEnglish') }, 30_000, 'the Chinese note that the audio is English');
+    versePictures(c, 'zh-Hans');
     return `Chinese door, ${tr('zh-Hans', 'journey.psalmNights.name')}, Chinese tabs, "${tr('zh-Hans', 'content.audioInEnglish')}"`;
   } },
   // Her ruling 21 Nov 2026: 5 free messages a day; message 5 always gets a full answer, then the upgrade offer.
