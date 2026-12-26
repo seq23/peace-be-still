@@ -3,6 +3,7 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { asManifestRows, audioBaseUrl, liveLibrary } from '../../player/library';
+import { readTwice } from '../../player/readTwice';
 import { setLiveTracks } from './preview';
 
 const base = audioBaseUrl(Constants.expoConfig?.extra?.audioBaseUrl);
@@ -28,15 +29,17 @@ export function useAudioList(enabled = true) {
   useEffect(() => {
     if (!focused || !base || !enabled) return;
     let active = true;
-    const request = new AbortController();
-    const timeout = setTimeout(() => request.abort(), 8000);
+    const left = new AbortController();
 
     async function refresh(url: string) {
       try {
-        const response = await fetch(new URL('manifest.jsonl', url).href, { signal: request.signal });
-        if (!response.ok) throw new Error('Audio catalog unavailable');
+        // One dropped or slow read would hide every night on a moment's page until she came back to it: read twice.
+        const text = await readTwice(async signal => {
+          const response = await fetch(new URL('manifest.jsonl', url).href, { signal });
+          if (!response.ok) throw new Error('Audio catalog unavailable');
+          return response.text();
+        }, left.signal);
         const rows = new Map<string, string>();
-        const text = await response.text();
         for (const line of text.split('\n')) {
           if (!line.trim()) continue;
           const row = JSON.parse(line);
@@ -44,7 +47,7 @@ export function useAudioList(enabled = true) {
             rows.set(row.file, row.sha256);
           }
         }
-        if (!request.signal.aborted) {
+        if (!left.signal.aborted) {
           const live = liveLibrary(text);   // before setPublished: its re-render lists the new tracks
           if (live.length) {
             readLive = true;
@@ -55,16 +58,13 @@ export function useAudioList(enabled = true) {
         }
       } catch {
         if (active) { setPublished(null); setFailed(true); }
-      } finally {
-        clearTimeout(timeout);
       }
     }
 
     void refresh(base);
     return () => {
       active = false;
-      clearTimeout(timeout);
-      request.abort();
+      left.abort();
     };
   }, [focused, enabled, attempt]);
 
