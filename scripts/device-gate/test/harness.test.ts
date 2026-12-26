@@ -221,6 +221,14 @@ test('the device gate runs on app changes and by hand, never on a timer', () => 
   assert.match(pathsOf('push').block, /branches: \[main, 'device-gate\/mutate\*\*'\]/);
 });
 
+// Her yes 22 Dec 2026: the full test runs once, on the finished change. `land` starts it on the PR's last commit and
+// will not merge without it, so a push to a pull request only cancels the older test (search readiness h5).
+test('a push to a pull request starts no Simulator run; land and main still do', () => {
+  const wf = readFileSync(pathJoin(root, '.github/workflows/device-gate.yml'), 'utf8');
+  assert.match(wf, /^  pull_request:\n    types: \[synchronize\]$/m);
+  assert.match(wf, /^  gate:\n    if: github\.event_name != 'pull_request' [^\n]*\n    uses: /m);
+});
+
 test('every mutation names a real check and a build, and every check has a mutation', () => {
   const dir = pathJoin(root, 'scripts/device-gate/mutations');
   const names = readdirSync(dir).filter(n => n.endsWith('.patch'));

@@ -496,7 +496,12 @@ export const pages = {
     bestFor: "adultos que oyeron hablar del método O y quieren entenderlo, o buscan una alternativa más tranquila.",
     sections: [
       ["Qué es el método O", `<p>Esta página es para adultos. La idea es sostener un deseo claro, como ya hecho, en un momento de liberación y relajación profunda, y luego soltarlo. Quienes lo enseñan dicen que lo importante es el estado abierto y relajado, no el acto en sí.</p>`],
-      ["El camino más tranquilo al mismo estado", `<p>El estado parecido al sueño (SATS) te da la misma relajación profunda cada noche: acuéstate, deja que el cuerpo se ponga pesado y repite una escena corta de tu deseo cumplido mientras te vas quedando dormido.</p>
+      ["El camino más tranquilo al mismo estado", `<p>El estado parecido al sueño (SATS) te da la misma relajación profunda cada noche:</p>
+<ol>
+<li>Acuéstate.</li>
+<li>Deja que el cuerpo se ponga pesado.</li>
+<li>Repite una escena corta de tu deseo cumplido mientras te vas quedando dormido.</li>
+</ol>
 {{HONEST}}`],
     ],
     app: ["Llega a ese estado abierto con Peace Be Still", "Las Imagination Nights de Peace Be Still te llevan a una relajación profunda y leen en voz baja una escena de tu deseo cumplido, para que escuches y la dejes entrar, con la pantalla oscura y un temporizador."],

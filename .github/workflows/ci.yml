@@ -55,6 +55,8 @@ jobs:
       - run: node --test scripts/test/site-gap.test.mjs
       # A site change runs the app tests: they read the built pages (main red, 22 Dec 2026).
       - run: node --test scripts/test/app-check-area.test.mjs
+      # The journeys walk is split between jobs; no part may drop out.
+      - run: node --test scripts/test/journeys-split.test.mjs
       - run: sudo apt-get install -y -q expect && node --test scripts/test/ios-link-signing.test.mjs
       # The privacy line "we never receive your journal or saved verses" is held to the app code on every PR.
       - run: node --test site/test/journal-stays.test.mjs
