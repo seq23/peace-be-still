@@ -7062,7 +7062,7 @@ Si tienes entre 13 y 17 años y tu mamá, tu papá o tu tutor aprueba las compra
 
 - La IA nunca escribe las Escrituras. La IA indica libro, capítulo y versículo, y la app muestra palabra por palabra el texto guardado de la Reina-Valera 1909 (español) o de la King James Version (inglés).
 
-- Las voces que leen en voz alta son voces de IA, no grabaciones de una persona.
+- Las voces que leen en voz alta son voces de IA, no grabaciones de una persona. La única excepción es una grabación que tú hagas.
 
 - La IA puede equivocarse. No es pastor, ni consejero, ni médico. Si una respuesta está mal o te hiere, toca Reportar esta respuesta debajo de ella, o escríbenos.
 
@@ -7072,7 +7072,7 @@ Tus versículos guardados y tu diario se guardan en tu teléfono, y nunca los re
 
 ### Tus grabaciones
 
-Lo que grabes en Escribe tu propia noche en un iPhone se queda en ese iPhone: nunca se sube, y queda fuera de las copias de iCloud y del dispositivo. Si borras la noche, su grabación se borra con ella. Si borras la app, se borran todas.
+Lo que grabes en Peace Be Still en un iPhone, una noche en Escribe tu propia noche o una declaración, se queda en ese iPhone: nunca se sube, queda fuera de las copias de iCloud y del dispositivo, y no podemos verlo ni recuperarlo. Si borras una noche o la grabación de una declaración, desaparece del teléfono. Si borras la app, se borran todas. Si tu plan termina, todavía puedes escuchar cada declaración grabada y borrarla.
 
 ## Políticas
 
@@ -21912,7 +21912,7 @@ If you are 13 to 17 and a parent approves purchases with Ask to Buy or Google Fa
 
 - Scripture is never written by the AI. The AI points to a book, chapter and verse, and the app shows the stored King James Version (English) or Reina-Valera 1909 (Spanish) text word for word.
 
-- The voices that read aloud are AI voices, not recordings of a person.
+- The voices that read aloud are AI voices, not recordings of a person. The one exception is a recording you make yourself.
 
 - AI can be wrong. It is not a pastor, a counselor or a doctor. If an answer is wrong or hurtful, tap Report this answer under it, or write to us.
 
@@ -21922,7 +21922,7 @@ Your saved verses and journal are saved on your phone, and we never receive them
 
 ### Your recordings
 
-A recording you make in Write your own night on an iPhone stays on that iPhone: it is never uploaded, and it is left out of your iCloud and device backups. Delete the night and its recording is deleted with it. Delete the app and they are all gone.
+What you record in Peace Be Still on an iPhone, a night in Write your own night or a declaration, stays on that iPhone: it is never uploaded, it is left out of your iCloud and device backups, and we cannot see or restore it. Delete a night or a declaration recording and it is gone from the phone. Delete the app and they are all gone. If your plan ends, you can still play each declaration recording and delete it.
 
 ## Policies
 
