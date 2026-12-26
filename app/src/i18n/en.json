@@ -654,7 +654,7 @@
   "ownVoice.failed": "That recording didn't save. Try again.",
   "ownVoice.short": "That was too short to keep. Record again, say all the words, then tap Stop.",
   "ownVoice.full": "Your phone is almost out of storage. Free some storage and record again.",
-  "ownVoice.shelfFull": "You have %{max} recordings. Delete one on Nights to save another.",
+  "ownVoice.shelfFull": "This door already has %{max} recordings. Delete one of them on Nights to save another.",
   "ownVoice.saved": "Saved. It plays tonight from Nights.",
   "ownVoice.saveFailed": "That recording couldn't be saved on this phone. Try again.",
   "ownVoice.cardNote": "Your recordings, played softly over a quiet sound as you fall asleep.",

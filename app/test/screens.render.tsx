@@ -6950,15 +6950,17 @@ test('own voice: Record, Stop keeps one file; a lapsed plan can still hear and d
   await press(lapsed, en['ownNight.playBack']);
   await tick(5);
   assert.deepEqual(audio.played.slice(-1), declarationFiles());
+  assert.equal(audio.players.filter(one => one.playing).length, 1, 'her recording is playing');
   await press(lapsed, en['ownVoice.delete']);
   await press(lapsed, en['ownVoice.deleteYes']);
   await tick(5);
   assert.deepEqual(declarationFiles(), []);
+  assert.equal(audio.players.filter(one => one.playing).length, 0, 'deleting a recording that is playing stops it');
   assert.ok(strings(lapsed).includes(en['ownVoice.empty']), strings(lapsed));
   await finishUp(lapsed);
 });
 
-test('own voice: a call during the take stops it, keeps what was said and says so', async () => {
+test('own voice: a take cut off by a call waits for Save instead of saving itself, and is dropped if she leaves', async () => {
   clearNights();
   const audio = fakeAudio();
   const record = await paidVoice('ownVoiceRecord');
@@ -6970,6 +6972,30 @@ test('own voice: a call during the take stops it, keeps what was said and says s
   await tick(700);
   await tick(5);
   assert.ok(strings(record).includes(en['ownVoice.stopped']), strings(record));
+  assert.ok(!strings(record).includes(en['ownVoice.saved']), 'half a saying is never saved by itself: ' + strings(record));
+  assert.ok(host(record, 'Pressable').some(n => textOf(n).includes(en['ownVoice.save'])), strings(record));
+  assert.equal(declarationFiles().length, 1, [...phoneFiles().keys()].join(', '));
+  await act(async () => record.unmount());
+  await tick(5);
+  assert.deepEqual(declarationFiles(), [], 'a take she never saved goes when she leaves');
+  await finishUp(record);
+});
+
+test('own voice: a take cut off by leaving the app is kept once she taps Save, and the stopped line goes', async () => {
+  clearNights();
+  fakeAudio();
+  const record = await paidVoice('ownVoiceRecord');
+  await tick();
+  await press(record, en['ownVoice.record']);
+  await tick();
+  await act(async () => { for (const fn of [...(globalThis as any).__pbsAppState]) fn('background'); });
+  await tick(5);
+  assert.ok(!strings(record).includes(en['ownVoice.saved']), strings(record));
+  await press(record, en['ownVoice.save']);
+  await tick(5);
+  assert.ok(strings(record).includes(en['ownVoice.saved']), strings(record));
+  assert.ok(!strings(record).includes(en['ownVoice.stopped']), 'no "then save it" beside "Saved": ' + strings(record));
+  await act(async () => record.unmount());
   assert.equal(declarationFiles().length, 1, [...phoneFiles().keys()].join(', '));
   await finishUp(record);
 });

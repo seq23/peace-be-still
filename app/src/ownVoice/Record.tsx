@@ -44,12 +44,13 @@ export function RecordDeclaration({ spoken, store = declarations, back, hear }: 
     setDraft(take);
     setProblem(result.reason === 'full' ? 'full' : 'ownVoice.saveFailed');
   }
-  function recorded(uri: string, seconds: number) {
+  function recorded(uri: string, seconds: number, interrupted?: boolean) {
     if (unsaved.current) void store.discard(unsaved.current.uri);
     const take = { uri, seconds };
     setProblem(undefined);
-    // Her first take of these words is kept at once: two taps. A second one waits for Save before it replaces it.
-    if (!kept && !unsaved.current) { void save(take); return; }
+    // Her first take of these words is kept at once when she stopped it or the minute ran out: two taps. One cut off by a
+    // call or by leaving the app may be half a saying, and a second take would replace one: both wait for Save.
+    if (!kept && !interrupted) { void save(take); return; }
     unsaved.current = take;
     setDraft(take);
   }
@@ -87,7 +88,7 @@ export function RecordDeclaration({ spoken, store = declarations, back, hear }: 
       <PillButton onPress={take.stop}>{t('ownVoice.stop')}</PillButton>
       <Body size={14}>{t('ownNight.leaveDrops')}</Body>
     </View> : <View style={{ gap: 10 }}>
-      {take.state in NOTES ? <Body muted={false}>{t(NOTES[take.state as keyof typeof NOTES])}</Body> : null}
+      {take.state in NOTES && (take.state !== 'stopped' || draft) ? <Body muted={false}>{t(NOTES[take.state as keyof typeof NOTES])}</Body> : null}
       {take.state in PROBLEMS ? alert(t(PROBLEMS[take.state as keyof typeof PROBLEMS])) : null}
       {take.state === 'denied' ? <TextLink onPress={() => void Linking.openSettings()}>{t('reminder.settings.openPhone')}</TextLink> : null}
       {problem ? alert(problem === 'full' ? t('ownVoice.shelfFull', { max: DECLARATIONS_MAX }) : t(problem)) : null}
