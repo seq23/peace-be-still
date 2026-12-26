@@ -63,7 +63,7 @@ export const PHOTOS = {
 } as const;
 
 const config: ExpoConfig = {
-  name: 'Peace Be Still', slug: 'peace-be-still', scheme: 'peacebestill', version: '1.0.4',
+  name: 'Peace Be Still', slug: 'peace-be-still', scheme: 'peacebestill', version: '1.1.0',
   orientation: 'portrait', userInterfaceStyle: 'automatic', plugins: [
     // One web bundle: the app is small, and lazy route chunks showed a blank screen while a slow phone fetched them.
     ['expo-router', { asyncRoutes: { web: false, default: 'development' } }],
