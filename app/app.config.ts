@@ -45,11 +45,11 @@ const PROJECT_ID = 'e23117dc-4272-4aaa-b88e-662733141a5c';
 /** The iPhone's microphone question, in every app language (./locales/<lang>.json carries each one but English;
  *  test/i18n.unit.ts checks each file says exactly this). */
 export const MICROPHONE = {
-  en: 'Peace Be Still uses the microphone only when you record your moment for Write your own night. The recording stays on this phone and is never uploaded.',
-  es: 'Peace Be Still usa el micrófono solo cuando grabas tu momento para Escribe tu propia noche. La grabación se queda en este teléfono y nunca se sube.',
-  ko: 'Peace Be Still은 나만의 밤 쓰기에서 나의 순간을 녹음할 때만 마이크를 사용해요. 녹음은 이 휴대폰에 남고 절대 업로드되지 않아요.',
-  'zh-Hans': 'Peace Be Still 只在你为“写下你自己的夜晚”录下你的片刻时使用麦克风。录音留在这部手机上，永远不会上传。',
-  'zh-Hant': 'Peace Be Still 只在你為「寫下你自己的夜晚」錄下你的片刻時使用麥克風。錄音留在這支手機上，永遠不會上傳。',
+  en: 'Peace Be Still uses the microphone only when you tap Record. The recording stays on this phone and is never uploaded.',
+  es: 'Peace Be Still usa el micrófono solo cuando tocas Grabar. La grabación se queda en este teléfono y nunca se sube.',
+  ko: 'Peace Be Still은 녹음 버튼을 누를 때만 마이크를 사용해요. 녹음은 이 휴대폰에 남고 절대 업로드되지 않아요.',
+  'zh-Hans': 'Peace Be Still 只在你点按录音时使用麦克风。录音留在这部手机上，永远不会上传。',
+  'zh-Hant': 'Peace Be Still 只在你點按錄音時使用麥克風。錄音留在這支手機上，永遠不會上傳。',
 } as const;
 
 /** The words an iPhone would show if it ever asked for the photo library. My board uses the phone's own picker, which
@@ -67,7 +67,7 @@ const config: ExpoConfig = {
   orientation: 'portrait', userInterfaceStyle: 'automatic', plugins: [
     // One web bundle: the app is small, and lazy route chunks showed a blank screen while a slow phone fetched them.
     ['expo-router', { asyncRoutes: { web: false, default: 'development' } }],
-    // Write your own night records her moment on iPhone only (kept on the phone, never uploaded); Android stays
+    // Write your own night and Own voice record on iPhone only (kept on the phone, never uploaded); Android stays
     // playback only (RECORD_AUDIO blocked below), so the Play Data safety answers do not change.
     ['expo-audio', { enableBackgroundPlayback: true, recordAudioAndroid: false, microphonePermission: MICROPHONE.en }],
     // My board: pictures only, from the phone's own picker. No camera. The microphone words are expo-audio's own
