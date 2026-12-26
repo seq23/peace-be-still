@@ -13,6 +13,7 @@ import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, usePa
 import { ShareCard } from '../../share/ShareCard';
 import { dayKey, type Settings } from '../../model';
 import type { Key } from '../../i18n';
+import { OwnVoiceLink } from '../../ownVoice/Link';
 import { DeclarationVerse } from './DeclarationVerse';
 import { DawnMorning, type Dawn } from './Dawn';
 import { StoryText } from './StoryText';
@@ -86,12 +87,14 @@ export function declarationFor(settings: Pick<Settings, 'door' | 'journey' | 'da
   return { key: undefined, text: item.text, passage: item.ref, topic };
 }
 
-export function Daily({ page, back, read, upgrade, open, id, now = new Date() }: {
+export function Daily({ page, back, read, upgrade, open, record, id, now = new Date() }: {
   page: DailyPage;
   back: () => void;
   read: (book: string, chapter: number, verse?: number) => void;
   upgrade: () => void;
   open: (page: DailyPage, id?: string) => void;
+  /** Opens the screen where she records today's words; without it there is no link. */
+  record?: () => void;
   /** A story id on the story page; a plan id on the plans page (a deep link opens that plan). */
   id?: string;
   now?: Date;
@@ -141,7 +144,8 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
     {(page === 'story' || page === 'stories') && isCjk(t.locale) && <Body>{t('content.storyInEnglish')}</Body>}
     {state.failed && <Body>{t('reader.storageError')}</Body>}
     {state.failed && !state.ready && <TextLink onPress={() => void state.retry()}>{t('reader.retry')}</TextLink>}
-    {page === 'declaration' && word.dawn && <DawnMorning dawn={word.dawn} done={state.value.declarations.includes(today)} ready={state.ready} prayed={said} />}
+    {page === 'declaration' && word.dawn && <DawnMorning dawn={word.dawn} done={state.value.declarations.includes(today)} ready={state.ready} prayed={said}
+      below={record && <OwnVoiceLink record={record} upgrade={upgrade} />} />}
     {page === 'declaration' && !word.dawn && <Card>
       <Body muted={false} size={21} style={{ fontFamily: fonts.serif }}>{line}</Body>
       {word.passage && <>
@@ -150,6 +154,7 @@ export function Daily({ page, back, read, upgrade, open, id, now = new Date() }:
         {faith && !prayer && <Body>{t('daily.prayer')}</Body>}
       </>}
       {state.value.declarations.includes(today) ? <Label>{t('daily.done')}</Label> : state.ready && <PillButton onPress={said}>{t('daily.said')}</PillButton>}
+      {record && <OwnVoiceLink record={record} upgrade={upgrade} />}
       {canUse('shareCards') && !share && <TextLink onPress={() => setShare(true)}>{t('share.title')}</TextLink>}
     </Card>}
     {page === 'declaration' && share && <ShareCard text={line} credit={t(prayer ? 'daily.title.prayer' : 'daily.title.declaration')} close={() => setShare(false)} />}

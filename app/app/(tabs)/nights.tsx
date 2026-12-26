@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { TextInput } from '../../src/ui/Text';
 import { MadeForYouEntry } from '../../src/madeForYou/Entry';
 import { OwnNightEntry } from '../../src/ownNight/Entry';
+import { OwnVoiceEntry } from '../../src/ownVoice/Entry';
 import { useSettings, useT } from '../../src/settings';
 import { isPreviewSample, listenTracks } from '../../src/screens/listen/preview';
 import { onePerScript, trackTitle, type Track } from '../../src/player/library';
@@ -69,6 +70,7 @@ export default function Nights() {
       {failed && <View style={{ marginTop: 8 }}><Body>{t('listen.listFailed')}</Body><TextLink onPress={retry}>{t('listen.retry')}</TextLink></View>}
       <MadeForYouEntry />
       <OwnNightEntry />
+      <OwnVoiceEntry />
       {settings.door === 'mindset' ?
         <Shelf onOpen={hold} title={t('journey.imaginationNights.name')} detail={t('listen.nights', { count: imagination.length })}>{imagination.map(row)}</Shelf> : <>
           <PsalmShelf psalms={psalms} row={row} onOpen={hold} />

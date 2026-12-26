@@ -155,7 +155,7 @@ export function OwnNightScreen({ paid, lang, saved, write, report, consent, clos
   </Screen>;
 }
 
-function Choices<T extends string | number>({ label, options, value, onChange }: { label: string; options: Array<{ value: T; text: string }>; value: T; onChange: (v: T) => void }) {
+export function Choices<T extends string | number>({ label, options, value, onChange }: { label: string; options: Array<{ value: T; text: string }>; value: T; onChange: (v: T) => void }) {
   return <View style={{ gap: 8 }}>
     <Label>{label}</Label>
     <View role="radiogroup" aria-label={label} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
