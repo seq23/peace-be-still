@@ -6974,10 +6974,10 @@ test('own voice: a call during the take stops it, keeps what was said and says s
   await finishUp(record);
 });
 
-test('own voice: the web preview shows it as an iPhone does, and a Google Play picture run does not', async () => {
+test('own voice: the web preview stands in for an iPhone only when asked; a store picture run does not ask', async () => {
   const previous = process.env.EXPO_PUBLIC_PBS_PREVIEW;
   const location = Object.getOwnPropertyDescriptor(globalThis, 'location');
-  let store: string | null = null;
+  let store: string | null = 'apple';
   process.env.EXPO_PUBLIC_PBS_PREVIEW = '1';
   Object.defineProperty(globalThis, 'location', { configurable: true, value: { origin: 'https://preview.example', search: '' } });
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (key: string) => key === 'pbs-preview-store' ? store : null, setItem: () => {}, removeItem: () => {} } });
@@ -6989,7 +6989,7 @@ test('own voice: the web preview shows it as an iPhone does, and a Google Play p
     const apple = await voiceAt('1.1.0', 'dailyPage', mindsetAdult)();
     assert.ok(strings(apple).includes(en['ownVoice.offer']), strings(apple));
     await act(async () => apple.unmount());
-    store = 'play';
+    store = null;
     await none(await voiceAt('1.1.0', 'dailyPage', mindsetAdult)());
   } finally {
     if (previous === undefined) delete process.env.EXPO_PUBLIC_PBS_PREVIEW;
