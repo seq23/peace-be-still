@@ -30,6 +30,7 @@ import { fileURLToPath } from "node:url";
 import { Parser } from "htmlparser2";
 import { storeConfig } from "../content/parts.mjs";
 import { llmsSections } from "./build-llms-full.mjs";
+import { MOVED } from "../src/app.js";
 
 const root = new URL("../public/", import.meta.url).pathname;
 
@@ -217,6 +218,18 @@ export function tooDeep(files, max = 3) {
   return locs.filter((loc) => !seen.has(new URL(loc).pathname)).map((loc) => `${new URL(loc).pathname}: more than ${max} links from the home page, or linked from nowhere`);
 }
 
+// A link to a folder address on this site lands on a built page or on a moved page's redirect (26 Dec 2026:
+// the Hallow review linked /bible-verses-for-sleep/, which lives under /questions/ and answered 404).
+export function deadLinks(files, moved = MOVED) {
+  const pages = new Set(files.map(([n]) => `/${n}`));
+  return files.filter(([n]) => n.endsWith(".html")).flatMap(([name, html]) => linksIn(html).flatMap((href) => {
+    const url = URL.parse(href, `https://peacebestillapp.com/${name}`);
+    const path = url?.hostname === "peacebestillapp.com" ? url.pathname : "";
+    if (!path.endsWith("/") || path.startsWith("/api/") || path.startsWith("/open/")) return [];
+    return pages.has(`${path}index.html`) || moved[path] ? [] : [`${name}: links ${path}, which is not a page`];
+  }));
+}
+
 export function readAll() {
   const files = [];
   (function walk(d) {
@@ -299,7 +312,7 @@ if (isMain && process.argv.includes("--self-test")) {
 if (isMain) {
 const files = readAll();
 if (files.length === 0) { console.error("NAMED STOP [NO_PAGES] check-site read zero pages"); process.exit(1); }
-const findings = [...check(files), ...tooDeep(files)];
+const findings = [...check(files), ...tooDeep(files), ...deadLinks(files)];
 if (findings.length) { console.error(findings.join("\n")); console.error(`check-site: ${findings.length} finding(s) in ${files.length} files`); process.exit(1); }
 console.log(`OUTPUT check-site: ${files.length} files clean`);
 }
