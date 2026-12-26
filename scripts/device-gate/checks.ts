@@ -435,6 +435,21 @@ export function largestTextPictures(c: Ctx): void {
     }
   } finally { size('large', false); }
 }
+/** The own-voice screen on show, light and dark at the normal and the largest text size, for a person to look at. The
+ *  phone redraws a changed size in place, so no taps happen at the large one; both settings are put back. */
+function ownVoicePictures(c: Ctx, screen: string): void {
+  const ui = (what: string, v: string, ok: boolean) => c.sim.simctl(['ui', c.sim.udid, what, v], ok);
+  try {
+    for (const scheme of ['light', 'dark']) for (const size of ['large', LARGEST_TEXT]) {
+      ui('appearance', scheme, true); ui('content_size', size, true);
+      pause(1500);
+      const file = join(c.work, `own-voice-${screen}-${scheme}-${size === LARGEST_TEXT ? 'largest' : 'normal'}.png`);
+      c.sim.screenshot(file);
+      if (!existsSync(file) || !statSync(file).size) throw new TestError(`no picture of ${screen}, ${scheme}`);
+    }
+    step(c, `pictured ${screen}, light and dark, up to the largest text`);
+  } finally { ui('content_size', 'large', false); ui('appearance', 'light', false); pause(1500); }
+}
 
 const RAW_CHECKS: Record<string, Check> = {
   // tap-through.json first-open + today: the door, the age, Morning Word, and Today's verse with its reference.
@@ -664,7 +679,9 @@ const RAW_CHECKS: Record<string, Check> = {
     openPaidScreen(c); buyYearly(c); closePaidScreen(c);
     goTab(c, 'en', 'today'); past3am(c);
     tap(c, starts(t('daily.openDeclaration')), 'Open declaration');
+    look(c, { text: t('ownVoice.link'), type: /Button|Link/ }, 30_000, 'the way to record, under Mark as said'); ownVoicePictures(c, 'morning-word');
     tap(c, { text: t('ownVoice.link'), type: /Button|Link/ }, 'Record this in your own voice');
+    look(c, { text: t('ownVoice.record'), type: /Button|Link/ }, 30_000, 'the record button'); ownVoicePictures(c, 'record');
     tap(c, { text: t('ownVoice.record'), type: /Button|Link/ }, 'Record');
     const rec = c.ui.waitFor(els => has(els, button(t('ownVoice.stop'))) ? 'on' : has(els, { text: t('ownNight.micDenied') }) || has(els, { text: t('ownNight.recordFailed') }) ? 'no' : null, 30_000, 'recording to start')!;
     if (rec !== 'on') throw new AppFail('Record did not start recording');
@@ -675,7 +692,7 @@ const RAW_CHECKS: Record<string, Check> = {
     const files = declarationFiles(c);
     if (files.length !== 1) miss(c, `after Save, the phone holds ${files.length} recordings in own-nights/declarations/, not 1`);
     else step(c, `the recording is on the phone (${files[0]})`);
-    relaunch(c); openOwnVoice(c);
+    relaunch(c); openOwnVoice(c); ownVoicePictures(c, 'list');
     tap(c, { text: t('ownNight.playBack'), type: /Button|Link/ }, 'Play it back');
     pause(3000);
     for (const k of ['ownNight.recordingMissing', 'ownNight.playFailed'] as const) if (find(c.ui.tree(), { text: t(k) })) miss(c, `Play it back says "${t(k)}"`);
