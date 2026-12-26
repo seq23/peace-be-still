@@ -1,5 +1,6 @@
 {
   "cli": {
+    "promptToConfigurePushNotifications": false,
     "version": ">= 16.0.0",
     "appVersionSource": "remote"
   },

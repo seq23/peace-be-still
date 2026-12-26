@@ -1,6 +1,7 @@
 // scripts/deploy/link-signing.exp on GitHub, where CI is always set: the build tool must still be able to ask.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const helper = new URL('../deploy/link-signing.exp', import.meta.url).pathname;
@@ -20,4 +21,15 @@ test('a tool that still refuses to ask is named', { skip: noExpect }, () => {
   const ran = run(tool.replace('"$CI" = true', '"$CI" = false'));
   assert.equal(ran.status, 3);
   assert.match(ran.stdout, /NAMED STOP SIGNING_NOT_ASKED/);
+});
+
+test('a menu stops at once by name, never by waiting out the clock', { skip: noExpect }, () => {
+  const ran = run(`${tool}; printf 'Set up something? - Use arrow-keys. Return to submit.'; sleep 60`);
+  assert.equal(ran.status, 3);
+  assert.match(ran.stdout, /NAMED STOP SIGNING_UNKNOWN_MENU/);
+});
+
+test('the build tool is told not to offer push notifications', () => {
+  const eas = JSON.parse(readFileSync(new URL('../../app/eas.json', import.meta.url), 'utf8'));
+  assert.equal(eas.cli.promptToConfigurePushNotifications, false);
 });

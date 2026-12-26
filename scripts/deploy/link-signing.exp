@@ -34,6 +34,11 @@ while {1} {
       if {!$answered} { puts "NAMED STOP SIGNING_UNKNOWN_QUESTION"; catch {close}; exit 3 }
       set text ""
     }
+    -re {Use arrow-keys} {
+      # A menu, not a yes or no: this never picks from one. (The push-notification menu is off in app/eas.json:
+      # the app only sets reminders on the phone. It held a build for 10 minutes on 25 Dec 2026.)
+      puts "NAMED STOP SIGNING_UNKNOWN_MENU"; catch {close}; exit 3
+    }
     eof { append text $expect_out(buffer); break }
     timeout { puts "NAMED STOP SIGNING_NO_ANSWER"; catch {close}; exit 3 }
   }
