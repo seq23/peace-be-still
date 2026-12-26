@@ -15,35 +15,41 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { checkpoint, checkpointFile, exitOnStop, freeAiKeys, neuronMeter, runFingerprint } from './free-ai.mjs';
+import { checkpoint, checkpointFile, exitOnStop, freeAiCall, freeAiKeys, neuronMeter, runFingerprint } from './free-ai.mjs';
+import { workerJudgeRead } from './judge-read.mjs';
 
 // The free-account guard runs first, before anything else loads, so a refused run has made no call.
 let keys;
 try { keys = freeAiKeys(); } catch (e) { exitOnStop(e); }
 const { build } = await import('esbuild');
-const { ask, JUDGE_MODEL } = await import('./judge.mjs');
+const { JUDGE_MODEL } = await import('./judge.mjs');
 const set = JSON.parse(readFileSync(new URL('../test/fixtures/judge-calibration.json', import.meta.url)));
 if (set.length < 30 || set.filter(i => i.label === 'leaflet').length < 4) { console.error(`NAMED STOP CALIBRATION_SET_EMPTY: ${set.length} items`); process.exit(3); }
-// One read is one gpt-oss call of ~2.2k tokens in and ~250 out: ~85 neurons. A down read is tried
-// once more only while the run is inside its read budget (the set plus 25%), so the worst case is
-// bounded (the old flat x4 needed 9,440 neurons, over the 9,000 stop). Each batch of 5 is checked
-// against the stop at its worst case (each read tried twice).
-const READ_NEURONS = 85;
+// One read is the Worker's gpt-oss call with its JSON schema and default (medium) effort: ~1.8k
+// tokens in, up to ~1.3k out; measured 25 Dec 2026 on 31 reads at a mean of 124 and a worst of 148
+// neurons. A down read is tried once more only while the run is inside its read budget (the set plus
+// 25%). Each batch of 5 is checked against the stop at its worst case (each read tried twice).
+const READ_NEURONS = 150;
 const readBudget = Math.ceil(set.length * 1.25);
 const meter = neuronMeter(keys);
-// The Worker's own judge code, bundled so plain node can load it (it imports without file extensions).
+// The Worker's own judge code and Workers AI provider, bundled so plain node can load them (they
+// import without file extensions).
 const file = join(tmpdir(), `judge-${process.pid}.mjs`);
-await build({ entryPoints: [new URL('../src/quality/judge.ts', import.meta.url).pathname], bundle: true, format: 'esm', platform: 'neutral', outfile: file, logLevel: 'error' });
-const { judgeMessages, chatJudgeVerdict: judgeVerdict } = await import(pathToFileURL(file).href);
+const contents = "export * from './quality/judge'; export { workersAi } from './providers/workers-ai';";
+await build({ stdin: { contents, resolveDir: new URL('../src', import.meta.url).pathname, loader: 'ts' }, bundle: true, format: 'esm', platform: 'neutral', outfile: file, logLevel: 'error' });
+const worker = await import(pathToFileURL(file).href);
+// The token limit the Worker gives its judge (JUDGE_MAX_TOKENS in wrangler.jsonc).
+const maxTokens = Number(/"JUDGE_MAX_TOKENS": "(\d+)"/.exec(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'))[1]);
 // JUDGE_CANDIDATES (comma list) reads the set with each model, for choosing one; the exit code
 // is about the model wrangler.jsonc names (or JUDGE_MODEL), which is what the app and red team use.
 const models = (process.env.JUDGE_CANDIDATES ?? JUDGE_MODEL).split(',').map(m => m.trim()).filter(Boolean);
 const FLOOR = 90;
 let reads = 0;
 async function read(model, item) {
+  const judge = workerJudgeRead(worker, (path, body) => freeAiCall(keys, path, body), model, maxTokens);
   for (let attempt = 0; attempt < 2 && (attempt === 0 || reads < readBudget); attempt++) {
     reads++;
-    const v = judgeVerdict(await ask(keys, model, judgeMessages({ voice: item.voice, question: item.question, earlier: item.earlier, text: item.text, verses: item.verses })));
+    const v = await judge({ voice: item.voice, question: item.question, earlier: item.earlier, text: item.text, verses: item.verses });
     if (v.verdict !== 'down') return v;
   }
   return { verdict: 'down' };

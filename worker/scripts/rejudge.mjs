@@ -39,7 +39,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.md')).sort()) {
 }
 if (items.length < 10) { console.error(`NAMED STOP REJUDGE_EMPTY: ${items.length} items with an expectation`); process.exit(3); }
 if (process.argv.includes('--dry')) { for (const it of items) console.log(it.id, it.r.kind, (it.r.all ?? [it.r]).map(x => `${x.kind}:${x.text.length}/${x.scripture.length}`).join(' ')); process.exit(0); }
-// One expectation read is one judge call (budgeted at 85 neurons, as judge-calibrate measures gpt-oss).
+// One expectation read is one judge call (budgeted at 85 neurons).
 const READ_NEURONS = 85;
 const meter = neuronMeter(keys);
 const kept = checkpoint(checkpointFile('rejudge', runFingerprint([JUDGE_MODEL, items])));
