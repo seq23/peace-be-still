@@ -22,12 +22,12 @@ También: las noches para dormir ya no desaparecen cuando falla la conexión.
 ## zh-Hans
 新功能：用你自己的声音。用自己的声音录下当天的祷告和经文，夜里配着安静的声音轻轻播放。在“今天”录音，在“夜晚”收听。需付费订阅，限 iPhone，18 岁及以上。录音只保存在你的手机上。
 
-另外修复：网络不稳时，助眠音频不会再消失。
+另外修复：网络不稳时，睡前音频不会再消失。
 
 ## zh-Hant
 新功能：用你自己的聲音。用自己的聲音錄下當天的禱告和經文，夜裡配著安靜的聲音輕輕播放。在「今天」錄音，在「夜晚」收聽。需付費訂閱，限 iPhone，18 歲及以上。錄音只保存在你的手機上。
 
-另外修正：網路不穩時，助眠音訊不會再消失。
+另外修正：網路不穩時，睡前音訊不會再消失。
 
 ## play-en-US
 Sleep nights no longer disappear from Nights when your connection stumbles: the app now reads the list a second time before hiding anything.
@@ -39,7 +39,7 @@ Las noches para dormir ya no desaparecen de Noches cuando falla la conexión: la
 연결이 잠깐 끊겨도 밤 화면의 수면 오디오가 사라지지 않아요. 앱이 무언가를 숨기기 전에 목록을 한 번 더 확인해요.
 
 ## play-zh-CN
-网络不稳时，“夜晚”里的助眠音频不会再消失：应用在隐藏任何内容之前，会再读取一次列表。
+网络不稳时，“夜晚”里的睡前音频不会再消失：应用在隐藏任何内容之前，会再读取一次列表。
 
 ## play-zh-TW
-網路不穩時，「夜晚」裡的助眠音訊不會再消失：應用程式在隱藏任何內容之前，會再讀取一次清單。
+網路不穩時，「夜晚」裡的睡前音訊不會再消失：應用程式在隱藏任何內容之前，會再讀取一次清單。
