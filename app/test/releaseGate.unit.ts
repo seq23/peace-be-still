@@ -816,3 +816,31 @@ test('the community chat screens show one real answer per language, as the live 
     assert.ok(flat(chat.onScreen ?? '').includes(flat(saved.response.text).slice(0, 60)), `${chat.id}: the saved answer, word for word, is on screen`);
   }
 });
+
+// The free picture names what she gets every day by the app's own name for it on the God's Word door (25 Dec 2026:
+// the Chinese pictures said 今日宣告, the meditation door's heading, while that door shows 今日祷告 / 今日禱告).
+test('the Korean and Chinese free pictures use the God\'s Word door\'s own word, never the meditation door\'s', () => {
+  const words = (lang: string) => JSON.parse(read(`app/src/i18n/${lang}.json`)) as Record<string, string>;
+  // Korean names the dawn word (its free 새벽기도 morning); a Korean or Chinese card is otherwise a prayer.
+  const word: Record<string, { say: string; never: string }> = {
+    ko: { say: words('ko')['dawn.day'].split(' · ')[0], never: words('ko')['today.declaration.label'] },
+    'zh-Hans': { say: words('zh-Hans')['daily.title.prayer'], never: words('zh-Hans')['today.declaration.label'] },
+    'zh-Hant': { say: words('zh-Hant')['daily.title.prayer'], never: words('zh-Hant')['today.declaration.label'] },
+  };
+  const langOf = (s: string) => /(?:^|-)(ko(?:-KR)?|zh-(?:Hans|CN)|zh-(?:Hant|TW))-\d+-free$/.exec(s)?.[1].replace('ko-KR', 'ko').replace('zh-CN', 'zh-Hans').replace('zh-TW', 'zh-Hant');
+  // What the stores get: the record of every committed picture.
+  const pictures = [...appleShots.log, ...playMainShots.log, ...playShots.log].flatMap(s => langOf(s.id) ? [{ where: s.id, lang: langOf(s.id)!, line: s.sub ?? '' }] : []);
+  // What the next picture run will write: every Korean or Chinese free caption in the capture script.
+  const script = read('scripts/store-shots/shots.mjs').split('\n').filter(l => /^\s*\['\d+', 'free', /.test(l) && /[\p{Script=Hangul}\p{Script=Han}]/u.test(l));
+  assert.equal(pictures.length, 9, 'free pictures in Korean and both Chinese scripts');
+  assert.equal(script.length, 6, 'free captions in the capture script');
+  for (const p of pictures) {
+    assert.ok(p.line.includes(word[p.lang].say), `${p.where}: "${p.line}" should say ${word[p.lang].say}`);
+    assert.ok(!p.line.includes(word[p.lang].never), `${p.where}: "${p.line}" says the meditation door's ${word[p.lang].never}`);
+  }
+  for (const line of script) {
+    const lang = /\p{Script=Hangul}/u.test(line) ? 'ko' : line.includes('圣经') ? 'zh-Hans' : 'zh-Hant';
+    assert.ok(line.includes(word[lang].say), `shots.mjs: ${line.trim()} should say ${word[lang].say}`);
+    assert.ok(!line.includes(word[lang].never), `shots.mjs: ${line.trim()} says the meditation door's ${word[lang].never}`);
+  }
+});
