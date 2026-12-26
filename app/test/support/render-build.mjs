@@ -38,13 +38,13 @@ const MOCKS = {
   // A phone's file system in memory (globalThis.__pbsFiles, reset per test): Write your own night's folder.
   'expo-file-system': `const files = () => (globalThis.__pbsFiles ??= new Map());
     const dirs = () => (globalThis.__pbsDirs ??= new Set());
-    const at = (a, b) => (b === undefined ? (typeof a === 'string' ? a : a.uri) : (typeof a === 'string' ? a : a.uri) + '/' + b);
-    class Directory { constructor(a, b) { this.uri = at(a, b); } get name() { return this.uri.slice(this.uri.lastIndexOf('/') + 1); } get exists() { return dirs().has(this.uri); } create() { dirs().add(this.uri); }
+    const at = (...parts) => parts.filter(p => p !== undefined).map(p => (typeof p === 'string' ? p : p.uri)).join('/'); // as expo-file-system: any number of parts
+    class Directory { constructor(...parts) { this.uri = at(...parts); } get name() { return this.uri.slice(this.uri.lastIndexOf('/') + 1); } get exists() { return dirs().has(this.uri); } create() { dirs().add(this.uri); }
       delete() { if (globalThis.__pbsNoDelete) throw new Error('NO_DELETE'); dirs().delete(this.uri); for (const k of [...files().keys()]) if (k.startsWith(this.uri + '/')) files().delete(k); }
       list() { const inside = k => k.startsWith(this.uri + '/') && !k.slice(this.uri.length + 1).includes('/');
         return [...[...dirs()].filter(inside).map(k => new Directory(k)), ...[...files().keys()].filter(inside).map(k => new File(k))]; } }
     class File {
-      constructor(a, b) { this.uri = at(a, b); }
+      constructor(...parts) { this.uri = at(...parts); }
       get name() { return this.uri.slice(this.uri.lastIndexOf('/') + 1); }
       get exists() { return files().has(this.uri); }
       textSync() { if (!files().has(this.uri)) throw new Error('no file'); return files().get(this.uri); }
