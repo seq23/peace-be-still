@@ -6938,6 +6938,11 @@ test('own voice: Record, Stop keeps one file; a lapsed plan can still hear and d
   await act(async () => record.unmount());
   assert.equal(declarationFiles().length, 1, 'leaving the screen keeps a saved take');
 
+  const card = await freeVoice('nights');
+  await tick(5);
+  assert.ok(strings(card).includes(en['ownVoice.title']), 'a plan that ended keeps the way back to her recordings');
+  await act(async () => card.unmount());
+
   const lapsed = await freeVoice('ownVoice');
   await tick(5);
   assert.ok(strings(lapsed).includes(en['ownVoice.locked']), strings(lapsed));
@@ -6951,4 +6956,20 @@ test('own voice: Record, Stop keeps one file; a lapsed plan can still hear and d
   assert.deepEqual(declarationFiles(), []);
   assert.ok(strings(lapsed).includes(en['ownVoice.empty']), strings(lapsed));
   await finishUp(lapsed);
+});
+
+test('own voice: a call during the take stops it, keeps what was said and says so', async () => {
+  clearNights();
+  const audio = fakeAudio();
+  const record = await paidVoice('ownVoiceRecord');
+  await tick();
+  await press(record, en['ownVoice.record']);
+  await tick();
+  // Another app takes the microphone: the recorder stops without telling the screen.
+  audio.mic.on = false;
+  await tick(700);
+  await tick(5);
+  assert.ok(strings(record).includes(en['ownVoice.stopped']), strings(record));
+  assert.equal(declarationFiles().length, 1, [...phoneFiles().keys()].join(', '));
+  await finishUp(record);
 });
