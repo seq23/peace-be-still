@@ -46,7 +46,7 @@ Con un plan de pago, las personas adultas (18 años o más) pueden escribir lo q
 
 ## Grabe con su propia voz
 
-Con un plan de pago, las personas adultas (18 años o más) pueden grabar en iPhone la declaración del día y su versículo con su propia voz y escucharla suavemente por la noche, sobre un sonido tranquilo. Se guardan hasta 20 grabaciones. Se quedan en su teléfono: nunca se suben, quedan fuera de las copias de seguridad de iCloud y del dispositivo, y no podemos verlas ni recuperarlas. Borre una desde Noches, o borre la app y desaparecen todas. Si su plan termina, todavía puede escuchar cada una y borrarla; para escucharlas durante la noche y grabar nuevas se necesita un plan. La app pide el micrófono solo cuando usted elige grabar. A las personas de 13 a 17 años nunca se les ofrece.
+Con un plan de pago, las personas adultas (18 años o más) pueden grabar en iPhone la declaración del día y su versículo con su propia voz y escucharla suavemente por la noche, sobre un sonido tranquilo. En coreano y en chino son la oración del día y su versículo. Se guardan hasta 20 grabaciones. Se quedan en su teléfono: nunca se suben, quedan fuera de las copias de seguridad de iCloud y del dispositivo, y no podemos verlas ni recuperarlas. Borre una desde Noches, o borre la app y desaparecen todas. Si su plan termina, todavía puede escuchar cada una y borrarla; para escucharlas durante la noche y grabar nuevas se necesita un plan. La app pide el micrófono solo cuando usted elige grabar. A las personas de 13 a 17 años nunca se les ofrece.
 
 ## Uso justo y registros de seguridad
 
