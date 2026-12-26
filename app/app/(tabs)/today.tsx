@@ -6,7 +6,7 @@ import { Pressable, View } from 'react-native';
 import { Text } from '../../src/ui/Text';
 import { dayKey, journeyById } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
-import { Body, Card, Chevron, Label, NAME_SCALE, Screen, TextLink, hangulWords, styles, useBigText, usePalette } from '../../src/ui';
+import { Body, Card, Chevron, Label, NAME_SCALE, Screen, SpokenWords, TextLink, hangulWords, styles, useBigText, usePalette } from '../../src/ui';
 import { fonts } from '../../src/theme/tokens';
 import { useCanUse } from '../../src/purchases/provider';
 import { daily, pages, useDeclaration, useStories, type DailyPage } from '../../src/screens/daily/Daily';
@@ -53,14 +53,15 @@ export default function Today() {
   const playable = (track: Track) => isPreviewSample(track) || published?.get(track.file) === track.sha256;
   const hush = smallHours ? backToSleepTrack(listenTracks(), contentLanguage(t.locale), settings.door, clock.now(), playable) : null;
 
-  const item = (label: string, text: string, extra?: React.ReactNode, done = false) => (
+  const item = (label: string, text: string, extra?: React.ReactNode, done = false, spoken = false) => (
     <Card>
       {/* At big text the circle sits above the words: beside them a long word broke in two. */}
       <View testID="today-item" style={[styles.row, { alignItems: 'flex-start' }, bigText && styles.stack]}>
         <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: done ? c.accent : c.line, backgroundColor: done ? c.accent : undefined, marginTop: 2 }} />
         <View style={[bigText ? { alignSelf: 'stretch' } : styles.grow, { gap: 6 }]}>
           <Label>{label}</Label>
-          <Text maxFontSizeMultiplier={NAME_SCALE} lineBreakStrategyIOS={hangulWords(text).lineBreakStrategyIOS} style={[{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }, hangulWords(text).style]}>{text}</Text>
+          {spoken ? <SpokenWords size={19} maxScale={NAME_SCALE}>{text}</SpokenWords>
+            : <Text maxFontSizeMultiplier={NAME_SCALE} lineBreakStrategyIOS={hangulWords(text).lineBreakStrategyIOS} style={[{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }, hangulWords(text).style]}>{text}</Text>}
           {extra}
         </View>
       </View>
@@ -80,7 +81,7 @@ export default function Today() {
       {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t(prayer ? 'daily.title.prayer' : 'today.declaration.label'), word.key ? t(word.key) : word.text!, <>
         {word.passage && <DeclarationVerse passage={word.passage} />}
         <TextLink onPress={() => open('declaration')}>{t(word.dawn ? 'dawn.open' : prayer ? 'daily.openPrayer' : 'daily.openDeclaration')}</TextLink>
-      </>, record.value.declarations.includes(dayKey(now)))}
+      </>, record.value.declarations.includes(dayKey(now)), true)}
       {faith && canUse(pages.story.feature) && story && item(t('today.story.label'), story.title, <>
         {isCjk(t.locale) && <Body size={14}>{t('content.storyInEnglish')}</Body>}
         <TextLink onPress={() => open('story')}>{t('daily.openStory')}</TextLink>

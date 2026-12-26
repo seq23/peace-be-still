@@ -9,8 +9,7 @@ import { useCanUse } from '../../purchases/provider';
 import { ReminderSettings, reminderApi } from '../../reminders';
 import { useT } from '../../settings';
 import { ShareCard } from '../../share/ShareCard';
-import { fonts } from '../../theme/tokens';
-import { Body, Card, Label, PillButton, TextLink } from '../../ui';
+import { Card, Label, PillButton, SpokenWords, TextLink } from '../../ui';
 import { DeclarationVerse, useStoredVerses } from './DeclarationVerse';
 
 export type Dawn = { word: DawnWord; day: number; round: number; total: number };
@@ -34,9 +33,9 @@ export function DawnMorning({ dawn, done, ready, prayed, below }: { dawn: Dawn; 
   return <>
     <Card>
       <Label>{dawnLabel(t, dawn)}</Label>
-      <Body muted={false} size={21} style={{ fontFamily: fonts.serif }}>{dawn.word.title}</Body>
+      <SpokenWords>{dawn.word.title}</SpokenWords>
       <DeclarationVerse passage={dawn.word.ref} />
-      <Body muted={false} style={{ fontFamily: fonts.serif }}>{dawn.word.prayer}</Body>
+      <SpokenWords size={16}>{dawn.word.prayer}</SpokenWords>
       {done ? <Label>{t('daily.done')}</Label> : ready && <PillButton onPress={prayed}>{t('dawn.prayed')}</PillButton>}
       {below}
       {canUse('shareCards') && !share && verses && <TextLink onPress={() => setShare(true)}>{t('dawn.share')}</TextLink>}
