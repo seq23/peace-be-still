@@ -7035,7 +7035,7 @@ const LARGEST = 3.571;
 const SERIF = openFont(readFileSync(join(process.cwd(), 'node_modules/@expo-google-fonts/libre-caslon-text/400Regular/LibreCaslonText_400Regular.ttf'))) as
   { layout: (text: string) => { advanceWidth: number }; unitsPerEm: number };
 /** The widest run of the text that no line break may split, in ems: a word, and in Chinese a single character. */
-const widestEm = (words: string) => Math.max(...words.split(/\s+|(?=\p{Script=Han})/u).map(unit =>
+const widestEm = (words: string) => Math.max(...words.split(/\s+|(?<=[-‐–—])|(?=\p{Script=Han})/u).map(unit =>
   /\p{Script=Hangul}|\p{Script=Han}/u.test(unit) ? [...unit].length : SERIF.layout(unit).advanceWidth / SERIF.unitsPerEm));
 const ui = require('../src/ui') as typeof import('../src/ui');
 const cardRoom = (width: number, padding: number = ui.styles.card.padding, border = 1) =>
@@ -7118,5 +7118,207 @@ test('spoken words: Today, Morning Word, its topic list, Record, the saved list 
   } finally {
     (globalThis as any).__pbsFontScale = undefined;
     (globalThis as any).__pbsWidth = undefined;
+  }
+});
+
+// Verse text (under a card, in a moment, a story, the player, chat and the reader) never breaks a word in two at
+// the same largest size. Widths come from the real fonts; Hangul and Han letters count as one em each.
+type Face = { layout: (text: string) => { advanceWidth: number }; unitsPerEm: number };
+const face = (path: string) => openFont(readFileSync(join(process.cwd(), 'node_modules/@expo-google-fonts', path))) as Face;
+const ITALIC = face('libre-caslon-text/400Regular_Italic/LibreCaslonText_400Regular_Italic.ttf');
+const FIGTREE = face('figtree/400Regular/Figtree_400Regular.ttf');
+type Run = { text: string; italic: boolean };
+const unitWidths = new Map<Face, Map<string, number>>();
+function emOf(font: Face, text: string) {
+  let known = unitWidths.get(font);
+  if (!known) unitWidths.set(font, known = new Map());
+  let em = known.get(text);
+  if (em === undefined) known.set(text, em = font.layout(text).advanceWidth / font.unitsPerEm);
+  return em;
+}
+/** The widest stretch of these runs that no line break may split: a word, the part up to a hyphen, one Han. */
+function widestIn(runs: Run[], upright: Face) {
+  let widest = 0, unit: Run[] = [];
+  const close = () => {
+    if (!unit.length) return;
+    const whole = unit.map(part => part.text).join('');
+    widest = Math.max(widest, /\p{Script=Hangul}|\p{Script=Han}/u.test(whole) ? [...whole].length
+      : unit.reduce((sum, part) => sum + emOf(part.italic && upright === SERIF ? ITALIC : upright, part.text), 0));
+    unit = [];
+  };
+  for (const run of runs) for (const char of run.text) {
+    if (/\s/u.test(char)) { close(); continue; }
+    if (/\p{Script=Han}/u.test(char)) close();
+    const last = unit.at(-1);
+    if (last && last.italic === run.italic) last.text += char;
+    else unit.push({ text: char, italic: run.italic });
+    if (/[-‐–—]/u.test(char)) close();
+  }
+  close();
+  return widest;
+}
+const plain = (text: string, italic = false): Run[] => [{ text, italic }];
+
+test('verse text: every verse of all five Bibles keeps its longest word whole at the largest text size, under a card and in the reader, and still grows', () => {
+  const { displayRuns, splitTitle } = require('../src/bible/core') as typeof import('../src/bible/core');
+  const { verseScale, readWords, TITLE_SIZE } = require('../src/ui/scripture') as typeof import('../src/ui/scripture');
+  const { declarationScale } = require('../src/screens/daily/DeclarationVerse') as typeof import('../src/screens/daily/DeclarationVerse');
+  const readerInset = 3 + 8;
+  for (const code of ['kjv', 'rv1909', 'krv', 'cuvs', 'cuvt']) {
+    const db = new DatabaseSync(`src/bible/data/${code}.db`, { readOnly: true });
+    let rows: Array<{ book: string; chapter: number; verse: number; text: string }>;
+    try { rows = db.prepare('SELECT book, chapter, verse, text FROM verses').all() as typeof rows; } finally { db.close(); }
+    assert.ok(rows.length > 31000, `${code}: the whole Bible was read (${rows.length})`);
+    const broken: string[] = [];
+    let thinnest = 1, thinAt = '';
+    for (const row of rows) {
+      const { title, text } = splitTitle(row.text, row);
+      const at = `${row.book} ${row.chapter}:${row.verse}`;
+      const verseEm = widestIn(displayRuns(text), SERIF), titleEm = widestIn(plain(readWords(title), true), SERIF);
+      const under = widestIn(plain(readWords(text)), FIGTREE);
+      for (const width of [320, 390]) {
+        // Under a card and in a moment (serif 18), and in the reader's rows.
+        for (const [where, inset, room] of [['card', ui.CARD_INSET, cardRoom(width)], ['reader', readerInset, width - 2 * ui.styles.wrap.paddingHorizontal - readerInset]] as const) {
+          const scale = Math.min(LARGEST, verseScale({ title, text }, 18, width, inset));
+          const used = Math.max(verseEm * 18, titleEm * TITLE_SIZE) * scale / room;
+          if (used > 1) broken.push(`${where} ${width} ${at}`);
+          // It stops no earlier than it must: the estimate is close to the real font.
+          if ((code === 'kjv' || code === 'rv1909') && scale < LARGEST && scale > 1 && used < thinnest) { thinnest = used; thinAt = `${where} ${width} ${at} at ${scale}`; }
+        }
+        // The paragraph under the daily declaration (Figtree 14).
+        const small = Math.min(LARGEST, declarationScale(readWords(text), readWords(title), width));
+        if (Math.max(under * 14, titleEm * TITLE_SIZE) * small > cardRoom(width)) broken.push(`declaration ${width} ${at}`);
+      }
+    }
+    assert.deepEqual(broken.slice(0, 5), [], `${code}: ${broken.length} verses break a word`);
+    assert.ok(thinnest >= 0.9, `${code}: a verse stops growing with ${Math.round((1 - thinnest) * 100)}% of its line unused (${thinAt})`);
+  }
+});
+
+/** The width the screen leaves this Text: the phone's column, less every host box around it. */
+function roomFor(node: ReactTestInstance, width: number) {
+  const chain: ReactTestInstance[] = [];
+  for (let n: ReactTestInstance | null = node; n; n = n.parent) if (typeof n.type === 'string') chain.unshift(n);
+  let room = Math.min(width, ui.styles.wrap.maxWidth);
+  for (const n of chain) for (const raw of [n.props.contentContainerStyle, n.props.style]) {
+    const look = flatStyle(typeof raw === 'function' ? raw({ pressed: false }) : raw);
+    if (typeof look.maxWidth === 'string') room *= parseFloat(look.maxWidth) / 100;
+    for (const side of ['Left', 'Right']) {
+      room -= Number(look[`padding${side}`] ?? look.paddingHorizontal ?? look.padding ?? 0);
+      room -= Number(look[`margin${side}`] ?? look.marginHorizontal ?? look.margin ?? 0);
+      room -= Number(look[`border${side}Width`] ?? look.borderWidth ?? 0);
+    }
+  }
+  return room;
+}
+
+/** Every verse on this screen stops growing before its longest word is wider than the room the screen gives it. */
+async function versesStayWhole(tree: ReactTestRenderer, width: number, language: string, where: string, isVerse = (n: ReactTestInstance) => n.props.testID === 'scripture-text') {
+  const shown = () => host(tree, 'Text').filter(isVerse);
+  for (const t0 = Date.now(); Date.now() - t0 < 5000 && !shown().length; ) await act(async () => { await new Promise(r => setTimeout(r, 25)); });
+  assert.ok(shown().length, `${where}: a verse is on the screen: ${strings(tree)}`);
+  let held = 0;
+  for (const verse of shown()) {
+    let cap: number | undefined, size: number | undefined, family: string | undefined, strategy: string | undefined;
+    for (let n: ReactTestInstance | null = verse; n; n = n.parent) {
+      if ((n.type as unknown) !== 'Text') continue;
+      cap ??= n.props.maxFontSizeMultiplier ?? undefined;
+      strategy ??= n.props.lineBreakStrategyIOS;
+      size ??= flatStyle(n.props.style).fontSize as number | undefined;
+      family ??= flatStyle(n.props.style).fontFamily as string | undefined;
+    }
+    const words = written(verse);
+    assert.ok(cap !== undefined && Number.isFinite(cap) && cap >= 1, `${where}: the verse has its own limit: ${words.slice(0, 60)}`);
+    assert.ok(size && family, `${where}: the verse's size and font were read`);
+    const title = verse.findAll(n => (n.type as unknown) === 'Text' && n.props.testID === 'psalm-title').map(written).join('');
+    const body = words.slice(title.length);
+    const scale = Math.min(LARGEST, cap);
+    const px = Math.max(widestIn(plain(body), family.startsWith('Figtree') ? FIGTREE : SERIF) * size, widestIn(plain(title, true), SERIF) * 13) * scale;
+    const room = roomFor(verse, width);
+    assert.ok(room <= width - 2 * ui.styles.wrap.paddingHorizontal, `${where}: the screen's padding was read (${room})`);
+    assert.ok(px <= room, `${where}: a word is ${Math.round(px)} wide in ${Math.round(room)}: ${words.slice(0, 80)}`);
+    if (language === 'ko') assert.equal(strategy, 'hangul-word', `${where}: Korean wraps between words`);
+    if (scale < LARGEST) held++;
+  }
+  return held;
+}
+
+test('verse text: the declaration verse, a moment, a story, the player, chat and the reader all hold a verse to the room they give it, 320 and 390 wide', async () => {
+  (globalThis as any).__pbsFontScale = LARGEST;
+  const faith = (language: string): Settings => ({ ...base, language, journey: 'psalm-nights' } as Settings);
+  const held = new Map<string, number>();
+  const check = async (surface: string, width: number, language: string, render: () => Promise<ReactTestRenderer>, after?: (tree: ReactTestRenderer) => Promise<void>, isVerse?: (n: ReactTestInstance) => boolean) => {
+    (globalThis as any).__pbsWidth = width;
+    (globalThis as any).__pbsLocale = language;
+    clearNights();
+    const tree = await asPaid(render);
+    try {
+      await after?.(tree);
+      held.set(surface, (held.get(surface) ?? 0) + await versesStayWhole(tree, width, language, `${surface}, ${language}, ${width} wide`, isVerse));
+    } finally { await closePaid(tree); }
+  };
+  try {
+    ownPlayer();
+    fakeAudio();
+    for (const width of [320, 390]) for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant']) {
+      await check('under Morning Word', width, language, () => mount('dailyPage', faith(language), { page: 'declaration' }));
+      await check('a moment', width, language, () => mount('moment', faith(language), { id: 'grief' }));
+      await check('the reader', width, language, () => mount('biblePage', faith(language), { page: 'chapter', book: 'ISA', chapter: '8', verse: '1' }), async tree => {
+        // A highlighted row is indented: highlight the chapter's widest word, which then has the least room.
+        const verses = () => host(tree, 'Text').filter(n => n.props.testID === 'scripture-text');
+        for (const t0 = Date.now(); Date.now() - t0 < 5000 && !verses().length; ) await act(async () => { await new Promise(r => setTimeout(r, 25)); });
+        const widest = verses().reduce((a, b) => widestIn(plain(written(b)), SERIF) > widestIn(plain(written(a)), SERIF) ? b : a);
+        const at = verses().indexOf(widest);
+        // The verse she arrived at is already open; pressing it again would close it.
+        if (!widest.props.accessibilityState.expanded) await act(async () => widest.props.onPress());
+        const labels = require(`../src/i18n/${language}.json`) as Record<string, string>;
+        const link = () => button(tree, labels['reader.highlight']) ?? button(tree, labels['reader.unhighlight']);
+        for (const t0 = Date.now(); Date.now() - t0 < 5000 && !link(); ) await act(async () => { await new Promise(r => setTimeout(r, 25)); });
+        // The exact button: in Chinese the word for it is also inside other labels, so a press by words hits the wrong one.
+        const mark = button(tree, labels['reader.highlight']);
+        if (mark) await act(async () => mark.props.onPress());
+        for (const t0 = Date.now(); Date.now() - t0 < 5000 && !button(tree, labels['reader.unhighlight']); ) await act(async () => { await new Promise(r => setTimeout(r, 25)); });
+        let indented = 0;
+        for (let n: ReactTestInstance | null = verses()[at]; n; n = n.parent) if ((n.type as unknown) === 'View') indented = Math.max(indented, Number(flatStyle(n.props.style).borderLeftWidth ?? 0));
+        assert.equal(indented, 3, `the reader, ${language}, ${width} wide: the widest verse is highlighted`);
+      });
+    }
+    for (const width of [320, 390]) for (const language of ['en', 'es']) {
+      await check('a story', width, language, () => mount('dailyPage', faith(language), { page: 'story' }));
+      // Every track with its own verse, one for each passage: the longest word among them is what the room must hold.
+      const tracks = [...new Map(audioTracks.filter(t => t.lang === language && t.scriptureRef).map(t => [t.scriptureRef, t])).values()];
+      assert.ok(tracks.length > 0, `${language}: a track with a verse`);
+      for (const track of tracks) await check('the player', width, language, () => mount('listen', { ...faith(language), journey: language === 'en' ? 'hush-harbor' : 'mi-refugio' } as Settings, { track: track.sha256 }));
+    }
+    const fetch = globalThis.fetch;
+    local.set('peace-be-still-chat-disclosure-v2', 'yes');
+    try {
+      for (const width of [320, 390]) for (const [language, code, translation] of [['en', 'kjv', 'KJV'], ['es', 'rv1909', 'RV1909'], ['ko', 'krv', 'KRV']]) {
+        const db = new DatabaseSync(`src/bible/data/${code}.db`, { readOnly: true });
+        const text = String(db.prepare("SELECT text FROM verses WHERE book = 'ISA' AND chapter = 8 AND verse = 1").get()!.text);
+        db.close();
+        globalThis.fetch = async url => String(url).endsWith('/chat')
+          ? Response.json({ kind: 'answer', ai: true, text: 'An answer.', scripture: [{ ref: 'Isaiah 8:1', text, translation }], remaining: 9, limit: 50, reminder: false })
+          : Response.json({ private: false });
+        const words = require(`../src/i18n/${language}.json`)['chat.send'] as string;
+        // The chat's verse carries no testID: it is the Text whose words are the verse's.
+        const said = (require('../src/ui/scripture') as typeof import('../src/ui/scripture')).readWords(text);
+        await check('chat', width, language, () => mount('chat', faith(language)), async tree => {
+          await type(tree, 'one');
+          await press(tree, words);
+          await settle();
+        }, n => written(n) === said);
+      }
+    } finally {
+      globalThis.fetch = fetch;
+      local.delete('peace-be-still-chat-disclosure-v2');
+      local.delete('peace-be-still-chat-overflow-day');
+    }
+    // Each surface was really put under strain: at least one of its verses had to stop short of the largest size.
+    for (const surface of ['under Morning Word', 'a moment', 'the reader', 'a story', 'the player', 'chat']) assert.ok((held.get(surface) ?? 0) > 0, `${surface}: ${[...held].join(' ')}`);
+  } finally {
+    (globalThis as any).__pbsFontScale = undefined;
+    (globalThis as any).__pbsWidth = undefined;
+    (globalThis as any).__pbsLocale = 'en';
   }
 });

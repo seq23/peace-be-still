@@ -6,11 +6,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { randomUUID } from 'expo-crypto';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text, TextInput } from '../ui/Text';
 import { parseReference, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core';
 import { ScriptureText } from '../ui/scripture';
-import { NAME_SCALE, noTracking, useBigText } from '../ui';
+import { NAME_SCALE, noTracking, styles as ui, useBigText } from '../ui';
 import type { Key, Language } from '../i18n';
 import { crisisLinks as linksFor, type HelpLink } from './crisisLines';
 import { FREE_CHAT_MESSAGES, offersPlans, PAID_CHAT_MESSAGES, TEEN_AI_ANSWERS_DAILY } from '../gates';
@@ -95,6 +95,10 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const t = useT('journey') as T;
   const c = usePalette();
   const bigText = useBigText();
+  // What a quoted verse loses beyond the screen's padding: the reply is 92% of the column, and both it and the
+  // verse's own box have 14 of padding each side (the reply a border too).
+  const { width } = useWindowDimensions();
+  const verseInset = 0.08 * (Math.min(width, ui.wrap.maxWidth) - 2 * ui.wrap.paddingHorizontal) + 2 * (s.bot.padding + s.bot.borderWidth) + 2 * s.verse.padding;
   const router = useRouter();
   // accepted: she read that answers are AI (every lane). freeOk: her yes to the free lane's data use.
   const [accepted, setAccepted] = useState<boolean | null>(null);
@@ -297,7 +301,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           {e.res.scripture.map(v => <View key={v.ref} style={s.verse}>
             {/* A translation with a credit line names itself once, in the credit under the verse. */}
             <Text style={[s.ref, noTracking(v.ref)]}>{TRANSLATION_CREDIT[v.translation] ? v.ref : `${v.ref} · ${TRANSLATION_NAME[v.translation]}`}</Text>
-            <ScriptureText text={v.text} at={parseReference(v.ref)} style={s.verseText} />
+            <ScriptureText text={v.text} at={parseReference(v.ref)} style={s.verseText} inset={verseInset} />
             {TRANSLATION_CREDIT[v.translation] ? <Text style={[s.ref, noTracking(TRANSLATION_CREDIT[v.translation])]}>{TRANSLATION_CREDIT[v.translation]}</Text> : null}
           </View>)}
           {(e.res.kind === 'crisis' || e.res.helpLines) && crisisLinks(e.res, t.locale).map(l => <Pressable key={l.url} accessibilityRole="link" {...lineLinkProps(l.url)} style={[s.link, { borderColor: c.accent }]}>

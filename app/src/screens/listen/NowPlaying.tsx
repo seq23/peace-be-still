@@ -1,5 +1,5 @@
 import { contentLanguage, isCjk } from '../../i18n';
-import { NAME_SCALE, noTracking, NightStatusBar } from '../../ui';
+import { NAME_SCALE, noTracking, NightStatusBar, styles as ui } from '../../ui';
 import { useIsFocused, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -205,7 +205,7 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
           <Text style={styles.note}>{`${t('listen.minutes', { minutes: Math.max(1, Math.round(track.seconds / 60)) })} · ${privateStream?.aiLabel ?? t('listen.aiVoice')}`}</Text>
         </View>
         {verse && <View style={styles.verse}>
-          <ScriptureText text={verse.text} at={verse} style={styles.verseText} testID="scripture-text" />
+          <ScriptureText text={verse.text} at={verse} style={styles.verseText} testID="scripture-text" inset={2 * (styles.content.padding - ui.wrap.paddingHorizontal)} />
           <Text style={[styles.reference, isCjk(t.locale) ? { letterSpacing: 0 } : undefined]}>{track.kind === 'psalms' ? `${trackTitle(track, contentLanguage(t.locale))}:${verse.verse}` : formatReference(verse, t.locale)} · {translation}</Text>
         </View>}
         {untimedResponses && <View style={styles.responses}>
