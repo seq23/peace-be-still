@@ -9,7 +9,7 @@ import { Platform } from 'react-native';
 import { prepareAudioSession } from '../player/adapters';
 import { isOwnNightPreview } from './api';
 import { RECORDING_MAX_SECONDS } from './limits';
-import type { BedOutput, VoiceOutput } from './night';
+import { fadeAt, type BedOutput, type VoiceOutput } from './night';
 import { createDeclarations, isDeclarationRef } from '../ownVoice/declarations';
 import { backupExclude, DECLARATIONS_FOLDER, emptyNightsFolder, ensureKeptFolder, excludeKeptFolder, keptFolder } from './folder';
 import { createSavedNights, recordingRef, type RemoveFile, SAVED_NIGHTS_KEY } from './saved';
@@ -72,8 +72,9 @@ export function phoneVoice(scene: string, lang: 'en' | 'es'): VoiceOutput {
   };
 }
 
+const FADE_STEP_MS = 50;
 /** Her recording, once per saying; a file that is missing, will not play or never ends is a failed saying, never a hang. */
-export function recordingVoice(ref: string): VoiceOutput {
+export function recordingVoice(ref: string, fade = false): VoiceOutput {
   let player: AudioPlayer | null = null;
   let settle: (() => void) | null = null;
   const release = () => { player?.pause(); player?.remove(); player = null; };
@@ -85,9 +86,11 @@ export function recordingVoice(ref: string): VoiceOutput {
       if (!recordingExists(ref)) { reject(new Error('RECORDING_MISSING')); return; }
       const current = createAudioPlayer({ uri: recordingUri(ref) });
       player = current;
-      current.volume = volume;
+      current.volume = fade ? 0 : volume;
       let sub: { remove(): void } | null = null;
+      const easing = fade ? setInterval(() => { if (player === current) current.volume = volume * fadeAt(current.currentTime, current.duration); }, FADE_STEP_MS) : null;
       const done = (error?: unknown) => {
+        if (easing) clearInterval(easing);
         clearTimeout(timer); sub?.remove(); settle = null;
         if (error) reject(error); else resolve();
       };

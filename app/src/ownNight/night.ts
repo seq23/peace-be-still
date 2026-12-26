@@ -28,6 +28,10 @@ export function bedVolumeAt(elapsed: number, total: number): number {
   if (left <= 0) return 0;
   return left < BED_FADE_S ? BED_VOLUME * (left / BED_FADE_S) : BED_VOLUME;
 }
+/** A recorded declaration eases in and out, so it never starts or stops with a click in a quiet room. */
+export const CLIP_FADE_S = 0.3;
+/** The share of its volume a clip has at this second of it. A length not yet known fades in only. */
+export const fadeAt = (at: number, duration: number) => clamp(Math.min(at, (duration > 0 ? duration : Infinity) - at) / CLIP_FADE_S);
 /** The last moment a saying may start: it must finish before the bed starts fading. */
 export const lastStart = (total: number, sayS: number) => total - BED_FADE_S - sayS;
 

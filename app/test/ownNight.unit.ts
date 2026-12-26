@@ -7,7 +7,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { canUse } from '../src/gates';
 import { OWN_NIGHT_MINUTES, RECORDING_MAX_SECONDS, SAVED_NIGHTS_MAX, SCENE_MESSAGE_COST } from '../src/ownNight/limits';
-import { BED_FADE_S, BED_VOLUME, BED_WAIT_TICKS, GAP_END_S, GAP_START_S, LEAD_IN_S, VOICE_END, VOICE_FAILS_MAX, VOICE_START, bedVolumeAt, createNight, spokenSeconds, voiceVolumeAt } from '../src/ownNight/night';
+import { BED_FADE_S, BED_VOLUME, BED_WAIT_TICKS, CLIP_FADE_S, GAP_END_S, GAP_START_S, LEAD_IN_S, VOICE_END, VOICE_FAILS_MAX, VOICE_START, bedVolumeAt, createNight, fadeAt, spokenSeconds, voiceVolumeAt, type VoiceOutput } from '../src/ownNight/night';
+import { rotationVoice } from '../src/ownVoice/rotation';
 import { createSavedNights, parseNights, SAVED_NIGHTS_KEY, type SavedNight, type Phone } from '../src/ownNight/saved';
 
 function fakeNight(sayS = 10, failing = false) {
@@ -503,4 +504,31 @@ test('the sweep removes only files no row names, and nothing when there is no li
   const none = rows(null, ['n1-1700.m4a']);
   await none.s.sweep();
   assert.deepEqual(none.removed, []);
+});
+
+test('a recording comes in and goes out over 0.3 seconds, never with a click', () => {
+  assert.equal(CLIP_FADE_S, 0.3);
+  assert.equal(fadeAt(0, 10), 0);
+  assert.equal(fadeAt(0.15, 10), 0.5);
+  assert.equal(fadeAt(5, 10), 1);
+  assert.ok(fadeAt(9.85, 10) > 0.49 && fadeAt(9.85, 10) < 0.51);
+  assert.equal(fadeAt(10.4, 10), 0);
+  // A length the phone does not know yet: fades in only.
+  assert.equal(fadeAt(5, 0), 1);
+  assert.equal(fadeAt(5, NaN), 1);
+});
+
+test('her recordings take turns, oldest first, then round again, and one plays at a time', async () => {
+  const events: string[] = [];
+  const voice = (name: string): VoiceOutput => ({
+    say: async volume => { events.push(`say:${name}:${volume}`); },
+    stop: () => { events.push(`stop:${name}`); },
+  });
+  const turns = rotationVoice([voice('a'), voice('b')]);
+  await turns.say(0.5);
+  await turns.say(0.4);
+  await turns.say(0.3);
+  turns.stop();
+  assert.deepEqual(events, ['say:a:0.5', 'stop:a', 'say:b:0.4', 'stop:b', 'say:a:0.3', 'stop:a']);
+  await assert.rejects(rotationVoice([]).say(1), /RECORDING_MISSING/);
 });
