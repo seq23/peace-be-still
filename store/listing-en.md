@@ -13,13 +13,15 @@ Terms of use (EULA) URL: https://peacebestillapp.com/terms
 Description first 3 lines:
 A great calm, every night.
 Peace Be Still is one quiet place for the end of the day and the start of the next: whispered Bible ASMR sleep sessions to fall asleep to, KJV Psalms, a word for the morning, and a calm chat to talk things through.
-Choose your way in: God's Word, or meditation & mindset. Each one is its own space, and you can switch any time in Settings.
+Choose your way in: God's Word, or meditation & creating your reality. Each one is its own space, and you can switch any time in Settings.
 
 Description body:
+In meditation & creating your reality: My wish, with six quiet ways to keep it, and My board for pictures of what you wish for (6 pictures free; a plan adds more). Your pictures stay on your phone and are never uploaded.
+
 WHAT YOU GET FREE, AND IT STAYS FREE
 • Full Bible to read, with most chapters read aloud
 • Today's story and a fresh word for each morning
-• Story Shorts: Bible stories as one-minute videos, in English and Spanish. Today's and the first 3 are free
+• Story Shorts, in With God's Word: Bible stories as one-minute videos, in English and Spanish. The first 3 are free, and so is today's when there is one
 • Your first whispered sleep night, then one every week
 • Calm chat: one chat a day, up to 5 messages (ages 13 to 17: one AI answer a day)
 • Basic 7-day plans, saved verses, a journal, a streak that never scolds, and verse cards to share
@@ -35,7 +37,7 @@ WHAT A PAID PLAN ADDS (MONTHLY OR YEARLY)
 STORIES TOLD YOUR WAY
 • Bible stories for adults and teens, each with its passage named, in plain words or in a Black church voice
 • Young Faith, for ages 13 to 17: a short story and a declaration every day
-• Hush Harbor, for when you want to talk it through the way you would with family
+• Hush Harbor · Black Bible Chat & Stories, for when you want to talk it through the way you would with family
 • Mi Refugio: stories, nights and chat in Spanish
 
 FOR THE END OF THE DAY

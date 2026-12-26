@@ -138,8 +138,8 @@ const playFieldsOf = (text: string) => ({ title: field(text, 'Title') ?? '', sho
 const playListings = { 'en-US': playFieldsOf(read('store/google-play/listing-en.md')), 'es-US': playFieldsOf(read('store/google-play/listing-es.md')), 'ko-KR': playFieldsOf(read('store/google-play/listing-ko.md')), 'zh-CN': playFieldsOf(read('store/google-play/listing-zh-CN.md')), 'zh-TW': playFieldsOf(read('store/google-play/listing-zh-TW.md')) };
 // What's new in this version (App Store and Google Play release notes), per locale.
 const whatsNew = Object.fromEntries([...read('store/whats-new.md').matchAll(/^## (\S+)\n([\s\S]+?)(?=\n## |$)/gm)].map(m => [m[1], m[2].trim()]));
-// Google Play's release notes per Play locale: its own en/es words (Android cannot record), the ko/zh words as is.
-const playNotes: Record<keyof typeof playListings, string> = { 'en-US': whatsNew['play-en-US'], 'es-US': whatsNew['play-es-MX'], 'ko-KR': whatsNew.ko, 'zh-CN': whatsNew['zh-Hans'], 'zh-TW': whatsNew['zh-Hant'] };
+// Google Play's release notes per Play locale: its own words (Android cannot record; its ko/zh words are loaded separately).
+const playNotes: Record<keyof typeof playListings, string> = { 'en-US': whatsNew['play-en-US'], 'es-US': whatsNew['play-es-MX'], 'ko-KR': whatsNew['play-ko-KR'], 'zh-CN': whatsNew['play-zh-CN'], 'zh-TW': whatsNew['play-zh-TW'] };
 // Google Play custom store listings (store/google-play/custom/<page>.md, one per App Store custom product page): each
 // listing's text per Play language, its door, and its unique-URL parameter (Play: lowercase letters, digits, . - _ ~).
 type PlayCustom = { slug: string; door: string; param: string; url: string; lang: string; pictures: string[]; sections: { locale: string; title: string; short: string; full: string }[] };
@@ -420,17 +420,17 @@ test('every free chat count in a store, review or legal file, in every language,
 });
 
 test('what\'s new: every store language, within Play\'s 500 characters, names the God\'s Word door and Story Shorts as the app shows them, and never Write your own night where phones do not show it', () => {
-  assert.deepEqual(Object.keys(whatsNew).sort(), ['en-US', 'es-MX', 'ko', 'play-en-US', 'play-es-MX', 'zh-Hans', 'zh-Hant']);
+  assert.deepEqual(Object.keys(whatsNew).sort(), ['en-US', 'es-MX', 'ko', 'play-en-US', 'play-es-MX', 'play-ko-KR', 'play-zh-CN', 'play-zh-TW', 'zh-Hans', 'zh-Hant']);
   const ownNight = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
   // 1.0.3: every note names Story Shorts and the door it lives in by the words the app shows in that language.
-  const langOf: Record<string, string> = { 'en-US': 'en', 'es-MX': 'es', ko: 'ko', 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant', 'play-en-US': 'en', 'play-es-MX': 'es' };
+  const langOf: Record<string, string> = { 'en-US': 'en', 'es-MX': 'es', ko: 'ko', 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant', 'play-en-US': 'en', 'play-es-MX': 'es', 'play-ko-KR': 'ko', 'play-zh-CN': 'zh-Hans', 'play-zh-TW': 'zh-Hant' };
   for (const [locale, text] of Object.entries(whatsNew)) {
     const t = JSON.parse(read(`app/src/i18n/${langOf[locale]}.json`)) as Record<string, string>;
     for (const key of ['shorts.label', 'door.faith.title']) assert.ok(t[key] && text.includes(t[key]), `${locale}: the note does not name ${key} ("${t[key]}") as the app shows it`);
   }
   for (const [locale, text] of Object.entries(whatsNew)) {
     assert.ok([...text].length >= 40 && [...text].length <= 500, `${locale}: ${[...text].length} characters`);
-    if (/^(?:ko|zh)/.test(locale)) for (const title of ownNight) assert.ok(!text.includes(title), `${locale} names ${title}, which Korean and Chinese phones never show`);
+    if (/^(?:play-)?(?:ko|zh)/.test(locale)) for (const title of ownNight) assert.ok(!text.includes(title), `${locale} names ${title}, which Korean and Chinese phones never show`);
   }
 });
 
