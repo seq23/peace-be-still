@@ -6912,7 +6912,7 @@ test('own voice: a free adult sees the offer under Mark as said, and no card on 
   clearNights();
   calls = [];
   const word = await freeVoice('dailyPage');
-  assert.ok(!strings(word).includes(en['ownVoice.link']), strings(word));
+  assert.ok(!texts(word).includes(en['ownVoice.link']), strings(word)); // the offer begins with the link's words, so the link is matched whole
   await press(word, en['ownVoice.offer']);
   assert.deepEqual(calls.filter(call => call[0] === 'push').pop(), ['push', '/paid']);
   await act(async () => word.unmount());
