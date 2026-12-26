@@ -627,8 +627,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const stopped = (text: string) => ({ helpLines: true, text: `${text}\n\n${helpLinesText(v.lang, region, band)}` });
   // No answer model reads her words on a limit or resting reply, so the safety reader does (Workers AI, no paid
   // call): a danger line after the free messages must get the card, never a price. High is the card; low is her
-  // region's help lines with no offer. With no reader, the word checks we already have still decide (no AI call): a
-  // hit is the help lines with no offer, not the card, because it also hits "I don't know how to pray".
+  // region's help lines with no offer. With the reader down or unable to answer (timeout, error, odd answer, a cap),
+  // nobody has judged her words, so the reply is the help lines with no offer (26 Dec 2026). The word checks we
+  // already have keep running (no AI call): a hit is no offer, not the card, because it also hits "I don't know how
+  // to pray".
   const soundsUnsafe = () => crisisLevel(turns, { verdict: 'down' }).level !== 'none' || saysNotSafe(checkInQuestion[v.lang], last);
   // A message sent in a loop must not spend the safety budget teens share, so each install gets WALL_READS_DAILY reads
   // here (day counter, "wall:" key); past that, the help lines with no offer. A counter that fails never stops a read.
@@ -643,7 +645,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (!(await mayRead())) return send(false);
     const c = await confirm();
     if (c.level === 'high') return crisisReply(c.kind, c.layer);
-    return send(c.level === 'none' && !soundsUnsafe());
+    return send(c.level === 'none' && c.read !== 'down' && !soundsUnsafe());
   };
   // Free chat resting on the free lane: the help lines, then the invite (never on a reply to danger; upgradeInvite).
   const invited = (text: string, offer: boolean) => offer ? { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text, band) } : stopped(text);
