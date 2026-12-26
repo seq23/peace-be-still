@@ -33,6 +33,9 @@ umask 077
   # never reads it (worker/test/controls.test.ts proves the free lane cannot see this name).
   [ -n "${PBS_GEMINI_API_KEY:-}" ] && echo "PBS_GEMINI_API_KEY=$PBS_GEMINI_API_KEY"
   [ -n "${DEV_LANE:-}" ] && echo "DEV_LANE=$DEV_LANE"
+  # A ceiling in dollars on every billed call this local Worker makes, reserved before each is sent
+  # (worker/scripts/paid-cap.ts; the count lives in local D1, so it holds across restarts).
+  [ -n "${DEV_PAID_CAP_USD:-}" ] && echo "DEV_PAID_CAP_USD=$DEV_PAID_CAP_USD"
   # Research runs (21 Nov 2026): the paid lane's route and model, its list prices, and the judge.
   for v in PAID_PROVIDER PAID_MODEL PAID_HOSTS PAID_BACKUP_MODEL MEMORY_EVERY PAID_ANSWER_MAX_TOKENS PAID_PRICE_IN_PER_M PAID_PRICE_OUT_PER_M PAID_PRICE_CACHED_PER_M CRISIS_MODEL WORKERS_AI_JUDGE_MODEL CHAT_GLOBAL_MESSAGES_DAILY CHAT_IP_MESSAGES_DAILY; do
     eval "x=\${DEV_$v:-}"; [ -z "$x" ] || echo "$v=$x"
