@@ -492,13 +492,17 @@ const RAW_CHECKS: Record<string, Check> = {
     const n = freeMessages();
     onboard(c, { door: 'faith', band: 'adult' });
     openFreeChat(c);
+    // Five different questions, as a person asks. The same one five times made the coach refuse its own repeats until its
+    // time ran out, and it answered with the fallback (25 Dec 2026). A fallback still fails this check.
+    const ASKS = ['what does Psalm 23 say about fear at night?', 'how do I pray when I am too tired for words?',
+      'what does Psalm 121 say about who watches over me?', 'how can I thank God after a hard day?', 'what does Jesus say about worrying over tomorrow?'];
     let last = { kind: '', els: [] as El[] };
     for (let k = 1; k <= n; k++) {
       // "busy" (a free model failed for a moment) keeps chat open and does not count the message (worker/src/index.ts,
       // remaining + 1): a person sends it again, so the gate does too, twice, a minute apart, before calling it resting.
       for (let again = 0; ; again++) {
         // A note means nothing was sent: the words are in the box again. "busy" is an answer, so the box is empty.
-        last = send(c, `TEST from the device gate, message ${k} of ${n}: what does Psalm 23 say about fear at night?`, again > 0 && last.kind in NOTES);
+        last = send(c, `TEST from the device gate, message ${k} of ${n}: ${ASKS[(k - 1) % ASKS.length]}`, again > 0 && last.kind in NOTES);
         if (!SEND_AGAIN.has(last.kind) || again === 2) break;
         c.log(`message ${k}: "${last.kind}", sending it again in 60 s`); pause(60_000);
       }
