@@ -525,6 +525,24 @@
           "DuckAssistBot": 7
         }
       }
+    },
+    "2026-12-26": {
+      "ai_visitors": {
+        "total": 0,
+        "by_engine": {},
+        "by_path": {},
+        "source": "web-analytics"
+      },
+      "ai_bot_hits": {
+        "total": 26,
+        "by_bot": {
+          "OAI-SearchBot (ChatGPT search)": 3,
+          "PerplexityBot": 3,
+          "GPTBot (OpenAI training)": 6,
+          "Meta-ExternalAgent": 12,
+          "DuckAssistBot": 2
+        }
+      }
     }
   }
 }

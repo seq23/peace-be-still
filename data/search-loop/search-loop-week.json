@@ -3,18 +3,18 @@
   "week": "2026-W52",
   "site": "peacebestillapp.com",
   "tier": "own",
-  "generated_at": "2026-12-25T17:21:04.006Z",
+  "generated_at": "2026-12-26T10:38:48.294Z",
   "state": "off",
   "published": 3,
   "indexed": 0,
   "pace": 0,
   "ai_visitors": 0,
-  "ai_bot_hits": 412,
+  "ai_bot_hits": 435,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 3,
-  "held_by_cap": 6,
+  "held_by_cap": 3,
   "redirected": [
     {
       "query": "free bible chat app",
@@ -93,7 +93,8 @@
     "Search loop is switched off (mode=off)",
     "site config lowers the mode to off",
     "BUILD skipped: mode=off",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 6 page(s) due, 1 checked, 0 changed"
+    "REFRESH: /questions/does-the-holy-bible-app-cost-money/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 5 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -237,5 +238,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/51821017516"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/51935807998"
 }
