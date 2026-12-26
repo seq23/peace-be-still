@@ -1,0 +1,40 @@
+#!/usr/bin/expect -f
+# Links the app's own distribution certificate to a new part of the app (the home-screen widget) and makes that
+# part's App Store profile. eas-cli does this only when it can ask (its non-interactive mode refuses: "Credentials are
+# not set up"), so this answers its two questions and no other: reuse the certificate, make the profile. Any other
+# question, or none answered in time, is a named stop; it never makes a new certificate. The tool's own output is not
+# printed (this repo is public and it lists the account's name and certificate).
+#   usage: link-signing.exp <command> [args...]
+log_user 0
+set timeout [expr {[info exists env(LINK_SIGNING_TIMEOUT)] ? $env(LINK_SIGNING_TIMEOUT) : 600}]
+set known {{Reuse this distribution certificate?} {Generate a new Apple Provisioning Profile?}}
+if {[llength $argv] == 0} { puts "NAMED STOP SIGNING_NO_COMMAND"; exit 3 }
+eval spawn $argv
+set text ""
+while {1} {
+  expect {
+    -re {\([Yy]/[Nn]\)} {
+      append text $expect_out(buffer)
+      # Colours and cursor moves are taken out first.
+      regsub -all {\x1b\[[0-9;?]*[A-Za-z]} $text "" plain
+      set answered 0
+      foreach q $known {
+        set hit [string last $q $plain]
+        # Nothing but this question's own text may stand between it and the (Y/n): no second question.
+        if {$hit >= 0 && [string first "?" $plain [expr {$hit + [string length $q]}]] < 0} {
+          puts "OUTPUT signing: answered yes to: $q"
+          send "y"
+          set answered 1
+          break
+        }
+      }
+      if {!$answered} { puts "NAMED STOP SIGNING_UNKNOWN_QUESTION"; catch {close}; exit 3 }
+      set text ""
+    }
+    eof { append text $expect_out(buffer); break }
+    timeout { puts "NAMED STOP SIGNING_NO_ANSWER"; catch {close}; exit 3 }
+  }
+}
+set status [lindex [wait] 3]
+if {$status != 0} { puts "NAMED STOP SIGNING_FAILED exit $status"; exit 3 }
+puts "OUTPUT signing: every part of the app has its certificate and profile"
