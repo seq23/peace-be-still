@@ -4,5 +4,5 @@
   "B": ["chat-free-limit", "chat-crisis-teen", "purchase-failed-cancel-stay-free"],
   "C": ["nights-audio", "purchase-buy-unlocks", "story-shorts"],
   "D": ["member-never-sees-buy", "purchase-restore"],
-  "E": ["own-night-record-delete", "teen-no-own-night"]
+  "E": ["own-night-record-delete", "teen-no-own-night", "declaration-record-delete"]
 }

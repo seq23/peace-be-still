@@ -9,7 +9,7 @@ It runs once on the finished change: `land` starts it on a pull request's last c
 | Build | What it is | Used by |
 |---|---|---|
 | store | Release for the Simulator, no RevenueCat key at all: the free lane of what ships, with RevenueCat's crash-on-a-test-key guard compiled in | first-open-morning-word, settings, korean, chinese, chat-free-limit, chat-crisis-teen, nights-audio |
-| gate | the same app sources with RevenueCat's Test Store key (repo secret `REVENUECAT_TEST_STORE_KEY`, through app.config.ts's `REVENUECAT_PBS_TEST_STORE` path) and RevenueCat's pod compiled with its `BYPASS_SIMULATED_STORE_RELEASE_CHECK` flag; purchases go through RevenueCat's Test Store dialog (Test valid purchase / Test failed purchase / Cancel) | purchase-buy-unlocks, purchase-failed-cancel-stay-free, member-never-sees-buy, purchase-restore, own-night-record-delete, teen-no-own-night |
+| gate | the same app sources with RevenueCat's Test Store key (repo secret `REVENUECAT_TEST_STORE_KEY`, through app.config.ts's `REVENUECAT_PBS_TEST_STORE` path) and RevenueCat's pod compiled with its `BYPASS_SIMULATED_STORE_RELEASE_CHECK` flag; purchases go through RevenueCat's Test Store dialog (Test valid purchase / Test failed purchase / Cancel) | purchase-buy-unlocks, purchase-failed-cancel-stay-free, member-never-sees-buy, purchase-restore, own-night-record-delete, teen-no-own-night, declaration-record-delete |
 
 Both builds turn over-the-air updates off (`EXUpdatesEnabled false`), so the bundle tested is this commit's. The
 workflow refuses a store app that carries the test key, any `test_` key or lacks RevenueCat's release guard, and a
@@ -44,6 +44,7 @@ and onboards like a person: the door, a birth year, a journey. Words are read fr
 | purchase-restore | paywall | Restore with nothing bought says so; after buying, Restore checks and answers paid (the Test Store restores the same install's customer only; a restore after a reinstall is Apple's receipt and is not tested here) |
 | own-night-record-delete | tap-through-own-night.json | written, recorded in her own voice, saved (the .m4a is on the phone), kept across a relaunch; Delete empties the list and removes the file, also after a relaunch |
 | teen-no-own-night | own-night-teen | a paid teen never sees or is sold Write your own night (price screen, Today, Nights, its link) |
+| declaration-record-delete | in-your-own-voice (from 1.1.0) | today's declaration recorded from Today (the .m4a is on the phone), played back and run as a night after a relaunch; Delete empties the shelf and removes the file, also after a relaunch |
 
 Results are `pass`, `fail` or `not-run`. A tap is made only where it reaches its target (`ui.ts` `clear()`). A target
 that cannot be made clear, a Simulator that does not answer, a resting live chat service are `not-run`, never a pass.
