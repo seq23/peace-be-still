@@ -1,6 +1,6 @@
 # Walks journeys.json in Chromium and WebKit (phone, tablet, desktop) on every pull request, against the site
 # Worker running locally with a local database, and crawls for dead ends. It never presses pay or send.
-# The walk runs as seven jobs side by side so the pull-request checks stay under five minutes (search readiness
+# The walk runs as nine jobs side by side so the pull-request checks stay under five minutes (search readiness
 # h5): the dead-end crawl in thirds, and the scroll check by browser and screen size. Run every part: a part checks
 # only its own share. The journeys themselves are walked in each. scripts/test/journeys-split.test.mjs holds the split.
 # The server and walk steps follow seq-bin's journeys.yml, which cannot pass --viewports or --shard.
@@ -19,15 +19,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [pages-1, pages-2, pages-3, chromium-phone, chromium-wide, webkit-phone, webkit-wide]
+        part: [pages-1, pages-2, pages-3, chromium-phone, chromium-tablet, chromium-desktop, webkit-phone, webkit-tablet, webkit-desktop]
         include:
           - { part: pages-1, flags: '--no-scroll --dead-ends --shard 1/3', browsers: chromium }
           - { part: pages-2, flags: '--no-scroll --dead-ends --shard 2/3', browsers: chromium }
           - { part: pages-3, flags: '--no-scroll --dead-ends --shard 3/3', browsers: chromium }
           - { part: chromium-phone, flags: '--browsers chromium --viewports phone,small', browsers: chromium }
-          - { part: chromium-wide, flags: '--browsers chromium --viewports tablet,desktop', browsers: chromium }
+          - { part: chromium-tablet, flags: '--browsers chromium --viewports tablet', browsers: chromium }
+          - { part: chromium-desktop, flags: '--browsers chromium --viewports desktop', browsers: chromium }
           - { part: webkit-phone, flags: '--browsers webkit --viewports phone,small', browsers: chromium webkit }
-          - { part: webkit-wide, flags: '--browsers webkit --viewports tablet,desktop', browsers: chromium webkit }
+          - { part: webkit-tablet, flags: '--browsers webkit --viewports tablet', browsers: chromium webkit }
+          - { part: webkit-desktop, flags: '--browsers webkit --viewports desktop', browsers: chromium webkit }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/checkout@v6
