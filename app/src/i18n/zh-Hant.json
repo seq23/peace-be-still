@@ -654,7 +654,7 @@
   "ownVoice.failed": "這段錄音沒有儲存成功。請再試一次。",
   "ownVoice.short": "錄音太短，無法儲存。請重新錄音，把話說完後點「停止」。",
   "ownVoice.full": "手機儲存空間快滿了。請清出空間後重新錄音。",
-  "ownVoice.shelfFull": "你已有 %{max} 段錄音。請在夜晚頁面刪除一段後再儲存。",
+  "ownVoice.shelfFull": "這扇門已有 %{max} 段錄音。請在夜晚頁面刪除其中一段後再儲存。",
   "ownVoice.saved": "已儲存。今晚可在夜晚頁面播放。",
   "ownVoice.saveFailed": "無法把這段錄音儲存到手機上。請再試一次。",
   "ownVoice.cardNote": "伴著安靜的聲響，聽著自己的聲音入睡。",

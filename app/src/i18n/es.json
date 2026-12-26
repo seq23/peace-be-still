@@ -654,7 +654,7 @@
   "ownVoice.failed": "Esa grabación no se guardó. Inténtalo otra vez.",
   "ownVoice.short": "Fue demasiado corta para guardarla. Graba otra vez, di todas las palabras y toca Detener.",
   "ownVoice.full": "Tu teléfono casi no tiene espacio. Libera espacio y graba otra vez.",
-  "ownVoice.shelfFull": "Tienes %{max} grabaciones. Borra una en Noches para guardar otra.",
+  "ownVoice.shelfFull": "Esta puerta ya tiene %{max} grabaciones. Borra una de ellas en Noches para guardar otra.",
   "ownVoice.saved": "Guardada. Suena esta noche desde Noches.",
   "ownVoice.saveFailed": "No se pudo guardar esa grabación en este teléfono. Inténtalo otra vez.",
   "ownVoice.cardNote": "Tus grabaciones, suaves sobre un sonido tranquilo mientras te duermes.",

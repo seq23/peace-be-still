@@ -22,7 +22,7 @@ const OPTIONS = { ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true };
 const NOTES = { stopped: 'ownNight.recordingStopped', quiet: 'ownNight.recordQuiet' } as const;
 const PROBLEMS = { denied: 'ownNight.micDenied', failed: 'ownNight.recordFailed', short: 'ownNight.recordShort', full: 'ownNight.phoneFull' } as const;
 
-type Props = { nightId: string; lang: 'en' | 'es'; recording?: string; onRecorded: (uri: string, seconds: number) => void;
+type Props = { nightId: string; lang: 'en' | 'es'; recording?: string; onRecorded: (uri: string, seconds: number, interrupted?: boolean) => void;
   /** Told while the microphone is on, so the night is not saved without what she is saying. */
   onBusy?: (recording: boolean) => void };
 
@@ -108,7 +108,7 @@ export function useTake(keep: (uri: string) => string, onRecorded: Props['onReco
       const uri = recorder.uri;
       if (ms < MIN_KEPT_MS) { dropCapture(captured.current); setState('short'); return; }
       if (!uri) throw new Error('NO_RECORDING');
-      onRecorded(keep(uri), Math.min(Math.max(1, Math.round(ms / 1000)), RECORDING_MAX_SECONDS));
+      onRecorded(keep(uri), Math.min(Math.max(1, Math.round(ms / 1000)), RECORDING_MAX_SECONDS), interrupted);
       setState(interrupted ? 'stopped' : loudest.current !== null && loudest.current < QUIET_DB ? 'quiet' : 'idle');
     } catch {
       dropCapture(captured.current);
