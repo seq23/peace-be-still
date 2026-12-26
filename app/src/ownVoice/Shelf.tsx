@@ -7,7 +7,7 @@ import { PlayBack } from '../ownNight/Recorder';
 import { Choices } from '../ownNight/Screen';
 import { useT } from '../settings';
 import { fonts } from '../theme/tokens';
-import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, usePalette } from '../ui';
+import { BackLink, Body, Card, Label, PillButton, Screen, SpokenWords, TextLink, Title, usePalette } from '../ui';
 import { Text } from '../ui/Text';
 import type { Declaration, Declarations } from './declarations';
 import { DeclarationPlay } from './Play';
@@ -63,7 +63,7 @@ export function DeclarationShelf({ paid, store = declarations, back }: { paid: b
       </> : <Body muted={false}>{t('ownVoice.locked')}</Body>}
       {list.map(row => <Card key={row.id} style={{ gap: 6 }}>
         <Label>{new Date(row.savedAt).toLocaleDateString(t.locale, { month: 'short', day: 'numeric' })}</Label>
-        <Body muted={false} style={{ fontFamily: fonts.serif }}>{row.words}</Body>
+        <SpokenWords size={16}>{row.words}</SpokenWords>
         <PlayBack key={row.recording} uri={row.recording} />
         {asking === row.id ? <>
           <Body muted={false}>{t('ownVoice.deleteConfirm')}</Body>

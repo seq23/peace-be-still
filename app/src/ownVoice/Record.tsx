@@ -7,7 +7,7 @@ import { PlayBack, useTake } from '../ownNight/Recorder';
 import { DeclarationVerse } from '../screens/daily/DeclarationVerse';
 import { useT } from '../settings';
 import { fonts } from '../theme/tokens';
-import { BackLink, Body, Card, PillButton, Screen, TextLink, Title, usePalette } from '../ui';
+import { BackLink, Body, Card, PillButton, Screen, SpokenWords, TextLink, Title, usePalette } from '../ui';
 import { Text } from '../ui/Text';
 import { sameWords, type Declaration, type Declarations, type Spoken } from './declarations';
 
@@ -72,7 +72,7 @@ export function RecordDeclaration({ spoken, store = declarations, back, hear }: 
     <BackLink onPress={back}>{t('common.back')}</BackLink>
     <Title>{t('ownVoice.title')}</Title>
     <Card>
-      <Body muted={false} size={21} style={{ fontFamily: fonts.serif }}>{spoken.words}</Body>
+      <SpokenWords>{spoken.words}</SpokenWords>
       {spoken.passage ? <DeclarationVerse passage={spoken.passage} /> : null}
     </Card>
     <Body size={14}>{t('ownVoice.onlyYourself')} {t('ownVoice.stays')}</Body>

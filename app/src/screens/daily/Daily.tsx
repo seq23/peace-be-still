@@ -9,7 +9,7 @@ import { offersPlans, type Feature } from '../../gates';
 import { usePurchases, useCanUse } from '../../purchases/provider';
 import { useSettings, useT } from '../../settings';
 import { fonts } from '../../theme/tokens';
-import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, usePalette } from '../../ui';
+import { BackLink, Body, Card, Label, PillButton, Screen, SpokenWords, TextLink, Title, usePalette } from '../../ui';
 import { ShareCard } from '../../share/ShareCard';
 import { dayKey, type Settings } from '../../model';
 import type { Key } from '../../i18n';
@@ -147,7 +147,7 @@ export function Daily({ page, back, read, upgrade, open, record, id, now = new D
     {page === 'declaration' && word.dawn && <DawnMorning dawn={word.dawn} done={state.value.declarations.includes(today)} ready={state.ready} prayed={said}
       below={record && <OwnVoiceLink record={record} upgrade={upgrade} />} />}
     {page === 'declaration' && !word.dawn && <Card>
-      <Body muted={false} size={21} style={{ fontFamily: fonts.serif }}>{line}</Body>
+      <SpokenWords>{line}</SpokenWords>
       {word.passage && <>
         <DeclarationVerse passage={word.passage} />
         {/* A Korean or Chinese card's line already is the prayer: it is said once, never twice. */}
@@ -173,7 +173,7 @@ export function Daily({ page, back, read, upgrade, open, record, id, now = new D
       {word.topic && <>
         <Label>{t('declaration.inTopic', { topic: t(topicNames[word.topic]) })}</Label>
         {topicLines.map(item => <Card key={item.id} style={{ gap: 4 }}>
-          {!!item.text && <Body muted={false} style={{ fontFamily: fonts.serif }}>{item.text}</Body>}
+          {!!item.text && <SpokenWords size={16}>{item.text}</SpokenWords>}
           {item.passage && link(item.passage)}
         </Card>)}
       </>}

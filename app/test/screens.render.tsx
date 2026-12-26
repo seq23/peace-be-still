@@ -9,7 +9,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync } from 'node:zlib';
 import { BOOKS, displayRuns, formatReference, parseReference, splitTitle, TRANSLATION_CREDIT, translationFor } from '../src/bible/core';
 import { mindsetDeclarations, mindsetTopics, plans } from '../src/screens/daily/content';
-import { byTopic, dailyDeclaration, momentLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
+import { create as openFont } from 'fontkit';
+import { byTopic, dailyDeclaration, declarations, momentLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
 import type { DailyPage } from '../src/screens/daily/Daily';
 import { test, beforeEach, afterEach, mock } from 'node:test';
 import { strict as assert } from 'node:assert';
@@ -7024,5 +7025,98 @@ test('own voice: the web preview stands in for an iPhone only when asked; a stor
     else Reflect.deleteProperty(globalThis, 'location');
     Reflect.deleteProperty(globalThis, 'localStorage');
     (globalThis as any).__pbsExpoConfig = undefined;
+  }
+});
+
+// Her spoken words (declaration, prayer, morning line) never break a word in two on a 320 or 390 pt phone, at the
+// iPhone's largest text size. Widths come from the real serif font; Korean and Chinese letters, which the system
+// font draws, count as one em each (an upper bound).
+const LARGEST = 3.571;
+const SERIF = openFont(readFileSync(join(process.cwd(), 'node_modules/@expo-google-fonts/libre-caslon-text/400Regular/LibreCaslonText_400Regular.ttf'))) as
+  { layout: (text: string) => { advanceWidth: number }; unitsPerEm: number };
+/** The widest run of the text that no line break may split, in ems: a word, and in Chinese a single character. */
+const widestEm = (words: string) => Math.max(...words.split(/\s+|(?=\p{Script=Han})/u).map(unit =>
+  /\p{Script=Hangul}|\p{Script=Han}/u.test(unit) ? [...unit].length : SERIF.layout(unit).advanceWidth / SERIF.unitsPerEm));
+const ui = require('../src/ui') as typeof import('../src/ui');
+const cardRoom = (width: number, padding: number = ui.styles.card.padding, border = 1) =>
+  width - 2 * ui.styles.wrap.paddingHorizontal - 2 * padding - 2 * border;
+
+test('spoken words: every line the app can show keeps its longest word whole at the largest text size, 320 and 390 wide, and still grows', () => {
+  const catalog = (language: string) => require(`../src/i18n/${language}.json`) as Record<string, string>;
+  const sources: [string, string[]][] = [
+    ['en written', declarations('en').map(d => d.text)],
+    ['es written', declarations('es').map(d => d.text)],
+    ...['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map((language): [string, string[]] =>
+      [`${language} lines`, [...mindsetDeclarations.map(d => catalog(language)[d.line]), catalog(language)['daily.prayer']]]),
+    ['dawn', dawnWords().flatMap(word => [word.title, word.prayer])],
+  ];
+  for (const [source, lines] of sources) {
+    assert.ok(lines.length >= 30 && lines.every(Boolean), `${source}: its lines were read (${lines.length})`);
+    for (const width of [320, 390]) for (const size of [16, 19, 21]) for (const line of lines) {
+      const scale = Math.min(LARGEST, ui.spokenScale(line, size, width));
+      assert.ok(widestEm(line) * size * scale <= cardRoom(width), `${source}, ${width} wide, size ${size}: a word of "${line}" breaks in two`);
+      assert.ok(scale >= 1.4, `${source}, ${width} wide, size ${size}: "${line}" still grows with her text size (${scale.toFixed(2)}x)`);
+    }
+  }
+});
+
+/** The Text showing exactly these words stops growing before its longest word is wider than the card holding it. */
+function fitsItsCard(tree: ReactTestRenderer, shown: string, where: string, limit = Infinity) {
+  const node = host(tree, 'Text').find(n => written(n) === shown);
+  assert.ok(node, `${where}: "${shown}" is on the screen: ${strings(tree)}`);
+  let card = node.parent;
+  while (card && flatStyle(card.props.style).borderRadius !== ui.styles.card.borderRadius) card = card.parent;
+  assert.ok(card, `${where}: the words are in a card`);
+  const look = flatStyle(card.props.style);
+  const style = flatStyle(node.props.style);
+  assert.equal(style.fontFamily, fonts.serif, where);
+  const size = Number(style.fontSize);
+  const px = widestEm(shown) * size * Math.min(LARGEST, node.props.maxFontSizeMultiplier || Infinity);
+  assert.ok(px <= cardRoom(320, Number(look.paddingHorizontal ?? look.padding), Number(look.borderWidth)), `${where}: a word of "${shown}" is ${Math.round(px)} wide and breaks in two`);
+  assert.ok(tree.root.findAll(n => n.type === ui.SpokenWords && n.props.children === shown).length, `${where}: it wears the one spoken-words style`);
+  assert.equal(node.props.maxFontSizeMultiplier, Math.min(limit, ui.spokenScale(shown, size, 320)), `${where}: it grows as far as its longest word still fits`);
+}
+
+test('spoken words: Today, Morning Word, its topic list, Record, the saved list and the dawn morning all fit a 320 phone at the largest text size', async () => {
+  (globalThis as any).__pbsFontScale = LARGEST;
+  (globalThis as any).__pbsWidth = 320;
+  try {
+    ownPlayer();
+    clearNights();
+    fakeAudio();
+    const { declarationFor } = require('../src/screens/daily/Daily') as typeof import('../src/screens/daily/Daily');
+    const line = (en as Record<string, string>)[declarationFor(mindsetAdult, 'en', new Date()).key!];
+
+    fitsItsCard(await mount('today', mindsetAdult), line, 'Today', ui.NAME_SCALE);
+
+    const word = await paidVoice('dailyPage');
+    fitsItsCard(word, line, 'Morning Word');
+    await press(word, en['declaration.topic.work']);
+    const topic = mindsetDeclarations.find(d => d.topic === 'work' && en[d.line] !== line)!;
+    fitsItsCard(word, (en as Record<string, string>)[topic.line], 'the topic list');
+    await act(async () => word.unmount());
+
+    clearNights();
+    const record = await paidVoice('ownVoiceRecord');
+    await tick();
+    const said = written(host(record, 'Text').find(n => flatStyle(n.props.style).fontFamily === fonts.serif && flatStyle(n.props.style).fontSize === 21)!);
+    fitsItsCard(record, said, 'Record');
+    await press(record, en['ownVoice.record']);
+    await tick();
+    await press(record, en['ownVoice.stop']);
+    await tick();
+    await act(async () => record.unmount());
+    const list = await paidVoice('ownVoice');
+    await tick();
+    fitsItsCard(list, said, 'the saved list');
+    await act(async () => list.unmount());
+
+    const dawn = await mount('dailyPage', dawnPerson(new Date()), { page: 'declaration' });
+    fitsItsCard(dawn, dawnWords()[0].title, 'the dawn morning');
+    fitsItsCard(dawn, dawnWords()[0].prayer, 'the dawn prayer');
+    await act(async () => dawn.unmount());
+  } finally {
+    (globalThis as any).__pbsFontScale = undefined;
+    (globalThis as any).__pbsWidth = undefined;
   }
 });

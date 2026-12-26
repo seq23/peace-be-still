@@ -105,6 +105,30 @@ export function Body({ children, muted = true, size = 16, style, capped = false,
   return <Text maxFontSizeMultiplier={maxScale ?? (capped ? NAME_SCALE : undefined)} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.body, fontSize: size, lineHeight: Math.round(size * 1.45), color: muted ? c.muted : c.ink }, words.style, style]}>{children}</Text>;
 }
 
+// The widest a character of the serif font runs, in ems, over a long word; and the widest single word the app can
+// show (Spanish "preocupaciones,"). test/screens.render.tsx holds both over every line with the real font.
+const SERIF_EM = 0.66;
+const LONGEST_WORD_EM = 7.8;
+/** How far spoken words of `size` may grow on a phone `width` wide before their longest word would break in two. */
+export function spokenScale(text: string, size: number, width: number): number {
+  // Chinese breaks between any two characters, so each Han character counts alone; Korean keeps a word whole.
+  const longest = Math.max(...text.split(/\s+|(?=\p{Script=Han})/u)
+    .map(unit => /\p{Script=Hangul}|\p{Script=Han}/u.test(unit) ? unit.length : Math.min(unit.length * SERIF_EM, LONGEST_WORD_EM)));
+  const room = Math.min(width, styles.wrap.maxWidth) - 2 * (styles.wrap.paddingHorizontal + styles.card.padding + 1);
+  // Rounded down, so the word is never a fraction of a point wider than the card.
+  return Math.max(1, Math.floor(100 * room / (longest * size)) / 100);
+}
+
+/**
+ * Her declaration, prayer or morning line, wherever it is shown in a card. It grows with her text size as far as its
+ * longest word still fits that card on this phone, so no word ever breaks in two. `maxScale`: a lower limit of the
+ * screen's own.
+ */
+export function SpokenWords({ children, size = 21, maxScale = Infinity }: { children: string; size?: number; maxScale?: number }) {
+  const { width } = useWindowDimensions();
+  return <Body muted={false} size={size} maxScale={Math.min(maxScale, spokenScale(children, size, width))} style={{ fontFamily: fonts.serif }}>{children}</Body>;
+}
+
 export function Card({ children, onPress, label, selected, expanded, role, style }: { children: React.ReactNode; onPress?: () => void; label?: string; selected?: boolean; expanded?: boolean; role?: 'button' | 'radio' | 'link'; style?: StyleProp<ViewStyle> }) {
   const c = usePalette();
   const look = [styles.card, { backgroundColor: c.card, borderColor: selected ? c.accent : c.line, borderWidth: selected ? 2 : 1 }, style];
