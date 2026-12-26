@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { readAll, tooDeep } from "../scripts/check-site.mjs";
+import { deadLinks, readAll, tooDeep } from "../scripts/check-site.mjs";
 
 const pub = fileURLToPath(new URL("../public/", import.meta.url));
 const scripts = fileURLToPath(new URL("../scripts/", import.meta.url));
@@ -34,6 +34,15 @@ test("no page in the committed sitemap is more than three links from home", () =
   const files = readAll();
   assert.ok(files.length > 200, `only ${files.length} files read`);
   assert.deepEqual(tooDeep(files), []);
+});
+
+test("a link to a page that is not there is a finding; a built or moved page is not", () => {
+  const files = [["a/index.html", '<a href="/b/">ok</a><a href="/old/">moved</a><a href="/api/go/">route</a><a href="/gone/">x</a>'], ["b/index.html", "<p>b</p>"]];
+  assert.deepEqual(deadLinks(files, { "/old/": "/b/" }), ["a/index.html: links /gone/, which is not a page"]);
+});
+
+test("no committed page links a page that is not there", () => {
+  assert.deepEqual(deadLinks(readAll()), []);
 });
 
 test("a page the engine writes tomorrow is linked from /questions/ after the rebuild, with no hand edit", () => {

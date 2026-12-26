@@ -114,7 +114,7 @@ ${pbsRow(`Daily declaration, today's story, the whole King James Bible to read w
     bestFor: "people reading reviews before paying for Hallow.",
     pick: PICK(`For King James psalms whispered at bedtime and a Bible chat that hands you the verse, our pick is Peace Be Still.`,
       `<p>Your first whispered Psalm Night is free, with a sleep timer. All of it is ${P.yearly} a year or ${P.monthly} a month, and there is no trial to cancel. {{stores.line}}</p>
-<p><a href="/bible-verses-for-sleep/">Read the verses people take to bed</a></p>`),
+<p><a href="/questions/bible-verses-for-sleep/">Read the verses people take to bed</a></p>`),
     sections: [
       ["What does Hallow offer, according to its listing?", `<ul>
 <li>Over 10,000 sessions on contemplative prayer, meditation, Catholic Bible readings and music.</li>
