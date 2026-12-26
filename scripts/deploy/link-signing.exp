@@ -9,6 +9,9 @@ log_user 0
 set timeout [expr {[info exists env(LINK_SIGNING_TIMEOUT)] ? $env(LINK_SIGNING_TIMEOUT) : 600}]
 set known {{Reuse this distribution certificate?} {Generate a new Apple Provisioning Profile?}}
 if {[llength $argv] == 0} { puts "NAMED STOP SIGNING_NO_COMMAND"; exit 3 }
+# eas-cli never asks while CI is set, even at a terminal (commandUtils/flags.js, isNonInteractiveByDefault), and GitHub
+# always sets it: until 26 Dec 2026 this ran, was asked nothing and failed. Off for this one command only.
+set env(CI) false
 eval spawn $argv
 set text ""
 while {1} {
@@ -36,5 +39,8 @@ while {1} {
   }
 }
 set status [lindex [wait] 3]
-if {$status != 0} { puts "NAMED STOP SIGNING_FAILED exit $status"; exit 3 }
+if {$status != 0} {
+  if {[string first "Run this command again in interactive mode" $text] >= 0} { puts "NAMED STOP SIGNING_NOT_ASKED"; exit 3 }
+  puts "NAMED STOP SIGNING_FAILED exit $status"; exit 3
+}
 puts "OUTPUT signing: every part of the app has its certificate and profile"
