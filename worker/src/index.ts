@@ -300,7 +300,7 @@ export const realDeps: Deps = {
   judge(env, input, lane, teen = false) {
     const now = Date.now();
     const first: LadderRung = { id: 'workers-ai-judge', call: workersAi(env.AI, env.WORKERS_AI_JUDGE_MODEL, { temperature: 0 }), cap: int(env.WORKERS_AI_JUDGE_CALLS_DAILY, 300), day: utcDay(now) };
-    // The judge thinks before it scores (gpt-oss): it gets the budget it was calibrated with (run 10: at 200
+    // It gets the budget it was calibrated with. Set for a judge that thinks before it scores (gpt-oss, run 10: at 200
     // tokens its reasoning used everything and 76 of 76 reads came back empty, falling to the paid backup).
     // Free chat never touches the billed key: its judge has no paid backup, and a down judge is `down`.
     // Paid chat on DeepSeek (her ruling 21 Nov 2026: all-in cost <= $0.40 per 1,000): the private paid model
