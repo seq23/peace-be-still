@@ -100,10 +100,21 @@ test('every flow file opens the own-voice screens as an adult on an iPhone with 
       assert.equal(seed['peace-be-still-settings']?.age, 'adult', `${file} ${route}: age`);
       assert.equal(seed['pbs-preview-store'], 'apple', `${file} ${route}: phone`);
       assert.equal(seed['pbs-preview-paid'], '1', `${file} ${route}: plan`);
-      // The walk reads the screen in the file's own language: an English seed in the ko or zh file walks English.
-      const language = flow.route_storage_for['/shorts/[id]']?.['peace-be-still-settings']?.language;
-      assert.ok(language, `${file}: the /shorts/[id] seed names no language`);
-      assert.equal(seed['peace-be-still-settings'].language, language, `${file} ${route}: language`);
     }
+  }
+});
+
+// The walk reads each screen in the file's own language: an English seed in the ko or zh file walks English.
+// Named journeys may set another language on purpose (zh-Hant, es); the route seeds may not.
+test('every seeded route opens in the language of its flow file', () => {
+  for (const file of files) {
+    const by = JSON.parse(readFileSync(new URL(file, root), 'utf8')).route_storage_for;
+    if (!by) continue;
+    const language = by['/shorts/[id]']?.['peace-be-still-settings']?.language;
+    assert.ok(language, `${file}: the /shorts/[id] seed names no language`);
+    const wrong = Object.entries(by)
+      .filter(([, seed]) => seed['peace-be-still-settings'] && seed['peace-be-still-settings'].language !== language)
+      .map(([route, seed]) => `${route}=${seed['peace-be-still-settings'].language}`);
+    assert.deepEqual(wrong, [], `${file} is in ${language}, these seeds are not`);
   }
 });
