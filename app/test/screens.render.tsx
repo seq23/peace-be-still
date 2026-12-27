@@ -3109,10 +3109,14 @@ test('only the web preview workflow turns the preview on; no store or phone buil
   const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'node_modules' ? [] : walk(`${dir}/${e.name}`)) : [`${dir}/${e.name}`]);
   const configs = [...walk('../.github/workflows'), 'app.config.ts', 'package.json', ...['eas.json', 'app.json'].filter(f => existsSync(f))];
   const setters = configs.filter(file => /EXPO_PUBLIC_PBS_PREVIEW/.test(readFileSync(file, 'utf8')));
-  assert.deepEqual(setters, ['../.github/workflows/mobile-preview.yml']);
-  const workflow = readFileSync('../.github/workflows/mobile-preview.yml', 'utf8');
-  assert.match(workflow, /expo export --platform web|preview:web/);
-  assert.doesNotMatch(workflow, /eas (build|submit)/);
+  // The two that build a web preview: the published one, and the one the store pictures are captured from.
+  const web = ['../.github/workflows/mobile-preview.yml', '../.github/workflows/store-shots.yml'];
+  assert.deepEqual(setters.sort(), web);
+  for (const file of web) {
+    const workflow = readFileSync(file, 'utf8');
+    assert.match(workflow, /expo export --platform web|preview:web/);
+    assert.doesNotMatch(workflow, /eas (build|submit)|xcodebuild|gradlew|expo prebuild/);
+  }
 });
 
 test('a topic picked behind one door never leaks into the other: no stray "More on" heading, day by day instead', async () => {
