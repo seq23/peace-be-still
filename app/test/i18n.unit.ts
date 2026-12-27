@@ -216,6 +216,14 @@ test('the Living in the end scene is said to be kept on this phone in every lang
     assert.match(t('journey.livingInTheEnd.purpose', { locale: language }), words, language);
 });
 
+// The Korean saved line once read "tonight night screen": the word for night is also the tab's name.
+test('no own-voice line says the same word twice in a row, in any language', () => {
+  for (const locale of LANGUAGES) for (const key of ['ownVoice.saved', 'ownVoice.stopped', 'ownVoice.recording', 'ownVoice.shelfFull', 'ownVoice.empty', 'ownVoice.playerNote'] as const) {
+    const words = t(key, { locale }).split(/\s+/);
+    assert.deepEqual(words.filter((word, at) => at > 0 && word === words[at - 1]), [], `${locale} ${key}: ${t(key, { locale })}`);
+  }
+});
+
 test('a privacy link that opens the English page says so where the site has no page in that language', () => {
   assert.equal(t('paid.privacy', { locale: 'ko' }), '개인정보 (영문)');
   assert.equal(t('paid.privacy', { locale: 'zh-Hans' }), '隐私（英文）');

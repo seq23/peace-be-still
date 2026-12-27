@@ -1879,6 +1879,7 @@ test('Now Playing restores a saved position and renders pause, continue and the 
     assert.ok(texts(tree).includes(`${Math.floor(track.seconds / 60)}:${String(Math.floor(track.seconds % 60)).padStart(2, '0')}`));
     assert.ok(texts(tree).includes(i18n.t('listen.timerSummary', { locale: 'en', setting: en['listen.timerOff'] })));
     assertRowWraps(tree, en['listen.timer'], en['listen.timerOff']);
+    assertRoomAboveAndBelow(tree, en['listen.timer']);
     await press(tree, '+15');
     assert.equal(player.position(), 27);
     assert.ok(texts(tree).includes('0:27'));
@@ -3824,6 +3825,7 @@ test('3 AM: Nights and Today are one calm button on night; 10 PM and 6 AM never 
         assert.deepEqual(texts(tree), [en['hush.label'], en['hush.play'], i18n.t('hush.detail', { locale: 'en', minutes: 6, ref: formatReference(parseReference('PSA 4:8')!, 'en') }), en['hush.showAll']], name);
         assert.equal(screenBg(tree), '#0E1A22', name);
         assert.equal(host(tree, 'Pressable').length, 2, name);
+        assertRoomAboveAndBelow(tree, en['hush.play']);
         await press(tree, en['hush.play']);
         assert.deepEqual(calls.pop(), ['push', { pathname: '/listen/[track]', params: { track: back.sha256, play: '1' } }]);
         // "Show everything" gives the usual screen, still on night colours.
@@ -6535,6 +6537,12 @@ function assertRowWraps(tree: ReactTestRenderer, first: string, second: string) 
   assert.ok(rows.length, `no row holds "${first}" and "${second}"`);
   for (const row of rows) assert.equal(styleOf(row.props.style).flexWrap, 'wrap', `"${first}" and "${second}" share a row that cannot wrap`);
 }
+// A bordered box grows with its words at the largest text sizes, so it needs its own room above and below them.
+function assertRoomAboveAndBelow(tree: ReactTestRenderer, words: string) {
+  const box = host(tree, 'Pressable').find(n => textOf(n).includes(words.replace(/\u00a0/g, ' ')));
+  assert.ok(box, `no button holds "${words}"`);
+  assert.ok(Number(styleOf(box.props.style).paddingVertical) >= 8, `"${words}" touches the top and bottom of its box`);
+}
 const hostView = (node: ReactTestInstance): ReactTestInstance => ((node.parent!.type as unknown) === 'View' ? node.parent! : hostView(node.parent!));
 
 test('at the largest text size the week line wraps instead of running off the screen', async () => {
@@ -7014,6 +7022,19 @@ test('own voice: a free adult sees the offer under Mark as said, and no card on 
   await tick();
   assert.ok(!strings(nights).includes(en['ownVoice.title']), strings(nights));
   await act(async () => nights.unmount());
+});
+
+test('own voice: the note above Record has a space between its two sentences, except in Chinese', async () => {
+  for (const [language, gap] of [['en', ' '], ['es', ' '], ['ko', ' '], ['zh-Hans', ''], ['zh-Hant', '']] as const) {
+    ownPlayer();
+    clearNights();
+    fakeAudio();
+    const record = await paidVoice('ownVoiceRecord', { ...mindsetAdult, language });
+    await tick();
+    const note = i18n.t('ownVoice.onlyYourself', { locale: language }) + gap + i18n.t('ownVoice.stays', { locale: language });
+    assert.ok(texts(record).includes(note), `${language}: ${texts(record).join(' | ')}`);
+    await act(async () => record.unmount());
+  }
 });
 
 test('own voice: Record, Stop keeps one file; a lapsed plan can still hear and delete it, and Delete removes the audio', async () => {
