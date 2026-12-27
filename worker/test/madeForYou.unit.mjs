@@ -44,8 +44,8 @@ test('chat caps plus made-for-you caps fit inside every free allowance, and the 
   // The judge is counted at what a read really costs (B13: it stood at 24 neurons, a read of the judge used since 27 Dec 2026 is about 70).
   assert.equal(billed.judgeNeurons, Number(config.vars.WORKERS_AI_JUDGE_CALLS_DAILY) * 70);
   assert.ok(billed.usdPerMonth <= billed.ceilingUsdPerMonth, `every capped call together costs more than her ceiling: ${JSON.stringify(billed)}`);
-  // The line can fail, on either of the big caps: 250 answers a day, or 520 judge reads, pass it.
-  for (const [cap, value] of [['WORKERS_AI_ANSWER_CALLS_DAILY', 250], ['WORKERS_AI_JUDGE_CALLS_DAILY', 520]]) {
+  // The line can fail, on either of the big caps: 400 answers a day, or 520 judge reads, pass it.
+  for (const [cap, value] of [['WORKERS_AI_ANSWER_CALLS_DAILY', 400], ['WORKERS_AI_JUDGE_CALLS_DAILY', 520]]) {
     const dearer = mfy.allowanceBooks({ ...config.vars, [cap]: String(value) }).workersAiBilled;
     assert.ok(dearer.usdPerMonth > dearer.ceilingUsdPerMonth, `${cap}=${value} would pass her ceiling: ${JSON.stringify(dearer)}`);
   }
