@@ -33,4 +33,4 @@ Las líneas de crisis se eligen según la región configurada en su teléfono: E
 
 ## Preguntas
 
-Escriba a info@peacebestillapp.com. Cómo se tratan los mensajes del chat está en la [política de privacidad](https://peacebestillapp.com/privacy).
+Escriba a info@peacebestillapp.com. Cómo se tratan los mensajes del chat está en la [política de privacidad](https://peacebestillapp.com/es/privacidad).
