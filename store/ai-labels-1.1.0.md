@@ -28,5 +28,5 @@ chatting began and when the AI reminder was last shown) is under Usage Data, Pro
 48 hours, and is named in `store/privacy-label.md` by the server change (PR 330).
 
 ## Screenshots
-The chat and story pictures (`02-chat`, `04-story`, `04-ask`) show the old wording. Retake them with the 1.1.0
+The chat and story screenshots (`02-chat`, `04-story`, `04-ask`) show the old wording. Retake them with the 1.1.0
 build; the chat picture needs a real answer from the chat service.
