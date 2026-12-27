@@ -557,7 +557,7 @@ test('every EAS build profile pins the iOS image to the proven Xcode 26.6 image'
   for (const [name, profile] of profiles) assert.equal(profile.ios?.image, 'macos-tahoe-26.5-xcode-26.6', `${name}: iOS image not pinned`);
 });
 
-// Store screenshots (scripts/store-shots/shots.mjs, from a main web preview): Apple's two iPhone sizes for every store
+// Store screenshots (scripts/store-shots/shots.mjs, from a web preview of the run's commit): Apple's two iPhone sizes for every store
 // language, no alpha channel (App Store Connect refuses it), and Write your own night (adults, Mindset door) only on
 // the Imagination Nights custom page, never on a default page a teen sees.
 const APPLE_SIZES = { APP_IPHONE_67: [1320, 2868], APP_IPHONE_65: [1284, 2778] } as const;

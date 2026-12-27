@@ -2,8 +2,8 @@
 
 Her rule: "make as many screenshots as the app store allows for all apps fill it up to max and put our best foot
 forward -----always use the POV of an expert marketer". Every caption and screen is defined once, in
-`scripts/store-shots/shots.mjs`, and captured by `.github/workflows/store-shots.yml` on GitHub's runners from a main
-web preview. `app/test/releaseGate.unit.ts` holds the counts (10 per App Store size, 8 per Play listing), the
+`scripts/store-shots/shots.mjs`, and captured by `.github/workflows/store-shots.yml` on GitHub's runners from a web
+preview built from the commit the run is on (so a version's pictures are taken before it lands). `app/test/releaseGate.unit.ts` holds the counts (10 per App Store size, 8 per Play listing), the
 sizes, the word rules for every headline and sub line, and checks that each chat shot is a real AI answer.
 
 ## What the top faith and sleep apps do (read 29 Nov 2026 from their public App Store pages)
