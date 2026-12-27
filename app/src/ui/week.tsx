@@ -30,7 +30,8 @@ export function WeekStrip() {
           return (
             <View key={key} style={{ width: 30, alignItems: 'center', gap: 3 }}>
               <View testID={filled ? 'day-opened' : 'day'} style={{ width: 14, height: 14, borderRadius: 7, borderWidth: isToday ? 2 : 1.5, borderColor: filled ? c.accent : c.line, borderStyle: filled ? 'solid' : 'dashed', backgroundColor: filled ? c.accent : 'transparent' }} />
-              <Text style={{ fontFamily: fonts.mono, fontSize: 11, color: c.muted }}>{new Intl.DateTimeFormat(t.locale, { weekday: 'narrow' }).format(day)}</Text>
+              {/* Seven letters share one row: past 2.5 times, 日 四 六 are wider than their 30-point column and lose an edge. */}
+              <Text testID="day-letter" maxFontSizeMultiplier={2.5} style={{ fontFamily: fonts.mono, fontSize: 11, color: c.muted }}>{new Intl.DateTimeFormat(t.locale, { weekday: 'narrow' }).format(day)}</Text>
             </View>
           );
         })}

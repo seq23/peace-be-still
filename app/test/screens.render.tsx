@@ -638,6 +638,10 @@ test('Today has the date, the week and the three items for the door, with no wel
   const shown = strings(faith);
   assert.match(shown, /1 day this week/);
   assert.equal(host(faith, 'View').filter(n => n.props.testID === 'day-opened').length, 1);
+  // At the largest text a full-width weekday (日, 四, 六) still fits its 30-point column.
+  const letters = host(faith, 'Text').filter(n => n.props.testID === 'day-letter');
+  assert.equal(letters.length, 7);
+  for (const l of letters) assert.ok(l.props.style.fontSize * (l.props.maxFontSizeMultiplier ?? 3.1) <= 30, 'a weekday is cut at its edge');
   assert.match(shown, /Today's declaration.*Today's story.*Tonight: Psalm Nights/s);
   assert.doesNotMatch(shown, /WELCOME|Welcome|Good to have you/);
   await press(faith, /^Open  ›$/);
