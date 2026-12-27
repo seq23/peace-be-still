@@ -3,10 +3,9 @@
 import { RecordingPresets, requestRecordingPermissionsAsync, useAudioRecorder } from 'expo-audio';
 import React, { useEffect, useRef, useState } from 'react';
 import { AppState, Linking, View } from 'react-native';
-import { Text } from '../ui/Text';
 import { useT } from '../settings';
 import { fonts } from '../theme/tokens';
-import { Body, TextLink, styles, usePalette } from '../ui';
+import { Body, TextLink, styles, usePalette, WordText as Text } from '../ui';
 import { canRecord, dropCapture, keepRecording, lowOnSpace, previewRecording, recordingExists, recordingSession, recordingVoice } from './adapters';
 import { RECORDING_MAX_SECONDS } from './limits';
 

@@ -1,11 +1,10 @@
 // The small-hours screen for "3 AM, back to sleep" (the rule is in hush.ts): night, one large calm button, one quiet
 // line, and a way back to the usual screen. Nothing else bright or busy.
 import { contentLanguage } from '../../i18n';
-import { noTracking, NightStatusBar } from '../../ui';
+import { noTracking, NightStatusBar, WordText as Text } from '../../ui';
 import { useIsFocused, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, View } from 'react-native';
-import { Text } from '../../ui/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatReference, parseReference } from '../../bible/core';
 import { clock, inSmallHours } from '../../clock';

@@ -62,7 +62,7 @@ export function Screen({ children, footer, edges = ['top', 'bottom'], scrollRef,
 /** Every small label: Spline Sans Mono 12, uppercase, letter-spaced. */
 export function Label({ children, style }: { children: React.ReactNode; style?: StyleProp<TextStyle> }) {
   const c = usePalette();
-  return <Text maxFontSizeMultiplier={NAME_SCALE} style={[styles.label, { color: c.muted }, style, noTracking(children)]}>{children}</Text>;
+  return <WordText maxFontSizeMultiplier={NAME_SCALE} style={[styles.label, { color: c.muted }, style, noTracking(children)]}>{children}</WordText>;
 }
 
 /** No letter-spacing on Korean or Chinese text (a label's tracking spreads "새벽 말씀" into single letters). */
@@ -80,6 +80,12 @@ export function hangulWords(children: React.ReactNode): { lineBreakStrategyIOS?:
   const text = React.Children.toArray(children).filter(child => typeof child === 'string' || typeof child === 'number').join('');
   return /\p{Script=Hangul}/u.test(text) && !/\p{Script=Han}/u.test(text)
     ? { lineBreakStrategyIOS: 'hangul-word', style: { wordBreak: 'keep-all' } as TextStyle } : {};
+}
+
+/** `Text` for a screen that writes its own styles (the night screens): it asks hangulWords itself, on every line. */
+export function WordText({ style, ...props }: React.ComponentProps<typeof Text>) {
+  const words = hangulWords(props.children);
+  return <Text {...props} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[style, words.style]} />;
 }
 
 // Her text size on an iPhone goes up to 3.5 times. Past about 1.35, words beside a link or a picture get too narrow
@@ -167,7 +173,7 @@ export function PillButton({ children, onPress, disabled = false }: { children: 
   return (
     // Its name is the words alone: the › is drawn, never read ("Write my moment", not "Write my moment, right angle quote").
     <Pressable accessibilityRole="button" accessibilityLabel={children} disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} style={({ pressed }) => [styles.pill, { backgroundColor: c.accent }, disabled && { opacity: 0.45 }, pressed && !disabled && { opacity: 0.85 }]}>
-      <Text maxFontSizeMultiplier={NAME_SCALE} style={[styles.pillText, { color: c.on }]}>{disabled ? children : `${children}\u00a0\u00a0›`}</Text>
+      <WordText maxFontSizeMultiplier={NAME_SCALE} style={[styles.pillText, { color: c.on }]}>{disabled ? children : `${children}\u00a0\u00a0›`}</WordText>
     </Pressable>
   );
 }
