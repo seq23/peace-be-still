@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   // The brand's one button on night (a pill, verb first with ›), drawn as an outline in night glow rather than a
   // filled glow pill: the largest thing on the screen, and still the dimmest.
   button: { minHeight: 88, borderRadius: 44, borderWidth: 1.5, borderColor: night.glow, backgroundColor: night.raised,
-    alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+    alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 12 },
   buttonText: { fontFamily: fonts.strong, color: night.glow, fontSize: 20, lineHeight: 26, textAlign: 'center' },
   detail: { fontFamily: fonts.body, color: night.muted, fontSize: 15, lineHeight: 21, textAlign: 'center' },
   more: { minHeight: 48, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: 16, marginBottom: 12 },

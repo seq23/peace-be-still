@@ -75,7 +75,8 @@ export function RecordDeclaration({ spoken, store = declarations, back, hear }: 
       <SpokenWords>{spoken.words}</SpokenWords>
       {spoken.passage ? <DeclarationVerse passage={spoken.passage} /> : null}
     </Card>
-    <Body size={14}>{t('ownVoice.onlyYourself')} {t('ownVoice.stays')}</Body>
+    {/* Chinese sentences sit against each other; the others take a space. */}
+    <Body size={14}>{t('ownVoice.onlyYourself')}{t.locale.startsWith('zh') ? '' : ' '}{t('ownVoice.stays')}</Body>
     {list === undefined ? <Body>{t('reader.loading')}</Body> : list === null ? <>
       {alert(t('ownVoice.unreadable'))}
       <TextLink onPress={read}>{t('ownVoice.tryAgain')}</TextLink>
