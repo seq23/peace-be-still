@@ -29,7 +29,7 @@ const fontOf = (family = ''): ReadingFont => family.includes('Italic') ? 'italic
 
 function useHeadlineCap(style: StyleProp<TextStyle>, children: React.ReactNode, own: number | null | undefined) {
   const { width } = useWindowDimensions();
-  if (own !== undefined) return own;
+  if (own != null) return own; // null means the same as not given
   const { fontSize = 0, fontFamily }: TextStyle = StyleSheet.flatten(style) ?? {};
   const words = fontSize >= HEADLINE_SIZE ? wordsOf(children) : '';
   return words ? fitScale(words, fontSize, pageRoom(width, HEADLINE_INSET), fontOf(fontFamily)) : undefined;
