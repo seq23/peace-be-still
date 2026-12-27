@@ -184,6 +184,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           <Text style={[s.buttonText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
         </Pressable>
       </View>}
+      <Text testID="chat-minors" style={[s.note, { color: c.muted }]}>{t('chat.minors')}</Text>
     </View>;
   }
   if (!accepted) {
@@ -196,6 +197,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       <Pressable accessibilityRole="button" onPress={() => { setAccepted(true); void remember(DISCLOSURE_KEY); }} style={[s.button, { backgroundColor: c.accent }]}>
         <Text style={[s.buttonText, { color: c.on }]}>{t('chat.disclosure.ok')}</Text>
       </Pressable>
+      <Text testID="chat-minors" style={[s.note, { color: c.muted }]}>{t('chat.minors')}</Text>
     </View>;
   }
 
@@ -273,7 +275,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     <View testID="chat-head" style={[s.head, { borderColor: c.line }, bigText && { flexDirection: 'column', alignItems: 'flex-start' }]}>
       <View style={bigText ? { alignSelf: 'stretch' } : { flex: 1 }}>
         <Text maxFontSizeMultiplier={NAME_SCALE} style={[s.headTitle, { color: c.ink }]}>{t('tabs.chat')}</Text>
-        <Text style={[s.ai, { color: c.muted }, noTracking(t('chat.ai.mindset'))]}>{t(mind ? 'chat.ai.mindset' : spanish ? 'chat.ai.rv' : 'chat.ai.kjv')}</Text>
+        <Text testID="chat-ai-line" style={[ui.label, { color: c.ink }, noTracking(t('chat.ai.mindset'))]}>{t(mind ? 'chat.ai.mindset' : spanish ? 'chat.ai.rv' : 'chat.ai.kjv')}</Text>
         {notPrivateNow && <Text testID="not-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.free.notPrivate'))]}>{t('chat.free.notPrivate')}</Text>}
         {!paid && firstPrivate && <Text testID="first-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.firstPrivate'))]}>{t('chat.firstPrivate')}</Text>}
       </View>
@@ -290,11 +292,12 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           <NoteHelp region={e.region} c={c} t={t} />
         </View>
         : <View key={i} testID={`reply-${e.res.kind}`} style={[s.bot, { backgroundColor: c.card, borderColor: c.line }]}>
-          {e.res.ai && <Text testID="ai-label" style={[s.ai, { color: c.muted }, noTracking(t('chat.ai.faith'))]}>{t(mind ? 'chat.ai.mindset' : 'chat.ai.faith')}</Text>}
+          {e.res.ai && <Text testID="ai-label" style={[s.ai, { color: c.muted }]}>{t('chat.ai.tag')}</Text>}
           {e.res.notPrivate && <Text testID="answer-not-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.free.notPrivate'))]}>{t('chat.free.notPrivate')}</Text>}
-          {e.res.reminder && <Text style={[s.body, { color: c.ink }]}>{t('chat.reminder')}</Text>}
+          {/* The server says when. An adult gets the short line; a teen, or an age not known, the break line too. */}
+          {e.res.reminder && <Text testID="chat-reminder" style={[settings.age === 'adult' ? s.note : s.body, { color: c.ink }]}>{t(settings.age === 'adult' ? 'chat.reminderAdult' : 'chat.reminder')}</Text>}
           {e.res.checkIn && <>
-            {e.res.checkIn.ai && <Text testID="ai-label" style={[s.ai, { color: c.muted }, noTracking(t('chat.ai.faith'))]}>{t(mind ? 'chat.ai.mindset' : 'chat.ai.faith')}</Text>}
+            {e.res.checkIn.ai && <Text testID="ai-label" style={[s.ai, { color: c.muted }]}>{t('chat.ai.tag')}</Text>}
             <Text testID="check-in" style={[s.body, { color: c.ink, fontFamily: 'Figtree_600SemiBold' }]}>{e.res.checkIn.text}</Text>
           </>}
           <Text style={[s.body, { color: c.ink }]}>{e.res.text}</Text>

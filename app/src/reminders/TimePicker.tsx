@@ -62,7 +62,7 @@ export function TimePicker({ value, label, shown, onClose }: { value: Time; labe
     <Modal visible={open} transparent animationType="slide" onRequestClose={() => close(null)}>
       <Pressable aria-label={t('reminder.settings.cancel')} onPress={() => close(null)} style={{ flex: 1 }} />
       <View style={{ backgroundColor: c.card, borderTopLeftRadius: 16, borderTopRightRadius: 16, padding: 16, gap: 8 }}>
-        <View style={[styles.row, { justifyContent: 'space-between' }]}>
+        <View style={[styles.row, { flexWrap: 'wrap', justifyContent: 'space-between' }]}>
           <Pressable role="button" onPress={() => close(null)} hitSlop={10} style={{ minHeight: 44, justifyContent: 'center' }}>
             <Text style={{ fontFamily: fonts.body, fontSize: 16, color: c.muted }}>{t('reminder.settings.cancel')}</Text>
           </Pressable>

@@ -148,7 +148,7 @@ export function Reader({ page, location = home, open, go, back }: {
           {share === verse && <ShareCard text={displayRuns(shown.text).map(run => run.text).join('')} credit={citation(formatReference(verse, t.locale), translation)} close={() => setShare(undefined)} />}
         </View>;
       })}
-      {page === 'chapter' && <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+      {page === 'chapter' && <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12 }}>
         {current?.previous && <TextLink onPress={() => go('chapter', current.previous)}>{t('reader.previous')}</TextLink>}
         {current?.next && <TextLink onPress={() => go('chapter', current.next)}>{t('reader.next')}</TextLink>}
       </View>}

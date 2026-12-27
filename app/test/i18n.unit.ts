@@ -115,12 +115,12 @@ test('each language reads its own Bible, and a Korean or Chinese verse always ca
 
 // The chat header (ChatScreen: chat.ai.kjv unless Spanish). On a Korean or Chinese phone the worker answers from that
 // language's Bible (TRANSLATION_OF), never KJV, and every verse already carries its credit line (chat.render: the Bible
-// is named once per answer), so the header says only that the answers are AI.
+// is named once per answer), so the header says only that the answers are AI and not a person.
 test('the chat header on a Korean or Chinese phone never names KJV: those chats quote 개역한글 or 和合本', () => {
-  for (const language of ['ko', 'zh-Hans', 'zh-Hant'] as const) {
+  for (const [language, said] of [['ko', /^사람이 아닌 AI$/], ['zh-Hans', /^AI，不是真人$/], ['zh-Hant', /^AI，不是真人$/]] as const) {
     setLanguage(language);
     const label = t('chat.ai.kjv');
-    assert.match(label, /^AI\b/, `${language}: ${label}`);
+    assert.match(label, said, `${language}: ${label}`);
     assert.doesNotMatch(label, /KJV|King James|RV1909|Reina/, `${language} chats quote ${TRANSLATION_OF[language]}: ${label}`);
   }
   setLanguage('en');
