@@ -50,7 +50,6 @@ export const MOVED = {
   // 23 Dec 2026: one Hallow price page; "is it free" is answered on it.
   "/questions/is-hallow-app-free/": "/questions/hallow-app-cost/",
   // 27 Dec 2026: one sleep prayer page; Google had never picked up this thinner copy.
-  "/questions/prayer-for-sleep-and-healing-abide-8-hr/": "/questions/prayer-for-sleep/",
 };
 
 const HEADERS = {
