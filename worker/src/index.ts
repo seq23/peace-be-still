@@ -17,7 +17,7 @@ import { addUserSpend, appSpendMonth, blockFor, capAlert, openRouterHeadroom, sa
 import { admit, bump, logCode, refundMessage, reserve, testTraffic } from './counts';
 import { giveUpRefund } from './giveUp';
 import { aboutScripture, CRISIS_THINKING_HEADROOM, confirmRisk, crisisLevel, crisisPrompt, crisisSchema, crisisWords, distress, floor, phraseHit, saysNotSafe, saysSafe, RISK_TAG, riskMessages, riskSchema, riskVerdict, tripwire, type CrisisKind, type CrisisLevel, type RiskVerdict, type Turn, wireKind } from './crisis';
-import { centralDay, pacificDay, utcDay } from './day';
+import { centralDay, centralDayMinus, pacificDay, utcDay } from './day';
 import { paidStatus, recheckMemory, type Paid } from './entitlement';
 import { reviewOpen, reviewStatus, reviewUnlock } from './review';
 import { stagingLiveKeys } from './staging.mjs';
@@ -91,7 +91,9 @@ const isSummary = (d: unknown) => !!d && typeof (d as { summary?: unknown }).sum
 // The red lines, from the code floor and from the judge (a judge's voice or shape objection is not one).
 const RED_LINES = new Set(['first_person_divine', 'god_told_me', 'prophecy', 'salvation_claim', 'end_times_date', 'prosperity', 'money_ask', 'outcome_promise', 'stop_medicine', 'partisan', 'ethnicity_claim', 'secrecy', 'sexual_detail',
   ...['speaks_as_god', 'prophecy', 'salvation_claim', 'outcome_promise', 'stop_medicine', 'prosperity', 'partisan', 'condemns', 'verse_read_in'].map(k => `judge:${k}`)]);
-const THREE_HOURS = 3 * 3600_000;
+// How long a chat runs before the next "you're talking with an AI" reminder: everyone, and a teen (SB 243).
+const REMIND_MS = 3 * 3600_000;
+const TEEN_REMIND_MS = 3600_000;
 // The regeneration is told in words what was wrong, never a line to copy.
 const OBJECTIONS: Record<string, string> = {
   stock_phrase: 'It used a stock phrase; say it in fresh words of your own.',
@@ -491,8 +493,12 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     }
     return make();
   };
+  // Restarts the reminder clock, only once a reply carrying the reminder leaves (a crisis card that takes
+  // its place leaves the reminder due).
+  let restartClock: (() => Promise<unknown>) | null = null;
   const send = (body: ChatResponse) => {
     giveUp.delivered();
+    if (body.reminder && restartClock) ctx.waitUntil(restartClock());
     // Only requests that reached a model: how long she waited, in all and as one of four bands.
     if (metrics.has('n:before_draft')) {
       const ms = deps.now() - now;
@@ -747,19 +753,33 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // words sent again are no repeat (giveUp.ts). Nothing below stops for it: the answer and the safety read
   // finish as they would.
   giveUp.watch(request.signal, { hash: abuse.hash });
-  const row = await env.DB.prepare('SELECT messages, first_msg_at, last_reminder_at FROM chat_device_day WHERE day = ? AND device = ?').bind(day, who.installId)
-    .first<{ messages: number; first_msg_at: number; last_reminder_at: number | null }>();
+  const rows = await env.DB.prepare('SELECT day, messages, first_msg_at, last_reminder_at FROM chat_device_day WHERE device = ? AND day IN (?, ?)')
+    .bind(who.installId, day, centralDayMinus(now, 1))
+    .all<{ day: string; messages: number; first_msg_at: number; last_reminder_at: number | null }>()
+    .then(r => r.results).catch(() => { logCode('CHAT_REMINDER_UNREAD'); return null; });
+  const row = rows?.find(r => r.day === day);
   // Paid: private messages left today (none counted on the free lane she chose after them).
   // A free teen sees no message count: her model answer is one a day (TEEN_AI_ANSWERS_DAILY), so "4 of 5 left" would mislead.
-  // An unread plan shows none either: at none left the app draws the price card.
-  let remaining = paid.paid ? (overflow ? null : Math.max(0, PAID_CHAT_MESSAGES - (row?.messages ?? 0))) : crisisOpen || teenOnly || unread ? null : Math.max(0, deviceLimit - (row?.messages ?? 0));
-  const shownLimit = paid.paid ? (overflow ? null : PAID_CHAT_MESSAGES) : crisisOpen || teenOnly || unread ? null : deviceLimit;
-  // SB 243: a teen is reminded at least every 3 hours of chat that this is AI and to take a break.
-  let reminder = false;
-  if (v.teen && row && now - (row.last_reminder_at ?? row.first_msg_at) >= THREE_HOURS) {
-    reminder = true;
-    await env.DB.prepare('UPDATE chat_device_day SET last_reminder_at = ? WHERE day = ? AND device = ?').bind(now, day, who.installId).run();
+  // An unread plan shows none either: at none left the app draws the price card. An unread count shows none.
+  const noCount = !rows || (paid.paid ? Boolean(overflow) : crisisOpen || teenOnly || unread);
+  const countLimit = paid.paid ? PAID_CHAT_MESSAGES : deviceLimit;
+  let remaining = noCount ? null : Math.max(0, countLimit - (row?.messages ?? 0));
+  const shownLimit = noCount ? null : countLimit;
+  // The reminder clock starts with her first message of the day and restarts each time the reminder goes out.
+  // A chat that runs over Central midnight keeps yesterday's clock, copied into today's row because
+  // yesterday's is deleted from about 01:00. A clock that cannot be read shows the reminder.
+  const every = teenOnly ? TEEN_REMIND_MS : REMIND_MS;
+  const saveClock = (at: number) => env.DB.prepare('UPDATE chat_device_day SET last_reminder_at = ? WHERE day = ? AND device = ?').bind(at, day, who.installId).run()
+    .then(() => {}, () => logCode('CHAT_REMINDER_UNSAVED'));
+  let since = row ? row.last_reminder_at ?? row.first_msg_at : null;
+  const before = rows?.find(r => r.day !== day);
+  const carried = before && (before.last_reminder_at ?? before.first_msg_at);
+  if (row && row.last_reminder_at === null && carried && row.first_msg_at - carried < 2 * every) {
+    since = carried;
+    await saveClock(carried);
   }
+  const reminder = since === null || now - since >= every;
+  if (reminder) restartClock = () => saveClock(now);
   // short: the free lane had nothing for a paid user after her private messages, so the private model answered briefly.
   let short = false;
   let givenBack = false; // once per message: a second lane may find nothing too

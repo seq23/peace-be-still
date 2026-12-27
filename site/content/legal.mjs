@@ -14,6 +14,8 @@ export const LEGAL = [
     ko: { file: "ko/privacy.md", path: "/ko/privacy/" }, zh: { file: "zh/privacy.md", path: "/zh/privacy/" } },
   { key: "terms", en: { file: "terms.md", path: "/terms" }, es: { file: "es/terminos.md", path: "/es/terminos" } },
   { key: "disclaimer", en: { file: "disclaimer.md", path: "/disclaimer" }, es: { file: "es/aviso.md", path: "/es/aviso" } },
+  // What chat does with a message about suicide, self-harm or abuse (California SB 243 asks for it on the website).
+  { key: "crisis", en: { file: "crisis.md", path: "/crisis" }, es: { file: "es/crisis.md", path: "/es/crisis" } },
 ];
 
 // Per language: the page's lang tag, home link, back link, share image, title and description.
