@@ -344,7 +344,16 @@ function ownNightFiles(c: Ctx): string[] {
   const d = join(c.sim.container(), 'Documents', 'own-nights');
   return existsSync(d) ? readdirSync(d).filter(f => f.endsWith('.m4a') && statSync(join(d, f)).size > 0) : [];
 }
+function declarationFiles(c: Ctx): string[] {
+  const d = join(c.sim.container(), 'Documents', 'own-nights', 'declarations');
+  return existsSync(d) ? readdirSync(d).filter(f => f.endsWith('.m4a') && statSync(join(d, f)).size > 0) : [];
+}
 function relaunch(c: Ctx) { c.sim.terminate(); pause(1000); c.sim.launch(); see(c, tab('en', 'today'), 60_000, 'the app again after a relaunch'); }
+/** The way in on Nights: the card shows for a paid adult, with or without a recording. */
+function openOwnVoice(c: Ctx) {
+  goTab(c, 'en', 'nights'); past3am(c);
+  tap(c, starts(t('ownVoice.title')), 'In your own voice');
+}
 function openOwnNight(c: Ctx) {
   goTab(c, 'en', 'nights'); past3am(c);
   tap(c, starts(t('ownNight.title')), 'Write your own night');
@@ -426,6 +435,57 @@ export function largestTextPictures(c: Ctx): void {
     }
   } finally { size('large', false); }
 }
+/** Temp pictures for a person to look at: the screen on show, and after each of `n` scrolls. */
+function scrollPictures(c: Ctx, name: string, n: number): void {
+  for (let i = 0; i <= n; i++) {
+    pause(1500);
+    const file = join(c.work, `largest-text-${name}-${i}.png`);
+    c.sim.screenshot(file);
+    if (!existsSync(file) || !statSync(file).size) throw new TestError(`no picture of ${name}`);
+    step(c, `pictured ${name} ${i} at the largest text size`);
+    const view = c.ui.mainView(c.ui.tree());
+    if (view && i < n) c.ui.swipe(view, (view.y2 - view.y1) * 0.7);
+  }
+}
+/** Temp: verse card, declaration page and reader at the largest text size. */
+function versePictures(c: Ctx, lang: Lang): void {
+  const size = (v: string, ok: boolean) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v], ok);
+  size(LARGEST_TEXT, true);
+  try {
+    goTab(c, lang, 'today'); past3amIn(c, lang);
+    scrollPictures(c, `${lang}-today`, 4);
+    goTab(c, lang, 'bible');
+    scrollPictures(c, `${lang}-reader`, 3);
+    goTab(c, lang, 'chat');
+    scrollPictures(c, `${lang}-chat`, 1);
+  } finally { size('large', false); }
+}
+/** Temp: the own-voice list OPENED while the text is already at the largest size (not resized while on show). */
+function listOpenedAtLargest(c: Ctx): void {
+  const ui = (what: string, v: string, ok: boolean) => c.sim.simctl(['ui', c.sim.udid, what, v], ok);
+  try {
+    for (const scheme of ['light', 'dark']) {
+      ui('appearance', scheme, true); ui('content_size', LARGEST_TEXT, true);
+      relaunch(c); openOwnVoice(c);
+      scrollPictures(c, `own-voice-list-opened-${scheme}`, 3);
+    }
+  } finally { ui('content_size', 'large', false); ui('appearance', 'light', false); pause(1500); }
+}
+/** The own-voice screen on show, light and dark at the normal and the largest text size, for a person to look at. The
+ *  phone redraws a changed size in place, so no taps happen at the large one; both settings are put back. */
+function ownVoicePictures(c: Ctx, screen: string): void {
+  const ui = (what: string, v: string, ok: boolean) => c.sim.simctl(['ui', c.sim.udid, what, v], ok);
+  try {
+    for (const scheme of ['light', 'dark']) for (const size of ['large', LARGEST_TEXT]) {
+      ui('appearance', scheme, true); ui('content_size', size, true);
+      pause(1500);
+      const file = join(c.work, `own-voice-${screen}-${scheme}-${size === LARGEST_TEXT ? 'largest' : 'normal'}.png`);
+      c.sim.screenshot(file);
+      if (!existsSync(file) || !statSync(file).size) throw new TestError(`no picture of ${screen}, ${scheme}`);
+    }
+    step(c, `pictured ${screen}, light and dark, up to the largest text`);
+  } finally { ui('content_size', 'large', false); ui('appearance', 'light', false); pause(1500); }
+}
 
 const RAW_CHECKS: Record<string, Check> = {
   // tap-through.json first-open + today: the door, the age, Morning Word, and Today's verse with its reference.
@@ -446,6 +506,7 @@ const RAW_CHECKS: Record<string, Check> = {
     if (!page) miss(c, 'the declaration page has no line of 40+ characters (30 s)');
     else step(c, 'the declaration page has its words');
     largestTextPictures(c);
+    versePictures(c, 'en');
     return `Morning Word: Today shows "${ref?.text}"; the declaration page has ${page ? page.filter(e => e.text.length > 40).length : 0} lines of 40+ characters; Today and Chat pictured at the largest text size`;
   } },
   // tap-through.json settings: every row a person uses is there, and a language change sticks across a relaunch.
@@ -477,6 +538,7 @@ const RAW_CHECKS: Record<string, Check> = {
     onboard(c, { lang: 'ko', door: 'faith', band: 'adult', journey: tr('ko', 'journey.saebyeok.name') });
     goTab(c, 'ko', 'nights'); past3amIn(c, 'ko');
     expect(c, { text: tr('ko', 'content.audioInEnglish') }, 30_000, 'the Korean note that the audio is English');
+    versePictures(c, 'ko');
     return `Korean door, ${tr('ko', 'journey.saebyeok.name')}, Korean tabs, "${tr('ko', 'content.audioInEnglish')}"`;
   } },
   // tap-through-zh.json: a Chinese (Simplified) phone gets the Chinese door and tabs and the English-audio note.
@@ -484,6 +546,7 @@ const RAW_CHECKS: Record<string, Check> = {
     onboard(c, { lang: 'zh-Hans', door: 'faith', band: 'adult', journey: tr('zh-Hans', 'journey.psalmNights.name') });
     goTab(c, 'zh-Hans', 'nights'); past3amIn(c, 'zh-Hans');
     expect(c, { text: tr('zh-Hans', 'content.audioInEnglish') }, 30_000, 'the Chinese note that the audio is English');
+    versePictures(c, 'zh-Hans');
     return `Chinese door, ${tr('zh-Hans', 'journey.psalmNights.name')}, Chinese tabs, "${tr('zh-Hans', 'content.audioInEnglish')}"`;
   } },
   // Her ruling 21 Nov 2026: 5 free messages a day; message 5 always gets a full answer, then the upgrade offer.
@@ -647,6 +710,52 @@ const RAW_CHECKS: Record<string, Check> = {
     if (ownNightFiles(c).length) miss(c, 'a recording is back in own-nights/ after a relaunch');
     step(c, 'looked again after a relaunch');
     return `recorded and saved (${files[0]}), kept across a relaunch; deleted: list empty and file gone, also after a relaunch`;
+  } },
+  // In your own voice (paid, 18+): an adult records today's declaration from Today, plays it back and runs the night with
+  // it; it is kept across a relaunch; Delete removes it and its recording from the phone, and it stays gone.
+  'declaration-record-delete': { build: 'gate', minSteps: 30, run: c => {
+    onboard(c, { door: 'faith', band: 'adult', journey: t('journey.morningWord.name'), mic: true });
+    openPaidScreen(c); buyYearly(c); closePaidScreen(c);
+    goTab(c, 'en', 'today'); past3am(c);
+    tap(c, starts(t('daily.openDeclaration')), 'Open declaration');
+    look(c, { text: t('ownVoice.link'), type: /Button|Link/ }, 30_000, 'the way to record, under Mark as said'); ownVoicePictures(c, 'morning-word');
+    tap(c, { text: t('ownVoice.link'), type: /Button|Link/ }, 'Record this in your own voice');
+    look(c, { text: t('ownVoice.record'), type: /Button|Link/ }, 30_000, 'the record button'); ownVoicePictures(c, 'record');
+    tap(c, { text: t('ownVoice.record'), type: /Button|Link/ }, 'Record');
+    const rec = c.ui.waitFor(els => has(els, button(t('ownVoice.stop'))) ? 'on' : has(els, { text: t('ownNight.micDenied') }) || has(els, { text: t('ownNight.recordFailed') }) ? 'no' : null, 30_000, 'recording to start')!;
+    if (rec !== 'on') throw new AppFail('Record did not start recording');
+    pause(4000);
+    tap(c, button(t('ownVoice.stop')), 'Stop recording');
+    look(c, { text: t('ownVoice.saved') }, 30_000, 'the saved line: a take she stops saves itself');
+    const files = declarationFiles(c);
+    if (files.length !== 1) miss(c, `after Stop, the phone holds ${files.length} recordings in own-nights/declarations/, not 1`);
+    else step(c, `the recording is on the phone (${files[0]})`);
+    listOpenedAtLargest(c);
+    relaunch(c); openOwnVoice(c); ownVoicePictures(c, 'list');
+    tap(c, { text: t('ownNight.playBack'), type: /Button|Link/ }, 'Play it back');
+    pause(3000);
+    for (const k of ['ownNight.recordingMissing', 'ownNight.playFailed'] as const) if (find(c.ui.tree(), { text: t(k) })) miss(c, `Play it back says "${t(k)}"`);
+    step(c, 'played the recording back after a relaunch');
+    tap(c, button(t('ownVoice.start')), 'Start the night');
+    tap(c, button(t('ownNight.start')), 'Start');
+    const night = c.ui.waitFor(els => has(els, button(t('ownNight.stopNight'))) ? 'on' : has(els, { text: t('ownNight.voiceFailed') }) || has(els, { text: t('ownNight.recordingMissing') }) ? 'no' : null, 60_000, 'the night to start')!;
+    if (night !== 'on') throw new AppFail('the night with her recording did not start');
+    pause(8000);
+    if (find(c.ui.tree(), { text: t('ownNight.voiceFailed') })) miss(c, `the night says "${t('ownNight.voiceFailed')}"`);
+    else step(c, 'the night is playing with her recording');
+    tap(c, button(t('ownNight.stopNight')), 'Stop the night');
+    tap(c, button(t('listen.close')), 'Close');
+    tap(c, { text: t('ownVoice.delete'), type: /Button|Link/ }, 'Delete');
+    tap(c, { text: t('ownVoice.deleteYes'), type: /Button|Link/ }, 'Delete it');
+    look(c, { text: t('ownVoice.empty') }, 30_000, 'the empty shelf after Delete');
+    const left = declarationFiles(c);
+    if (left.length) miss(c, `after Delete, own-nights/declarations/ still holds ${left.join(', ')}`);
+    else step(c, 'the recording file is gone');
+    relaunch(c); openOwnVoice(c);
+    look(c, { text: t('ownVoice.empty') }, 30_000, 'the empty shelf after a relaunch');
+    if (declarationFiles(c).length) miss(c, 'a recording is back in own-nights/declarations/ after a relaunch');
+    step(c, 'looked again after a relaunch');
+    return `recorded and saved (${files[0]}), played back and run as a night after a relaunch; deleted: shelf empty and file gone, also after a relaunch`;
   } },
   // A teen is never shown or sold the paid Write your own night, even with a paid plan, even by its link.
   'teen-no-own-night': { build: 'gate', minSteps: 16, run: c => {
