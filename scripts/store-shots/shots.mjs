@@ -490,7 +490,8 @@ for (const shot of RUN) {
   const t = I18N[shot.settings.language ?? langOf(shot.locale)];
   const VH = 800 - (shot.playAt || shot.wish ? HOME_BAR : 0);
   const ctx = await browser.newContext({ viewport: { width: 390, height: VH }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
-  const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
+  // Apple pictures only: the preview stands in for an iPhone, so the iPhone-only way into her own voice shows (1.1.0).
+  const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(PLAY ? {} : { 'pbs-preview-store': 'apple' }), ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
   await ctx.addInitScript((entries) => {
     // Every audio element the player starts, so the run can move the night to a minute inside it.
     const play = HTMLMediaElement.prototype.play;
@@ -726,7 +727,11 @@ for (const shot of RUN) {
   const onScreen = await page.evaluate(() => { const out = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) { const r = n.parentElement?.getBoundingClientRect(); if (r && r.bottom > 0 && r.top < innerHeight && n.nodeValue.trim()) out.push(n.nodeValue); } return out.join('\n'); });
   // The line the shot is about must be on screen, not only somewhere below the fold.
-  const missing = !onScreen.includes(shot.must) ? shot.must : !shown ? 'the moment' : null;
+  // An adult's Apple declaration picture shows the way into her own voice (1.1.0, iPhone only): on screen for Morning
+  // Word, somewhere on the page for the 새벽기도 morning, whose written prayer runs past the fold.
+  const ownVoiceWhere = !PLAY && shot.route === '/today/declaration' && shot.settings.age === 'adult' ? (shot.key === 'dawn' ? text : onScreen) : null;
+  const noOwnVoice = ownVoiceWhere !== null && ![t['ownVoice.offer'], t['ownVoice.link']].some(w => ownVoiceWhere.includes(w));
+  const missing = !onScreen.includes(shot.must) ? shot.must : !shown ? 'the moment' : noOwnVoice ? t['ownVoice.offer'] : null;
   const chatBad = shot.chat && (answer?.kind !== 'answer' || !answer?.ai || !answer?.text) ? `chat answered ${answer?.kind ?? 'nothing'}` : null;
   const playBad = shot.playAt && position !== 'not started' && !(position ?? []).some(p => p >= shot.playAt - 5) ? `night not moved to ${shot.playAt}s (${JSON.stringify(position)})` : null;
   const english = /^(?:ko|zh)/.test(shot.locale) ? onScreen.replace(/Peace Be Still|\bAI\b/g, '').match(/[A-Za-z]{2,}(?:[ '’-]+[A-Za-z]+)*/)?.[0] : null;
