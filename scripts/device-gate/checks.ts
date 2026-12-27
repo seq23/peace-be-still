@@ -532,7 +532,7 @@ function voicePictures(c: Ctx, lang: Lang): string {
     }
     tap(c, button(tr(lang, 'ownVoice.record')), 'Record, at the largest text');
     look(c, button(tr(lang, 'ownVoice.stop')), 30_000, 'recording at the largest text');
-    scrollPictures(c, `${lang}-recording-stop-light`, 1);
+    scrollPictures(c, `${lang}-recording-stop-light`, 2);
     look(c, button(tr(lang, 'ownVoice.stop')), 30_000, 'the Stop button at the largest text');
     tap(c, button(tr(lang, 'ownVoice.stop')), 'Stop, at the largest text');
     look(c, { text: tr(lang, 'ownVoice.saved') }, 30_000, 'the saved line at the largest text');
