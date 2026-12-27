@@ -100,6 +100,10 @@ test('every flow file opens the own-voice screens as an adult on an iPhone with 
       assert.equal(seed['peace-be-still-settings']?.age, 'adult', `${file} ${route}: age`);
       assert.equal(seed['pbs-preview-store'], 'apple', `${file} ${route}: phone`);
       assert.equal(seed['pbs-preview-paid'], '1', `${file} ${route}: plan`);
+      // The walk reads the screen in the file's own language: an English seed in the ko or zh file walks English.
+      const language = flow.route_storage_for['/shorts/[id]']?.['peace-be-still-settings']?.language;
+      assert.ok(language, `${file}: the /shorts/[id] seed names no language`);
+      assert.equal(seed['peace-be-still-settings'].language, language, `${file} ${route}: language`);
     }
   }
 });
