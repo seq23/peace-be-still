@@ -16,7 +16,7 @@ Peace Be Still es un lugar tranquilo para cerrar el día y empezar el siguiente:
 Elige tu camino: la Palabra de Dios, o meditación y creando tu realidad. Cada uno es su propio espacio, y puedes cambiar cuando quieras en Ajustes.
 
 Description body:
-En meditación y creando tu realidad: Mi deseo, con seis maneras tranquilas de guardarlo, y Mi tablero para las fotos de lo que deseas (6 fotos gratis; un plan suma más). Tus fotos se quedan en tu teléfono y nunca se suben.
+En meditación y creando tu realidad: Mi deseo, con seis maneras tranquilas de guardarlo, y Mi tablero para las fotos de lo que deseas (6 fotos gratis; un plan suma más). Tus fotos se quedan en tu teléfono y nunca se suben. El widget de la pantalla de inicio muestra tu deseo solo si tú lo decides.
 
 Gratis, y sigue gratis: toda la Biblia para leer, y la mayoría de los capítulos en voz alta. La historia de hoy. Historias breves, en «Con la Palabra de Dios»: historias de la Biblia en videos de un minuto, en inglés y en español; las primeras 3 son gratis, igual que la de hoy cuando hay una. Un chat al día, de hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día). Tu primera noche para dormir, y luego una por semana. Una palabra para cada mañana. Planes básicos de 7 días, versículos guardados, un diario, una racha que nunca regaña y tarjetas para compartir.
 

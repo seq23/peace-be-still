@@ -16,7 +16,7 @@ Peace Be Still is one quiet place for the end of the day and the start of the ne
 Choose your way in: God's Word, or meditation & creating your reality. Each one is its own space, and you can switch any time in Settings.
 
 Description body:
-In meditation & creating your reality: My wish, with six quiet ways to keep it, and My board for pictures of what you wish for (6 pictures free; a plan adds more). Your pictures stay on your phone and are never uploaded.
+In meditation & creating your reality: My wish, with six quiet ways to keep it, and My board for pictures of what you wish for (6 pictures free; a plan adds more). Your pictures stay on your phone and are never uploaded. The home screen widget shows your wish only if you choose to.
 
 WHAT YOU GET FREE, AND IT STAYS FREE
 • Full Bible to read, with most chapters read aloud
