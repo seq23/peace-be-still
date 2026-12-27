@@ -451,7 +451,84 @@ function ownVoicePictures(c: Ctx, screen: string): void {
   } finally { ui('content_size', 'large', false); ui('appearance', 'light', false); pause(1500); }
 }
 
+/** Temp: the app relaunched in `lang`. */
+function relaunchIn(c: Ctx, lang: Lang) {
+  c.sim.terminate(); pause(1000);
+  c.sim.launch(lang === 'en' ? [] : ['-AppleLanguages', `(${lang})`, '-AppleLocale', lang === 'ko' ? 'ko_KR' : 'zh_CN']);
+  see(c, tab(lang, 'today'), 90_000, 'the app again after a relaunch');
+}
+/** Temp: the yearly plan bought from Settings, in `lang`. */
+function paidIn(c: Ctx, lang: Lang) {
+  goTab(c, lang, 'more'); tap(c, button(tr(lang, 'more.settings')), 'Settings');
+  see(c, { text: tr(lang, 'settings.title'), type: /Heading/ }, 30_000, 'the Settings title');
+  tap(c, { text: new RegExp(`^(?:${PAID_ENTRY.map(k => esc(tr(lang, k))).join('|')})`) }, 'the paid plan button');
+  see(c, { text: tr(lang, 'paid.intro') }, 30_000, 'the price screen');
+  tap(c, button(tr(lang, 'paid.join.yearly', { price: yearlyPrice() })), 'Join for the yearly plan');
+  answerTestStore(c, 'valid');
+  see(c, { text: tr(lang, 'paid.active') }, 90_000, 'paid access active');
+  tap(c, button(tr(lang, 'paid.close')), 'Close the price screen');
+  const back: Target = { text: new RegExp(`^(←\\s*)?${esc(tr(lang, 'tabs.more'))}$`), type: /Link|Button/ };
+  const at = c.ui.waitFor(els => has(els, tab(lang, 'today')) ? 'tabs' : has(els, back) ? 'settings' : null, 30_000, 'Settings or the tab bar after Close')!;
+  if (at === 'settings') tap(c, back, 'back to More');
+}
+function scrollPictures(c: Ctx, name: string, n: number): void {
+  for (let i = 0; i <= n; i++) {
+    pause(1500);
+    const file = join(c.work, `large-${name}-${i}.png`);
+    c.sim.screenshot(file);
+    if (!existsSync(file) || !statSync(file).size) throw new TestError(`no picture of ${name}`);
+    step(c, `pictured ${name} ${i}`);
+    const view = c.ui.mainView(c.ui.tree());
+    if (view && i < n) c.ui.swipe(view, (view.y2 - view.y1) * 0.7);
+  }
+}
+function openWordIn(c: Ctx, lang: Lang) {
+  goTab(c, lang, 'today'); past3amIn(c, lang);
+  const names = ['daily.openDeclaration', 'daily.openPrayer', 'dawn.open'].map(k => esc(tr(lang, k).replace(/\s*›$/, '').trim()));
+  tap(c, { text: new RegExp(`^(?:${names.join('|')})`) }, 'open today’s words');
+}
+const linkIn = (lang: Lang): Target => ({ text: tr(lang, 'ownVoice.link'), type: /Button|Link/ });
+function openListIn(c: Ctx, lang: Lang) {
+  goTab(c, lang, 'nights'); past3amIn(c, lang);
+  tap(c, starts(tr(lang, 'ownVoice.title')), 'the own-voice card');
+}
+/** Temp: her own voice in `lang`, for a person to look at. */
+function voicePictures(c: Ctx, lang: Lang): string {
+  onboard(c, { lang, door: 'faith', band: 'adult', journey: tr(lang, 'journey.morningWord.name'), mic: true });
+  paidIn(c, lang);
+  openWordIn(c, lang);
+  look(c, linkIn(lang), 30_000, 'the way to record'); ownVoicePictures(c, `${lang}-word`);
+  tap(c, linkIn(lang), 'record in your own voice');
+  look(c, button(tr(lang, 'ownVoice.record')), 30_000, 'the record button'); ownVoicePictures(c, `${lang}-record`);
+  tap(c, button(tr(lang, 'ownVoice.record')), 'Record');
+  see(c, button(tr(lang, 'ownVoice.stop')), 30_000, 'recording');
+  pause(3000);
+  const stopShot = join(c.work, `own-voice-${lang}-recording-light-normal.png`);
+  c.sim.screenshot(stopShot);
+  tap(c, button(tr(lang, 'ownVoice.stop')), 'Stop recording');
+  look(c, { text: tr(lang, 'ownVoice.saved') }, 30_000, 'the saved line'); ownVoicePictures(c, `${lang}-saved`);
+  relaunchIn(c, lang); openListIn(c, lang); ownVoicePictures(c, `${lang}-list`);
+  const ui = (what: string, v: string, ok: boolean) => c.sim.simctl(['ui', c.sim.udid, what, v], ok);
+  try {
+    for (const scheme of ['light', 'dark']) {
+      ui('appearance', scheme, true); ui('content_size', LARGEST_TEXT, true);
+      relaunchIn(c, lang); openListIn(c, lang);
+      scrollPictures(c, `${lang}-list-opened-${scheme}`, 3);
+    }
+    for (const scheme of ['light', 'dark']) {
+      ui('appearance', scheme, true);
+      relaunchIn(c, lang); openWordIn(c, lang); pause(1500);
+      tap(c, linkIn(lang), 'record in your own voice, at the largest text');
+      scrollPictures(c, `${lang}-record-opened-${scheme}`, 3);
+    }
+  } finally { ui('content_size', 'large', false); ui('appearance', 'light', false); }
+  return `own voice pictured in ${lang}`;
+}
+
 const RAW_CHECKS: Record<string, Check> = {
+  'own-voice-pictures-en': { build: 'gate', minSteps: 10, run: c => voicePictures(c, 'en') },
+  'own-voice-pictures-ko': { build: 'gate', minSteps: 10, run: c => voicePictures(c, 'ko') },
+  'own-voice-pictures-zh': { build: 'gate', minSteps: 10, run: c => voicePictures(c, 'zh-Hans') },
   // tap-through.json first-open + today: the door, the age, Morning Word, and Today's verse with its reference.
   'first-open-morning-word': { build: 'store', minSteps: 12, run: c => {
     onboard(c, { door: 'faith', band: 'adult', journey: t('journey.morningWord.name') });
