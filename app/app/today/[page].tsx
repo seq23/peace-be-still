@@ -17,5 +17,6 @@ export default function DailyPage() {
     back={() => router.canGoBack() ? router.back() : router.replace('/today')}
     read={(book, chapter, verse) => router.push({ pathname: '/bible/[page]', params: { page: 'chapter', book, chapter, verse } })}
     upgrade={() => router.push('/paid')}
+    record={() => router.push('/own-voice/record')}
     open={(next, storyId) => router.push({ pathname: '/today/[page]', params: storyId ? { page: next, id: storyId } : { page: next } })} />;
 }

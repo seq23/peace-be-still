@@ -9,7 +9,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync } from 'node:zlib';
 import { BOOKS, displayRuns, formatReference, parseReference, splitTitle, TRANSLATION_CREDIT, translationFor } from '../src/bible/core';
 import { mindsetDeclarations, mindsetTopics, plans } from '../src/screens/daily/content';
-import { byTopic, dailyDeclaration, momentLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
+import { create as openFont } from 'fontkit';
+import { byTopic, dailyDeclaration, declarations, momentLines, pastStories, shelf, storyFor, tellingFor, topics } from '../src/content';
 import type { DailyPage } from '../src/screens/daily/Daily';
 import { test, beforeEach, afterEach, mock } from 'node:test';
 import { strict as assert } from 'node:assert';
@@ -159,6 +160,8 @@ const screens = {
   madeForYou: require('../app/made-for-you').default,
   ownNight: require('../app/own-night/index').default,
   ownNightPlay: require('../app/own-night/play').default,
+  ownVoice: require('../app/own-voice/index').default,
+  ownVoiceRecord: require('../app/own-voice/record').default,
   listen: require('../app/listen/[track]').default,
   more: require('../app/(tabs)/more').default,
   settings: require('../app/settings').default,
@@ -6859,5 +6862,463 @@ test('Android with its text turned up draws no line too short for its letters; n
     }
   } finally {
     (globalThis as any).__pbsPlatform = undefined;
+  }
+});
+
+// Record in your own voice (version 1.1.0): the way in, one take from Record to Delete, and a plan that ended.
+const voiceAt = (version: string, name: 'dailyPage' | 'nights' | 'ownVoice' | 'ownVoiceRecord' | 'paid', who: Settings) => () => {
+  (globalThis as any).__pbsExpoConfig = { ...(globalThis as any).__pbsExpoConfig, version };
+  return mount(name, who, name === 'dailyPage' ? { page: 'declaration' } : {});
+};
+const paidVoice = (name: Parameters<typeof voiceAt>[1], who: Settings = mindsetAdult, version = '1.1.0') => asPaid(voiceAt(version, name, who));
+const freeVoice = (name: Parameters<typeof voiceAt>[1], who: Settings = mindsetAdult) => {
+  (globalThis as any).__pbsPlatform = 'ios';
+  (globalThis as any).__pbsExpoConfig = {};
+  chatRecord = null;
+  storePaid = false;
+  return voiceAt('1.1.0', name, who)();
+};
+const declarationFiles = () => [...phoneFiles().keys()].filter(uri => /\/declarations\/[^/]+\.m4a$/.test(uri));
+const offered = [en['ownVoice.link'], en['ownVoice.offer'], en['ownVoice.title'], en['ownVoice.plan']];
+const none = async (tree: ReactTestRenderer) => {
+  for (const words of offered) assert.ok(!strings(tree).includes(words), `"${words}" is shown: ${strings(tree)}`);
+  await act(async () => tree.unmount());
+};
+
+test('own voice: a paying adult on 1.1.0 is offered it under Mark as said and on Nights; 1.0.4 and a teen see nothing of it', async () => {
+  clearNights();
+  calls = [];
+  const word = await paidVoice('dailyPage');
+  await press(word, en['ownVoice.link']);
+  assert.deepEqual(calls.filter(call => call[0] === 'push').pop(), ['push', '/own-voice/record']);
+  await act(async () => word.unmount());
+  const nights = await paidVoice('nights');
+  await tick();
+  assert.ok(strings(nights).includes(en['ownVoice.title']), strings(nights));
+  await act(async () => nights.unmount());
+  const teen: Settings = { ...mindsetAdult, age: 'teen' };
+  for (const name of ['dailyPage', 'nights'] as const) {
+    await none(await paidVoice(name, mindsetAdult, '1.0.4'));
+    await none(await paidVoice(name, teen));
+    await none(await freeVoice(name, teen));
+  }
+  for (const name of ['ownVoice', 'ownVoiceRecord'] as const) {
+    const route = await paidVoice(name, teen);
+    assert.equal(host(route, 'Redirect').length, 1, `a teen reaches ${name}`);
+    await act(async () => route.unmount());
+  }
+});
+
+test('own voice: a free adult sees the offer under Mark as said, and no card on Nights with nothing recorded', async () => {
+  clearNights();
+  calls = [];
+  const word = await freeVoice('dailyPage');
+  assert.ok(!texts(word).includes(en['ownVoice.link']), strings(word)); // the offer begins with the link's words, so the link is matched whole
+  await press(word, en['ownVoice.offer']);
+  assert.deepEqual(calls.filter(call => call[0] === 'push').pop(), ['push', '/paid']);
+  await act(async () => word.unmount());
+  const nights = await freeVoice('nights');
+  await tick();
+  assert.ok(!strings(nights).includes(en['ownVoice.title']), strings(nights));
+  await act(async () => nights.unmount());
+});
+
+test('own voice: Record, Stop keeps one file; a lapsed plan can still hear and delete it, and Delete removes the audio', async () => {
+  ownPlayer();
+  clearNights();
+  const audio = fakeAudio();
+  const record = await paidVoice('ownVoiceRecord');
+  await tick();
+  await press(record, en['ownVoice.record']);
+  await tick();
+  assert.equal(audio.mic.on, true, 'Record starts the microphone');
+  await press(record, en['ownVoice.stop']);
+  await tick(5);
+  assert.ok(strings(record).includes(en['ownVoice.saved']), strings(record));
+  assert.equal(declarationFiles().length, 1, [...phoneFiles().keys()].join(', '));
+  await act(async () => record.unmount());
+  assert.equal(declarationFiles().length, 1, 'leaving the screen keeps a saved take');
+
+  const card = await freeVoice('nights');
+  await tick(5);
+  assert.ok(strings(card).includes(en['ownVoice.title']), 'a plan that ended keeps the way back to her recordings');
+  await act(async () => card.unmount());
+
+  const lapsed = await freeVoice('ownVoice');
+  await tick(5);
+  assert.ok(strings(lapsed).includes(en['ownVoice.locked']), strings(lapsed));
+  assert.ok(!strings(lapsed).includes(en['ownVoice.start']), 'a night needs a plan');
+  await press(lapsed, en['ownNight.playBack']);
+  await tick(5);
+  assert.deepEqual(audio.played.slice(-1), declarationFiles());
+  assert.equal(audio.players.filter(one => one.playing).length, 1, 'her recording is playing');
+  await press(lapsed, en['ownVoice.delete']);
+  await press(lapsed, en['ownVoice.deleteYes']);
+  await tick(5);
+  assert.deepEqual(declarationFiles(), []);
+  assert.equal(audio.players.filter(one => one.playing).length, 0, 'deleting a recording that is playing stops it');
+  assert.ok(strings(lapsed).includes(en['ownVoice.empty']), strings(lapsed));
+  await finishUp(lapsed);
+});
+
+test('own voice: a take cut off by a call waits for Save instead of saving itself, and is dropped if she leaves', async () => {
+  clearNights();
+  const audio = fakeAudio();
+  const record = await paidVoice('ownVoiceRecord');
+  await tick();
+  await press(record, en['ownVoice.record']);
+  await tick();
+  // Another app takes the microphone: the recorder stops without telling the screen.
+  audio.mic.on = false;
+  await tick(700);
+  await tick(5);
+  assert.ok(strings(record).includes(en['ownVoice.stopped']), strings(record));
+  assert.ok(!strings(record).includes(en['ownVoice.saved']), 'half a saying is never saved by itself: ' + strings(record));
+  assert.ok(host(record, 'Pressable').some(n => textOf(n).includes(en['ownVoice.save'])), strings(record));
+  assert.equal(declarationFiles().length, 1, [...phoneFiles().keys()].join(', '));
+  await act(async () => record.unmount());
+  await tick(5);
+  assert.deepEqual(declarationFiles(), [], 'a take she never saved goes when she leaves');
+  await finishUp(record);
+});
+
+test('own voice: a take cut off by leaving the app is kept once she taps Save, and the stopped line goes', async () => {
+  clearNights();
+  fakeAudio();
+  const record = await paidVoice('ownVoiceRecord');
+  await tick();
+  await press(record, en['ownVoice.record']);
+  await tick();
+  await act(async () => { for (const fn of [...(globalThis as any).__pbsAppState]) fn('background'); });
+  await tick(5);
+  assert.ok(!strings(record).includes(en['ownVoice.saved']), strings(record));
+  await press(record, en['ownVoice.save']);
+  await tick(5);
+  assert.ok(strings(record).includes(en['ownVoice.saved']), strings(record));
+  assert.ok(!strings(record).includes(en['ownVoice.stopped']), 'no "then save it" beside "Saved": ' + strings(record));
+  await act(async () => record.unmount());
+  assert.equal(declarationFiles().length, 1, [...phoneFiles().keys()].join(', '));
+  await finishUp(record);
+});
+
+test('own voice: the web preview stands in for an iPhone only when asked; a store picture run does not ask', async () => {
+  const previous = process.env.EXPO_PUBLIC_PBS_PREVIEW;
+  const location = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  let store: string | null = 'apple';
+  process.env.EXPO_PUBLIC_PBS_PREVIEW = '1';
+  Object.defineProperty(globalThis, 'location', { configurable: true, value: { origin: 'https://preview.example', search: '' } });
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (key: string) => key === 'pbs-preview-store' ? store : null, setItem: () => {}, removeItem: () => {} } });
+  (globalThis as any).__pbsPlatform = 'web';
+  (globalThis as any).__pbsExpoConfig = {};
+  chatRecord = null;
+  storePaid = false;
+  try {
+    const apple = await voiceAt('1.1.0', 'dailyPage', mindsetAdult)();
+    assert.ok(strings(apple).includes(en['ownVoice.offer']), strings(apple));
+    await act(async () => apple.unmount());
+    store = null;
+    await none(await voiceAt('1.1.0', 'dailyPage', mindsetAdult)());
+  } finally {
+    if (previous === undefined) delete process.env.EXPO_PUBLIC_PBS_PREVIEW;
+    else process.env.EXPO_PUBLIC_PBS_PREVIEW = previous;
+    if (location) Object.defineProperty(globalThis, 'location', location);
+    else Reflect.deleteProperty(globalThis, 'location');
+    Reflect.deleteProperty(globalThis, 'localStorage');
+    (globalThis as any).__pbsExpoConfig = undefined;
+  }
+});
+
+// Her spoken words (declaration, prayer, morning line) never break a word in two on a 320 or 390 pt phone, at the
+// iPhone's largest text size. Widths come from the real serif font; Korean and Chinese letters, which the system
+// font draws, count as one em each (an upper bound).
+const LARGEST = 3.571;
+const SERIF = openFont(readFileSync(join(process.cwd(), 'node_modules/@expo-google-fonts/libre-caslon-text/400Regular/LibreCaslonText_400Regular.ttf'))) as
+  { layout: (text: string) => { advanceWidth: number }; unitsPerEm: number };
+/** The widest run of the text that no line break may split, in ems: a word, and in Chinese a single character. */
+const widestEm = (words: string) => Math.max(...words.split(/\s+|(?<=[-‐–—])|(?=\p{Script=Han})/u).map(unit =>
+  /\p{Script=Hangul}|\p{Script=Han}/u.test(unit) ? [...unit].length : SERIF.layout(unit).advanceWidth / SERIF.unitsPerEm));
+const ui = require('../src/ui') as typeof import('../src/ui');
+const cardRoom = (width: number, padding: number = ui.styles.card.padding, border = 1) =>
+  width - 2 * ui.styles.wrap.paddingHorizontal - 2 * padding - 2 * border;
+
+test('spoken words: every line the app can show keeps its longest word whole at the largest text size, 320 and 390 wide, and still grows', () => {
+  const catalog = (language: string) => require(`../src/i18n/${language}.json`) as Record<string, string>;
+  const sources: [string, string[]][] = [
+    ['en written', declarations('en').map(d => d.text)],
+    ['es written', declarations('es').map(d => d.text)],
+    ...['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map((language): [string, string[]] =>
+      [`${language} lines`, [...mindsetDeclarations.map(d => catalog(language)[d.line]), catalog(language)['daily.prayer']]]),
+    ['dawn', dawnWords().flatMap(word => [word.title, word.prayer])],
+  ];
+  for (const [source, lines] of sources) {
+    assert.ok(lines.length >= 30 && lines.every(Boolean), `${source}: its lines were read (${lines.length})`);
+    for (const width of [320, 390]) for (const size of [16, 19, 21]) for (const line of lines) {
+      const scale = Math.min(LARGEST, ui.spokenScale(line, size, width));
+      assert.ok(widestEm(line) * size * scale <= cardRoom(width), `${source}, ${width} wide, size ${size}: a word of "${line}" breaks in two`);
+      assert.ok(scale >= 1.4, `${source}, ${width} wide, size ${size}: "${line}" still grows with her text size (${scale.toFixed(2)}x)`);
+    }
+  }
+});
+
+/** The Text showing exactly these words stops growing before its longest word is wider than the card holding it. */
+function fitsItsCard(tree: ReactTestRenderer, shown: string, where: string, limit = Infinity) {
+  const node = host(tree, 'Text').find(n => written(n) === shown);
+  assert.ok(node, `${where}: "${shown}" is on the screen: ${strings(tree)}`);
+  let card = node.parent;
+  while (card && flatStyle(card.props.style).borderRadius !== ui.styles.card.borderRadius) card = card.parent;
+  assert.ok(card, `${where}: the words are in a card`);
+  const look = flatStyle(card.props.style);
+  const style = flatStyle(node.props.style);
+  assert.equal(style.fontFamily, fonts.serif, where);
+  const size = Number(style.fontSize);
+  const px = widestEm(shown) * size * Math.min(LARGEST, node.props.maxFontSizeMultiplier || Infinity);
+  assert.ok(px <= cardRoom(320, Number(look.paddingHorizontal ?? look.padding), Number(look.borderWidth)), `${where}: a word of "${shown}" is ${Math.round(px)} wide and breaks in two`);
+  assert.ok(tree.root.findAll(n => n.type === ui.SpokenWords && n.props.children === shown).length, `${where}: it wears the one spoken-words style`);
+  assert.equal(node.props.maxFontSizeMultiplier, Math.min(limit, ui.spokenScale(shown, size, 320)), `${where}: it grows as far as its longest word still fits`);
+}
+
+test('spoken words: Today, Morning Word, its topic list, Record, the saved list and the dawn morning all fit a 320 phone at the largest text size', async () => {
+  (globalThis as any).__pbsFontScale = LARGEST;
+  (globalThis as any).__pbsWidth = 320;
+  try {
+    ownPlayer();
+    clearNights();
+    fakeAudio();
+    const { declarationFor } = require('../src/screens/daily/Daily') as typeof import('../src/screens/daily/Daily');
+    const line = (en as Record<string, string>)[declarationFor(mindsetAdult, 'en', new Date()).key!];
+
+    fitsItsCard(await mount('today', mindsetAdult), line, 'Today', ui.NAME_SCALE);
+
+    const word = await paidVoice('dailyPage');
+    fitsItsCard(word, line, 'Morning Word');
+    await press(word, en['declaration.topic.work']);
+    const topic = mindsetDeclarations.find(d => d.topic === 'work' && en[d.line] !== line)!;
+    fitsItsCard(word, (en as Record<string, string>)[topic.line], 'the topic list');
+    await act(async () => word.unmount());
+
+    clearNights();
+    const record = await paidVoice('ownVoiceRecord');
+    await tick();
+    const said = written(host(record, 'Text').find(n => flatStyle(n.props.style).fontFamily === fonts.serif && flatStyle(n.props.style).fontSize === 21)!);
+    fitsItsCard(record, said, 'Record');
+    await press(record, en['ownVoice.record']);
+    await tick();
+    await press(record, en['ownVoice.stop']);
+    await tick();
+    await act(async () => record.unmount());
+    const list = await paidVoice('ownVoice');
+    await tick();
+    fitsItsCard(list, said, 'the saved list');
+    await act(async () => list.unmount());
+
+    const dawn = await mount('dailyPage', dawnPerson(new Date()), { page: 'declaration' });
+    fitsItsCard(dawn, dawnWords()[0].title, 'the dawn morning');
+    fitsItsCard(dawn, dawnWords()[0].prayer, 'the dawn prayer');
+    await act(async () => dawn.unmount());
+  } finally {
+    (globalThis as any).__pbsFontScale = undefined;
+    (globalThis as any).__pbsWidth = undefined;
+  }
+});
+
+// Verse text (under a card, in a moment, a story, the player, chat and the reader) never breaks a word in two at
+// the same largest size. Widths come from the real fonts; Hangul and Han letters count as one em each.
+type Face = { layout: (text: string) => { advanceWidth: number }; unitsPerEm: number };
+const face = (path: string) => openFont(readFileSync(join(process.cwd(), 'node_modules/@expo-google-fonts', path))) as Face;
+const ITALIC = face('libre-caslon-text/400Regular_Italic/LibreCaslonText_400Regular_Italic.ttf');
+const FIGTREE = face('figtree/400Regular/Figtree_400Regular.ttf');
+type Run = { text: string; italic: boolean };
+const unitWidths = new Map<Face, Map<string, number>>();
+function emOf(font: Face, text: string) {
+  let known = unitWidths.get(font);
+  if (!known) unitWidths.set(font, known = new Map());
+  let em = known.get(text);
+  if (em === undefined) known.set(text, em = font.layout(text).advanceWidth / font.unitsPerEm);
+  return em;
+}
+/** The widest stretch of these runs that no line break may split: a word, the part up to a hyphen, one Han. */
+function widestIn(runs: Run[], upright: Face) {
+  let widest = 0, unit: Run[] = [];
+  const close = () => {
+    if (!unit.length) return;
+    const whole = unit.map(part => part.text).join('');
+    widest = Math.max(widest, /\p{Script=Hangul}|\p{Script=Han}/u.test(whole) ? [...whole].length
+      : unit.reduce((sum, part) => sum + emOf(part.italic && upright === SERIF ? ITALIC : upright, part.text), 0));
+    unit = [];
+  };
+  for (const run of runs) for (const char of run.text) {
+    if (/\s/u.test(char)) { close(); continue; }
+    if (/\p{Script=Han}/u.test(char)) close();
+    const last = unit.at(-1);
+    if (last && last.italic === run.italic) last.text += char;
+    else unit.push({ text: char, italic: run.italic });
+    if (/[-‐–—]/u.test(char)) close();
+  }
+  close();
+  return widest;
+}
+const plain = (text: string, italic = false): Run[] => [{ text, italic }];
+
+test('verse text: every verse of all five Bibles keeps its longest word whole at the largest text size, under a card and in the reader, and still grows', () => {
+  const { displayRuns, splitTitle } = require('../src/bible/core') as typeof import('../src/bible/core');
+  const { verseScale, readWords, TITLE_SIZE } = require('../src/ui/scripture') as typeof import('../src/ui/scripture');
+  const { declarationScale } = require('../src/screens/daily/DeclarationVerse') as typeof import('../src/screens/daily/DeclarationVerse');
+  const readerInset = 3 + 8;
+  for (const code of ['kjv', 'rv1909', 'krv', 'cuvs', 'cuvt']) {
+    const db = new DatabaseSync(`src/bible/data/${code}.db`, { readOnly: true });
+    let rows: Array<{ book: string; chapter: number; verse: number; text: string }>;
+    try { rows = db.prepare('SELECT book, chapter, verse, text FROM verses').all() as typeof rows; } finally { db.close(); }
+    assert.ok(rows.length > 31000, `${code}: the whole Bible was read (${rows.length})`);
+    const broken: string[] = [];
+    let thinnest = 1, thinAt = '';
+    for (const row of rows) {
+      const { title, text } = splitTitle(row.text, row);
+      const at = `${row.book} ${row.chapter}:${row.verse}`;
+      const verseEm = widestIn(displayRuns(text), SERIF), titleEm = widestIn(plain(readWords(title), true), SERIF);
+      const under = widestIn(plain(readWords(text)), FIGTREE);
+      for (const width of [320, 390]) {
+        // Under a card and in a moment (serif 18), and in the reader's rows.
+        for (const [where, inset, room] of [['card', ui.CARD_INSET, cardRoom(width)], ['reader', readerInset, width - 2 * ui.styles.wrap.paddingHorizontal - readerInset]] as const) {
+          const scale = Math.min(LARGEST, verseScale({ title, text }, 18, width, inset));
+          const used = Math.max(verseEm * 18, titleEm * TITLE_SIZE) * scale / room;
+          if (used > 1) broken.push(`${where} ${width} ${at}`);
+          // It stops no earlier than it must: the estimate is close to the real font.
+          if ((code === 'kjv' || code === 'rv1909') && scale < LARGEST && scale > 1 && used < thinnest) { thinnest = used; thinAt = `${where} ${width} ${at} at ${scale}`; }
+        }
+        // The paragraph under the daily declaration (Figtree 14).
+        const small = Math.min(LARGEST, declarationScale(readWords(text), readWords(title), width));
+        if (Math.max(under * 14, titleEm * TITLE_SIZE) * small > cardRoom(width)) broken.push(`declaration ${width} ${at}`);
+      }
+    }
+    assert.deepEqual(broken.slice(0, 5), [], `${code}: ${broken.length} verses break a word`);
+    assert.ok(thinnest >= 0.9, `${code}: a verse stops growing with ${Math.round((1 - thinnest) * 100)}% of its line unused (${thinAt})`);
+  }
+});
+
+/** The width the screen leaves this Text: the phone's column, less every host box around it. */
+function roomFor(node: ReactTestInstance, width: number) {
+  const chain: ReactTestInstance[] = [];
+  for (let n: ReactTestInstance | null = node; n; n = n.parent) if (typeof n.type === 'string') chain.unshift(n);
+  let room = Math.min(width, ui.styles.wrap.maxWidth);
+  for (const n of chain) for (const raw of [n.props.contentContainerStyle, n.props.style]) {
+    const look = flatStyle(typeof raw === 'function' ? raw({ pressed: false }) : raw);
+    if (typeof look.maxWidth === 'string') room *= parseFloat(look.maxWidth) / 100;
+    for (const side of ['Left', 'Right']) {
+      room -= Number(look[`padding${side}`] ?? look.paddingHorizontal ?? look.padding ?? 0);
+      room -= Number(look[`margin${side}`] ?? look.marginHorizontal ?? look.margin ?? 0);
+      room -= Number(look[`border${side}Width`] ?? look.borderWidth ?? 0);
+    }
+  }
+  return room;
+}
+
+/** Every verse on this screen stops growing before its longest word is wider than the room the screen gives it. */
+async function versesStayWhole(tree: ReactTestRenderer, width: number, language: string, where: string, isVerse = (n: ReactTestInstance) => n.props.testID === 'scripture-text') {
+  const shown = () => host(tree, 'Text').filter(isVerse);
+  for (const t0 = Date.now(); Date.now() - t0 < 5000 && !shown().length; ) await act(async () => { await new Promise(r => setTimeout(r, 25)); });
+  assert.ok(shown().length, `${where}: a verse is on the screen: ${strings(tree)}`);
+  let held = 0;
+  for (const verse of shown()) {
+    let cap: number | undefined, size: number | undefined, family: string | undefined, strategy: string | undefined;
+    for (let n: ReactTestInstance | null = verse; n; n = n.parent) {
+      if ((n.type as unknown) !== 'Text') continue;
+      cap ??= n.props.maxFontSizeMultiplier ?? undefined;
+      strategy ??= n.props.lineBreakStrategyIOS;
+      size ??= flatStyle(n.props.style).fontSize as number | undefined;
+      family ??= flatStyle(n.props.style).fontFamily as string | undefined;
+    }
+    const words = written(verse);
+    assert.ok(cap !== undefined && Number.isFinite(cap) && cap >= 1, `${where}: the verse has its own limit: ${words.slice(0, 60)}`);
+    assert.ok(size && family, `${where}: the verse's size and font were read`);
+    const title = verse.findAll(n => (n.type as unknown) === 'Text' && n.props.testID === 'psalm-title').map(written).join('');
+    const body = words.slice(title.length);
+    const scale = Math.min(LARGEST, cap);
+    const px = Math.max(widestIn(plain(body), family.startsWith('Figtree') ? FIGTREE : SERIF) * size, widestIn(plain(title, true), SERIF) * 13) * scale;
+    const room = roomFor(verse, width);
+    assert.ok(room <= width - 2 * ui.styles.wrap.paddingHorizontal, `${where}: the screen's padding was read (${room})`);
+    assert.ok(px <= room, `${where}: a word is ${Math.round(px)} wide in ${Math.round(room)}: ${words.slice(0, 80)}`);
+    if (language === 'ko') assert.equal(strategy, 'hangul-word', `${where}: Korean wraps between words`);
+    if (scale < LARGEST) held++;
+  }
+  return held;
+}
+
+test('verse text: the declaration verse, a moment, a story, the player, chat and the reader all hold a verse to the room they give it, 320 and 390 wide', async () => {
+  (globalThis as any).__pbsFontScale = LARGEST;
+  const faith = (language: string): Settings => ({ ...base, language, journey: 'psalm-nights' } as Settings);
+  const held = new Map<string, number>();
+  const check = async (surface: string, width: number, language: string, render: () => Promise<ReactTestRenderer>, after?: (tree: ReactTestRenderer) => Promise<void>, isVerse?: (n: ReactTestInstance) => boolean) => {
+    (globalThis as any).__pbsWidth = width;
+    (globalThis as any).__pbsLocale = language;
+    clearNights();
+    const tree = await asPaid(render);
+    try {
+      await after?.(tree);
+      held.set(surface, (held.get(surface) ?? 0) + await versesStayWhole(tree, width, language, `${surface}, ${language}, ${width} wide`, isVerse));
+    } finally { await closePaid(tree); }
+  };
+  try {
+    ownPlayer();
+    fakeAudio();
+    for (const width of [320, 390]) for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant']) {
+      await check('under Morning Word', width, language, () => mount('dailyPage', faith(language), { page: 'declaration' }));
+      await check('a moment', width, language, () => mount('moment', faith(language), { id: 'grief' }));
+      await check('the reader', width, language, () => mount('biblePage', faith(language), { page: 'chapter', book: 'ISA', chapter: '8', verse: '1' }), async tree => {
+        // A highlighted row is indented: highlight the chapter's widest word, which then has the least room.
+        const verses = () => host(tree, 'Text').filter(n => n.props.testID === 'scripture-text');
+        for (const t0 = Date.now(); Date.now() - t0 < 5000 && !verses().length; ) await act(async () => { await new Promise(r => setTimeout(r, 25)); });
+        const widest = verses().reduce((a, b) => widestIn(plain(written(b)), SERIF) > widestIn(plain(written(a)), SERIF) ? b : a);
+        const at = verses().indexOf(widest);
+        // The verse she arrived at is already open; pressing it again would close it.
+        if (!widest.props.accessibilityState.expanded) await act(async () => widest.props.onPress());
+        const labels = require(`../src/i18n/${language}.json`) as Record<string, string>;
+        const link = () => button(tree, labels['reader.highlight']) ?? button(tree, labels['reader.unhighlight']);
+        for (const t0 = Date.now(); Date.now() - t0 < 5000 && !link(); ) await act(async () => { await new Promise(r => setTimeout(r, 25)); });
+        // The exact button: in Chinese the word for it is also inside other labels, so a press by words hits the wrong one.
+        const mark = button(tree, labels['reader.highlight']);
+        if (mark) await act(async () => mark.props.onPress());
+        for (const t0 = Date.now(); Date.now() - t0 < 5000 && !button(tree, labels['reader.unhighlight']); ) await act(async () => { await new Promise(r => setTimeout(r, 25)); });
+        let indented = 0;
+        for (let n: ReactTestInstance | null = verses()[at]; n; n = n.parent) if ((n.type as unknown) === 'View') indented = Math.max(indented, Number(flatStyle(n.props.style).borderLeftWidth ?? 0));
+        assert.equal(indented, 3, `the reader, ${language}, ${width} wide: the widest verse is highlighted`);
+      });
+    }
+    for (const width of [320, 390]) for (const language of ['en', 'es']) {
+      await check('a story', width, language, () => mount('dailyPage', faith(language), { page: 'story' }));
+      // Every track with its own verse, one for each passage: the longest word among them is what the room must hold.
+      const tracks = [...new Map(audioTracks.filter(t => t.lang === language && t.scriptureRef).map(t => [t.scriptureRef, t])).values()];
+      assert.ok(tracks.length > 0, `${language}: a track with a verse`);
+      for (const track of tracks) await check('the player', width, language, () => mount('listen', { ...faith(language), journey: language === 'en' ? 'hush-harbor' : 'mi-refugio' } as Settings, { track: track.sha256 }));
+    }
+    const fetch = globalThis.fetch;
+    local.set('peace-be-still-chat-disclosure-v2', 'yes');
+    try {
+      for (const width of [320, 390]) for (const [language, code, translation] of [['en', 'kjv', 'KJV'], ['es', 'rv1909', 'RV1909'], ['ko', 'krv', 'KRV']]) {
+        const db = new DatabaseSync(`src/bible/data/${code}.db`, { readOnly: true });
+        const text = String(db.prepare("SELECT text FROM verses WHERE book = 'ISA' AND chapter = 8 AND verse = 1").get()!.text);
+        db.close();
+        globalThis.fetch = async url => String(url).endsWith('/chat')
+          ? Response.json({ kind: 'answer', ai: true, text: 'An answer.', scripture: [{ ref: 'Isaiah 8:1', text, translation }], remaining: 9, limit: 50, reminder: false })
+          : Response.json({ private: false });
+        const words = require(`../src/i18n/${language}.json`)['chat.send'] as string;
+        // The chat's verse carries no testID: it is the Text whose words are the verse's.
+        const said = (require('../src/ui/scripture') as typeof import('../src/ui/scripture')).readWords(text);
+        await check('chat', width, language, () => mount('chat', faith(language)), async tree => {
+          await type(tree, 'one');
+          await press(tree, words);
+          await settle();
+        }, n => written(n) === said);
+      }
+    } finally {
+      globalThis.fetch = fetch;
+      local.delete('peace-be-still-chat-disclosure-v2');
+      local.delete('peace-be-still-chat-overflow-day');
+    }
+    // Each surface was really put under strain: at least one of its verses had to stop short of the largest size.
+    for (const surface of ['under Morning Word', 'a moment', 'the reader', 'a story', 'the player', 'chat']) assert.ok((held.get(surface) ?? 0) > 0, `${surface}: ${[...held].join(' ')}`);
+  } finally {
+    (globalThis as any).__pbsFontScale = undefined;
+    (globalThis as any).__pbsWidth = undefined;
+    (globalThis as any).__pbsLocale = 'en';
   }
 });

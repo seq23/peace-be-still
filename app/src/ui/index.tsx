@@ -1,4 +1,5 @@
 // The few building blocks every screen uses, so type, colour and spacing are decided once.
+import { widestWordEm, type ReadingFont } from './wordFit';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
 import { Text } from './Text';
@@ -99,10 +100,30 @@ export function Title({ children, maxScale = TITLE_SCALE }: { children: React.Re
  * `capped`: the words name a card or a row, so they stop growing with the other names (NAME_SCALE).
  * `maxScale`: a screen's own limit, past which its longest word would be split on the narrowest phone.
  */
-export function Body({ children, muted = true, size = 16, style, capped = false, maxScale }: { children: React.ReactNode; muted?: boolean; size?: number; style?: StyleProp<TextStyle>; capped?: boolean; maxScale?: number }) {
+export function Body({ children, muted = true, size = 16, style, capped = false, maxScale, readAs }: { children: React.ReactNode; muted?: boolean; size?: number; style?: StyleProp<TextStyle>; capped?: boolean; maxScale?: number; readAs?: string }) {
   const c = usePalette();
-  const words = hangulWords(children);
+  const words = hangulWords(readAs ?? children);
   return <Text maxFontSizeMultiplier={maxScale ?? (capped ? NAME_SCALE : undefined)} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[{ fontFamily: fonts.body, fontSize: size, lineHeight: Math.round(size * 1.45), color: muted ? c.muted : c.ink }, words.style, style]}>{children}</Text>;
+}
+
+/**
+ * How far words of `size` may grow on a phone `width` wide before the longest of them would break in two. `inset`:
+ * the points their container takes beyond the screen's own padding; a card's, unless the words sit elsewhere.
+ */
+export function spokenScale(words: string, size: number, width: number, font: ReadingFont = 'serif', inset = CARD_INSET): number {
+  const room = Math.min(width, styles.wrap.maxWidth) - 2 * styles.wrap.paddingHorizontal - inset;
+  // Rounded down, so the word is never a fraction of a point wider than its place.
+  return Math.max(1, Math.floor(100 * room / (widestWordEm(words, font) * size)) / 100);
+}
+
+/**
+ * Her declaration, prayer or morning line, wherever it is shown in a card. It grows with her text size as far as its
+ * longest word still fits that card on this phone, so no word ever breaks in two. `maxScale`: a lower limit of the
+ * screen's own.
+ */
+export function SpokenWords({ children, size = 21, maxScale = Infinity }: { children: string; size?: number; maxScale?: number }) {
+  const { width } = useWindowDimensions();
+  return <Body muted={false} size={size} maxScale={Math.min(maxScale, spokenScale(children, size, width))} style={{ fontFamily: fonts.serif }}>{children}</Body>;
 }
 
 export function Card({ children, onPress, label, selected, expanded, role, style }: { children: React.ReactNode; onPress?: () => void; label?: string; selected?: boolean; expanded?: boolean; role?: 'button' | 'radio' | 'link'; style?: StyleProp<ViewStyle> }) {
@@ -237,3 +258,6 @@ export const styles = StyleSheet.create({
   t2: { fontFamily: fonts.serif, fontSize: 21, lineHeight: 27 },
   t3: { fontFamily: fonts.serif, fontSize: 17, lineHeight: 23 },
 });
+
+/** What a card takes from the words inside it, both sides: its padding and its border. */
+export const CARD_INSET = 2 * (styles.card.padding + 1);

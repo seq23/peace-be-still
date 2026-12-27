@@ -16,7 +16,7 @@ function Scripture({ block }: { block: Extract<Block, { type: 'scripture' }> }) 
   const ref = parseReference(block.ref);
   const verses = useStoredVerses(block.ref, block.translation);
   return <View style={{ gap: 4, borderLeftWidth: 2, borderColor: c.line, paddingLeft: 12 }}>
-    {verses ? <VerseText verses={verses} style={{ fontFamily: fonts.serif, fontSize: 17, lineHeight: 26, color: c.ink }} />
+    {verses ? <VerseText verses={verses} inset={2 + 12} style={{ fontFamily: fonts.serif, fontSize: 17, lineHeight: 26, color: c.ink }} />
       : <Body size={14}>{t(verses === undefined ? 'reader.loading' : 'daily.verseUnavailable')}</Body>}
     <Label>{`${ref ? formatReference(ref, t.locale) : block.ref} · ${t(block.translation === 'KJV' ? 'story.kjv' : 'story.rv')}`}</Label>
   </View>;

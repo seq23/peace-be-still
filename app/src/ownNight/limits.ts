@@ -18,3 +18,5 @@ export const SCENE_BODY_MAX_BYTES = 4096;
 export const SCENE_MESSAGE_COST = 1;
 /** A recording longer than this is stopped: the moment is a few sentences, never a lecture. */
 export const RECORDING_MAX_SECONDS = 60;
+/** Recorded declarations kept per door, counted apart from the saved nights. */
+export const DECLARATIONS_MAX = 20;

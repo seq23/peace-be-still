@@ -19,7 +19,7 @@ const MOCKS = {
     exports.Linking = { openURL: async url => globalThis.__pbsOpenURL?.(url), openSettings: async () => globalThis.__pbsOpenURL?.('app-settings:') };
     exports.Platform = { get OS() { return globalThis.__pbsPlatform ?? 'web'; }, select: o => o.web ?? o.default };
     exports.useColorScheme = () => globalThis.__pbsScheme || 'light';
-    exports.useWindowDimensions = () => ({ width: 390, height: 844, scale: 3, fontScale: globalThis.__pbsFontScale ?? 1 });`,
+    exports.useWindowDimensions = () => ({ width: globalThis.__pbsWidth ?? 390, height: 844, scale: 3, fontScale: globalThis.__pbsFontScale ?? 1 });`,
   'react-native-safe-area-context': `${host(['SafeAreaView'])}
     exports.SafeAreaProvider = ({ children }) => children;
     exports.useSafeAreaInsets = () => ({ top: 0, bottom: 0, left: 0, right: 0 });`,
@@ -38,13 +38,13 @@ const MOCKS = {
   // A phone's file system in memory (globalThis.__pbsFiles, reset per test): Write your own night's folder.
   'expo-file-system': `const files = () => (globalThis.__pbsFiles ??= new Map());
     const dirs = () => (globalThis.__pbsDirs ??= new Set());
-    const at = (a, b) => (b === undefined ? (typeof a === 'string' ? a : a.uri) : (typeof a === 'string' ? a : a.uri) + '/' + b);
-    class Directory { constructor(a, b) { this.uri = at(a, b); } get name() { return this.uri.slice(this.uri.lastIndexOf('/') + 1); } get exists() { return dirs().has(this.uri); } create() { dirs().add(this.uri); }
+    const at = (...parts) => parts.filter(p => p !== undefined).map(p => (typeof p === 'string' ? p : p.uri)).join('/'); // as expo-file-system: any number of parts
+    class Directory { constructor(...parts) { this.uri = at(...parts); } get name() { return this.uri.slice(this.uri.lastIndexOf('/') + 1); } get exists() { return dirs().has(this.uri); } create() { dirs().add(this.uri); }
       delete() { if (globalThis.__pbsNoDelete) throw new Error('NO_DELETE'); dirs().delete(this.uri); for (const k of [...files().keys()]) if (k.startsWith(this.uri + '/')) files().delete(k); }
       list() { const inside = k => k.startsWith(this.uri + '/') && !k.slice(this.uri.length + 1).includes('/');
         return [...[...dirs()].filter(inside).map(k => new Directory(k)), ...[...files().keys()].filter(inside).map(k => new File(k))]; } }
     class File {
-      constructor(a, b) { this.uri = at(a, b); }
+      constructor(...parts) { this.uri = at(...parts); }
       get name() { return this.uri.slice(this.uri.lastIndexOf('/') + 1); }
       get exists() { return files().has(this.uri); }
       textSync() { if (!files().has(this.uri)) throw new Error('no file'); return files().get(this.uri); }
@@ -74,6 +74,7 @@ const MOCKS = {
     exports.useRouter = () => r();
     exports.useLocalSearchParams = () => globalThis.__pbsParams || {};
     exports.useIsFocused = () => globalThis.__pbsFocused ?? true;
+    exports.useFocusEffect = fn => React.useEffect(fn, [fn]);
     exports.usePathname = () => '/';
     exports.useGlobalSearchParams = () => globalThis.__pbsParams || {};
     exports.useSegments = () => globalThis.__pbsSegments || [];

@@ -22,7 +22,7 @@ const OPTIONS = { ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true };
 const NOTES = { stopped: 'ownNight.recordingStopped', quiet: 'ownNight.recordQuiet' } as const;
 const PROBLEMS = { denied: 'ownNight.micDenied', failed: 'ownNight.recordFailed', short: 'ownNight.recordShort', full: 'ownNight.phoneFull' } as const;
 
-type Props = { nightId: string; lang: 'en' | 'es'; recording?: string; onRecorded: (uri: string, seconds: number) => void;
+type Props = { nightId: string; lang: 'en' | 'es'; recording?: string; onRecorded: (uri: string, seconds: number, interrupted?: boolean) => void;
   /** Told while the microphone is on, so the night is not saved without what she is saying. */
   onBusy?: (recording: boolean) => void };
 
@@ -41,9 +41,9 @@ function PreviewRecorder({ lang, recording, onRecorded }: Props) {
   </View>;
 }
 
-function PhoneRecorder({ nightId, recording, onRecorded, onBusy }: Props) {
-  const t = useT('journey');
-  const c = usePalette();
+/** One take at a time on the phone's microphone, however it ends: stopped, the limit, a call, the app left. `keep`
+ *  moves the finished file where it stays. The saved-night recorder and the declaration screen share it. */
+export function useTake(keep: (uri: string) => string, onRecorded: Props['onRecorded'], onBusy?: Props['onBusy']) {
   const recorder = useAudioRecorder(OPTIONS);
   const [state, setState] = useState<'idle' | 'recording' | keyof typeof NOTES | keyof typeof PROBLEMS>('idle');
   const loudest = useRef<number | null>(null);
@@ -108,7 +108,7 @@ function PhoneRecorder({ nightId, recording, onRecorded, onBusy }: Props) {
       const uri = recorder.uri;
       if (ms < MIN_KEPT_MS) { dropCapture(captured.current); setState('short'); return; }
       if (!uri) throw new Error('NO_RECORDING');
-      onRecorded(keepRecording(uri, nightId), Math.min(Math.max(1, Math.round(ms / 1000)), RECORDING_MAX_SECONDS));
+      onRecorded(keep(uri), Math.min(Math.max(1, Math.round(ms / 1000)), RECORDING_MAX_SECONDS), interrupted);
       setState(interrupted ? 'stopped' : loudest.current !== null && loudest.current < QUIET_DB ? 'quiet' : 'idle');
     } catch {
       dropCapture(captured.current);
@@ -136,11 +136,19 @@ function PhoneRecorder({ nightId, recording, onRecorded, onBusy }: Props) {
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  return { state, start, stop: () => void finish.current(false) };
+}
+
+function PhoneRecorder({ nightId, recording, onRecorded, onBusy }: Props) {
+  const t = useT('journey');
+  const c = usePalette();
+  const { state, start, stop } = useTake(uri => keepRecording(uri, nightId), onRecorded, onBusy);
+
   return <View style={{ gap: 6 }}>
     {state === 'recording' ? <>
       <Text accessibilityLiveRegion="polite" style={{ color: c.ink, fontFamily: fonts.body, fontSize: 16 }}>{t('ownNight.recording')}</Text>
       <Body size={14}>{t('ownNight.leaveDrops')}</Body>
-      <TextLink onPress={() => void finish.current(false)}>{t('ownNight.stop')}</TextLink>
+      <TextLink onPress={stop}>{t('ownNight.stop')}</TextLink>
     </> : <View style={[styles.row, { flexWrap: 'wrap' }]}>
       <TextLink onPress={() => void start()}>{t(recording ? 'ownNight.recordAgain' : 'ownNight.record')}</TextLink>
       {recording ? <PlayBack uri={recording} /> : null}

@@ -2,17 +2,18 @@
 // screen can lock), the phone's own voice through expo-speech (on-device, $0, no server voice), and the recording
 // files kept under the app's documents folder. Kept apart from night.ts and saved.ts so the tests run those with fakes.
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
-import { File, Paths } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { prepareAudioSession } from '../player/adapters';
 import { isOwnNightPreview } from './api';
 import { RECORDING_MAX_SECONDS } from './limits';
-import type { BedOutput, VoiceOutput } from './night';
-import { backupExclude, emptyNightsFolder, ensureKeptFolder, excludeKeptFolder, keptFolder } from './folder';
+import { fadeAt, type BedOutput, type VoiceOutput } from './night';
+import { createDeclarations, isDeclarationRef } from '../ownVoice/declarations';
+import { backupExclude, DECLARATIONS_FOLDER, emptyNightsFolder, ensureKeptFolder, excludeKeptFolder, keptFolder } from './folder';
 import { createSavedNights, recordingRef, type RemoveFile, SAVED_NIGHTS_KEY } from './saved';
-import { createShelf, type DraftShelf } from './shelf';
+import { createShelf, safeFile, type DraftShelf } from './shelf';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const BED = require('../../assets/audio/night-bed.mp3');
@@ -71,8 +72,9 @@ export function phoneVoice(scene: string, lang: 'en' | 'es'): VoiceOutput {
   };
 }
 
+const FADE_STEP_MS = 50;
 /** Her recording, once per saying; a file that is missing, will not play or never ends is a failed saying, never a hang. */
-export function recordingVoice(ref: string): VoiceOutput {
+export function recordingVoice(ref: string, fade = false): VoiceOutput {
   let player: AudioPlayer | null = null;
   let settle: (() => void) | null = null;
   const release = () => { player?.pause(); player?.remove(); player = null; };
@@ -84,9 +86,11 @@ export function recordingVoice(ref: string): VoiceOutput {
       if (!recordingExists(ref)) { reject(new Error('RECORDING_MISSING')); return; }
       const current = createAudioPlayer({ uri: recordingUri(ref) });
       player = current;
-      current.volume = volume;
+      current.volume = fade ? 0 : volume;
       let sub: { remove(): void } | null = null;
+      const easing = fade ? setInterval(() => { if (player === current) current.volume = volume * fadeAt(current.currentTime, current.duration); }, FADE_STEP_MS) : null;
       const done = (error?: unknown) => {
+        if (easing) clearInterval(easing);
         clearTimeout(timer); sub?.remove(); settle = null;
         if (error) reject(error); else resolve();
       };
@@ -146,6 +150,24 @@ export function keepRecording(from: string, nightId: string): string {
   return name;
 }
 
+const declarationsFolder = () => new Directory(folder(), DECLARATIONS_FOLDER);
+function declarationsReady() {
+  shelf.ready();
+  const dir = declarationsFolder();
+  if (!dir.exists) dir.create({ intermediates: true });
+}
+/** The same, for a recorded declaration: its own folder inside the kept-out one. Returns its reference. */
+export function keepDeclaration(from: string): string {
+  declarationsReady();
+  const name = `take-${Date.now()}.m4a`;
+  const target = new File(declarationsFolder(), name);
+  new File(from).moveSync(target);
+  if (!target.exists) throw new Error('RECORDING_NOT_KEPT');
+  const ref = `${DECLARATIONS_FOLDER}/${name}`;
+  madeNow.add(ref);
+  return ref;
+}
+
 /** The recorder's own file in the cache, when its audio is not being kept. */
 export function dropCapture(uri: string | null): void {
   try {
@@ -160,8 +182,8 @@ const onWeb = (ref: string) => /^https?:/.test(ref);
 export function recordingUri(ref: string): string {
   if (onWeb(ref)) return ref;
   const name = recordingRef(ref);
-  if (name.includes('/') || !name.endsWith('.m4a')) throw new Error('NOT_OUR_FILE');
-  return new File(folder(), name).uri;
+  if ((name.includes('/') && !isDeclarationRef(name)) || !name.endsWith('.m4a')) throw new Error('NOT_OUR_FILE');
+  return new File(folder(), ...name.split('/')).uri;
 }
 /** False also when the phone cannot say: nothing is played that was not seen. */
 export function recordingExists(ref: string): boolean {
@@ -203,4 +225,35 @@ export const savedNights = createSavedNights({
     emptyNightsFolder();
     madeNow.clear();
   },
+});
+
+const DECLARATIONS_KEY = 'peace-be-still-declarations';
+const declarationFiles = safeFile({
+  read(name) { const file = new File(declarationsFolder(), name); return file.exists ? file.textSync() : null; },
+  write(name, text) { new File(declarationsFolder(), name).writeSync(text); },
+  move(from, to) { new File(declarationsFolder(), from).moveSync(new File(declarationsFolder(), to), { overwrite: true }); },
+}, 'declarations.json', 'declarations.json.tmp', text => {
+  if (text === null) return false;
+  try { return Array.isArray(JSON.parse(text)); } catch { return false; }
+});
+/** The declarations she recorded, on this phone only. The web preview keeps its TEST ones in the browser. */
+export const declarations = createDeclarations({
+  async read() {
+    if (Platform.OS === 'web') return AsyncStorage.getItem(DECLARATIONS_KEY);
+    // Reading writes nothing that matters, so a mark that fails never makes a good list look damaged.
+    try { declarationsReady(); } catch { /* the next write still refuses */ }
+    return declarationFiles.read();
+  },
+  async write(text) {
+    if (Platform.OS === 'web') { await AsyncStorage.setItem(DECLARATIONS_KEY, text); return; }
+    declarationsReady();
+    declarationFiles.write(text);
+  },
+}, removeRecording, () => {
+  if (!canRecord() || !declarationsFolder().exists) return [];
+  return declarationsFolder().list().filter(entry => entry instanceof File && entry.name.endsWith('.m4a'))
+    .map(entry => `${DECLARATIONS_FOLDER}/${entry.name}`).filter(ref => !madeNow.has(ref));
+}, async () => {
+  if (Platform.OS === 'web') { await AsyncStorage.removeItem(DECLARATIONS_KEY); return; }
+  if (declarationsFolder().exists) declarationsFolder().delete();
 });

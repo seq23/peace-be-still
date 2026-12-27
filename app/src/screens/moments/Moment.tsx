@@ -14,7 +14,7 @@ import { momentNights, type Moment as MomentEntry } from '../../moments';
 import { onePerScript, trackTitle, type Track } from '../../player/library';
 import { useSettings, useT } from '../../settings';
 import { fonts } from '../../theme/tokens';
-import { BackLink, Body, Card, Chevron, Label, PillButton, Screen, Title, styles, usePalette } from '../../ui';
+import { BackLink, Body, CARD_INSET, Card, Chevron, Label, PillButton, Screen, Title, styles, usePalette } from '../../ui';
 import { HelpLine, phoneRegion } from '../../chat/HelpLine';
 import { useStoredVerses, VerseText } from '../daily/DeclarationVerse';
 import { usePublishedAudio } from '../listen/availability';
@@ -77,7 +77,7 @@ function Line({ line }: { line: MomentLine }) {
     <Card style={{ gap: 10 }}>
       {verses === undefined ? <Body size={14}>{t('reader.loading')}</Body>
         : !verses ? <Body size={14}>{t('daily.verseUnavailable')}</Body>
-        : <VerseText verses={verses} style={{ fontFamily: fonts.serif, fontSize: 18, lineHeight: 27, color: c.ink }} />}
+        : <VerseText verses={verses} inset={CARD_INSET} style={{ fontFamily: fonts.serif, fontSize: 18, lineHeight: 27, color: c.ink }} />}
       {ref && <Label>{citation(formatReference(ref, t.locale), translation)}</Label>}
       {/* The quiet lines are written in English and Spanish: a Korean or Chinese screen shows the verse alone, never English. */}
       {!isCjk(t.locale) && <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: c.muted }}>{line.text}</Text>}
