@@ -26,7 +26,6 @@ export function StoryText({ story }: { story: Story }) {
   const t = useT('journey');
   const c = usePalette();
   return <View style={{ gap: 14 }}>
-    <Body size={14}>{t('story.ai')}</Body>
     {story.blocks.map((block, index) => {
       if (block.type === 'scripture') return <Scripture key={index} block={block} />;
       if (block.type === 'call') return <Card key={index} style={{ gap: 8 }}>
@@ -42,5 +41,6 @@ export function StoryText({ story }: { story: Story }) {
         <Body muted={false} size={17}>{block.text}</Body>
       </View>;
     })}
+    <Body size={14}>{t('story.ai')}</Body>
   </View>;
 }

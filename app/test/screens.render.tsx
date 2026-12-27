@@ -1355,6 +1355,10 @@ for (const locale of ['en', 'es'] as const) {
       const page = await renderDaily('story', date);
       const text = strings(page);
       assert.ok(text.includes(expected.title) && text.includes(copy['story.ai']), expected.id);
+      // The story starts at once: the review line is the last thing on the page's story, not the first.
+      const words = texts(page), line = words.indexOf(copy['story.ai']);
+      const last = expected.blocks.filter(b => b.type === 'retelling').at(-1) as { text: string };
+      assert.ok(line > words.indexOf(last.text) && words.indexOf(last.text) >= 0, `${expected.id}: the AI line must follow the story`);
       // Retold paragraphs are named once a story, however many runs of them scripture breaks up.
       assert.equal(texts(page).filter(words => words === copy['daily.retelling']).length, 1, expected.id);
       if (expected.blocks.filter((b, i) => b.type === 'retelling' && expected.blocks[i - 1]?.type !== 'retelling').length > 1) broken++;
