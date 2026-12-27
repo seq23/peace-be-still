@@ -254,7 +254,7 @@ q.v{font-family:var(--serif);font-style:italic}
    box behind the picture holds its space whether it loads or not. */
 .painting{display:grid;justify-items:center}
 .painting::before{content:"";grid-area:1/1;width:100%;aspect-ratio:1024/720}
-.painting img{grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:cover;object-position:top;border-radius:16px}
+.painting img{grid-area:1/1;width:100%;height:0;min-height:100%;object-fit:cover;object-position:top;border-radius:16px}
 .painting figcaption{grid-area:2/1}
 .hh-video video{width:320px;max-width:100%;height:auto;aspect-ratio:9/16;background:var(--night);border-radius:16px}
 .jump{display:inline-flex;align-items:center;min-height:44px}
