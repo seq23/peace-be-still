@@ -19,7 +19,7 @@ import { extname, join, resolve } from 'node:path';
 const KEY = 'peace-be-still-settings';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.db': 'application/octet-stream' };
 
-function serve(directory) {
+export function serve(directory) {
   const root = resolve(directory);
   const server = createServer((req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);

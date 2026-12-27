@@ -31,14 +31,18 @@ import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { cleanScroll, cutAtEdges, halfShown, headsOf, spanOf, BUTTON_MAX, SAFE } from './frame.mjs';
 import { uncounted, asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
+import { serve } from '../../app/scripts/preview/check.mjs';
 import { badOnScreen } from './badScreen.mjs';
 import { SHOT_DAY, SHOT_NOW, CARD_DAY, noonOn, readLive, paintingOnPage, artProblem, cardOnPage, cardProblem, cardSpan } from './day.mjs';
 
 const args = process.argv.slice(2);
-const [BASE, OUT_ARG] = args;
+const [TARGET, OUT_ARG] = args;
 const MODE = args.find(a => /^--(apple|play-main|play-custom)$/.test(a))?.slice(2);
 const ONLY = args.find(a => a.startsWith('--only='))?.slice(7);
-if (!/^https:\/\//.test(BASE ?? '') || !OUT_ARG || !MODE) { console.error('usage: node scripts/store-shots/shots.mjs <preview url> <out dir> --apple|--play-main|--play-custom [--only=<id piece>[,<id piece>]]'); process.exit(2); }
+if (!TARGET || !OUT_ARG || !MODE) { console.error('usage: node scripts/store-shots/shots.mjs <preview url or built dist folder> <out dir> --apple|--play-main|--play-custom [--only=<id piece>[,<id piece>]]'); process.exit(2); }
+// A folder is a web preview built from this checkout (the workflow's default), served here with the Bible's two headers.
+const local = /^https:\/\//.test(TARGET) ? null : await serve(TARGET);
+const BASE = local ? local.base : TARGET;
 const PLAY = MODE !== 'apple';
 const OUT = resolve(OUT_ARG);
 const I18N = Object.fromEntries(['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => [l, JSON.parse(readFileSync(fileURLToPath(new URL(`../../app/src/i18n/${l}.json`, import.meta.url)), 'utf8'))]));
@@ -770,6 +774,7 @@ if (PLAY && !ONLY) {
   if (MODE === 'play-custom' && process.platform === 'darwin') execFileSync('sips', ['-z', '512', '512', fileURLToPath(new URL('../../app/assets/icon.png', import.meta.url)), '--out', join(OUT, 'icon-512.png')], { stdio: 'ignore' });
 }
 await browser.close();
+local?.server.close();
 console.log(`OUTPUT chat: ${askedLive} shot(s) asked the live Worker; every other chat shot replayed a recorded real answer`);
 writeFileSync(join(OUT, 'shots.json'), JSON.stringify({ base: BASE, log, art, bad }, null, 2));
 if (log.length !== RUN.length) { console.error('NAMED STOP STORE_SHOTS_SHORT'); process.exit(1); }
