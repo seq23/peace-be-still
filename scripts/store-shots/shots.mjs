@@ -726,11 +726,10 @@ for (const shot of RUN) {
   // A preview-only label (a sample button, a TEST line) fails only where the shot can see it: inside the viewport.
   const onScreen = await page.evaluate(() => { const out = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) { const r = n.parentElement?.getBoundingClientRect(); if (r && r.bottom > 0 && r.top < innerHeight && n.nodeValue.trim()) out.push(n.nodeValue); } return out.join('\n'); });
+  // An adult's Apple declaration picture shows the way into her own voice (1.1.0, iPhone only) on screen.
+  const ownVoiceShot = !PLAY && shot.route === '/today/declaration' && shot.settings.age === 'adult';
+  const noOwnVoice = ownVoiceShot && ![t['ownVoice.offer'], t['ownVoice.link']].some(w => onScreen.includes(w));
   // The line the shot is about must be on screen, not only somewhere below the fold.
-  // An adult's Apple declaration picture shows the way into her own voice (1.1.0, iPhone only): on screen for Morning
-  // Word, somewhere on the page for the 새벽기도 morning, whose written prayer runs past the fold.
-  const ownVoiceWhere = !PLAY && shot.route === '/today/declaration' && shot.settings.age === 'adult' ? (shot.key === 'dawn' ? text : onScreen) : null;
-  const noOwnVoice = ownVoiceWhere !== null && ![t['ownVoice.offer'], t['ownVoice.link']].some(w => ownVoiceWhere.includes(w));
   const missing = !onScreen.includes(shot.must) ? shot.must : !shown ? 'the moment' : noOwnVoice ? t['ownVoice.offer'] : null;
   const chatBad = shot.chat && (answer?.kind !== 'answer' || !answer?.ai || !answer?.text) ? `chat answered ${answer?.kind ?? 'nothing'}` : null;
   const playBad = shot.playAt && position !== 'not started' && !(position ?? []).some(p => p >= shot.playAt - 5) ? `night not moved to ${shot.playAt}s (${JSON.stringify(position)})` : null;
