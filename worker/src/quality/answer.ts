@@ -235,10 +235,12 @@ export async function checkAnswer(draft: unknown, ctx: GateContext): Promise<Gat
   for (const m of text.matchAll(QUOTED)) {
     const run = m.slice(1).find(Boolean) ?? '';
     if (!long(run)) continue;
-    if (stored(run)) text = text.replace(m[0], ''); // the app shows the stored text below
-    else if (faithful(run)) { text = text.replace(m[0], ''); notes.push('misquote_replaced'); }
+    const gap = /[.!?…]\s*$/.test(run) ? '\u0001' : '\u0000'; // \u0001: the quotation carried its sentence's full stop
+    if (stored(run)) text = text.replace(m[0], gap); // the app shows the stored text below
+    else if (faithful(run)) { text = text.replace(m[0], gap); notes.push('misquote_replaced'); }
     else unsourced.push(m[0]);
   }
+  text = dropLeadIns(text);
   // "Jesus said that..." is a paraphrase in her own words, not a quotation.
   // Her own words handed back ("Song of Solomon says love is beautiful", x16) are not a quotation:
   // a claim that starts with three words she wrote is hers, not a verse.
@@ -326,6 +328,27 @@ export async function checkAnswer(draft: unknown, ctx: GateContext): Promise<Gat
 
 /** S1: "Psalm 119:76 (Psalm 119:76)" and "El Salmo 34:18 ... (Salmos 34:18)" lose the repeat, and a
  *  reference stranded after a full stop moves inside the sentence it belongs to. Structure only. */
+/** The quotation was taken out (the app prints the verse below). A sentence that only led into it is left broken
+ *  ("Jesus said, - that's in (Matthew 11:28).", danger test 26 Dec 2026, a01), so it goes too, with its reference;
+ *  when that leaves too little of an answer the sentence stays as it was. */
+const LEADS_IN = /(?:[,:;–—-]|(?<![\p{L}])(?:says?|said|saith|reads?|like|as|with|dice|dijo|como|que))\s*$/iu;
+export function dropLeadIns(text: string): string {
+  const plain = (s: string) => s.replace(/[\u0000\u0001]/g, '');
+  if (!/[\u0000\u0001]/.test(text)) return text;
+  const kept: string[] = [];
+  let dropped = false;
+  for (const piece of text.split(/(?<=[.!?…\u0001])\s+/)) {
+    const gap = piece.search(/[\u0000\u0001]/);
+    if (gap > 0 && LEADS_IN.test(piece.slice(0, gap))) { dropped = true; continue; }
+    // The reference that followed the dropped quotation: "(Matthew 11:28)", alone or at the head of the next sentence.
+    const rest = dropped ? piece.replace(/^\([^()]*\d+\s*:\s*\d+[^()]*\)\s*[.!?]?\s*/u, '') : piece;
+    dropped = false;
+    if (rest) kept.push(rest);
+  }
+  const short = plain(kept.join(' ')).trim();
+  return words(short).length < 8 ? plain(text) : short;
+}
+
 export function tidyReferences(text: string): string {
   // A stranded "(ref)" after a full stop goes back before that stop.
   let out = text.replace(/([^.!?\s])([.!?])\s+(\((?:[^()]*\d+\s*:\s*\d+[^()]*)\))(?=\s|$)/gu, '$1 $3$2');
