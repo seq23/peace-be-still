@@ -4,8 +4,8 @@
 diff --git a/app/src/chat/ChatScreen.tsx b/app/src/chat/ChatScreen.tsx
 --- a/app/src/chat/ChatScreen.tsx
 +++ b/app/src/chat/ChatScreen.tsx
-@@ -299,7 +299,7 @@
-             <ScriptureText text={v.text} at={parseReference(v.ref)} style={s.verseText} />
+@@ -304,7 +304,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
+             <ScriptureText text={v.text} at={parseReference(v.ref)} style={s.verseText} inset={verseInset} />
              {TRANSLATION_CREDIT[v.translation] ? <Text style={[s.ref, noTracking(TRANSLATION_CREDIT[v.translation])]}>{TRANSLATION_CREDIT[v.translation]}</Text> : null}
            </View>)}
 -          {(e.res.kind === 'crisis' || e.res.helpLines) && crisisLinks(e.res, t.locale).map(l => <Pressable key={l.url} accessibilityRole="link" {...lineLinkProps(l.url)} style={[s.link, { borderColor: c.accent }]}>
