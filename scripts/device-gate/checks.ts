@@ -508,38 +508,38 @@ function openListIn(c: Ctx, lang: Lang) {
 function voicePictures(c: Ctx, lang: Lang): string {
   onboard(c, { lang, door: 'faith', band: 'adult', journey: tr(lang, 'journey.morningWord.name'), mic: true });
   paidIn(c, lang);
+  const ui = (what: string, v: string, ok: boolean) => c.sim.simctl(['ui', c.sim.udid, what, v], ok);
+  const shot = (name: string) => {
+    pause(1500);
+    const file = join(c.work, `large-${name}.png`);
+    c.sim.screenshot(file);
+    if (!existsSync(file) || !statSync(file).size) throw new TestError(`no picture of ${name}`);
+    step(c, `pictured ${name}`);
+  };
   openWordIn(c, lang);
-  look(c, linkIn(lang), 30_000, 'the way to record'); ownVoicePictures(c, `${lang}-word`);
+  look(c, linkIn(lang), 30_000, 'the way to record');
   tap(c, linkIn(lang), 'record in your own voice');
   look(c, button(tr(lang, 'ownVoice.record')), 30_000, 'the record button'); ownVoicePictures(c, `${lang}-record`);
-  tap(c, button(tr(lang, 'ownVoice.record')), 'Record');
-  see(c, button(tr(lang, 'ownVoice.stop')), 30_000, 'recording');
-  pause(3000);
-  const stopShot = join(c.work, `own-voice-${lang}-recording-light-normal.png`);
-  c.sim.screenshot(stopShot);
-  tap(c, button(tr(lang, 'ownVoice.stop')), 'Stop recording');
-  look(c, { text: tr(lang, 'ownVoice.saved') }, 30_000, 'the saved line'); ownVoicePictures(c, `${lang}-saved`);
-  relaunchIn(c, lang); openListIn(c, lang); ownVoicePictures(c, `${lang}-list`);
-  const ui = (what: string, v: string, ok: boolean) => c.sim.simctl(['ui', c.sim.udid, what, v], ok);
   try {
-    for (const scheme of ['light', 'dark']) {
+    // Dark first and nothing tapped, so both schemes show the first-use screen, before any take exists.
+    for (const scheme of ['dark', 'light']) {
       ui('appearance', scheme, true); ui('content_size', LARGEST_TEXT, true);
-      relaunchIn(c, lang); openListIn(c, lang);
-      scrollPictures(c, `${lang}-list-opened-${scheme}`, 5);
-    }
-    for (const scheme of ['light', 'dark']) {
-      ui('appearance', scheme, true);
       relaunchIn(c, lang); openWordIn(c, lang); pause(1500);
       tap(c, linkIn(lang), 'record in your own voice, at the largest text');
       scrollPictures(c, `${lang}-record-opened-${scheme}`, 9);
-      if (scheme !== 'light') continue;
-      tap(c, button(tr(lang, 'ownVoice.record')), 'Record, at the largest text');
-      look(c, button(tr(lang, 'ownVoice.stop')), 30_000, 'recording at the largest text');
-      c.sim.screenshot(join(c.work, `large-${lang}-recording-stop-light-0.png`));
-      tap(c, button(tr(lang, 'ownVoice.stop')), 'Stop, at the largest text');
-      look(c, { text: tr(lang, 'ownVoice.saved') }, 30_000, 'the saved line at the largest text');
-      scrollPictures(c, `${lang}-saved-scrolled-light`, 2);
+      look(c, button(tr(lang, 'ownVoice.record')), 30_000, 'the first-use Record button at the largest text');
+      shot(`${lang}-first-record-${scheme}-0`);
     }
+    tap(c, button(tr(lang, 'ownVoice.record')), 'Record, at the largest text');
+    look(c, button(tr(lang, 'ownVoice.stop')), 30_000, 'recording at the largest text');
+    scrollPictures(c, `${lang}-recording-stop-light`, 1);
+    look(c, button(tr(lang, 'ownVoice.stop')), 30_000, 'the Stop button at the largest text');
+    tap(c, button(tr(lang, 'ownVoice.stop')), 'Stop, at the largest text');
+    look(c, { text: tr(lang, 'ownVoice.saved') }, 30_000, 'the saved line at the largest text');
+    scrollPictures(c, `${lang}-saved-scrolled-light`, 2);
+    relaunchIn(c, lang); openListIn(c, lang);
+    tap(c, button(tr(lang, 'ownVoice.start')), 'Start the night, at the largest text');
+    scrollPictures(c, `${lang}-player-light`, 4);
   } finally { ui('content_size', 'large', false); ui('appearance', 'light', false); }
   return `own voice pictured in ${lang}`;
 }
