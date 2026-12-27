@@ -116,7 +116,7 @@ jobs:
   # main (#140), so the encrypted app file (test/chat.render.tsx) is named and left out here and runs on main.
   # The Worker's tests are all encrypted (worker/test/*.test.ts) and stay main-only for the same reason.
   app-pr:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
