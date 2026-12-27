@@ -52,7 +52,7 @@ const names = (raw) => {
 
 test("every legal page on the site is built from the current legal/*.md text", () => {
   const pages = legalPages();
-  assert.equal(pages.length, 8); // English and Spanish of three documents, Korean and Chinese of privacy
+  assert.equal(pages.length, 10); // English and Spanish of four documents, Korean and Chinese of privacy
   for (const [file, html] of pages) assert.equal(readFileSync(new URL(file, pub), "utf8"), html, `${file} is stale: run node site/scripts/build-seed-pages.mjs`);
 });
 
