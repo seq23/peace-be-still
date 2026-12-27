@@ -1,5 +1,5 @@
 // Every word on every screen is drawn through these two, so a fixed line height can never cut letters again (line.ts).
-// At normal text size, on iPhone and on the web, the style passes through untouched.
+// At normal text size, on iPhone and on the web, the style passes through untouched (Korean gets its keep-all).
 import * as React from 'react';
 import { Platform, StyleSheet, Text as NativeText, TextInput as NativeTextInput, useWindowDimensions } from 'react-native';
 import type { StyleProp, TextInputProps, TextProps, TextStyle } from 'react-native';
@@ -35,9 +35,24 @@ function useHeadlineCap(style: StyleProp<TextStyle>, children: React.ReactNode, 
   return words ? fitScale(words, fontSize, pageRoom(width, HEADLINE_INSET), fontOf(fontFamily)) : undefined;
 }
 
-export function Text({ style, maxFontSizeMultiplier, ...props }: React.ComponentProps<typeof NativeText> & TextProps) {
+/**
+ * Korean is written with spaces between words, and a reader expects a line to break only there (CSS keep-all;
+ * iOS "hangul-word"), never inside a word. Only for Hangul with no Chinese characters: Chinese has no spaces, so
+ * keep-all would never break it. The words are read from the paragraph's own text (nested runs inherit it).
+ * Every `Text` below asks this itself. Android's Text has no such setting, so there a line may still break inside
+ * a word.
+ */
+export function hangulWords(children: React.ReactNode): { lineBreakStrategyIOS?: 'hangul-word'; style?: TextStyle } {
+  const text = React.Children.toArray(children).filter(child => typeof child === 'string' || typeof child === 'number').join('');
+  return /\p{Script=Hangul}/u.test(text) && !/\p{Script=Han}/u.test(text)
+    ? { lineBreakStrategyIOS: 'hangul-word', style: { wordBreak: 'keep-all' } as TextStyle } : {};
+}
+
+export function Text({ style, maxFontSizeMultiplier, lineBreakStrategyIOS, ...props }: React.ComponentProps<typeof NativeText> & TextProps) {
   const cap = useHeadlineCap(style, props.children, maxFontSizeMultiplier);
-  return <NativeText {...props} maxFontSizeMultiplier={cap} style={useRoom(style, props.allowFontScaling)} />;
+  const room = useRoom(style, props.allowFontScaling);
+  const words = hangulWords(wordsOf(props.children));
+  return <NativeText {...props} maxFontSizeMultiplier={cap} lineBreakStrategyIOS={lineBreakStrategyIOS ?? words.lineBreakStrategyIOS} style={words.style ? [room, words.style] : room} />;
 }
 
 export function TextInput({ style, ...props }: React.ComponentProps<typeof NativeTextInput> & TextInputProps) {
