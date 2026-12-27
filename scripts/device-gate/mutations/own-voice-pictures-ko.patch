@@ -1,0 +1,16 @@
+# check: own-voice-pictures-ko
+# build: gate
+# breaks: deleting a recorded declaration leaves its recording file on the phone
+diff --git a/app/src/ownVoice/declarations.ts b/app/src/ownVoice/declarations.ts
+index 02852577..4dba84b9 100644
+--- a/app/src/ownVoice/declarations.ts
++++ b/app/src/ownVoice/declarations.ts
+@@ -99,7 +99,7 @@ export function createDeclarations(storage: DeclarationStorage, removeFile: Remo
+         try {
+           const { list: rows, others } = await read();
+           const row = rows.find(item => item.id === id);
+-          if (row) await removeFile(row.recording);
++          if (row) void row;
+           const next = rows.filter(item => item.id !== id);
+           await write(next, others);
+           return { ok: true, list: next };
