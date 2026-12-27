@@ -11,7 +11,7 @@ on:
         description: 'One group (A-E) of scripts/device-gate/groups.json, or all'
         default: all
         type: choice
-        options: [all, A, B, C, D, E]
+        options: [all, A, B, C, D, E, P]
       mutate:
         description: 'Mutation proof: a patch name in scripts/device-gate/mutations/, all, or none (the real gate)'
         default: none
