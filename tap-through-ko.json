@@ -279,6 +279,8 @@
     }
   ],
   "route_storage_for": {
+    "/own-voice": {"peace-be-still-settings": {"door": "faith", "age": "adult", "ageSetAt": 0, "voice": "church", "language": "ko", "journey": "hush-harbor"}, "pbs-preview-hour": "21", "pbs-preview-store": "apple", "pbs-preview-paid": "1"},
+    "/own-voice/record": {"peace-be-still-settings": {"door": "faith", "age": "adult", "ageSetAt": 0, "voice": "church", "language": "ko", "journey": "hush-harbor"}, "pbs-preview-hour": "21", "pbs-preview-store": "apple", "pbs-preview-paid": "1"},
     "/door": {"pbs-preview-hour": "21"},
     "/shorts/[id]": {"peace-be-still-settings": {"door": "faith", "age": "adult", "ageSetAt": 0, "voice": "church", "language": "ko", "journey": "hush-harbor"}, "pbs-preview-hour": "21", "peace-be-still-story-shorts-manifest": {"at": 4102444800000, "manifest": {"version": 1, "items": [{"id": "hh-core-001-peace-be-still", "storyId": "core-001-peace-be-still", "posterId": "hh-core-001-peace-be-still", "title": "Peace, Be Still", "passageRef": "Mark 4:35–41", "translation": "KJV", "durationS": 55.4, "lane": "hush-harbor", "lang": "en"}]}}},
     "/journeys": {
@@ -341,7 +343,7 @@
         "age": "adult",
         "ageSetAt": 0,
         "voice": "plain",
-        "language": "en",
+        "language": "ko",
         "journey": "living-in-the-end"
       },
       "pbs-preview-hour": "21"

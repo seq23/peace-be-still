@@ -1,4 +1,4 @@
-# Review notes, 1.0.4
+# Review notes, 1.1.0
 
 Two parts: the App Store Connect "Notes" field (App Review Information, at most 4,000 characters; app/test/releaseGate.unit.ts
 counts it) and Google Play's "App access" instructions. The Play review code
@@ -11,7 +11,7 @@ No accounts, no demo account.
 HOW TO REACH EACH PART
 1. On "What do you need tonight?" tap "With God's Word". Enter birth year 1990, pick any start, continue.
 2. Chat tab: before the first free chat, a screen says the free AI service may keep what is typed, and offers "Continue with free chat" or "Upgrade my chat". Nothing is sent without that tap.
-3. Bible tab: the whole Bible, free. KJV; Reina-Valera 1909 (Spanish); 개역한글 1961 (Korean); Chinese Union Version 1919 (Chinese).
+3. Bible tab: the whole Bible, free: KJV, Reina-Valera 1909, 개역한글 1961, Chinese Union Version 1919.
 4. Nights tab: Psalm Nights and other whispered audio (English and Spanish). The first night is free, then one a week.
 5. Today: "For when…" lists nine moments: verses, quiet words, "Talk it through" (fills the Bible chat box; nothing is sent) and, where it fits, the region's crisis line. Midnight to 5 AM, Nights and Today show one "Go back to sleep" button (Psalm 4, free).
 
@@ -26,13 +26,15 @@ WRITE YOUR OWN NIGHT (paid, 18 and over, English and Spanish)
 11. Type a hope, tap "Write my moment". The first time, a screen names every service that reads it (Cloudflare Workers AI safety model, then DeepSeek V4.1 Flash via OpenRouter, Google Gemini as fallback; none trains on it); tap "Agree and write my moment". Change any word, then "Start the night" with the phone voice, or record your own voice (kept on the phone, not in iCloud backup).
 12. Under 18, or on a Korean or Chinese phone, it is never shown.
 
-MY WISH (new)
-Only on the step 9 (meditation) door: the first start asks "What do you hope for?" (or Today > "Add my wish"). It is saved on the phone; it leaves only if used in a night you write (steps 9 to 11), after that screen's consent.
-My board (Today, same door): photos stay on the phone.
+MY WISH
+Step 9's door only: the first start asks "What do you hope for?" (or Today > "Add my wish"). Saved on the phone; it leaves only if used in a night you write, after that screen's consent. My board (Today): photos stay on the phone.
 
 KOREAN AND CHINESE
-13. iPhone Settings > General > Language & Region (or More > Settings > Language in the app): 한국어, 简体中文 or 繁體中文. Audio and stories stay English; the app says so.
+13. iPhone Settings > General > Language & Region (or More > Settings > Language in the app): 한국어, 简体中文 or 繁體中文. Audio and stories stay English.
 14. 새벽기도 (Korean only): with Korean set, choose "With God's Word", birth year 1990, then 새벽기도 in the list. Today shows day 1 of 40.
+
+IN YOUR OWN VOICE (new; paid, 18+, iPhone)
+15. Once paid: today's word on Today, "Record this in your own voice", "Record", "Stop" (it saves itself). "Hear it tonight", or Nights > "In your own voice", plays it. Never backed up or uploaded.
 
 AI CONTENT (1.2, 5.1.2)
 - Every answer is labelled AI; the app says it is not a pastor or counselor. Each has "Report this answer".
@@ -56,4 +58,4 @@ The paid plan has no account. To review it without buying:
 1. Tap "With God's Word" (or "With meditation & creating your reality" for Write your own night), enter birth year 1990, pick any start.
 2. More > Settings > A paid plan. Under the plans, tap "Have a review code?".
 3. Type the 10-digit code: PBS_PLAY_REVIEW_CODE (vault; pasted here in Play Console, never in this file). The paid plan opens for 7 days on that device.
-Then follow steps 7 to 15 above (Write your own night, Korean and Chinese and 새벽기도 work the same on Android; recording your own voice is iPhone only, so Android reads the moment in the phone's voice).
+Then follow steps 7 to 14 above (Write your own night, Korean and Chinese and 새벽기도 work the same on Android; recording your own voice (steps 11 and 15) is iPhone only, so Android reads the moment in the phone's voice and has no step 15).

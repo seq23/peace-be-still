@@ -29,7 +29,7 @@ None. Tracking: No for every row below.
 | Location (precise and coarse) | Not collected. The hashed IP address is used for rate limits, not location. |
 | Contacts | Not collected. |
 | User Content: Emails or Text Messages, Photos or Videos, Gameplay Content, Customer Support | Not collected. |
-| User Content: Audio Data | Not collected. |
+| User Content: Audio Data | Not collected. Recordings of your own voice (your own night, your declarations) stay on the phone, out of iCloud backup, and are never sent. |
 | Browsing History, Search History | Not collected. Bible searches run on the phone. |
 | Usage Data: Advertising Data | Not collected. |
 | Diagnostics: Performance Data, Other Diagnostic Data | Not collected. Crash Data is the row above, sent by our own code. There is no crash or analytics SDK, and RevenueCat diagnostics are off. |

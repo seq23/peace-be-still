@@ -2,7 +2,7 @@
 
 > Esta es una traducción al español. Si esta versión y la [versión en inglés](https://peacebestillapp.com/privacy) no dicen lo mismo, prevalece la versión en inglés.
 
-Vigente desde: 26 de diciembre de 2026
+Vigente desde: 27 de diciembre de 2026
 
 Esta política cubre la app Peace Be Still y el sitio web peacebestillapp.com. Peace Be Still es una app de Spry Labs, el nombre comercial de Redwood Reserve Holdings LLC, una compañía de responsabilidad limitada de Wyoming. Escriba a info@peacebestillapp.com con cualquier pregunta o solicitud sobre privacidad.
 
@@ -43,6 +43,10 @@ Si usted tiene un plan de pago y pide una sesión hecha para usted, la escena o 
 ## Escribe tu propia noche
 
 Con un plan de pago, las personas adultas (18 años o más) pueden escribir lo que esperan y recibir un momento corto para dormirse escuchándolo. Lo que usted escribe (lo que espera y, si lo agrega, quién está con usted) se envía una sola vez, por HTTPS, a nuestro servicio y de ahí al mismo servicio de IA de pago del chat de pago, que escribe el momento y lo revisa; ese servicio no lo usa para entrenar IA. Las palabras que dicen que usted quiere hacerse daño, o que alguien le está haciendo daño, se responden con líneas de crisis y no se envían a ningún modelo de IA. Todo lo demás que usted espera lo lee primero el modelo de seguridad de Cloudflare Workers AI, que no entrena con ello, y no se escribe ningún momento si esa lectura no puede hacerse. La app se lo pregunta una vez, antes de enviar lo primero que usted espera, nombrando estos servicios. Nuestro servicio no guarda lo que usted escribe ni el momento que devuelve, y no escribe ninguna de sus palabras en sus registros. Cada momento escrito se cuenta entre los mensajes del chat de pago de ese día. El momento, las noches que guarde (hasta 20) y cualquier grabación que haga con su propia voz se quedan en su teléfono: nunca se suben, quedan fuera de la copia de seguridad de iCloud o de Google de su teléfono y no forman parte de la memoria del chat. Al borrar una noche se borran sus palabras y su grabación de su teléfono. La grabación funciona en iPhone, y la app pide el micrófono solo la primera vez que usted elige grabar; si no, el momento lo lee en voz alta la voz de texto a voz de su propio teléfono. A las personas de 13 a 17 años nunca se les ofrece, y nuestro servicio se lo niega.
+
+## Grabe con su propia voz
+
+Con un plan de pago, las personas adultas (18 años o más) pueden grabar en iPhone la declaración del día y su versículo con su propia voz y escucharla suavemente por la noche, sobre un sonido tranquilo. En coreano y en chino son la oración del día y su versículo. Se guardan hasta 20 grabaciones por cada puerta. Se quedan en su teléfono: nunca se suben, quedan fuera de las copias de seguridad de iCloud y del dispositivo, y no podemos verlas ni recuperarlas. Borre una desde Noches, o borre la app y desaparecen todas. Si su plan termina, todavía puede escuchar cada una y borrarla; para escucharlas durante la noche y grabar nuevas se necesita un plan. La app pide el micrófono solo cuando usted elige grabar. A las personas de 13 a 17 años nunca se les ofrece.
 
 ## Uso justo y registros de seguridad
 
