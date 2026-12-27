@@ -167,7 +167,7 @@ await tap(/^Peace Be Still/, 'app-row');
 picture('ios-gallery-preview-wish-shown');
 const drawn = () => [...elements(), ...read()].flatMap(element => element.words).join(' ');
 if (GLIMPSE.test(drawn())) throw new Error('NAMED STOP SHOT_PREVIEW_HOLDS_HER_WORDS');
-await tap(/Add Widget$/, 'add-button');
+// MUTATION: the widget is never added.
 const done = find(/^Done$/);
 if (done) await press(done); // Gone already when iOS left the mode by itself.
 home();
