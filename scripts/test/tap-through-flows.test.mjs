@@ -83,3 +83,23 @@ test('each call has its own artifact label', () => {
   assert.equal(new Set(labels).size, labels.length, `labels repeat: ${labels.join(', ')}`);
   assert.equal(labels.length, files.length, `${files.length} flow files, ${labels.length} labelled calls`);
 });
+
+// Her own voice is shown only to an adult on a phone that can record, and recording needs a plan. A walk
+// that opens those screens without saying so in storage walks a closed door and finds nothing wrong.
+test('every flow file opens the own-voice screens as an adult on an iPhone with a plan', () => {
+  const routes = readdirSync(new URL('own-voice/', appDir))
+    .filter(p => /\.tsx$/.test(p) && !p.startsWith('_'))
+    .map(p => '/own-voice' + (p === 'index.tsx' ? '' : '/' + p.replace(/\.tsx$/, '')));
+  assert.ok(routes.length >= 2, `own-voice screens found: ${routes.join(', ') || 'none'}`);
+  for (const file of files) {
+    const flow = JSON.parse(readFileSync(new URL(file, root), 'utf8'));
+    if (!flow.route_storage_for) continue;
+    for (const route of routes) {
+      const seed = flow.route_storage_for[route];
+      assert.ok(seed, `${file} does not set up ${route}`);
+      assert.equal(seed['peace-be-still-settings']?.age, 'adult', `${file} ${route}: age`);
+      assert.equal(seed['pbs-preview-store'], 'apple', `${file} ${route}: phone`);
+      assert.equal(seed['pbs-preview-paid'], '1', `${file} ${route}: plan`);
+    }
+  }
+});
