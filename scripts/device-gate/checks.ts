@@ -525,13 +525,20 @@ function voicePictures(c: Ctx, lang: Lang): string {
     for (const scheme of ['light', 'dark']) {
       ui('appearance', scheme, true); ui('content_size', LARGEST_TEXT, true);
       relaunchIn(c, lang); openListIn(c, lang);
-      scrollPictures(c, `${lang}-list-opened-${scheme}`, 3);
+      scrollPictures(c, `${lang}-list-opened-${scheme}`, 5);
     }
     for (const scheme of ['light', 'dark']) {
       ui('appearance', scheme, true);
       relaunchIn(c, lang); openWordIn(c, lang); pause(1500);
       tap(c, linkIn(lang), 'record in your own voice, at the largest text');
-      scrollPictures(c, `${lang}-record-opened-${scheme}`, 3);
+      scrollPictures(c, `${lang}-record-opened-${scheme}`, 9);
+      if (scheme !== 'light') continue;
+      tap(c, button(tr(lang, 'ownVoice.record')), 'Record, at the largest text');
+      look(c, button(tr(lang, 'ownVoice.stop')), 30_000, 'recording at the largest text');
+      c.sim.screenshot(join(c.work, `large-${lang}-recording-stop-light-0.png`));
+      tap(c, button(tr(lang, 'ownVoice.stop')), 'Stop, at the largest text');
+      look(c, { text: tr(lang, 'ownVoice.saved') }, 30_000, 'the saved line at the largest text');
+      scrollPictures(c, `${lang}-saved-scrolled-light`, 2);
     }
   } finally { ui('content_size', 'large', false); ui('appearance', 'light', false); }
   return `own voice pictured in ${lang}`;
