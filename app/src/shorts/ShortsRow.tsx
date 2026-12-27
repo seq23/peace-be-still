@@ -10,7 +10,8 @@ import { usePurchases } from '../purchases/provider';
 import { offersPlans } from '../gates';
 import { useSettings, useT } from '../settings';
 import { fonts, night } from '../theme/tokens';
-import { Label, usePalette } from '../ui';
+import { Label, NAME_SCALE, useBigText, usePalette } from '../ui';
+import { fitScale } from '../ui/wordFit';
 import { isShortFree, shortPosterUrl, useStoryShorts } from './catalog';
 
 function LockIcon({ color }: { color: string }) {
@@ -29,6 +30,9 @@ export function ShortsRow({ todayStoryId }: { todayStoryId?: string }) {
   const t = useT('journey');
   const c = usePalette();
   const router = useRouter();
+  // At large text the cover grows with its words (they stop at NAME_SCALE); at 124 pt a title broke as "Pea/ce".
+  const zoom = useBigText() ? NAME_SCALE : 1;
+  const coverWidth = 124 * zoom;
 
   if (!items.length) return null;
 
@@ -55,8 +59,8 @@ export function ShortsRow({ todayStoryId }: { todayStoryId?: string }) {
               accessibilityLabel={`${item.title}, ${duration}${free ? '' : `, ${t(offersPlans(settings.age) ? 'shorts.lockedLabel' : 'free.locked')}`}`}
               onPress={() => router.push({ pathname: '/shorts/[id]', params: { id: item.id } })}
               style={({ pressed }) => ({
-                width: 124,
-                height: 220,
+                width: coverWidth,
+                height: 220 * zoom,
                 borderRadius: 16,
                 overflow: 'hidden',
                 backgroundColor: night.raised,
@@ -108,7 +112,7 @@ export function ShortsRow({ todayStoryId }: { todayStoryId?: string }) {
                     borderRadius: 999,
                   }}
                 >
-                  <Text style={{ fontFamily: fonts.mono, fontSize: 11, color: night.ink }}>{duration}</Text>
+                  <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.mono, fontSize: 11, color: night.ink }}>{duration}</Text>
                 </View>
               </View>
               <View
@@ -124,6 +128,8 @@ export function ShortsRow({ todayStoryId }: { todayStoryId?: string }) {
               >
                 <Text
                   numberOfLines={2}
+                  // The room is the cover less its padding and border.
+                  maxFontSizeMultiplier={Math.min(NAME_SCALE, fitScale(item.title, 14, coverWidth - 22))}
                   style={{ fontFamily: fonts.serif, fontSize: 14, lineHeight: 18, color: night.ink }}
                 >
                   {item.title}
@@ -131,6 +137,7 @@ export function ShortsRow({ todayStoryId }: { todayStoryId?: string }) {
                 {!!item.passageRef && (
                   <Text
                     numberOfLines={1}
+                    maxFontSizeMultiplier={NAME_SCALE}
                     style={{ fontFamily: fonts.mono, fontSize: 10, color: night.muted }}
                   >
                     {item.passageRef}

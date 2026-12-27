@@ -18,6 +18,9 @@ const WIDTHS: Record<ReadingFont, number[]> = {
 };
 // A character not in the table (Hangul, Chinese, anything new) takes a whole em, which none of them exceeds.
 const EM = 1000;
+/** The page's own padding and widest column (ui/index styles.wrap). */
+export const PAGE_PADDING = 20;
+export const PAGE_WIDTH = 520;
 // Room for what a sum of single letters leaves out (letter pairs, rounding on the phone).
 const SPARE = 1.02;
 
@@ -34,4 +37,13 @@ export function widestWordEm(text: string, font: ReadingFont): number {
       return sum + (at < 0 ? EM : WIDTHS[font][at]);
     }, 0) * SPARE / EM);
   }, 1);
+}
+
+/** The points a phone `width` wide leaves for words whose container takes `inset` beyond the page's own padding. */
+export const pageRoom = (width: number, inset: number) => Math.min(width, PAGE_WIDTH) - 2 * PAGE_PADDING - inset;
+
+/** How far words of `size` may grow before the longest of them is wider than `room`; never below 1. */
+export function fitScale(words: string, size: number, room: number, font: ReadingFont = 'serif'): number {
+  // Rounded down, so the word is never a fraction of a point wider than its place.
+  return Math.max(1, Math.floor(100 * room / (widestWordEm(words, font) * size)) / 100);
 }
