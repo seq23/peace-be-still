@@ -457,13 +457,25 @@ function relaunchIn(c: Ctx, lang: Lang) {
   c.sim.launch(lang === 'en' ? [] : ['-AppleLanguages', `(${lang})`, '-AppleLocale', lang === 'ko' ? 'ko_KR' : 'zh_CN']);
   see(c, tab(lang, 'today'), 90_000, 'the app again after a relaunch');
 }
-/** Temp: the yearly plan bought from Settings, in `lang`. */
-function paidIn(c: Ctx, lang: Lang) {
+/** Temp: the price screen opened from Settings, in `lang`. */
+function priceScreenIn(c: Ctx, lang: Lang) {
   goTab(c, lang, 'more'); tap(c, button(tr(lang, 'more.settings')), 'Settings');
   see(c, { text: tr(lang, 'settings.title'), type: /Heading/ }, 30_000, 'the Settings title');
   tap(c, { text: new RegExp(`^(?:${PAID_ENTRY.map(k => esc(tr(lang, k))).join('|')})`) }, 'the paid plan button');
   see(c, { text: tr(lang, 'paid.intro') }, 30_000, 'the price screen');
-  tap(c, button(tr(lang, 'paid.join.yearly', { price: yearlyPrice() })), 'Join for the yearly plan');
+}
+/** Temp: the yearly plan bought from Settings, in `lang`; the price screen pictured at the largest text first. */
+function paidIn(c: Ctx, lang: Lang) {
+  // Outside the US the store writes the price "US$39.99".
+  const [head, tail] = tr(lang, 'paid.join.yearly', { price: '\u0000' }).split('\u0000').map(esc);
+  const joinRow: Target = { text: new RegExp(`^${head}(?:US)?${esc(yearlyPrice())}${tail}(\\s+›)?$`), type: /Button/ };
+  const ui = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v], true);
+  try {
+    ui(LARGEST_TEXT); relaunchIn(c, lang); priceScreenIn(c, lang);
+    scrollPictures(c, `${lang}-price-opened-light`, 8);
+    relaunchIn(c, lang); priceScreenIn(c, lang);
+    tap(c, joinRow, 'Join for the yearly plan at the largest text');
+  } finally { ui('large'); }
   answerTestStore(c, 'valid');
   see(c, { text: tr(lang, 'paid.active') }, 90_000, 'paid access active');
   tap(c, button(tr(lang, 'paid.close')), 'Close the price screen');
