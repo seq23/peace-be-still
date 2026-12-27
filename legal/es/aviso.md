@@ -2,7 +2,7 @@
 
 > Esta es una traducción al español. Si esta versión y la [versión en inglés](https://peacebestillapp.com/disclaimer) no dicen lo mismo, prevalece la versión en inglés.
 
-Vigente desde: 26 de diciembre de 2026
+Vigente desde: 27 de diciembre de 2026
 
 Peace Be Still es una app de Spry Labs, el nombre comercial de Redwood Reserve Holdings LLC. Escriba a info@peacebestillapp.com con cualquier pregunta.
 
@@ -20,4 +20,4 @@ Las sesiones y las lecturas para dormir son para descansar y reflexionar. No son
 
 ## Las voces
 
-Las voces habladas de la app se hacen con motores de voz de IA. No son grabaciones de personas reales leyendo.
+Las voces habladas de la app se hacen con motores de voz de IA. No son grabaciones de personas reales leyendo. La única excepción es una grabación que usted mismo haga, que se queda en su teléfono.

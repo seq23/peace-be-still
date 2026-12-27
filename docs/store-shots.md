@@ -44,6 +44,7 @@ sizes, the word rules for every headline and sub line, and checks that each chat
   feast; a story picture without its painting fails the run. The paintings are read from the live Worker, because the
   staging one the preview names holds only one.
 
+- Own voice (1.1.0) is iPhone only, so the web preview hides it unless asked. For the 1.1.0 recapture, `shots.mjs` seeds `pbs-preview-store` = `apple` for the Apple set only (never a Google Play set), so Morning Word shows the line.
 - The web preview's sample nights ("Sample grief night (preview)") are hidden: a phone or store build never lists them.
 - The Korean and Chinese community listings' chat screen replays the real answer saved in
   `scripts/store-shots/chat/<language>.json` (checked word for word by the release gate). Every other chat shot
