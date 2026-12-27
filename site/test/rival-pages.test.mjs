@@ -13,7 +13,8 @@ const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 // The parser drops script and style bodies; each block's closing tag first becomes a line break.
 const sentences = (path) =>
   extractHtmlText(
-    (html(path).match(/<main[\s\S]*?<\/main>/) || [""])[0].replace(/<\/(p|li|h1|h2|h3|td|th|summary|div|a|dd|dt)>/g, "\n"),
+    // The page frame's own "short answer" heading is on every page by design: it is not a page's copy.
+    (html(path).match(/<main[\s\S]*?<\/main>/) || [""])[0].replace("<h2>What is the short answer?</h2>", "").replace(/<\/(p|li|h1|h2|h3|td|th|summary|div|a|dd|dt)>/g, "\n"),
     { tagJoiner: " " },
   )
     .split(/\n|(?<=[.?!])\s+/)

@@ -31,10 +31,10 @@ const text = (html) => extractHtmlText(html, { skipElements: [], quoteTags: true
 // 24 Nov 2026, 32 pages had none). Korean and Chinese pages crumb to their landing (/ko/,
 // /zh/), which lists every page in that language; there is no Korean or Chinese question index.
 const L = {
-  en: { home: "/", index: "/questions/", indexName: "Questions", crumbs: "Breadcrumb", quick: "Quick answer", best: "What this page is best for", pick: "Our pick", faq: "What else do people ask?", more: "Keep reading", sources: "Sources", by: "By", maker: "a Spry Labs app", pub: "Published", upd: "Updated", og: "og.png" },
-  es: { home: "/es/", index: "/es/preguntas/", indexName: "Preguntas", crumbs: "Ruta", quick: "Respuesta rápida", best: "Para quién es esta página", pick: "Nuestra recomendación", faq: "¿Qué más se pregunta?", more: "Sigue leyendo", sources: "Fuentes", by: "Por", maker: "una app de Spry Labs", pub: "Publicado", upd: "Actualizado", og: "og-es.png" },
-  ko: { home: "/ko/", index: "/ko/", indexName: "새벽기도", crumbs: "현재 위치", quick: "한눈에 보기", best: "이런 분께 맞는 글이에요", pick: "추천", faq: "더 궁금한 점이 있으신가요?", more: "함께 읽기", sources: "출처", by: "", maker: "Spry Labs가 만든 앱", pub: "처음 올린 날", upd: "수정한 날", og: "og-ko.png" },
-  "zh-Hans": { home: "/zh/", index: "/zh/", indexName: "中文首页", crumbs: "当前位置", quick: "简要回答", best: "适合谁读", pick: "推荐", faq: "大家还常问什么？", more: "继续阅读", sources: "出处", by: "", maker: "Spry Labs 出品的应用", pub: "发布于", upd: "更新于", og: "og-zh.png", colon: "：" },
+  en: { home: "/", index: "/questions/", indexName: "Questions", crumbs: "Breadcrumb", quick: "What is the short answer?", best: "What this page is best for", pick: "Our pick", faq: "What else do people ask?", more: "What should you read next?", sources: "Sources", by: "By", maker: "a Spry Labs app", pub: "Published", upd: "Updated", og: "og.png" },
+  es: { home: "/es/", index: "/es/preguntas/", indexName: "Preguntas", crumbs: "Ruta", quick: "¿Cuál es la respuesta corta?", best: "Para quién es esta página", pick: "Nuestra recomendación", faq: "¿Qué más se pregunta?", more: "¿Qué puedes leer ahora?", sources: "Fuentes", by: "Por", maker: "una app de Spry Labs", pub: "Publicado", upd: "Actualizado", og: "og-es.png" },
+  ko: { home: "/ko/", index: "/ko/", indexName: "새벽기도", crumbs: "현재 위치", quick: "짧게 답하면 무엇인가요?", best: "이런 분께 맞는 글이에요", pick: "추천", faq: "더 궁금한 점이 있으신가요?", more: "다음에는 무엇을 읽을까요?", sources: "출처", by: "", maker: "Spry Labs가 만든 앱", pub: "처음 올린 날", upd: "수정한 날", og: "og-ko.png" },
+  "zh-Hans": { home: "/zh/", index: "/zh/", indexName: "中文首页", crumbs: "当前位置", quick: "简单来说是什么？", best: "适合谁读", pick: "推荐", faq: "大家还常问什么？", more: "接下来可以读什么？", sources: "出处", by: "", maker: "Spry Labs 出品的应用", pub: "发布于", upd: "更新于", og: "og-zh.png", colon: "：" },
 };
 
 // hreflang: p.alt (the Spanish/English twin) or p.alts ([[lang, path], ...], self included), plus x-default.
