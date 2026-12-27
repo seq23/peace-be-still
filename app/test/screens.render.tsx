@@ -1832,6 +1832,7 @@ test('Now Playing reports the named configuration stop, with AI disclosure and d
   (globalThis as any).__pbsAudioStop = 'CONFIG_AUDIO_BASE_URL';
   const tree = await mount('listen', { ...base, journey: 'psalm-nights' }, { track: track.sha256 });
   assert.ok(strings(tree).includes(en['listen.aiVoice']));
+  assert.ok(texts(tree).some(line => line.endsWith(' · AI voice')), 'the listen screen reads "AI voice"');
   assert.ok(texts(tree).includes(en['listen.audioNotReady']));
   assert.equal(button(tree, en['listen.play'])?.props.disabled, true);
   assert.ok(!strings(tree).includes('CONFIG_AUDIO_BASE_URL'));
@@ -6942,6 +6943,16 @@ test('own voice: Record, Stop keeps one file; a lapsed plan can still hear and d
   assert.equal(declarationFiles().length, 1, [...phoneFiles().keys()].join(', '));
   await act(async () => record.unmount());
   assert.equal(declarationFiles().length, 1, 'leaving the screen keeps a saved take');
+
+  // Her own recording playing back is her voice: the night that plays it never says "AI voice".
+  const playing = await paidVoice('ownVoice');
+  await tick(5);
+  await press(playing, en['ownVoice.start']);
+  await tick(5);
+  assert.ok(strings(playing).includes(en['ownVoice.playerNote'].replace('%{minutes}', '20')), 'the night is on screen: ' + strings(playing));
+  assert.ok(strings(playing).includes(en['ownVoice.title']), strings(playing));
+  assert.ok(!texts(playing).some(line => line.includes(en['listen.aiVoice'])), 'her own recording is never labelled an AI voice');
+  await act(async () => playing.unmount());
 
   const card = await freeVoice('nights');
   await tick(5);
