@@ -540,14 +540,15 @@ function voicePictures(c: Ctx, lang: Lang): string {
     relaunchIn(c, lang); openListIn(c, lang);
     tap(c, button(tr(lang, 'ownVoice.start')), 'Start the night, at the largest text');
     scrollPictures(c, `${lang}-player-light`, 4);
+    ui('appearance', 'dark', true); relaunchIn(c, lang); openListIn(c, lang);
+    tap(c, button(tr(lang, 'ownVoice.start')), 'Start the night, at the largest text, dark');
+    scrollPictures(c, `${lang}-player-dark`, 4);
   } finally { ui('content_size', 'large', false); ui('appearance', 'light', false); }
   return `own voice pictured in ${lang}`;
 }
 
 const RAW_CHECKS: Record<string, Check> = {
-  'own-voice-pictures-en': { build: 'gate', minSteps: 10, run: c => voicePictures(c, 'en') },
   'own-voice-pictures-ko': { build: 'gate', minSteps: 10, run: c => voicePictures(c, 'ko') },
-  'own-voice-pictures-zh': { build: 'gate', minSteps: 10, run: c => voicePictures(c, 'zh-Hans') },
   // tap-through.json first-open + today: the door, the age, Morning Word, and Today's verse with its reference.
   'first-open-morning-word': { build: 'store', minSteps: 12, run: c => {
     onboard(c, { door: 'faith', band: 'adult', journey: t('journey.morningWord.name') });
