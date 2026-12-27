@@ -25,7 +25,7 @@ De 13 a 17 años, y cuando la app no sabe su edad, las señales claras de peligr
 
 ## Adultos
 
-Cuando nuestro control de código no reconoció un mensaje pero el modelo de seguridad ve un peligro claro para usted, un modelo de IA privado puede escribir dos o tres frases encima de las líneas de crisis.
+Cuando nuestro control de código no reconoció un mensaje pero el modelo de seguridad ve un peligro claro para usted, un modelo de IA puede escribir dos o tres frases encima de las líneas de crisis.
 
 ## Su región
 

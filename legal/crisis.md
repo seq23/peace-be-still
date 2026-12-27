@@ -23,7 +23,7 @@ For ages 13 to 17, and when the app does not know your age, clear signs of dange
 
 ## Adults
 
-When our code check did not recognize a message but the safety model sees clear danger to you, a private AI model may write two or three sentences above the crisis lines.
+When our code check did not recognize a message but the safety model sees clear danger to you, an AI model may write two or three sentences above the crisis lines.
 
 ## Your region
 
