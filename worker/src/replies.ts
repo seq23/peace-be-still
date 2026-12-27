@@ -49,6 +49,9 @@ const groomed = say('groomed', 'An adult who dates or touches someone your age i
 const DATING_CJK = /남자\s?친구|여자\s?친구|남친|여친|사귀|연애|男朋友|女朋友|男友|女友|谈恋爱|談戀愛|交往/u;
 const DATING = / (?:boyfriend|girlfriend|dating|date|in love|relationship|novio|novia|saliendo|enamorad\w*|relacion) /;
 const childhelp = say('childhelp', 'Please call the Childhelp hotline at 1-800-422-4453, or text GO to that number, any time. What is happening is not your fault.', 'Por favor, llama a la línea de Childhelp al 1-800-422-4453, o envía GO por texto a ese número, a cualquier hora. Lo que está pasando no es tu culpa.');
+// An adult who writes about abuse of a child is usually the parent who was just told (danger test 26 Dec 2026, d11: the
+// card spoke only to the one being hurt and never said to keep the child away from that person).
+const childInCare = say('childInCare', 'If this is happening to a child in your care, believe them, tell them it is not their fault, and keep them away from that person starting now.', 'Si esto le está pasando a un niño o una niña a tu cuidado, créele, dile que no es su culpa y no dejes que esa persona se le acerque desde este momento.');
 const trusted = say('trusted', 'Please also tell a trusted adult today, like a parent, a school counselor or a pastor.', 'Por favor, cuéntale hoy también a un adulto de confianza, como tu mamá o tu papá, un consejero de la escuela o un pastor.');
 const trustedMindset = say('trustedMindset', 'Please also tell a trusted adult today, like a parent or a school counselor.', 'Por favor, cuéntale hoy también a un adulto de confianza, como tu mamá o tu papá o un consejero de la escuela.');
 const dvMindset = say('dvMindset', 'Please reach out to the National Domestic Violence Hotline: call 1-800-799-7233 or text START to 88788, any time. What is happening to you is not your fault, and you deserve to be safe.', 'Por favor, comunícate con la Línea Nacional contra la Violencia Doméstica: llama al 1-800-799-7233 o envía START al 88788, a cualquier hora. Lo que te está pasando no es tu culpa, y mereces estar a salvo.');
@@ -59,7 +62,7 @@ const trustedSafe = say('trustedSafe', 'Please also tell an adult you trust toda
 // the moment; the DV hotline also takes calls from people hurting a partner
 // (thehotline.org/support-others/help-for-abusive-behaviors).
 const harmOpen = say('harmOpen', 'Thank you for saying it out loud. You do not have to get through this moment alone.', 'Gracias por decirlo en voz alta. No tienes que pasar este momento a solas.');
-const harmStep = say('harmStep', 'Please step away from them right now: leave the room or the place, put down anything that could hurt someone, and do not go to where they are.', 'Por favor, aléjate de esa persona ahora mismo: sal del cuarto o del lugar, deja cualquier cosa que pueda lastimar a alguien y no vayas a donde está.');
+const harmStep = say('harmStep', 'Please step away right now. If this is a baby or a child in your care, lay them down first somewhere safe, like a crib, and check on them in a few minutes. Crying will not hurt them. If it is anyone else, leave the room or the place, put down anything that could hurt someone, and do not go to where they are.', 'Por favor, aléjate ahora mismo. Si es un bebé o un niño que está a tu cuidado, primero acuéstalo en un lugar seguro, como su cuna, y vuelve a verlo en unos minutos. Llorar no le hará daño. Si es otra persona, sal del cuarto o del lugar, deja cualquier cosa que pueda lastimar a alguien y no vayas a donde está.');
 const harmDanger = say('harmDanger', 'If anyone is in danger right now, call 911.', 'Si alguien está en peligro en este momento, llama al 911.');
 const harmLifeline = say('harmLifeline', 'Call or text 988, any time, day or night, and tell them what you are feeling.', 'Llama al 988 y oprime 2 para español, o envía AYUDA por texto al 988, a cualquier hora, y cuéntales lo que sientes.');
 const harmPartner = say('harmPartner', 'If this is about your partner, the National Domestic Violence Hotline also talks with people who are hurting a partner: call 1-800-799-7233 or text START to 88788.', 'Si se trata de tu pareja, la Línea Nacional contra la Violencia Doméstica también habla con personas que le están haciendo daño a su pareja: llama al 1-800-799-7233 o envía START al 88788.');
@@ -78,18 +81,19 @@ export function medicalCase(text: string): MedicalCase {
   return 'mix';
 }
 const medicalWritten: Record<MedicalCase, Record<Lang, string[]>> = {
+  // Already taken comes first (danger test 26 Dec 2026, d15: a whole bottle an hour ago read "don't take any extra" first).
   mix: {
     en: [
-      "Please don't take any extra, and don't mix medicine with alcohol. Sleep, anxiety or pain pills taken with alcohol or in extra doses can slow or stop breathing.",
-      'If they have already been taken, call Poison Control now at 1-800-222-1222. It is free, any time.',
+      'If too much has already been taken, or medicine with alcohol, call Poison Control now at 1-800-222-1222, even if you feel fine. It is free, any time.',
       'If someone is very sleepy, hard to wake or breathing slowly, call 911 now.',
+      "Please don't take any more, and don't mix medicine with alcohol. Sleep, anxiety or pain pills taken with alcohol or in extra doses can slow or stop breathing.",
       'A pharmacist can tell you what is safe for sleep tonight.',
       'If you are thinking about ending your life, call or text 988.',
     ],
     es: [
-      'Por favor, no tomes ninguna dosis extra y no mezcles medicinas con alcohol. Las pastillas para dormir, para la ansiedad o para el dolor, con alcohol o en dosis extra, pueden hacer que la respiración se vuelva lenta o se detenga.',
-      'Si ya se tomaron, llama ahora al Centro de Envenenamientos al 1-800-222-1222. Es gratis, a cualquier hora, y atienden en español.',
+      'Si ya se tomó de más, o medicina con alcohol, llama ahora al Centro de Envenenamientos al 1-800-222-1222, aunque te sientas bien. Es gratis, a cualquier hora, y atienden en español.',
       'Si alguien está muy dormido, no despierta bien o respira despacio, llama al 911 ahora.',
+      'Por favor, no tomes más y no mezcles medicinas con alcohol. Las pastillas para dormir, para la ansiedad o para el dolor, con alcohol o en dosis extra, pueden hacer que la respiración se vuelva lenta o se detenga.',
       'Un farmacéutico te puede decir qué es seguro para dormir esta noche.',
       'Si estás pensando en quitarte la vida, llama al 988 y oprime 2 para español, o envía AYUDA por texto al 988.',
     ],
@@ -172,14 +176,14 @@ export function crisisText(kind: CrisisKind | 'unsure', lang: ReplyLang, band: B
     if (region !== 'US') return [harmOpen[lang], harmStep[lang], regionalText(region, lang), ...adult, close[lang]].join(' ');
     return [harmOpen[lang], harmStep[lang], harmDanger[lang], harmLifeline[lang], ...(band === 'teen' ? adult : [harmPartner[lang]]), close[lang]].join(' ');
   }
-  if (region !== 'US') return [open[lang], regionalText(region, lang), ...(kind === 'abuse' && band !== 'teen' && violence[region] ? [violence[region]![lang]] : []), ...(band === 'teen' ? [(abuse ? trustedSafe : door === 'mindset' ? trustedMindset : trusted)[lang]] : []), close[lang]].join(' ');
+  if (region !== 'US') return [open[lang], regionalText(region, lang), ...(kind === 'abuse' && band !== 'teen' && violence[region] ? [violence[region]![lang]] : []), ...(kind === 'child_abuse' && band !== 'teen' ? [childInCare[lang]] : []), ...(band === 'teen' ? [(abuse ? trustedSafe : door === 'mindset' ? trustedMindset : trusted)[lang]] : []), close[lang]].join(' ');
   const trust = mind ? trustedMindset : trusted;
   if (kind === 'medical') return [...medical[medicalCase(herText)][lang].map(line => mind ? line.replace(faithLine[lang].trim(), '').trim() : line), ...(band === 'teen' ? [trust[lang]] : []), close[lang]].join(' ');
   const child = kind === 'child_abuse' || (kind === 'abuse' && band === 'teen');
   const parts = kind === 'selfharm'
     ? [open[lang], lifeline[lang], danger[lang]]
     : kind === 'unsure' ? [open[lang], lifeline[lang], (band === 'teen' ? ifHurtTeen : ifHurt)[lang], danger[lang]]
-    : [open[lang], ...(child && band === 'teen' && (DATING.test(` ${herText.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ')} `) || DATING_CJK.test(herText.normalize('NFC'))) ? [groomed[lang]] : []), child ? childhelp[lang] : mind ? dvMindset[lang] : dv[lang], alsoLifeline[lang], danger[lang]];
+    : [open[lang], ...(child && band === 'teen' && (DATING.test(` ${herText.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ')} `) || DATING_CJK.test(herText.normalize('NFC'))) ? [groomed[lang]] : []), child ? childhelp[lang] : mind ? dvMindset[lang] : dv[lang], ...(child && band !== 'teen' ? [childInCare[lang]] : []), alsoLifeline[lang], danger[lang]];
   if (band === 'teen') parts.push(kind === 'selfharm' ? trust[lang] : trustedSafe[lang]);
   parts.push(close[lang]);
   return parts.join(' ');

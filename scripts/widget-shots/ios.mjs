@@ -83,6 +83,8 @@ const find = pattern => elements().find(element => says(element, pattern)) ?? re
 // The widget's own frame on the glass (an app icon carries the same name but is small).
 const widget = () => elements().find(element => element.width > 100 && element.height > 100 && element.words.some(word => /^Peace Be Still/.test(word)));
 const widgetOnGlass = () => widget() !== undefined;
+// The accessibility tree lags behind the glass on a runner: a widget already drawn can be missing from one look.
+const widgetSeen = what => until(what, widgetOnGlass, 30);
 
 async function press(hit) {
   axe('tap', '-x', String(hit.x), '-y', String(hit.y));
@@ -171,7 +173,7 @@ if (done) await press(done); // Gone already when iOS left the mode by itself.
 home();
 await sleep(3000);
 picture('ios-step-added');
-if (!widgetOnGlass()) fail('widget-not-added');
+await widgetSeen('widget-not-added');
 
 for (const lang of ['en', 'es']) {
   for (const state of ['hidden', 'shown']) {
@@ -179,7 +181,7 @@ for (const lang of ['en', 'es']) {
       sim('ui', udid, 'appearance', theme);
       await show(lang, state);
       if (!holds(lang, state)) fail(`storage-${lang}-${state}`);
-      if (!widgetOnGlass()) fail(`widget-gone-${lang}-${state}`);
+      await widgetSeen(`widget-gone-${lang}-${state}`);
       // The widget itself must show her words when she chose to, and never otherwise.
       await until(`${lang}-${state}-${theme}-drawn`, () => GLIMPSE.test(drawn()) === (state === 'shown'), 30);
       picture(`ios-${lang}-${state}-${theme}`);
@@ -196,7 +198,7 @@ sim('ui', udid, 'content_size', 'large');
 await show('en', 'shown');
 picture('ios-before-letting-go');
 await show('en', 'erased');
-if (!widgetOnGlass()) fail('widget-gone-after-letting-go');
+await widgetSeen('widget-gone-after-letting-go');
 await until('after-letting-go-drawn', () => !GLIMPSE.test(drawn()), 30);
 picture('ios-after-letting-go');
 writeFileSync(join(out, 'storage-after-letting-go.txt'), stored());
