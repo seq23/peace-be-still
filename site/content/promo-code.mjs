@@ -94,7 +94,7 @@ ${legal()}`],
       [`Creed: Bible Chat & Companion: App Store listing (US), read ${RIVAL_READ}`, CREED],
       APPLE_CANCEL, PLAY_CANCEL],
     notAffiliated: "Bible Chat (Book Vitals Inc.)",
-    relatedTitle: "Keep reading",
+    relatedTitle: "What should you read next?",
     related: [CANCEL_PATH, "/free-bible-chat/", "/black-bible-chat/", "/compare/peace-be-still-vs-bible-chat/", "/bible-chat-alternative/"],
   },
 ];

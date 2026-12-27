@@ -1102,7 +1102,12 @@
       "route": "/questions/prayer-for-sleep-and-healing-abide-8-hr/",
       "url": "https://peacebestillapp.com/questions/prayer-for-sleep-and-healing-abide-8-hr/",
       "published_at": "2026-12-08",
-      "status": "live",
+      "status": "merged",
+      "merged": {
+        "at": "2026-12-27",
+        "into": "/questions/prayer-for-sleep/",
+        "reason": "thinner copy of the hand-written sleep prayer page; unknown to Google, no impressions"
+      },
       "hash": "9807a8aa399c26d435c31842f25eef3f90e7a6e09ceb2ba4da8a010a01324766",
       "model": "free-route",
       "facts": [
