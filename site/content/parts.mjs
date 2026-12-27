@@ -413,6 +413,7 @@ ${door === "faith" || noMindset ? "" : `      <a href="/es/mentalidad/">Mentalid
       <a href="/es/privacidad">Privacidad</a>
       <a href="/es/terminos">Términos</a>
       <a href="/es/aviso">Aviso</a>
+      <a href="/es/crisis">Protocolo de crisis</a>
       <a href="/es/soporte">Ayuda</a>
 ${door === "mindset" ? "" : `      <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
       <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
@@ -430,6 +431,7 @@ ${door === "faith" ? "" : `      <a href="/mindset/">Mindset</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
       <a href="/disclaimer">Disclaimer</a>
+      <a href="/crisis">Crisis protocol</a>
       <a href="/support">Support</a>
 ${door === "mindset" ? "" : `      <a href="/prayer-points/">Prayer points &amp; vigils</a>
       <a href="/ko/" hreflang="ko" lang="ko">한국어 · 새벽기도</a>

@@ -41,7 +41,7 @@ export type ChatResponse = {
   remaining: number | null;
   /** Today's allowance the count is out of (10 free, 100 paid); null when not counted. */
   limit: number | null;
-  /** Teens: time for the "you're talking with an AI, take a break" reminder (California SB 243). */
+  /** Time for the "you're talking with an AI" reminder: every 3 hours of chat, every hour for a teen (California SB 243). */
   reminder: boolean;
   crisis?: 'selfharm' | 'abuse' | 'child_abuse' | 'medical';
   /** Crisis replies: the words shown before the card, ending in "Are you safe right now?". ai is true when
