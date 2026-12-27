@@ -2,7 +2,7 @@
 
 > 이 한국어 번역본은 편의를 위해 제공됩니다. 내용이 서로 다르면 [영어 원문](https://peacebestillapp.com/privacy)이 우선합니다.
 
-시행일: 2026년 12월 26일
+시행일: 2026년 12월 27일
 
 이 방침은 Peace Be Still 앱과 웹사이트 peacebestillapp.com에 적용됩니다. Peace Be Still은 Wyoming주 유한책임회사 Redwood Reserve Holdings LLC의 상호인 Spry Labs가 만듭니다. 개인정보에 관한 질문이나 요청은 info@peacebestillapp.com으로 보내 주세요.
 

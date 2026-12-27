@@ -2,7 +2,7 @@
 
 > Esta es una traducción al español. Si esta versión y la [versión en inglés](https://peacebestillapp.com/disclaimer) no dicen lo mismo, prevalece la versión en inglés.
 
-Vigente desde: 26 de diciembre de 2026
+Vigente desde: 27 de diciembre de 2026
 
 Peace Be Still es una app de Spry Labs, el nombre comercial de Redwood Reserve Holdings LLC. Escriba a info@peacebestillapp.com con cualquier pregunta.
 

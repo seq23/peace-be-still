@@ -1,6 +1,6 @@
 # Disclaimer
 
-Effective: December 26, 2026
+Effective: December 27, 2026
 
 Peace Be Still is made by Spry Labs, the trade name of Redwood Reserve Holdings LLC. Write to info@peacebestillapp.com with any question.
 

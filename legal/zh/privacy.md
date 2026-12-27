@@ -2,7 +2,7 @@
 
 > 本中文译本仅为方便阅读。如内容有出入，以[英文原文](https://peacebestillapp.com/privacy)为准。
 
-生效日期：2026年12月26日
+生效日期：2026年12月27日
 
 本政策适用于 Peace Be Still 应用和网站 peacebestillapp.com。Peace Be Still 由 Spry Labs 出品，Spry Labs 是 Wyoming 州有限责任公司 Redwood Reserve Holdings LLC 的商号。有任何隐私问题或请求，请写信至 info@peacebestillapp.com。
 
