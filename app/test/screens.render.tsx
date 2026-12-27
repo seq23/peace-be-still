@@ -638,6 +638,10 @@ test('Today has the date, the week and the three items for the door, with no wel
   const shown = strings(faith);
   assert.match(shown, /1 day this week/);
   assert.equal(host(faith, 'View').filter(n => n.props.testID === 'day-opened').length, 1);
+  // At the largest text a full-width weekday (日, 四, 六) still fits its 30-point column.
+  const letters = host(faith, 'Text').filter(n => n.props.testID === 'day-letter');
+  assert.equal(letters.length, 7);
+  for (const l of letters) assert.ok(l.props.style.fontSize * (l.props.maxFontSizeMultiplier ?? 3.1) <= 30, 'a weekday is cut at its edge');
   assert.match(shown, /Today's declaration.*Today's story.*Tonight: Psalm Nights/s);
   assert.doesNotMatch(shown, /WELCOME|Welcome|Good to have you/);
   await press(faith, /^Open  ›$/);
@@ -1219,6 +1223,7 @@ for (const locale of ['en', 'es'] as const) {
     const verseNode = host(chapter, 'Text').find(node => node.props.accessibilityRole === 'button' && textOf(node).replace(/\s+/g, ' ').includes(shownVerse));
     assert.ok(verseNode, 'John 3:16 is present as stored and selectable');
     assert.equal(host(chapter, 'Text').some(node => node.props.style?.fontStyle === 'italic'), locale === 'en');
+    assertRowWraps(chapter, copy['reader.previous'], copy['reader.next']);
     await press(chapter, copy['reader.next']);
     assert.deepEqual(calls.at(-1), ['push', { pathname: '/bible/[page]', params: { page: 'chapter', book: 'JOH', chapter: 4, verse: undefined } }]);
     await press(chapter, copy['reader.previous']);
@@ -1873,6 +1878,7 @@ test('Now Playing restores a saved position and renders pause, continue and the 
     assert.ok(texts(tree).includes('0:12'));
     assert.ok(texts(tree).includes(`${Math.floor(track.seconds / 60)}:${String(Math.floor(track.seconds % 60)).padStart(2, '0')}`));
     assert.ok(texts(tree).includes(i18n.t('listen.timerSummary', { locale: 'en', setting: en['listen.timerOff'] })));
+    assertRowWraps(tree, en['listen.timer'], en['listen.timerOff']);
     await press(tree, '+15');
     assert.equal(player.position(), 27);
     assert.ok(texts(tree).includes('0:27'));
@@ -3290,6 +3296,7 @@ test('Settings has one reminder switch and the time; off clears the schedule at 
   assert.equal(wheel().props.mode, 'time');
   for (const minute of [0, 10, 15]) await act(async () => wheel().props.onChange({ type: 'set' }, new Date(2026, 0, 1, 21, minute)));
   assert.equal(phone.booked, booked, 'turning the wheel books nothing');
+  assertRowWraps(settings, en['reminder.settings.cancel'], en['reminder.settings.done']);
   await press(settings, en['reminder.settings.done']);
   await settle();
   assert.equal(phone.booked, booked + 1, 'closing the picker reschedules once');
@@ -6513,6 +6520,83 @@ test('at the largest text size the chat title has its own line and "+ New chat" 
       }
     });
   }
+});
+
+// Three faults on a phone at the largest text size: the week line cut off at the right edge, "Pea/ce" on a Short's
+// cover, "answer/s" in the chat title. Word widths come from the real serif font (widestEm, below).
+// Two sets of words side by side go under each other at the largest text sizes, never off the screen.
+function assertRowWraps(tree: ReactTestRenderer, first: string, second: string) {
+  const rows = [...host(tree, 'View'), ...host(tree, 'Pressable')].filter(n =>
+    styleOf(n.props.style).flexDirection === 'row' && textOf(n).includes(first) && textOf(n).includes(second));
+  assert.ok(rows.length, `no row holds "${first}" and "${second}"`);
+  for (const row of rows) assert.equal(styleOf(row.props.style).flexWrap, 'wrap', `"${first}" and "${second}" share a row that cannot wrap`);
+}
+const hostView = (node: ReactTestInstance): ReactTestInstance => ((node.parent!.type as unknown) === 'View' ? node.parent! : hostView(node.parent!));
+
+test('at the largest text size the week line wraps instead of running off the screen', async () => {
+  await atScale(LARGEST, async () => {
+    const tree = await mount('today', { ...base, journey: 'psalm-nights' });
+    await settle();
+    try {
+      const count = host(tree, 'Text').find(n => /this week$/.test(written(n)));
+      assert.ok(count, strings(tree));
+      const row = styleOf(hostView(count).props.style);
+      assert.equal(row.flexDirection, 'row');
+      assert.equal(row.flexWrap, 'wrap', 'the count goes under the date when both do not fit');
+    } finally { await act(async () => tree.unmount()); }
+  });
+});
+
+test('at the largest text size a Short cover keeps every word of its title whole, and is unchanged at normal size', async () => {
+  const items = ['Peace, be still', 'The Resurrection'].map((title, n) => ({ id: `short-${n}`, storyId: `story-${n}`, posterId: `short-${n}`, title, passageRef: 'Mark 4:39', lang: 'en' }));
+  const { ShortsRow } = require('../src/shorts/ShortsRow');
+  await (globalThis as any).__pbsStorage.setItem('peace-be-still-story-shorts-manifest', JSON.stringify({ at: Date.now(), manifest: { version: 1, items } }));
+  try {
+    for (const [fontScale, width, height] of [[1, 124, 220], [LARGEST, 248, 440]] as const) {
+      await atScale(fontScale, async () => {
+        const tree = await mount('notFound', { ...base, journey: 'psalm-nights' }, {}, () => <ShortsRow />);
+        await settle();
+        try {
+          for (const item of items) {
+            const card = host(tree, 'Pressable').find(n => n.props.testID === `story-short-card-${item.id}`)!;
+            const cover = styleOf(card.props.style({ pressed: false }));
+            assert.deepEqual([cover.width, cover.height], [width, height], `cover at ${fontScale}`);
+            const title = host(tree, 'Text').find(n => written(n) === item.title)!;
+            const grows = Math.min(fontScale, Number(title.props.maxFontSizeMultiplier));
+            // 22: the cover's padding and border.
+            assert.ok(widestEm(item.title) * 14 * grows <= width - 22, `"${item.title}" at ${fontScale}: a word breaks in two`);
+            if (fontScale === 1) assert.equal(grows, 1);
+            else assert.ok(grows >= 1.5, `"${item.title}" still grows with her text size (${grows}x)`);
+          }
+        } finally { await act(async () => tree.unmount()); }
+      });
+    }
+  } finally { await (globalThis as any).__pbsStorage.removeItem('peace-be-still-story-shorts-manifest'); }
+});
+
+test('at the largest text size the chat title keeps every word whole in every language, and the note under it keeps growing', async () => {
+  (globalThis as any).__pbsWidth = 320;
+  try {
+    await atScale(LARGEST, async () => {
+      for (const language of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant']) {
+        const words = require(`../src/i18n/${language}.json`) as Record<string, string>;
+        const tree = await mount('chat', { ...base, language, journey: 'psalm-nights' });
+        await settle();
+        try {
+          const title = host(tree, 'Text').find(n => written(n) === words['chat.disclosure.title']);
+          assert.ok(title, `${language}: ${strings(tree)}`);
+          const grows = Math.min(LARGEST, Number(title.props.maxFontSizeMultiplier));
+          // The note's card: 20 points of padding and a border on each side.
+          const px = widestEm(words['chat.disclosure.title']) * Number(styleOf(title.props.style).fontSize) * grows;
+          assert.ok(px <= cardRoom(320, 20, 1), `${language}: a word of the title is ${Math.round(px)} wide and breaks in two`);
+          assert.ok(grows >= 1.4, `${language}: the title still grows (${grows}x)`);
+          const note = host(tree, 'Text').find(n => written(n) === words['chat.disclosure.faith']);
+          assert.ok(note, `${language}: ${strings(tree)}`);
+          assert.equal(note.props.maxFontSizeMultiplier, undefined, `${language}: reading words are never capped`);
+        } finally { await act(async () => tree.unmount()); }
+      }
+    });
+  } finally { (globalThis as any).__pbsWidth = undefined; }
 });
 
 test('at the largest text size a Settings row puts its value under its name, so neither is cut', async () => {

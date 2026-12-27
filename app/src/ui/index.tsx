@@ -1,5 +1,5 @@
 // The few building blocks every screen uses, so type, colour and spacing are decided once.
-import { widestWordEm, type ReadingFont } from './wordFit';
+import { fitScale, PAGE_PADDING, PAGE_WIDTH, pageRoom, type ReadingFont } from './wordFit';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
 import { Text } from './Text';
@@ -111,9 +111,7 @@ export function Body({ children, muted = true, size = 16, style, capped = false,
  * the points their container takes beyond the screen's own padding; a card's, unless the words sit elsewhere.
  */
 export function spokenScale(words: string, size: number, width: number, font: ReadingFont = 'serif', inset = CARD_INSET): number {
-  const room = Math.min(width, styles.wrap.maxWidth) - 2 * styles.wrap.paddingHorizontal - inset;
-  // Rounded down, so the word is never a fraction of a point wider than its place.
-  return Math.max(1, Math.floor(100 * room / (widestWordEm(words, font) * size)) / 100);
+  return fitScale(words, size, pageRoom(width, inset), font);
 }
 
 /**
@@ -242,7 +240,7 @@ export function Logo({ door, label }: { door?: Door | null; label: string }) {
 }
 
 export const styles = StyleSheet.create({
-  wrap: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 32, maxWidth: 520, width: '100%', alignSelf: 'center', gap: 14 },
+  wrap: { paddingHorizontal: PAGE_PADDING, paddingTop: 12, paddingBottom: 32, maxWidth: PAGE_WIDTH, width: '100%', alignSelf: 'center', gap: 14 },
   footer: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 12, maxWidth: 520, width: '100%', alignSelf: 'center' },
   label: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase' },
   title: { fontFamily: fonts.serif, fontSize: 30, lineHeight: 36 },
