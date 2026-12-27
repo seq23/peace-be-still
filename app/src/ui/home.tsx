@@ -4,9 +4,10 @@
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable } from 'react-native';
+import { Text } from './Text';
 import { useSettings, useT } from '../settings';
 import { fonts } from '../theme/tokens';
-import { Mark, usePalette, WordText as Text } from './index';
+import { Mark, usePalette } from './index';
 
 export const HOME_ROUTE = { pathname: '/door', params: { change: '1' } } as const;
 

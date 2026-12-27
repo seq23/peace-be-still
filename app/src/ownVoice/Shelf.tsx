@@ -7,7 +7,8 @@ import { PlayBack } from '../ownNight/Recorder';
 import { Choices } from '../ownNight/Screen';
 import { useT } from '../settings';
 import { fonts } from '../theme/tokens';
-import { BackLink, Body, Card, Label, PillButton, Screen, SpokenWords, TextLink, Title, usePalette, WordText as Text } from '../ui';
+import { BackLink, Body, Card, Label, PillButton, Screen, SpokenWords, TextLink, Title, usePalette } from '../ui';
+import { Text } from '../ui/Text';
 import type { Declaration, Declarations } from './declarations';
 import { DeclarationPlay } from './Play';
 

@@ -7,7 +7,8 @@ import { PlayBack, useTake } from '../ownNight/Recorder';
 import { DeclarationVerse } from '../screens/daily/DeclarationVerse';
 import { useT } from '../settings';
 import { fonts } from '../theme/tokens';
-import { BackLink, Body, Card, PillButton, Screen, SpokenWords, TextLink, Title, usePalette, WordText as Text } from '../ui';
+import { BackLink, Body, Card, PillButton, Screen, SpokenWords, TextLink, Title, usePalette } from '../ui';
+import { Text } from '../ui/Text';
 import { sameWords, type Declaration, type Declarations, type Spoken } from './declarations';
 
 type Draft = { uri: string; seconds: number };

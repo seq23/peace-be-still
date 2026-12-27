@@ -2,7 +2,9 @@
 import { fitScale, PAGE_PADDING, PAGE_WIDTH, pageRoom, type ReadingFont } from './wordFit';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useColorScheme, type StyleProp, type TextStyle, type ViewStyle, useWindowDimensions } from 'react-native';
-import { Text } from './Text';
+import { Text, hangulWords } from './Text';
+
+export { hangulWords };
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { useIsFocused } from 'expo-router';
 import Svg, { Path, Rect } from 'react-native-svg';
@@ -62,30 +64,12 @@ export function Screen({ children, footer, edges = ['top', 'bottom'], scrollRef,
 /** Every small label: Spline Sans Mono 12, uppercase, letter-spaced. */
 export function Label({ children, style }: { children: React.ReactNode; style?: StyleProp<TextStyle> }) {
   const c = usePalette();
-  return <WordText maxFontSizeMultiplier={NAME_SCALE} style={[styles.label, { color: c.muted }, style, noTracking(children)]}>{children}</WordText>;
+  return <Text maxFontSizeMultiplier={NAME_SCALE} style={[styles.label, { color: c.muted }, style, noTracking(children)]}>{children}</Text>;
 }
 
 /** No letter-spacing on Korean or Chinese text (a label's tracking spreads "새벽 말씀" into single letters). */
 export function noTracking(text: unknown): TextStyle | undefined {
   return hasCjk(text) ? { letterSpacing: 0 } : undefined;
-}
-
-/**
- * Korean is written with spaces between words, and a reader expects a line to break only there (CSS keep-all;
- * iOS "hangul-word"), never inside a word. Only for Hangul with no Chinese characters: Chinese has no spaces, so
- * keep-all would never break it. The words are read from the paragraph's own text (nested runs inherit it).
- * Android's Text has no such setting, so there a line may still break inside a word.
- */
-export function hangulWords(children: React.ReactNode): { lineBreakStrategyIOS?: 'hangul-word'; style?: TextStyle } {
-  const text = React.Children.toArray(children).filter(child => typeof child === 'string' || typeof child === 'number').join('');
-  return /\p{Script=Hangul}/u.test(text) && !/\p{Script=Han}/u.test(text)
-    ? { lineBreakStrategyIOS: 'hangul-word', style: { wordBreak: 'keep-all' } as TextStyle } : {};
-}
-
-/** `Text` for a screen that writes its own styles (the night screens): it asks hangulWords itself, on every line. */
-export function WordText({ style, ...props }: React.ComponentProps<typeof Text>) {
-  const words = hangulWords(props.children);
-  return <Text {...props} lineBreakStrategyIOS={words.lineBreakStrategyIOS} style={[style, words.style]} />;
 }
 
 // Her text size on an iPhone goes up to 3.5 times. Past about 1.35, words beside a link or a picture get too narrow
@@ -173,7 +157,7 @@ export function PillButton({ children, onPress, disabled = false }: { children: 
   return (
     // Its name is the words alone: the › is drawn, never read ("Write my moment", not "Write my moment, right angle quote").
     <Pressable accessibilityRole="button" accessibilityLabel={children} disabled={disabled} accessibilityState={{ disabled }} aria-disabled={disabled || undefined} onPress={disabled ? undefined : onPress} style={({ pressed }) => [styles.pill, { backgroundColor: c.accent }, disabled && { opacity: 0.45 }, pressed && !disabled && { opacity: 0.85 }]}>
-      <WordText maxFontSizeMultiplier={NAME_SCALE} style={[styles.pillText, { color: c.on }]}>{disabled ? children : `${children}\u00a0\u00a0›`}</WordText>
+      <Text maxFontSizeMultiplier={NAME_SCALE} style={[styles.pillText, { color: c.on }]}>{disabled ? children : `${children}\u00a0\u00a0›`}</Text>
     </Pressable>
   );
 }
