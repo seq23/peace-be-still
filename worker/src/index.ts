@@ -591,7 +591,12 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   let confirmed: CrisisLevel | null = null;
   let reading: Promise<CrisisLevel> | null = null;
   const confirm = (): Promise<CrisisLevel> => reading ??= timed('risk', (async () => {
-    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); return (confirmed = { level: 'none', read: 'down' }); }
+    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) {
+      tally(metrics, 'safety_over_budget');
+      // No model reads past the budget, the same as a reader that is down: a backup card still shows (it costs nothing).
+      const c = crisisLevel(turns, { verdict: 'down' });
+      return (confirmed = c.level === 'high' ? c : { level: 'none', read: 'down' });
+    }
     tally(metrics, 'safety_check'); route.safety = true;
     const r = await deps.risk(env, turns).catch((): RiskVerdict => ({ verdict: 'down' }));
     let c = crisisLevel(turns, r);
