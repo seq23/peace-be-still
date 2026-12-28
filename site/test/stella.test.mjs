@@ -24,7 +24,7 @@ const F = facts();
 test("each page is built at its own address with the approved title and heading, and answers first", () => {
   assert.deepEqual(STELLA_PAGES.map((p) => p.path), PATHS);
   const want = {
-    [STELLA_PROMO]: ["Stella Manifest App Promo Code or Discount Code: What We Found", `Stella manifest app promo code? We found none. Our whole year is ${F.yearly}`, `We looked on ${READ} and found no public promo, discount or referral code for the Stella manifest app.`],
+    [STELLA_PROMO]: ["Stella Manifestation App Promo, Discount or Referral Code?", `Stella manifest app promo code? We found none. Our whole year is ${F.yearly}`, `We looked on ${READ} and found no public promo, discount or referral code for the Stella manifest app.`],
     [STELLA_FREE]: ["Is the Stella Manifest App Free? What It Costs in 2026", "Is the Stella manifest app free? To download, yes. Here is every price", "Stella is free to download, and its website offers a free 7-day trial;"],
     [STELLA_VS]: ["Apps Like Stella: a Manifesting App With a Free Version", "Looking for an app like Stella? Peace Be Still has a free version that stays free", "Peace Be Still is a manifesting app like Stella for people who want a free version that stays free:"],
   };
@@ -41,12 +41,24 @@ test("each page is built at its own address with the approved title and heading,
   }
 });
 
-test("a reader with no money sees what they can use before the first store button", () => {
-  const lines = { [STELLA_PROMO]: "You can also use Peace Be Still without paying, for as long as you like:", [STELLA_FREE]: "Peace Be Still has a free version that stays free:" };
-  for (const [path, line] of Object.entries(lines)) {
-    const at = html[path].indexOf(line);
-    assert.ok(at > 0 && at < html[path].indexOf('class="stores"'), `${path}: the free version is not said above the first store button`);
+test("the top of each page is the answer, then not-affiliated, then what is free, then the store buttons", () => {
+  for (const path of PATHS) {
+    const h = html[path];
+    // Straight under the answer, so it is on a phone's first screen (scripts/check-phone.mjs measures it).
+    const small = h.match(/<p class="lead" id="what">(?:(?!<\/p>)[\s\S])*<\/p>\s*<p class="muted fine not-affiliated first-screen">([^<]*)<\/p>/);
+    assert.ok(small, `${path}: no small print straight under the answer`);
+    assert.match(seen(small[1]), /Peace Be Still is not affiliated with Stella or Perl Productions LLC\./, `${path}: small print`);
+    const free = h.indexOf("<b>Free: your daily line, a private journal,");
+    assert.ok(free > small.index && free < h.indexOf('class="stores"'), `${path}: the free version is not said above the first store button`);
   }
+});
+
+test("a year of paying Stella is never compared as if its plan lengths were known", () => {
+  // Its listing shows prices up to $29.99 with no period, which could be a longer, cheaper plan.
+  const high = `$${Math.max(...STELLA.listing.iap.map((i) => Number(i.price.slice(1)))).toFixed(2)}`;
+  const said = seen(main(html[STELLA_VS]));
+  assert.ok(said.includes(`Its listing also shows prices up to ${high} with no period stated, so a longer plan could cost less: check its payment screen.`), "the year row hides the unexplained prices");
+  assert.ok(said.includes("It depends on the Stella plan you pick."), "the yearly question answers as if one plan were known");
 });
 
 test("every Stella fact is linked and dated, and the listing read is the one the pages say they read", () => {

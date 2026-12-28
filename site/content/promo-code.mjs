@@ -54,11 +54,11 @@ export const PROMO_PAGES = [
     indexLabel: "Bible Chat promo code or discount code?",
     indexNote: "No public code found; no trial and no weekly plan here. Bible Chat's own prices, dated.",
     definition: `<strong>We looked on ${BC_READ} and found no public Bible Chat promo code. You don't need one to chat free here: up to ${N} messages every day, no trial.</strong> Ages 13 to 17: one AI answer a day.`,
+    smallPrint: "We make Peace Be Still. We don't sell Bible Chat codes, and we are not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps.",
     videos: [VIDEO],
     freeOffer: FREE_SENTENCE,
     sections: [
       [null, `<section class="qa">${signup("nocode")}
-<p class="muted not-affiliated fine">We make Peace Be Still. We don't sell Bible Chat codes, and we are not affiliated with Bible Chat or Book Vitals Inc.; names only identify the apps.</p>
 ${SHOTS.chat(true)}
 </section>`],
       ["Is there a Bible Chat discount code?", `<p>We found none. The Bible Chat: Daily Devotional App Store description (United States, read ${BC_READ}) mentions no discount or promo code. The only offer it states is: “Start with a FREE 7-day trial, then choose our weekly plan at $4.99 or opt for extended plans for greater savings”.</p>

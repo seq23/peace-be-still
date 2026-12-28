@@ -148,7 +148,7 @@ ${headerHtml(p.lang, isLocal(p.lang) ? "/" : null, p.door)}
   <nav class="crumbs" aria-label="${t.crumbs}">${crumbs.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" › ")}</nav>
   <h1>${p.h1}${p.h1Note ? ` <small class="h1-note">${p.h1Note}</small>` : ""}</h1>
 ${p.claim ? "  <!-- claim:start --><!-- claim:end -->\n" : ""}  <p class="lead" id="what">${p.definition}</p>
-${p.freeLine ? `  <p>${p.freeLine}</p>\n` : ""}${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : isLocal(p.lang) ? STORE_TOP : ""}${p.quick ? `  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>\n` : ""}${p.storeTop === "quick" ? STORE_TOP : ""}${pick}${sections}
+${p.smallPrint ? `  <p class="muted fine not-affiliated first-screen">${p.smallPrint}</p>\n` : ""}${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : isLocal(p.lang) || p.smallPrint ? STORE_TOP : ""}${p.quick ? `  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>\n` : ""}${p.storeTop === "quick" ? STORE_TOP : ""}${pick}${sections}
 ${videosHtml}  <section class="qa" id="faq"><h2>${t.faq}</h2>
     <div class="faq">
 ${faq}

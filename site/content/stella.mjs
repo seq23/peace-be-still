@@ -92,20 +92,20 @@ const D = {
   notAffiliated: NAMES,
   appPage: `Free version that stays free: a daily line, a private journal, a whispered night once a week and ${FREE_CHAT}.`,
 };
-const fine = (text) => `<p class="muted fine">${text}</p>`;
-const START = `<p class="muted">Free to download. No card, no trial, no ads.</p>`;
+const UNAFFILIATED = `Peace Be Still is not affiliated with ${NAMES}.`;
+const START = `<p class="muted">Free to download. No card, no trial, no ads. We make Peace Be Still.</p>`;
 
 const promo = {
   ...D, path: STELLA_PROMO,
-  title: "Stella Manifest App Promo Code or Discount Code: What We Found",
+  title: "Stella Manifestation App Promo, Discount or Referral Code?",
   plainTitle: true,
   description: "We looked for a Stella manifest app promo, discount or referral code and found none. See where a real one works, how to stop a charge, and a $39.99 year.",
   h1: `Stella manifest app promo code? We found none. Our whole year is ${F.yearly}`,
   indexLabel: "Stella app promo code or discount code?",
   indexNote: `What a search turned up on ${READ}, and what to do instead.`,
   definition: `We looked on ${READ} and found no public promo, discount or referral code for the Stella manifest app. If you pay ${WEEK} a week for it, six weeks comes to ${weeks(6)}; a whole year of Peace Be Still is ${F.yearly}.`,
-  freeLine: `You can also use Peace Be Still without paying, for as long as you like: ${FREE_LIST}.`,
-  heroNote: `${START}\n  ${fine(`We make Peace Be Still. We don't sell Stella codes, and we are not affiliated with ${NAMES}; names only identify the apps.`)}`,
+  smallPrint: `We don't sell Stella codes. ${UNAFFILIATED}`,
+  heroNote: START,
   sections: [
     ["Is there a Stella promo code right now?", `<p>Not one we could find. On ${READ} we read ${listing("Stella's US App Store listing")}, ${out(SITE, "its website")} and ${out(TERMS, "its terms")}, and searched the web for a promo, discount and referral code. None of them showed one. The codes that do come up belong to other businesses called Stella, such as clothing shops, and are not for this app.</p>
 <p><strong>Referral code:</strong> Stella's sign-up does ask for one. A ${out(SIGNUP_WALK, "published walkthrough of its sign-up")} shows an early screen with a box for a referral code and a Skip button. We found no public code to type there.${read(out(SIGNUP_WALK, "walkthrough"))}</p>
@@ -149,8 +149,8 @@ const free = {
   indexLabel: "Is the Stella app free?",
   indexNote: "Every price on its US App Store listing, and how to cancel.",
   definition: `Stella is free to download, and its website offers a free 7-day trial; its App Store listing does not say what stays free after that. The listing shows ${COUNT} in-app prices from ${LOW} to ${HIGH} (read ${READ}).`,
-  freeLine: `Peace Be Still has a free version that stays free: ${FREE_LIST}.`,
-  heroNote: `${START}\n  ${fine(`We make Peace Be Still, and we are not affiliated with ${NAMES}; names only identify the apps.`)}`,
+  smallPrint: UNAFFILIATED,
+  heroNote: START,
   sections: [
     ["What can you use without paying?", `<p>Stella is free to download, and ${out(SITE, "its website")} offers a free 7-day trial. Its ${listing("US App Store listing")} says some features need a paid subscription, and does not say which features, if any, stay free after a trial. We did not open an account to check.${read(listing("listing"), out(SITE, "website"))}</p>`],
     ["Every price on Stella's US listing", `<table class="t"><thead><tr><th>Price</th><th>Name on the listing</th><th>How long it lasts</th></tr></thead><tbody>
@@ -188,7 +188,7 @@ const TABLE_ROWS = [
   // The one place for a new row: "Audio written for you" goes here, the day it is switched on (then change the
   // matching FAQ answer too). Nothing on the page hints at it until then.
   row("Prices", PLANS, `${COUNT.replace(/^./, (c) => c.toUpperCase())} in-app prices from ${LOW} to ${HIGH}; the listing does not say how long each lasts.${onListing}`),
-  row("A year of paying", F.yearly, `${weeks(52)} if you pay ${WEEK} a week for 52 weeks (the price shown in a published walkthrough).${read(out(WALK, "walkthrough"))}`),
+  row("A year of paying", F.yearly, `${weeks(52)} if you pay ${WEEK} a week for 52 weeks (the price shown in a published walkthrough). Its listing also shows prices up to ${HIGH} with no period stated, so a longer plan could cost less: check its payment screen.${read(out(WALK, "walkthrough"), listing("listing"))}`),
   row("Whispered sessions for sleep", `${NIGHTS} Imagination Nights, on a dark screen, with a sleep timer that fades out`, `Its App Store listing does not mention sleep.${onListing}`),
   row("What your data is used for (App Store label)", "App Functionality only", `${PURPOSES}.${onListing}`),
 ];
@@ -203,7 +203,8 @@ const versus = {
   indexLabel: "Peace Be Still and Stella compared",
   indexNote: "Side by side, and when Stella is the better choice.",
   definition: `Peace Be Still is a manifesting app like Stella for people who want a free version that stays free: a daily line to say out loud, a private journal, a whispered night once a week and ${FREE_CHAT}. Choose Stella if you want a new story with your own name in it, read by a narrator you pick.`,
-  heroNote: `${START}\n  ${fine(`We make Peace Be Still, so weigh our pick accordingly. We are not affiliated with ${NAMES}; names only identify the apps.`)}`,
+  smallPrint: UNAFFILIATED,
+  heroNote: START,
   sections: [
     ["Side by side", `<table class="t"><thead><tr><th></th><th>Peace Be Still</th><th>Stella</th></tr></thead><tbody>
 ${TABLE_ROWS.join("\n")}
@@ -216,12 +217,12 @@ ${TABLE_ROWS.join("\n")}
 <li>You want a new story made for you, with your name and the people you love in it, read by a narrator you pick. That is what Stella is built around.${read(out(SITE, "its website"))}</li>
 <li>You are happy with it and only wanted a lower price. Look for a longer plan on its payment screen before you renew.</li>
 </ul>`],
-    ["How we compared", `<p>We read Stella's ${listing("US App Store listing")}, ${out(SITE, "its website")} and ${out(TERMS, "terms")}, and a ${out(WALK, "published walkthrough of its payment screen")} on ${READ}. We did not open a Stella account or buy anything. Our side comes from our app and our own store listing.</p>`],
+    ["How we compared", `<p>We make Peace Be Still, so weigh our pick accordingly. We read Stella's ${listing("US App Store listing")}, ${out(SITE, "its website")} and ${out(TERMS, "terms")}, and a ${out(WALK, "published walkthrough of its payment screen")} on ${READ}. We did not open a Stella account or buy anything. Our side comes from our app and our own store listing.</p>`],
   ],
   faq: [
     ["Is there a free app like Stella?", `Yes. Peace Be Still has a free version that stays free: ${FREE_LIST}.`],
     ["Does Peace Be Still make personalised stories?", "No. Adults on a plan can write one short moment of their own."],
-    ["Which costs less over a year?", `The Peace Be Still year plan is ${F.yearly}. Stella's listing does not say how long its prices last; if you pay ${WEEK} a week, 52 weeks comes to ${weeks(52)}. Check Stella's payment screen for a longer plan.`],
+    ["Which costs less over a year?", `It depends on the Stella plan you pick. The Peace Be Still year plan is ${F.yearly}. If you pay ${WEEK} a week for Stella, 52 weeks comes to ${weeks(52)}. Its listing also shows prices up to ${HIGH} without saying how long each lasts, so a longer plan could cost less: check its payment screen.`],
     ["Is Peace Be Still part of Stella?", `No. Peace Be Still is made by Spry Labs and has no link with ${NAMES}.`],
   ],
   sources: SRC_STELLA,
