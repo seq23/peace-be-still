@@ -53,6 +53,17 @@ test("the top of each page is the answer, then not-affiliated, then what is free
   }
 });
 
+test("the code page shows what we offer beside Stella first, with a download button under it, and stays honest", () => {
+  const h = html[STELLA_PROMO], said = seen(main(h));
+  const first = h.indexOf("What you like about Stella, plus more"), button = h.indexOf('id="signup-stellaplus"'), next = h.indexOf("Is there a Stella promo code right now?");
+  assert.ok(first > 0 && button > first && next > button, "comparison, then the download card, then the rest");
+  assert.match(h.slice(button, next), /apps\.apple\.com|\/go\/|play\.google\.com|class="stores"/, "the card has no store button");
+  for (const row of ["Hear your dream life", "Affirmations", "Made from what you want", "Listen offline", "Plus: your own voice", "Plus: a private journal"]) assert.ok(said.includes(row), `no row: ${row}`);
+  // Stella writes a full story; ours is one short moment. The page must keep saying so.
+  assert.ok(said.includes("You want a new story made for you") && said.includes("one short moment"), "the real difference is not said");
+  assert.doesNotMatch(said, /same features|everything Stella/i, "claims more than we proved");
+});
+
 test("a year of paying Stella is never compared as if its plan lengths were known", () => {
   // Its listing shows prices up to $29.99 with no period, which could be a longer, cheaper plan.
   const high = `$${Math.max(...STELLA.listing.iap.map((i) => Number(i.price.slice(1)))).toFixed(2)}`;
