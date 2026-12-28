@@ -7734,9 +7734,14 @@ test('a future-self story: recorded tonight, the words are kept first and the re
   assert.equal(ownNightsSaved()[0].recording, undefined);
   assert.ok((globalThis as any).__pbsAwake, 'the screen stays awake while she reads');
   assert.ok(strings(tree).includes(STORY));
+  const delays: number[] = [];
+  const realTimeout = globalThis.setTimeout;
+  const timers = t.mock.method(globalThis, 'setTimeout', ((fn: () => void, ms?: number) => { delays.push(ms ?? 0); return realTimeout(fn, ms); }) as typeof setTimeout);
   await press(tree, en['ownNight.story.record']);
   await tick();
+  timers.mock.restore();
   assert.ok(audio.mic.on);
+  assert.ok(delays.includes(600_000) && !delays.includes(60_000), `five minutes of reading is not cut at one: ${delays.join(',')}`);
   assert.ok(strings(tree).includes(en['ownNight.story.recording']), strings(tree));
   await press(tree, en['ownNight.stop']);
   await tick();
