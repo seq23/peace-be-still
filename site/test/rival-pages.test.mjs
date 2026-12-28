@@ -2,7 +2,7 @@
 // search engines drop near-copies (24 Dec 2026). Reads the built HTML, as a person gets it.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { APPS } from "../content/blitz-apps.mjs";
 import { facts } from "../content/parts.mjs";
 import { extractHtmlText } from "../../scripts/lib/html-text.mjs";
@@ -93,4 +93,19 @@ test("the pages Google already lists link the promo pages in their own body, not
   const body = (rel) => readFileSync(new URL(`../public/${rel}`, import.meta.url), "utf8").replace(/<footer[\s\S]*?<\/footer>/, "");
   for (const [rel, href] of [["index.html", "/stella-promo-code/"], ["index.html", "/bible-chat-promo-code/"], ["questions/is-duomo-bible-app-free/index.html", "/bible-chat-promo-code/"],
     ["ai-bible/index.html", "/bible-chat-promo-code/"], ["christian-ai/index.html", "/bible-chat-promo-code/"]]) assert.ok(body(rel).includes(`href="${href}"`), `${rel}: no link to ${href}`);
+});
+
+test("every indexed English page links its door's rival pages in the footer; the crisis, legal and country pages link none", () => {
+  const root = new URL("../public/", import.meta.url), none = /^(crisis|privacy|terms|disclaimer)\.html$|^(hk|kr|sg|tw)\/en\//;
+  const pages = readdirSync(root, { recursive: true }).map(String).filter((f) => f.endsWith(".html"));
+  const rivals = ["/bible-chat-promo-code/", "/bible-chat-alternative/", "/stella-promo-code/", "/compare/manifestation-apps/"];
+  let linked = 0, bare = 0;
+  for (const rel of pages) {
+    const page = readFileSync(new URL(rel, root), "utf8"), foot = page.match(/<footer class="site-foot"[\s\S]*?<\/footer>/)?.[0];
+    if (!foot || !/<html[^>]* lang="en/.test(page) || (!none.test(rel) && /<meta name="robots"[^>]*noindex/.test(page))) continue;
+    const has = rivals.filter((href) => foot.includes(`href="${href}"`));
+    if (none.test(rel)) { assert.deepEqual(has, [], `${rel} links a rival page`); bare++; }
+    else { assert.ok(has.length >= 2, `${rel}: its footer links ${has.length} rival pages`); linked++; }
+  }
+  assert.ok(linked >= 100 && bare >= 8, `read ${linked} linked and ${bare} bare pages`);
 });

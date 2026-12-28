@@ -164,7 +164,7 @@ ${headerHtml(page.tag, lang === "en" ? entry.es.path : entry.en.path)}
   <h1 style="font-size:clamp(30px,5vw,40px)">${esc(doc.title)}</h1>
 ${body}
 </main>
-<!-- footer:start -->${footerHtml(page.tag, updated)}<!-- footer:end -->
+<!-- footer:start -->${footerHtml(page.tag, updated, "neutral", false, false)}<!-- footer:end -->
 </body>
 </html>
 `;
