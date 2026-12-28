@@ -65,7 +65,7 @@ export const PRICE_LINE = `<p class="price-line"><strong>$4.99 a week is about $
 const row = (label, theirs, ours) => `<tr><th scope="row">${label}</th><td data-app="Bible Chat">${theirs}</td><td data-app="Peace Be Still">${ours}</td></tr>`;
 export const comparison = () => `${PRICE_LINE}
 <table class="t cmp"><thead><tr><td></td><th scope="col">Bible Chat</th><th scope="col">Peace Be Still</th></tr></thead><tbody>
-${row("Weekly", "$4.99 after its trial, about $259 over a year. Its list also shows $2.99 to $6.99.", "None")}
+${row("Weekly", "$4.99 if you pick weekly after its trial, about $259 over a year. Its list also shows $2.99 to $6.99.", "None")}
 ${row("Monthly", "Listed from $4.99 to $19.99", monthly)}
 ${row("Yearly", "$39.99 and $59.99", yearly)}
 ${row("Free trial that turns into a plan", "7 days", "None. Free stays free")}
@@ -77,7 +77,7 @@ ${row("Black church voice, Black faces", "Not mentioned in its App Store descrip
 // The free page answers "what is free", so it gets its own short comparison rather than the cancel page's table.
 export const freeCompare = () => `<p><strong>${out(BC_SITE, "Bible Chat&rsquo;s site")} promises &ldquo;A limited number of AI conversations&rdquo; and we found no number there (read ${BC_READ}). Our free version states one: up to ${N} messages a day (ages 13 to 17: one AI answer a day).</strong></p>
 <ul>
-<li><strong>Trial.</strong> ${listing("Bible Chat&rsquo;s listing")} offers 7 days, then $4.99 a week. We run no trial: the free version simply stays free.</li>
+<li><strong>Trial.</strong> ${listing("Bible Chat&rsquo;s listing")} offers 7 days, then $4.99 a week or an extended plan. We run no trial: the free version simply stays free.</li>
 <li><strong>Over a year.</strong> That weekly plan adds up to about $259. Our yearly plan is ${yearly}, and Bible Chat also lists yearly plans at $39.99 and $59.99 (US App Store).</li>
 <li><strong>Voice.</strong> Its App Store description does not mention a Black church voice. Ours has Hush Harbor: a story every day and 10 videos, the first three free.</li>
 </ul>`;
@@ -143,7 +143,7 @@ ${SHOTS.chat(true, `The chat you would move to: every answer shows its verse, an
     [null, `<section class="qa">${signup("middle")}
 ${SHOTS.stories(false, "The Hush Harbor shelf you would open: a new one is unlocked each day.")}
 </section>`],
-    ["Cancel a Bible Chat free trial", `<p>${listing("Bible Chat&rsquo;s listing")} states a free 7-day trial, then a weekly plan at $4.99 (read ${BC_READ}). Its ${out(BC_TERMS, "terms")} say you are billed unless you cancel at least 24 hours before the trial ends. Use the iPhone or Android steps above.</p>`],
+    ["Cancel a Bible Chat free trial", `<p>${listing("Bible Chat&rsquo;s listing")} states a free 7-day trial, then a weekly plan at $4.99 or extended plans (read ${BC_READ}). Its ${out(BC_TERMS, "terms")} say you are billed unless you cancel at least 24 hours before the trial ends. Use the iPhone or Android steps above.</p>`],
     ["Cancel Bible Chat Premium or membership", `<p>Premium and membership are the same thing here: a subscription. Cancel it with the steps above, in the store where you paid. You can normally keep using what you paid for until that period ends.</p>`],
     ["Why is Bible Chat still charging me?", `<ul>
 <li><strong>The app was deleted, not cancelled.</strong> Deleting it does not stop the subscription.</li>
