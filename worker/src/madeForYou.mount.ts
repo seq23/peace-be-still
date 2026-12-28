@@ -2,7 +2,7 @@
 // install) for /api/made-for-you/*, for a session report ({session} on /api/report) and from its hourly cron.
 import { appSpendMonth, capAlert, safetyBudgetLeft } from './controls';
 import { crisisLevel, phraseHit, type RiskVerdict } from './crisis';
-import { bump, logCode, reserve } from './counts';
+import { bump, logCode, reserve, testTraffic } from './counts';
 import { centralDay, utcDay } from './day';
 import { openRouterPrivate } from './providers/openrouter';
 import { runLadder } from './ladder';
@@ -24,6 +24,8 @@ export type MadeForYouEnv = {
   PBS_MFY_R2_SECRET_ACCESS_KEY?: string;
   PBS_MFY_R2_BUCKET?: string;
   PBS_MADE_FOR_YOU_RUNNER_SECRET?: string;
+  /** 'on' offers it to paid members. Anything else is closed: only the TEST door (testDoor below) gets a note in. */
+  MADE_FOR_YOU_OPEN?: string;
 };
 
 /** Chat keeps at least half of every rung: made-for-you books chat's own row too, under half its cap. */
@@ -75,6 +77,9 @@ export function madeForYou(env: Env & MadeForYouEnv, deps: Deps, install: Instal
     accountId: env.CF2_ACCOUNT_ID, accessKeyId: env.PBS_MFY_R2_ACCESS_KEY_ID,
     secretAccessKey: env.PBS_MFY_R2_SECRET_ACCESS_KEY, bucket: env.PBS_MFY_R2_BUCKET,
   }, deps.now);
+  // A session needs the runner's key and the private bucket's four values; one missing, nothing is accepted.
+  const ready = !!(env.PBS_MADE_FOR_YOU_RUNNER_SECRET && env.CF2_ACCOUNT_ID && env.PBS_MFY_R2_ACCESS_KEY_ID &&
+    env.PBS_MFY_R2_SECRET_ACCESS_KEY && env.PBS_MFY_R2_BUCKET);
   return createMadeForYou({
     db: env.DB,
     now: deps.now,
@@ -117,8 +122,7 @@ export function madeForYou(env: Env & MadeForYouEnv, deps: Deps, install: Instal
     deleteAudio: storage.deleteAudio,
     copyAudio: storage.copyAudio,
     runnerSecret: env.PBS_MADE_FOR_YOU_RUNNER_SECRET,
-    // Open only with the runner's key and the private bucket's four values; one missing means closed.
-    open: !!(env.PBS_MADE_FOR_YOU_RUNNER_SECRET && env.CF2_ACCOUNT_ID && env.PBS_MFY_R2_ACCESS_KEY_ID &&
-      env.PBS_MFY_R2_SECRET_ACCESS_KEY && env.PBS_MFY_R2_BUCKET),
+    open: ready && env.MADE_FOR_YOU_OPEN === 'on',
+    testDoor: request => ready && testTraffic(request, env),
   });
 }

@@ -511,6 +511,9 @@ export type MadeForYouDependencies<CrisisKind = string> = {
   // False while anything a session needs is missing: nothing new is accepted, so no night is ever promised
   // that nobody will keep. Her crisis reply, playing, reporting and deleting work either way.
   open: boolean;
+  // Our own TEST run while it is closed: true only with the server's test key. It lets one adult TEST note through
+  // the closed door, without a plan, so real sessions can be made and heard before anyone is offered one.
+  testDoor(request: Request): boolean;
 };
 
 const root = '/api/made-for-you';
@@ -947,7 +950,7 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
     return results.length;
   }
 
-  async function shelf(url: URL, installId: string, now: number): Promise<Response> {
+  async function shelf(url: URL, installId: string, now: number, open: boolean): Promise<Response> {
     const channel = url.searchParams.get('kind');
     const language = url.searchParams.get('lang');
     if (!isKind(channel) || !isLang(language)) return error(400, 'BAD_REQUEST');
@@ -968,18 +971,18 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
     ]);
     const waiting = latest && (latest.state === 'queued' || latest.state === 'scripted');
     // Closed and nothing of hers to show: the released app (1.0.3) then shows no form and no promised time.
-    if (!deps.open && !waiting && !ready.results.length) return error(503, 'NOT_AVAILABLE');
+    if (!open && !waiting && !ready.results.length) return error(503, 'NOT_AVAILABLE');
     return json({
-      open: deps.open,
+      open,
       pending: waiting ? { id: latest.id, day: latest.day, dueAt: latest.due_at, late: now > latest.due_at, retrying: !!latest.retry_code } : null,
       ended: latest && (latest.state === 'stopped' || latest.state === 'expired') ? latest.state : null,
       requestedToday: !!today,
-      next: deps.open ? next : null,
+      next: open ? next : null,
       ready: ready.results,
     });
   }
 
-  async function request(input: Record<string, unknown> | null, who: Install, now: number, paidUntil: number | null, country: string | undefined): Promise<Response> {
+  async function request(input: Record<string, unknown> | null, who: Install, now: number, paidUntil: number | null, country: string | undefined, door: { open: boolean; test: boolean }): Promise<Response> {
     if (!input || !isKind(input.kind) || !isLang(input.lang) || typeof input.text !== 'string' ||
         input.text.length > 500 || !input.text.trim() ||
         (input.kind === 'psalm' ? input.door !== 'faith' : input.door !== 'mindset')) return error(400, 'BAD_REQUEST');
@@ -991,7 +994,8 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
     if (safety.fired) return json({ status: 'crisis', kind: safety.kind, text: deps.crisisText(safety.kind, shown, who.age, note.text, note.kind === 'psalm' ? 'faith' : 'mindset', country) });
     if (safety.read === 'down') return error(503, 'SAFETY_UNAVAILABLE');
     // After her safety read, before anything is stored: a refused request costs her nothing (no daily request used).
-    if (!deps.open) return error(503, 'NOT_AVAILABLE');
+    // Through the TEST door only a note that says it is one.
+    if (!door.open || (door.test && !note.text.startsWith('TEST'))) return error(503, 'NOT_AVAILABLE');
     const id = crypto.randomUUID();
     const day = deps.centralDay(now);
     const p = promise(now);
@@ -1027,12 +1031,15 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
           const removed = one ? await remove('id = ? AND install_id = ?', one, who.installId) : await remove('install_id = ?', who.installId);
           return json({ deleted: removed });
         }
-        const paid = await deps.paid(who.installId, now);
+        // The TEST door: closed to everyone else, gone once it is open, and never for a teen.
+        const test = !deps.open && who.age === 'adult' && deps.testDoor(req);
+        const open = deps.open || test;
+        const paid = test ? { paid: true, paidUntil: null } : await deps.paid(who.installId, now);
         if (!paid.paid) return error(403, 'PAID_REQUIRED');
         // The cron deletes her audio 30 days after the plan ends; every paid visit keeps that date current.
         await db.prepare('UPDATE made_for_you SET paid_until = ? WHERE install_id = ? AND paid_until IS NOT ?').bind(paid.paidUntil, who.installId, paid.paidUntil).run();
-        if (req.method === 'GET') return await shelf(url, who.installId, now);
-        if (req.method === 'POST') return await request(await body(req), who, now, paid.paidUntil, (req as unknown as { cf?: { country?: string } }).cf?.country);
+        if (req.method === 'GET') return await shelf(url, who.installId, now, open);
+        if (req.method === 'POST') return await request(await body(req), who, now, paid.paidUntil, (req as unknown as { cf?: { country?: string } }).cf?.country, { open, test });
         return error(405, 'METHOD');
       } catch (e) {
         // Request bodies and provider or storage exceptions may contain private input: codes only.
