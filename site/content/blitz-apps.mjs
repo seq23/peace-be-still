@@ -287,7 +287,7 @@ ${V("PHI 4:13")}`],
       ["Are there two Haven Bible chat apps?", "Yes. One is by E12 Holdings LLC; another “Haven: Bible Chat” is by Appki Limited. Check the developer name on the listing before you subscribe or cancel."],
     ],
     sources: [src("haven", "Haven - Bible Chat"), src("haven2", "Haven: Bible Chat (Appki Limited)"), [`Haven: its site, read ${READ_28}`, L.havenSite, "nofollow"]],
-    notAffiliated: "Haven",
+    notAffiliated: "Haven Bible Chat",
     related: ["/questions/is-the-haven-bible-app-free/", "/black-bible-chat/", "/questions/how-to-cancel-haven-subscription/", "/bible-chat-alternative/", "/free-bible-chat/", "/questions/how-to-cancel-bible-app-subscription/"],
   },
   {
