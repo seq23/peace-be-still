@@ -1,6 +1,7 @@
 import datetime as dt
 import io
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -254,6 +255,7 @@ class MadeForYouTest(unittest.TestCase):
         check = {"pass": True, "seconds": 590, "wpm": 105}
         with patch.object(fill, "render"), patch.object(sessions.qa, "ffprobe_seconds", return_value=600), \
                 patch.object(sessions.subprocess, "run") as ffmpeg, patch.object(fill, "master") as master, \
+                patch.object(sessions, "read_back_tag"), \
                 patch.object(sessions.qa, "check", return_value=check), patch.object(fill, "sha256", return_value="hash"):
             item = sessions.session_item(self.job())
             self.assertEqual(sessions.render_session(item, Path("/unused"))["status"], "FAILED")
@@ -273,13 +275,18 @@ class MadeForYouTest(unittest.TestCase):
                             "sine=frequency=220:sample_rate=24000:duration=180", str(wav)], check=True, timeout=120)
 
         job = self.job()
+        out = io.StringIO()
         with TemporaryDirectory() as d, patch.object(fill, "render", side_effect=voice), \
+                patch.dict(os.environ, {"PBS_MFY_TAG_LOG": str(Path(d) / "run.log")}), redirect_stdout(out), \
                 patch.object(sessions.qa, "check", return_value={"pass": True, "seconds": 680, "wpm": 105}):
             row = sessions.render_session(sessions.session_item(job), Path(d))
             self.assertEqual(row["sha256"], fill.sha256(Path(row["_local"])))   # the bytes that are uploaded
             read = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags", "-of", "json",
                                    row["_local"]], capture_output=True, text=True, check=True, timeout=60)
+            logged = (Path(d) / "run.log").read_text()
         tags = json.loads(read.stdout)["format"]["tags"]
+        self.assertEqual(logged, "TAG_READBACK ok " + tags["comment"] + "\n")
+        self.assertIn(logged, out.getvalue())
         said = json.loads(tags["comment"])
         self.assertEqual(said, {
             "ai_generated": True,
@@ -292,6 +299,34 @@ class MadeForYouTest(unittest.TestCase):
         self.assertNotEqual(sessions.ai_tags()["id"], said["id"])
         for private in (job["id"], "rain at the window", "quiet room"):
             self.assertNotIn(private, json.dumps(tags).lower())
+
+    @unittest.skipUnless(fill.shutil.which("ffmpeg") and fill.shutil.which("ffprobe"), "ffmpeg not installed")
+    def test_a_file_whose_ai_tag_does_not_read_back_is_never_uploaded(self):
+        """An encoder that drops or changes the tag without an error: a counted failed try, no upload."""
+        def voice(item, pronunciations, wav, speed):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                            "sine=frequency=220:sample_rate=24000:duration=180", str(wav)], check=True, timeout=120)
+
+        master = fill.master
+        for case, written in (("dropped", None), ("changed", {"ai_generated": True})):
+            jobs, seen, put, out = iter([self.job()]), [], Mock(), io.StringIO()
+
+            def call(target, body):
+                seen.append(target)
+                return {"job": next(jobs)} if target == "claim" else {"code": "MADE_FOR_YOU_QA", "published": True}
+
+            with self.subTest(case), TemporaryDirectory() as d, patch.object(fill, "render", side_effect=voice), \
+                    patch.dict(os.environ, {"PBS_MFY_TAG_LOG": str(Path(d) / "run.log")}), redirect_stdout(out), \
+                    patch.object(sessions.qa, "check", return_value={"pass": True, "seconds": 680, "wpm": 105}), \
+                    patch.object(fill, "master", side_effect=lambda wav, path, level, tags: master(wav, path, level, tags=written)):
+                with self.assertRaises(fill.NamedStop) as stop:
+                    sessions.process_one(call, sessions.render_session, put, Mock())
+                logged = (Path(d) / "run.log").read_text()
+                self.assertEqual(stop.exception.code, "MADE_FOR_YOU_QA")
+                put.assert_not_called()
+                self.assertEqual(seen, ["claim", f"{self.job()['id']}/qa-failed"])
+                self.assertIn("TAG_READBACK FAILED", logged)
+                self.assertNotIn("trainedAlgorithmicMedia", logged)
 
     def test_disallowed_prose_is_rejected_before_the_voice(self):
         job = self.job()

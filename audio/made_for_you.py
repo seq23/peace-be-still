@@ -109,6 +109,35 @@ def ai_tags() -> dict:
     }
 
 
+def log_tag(line: str) -> None:
+    """One line in the run log, and in PBS_MFY_TAG_LOG when the launch script names one."""
+    print(line, flush=True)
+    target = os.environ.get("PBS_MFY_TAG_LOG")
+    if target:
+        try:
+            with open(target, "a", encoding="utf-8") as log:
+                log.write(line + "\n")
+        except OSError:
+            print("NOTE the tag read-back could not be added to PBS_MFY_TAG_LOG", flush=True)
+
+
+def read_back_tag(out: Path, written: dict) -> None:
+    """The finished file is read again before it is uploaded: a tag that is missing, unreadable or not the
+    one written fails the render like an ffmpeg error, so the request is retried. Only tag fields are logged."""
+    try:
+        probe = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format_tags=comment", "-of", "json", str(out)],
+            capture_output=True, text=True, check=True, timeout=60,
+        )
+        said = json.loads(json.loads(probe.stdout)["format"]["tags"]["comment"])
+        if said != written:
+            raise ValueError("the tag is not the one written")
+    except Exception:
+        log_tag("TAG_READBACK FAILED the AI tag is missing or unreadable: not uploaded, the render is retried")
+        raise
+    log_tag("TAG_READBACK ok " + json.dumps(said, separators=(",", ":")))
+
+
 def render_session(item: dict, work: Path) -> dict:
     """Use the library voice, then slow the closing minutes and master the encoded audio."""
     wav, shaped, out = work / "voice.wav", work / "sleep.wav", work / "session.m4a"
@@ -129,10 +158,12 @@ def render_session(item: dict, work: Path) -> dict:
         ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(wav), "-filter_complex", filters, str(shaped)],
         capture_output=True, check=True,
     )
-    fill.master(shaped, out, item["level"], tags=ai_tags())   # ffmpeg's own AAC: no AudioToolbox needed in the background
+    tags = ai_tags()
+    fill.master(shaped, out, item["level"], tags=tags)   # ffmpeg's own AAC: no AudioToolbox needed in the background
     result = qa.check(out, fill.script_of(item), item["lang"], item["level"])
     if not result["pass"] or not 600 <= result["seconds"] <= 1200 or not 90 <= result["wpm"] <= 115:
         return {"status": "FAILED"}
+    read_back_tag(out, tags)
     return {"status": "passed", "seconds": result["seconds"], "sha256": fill.sha256(out), "_local": str(out)}
 
 
