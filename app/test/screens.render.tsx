@@ -7696,14 +7696,14 @@ test('verse text: the declaration verse, a moment, a story, the player, chat and
   }
 });
 
-// "Hear from your future self" (the story form of Write your own night). Ships switched off. -----------------------
+// "Hear from your future self" (the story form of Write your own night). Ships switched on. ------------------------
 const { futureSelf } = require('../src/ownNight/storySwitch') as typeof import('../src/ownNight/storySwitch');
 const offerStory = (t: { after: (done: () => void) => void }) => {
   futureSelf.offered = true;
   local.delete('peace-be-still-own-night-story-consent');
   clearNights();
   sceneRequests.length = 0;
-  t.after(() => { futureSelf.offered = false; clearNights(); sceneAnswer = () => Response.json({ error: 'NOT_SET' }, { status: 500 }); (globalThis as any).__pbsAudio = undefined; });
+  t.after(() => { clearNights(); sceneAnswer = () => Response.json({ error: 'NOT_SET' }, { status: 500 }); (globalThis as any).__pbsAudio = undefined; });
 };
 const STORY = 'This is a story about one day you hope for.\n\nI wake before the alarm and the room is grey and calm.\n\nThat was a story. The hope in it is yours.';
 const HOPE = 'TEST I got the job and I can breathe';
@@ -7723,8 +7723,10 @@ async function writtenStory() {
   return tree;
 }
 
-test('a future-self story: nothing offers it while its switch is off', async () => {
-  assert.equal(futureSelf.offered, false, 'the switch ships off');
+test('a future-self story: nothing offers it while its switch is off', async t => {
+  assert.equal(futureSelf.offered, true, 'the switch ships on');
+  futureSelf.offered = false;
+  t.after(() => { futureSelf.offered = true; });
   clearNights();
   fakeAudio();
   const nights = await asPaid(() => mount('nights', mindsetAdult));
