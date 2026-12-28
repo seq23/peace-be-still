@@ -158,7 +158,7 @@ export function allowanceBooks(chat: Record<string, string>) {
       // Each kind at its own measured cost; the promise must hold for any mix, so the dearer kind sets it.
       perKind: Object.fromEntries((['psalm', 'imagination'] as const).map(kind => [kind, sessionsAffordable(kind)])),
       budget: Math.min(sessionsAffordable('psalm'), sessionsAffordable('imagination')),
-      mac: Math.floor(15 * 60 / config.sessionMinutes),
+      mac: Math.floor((WINDOW_MINUTES - PASS_MINUTES) / config.sessionMinutes),
     },
   };
 }
@@ -453,10 +453,11 @@ const calendar = (y: number, m: number, d: number, plus: number) => {
   return { y: date.getUTCFullYear(), m: date.getUTCMonth() + 1, d: date.getUTCDate(), weekday: date.getUTCDay() };
 };
 /**
- * The Mac makes sessions Mon-Fri 17:00-08:00 Central and all weekend (audio/fill.py window_minutes).
- * A night is promised by the 08:00 that ends it; it opens at 17:00 the evening before on a weekday,
- * or 24 hours before on a weekend.
+ * The Mac makes sessions 22:00-06:45 Central, every night (audio/fill.py window_minutes). A night is promised by the
+ * 08:00 that ends it. Places are only offered while the job can still make them: it starts a pass every 15 minutes.
  */
+const PASS_MINUTES = 15; // StartInterval in audio/launchd/com.seq.pbs-made-for-you.plist
+const WINDOW_MINUTES = 8 * 60 + 45;
 export function nights(now: number) {
   const c = central(now);
   const today8 = atCentral(c.y, c.m, c.d, 8);
@@ -465,11 +466,12 @@ export function nights(now: number) {
     const day = calendar(first.y, first.m, first.d, plus);
     const due = atCentral(day.y, day.m, day.d, 8);
     const eve = calendar(day.y, day.m, day.d, -1);
-    const opens = eve.weekday >= 1 && eve.weekday <= 5 ? atCentral(eve.y, eve.m, eve.d, 17) : due - DAY;
-    return { due, opens };
+    const opens = atCentral(eve.y, eve.m, eve.d, 22);
+    const closes = atCentral(day.y, day.m, day.d, 6) + 45 * MINUTE;
+    return { due, opens, closes };
   };
   const tonight = morning(0);
-  const minutesLeft = Math.max(0, tonight.due - Math.max(now, tonight.opens)) / MINUTE;
+  const minutesLeft = Math.max(0, (tonight.closes - Math.max(now, tonight.opens)) / MINUTE - PASS_MINUTES);
   return { tonight, tomorrow: morning(1), timeSlots: Math.floor(minutesLeft / config.sessionMinutes) };
 }
 
@@ -887,9 +889,11 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
     if (!await runnerAllowed(request, deps.runnerSecret)) return error(401, 'UNAUTHORIZED');
     if (request.method !== 'POST') return error(405, 'METHOD');
     if (path === `${root}/runner/status`) {
-      const stats = await db.prepare(`SELECT count(*) AS queue, min(created_at) AS oldest, sum(due_at < ?) AS late,
+      // late: still unmade from 06:00, two hours before the time she was shown, so the 06:25 Central job check
+      // (boss-os red-jobs) still sees it this morning, not the next.
+      const stats = await db.prepare(`SELECT count(*) AS queue, min(created_at) AS oldest, sum(due_at <= ?) AS late,
           sum(retry_code IS NOT NULL) AS held, sum(retry_code = '${SHARE_USED}') AS held_on_share FROM made_for_you WHERE state IN ('queued','scripted')`)
-        .bind(now).first<{ queue: number; oldest: number | null; late: number | null; held: number | null; held_on_share: number | null }>();
+        .bind(now + 2 * HOUR).first<{ queue: number; oldest: number | null; late: number | null; held: number | null; held_on_share: number | null }>();
       const full = await db.prepare("SELECT n FROM chat_counts WHERE day = ? AND metric = 'mfy:full'").bind(deps.centralDay(now)).first<{ n: number }>();
       return json({
         queue: stats?.queue ?? 0, late: stats?.late ?? 0, held: stats?.held ?? 0, heldOnShare: stats?.held_on_share ?? 0, refusedFull: full?.n ?? 0,
