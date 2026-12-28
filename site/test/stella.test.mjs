@@ -25,7 +25,7 @@ test("each page is built at its own address with the approved title and heading,
   assert.deepEqual(STELLA_PAGES.map((p) => p.path), PATHS);
   const want = {
     [STELLA_PROMO]: ["Stella Manifestation App Promo, Discount or Referral Code?", `Stella manifest app promo code? We found none. Our whole year is ${F.yearly}`, `We looked on ${READ} and found no public promo, discount or referral code for the Stella manifest app.`],
-    [STELLA_FREE]: ["Is the Stella Manifest App Free? What It Costs in 2026", "Is the Stella manifest app free? To download, yes. Here is every price", "Stella is free to download, and its website offers a free 7-day trial;"],
+    [STELLA_FREE]: ["Is the Stella Manifest App Free? What It Costs in 2026", "Is the Stella manifest app free? To download, yes. Here is every App Store price", "Stella is free to download, and its website offers a free 7-day trial;"],
     [STELLA_VS]: ["Apps Like Stella: a Manifesting App With a Free Version", "Looking for an app like Stella? Peace Be Still has a free version that stays free", "Peace Be Still is a manifesting app like Stella for people who want a free version that stays free:"],
   };
   for (const [path, [title, h1, first]] of Object.entries(want)) {

@@ -145,7 +145,7 @@ const free = {
   title: "Is the Stella Manifest App Free? What It Costs in 2026",
   plainTitle: true,
   description: `Stella is free to download and its website offers a 7-day trial. Every price on its US App Store listing, what ${WEEK} a week adds up to, and how to cancel.`,
-  h1: "Is the Stella manifest app free? To download, yes. Here is every price",
+  h1: "Is the Stella manifest app free? To download, yes. Here is every App Store price",
   indexLabel: "Is the Stella app free?",
   indexNote: "Every price on its US App Store listing, and how to cancel.",
   definition: `Stella is free to download, and its website offers a free 7-day trial; its App Store listing does not say what stays free after that. The listing shows ${COUNT} in-app prices from ${LOW} to ${HIGH} (read ${READ}).`,
@@ -202,7 +202,7 @@ const versus = {
   h1: "Looking for an app like Stella? Peace Be Still has a free version that stays free",
   indexLabel: "Peace Be Still and Stella compared",
   indexNote: "Side by side, and when Stella is the better choice.",
-  definition: `Peace Be Still is a manifesting app like Stella for people who want a free version that stays free: a daily line to say out loud, a private journal, a whispered night once a week and ${FREE_CHAT}. Choose Stella if you want a new story with your own name in it, read by a narrator you pick.`,
+  definition: `Peace Be Still is a manifesting app like Stella for people who want a free version that stays free: a daily line to say out loud, a private journal, a whispered night once a week and a daily chat. Choose Stella if you want a new story with your own name in it, read by a narrator you pick.`,
   smallPrint: UNAFFILIATED,
   heroNote: START,
   sections: [
