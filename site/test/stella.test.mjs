@@ -56,7 +56,7 @@ test("every Stella fact is linked and dated, and the listing read is the one the
   assert.equal(STELLA.listing.iap.length, 10);
   for (const path of PATHS) {
     const h = html[path];
-    assert.match(h, /<h2>Where these facts come from<\/h2><p>All read on 27 Dec 2026\.<\/p>/, `${path}: sources heading and date`);
+    assert.ok(h.includes(`<h2>Where these facts come from</h2><p>All read on ${READ}.</p>`), `${path}: sources heading and date`);
     const sources = h.slice(h.indexOf("Where these facts come from"));
     for (const u of [STELLA.listing.url, "https://downloadstella.com/", "https://downloadstella.com/terms", "https://screensdesign.com/showcase/stella-manifest-anything"]) assert.ok(sources.includes(`href="${u}"`), `${path}: ${u} is not in the sources`);
     for (const m of main(h).matchAll(/<a\b[^>]*href="(https?:\/\/(?!peacebestillapp\.com)[^"]*(?:stella|screensdesign|priestess)[^"]*)"[^>]*>/gi)) assert.match(m[0], /rel="nofollow noopener"/, `${path}: a followed link to ${m[1]}`);
@@ -65,6 +65,15 @@ test("every Stella fact is linked and dated, and the listing read is the one the
   const rows = [...html[STELLA_VS].matchAll(/<td data-label="Stella">([\s\S]*?)<\/td>/g)].map((m) => m[1]);
   assert.ok(rows.length >= 5, `only ${rows.length} rows`);
   for (const cell of rows) assert.ok(/<a\b[^>]*href="https:/.test(cell) && cell.includes(`read ${READ}`), `a Stella cell with no link and date: ${seen(cell)}`);
+});
+
+test("a referral-code searcher is told the sign-up asks for one, with the walkthrough that shows it", () => {
+  const page = main(html[STELLA_PROMO]);
+  const said = seen(page);
+  assert.ok(said.includes("Stella's sign-up does ask for one."), "the page does not say the sign-up has a referral box");
+  assert.ok(said.includes("A referral code goes in that sign-up box."), "the page does not say where a referral code goes");
+  assert.ok(said.includes("Its sign-up has a box for one, with a Skip button"), "the referral question's answer does not say there is a box");
+  assert.ok(hrefs(page).includes("https://screensdesign.com/apps/stella-manifest-anything/"), "the walkthrough that shows the box is not linked");
 });
 
 test("no dollar amount is invented: each is in Stella's listing, a multiple of the walkthrough week, or ours", () => {
@@ -85,6 +94,8 @@ test("nothing is promised or claimed that was not ruled: no code, no coupon, no 
     assert.doesNotMatch(html[path].replace(/<!--[\s\S]*?-->/g, ""), /Audio written for you|Made for you|Hear from your future self/, `${path}: names something that is not on`);
     assert.match(text, /not affiliated with Stella or Perl Productions LLC/, `${path}: affiliation`);
     assert.match(text, /We make Peace Be Still/, `${path}: who wrote it`);
+    // Stella's own lines are said in our words, never copied.
+    assert.doesNotMatch(text, /Start your free 7-day trial|Some features require a paid subscription|Have a referral code\?/, `${path}: copies the rival's words`);
   }
   assert.ok(seen(html[STELLA_VS]).includes("We make Peace Be Still, so weigh our pick accordingly."));
 });

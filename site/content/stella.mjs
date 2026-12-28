@@ -10,7 +10,7 @@ const F = facts();
 export const STELLA_PROMO = "/stella-promo-code/";
 export const STELLA_FREE = "/questions/is-stella-manifest-app-free/";
 export const STELLA_VS = "/compare/peace-be-still-vs-stella/";
-export const READ = "27 Dec 2026";
+export const READ = "28 Dec 2026";
 
 const STELLA = MINDSET_DATA.apps.find((a) => a.slug === "stella");
 const LISTING = STELLA?.listing;
@@ -31,6 +31,8 @@ const weeks = (n) => usd(WEEK_CENTS * n);
 const SITE = "https://downloadstella.com/";
 const TERMS = "https://downloadstella.com/terms";
 const WALK = "https://screensdesign.com/showcase/stella-manifest-anything";
+// The same publisher's recording of the whole sign-up: screen 8 asks for a referral code and has a Skip button.
+export const SIGNUP_WALK = "https://screensdesign.com/apps/stella-manifest-anything/";
 const PLAY = "https://play.google.com/store/apps/details?id=com.priestess.manifestation";
 const APPLE_CANCEL = "https://support.apple.com/en-us/118428";
 const APPLE_REFUND = "https://support.apple.com/en-us/118223";
@@ -84,7 +86,7 @@ const SRC_CANCEL = [
 
 const NAMES = "Stella or Perl Productions LLC";
 const D = {
-  published: "2026-12-27", updated: "2026-12-27", publishedText: READ, updatedText: READ,
+  published: "2026-12-28", updated: "2026-12-28", publishedText: READ, updatedText: READ,
   lang: "en", door: "mindset", group: "Mindset: apps, privacy and cancelling",
   nearTop: true, sourcesTitle: "Where these facts come from", sourcesNote: `All read on ${READ}.`,
   notAffiliated: NAMES,
@@ -105,8 +107,9 @@ const promo = {
   freeLine: `You can also use Peace Be Still without paying, for as long as you like: ${FREE_LIST}.`,
   heroNote: `${START}\n  ${fine(`We make Peace Be Still. We don't sell Stella codes, and we are not affiliated with ${NAMES}; names only identify the apps.`)}`,
   sections: [
-    ["Is there a Stella promo code right now?", `<p>Not one we could find. On ${READ} we read ${listing("Stella's US App Store listing")}, ${out(SITE, "its website")} and ${out(TERMS, "its terms")}, and searched the web for a promo, discount and referral code. None of them showed one. The codes that do come up belong to other businesses called Stella, such as shops and restaurants, and are not for this app.</p>
-<p>A code can still reach you privately, for example in an email from the app's own team. If you have one, this is where it goes:</p>
+    ["Is there a Stella promo code right now?", `<p>Not one we could find. On ${READ} we read ${listing("Stella's US App Store listing")}, ${out(SITE, "its website")} and ${out(TERMS, "its terms")}, and searched the web for a promo, discount and referral code. None of them showed one. The codes that do come up belong to other businesses called Stella, such as clothing shops, and are not for this app.</p>
+<p><strong>Referral code:</strong> Stella's sign-up does ask for one. A ${out(SIGNUP_WALK, "published walkthrough of its sign-up")} shows an early screen with a box for a referral code and a Skip button. We found no public code to type there.${read(out(SIGNUP_WALK, "walkthrough"))}</p>
+<p>A code can still reach you privately. A referral code goes in that sign-up box. An App Store code, for example one emailed by the app's own team, goes here:</p>
 <ol>
 <li>On your iPhone, open the App Store and tap your picture.</li>
 <li>Tap <strong>Redeem Gift Card or Code</strong>.</li>
@@ -125,12 +128,12 @@ const promo = {
 <p><a href="${STELLA_VS}">Peace Be Still vs Stella, side by side</a></p>`],
   ],
   faq: [
-    ["Does Stella have a referral code?", `We found no public referral code on ${READ}, and its App Store listing, website and terms do not mention one.`],
+    ["Does Stella have a referral code?", `Its sign-up has a box for one, with a Skip button, as a published walkthrough shows. We found no public code to type there on ${READ}, and its App Store listing, website and terms do not mention one.`],
     ["Does Stella have a student discount?", "We found none on its App Store listing, its website or its terms."],
     ["Is there a Peace Be Still promo code?", `No, and you don't need one. The free version stays free, and a plan has just two US prices: ${PLANS}.`],
     ["Can I use both apps?", "Yes. Keep Stella for its stories and use the free side of Peace Be Still for a morning line and a weekly whispered night."],
   ],
-  sources: [...SRC_STELLA, ...SRC_CANCEL, ["Apple: how subscription codes work", APPLE_CODES]],
+  sources: [...SRC_STELLA, ["Walkthrough of Stella's sign-up, Screens Design", SIGNUP_WALK, "nofollow"], ...SRC_CANCEL, ["Apple: how subscription codes work", APPLE_CODES]],
   related: [STELLA_FREE, STELLA_VS],
 };
 
@@ -149,7 +152,7 @@ const free = {
   freeLine: `Peace Be Still has a free version that stays free: ${FREE_LIST}.`,
   heroNote: `${START}\n  ${fine(`We make Peace Be Still, and we are not affiliated with ${NAMES}; names only identify the apps.`)}`,
   sections: [
-    ["What can you use without paying?", `<p>Stella is free to download, and ${out(SITE, "its website")} says “Start your free 7-day trial”. Its ${listing("US App Store listing")} says “Some features require a paid subscription” and does not say which features, if any, stay free after a trial. We did not open an account to check.${read(listing("listing"), out(SITE, "website"))}</p>`],
+    ["What can you use without paying?", `<p>Stella is free to download, and ${out(SITE, "its website")} offers a free 7-day trial. Its ${listing("US App Store listing")} says some features need a paid subscription, and does not say which features, if any, stay free after a trial. We did not open an account to check.${read(listing("listing"), out(SITE, "website"))}</p>`],
     ["Every price on Stella's US listing", `<table class="t"><thead><tr><th>Price</th><th>Name on the listing</th><th>How long it lasts</th></tr></thead><tbody>
 ${priceRows}
 </tbody></table>

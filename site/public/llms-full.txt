@@ -332,7 +332,7 @@ ThinkUp (listing, checked 29 Nov 2026) | Not mentioned in its listing | None lis
 
 Manifest Affirmations (listing, checked 29 Nov 2026) | Not mentioned in its listing | Purchases, Location and Identifiers | Weekly items in its purchases list
 
-Stella (listing, checked 27 Dec 2026) | Not mentioned in its listing | None listed | None in its purchases list
+Stella (listing, checked 28 Dec 2026) | Not mentioned in its listing | None listed | None in its purchases list
 
 Soul (listing, checked 29 Nov 2026) | Not mentioned in its listing | None listed | None in its purchases list
 
@@ -412,11 +412,11 @@ Manifest Affirmations, by AV Wellbeing Solutions Limited.
 
 Stella - Manifest Anything, by Perl Productions LLC.
 
-- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Stella's App Store listing (US), checked 27 Dec 2026)
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Stella's App Store listing (US), checked 28 Dec 2026)
 
-- What your data may be used for: Its App Store privacy label lists data used for Analytics, Product Personalization, App Functionality and Other Purposes. (Stella's App Store listing (US), checked 27 Dec 2026)
+- What your data may be used for: Its App Store privacy label lists data used for Analytics, Product Personalization, App Functionality and Other Purposes. (Stella's App Store listing (US), checked 28 Dec 2026)
 
-- Whispered sessions for sleep: Its App Store listing does not mention sleep. (Stella's App Store listing (US), checked 27 Dec 2026)
+- Whispered sessions for sleep: Its App Store listing does not mention sleep. (Stella's App Store listing (US), checked 28 Dec 2026)
 
 Peace Be Still and Stella, side by side
 
@@ -536,7 +536,7 @@ No. Peace Be Still is made by Spry Labs and is not affiliated with any app named
 - Innertune: Daily Affirmations: App Store listing (US), checked 29 Nov 2026
 - ThinkUp-Daily Affirmations app: App Store listing (US), checked 29 Nov 2026
 - Manifest Affirmations: App Store listing (US), checked 29 Nov 2026
-- Stella - Manifest Anything: App Store listing (US), checked 27 Dec 2026
+- Stella - Manifest Anything: App Store listing (US), checked 28 Dec 2026
 - Manifest & Affirmations - Soul: App Store listing (US), checked 29 Nov 2026
 - Aya: Manifest Your Dream Self: App Store listing (US), checked 29 Nov 2026
 - Law of Attraction Toolbox: App Store listing (US), checked 29 Nov 2026
@@ -815,7 +815,7 @@ By Peace Be Still · a Spry Labs app · Published 2 Dec 2026 · Updated 2 Dec 20
 <!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-stella/ door=mindset -->
 Title: Apps Like Stella: a Manifesting App With a Free Version
 URL: https://peacebestillapp.com/compare/peace-be-still-vs-stella/
-Updated: 2026-12-27
+Updated: 2026-12-28
 
 # Looking for an app like Stella? Peace Be Still has a free version that stays free
 
@@ -829,21 +829,21 @@ We make Peace Be Still, so weigh our pick accordingly. We are not affiliated wit
 
 | Peace Be Still | Stella
 
-What you can use without paying | A daily line, a journal, your first night then one a week, and one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day). It stays free. | Its website offers a free 7-day trial. Its App Store listing does not say what stays free. (website, listing, read 27 Dec 2026)
+What you can use without paying | A daily line, a journal, your first night then one a week, and one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day). It stays free. | Its website offers a free 7-day trial. Its App Store listing does not say what stays free. (website, listing, read 28 Dec 2026)
 
-Prices | $7.99 a month or $39.99 a year | Ten in-app prices from $6.99 to $29.99; the listing does not say how long each lasts. (App Store listing, read 27 Dec 2026)
+Prices | $7.99 a month or $39.99 a year | Ten in-app prices from $6.99 to $29.99; the listing does not say how long each lasts. (App Store listing, read 28 Dec 2026)
 
-A year of paying | $39.99 | $363.48 if you pay $6.99 a week for 52 weeks (the price shown in a published walkthrough). (walkthrough, read 27 Dec 2026)
+A year of paying | $39.99 | $363.48 if you pay $6.99 a week for 52 weeks (the price shown in a published walkthrough). (walkthrough, read 28 Dec 2026)
 
-Whispered sessions for sleep | 30 Imagination Nights, on a dark screen, with a sleep timer that fades out | Its App Store listing does not mention sleep. (App Store listing, read 27 Dec 2026)
+Whispered sessions for sleep | 30 Imagination Nights, on a dark screen, with a sleep timer that fades out | Its App Store listing does not mention sleep. (App Store listing, read 28 Dec 2026)
 
-What your data is used for (App Store label) | App Functionality only | Analytics, Product Personalization, App Functionality and Other Purposes. (App Store listing, read 27 Dec 2026)
+What your data is used for (App Store label) | App Functionality only | Analytics, Product Personalization, App Functionality and Other Purposes. (App Store listing, read 28 Dec 2026)
 
 ## What a night sounds like
 
 An Imagination Night is a scene whispered to you on a dark screen. Press play, put the phone down, and the sleep timer fades it out. There are 30 of them.
 
-Stella is built around a new story with your name in it, read by a narrator you pick. (its website, read 27 Dec 2026)
+Stella is built around a new story with your name in it, read by a narrator you pick. (its website, read 28 Dec 2026)
 
 ## What is free, what a plan adds
 
@@ -885,13 +885,13 @@ Adults on a plan can type what they wish for and get one short moment written as
 
 ## When Stella is the better choice
 
-- You want a new story made for you, with your name and the people you love in it, read by a narrator you pick. That is what Stella is built around. (its website, read 27 Dec 2026)
+- You want a new story made for you, with your name and the people you love in it, read by a narrator you pick. That is what Stella is built around. (its website, read 28 Dec 2026)
 
 - You are happy with it and only wanted a lower price. Look for a longer plan on its payment screen before you renew.
 
 ## How we compared
 
-We read Stella's US App Store listing, its website and terms, and a published walkthrough of its payment screen on 27 Dec 2026. We did not open a Stella account or buy anything. Our side comes from our app and our own store listing.
+We read Stella's US App Store listing, its website and terms, and a published walkthrough of its payment screen on 28 Dec 2026. We did not open a Stella account or buy anything. Our side comes from our app and our own store listing.
 
 ## What else do people ask?
 
@@ -920,7 +920,7 @@ No. Peace Be Still is made by Spry Labs and has no link with Stella or Perl Prod
 
 ## Where these facts come from
 
-All read on 27 Dec 2026.
+All read on 28 Dec 2026.
 
 - Stella - Manifest Anything, US App Store listing
 - Stella's website
@@ -929,7 +929,7 @@ All read on 27 Dec 2026.
 
 Peace Be Still is not affiliated with Stella or Perl Productions LLC or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 27 Dec 2026 · Updated 27 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 28 Dec 2026 · Updated 28 Dec 2026
 
 <!-- page: https://peacebestillapp.com/about door=neutral -->
 Title: About Peace Be Still · a Spry Labs app
@@ -10391,7 +10391,7 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/ door=neutral -->
 Title: Bible, sleep and app questions · Peace Be Still
 URL: https://peacebestillapp.com/questions/
-Updated: 2026-12-27
+Updated: 2026-12-28
 
 # Questions
 
@@ -10667,7 +10667,7 @@ Plain answers, with every verse quoted word for word.
 
 - MindsetImagination and affirmation apps comparedPeace Be Still side by side with 10 well-known apps, from each app's own App Store listing.
 
-- MindsetStella app promo code or discount code?What a search turned up on 27 Dec 2026, and what to do instead.
+- MindsetStella app promo code or discount code?What a search turned up on 28 Dec 2026, and what to do instead.
 
 - MindsetIs the Stella app free?Every price on its US App Store listing, and how to cancel.
 
@@ -10679,7 +10679,7 @@ Plain answers, with every verse quoted word for word.
 
 - God's Word21-day fastKinds of fast, a fasting prayer, and a plan for every day.
 
-By Peace Be Still · a Spry Labs app · Updated 27 Dec 2026
+By Peace Be Still · a Spry Labs app · Updated 28 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/21-day-fast/ door=faith -->
 Title: 21-day fast: a day-by-day prayer plan (KJV) · Peace Be Still
@@ -17201,11 +17201,11 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/is-stella-manifest-app-free/ door=mindset -->
 Title: Is the Stella Manifest App Free? What It Costs in 2026
 URL: https://peacebestillapp.com/questions/is-stella-manifest-app-free/
-Updated: 2026-12-27
+Updated: 2026-12-28
 
 # Is the Stella manifest app free? To download, yes. Here is every price
 
-Stella is free to download, and its website offers a free 7-day trial; its App Store listing does not say what stays free after that. The listing shows ten in-app prices from $6.99 to $29.99 (read 27 Dec 2026).
+Stella is free to download, and its website offers a free 7-day trial; its App Store listing does not say what stays free after that. The listing shows ten in-app prices from $6.99 to $29.99 (read 28 Dec 2026).
 
 Peace Be Still has a free version that stays free: a line to say out loud every morning, a private journal, a whispered night session once a week, and one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
 
@@ -17215,7 +17215,7 @@ We make Peace Be Still, and we are not affiliated with Stella or Perl Production
 
 ## What can you use without paying?
 
-Stella is free to download, and its website says “Start your free 7-day trial”. Its US App Store listing says “Some features require a paid subscription” and does not say which features, if any, stay free after a trial. We did not open an account to check. (listing, website, read 27 Dec 2026)
+Stella is free to download, and its website offers a free 7-day trial. Its US App Store listing says some features need a paid subscription, and does not say which features, if any, stay free after a trial. We did not open an account to check. (listing, website, read 28 Dec 2026)
 
 ## Every price on Stella's US listing
 
@@ -17241,11 +17241,11 @@ $19.99 | Stella - Unlimited | period not stated
 
 $29.99 | Stella - Unlimited | period not stated
 
-From the US App Store listing, read 27 Dec 2026.
+From the US App Store listing, read 28 Dec 2026.
 
 ## What $6.99 a week adds up to
 
-A published walkthrough of Stella's payment screen shows $6.99 a week. (walkthrough, read 27 Dec 2026) If you pay that:
+A published walkthrough of Stella's payment screen shows $6.99 a week. (walkthrough, read 28 Dec 2026) If you pay that:
 
 - 4 weeks: $27.96
 
@@ -17255,11 +17255,11 @@ A published walkthrough of Stella's payment screen shows $6.99 a week. (walkthro
 
 ## How long is the trial?
 
-Stella's website offers a free 7-day trial. Its terms describe 3 days. Check the length and the price on the payment screen before you confirm. (website, terms, read 27 Dec 2026)
+Stella's website offers a free 7-day trial. Its terms describe 3 days. Check the length and the price on the payment screen before you confirm. (website, terms, read 28 Dec 2026)
 
 ## What reviewers say about paying
 
-Several recent App Store reviewers say they reached a payment screen before they could use the app. (reviews on the US listing, read 27 Dec 2026)
+Several recent App Store reviewers say they reached a payment screen before they could use the app. (reviews on the US listing, read 28 Dec 2026)
 
 ## How to cancel
 
@@ -17311,7 +17311,7 @@ Ages 13 to 17: one AI answer a day.
 
 ### How much is Stella a month?
 
-Its App Store listing names no monthly plan. It shows ten in-app prices, all named Stella Unlimited, from $6.99 to $29.99, without saying how long each lasts (read 27 Dec 2026).
+Its App Store listing names no monthly plan. It shows ten in-app prices, all named Stella Unlimited, from $6.99 to $29.99, without saying how long each lasts (read 28 Dec 2026).
 
 ### Can I use Stella without a subscription?
 
@@ -17332,7 +17332,7 @@ Yes, there is a free version that stays free: a line to say out loud every morni
 
 ## Where these facts come from
 
-All read on 27 Dec 2026.
+All read on 28 Dec 2026.
 
 - Stella - Manifest Anything, US App Store listing
 - Stella's website
@@ -17345,7 +17345,7 @@ All read on 27 Dec 2026.
 
 Peace Be Still is not affiliated with Stella or Perl Productions LLC or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 27 Dec 2026 · Updated 27 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 28 Dec 2026 · Updated 28 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/is-the-haven-bible-app-free/ door=neutral -->
 Title: Is the Haven Bible App Free? No: $4.99 to $19.99
@@ -22034,11 +22034,11 @@ Peace Be Still 取自耶稣平静风浪时说的话。夜里睡前，很多人�
 <!-- page: https://peacebestillapp.com/stella-promo-code/ door=mindset -->
 Title: Stella Manifest App Promo Code or Discount Code: What We Found
 URL: https://peacebestillapp.com/stella-promo-code/
-Updated: 2026-12-27
+Updated: 2026-12-28
 
 # Stella manifest app promo code? We found none. Our whole year is $39.99
 
-We looked on 27 Dec 2026 and found no public promo, discount or referral code for the Stella manifest app. If you pay $6.99 a week for it, six weeks comes to $41.94; a whole year of Peace Be Still is $39.99.
+We looked on 28 Dec 2026 and found no public promo, discount or referral code for the Stella manifest app. If you pay $6.99 a week for it, six weeks comes to $41.94; a whole year of Peace Be Still is $39.99.
 
 You can also use Peace Be Still without paying, for as long as you like: a line to say out loud every morning, a private journal, a whispered night session once a week, and one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day).
 
@@ -22048,9 +22048,11 @@ We make Peace Be Still. We don't sell Stella codes, and we are not affiliated wi
 
 ## Is there a Stella promo code right now?
 
-Not one we could find. On 27 Dec 2026 we read Stella's US App Store listing, its website and its terms, and searched the web for a promo, discount and referral code. None of them showed one. The codes that do come up belong to other businesses called Stella, such as shops and restaurants, and are not for this app.
+Not one we could find. On 28 Dec 2026 we read Stella's US App Store listing, its website and its terms, and searched the web for a promo, discount and referral code. None of them showed one. The codes that do come up belong to other businesses called Stella, such as clothing shops, and are not for this app.
 
-A code can still reach you privately, for example in an email from the app's own team. If you have one, this is where it goes:
+Referral code: Stella's sign-up does ask for one. A published walkthrough of its sign-up shows an early screen with a box for a referral code and a Skip button. We found no public code to type there. (walkthrough, read 28 Dec 2026)
+
+A code can still reach you privately. A referral code goes in that sign-up box. An App Store code, for example one emailed by the app's own team, goes here:
 
 - On your iPhone, open the App Store and tap your picture.
 
@@ -22062,7 +22064,7 @@ Only an app's own maker can create an App Store code for it. If a site asks for 
 
 ## What does Stella cost without a code?
 
-Stella is free to download. Its US App Store listing shows ten in-app prices, all named Stella Unlimited, from $6.99 to $29.99, and does not say how long each one lasts. A published walkthrough of its payment screen shows $6.99 a week. (listing, walkthrough, read 27 Dec 2026)
+Stella is free to download. Its US App Store listing shows ten in-app prices, all named Stella Unlimited, from $6.99 to $29.99, and does not say how long each one lasts. A published walkthrough of its payment screen shows $6.99 a week. (listing, walkthrough, read 28 Dec 2026)
 
 Its website offers a free 7-day trial, while its terms describe 3 days. Read the length on the payment screen before you confirm.
 
@@ -22116,7 +22118,7 @@ Ages 13 to 17: one AI answer a day.
 
 ## When Stella is the better choice
 
-- You want a new story made for you, with your name and the people you love in it, read by a narrator you pick. That is what Stella is built around. (its website, read 27 Dec 2026)
+- You want a new story made for you, with your name and the people you love in it, read by a narrator you pick. That is what Stella is built around. (its website, read 28 Dec 2026)
 
 - You are happy with it and only wanted a lower price. Look for a longer plan on its payment screen before you renew.
 
@@ -22126,7 +22128,7 @@ Peace Be Still vs Stella, side by side
 
 ### Does Stella have a referral code?
 
-We found no public referral code on 27 Dec 2026, and its App Store listing, website and terms do not mention one.
+Its sign-up has a box for one, with a Skip button, as a published walkthrough shows. We found no public code to type there on 28 Dec 2026, and its App Store listing, website and terms do not mention one.
 
 ### Does Stella have a student discount?
 
@@ -22147,12 +22149,13 @@ Yes. Keep Stella for its stories and use the free side of Peace Be Still for a m
 
 ## Where these facts come from
 
-All read on 27 Dec 2026.
+All read on 28 Dec 2026.
 
 - Stella - Manifest Anything, US App Store listing
 - Stella's website
 - Stella's terms
 - Walkthrough of Stella's payment screen, Screens Design
+- Walkthrough of Stella's sign-up, Screens Design
 - Apple: cancel a subscription
 - Apple: request a refund
 - Google Play: cancel a subscription
@@ -22160,7 +22163,7 @@ All read on 27 Dec 2026.
 
 Peace Be Still is not affiliated with Stella or Perl Productions LLC or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 27 Dec 2026 · Updated 27 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 28 Dec 2026 · Updated 28 Dec 2026
 
 <!-- page: https://peacebestillapp.com/support door=neutral -->
 Title: Help and support · Peace Be Still
