@@ -258,12 +258,12 @@ def drain_queue(call, render, put, *, drop, deadline: float = float("inf")) -> i
 
 
 def report(call, published: int) -> None:
-    """The pass's one OUTPUT line, then MADE_FOR_YOU_LATE when any request is past the time she was shown."""
+    """The pass's one OUTPUT line, then MADE_FOR_YOU_LATE when a request is still unmade within two hours of its time."""
     status = call("status", {})
     print(f"OUTPUT {published} published, queue {status['queue']}, held {status['held']}, "
           f"oldest {status['oldestHours']:.1f} hours, late {status['late']}, refused full {status.get('refusedFull', 0)}", flush=True)
     if status["late"]:
-        raise fill.NamedStop("MADE_FOR_YOU_LATE", f"{status['late']} private session(s) past the promised time.")
+        raise fill.NamedStop("MADE_FOR_YOU_LATE", f"{status['late']} private session(s) unmade with under two hours to the promised time, or past it.")
 
 
 def work(*, deadline: float = float("inf"), render: bool = True) -> int:

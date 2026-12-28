@@ -16,6 +16,12 @@ export const PRODUCTION_ONLY_SECRETS = Object.freeze([
   'BOSS_OPEN_LOOPS_TOKEN',
   'CHAT_ADMIN_TOKEN',
   'CHAT_TEST_KEY',
+  // Made for you: the private bucket and the Mac's key are production's alone.
+  'PBS_MADE_FOR_YOU_RUNNER_SECRET',
+  'CF2_ACCOUNT_ID',
+  'PBS_MFY_R2_ACCESS_KEY_ID',
+  'PBS_MFY_R2_SECRET_ACCESS_KEY',
+  'PBS_MFY_R2_BUCKET',
 ]);
 
 /** Secrets staging must have to answer at all (its own random values, never production's). */

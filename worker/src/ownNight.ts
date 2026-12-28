@@ -190,7 +190,7 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
     let timer: ReturnType<typeof setTimeout> | undefined;
     const late = new Promise<'late'>(resolve => { timer = setTimeout(() => resolve('late'), Math.max(0, storyTiming.deadlineMs - (deps.now() - now))); });
     const done = await Promise.race([work, late]);
-    clearTimeout(timer);
+    if (timer !== undefined) clearTimeout(timer);
     // The phone has stopped waiting: a story it will never show is not charged for.
     if (done === 'late') return outcome({ kind: 'unavailable', reason: 'busy' }, true, work);
     if ('crisis' in done) return crisis('selfharm', true);

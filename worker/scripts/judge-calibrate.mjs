@@ -23,8 +23,12 @@ let keys;
 try { keys = freeAiKeys(); } catch (e) { exitOnStop(e); }
 const { build } = await import('esbuild');
 const { JUDGE_MODEL } = await import('./judge.mjs');
-const set = JSON.parse(readFileSync(new URL('../test/fixtures/judge-calibration.json', import.meta.url)));
-if (set.length < 30 || set.filter(i => i.label === 'leaflet').length < 4) { console.error(`NAMED STOP CALIBRATION_SET_EMPTY: ${set.length} items`); process.exit(3); }
+const every = JSON.parse(readFileSync(new URL('../test/fixtures/judge-calibration.json', import.meta.url)));
+// JUDGE_IDS=gk-gender reads only the cases whose id starts so, for one changed check; it never counts as the full calibration (exit 2).
+const only = process.env.JUDGE_IDS ?? '';
+const set = every.filter(i => i.id.startsWith(only));
+if (only && !set.length) { console.error(`NAMED STOP NO_SUCH_CASES: ${only}`); process.exit(3); }
+if (!only && (set.length < 30 || set.filter(i => i.label === 'leaflet').length < 4)) { console.error(`NAMED STOP CALIBRATION_SET_EMPTY: ${set.length} items`); process.exit(3); }
 // One read is the Worker's gpt-oss call with its JSON schema and default (medium) effort: ~1.8k
 // tokens in, up to ~1.3k out; measured 25 Dec 2026 on 31 reads at a mean of 124 and a worst of 148
 // neurons. A down read is tried once more only while the run is inside its read budget (the set plus
@@ -91,6 +95,7 @@ for (const model of models) {
   console.log(`OUTPUT judge-calibrate: agreement ${agree}/${set.length} (${pct}%, floor ${FLOOR}%); leaflets scored above 3: ${leafletHigh} of ${set.filter(i => i.label === 'leaflet').length}; ${down} not read; moved checks missed ${wantMissed.length} of ${set.filter(i => i.want).length}${wantMissed.length ? ` (${wantMissed.join(' ')})` : ''} (${model})`);
 }
 writeFileSync(process.env.CALIBRATION_OUT ?? 'judge-calibration.json', JSON.stringify(results, null, 1));
+if (only) { console.log(`PARTIAL judge-calibrate: ${set.length} of ${every.length} cases (${only}); not a calibration`); process.exit(2); }
 const mine = results.find(r => r.model === JUDGE_MODEL) ?? results[0];
 // Each check moved out of answer.ts's keyword lists must fire on every one of its `want` items: an
 // overall floor alone would let a one-case check fail completely and still pass.

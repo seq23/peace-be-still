@@ -81,24 +81,29 @@ test('made-for-you rungs run strongest free model first (config.rungOrder), flas
   assert.equal(mfy.madeForYouEnv({ GEMINI_MODELS: 'gemini-3.5-flash-lite' }).GEMINI_MODELS, 'gemini-3-flash-preview,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite');
 });
 
-test('the promise is the 08:00 Central that ends the night with room, in weekday, weekend and DST cases', () => {
+test('the promise is the 08:00 Central that ends a night the job can still use: 22:00 to 06:45, every night, DST too', () => {
   const ct = (iso) => Date.parse(iso);
-  // Tuesday 10:00 CST: tonight opens 17:00, ends Wednesday 08:00 (14:00 UTC); a whole night of slots.
+  // Tuesday 10:00 CST: tonight opens 22:00 (04:00 UTC), stops 06:45, promised Wednesday 08:00 (14:00 UTC).
   let n = mfy.nights(ct('2026-11-17T16:00:00Z'));
   assert.equal(n.tonight.due, ct('2026-11-18T14:00:00Z'));
-  assert.equal(n.tonight.opens, ct('2026-11-17T23:00:00Z'));
-  assert.equal(n.timeSlots, 60);
+  assert.equal(n.tonight.opens, ct('2026-11-18T04:00:00Z'));
+  assert.equal(n.tonight.closes, ct('2026-11-18T12:45:00Z'));
+  assert.equal(n.timeSlots, 34);
   assert.equal(n.tomorrow.due, ct('2026-11-19T14:00:00Z'));
-  // Wednesday 07:55: the night ends in five minutes, so nothing more fits tonight.
-  n = mfy.nights(ct('2026-11-18T13:55:00Z'));
+  // Wednesday 06:29 CST: one 15-minute pass and one 15-minute session still fit before 06:45. 06:31: they do not.
+  assert.equal(mfy.nights(ct('2026-11-18T12:15:00Z')).timeSlots, 1);
+  assert.equal(mfy.nights(ct('2026-11-18T12:16:00Z')).timeSlots, 0);
+  // Wednesday 06:59: the job has stopped for the morning, so nothing is promised for this 08:00.
+  n = mfy.nights(ct('2026-11-18T12:59:00Z'));
   assert.equal(n.tonight.due, ct('2026-11-18T14:00:00Z'));
   assert.equal(n.timeSlots, 0);
-  // Saturday noon: the weekend window, so the next morning's night opened 24 hours before it.
+  // Saturday noon: weekends keep the same window (audio/fill.py).
   n = mfy.nights(ct('2026-11-21T18:00:00Z'));
-  assert.equal(n.tonight.due, ct('2026-11-22T14:00:00Z'));
-  assert.equal(n.tonight.opens, ct('2026-11-21T14:00:00Z'));
-  // Saturday 31 Oct 20:00 CDT: the clocks go back overnight, and 08:00 CST is 14:00 UTC.
+  assert.equal(n.tonight.opens, ct('2026-11-22T04:00:00Z'));
+  // Saturday 31 Oct 20:00 CDT: the clocks go back overnight. 22:00 CDT is 03:00 UTC, 06:45 CST is 12:45 UTC.
   n = mfy.nights(ct('2026-11-01T01:00:00Z'));
+  assert.equal(n.tonight.opens, ct('2026-11-01T03:00:00Z'));
+  assert.equal(n.tonight.closes, ct('2026-11-01T12:45:00Z'));
   assert.equal(n.tonight.due, ct('2026-11-01T14:00:00Z'));
 });
 
