@@ -140,15 +140,38 @@ class MadeForYouTest(unittest.TestCase):
             self.assertTrue(request.call_args_list[2].args[0].full_url.endswith(job["id"]))
         put.assert_called_once()
 
+    def test_the_runner_names_itself_because_the_site_refuses_the_python_default(self):
+        call = sessions.make_request("https://fixture.example/api", "fixture")
+        with patch.object(sessions, "urlopen", return_value=io.BytesIO(b"{}")) as request:
+            call("status", {})
+        self.assertEqual(request.call_args.args[0].get_header("User-agent"), "pbs-made-for-you-runner/1")
+
+    def test_a_refused_call_says_its_kind_and_status_and_nothing_else(self):
+        refused = HTTPError("https://fixture.example/private", 403, "Forbidden", {}, None)
+        out = io.StringIO()
+        with patch.object(sys, "argv", ["made_for_you.py", "--worker"]), \
+                patch.object(sessions, "work", side_effect=refused), redirect_stderr(out):
+            self.assertEqual(sessions.main(), 1)
+        self.assertEqual(out.getvalue().strip(),
+                         "NAMED STOP [MADE_FOR_YOU_RUN_FAILED] in private session rendering (HTTPError 403)")
+
     def test_each_pass_prints_one_output_line_and_a_broken_promise_is_a_named_stop(self):
         status = {"queue": 3, "held": 1, "oldestHours": 5.25, "late": 0}
         out = io.StringIO()
         with redirect_stdout(out):
             sessions.report(lambda target, body: status, 2)
-        self.assertEqual(out.getvalue().strip(), "OUTPUT 2 published, queue 3, held 1, oldest 5.2 hours, late 0, refused full 0")
-        status["late"] = 1
-        with redirect_stdout(io.StringIO()), self.assertRaises(fill.NamedStop) as stopped:
+        self.assertEqual(out.getvalue().splitlines(), ["OWED 2 private sessions",
+            "OUTPUT 2 published, queue 3, held 1, oldest 5.2 hours, late 0, refused full 0"])
+        idle = io.StringIO()
+        with redirect_stdout(idle):
             sessions.report(lambda target, body: status, 0)
+        self.assertEqual(idle.getvalue().splitlines()[:2],
+                         ["OWED 0 private sessions", "NOTHING OWED because no made-for-you request is due yet"])
+        status["late"] = 1
+        broken = io.StringIO()
+        with redirect_stdout(broken), self.assertRaises(fill.NamedStop) as stopped:
+            sessions.report(lambda target, body: status, 0)
+        self.assertEqual(broken.getvalue().splitlines()[0], "OWED 1 private sessions")
         self.assertEqual(stopped.exception.code, "MADE_FOR_YOU_LATE")
         self.assertNotEqual(stopped.exception.exit_code, 0)
 
