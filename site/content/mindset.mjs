@@ -608,7 +608,7 @@ ${CRISIS}`],
       ["Is there a free manifestation app?", "Many apps have a free version with limits. Check what stays free after any introductory period."],
       ["What is the safest way to try a subscription app?", "Use the free version first, and if you subscribe, note the renewal date and where you paid."],
     ],
-    related: ["/questions/free-affirmation-app/", "/questions/mindset-app/", "/questions/how-to-manifest/", "/mindset/"],
+    related: ["/questions/free-affirmation-app/", "/questions/mindset-app/", "/questions/how-to-manifest/", "/mindset/", "/compare/peace-be-still-vs-stella/"],
   }),
   en({
     slug: "gratitude-journal-prompts", group: G.journal, alt: "/es/preguntas/diario-de-gratitud/",
@@ -1270,7 +1270,7 @@ const HUB_EN = {
     ["Can teenagers use it?", "Chat is for ages 13 and up. Under 13, the app sends no chat to our service."],
   ],
   relatedTitle: "Mindset questions",
-  related: [...EN.map((p) => p.path), "/questions/law-of-assumption-sleep-meditation/"],
+  related: [...EN.map((p) => p.path), "/questions/law-of-assumption-sleep-meditation/", "/compare/peace-be-still-vs-stella/"],
 };
 const HUB_ES = {
   ...DES, updated: "2026-12-24", updatedText: "24 dic 2026", lang: "es", door: "mindset", hub: true, claim: true, group: "Mentalidad", path: "/es/mentalidad/", alt: "/mindset/",

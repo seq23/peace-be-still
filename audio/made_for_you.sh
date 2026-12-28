@@ -12,4 +12,6 @@ PY="${PBS_WHISPER_PY:-$HOME/Work/codex-briefs/peace-be-still/voice-samples/.venv
 SCRIPT="$PWD/audio/made_for_you.py"
 # The live API is public, not a secret; a value from the vault still wins.
 export PBS_MADE_FOR_YOU_API="${PBS_MADE_FOR_YOU_API:-https://peacebestillapp.com/api}"
+# Each uploaded file's AI tag is read back; the result (tag fields only) is kept here too.
+export PBS_MFY_TAG_LOG="${PBS_MFY_TAG_LOG:-$HOME/Work/tasks/logs/pbs-made-for-you-test.log}"
 cd "${BOSS_OS_REPO:-$HOME/GitHub/boss-os}" && exec npm run -s vault:run -- "$PY" "$SCRIPT"

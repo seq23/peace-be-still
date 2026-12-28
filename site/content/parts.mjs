@@ -273,6 +273,8 @@ const SIGNUP = {
   en: {
     age: "Ages 13 to 17: one AI answer a day.",
     top: () => ({ h: "Done paying by the week? Chat free tonight.", p: `Up to ${facts().free} free messages every day. No trial, no weekly plan, no card to start. The chat is in the iPhone and Android app, not on this website.`, b: "Get the free chat app" }),
+    // The Stella pages (content/stella.mjs): a Mindset block, with no faith words and no other app's price.
+    stella: () => ({ h: "Start tonight, free.", p: "A line to say out loud each morning, a private journal and one whispered night a week. Nothing billed by the week, and no card to start." }),
     nocode: () => ({ h: "No code. No trial. Just start.", p: `Up to ${facts().free} free messages every day. No trial, no weekly plan, no card to start. The chat is in the iPhone and Android app, not on this website.`, b: "Get the free chat app" }),
     middle: () => ({ h: "Hear the Bible in a Black church voice.", p: "Your first three Hush Harbor videos are free. So are today&rsquo;s story and the whole King James Bible.", b: "Get the app to watch free" }),
     end: () => ({ h: "Keep your $4.99 this week.", p: `Start free and stay free. Want unlimited Bible chat? ${facts().monthly} a month or ${facts().yearly} a year, price shown before you tap.`, small: paidSmallPrint("en"), b: "Get Peace Be Still free" }),

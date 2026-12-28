@@ -558,9 +558,8 @@ def write_wav(p: Path, x) -> None:
 def heard_words(path: Path, hint: str = "") -> tuple[str, list[tuple[str, float, float]]]:
     """The fill's one judge (qa.judge_model): transcript and (score word, start, end) for every word."""
     import qa
-    segs, _ = qa.judge_model().transcribe(qa.decode(path, 16000), language="en", beam_size=5,
-                                          condition_on_previous_text=False, word_timestamps=True,
-                                          hotwords=hint or None)
+    segs = qa.judge_segments(qa.decode(path, 16000), language="en", beam_size=5,
+                             condition_on_previous_text=False, word_timestamps=True, hotwords=hint or None)
     text, words = [], []
     for s in segs:
         text.append(s.text.strip())

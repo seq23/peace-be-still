@@ -36,7 +36,6 @@ export const MOVED = {
   "/compare/peace-be-still-vs-manifest/": "/compare/manifestation-apps/",
   "/compare/peace-be-still-vs-mantra/": "/compare/manifestation-apps/",
   "/compare/peace-be-still-vs-soul/": "/compare/manifestation-apps/",
-  "/compare/peace-be-still-vs-stella/": "/compare/manifestation-apps/",
   "/compare/peace-be-still-vs-thinkup/": "/compare/manifestation-apps/",
   // 22 Dec 2026: one cancel page and one Haven cost page.
   "/bible-chat-cancel-subscription/": "/questions/how-to-cancel-bible-chat-subscription/",

@@ -62,6 +62,10 @@ section{padding-top:56px;padding-bottom:56px}
 .soon span{font-size:15px;color:var(--ink-muted)}
 .soon.live{flex-wrap:wrap}
 .soon.live .stores{flex-basis:100%;margin:2px 0 0}
+.article .first-screen{margin:-8px 0 0}
+.first-screen~.soon.live p{flex:1 1 200px;margin:0}
+.first-screen~.soon.live p span{display:none} /* the two store badges under it already say where */
+@media (max-width:359px){.lead:has(+.first-screen){font-size:16px}}
 @media (min-width:860px){.hero{grid-template-columns:1.1fr .9fr}}
 
 /* phone pictures (rebuilt from the approved mock-ups) */
