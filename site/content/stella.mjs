@@ -57,7 +57,7 @@ const OURS = `<p><strong>Free, and it stays free</strong></p>
 <p><strong>With a plan, ${PLANS}</strong></p>
 <ul>
 <li><strong>A whispered night every night,</strong> from ${NIGHTS} Imagination Nights, instead of one a week.</li>
-<li><strong>Write your own night</strong> (adults, in English or Spanish): type what you wish for, get one short moment written as if it has already happened, change any word, and hear it softly repeated as you fall asleep, in your phone's voice or your own recording.</li>
+<li><strong>Write your own night</strong> (adults, in English or Spanish): type what you wish for, get one short moment written as if it has already happened, change any word, and hear it softly repeated as you fall asleep, in your phone's voice or, on iPhone, your own recording.</li>
 <li>More topics for your morning line, chat that remembers what you share (up to ${F.paid} messages a day that the AI service does not use to improve its AI), and downloads for offline.</li>
 </ul>
 <p>Two prices, nothing billed by the week. Cancel any time.</p>
@@ -95,6 +95,24 @@ const D = {
 const UNAFFILIATED = `Peace Be Still is not affiliated with ${NAMES}.`;
 const START = `<p class="muted">Free to download. No card, no trial, no ads. We make Peace Be Still.</p>`;
 
+const cell = (name, html) => `<td data-label="${name}">${html}</td>`;
+const row = (what, ours, theirs) => `<tr><td>${what}</td>${cell("Peace Be Still", ours)}${cell("Stella", theirs)}</tr>`;
+const onListing = read(listing("App Store listing"));
+// Her ask, 28 Dec 2026: show that we offer what Stella offers, plus more, for less. Each Stella cell says only
+// what its own listing or website says; ours is described exactly (one short moment), and "When Stella is the better choice" names its full stories.
+const featureRows = (src = "") => [
+  row("Hear your dream life as if it is already true", `<strong>Yes.</strong> ${NIGHTS} whispered Imagination Nights. First one free, then one a week.`, `Yes${src}`),
+  row("Affirmations", "<strong>Yes, free,</strong> every morning.", `Yes, made for you${src}`),
+  row("Made from what you want", "<strong>Yes, with a plan (adults).</strong> Type your wish, get one short moment written as if it has happened. Hear it in your phone's voice or, on iPhone, your own.", `Yes, full stories${src}`),
+  row("Listen offline", "<strong>Yes, with a plan.</strong>", `Yes${src}`),
+  row("Plus: made for falling asleep", "<strong>Yes, free.</strong> Dark screen, and a timer that fades the sound out.", `Not mentioned${src}`),
+  row("Plus: a chat to talk it through", `<strong>Yes, free:</strong> ${FREE_CHAT}.`, `Not mentioned${src}`),
+];
+const YEAR_ROW = row("A year of paying", `<strong>${F.yearly}</strong>`, `${weeks(52)} if you pay ${WEEK} a week for 52 weeks (the price shown in a published walkthrough). Its listing also shows prices up to ${HIGH} with no period stated, so a longer plan could cost less: check its payment screen.${read(out(WALK, "walkthrough"), listing("listing"))}`);
+const table = (rows) => `<table class="t"><thead><tr><th></th><th>Peace Be Still</th><th>Stella</th></tr></thead><tbody>
+${rows.join("\n")}
+</tbody></table>`;
+
 const promo = {
   ...D, path: STELLA_PROMO,
   title: "Stella Manifestation App Promo, Discount or Referral Code?",
@@ -107,6 +125,10 @@ const promo = {
   smallPrint: `We don't sell Stella codes. ${UNAFFILIATED}`,
   heroNote: START,
   sections: [
+    [`Like Stella? Affirmations, dream-life sessions and offline listening, plus more, for ${F.yearly} a year`, `${table([row("A year of paying", `<strong>${F.yearly}</strong>`, `${weeks(52)} at ${WEEK} a week. A longer plan could cost less.`), ...featureRows()])}
+<p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it. Stella's other answers come from that page too (${listing("listing")}, read ${READ}). The ${WEEK} a week is from a ${out(WALK, "published walkthrough")} of its payment screen. The listing also shows prices up to ${HIGH} without saying how long they last.</p>
+<p><a href="${STELLA_VS}">See the full side by side</a></p>
+<!-- signup:start stellaplus --><!-- signup:end -->`],
     ["Is there a Stella promo code right now?", `<p>Not one we could find. On ${READ} we read ${listing("Stella's US App Store listing")}, ${out(SITE, "its website")} and ${out(TERMS, "its terms")}, and searched the web for a promo, discount and referral code. None of them showed one. The codes that do come up belong to other businesses called Stella, such as clothing shops, and are not for this app.</p>
 <p><strong>Referral code:</strong> Stella's sign-up does ask for one. A ${out(SIGNUP_WALK, "published walkthrough of its sign-up")} shows an early screen with a box for a referral code and a Skip button. We found no public code to type there.${read(out(SIGNUP_WALK, "walkthrough"))}</p>
 <p>A code can still reach you privately. A referral code goes in that sign-up box. An App Store code, for example one emailed by the app's own team, goes here:</p>
@@ -128,6 +150,7 @@ const promo = {
 <p><a href="${STELLA_VS}">Peace Be Still vs Stella, side by side</a></p>`],
   ],
   faq: [
+    ["Is there a Stella discount code?", `We found no Stella discount code on ${READ}. We looked for both a discount code and a promo code, and neither one is on its App Store listing, its website or its terms.`],
     ["Does Stella have a referral code?", `Its sign-up has a box for one, with a Skip button, as a published walkthrough shows. We found no public code to type there on ${READ}, and its App Store listing, website and terms do not mention one.`],
     ["Does Stella have a student discount?", "We found none on its App Store listing, its website or its terms."],
     ["Is there a Peace Be Still promo code?", `No, and you don't need one. The free version stays free, and a plan has just two US prices: ${PLANS}.`],
@@ -145,7 +168,7 @@ const free = {
   title: "Is the Stella Manifest App Free? What It Costs in 2026",
   plainTitle: true,
   description: `Stella is free to download and its website offers a 7-day trial. Every price on its US App Store listing, what ${WEEK} a week adds up to, and how to cancel.`,
-  h1: "Is the Stella manifest app free? To download, yes. Here is every price",
+  h1: "Is the Stella manifest app free? To download, yes. Here is every App Store price",
   indexLabel: "Is the Stella app free?",
   indexNote: "Every price on its US App Store listing, and how to cancel.",
   definition: `Stella is free to download, and its website offers a free 7-day trial; its App Store listing does not say what stays free after that. The listing shows ${COUNT} in-app prices from ${LOW} to ${HIGH} (read ${READ}).`,
@@ -178,17 +201,14 @@ ${priceRows}
   related: [STELLA_PROMO, STELLA_VS],
 };
 
-const cell = (name, html) => `<td data-label="${name}">${html}</td>`;
-const row = (what, ours, theirs) => `<tr><td>${what}</td>${cell("Peace Be Still", ours)}${cell("Stella", theirs)}</tr>`;
 const PURPOSES = LISTING.purposes.length < 2 ? LISTING.purposes.join("") : `${LISTING.purposes.slice(0, -1).join(", ")} and ${LISTING.purposes.at(-1)}`;
 if (!PURPOSES) throw new Error("NAMED STOP [NO_STELLA_PURPOSES] the read listing has no data purposes");
-const onListing = read(listing("App Store listing"));
 const TABLE_ROWS = [
   row("What you can use without paying", `A daily line, a journal, your first night then one a week, and ${FREE_CHAT}. It stays free.`, `Its website offers a free 7-day trial. Its App Store listing does not say what stays free.${read(out(SITE, "website"), listing("listing"))}`),
   // The one place for a new row: "Audio written for you" goes here, the day it is switched on (then change the
   // matching FAQ answer too). Nothing on the page hints at it until then.
   row("Prices", PLANS, `${COUNT.replace(/^./, (c) => c.toUpperCase())} in-app prices from ${LOW} to ${HIGH}; the listing does not say how long each lasts.${onListing}`),
-  row("A year of paying", F.yearly, `${weeks(52)} if you pay ${WEEK} a week for 52 weeks (the price shown in a published walkthrough). Its listing also shows prices up to ${HIGH} with no period stated, so a longer plan could cost less: check its payment screen.${read(out(WALK, "walkthrough"), listing("listing"))}`),
+  YEAR_ROW,
   row("Whispered sessions for sleep", `${NIGHTS} Imagination Nights, on a dark screen, with a sleep timer that fades out`, `Its App Store listing does not mention sleep.${onListing}`),
   row("What your data is used for (App Store label)", "App Functionality only", `${PURPOSES}.${onListing}`),
 ];
@@ -202,17 +222,18 @@ const versus = {
   h1: "Looking for an app like Stella? Peace Be Still has a free version that stays free",
   indexLabel: "Peace Be Still and Stella compared",
   indexNote: "Side by side, and when Stella is the better choice.",
-  definition: `Peace Be Still is a manifesting app like Stella for people who want a free version that stays free: a daily line to say out loud, a private journal, a whispered night once a week and ${FREE_CHAT}. Choose Stella if you want a new story with your own name in it, read by a narrator you pick.`,
+  definition: `Peace Be Still is a manifesting app like Stella for people who want a free version that stays free: a daily line to say out loud, a private journal, a whispered night once a week and a daily chat. Choose Stella if you want a new story with your own name in it, read by a narrator you pick.`,
   smallPrint: UNAFFILIATED,
   heroNote: START,
   sections: [
-    ["Side by side", `<table class="t"><thead><tr><th></th><th>Peace Be Still</th><th>Stella</th></tr></thead><tbody>
-${TABLE_ROWS.join("\n")}
-</tbody></table>`],
+    ["Like Stella? Affirmations, dream-life sessions and offline listening, plus more", `${table(featureRows(onListing))}
+<p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it (${listing("listing")}, read ${READ}).</p>
+<!-- signup:start stellaplus --><!-- signup:end -->`],
+    ["Prices, free use and privacy, side by side", table(TABLE_ROWS)],
     ["What a night sounds like", `<p>An Imagination Night is a scene whispered to you on a dark screen. Press play, put the phone down, and the sleep timer fades it out. There are ${NIGHTS} of them.</p>
 <p>Stella is built around a new story with your name in it, read by a narrator you pick.${read(out(SITE, "its website"))}</p>`],
     ["What is free, what a plan adds", OURS],
-    ["Write your own night", `<p>Adults on a plan can type what they wish for and get one short moment written as if it has already happened, in English or Spanish. Change any word, then hear it softly repeated as you fall asleep, in your phone's voice or your own recording. It is one short moment, not a full story.</p>`],
+    ["Write your own night", `<p>Adults on a plan can type what they wish for and get one short moment written as if it has already happened, in English or Spanish. Change any word, then hear it softly repeated as you fall asleep, in your phone's voice or, on iPhone, your own recording. It is one short moment, not a full story.</p>`],
     ["When Stella is the better choice", `<ul>
 <li>You want a new story made for you, with your name and the people you love in it, read by a narrator you pick. That is what Stella is built around.${read(out(SITE, "its website"))}</li>
 <li>You are happy with it and only wanted a lower price. Look for a longer plan on its payment screen before you renew.</li>
