@@ -114,7 +114,7 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
     await bookPaidSpend(env.DB, now, metrics, usd(env.PAID_AI_MONTHLY_CAP_USD, 100));
     await addUserSpend(env.DB, who.installId, metrics.get('paid_spend_micro') ?? 0, paid.paidUntil, now);
     const code = reply.kind === 'unavailable' ? `unavailable:${reply.reason}` : reply.kind;
-    ctx.waitUntil(bump(env.DB, day, `own_night:${code}`, 1).catch(() => undefined));
+    ctx.waitUntil(bump(env.DB, day, isTest && reply.kind === 'crisis' ? `test:own_night:${code}` : `own_night:${code}`, 1).catch(() => undefined));
     logCode('OWN_NIGHT', { outcome: code });
     return json(reply);
   };
