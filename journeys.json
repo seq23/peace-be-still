@@ -104,32 +104,6 @@
         { "see": "How much does Hallow cost, and is any of it free?" },
         { "stop_before": "Download on the App Store" }
       ]
-    },
-    {
-      "id": "headspace-code-hunter",
-      "site": "pbs",
-      "who": "A woman whose Headspace year just renewed, searching for a promo code from her phone",
-      "must": true,
-      "steps": [
-        {
-          "go": "/headspace-promo-code/"
-        },
-        {
-          "see": "We have no Headspace codes to sell."
-        },
-        {
-          "see": "$69.99 on its listing."
-        },
-        {
-          "tap": "cancelling a Headspace subscription"
-        },
-        {
-          "see": "How to cancel a Headspace subscription, step by step"
-        },
-        {
-          "stop_before": "Download on the App Store"
-        }
-      ]
     }
   ]
 }

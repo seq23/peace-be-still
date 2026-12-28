@@ -908,7 +908,7 @@ ${CRISIS}`],
       ["Does deleting Headspace cancel it?", "No. Cancel where you paid."],
     ],
     sources: [["Headspace Help: How do I cancel my subscription?", "https://help.headspace.com/hc/en-us/articles/115008364988-How-do-I-cancel-my-subscription"], ["Headspace Help: How do I cancel my Family Plan?", "https://help.headspace.com/hc/en-us/articles/360010693694-How-do-I-cancel-my-Family-Plan"], APPLE, PLAY],
-    related: ["/headspace-promo-code/", "/questions/how-to-cancel-calm-subscription/", "/questions/how-to-cancel-i-am-affirmations-subscription/", "/questions/guided-visualization-for-sleep/", "/mindset/"],
+    related: ["/questions/how-to-cancel-calm-subscription/", "/questions/how-to-cancel-i-am-affirmations-subscription/", "/questions/guided-visualization-for-sleep/", "/mindset/"],
   }),
   en({
     slug: "how-to-cancel-i-am-affirmations-subscription", group: G.apps, notAffiliated: "I am - Daily Affirmations or Monkey Taps",

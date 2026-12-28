@@ -388,6 +388,6 @@ ${apps.map((a) => `<li><strong>${a.name}:</strong> if ${a.better}.</li>`).join("
     ],
     sources: [...apps.map((a) => [`${a.listing.app}: App Store listing (US), checked ${a.cells.checked}`, a.cells.url]), ["Peace Be Still privacy policy", "/privacy"]],
     notAffiliated: apps.map((a) => a.name).join(", "),
-    related: ["/mindset/", "/questions/manifestation-app/", "/headspace-promo-code/"],
+    related: ["/mindset/", "/questions/manifestation-app/"],
   }];
 }
