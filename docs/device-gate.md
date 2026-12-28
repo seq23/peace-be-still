@@ -66,4 +66,5 @@ a SUSPECTED APP BUG (`gate.ts` `decide()`). A pass needs its minimum number of s
 `# breaks:`). A manual run with `mutate=<name|all>`, or a push to a `device-gate/mutate*` branch, builds one broken
 app per patch and passes only when each broken app makes its check fail. A patch that no longer applies stops the run
 (`GATE_MUTATION_STALE`). `scripts/device-gate/test/harness.test.ts` (ci.yml `device-gate-harness`) fails when a check
-has no mutation.
+has no mutation, and
+`test/mutations.test.ts` (same job, every pull request and main) fails when a patch no longer applies.
