@@ -1002,6 +1002,7 @@ test('Spanish screens show no English: no rendered text is an English string tha
 });
 
 // Every word a screen uses to offer a plan. Her ruling 24 Dec 2026: a teen sees what an adult sees; a child sees none.
+// One exception, her yes 28 Dec 2026: chat memory is for ages 18 and over, so no teen is offered it.
 const PLAN_OFFERS = ['declaration.topicsPaid', 'story.pastPaid', 'plan.paidNote', 'plan.longer', 'paid.offer.cta.faith', 'paid.offer.cta.mindset',
   'listen.everyNight', 'listen.paidDownload', 'shorts.upgradeCta', 'shorts.upgradeBody', 'shorts.lockedLabel', 'madeForYou.plans', 'madeForYou.locked',
   'memory.intro.free', 'chat.free.makePrivate', 'chat.limit.upgradeNoPrice'] as const;
@@ -1027,7 +1028,9 @@ test('A teen\'s screens in English and Spanish carry the same plan offers and pr
       const say = `${language} ${name} ${params.page ?? ''}`;
       const grown = await offered(name, { ...teen, age: 'adult' }, params);
       if (must) assert.ok(grown.keys.includes(must), `${say}: the adult control offers ${must}, got ${grown.keys}`);
-      assert.deepEqual(await offered(name, teen, params), grown, `${say}: a teen is offered what an adult is`);
+      const young = await offered(name, teen, params);
+      assert.ok(!young.keys.includes('memory.intro.free'), `${say}: a teen is never offered chat memory`);
+      assert.deepEqual(young, { ...grown, keys: grown.keys.filter(key => key !== 'memory.intro.free') }, `${say}: a teen is offered what an adult is`);
       if (name !== 'chat' && name !== 'chatMemory') {
         const child = await offered(name, { ...teen, age: 'child' }, params);
         assert.deepEqual(child, { keys: [], prices: [] }, `${say}: a child`);
