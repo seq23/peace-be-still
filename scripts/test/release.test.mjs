@@ -276,14 +276,17 @@ const MFY = ['PBS_MADE_FOR_YOU_RUNNER_SECRET', 'CF2_ACCOUNT_ID', 'PBS_MFY_R2_ACC
 const SWITCHED = "open: ready && env.MADE_FOR_YOU_OPEN === 'on',";
 
 /** Runs the real secrets script with every outside tool faked; returns what it asked wrangler to put. */
-function putSecrets({ without = '', released = SWITCHED, sha = 'abc123' } = {}) {
+function putSecrets({ without = '', released = SWITCHED, sha = 'abc123', hasStoryBucket = true } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'pbs-secrets-'));
   const fake = (name, body) => writeFileSync(join(dir, 'bin', name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
   for (const d of ['bin', 'scripts', 'worker']) mkdirSync(join(dir, d));
   writeFileSync(join(dir, 'scripts/worker-secrets.sh'), read('scripts/worker-secrets.sh'));
   writeFileSync(join(dir, 'worker/wrangler.jsonc'), '{}\n');
   writeFileSync(join(dir, 'released'), released);
-  fake('npx', `case "$*" in *"secret put"*) echo "$*" | sed 's/.*secret put \\([A-Z0-9_]*\\).*/\\1/' >> "${dir}/puts"; cat >/dev/null ;; *"secret list"*) echo '[{"name":"CHAT_TOKEN_SECRET"},{"name":"IP_HASH_SECRET"}]' ;; *"bucket list"*) echo "name: pbs-story-art" ;; esac`);
+  // R2 as wrangler answers it: `list` shows only the first 20 buckets (ours is past them), `info` asks by name,
+  // and `create` fails on a name that is taken.
+  if (hasStoryBucket) writeFileSync(join(dir, 'bucket'), '');
+  fake('npx', `case "$*" in *"secret put"*) echo "$*" | sed 's/.*secret put \\([A-Z0-9_]*\\).*/\\1/' >> "${dir}/puts"; cat >/dev/null ;; *"secret list"*) echo '[{"name":"CHAT_TOKEN_SECRET"},{"name":"IP_HASH_SECRET"}]' ;; *"bucket list"*) echo "name:           some-other-bucket" ;; *"bucket info pbs-story-art"*) [ -f "${dir}/bucket" ] ;; *"bucket create pbs-story-art"*) [ -f "${dir}/bucket" ] && { echo "already exists [code: 10004]" >&2; exit 1; }; echo made >> "${dir}/created" ;; esac`);
   fake('node', 'exit 0');
   fake('gh', `printf %s "${sha}"`);
   fake('git', `case "$1" in show) cat "${dir}/released" ;; esac`);
@@ -291,9 +294,22 @@ function putSecrets({ without = '', released = SWITCHED, sha = 'abc123' } = {}) 
   delete env[without];
   const r = spawnSync('bash', [join(dir, 'scripts/worker-secrets.sh')], { env, encoding: 'utf8' });
   const puts = existsSync(join(dir, 'puts')) ? readFileSync(join(dir, 'puts'), 'utf8').split('\n') : [];
+  const created = existsSync(join(dir, 'created'));
   rmSync(dir, { recursive: true, force: true });
-  return { status: r.status, out: r.stdout + r.stderr, mfy: puts.filter(n => MFY.includes(n)) };
+  return { status: r.status, out: r.stdout + r.stderr, mfy: puts.filter(n => MFY.includes(n)), created };
 }
+
+test('a story-art bucket that exists is left alone, even past the first page of the bucket list', () => {
+  const r = putSecrets();
+  assert.equal(r.status, 0, r.out);
+  assert.equal(r.created, false);
+});
+
+test('a missing story-art bucket is made', () => {
+  const r = putSecrets({ hasStoryBucket: false });
+  assert.equal(r.status, 0, r.out);
+  assert.equal(r.created, true);
+});
 
 test('the made-for-you values are all put once the release with the off switch is live', () => {
   const r = putSecrets();
