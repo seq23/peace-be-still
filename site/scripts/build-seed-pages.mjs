@@ -60,7 +60,8 @@ function render(p) {
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Article", "@id": `${url}#article`, headline: p.ldName || p.h1, description: p.description, inLanguage: p.lang, url,
+      // A page that offers our app by name (site/content/stella.mjs, appPage) is a WebPage, not an Article.
+      { "@type": p.appPage ? "WebPage" : "Article", "@id": `${url}#${p.appPage ? "webpage" : "article"}`, headline: p.ldName || p.h1, description: p.description, inLanguage: p.lang, url,
         datePublished: p.published, dateModified: p.updated, image: `${BASE}/${og}`,
         author: { "@type": "Organization", "@id": `${BASE}/#org`, name: "Peace Be Still", url: `${BASE}/`, logo: `${BASE}/icon-512.png`, sameAs: SAME_AS, parentOrganization: ENTITY.parentOrganization },
         publisher: { "@type": "Organization", "@id": `${BASE}/#org`, name: "Peace Be Still", url: `${BASE}/`, logo: { "@type": "ImageObject", url: `${BASE}/icon-512.png` }, sameAs: SAME_AS, parentOrganization: ENTITY.parentOrganization },
@@ -71,6 +72,8 @@ function render(p) {
       { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: text(a) } })) },
       // A promo-code page (site/content/promo-code.mjs) names its free offer: an Offer at price 0, never a Coupon.
       ...(p.freeOffer ? [{ "@type": "Offer", "@id": `${url}#offer`, name: "Peace Be Still free version", price: "0", priceCurrency: "USD", description: text(p.freeOffer), url: `${BASE}/`, seller: { "@id": `${BASE}/#org` }, itemOffered: { "@type": "MobileApplication", name: "Peace Be Still" } }] : []),
+      // One SoftwareApplication, for our app only, with the single price-0 Offer: no rating, review or coupon.
+      ...(p.appPage ? [{ "@type": "SoftwareApplication", "@id": `${url}#app`, name: "Peace Be Still", operatingSystem: "iOS, Android", applicationCategory: "LifestyleApplication", url: `${BASE}/`, offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: text(p.appPage) }, publisher: { "@id": `${BASE}/#org` } }] : []),
       ...(p.videos?.length ? p.videos.map((v) => ({
         "@type": "VideoObject",
         "@id": `${url}#video-${v.id}`,
@@ -104,7 +107,7 @@ ${shorts.map((v) => `      <figure class="short-card">
   // Another app's own store listing is linked as a sourced fact (check-site allows exactly this shape).
   // A third item "nofollow" (a competitor's own page, cited on a comparison) passes it no ranking.
   const srcLink = (n, u, rel) => /^https:\/\/(?:apps\.apple\.com\/|play\.google\.com\/store\/apps\/details\?)/.test(u) ? `<a class="src" rel="nofollow noopener" href="${u}">${n}</a>` : rel === "nofollow" ? `<a rel="nofollow noopener" href="${u}">${n}</a>` : `<a href="${u}">${n}</a>`;
-  const sources = p.sources?.length ? `  <section class="qa"><h2>${t.sources}</h2><ul>${p.sources.map(([n, u, rel]) => `<li>${srcLink(n, u, rel)}</li>`).join("")}</ul></section>` : "";
+  const sources = p.sources?.length ? `  <section class="qa"><h2>${p.sourcesTitle || t.sources}</h2>${p.sourcesNote ? `<p>${p.sourcesNote}</p>` : ""}<ul>${p.sources.map(([n, u, rel]) => `<li>${srcLink(n, u, rel)}</li>`).join("")}</ul></section>` : "";
   const related = (p.related || []).map((r) => BY_PATH.get(r));
   const relatedHtml = related.length ? `  <section class="qa related"><h2>${p.relatedTitle || t.more}</h2><ul>${related.map((r) => `<li><a href="${r.path}"${r.lang !== p.lang ? ` hreflang="${r.lang}"` : ""}>${r.indexLabel || r.h1}</a></li>`).join("")}</ul></section>` : "";
   const translations = (p.alts ?? []).filter(([lang, path]) => path !== p.path && LANGUAGE_NAME[lang]);
@@ -145,7 +148,7 @@ ${headerHtml(p.lang, isLocal(p.lang) ? "/" : null, p.door)}
   <nav class="crumbs" aria-label="${t.crumbs}">${crumbs.map(([n, h]) => `<a href="${h}">${n}</a>`).join(" › ")}</nav>
   <h1>${p.h1}${p.h1Note ? ` <small class="h1-note">${p.h1Note}</small>` : ""}</h1>
 ${p.claim ? "  <!-- claim:start --><!-- claim:end -->\n" : ""}  <p class="lead" id="what">${p.definition}</p>
-${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : isLocal(p.lang) ? STORE_TOP : ""}${p.quick ? `  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>\n` : ""}${p.storeTop === "quick" ? STORE_TOP : ""}${pick}${sections}
+${p.freeLine ? `  <p>${p.freeLine}</p>\n` : ""}${p.heroNote ? `  <!-- hero-cta:start --><!-- hero-cta:end -->\n  ${p.heroNote}\n` : isLocal(p.lang) ? STORE_TOP : ""}${p.quick ? `  <section class="qa"><h2>${t.quick}</h2><p>${p.quick}</p><p class="muted">${t.best}${t.colon || ": "}${p.bestFor}</p></section>\n` : ""}${p.storeTop === "quick" ? STORE_TOP : ""}${pick}${sections}
 ${videosHtml}  <section class="qa" id="faq"><h2>${t.faq}</h2>
     <div class="faq">
 ${faq}
@@ -299,8 +302,9 @@ for (const [f, html] of legal) { mkdirSync(dirname(join(pub, f)), { recursive: t
   const item = (p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path}): ${p.indexNote || p.description}`;
   // A page marked listed: false (a Mindset vs page or a manifesting-and-the-Bible page, whose names carry manifesting
   // words) is reached from its own Mindset index, never from this neutral file or the neutral index.
-  const isCompare = (p) => p.path.startsWith("/compare/") && p.listed !== false;
-  const list = PAGES.filter((p) => !p.path.startsWith("/compare/") && p.listed !== false).map((p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path})`).join("\n");
+  // nearTop: a page listed with the comparisons, near the top of llms.txt, wherever its path sits.
+  const isCompare = (p) => (p.path.startsWith("/compare/") || p.nearTop) && p.listed !== false;
+  const list = PAGES.filter((p) => !p.path.startsWith("/compare/") && !p.nearTop && p.listed !== false).map((p) => `- [${p.indexLabel || p.h1}](${BASE}${p.path})`).join("\n");
   // The "vs" pages sit near the top, above the long page list, so an AI reader meets them first.
   const compare = PAGES.filter(isCompare).map(item).join("\n");
   const st = storeConfig();

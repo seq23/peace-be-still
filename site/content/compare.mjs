@@ -258,6 +258,9 @@ export function comparePages(f = pageFacts()) {
 // "we" rows below are refused when our live label or purchases list stops matching them.
 export const MINDSET_DATA = JSON.parse(readFileSync(new URL("./compare-mindset.json", import.meta.url), "utf8"));
 export const MINDSET_INDEX = "/compare/manifestation-apps/";
+// An app whose side-by-side is written by hand (content/stella.mjs) gets no page from the template below. It
+// stays in the index, which links that hand-written page. The path is typed here: stella.mjs imports this file.
+export const HAND_WRITTEN = new Set(["stella"]);
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const day = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const list = (xs) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
@@ -322,7 +325,7 @@ ${V(verse)}
 <p>${BRIDGE_ON}. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.</p>
 <p class="muted">A practice for your own mind, not a promise of any result.</p>`;
   const index = {
-    ...D, updated: "2026-12-24", updatedText: "24 Dec 2026", hub: true, path: MINDSET_INDEX, group: "Mindset: apps, privacy and cancelling",
+    ...D, updated: "2026-12-27", updatedText: "27 Dec 2026", hub: true, path: MINDSET_INDEX, group: "Mindset: apps, privacy and cancelling",
     title: fit([`Manifestation apps compared: Peace Be Still vs the top ${rivals.length} · Peace Be Still`, `Manifestation apps compared: Peace Be Still vs the top ${rivals.length}`], [30, 65]),
     description: `Peace Be Still vs ${rivals.length} popular manifesting and affirmation apps, from each app's own App Store listing: the Bible, privacy, billing and sleep.`,
     h1: "The manifesting app with the Word beside it: Peace Be Still vs the top apps",
@@ -356,7 +359,7 @@ ${rivals.map((r) => { const l = r.listing; const wk = r.rows.find((x) => x.id ==
 <p class="muted">${r.listing.app}, by ${r.listing.owner}.</p>
 <ul>
 ${r.rows.map((x) => `<li><strong>${x.q}:</strong> ${theirs(x, r.name)}</li>`).join("\n")}
-</ul>`).join("\n")}`],
+</ul>${HAND_WRITTEN.has(r.slug) ? `\n<p><a href="/compare/peace-be-still-vs-${r.slug}/">Peace Be Still and ${r.name}, side by side</a></p>` : ""}`).join("\n")}`],
       ["How does Peace Be Still answer each of these?", `<ul>
 ${[...new Map(rivals.flatMap((r) => r.rows.map((x) => [x.id, x]))).values()].map((x) => `<li><strong>${x.q}:</strong> ${x.ours}</li>`).join("\n")}
 </ul>`],
@@ -377,7 +380,7 @@ ${[...new Map(rivals.flatMap((r) => r.rows.map((x) => [x.id, x]))).values()].map
     notAffiliated: rivals.map((r) => r.name).join(", "),
     related: [...BRIDGE_PATHS, "/mindset/", "/questions/manifestation-app/"],
   };
-  const pages = rivals.map((r) => {
+  const pages = rivals.filter((r) => !HAND_WRITTEN.has(r.slug)).map((r) => {
     const n = r.name;
     return {
       ...D, listed: false, parent: ["Manifestation apps compared", MINDSET_INDEX], path: r.path, group: "Mindset: apps, privacy and cancelling",

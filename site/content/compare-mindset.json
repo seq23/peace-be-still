@@ -416,7 +416,7 @@
     "app": "Stella - Manifest Anything",
     "owner": "Perl Productions LLC",
     "url": "https://apps.apple.com/us/app/stella-manifest-anything/id6757347283",
-    "ratings": 5786,
+    "ratings": 6020,
     "tracks": [],
     "purposes": [
      "Analytics",
@@ -452,6 +452,10 @@
      },
      {
       "name": "Stella - Unlimited",
+      "price": "$12.99"
+     },
+     {
+      "name": "Stella - Unlimited",
       "price": "$9.99"
      },
      {
@@ -461,20 +465,16 @@
      {
       "name": "Stella - Unlimited",
       "price": "$14.99"
-     },
-     {
-      "name": "Stella - Unlimited",
-      "price": "$12.99"
      }
     ],
     "mentions": {
      "bible": false,
      "sleep": false
     },
-    "read": "2026-11-29"
+    "read": "2026-12-27"
    },
    "lastTry": {
-    "date": "2026-11-29",
+    "date": "2026-12-27",
     "result": "read"
    }
   },
