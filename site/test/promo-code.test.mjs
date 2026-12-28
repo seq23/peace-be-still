@@ -266,3 +266,17 @@ test("the promo page's own table is not a copy of the compare page's, and it ans
   assert.deepEqual(rows(promo).slice(1).filter((r) => theirs.has(r)), [], "rows copied from the compare page");
   assert.match(plain(promo), /referral code/i);
 });
+
+// PR 368 review: Bible Chat's listing says "weekly plan at $4.99 or opt for extended plans".
+test("no page says Bible Chat's trial leads to the weekly plan only", () => {
+  let read = 0;
+  for (const rel of [...TABLE_PAGES, "questions/how-to-cancel-bible-chat-subscription/"]) {
+    const text = plain(html(rel));
+    for (const [said] of text.matchAll(/7[- ]days?\b[^$”]{0,80}\$4\.99(?:(?!\. ).){0,80}/g)) {
+      read += 1;
+      assert.match(said, /extended|longer/i, `${rel}: ${said}`);
+    }
+    assert.doesNotMatch(text, /\$4\.99 after (its|the) trial/i, rel);
+  }
+  assert.ok(read >= 4, `only ${read} trial sentences were read`);
+});

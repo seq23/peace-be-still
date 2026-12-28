@@ -1494,7 +1494,7 @@ A year | $39.99. A month is $7.99. | Yearly plans at $39.99 and $59.99. (listing
 
 Billed by the week | No. There is no weekly plan. | Weekly plans from $2.99 to $6.99. (listing, read 28 Dec 2026)
 
-Free trial | None to cancel. The free version stays free. | 7 days, then its weekly plan at $4.99. (listing, read 28 Dec 2026)
+Free trial | None to cancel. The free version stays free. | 7 days, then weekly at $4.99 or an extended plan. (listing, read 28 Dec 2026)
 
 AI Bible chat | Yes. Free: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day). | Yes. Its free plan has a limited number of AI conversations. (FAQ, read 28 Dec 2026)
 
@@ -1624,7 +1624,7 @@ We make Peace Be Still, so weigh our pick accordingly. We are not affiliated wit
 
 ### Is there a Bible Chat promo code or discount code?
 
-We found none. Bible Chat's App Store description (United States, read 22 Dec 2026) mentions no code; the offer it states is a free 7-day trial, then a weekly plan at $4.99.
+We found none. Bible Chat's App Store description (United States, read 22 Dec 2026) mentions no code; the offer it states is a free 7-day trial, then a weekly plan at $4.99 or extended plans.
 
 ### Does Bible Chat have a referral code?
 
@@ -1632,7 +1632,7 @@ We found none. Its FAQ (read 28 Dec 2026) says you can invite friends from Profi
 
 ### Does Bible Chat have a free trial?
 
-Yes. Its App Store description says “Start with a FREE 7-day trial, then choose our weekly plan at $4.99” (read 22 Dec 2026). Cancel at least 24 hours before it ends if you do not want the plan.
+Yes. Its App Store description says “Start with a FREE 7-day trial, then choose our weekly plan at $4.99 or opt for extended plans for greater savings” (read 22 Dec 2026). Cancel at least 24 hours before it ends if you do not want the plan.
 
 ### How much is Bible Chat a year?
 
@@ -7230,7 +7230,7 @@ Today&rsquo;s story is free every day. A plan opens every past story. About Hush
 
 Bible Chat&rsquo;s site promises &ldquo;A limited number of AI conversations&rdquo; and we found no number there (read 22 Dec 2026). Our free version states one: up to 5 messages a day (ages 13 to 17: one AI answer a day).
 
-- Trial. Bible Chat&rsquo;s listing offers 7 days, then $4.99 a week. We run no trial: the free version simply stays free.
+- Trial. Bible Chat&rsquo;s listing offers 7 days, then $4.99 a week or an extended plan. We run no trial: the free version simply stays free.
 
 - Over a year. That weekly plan adds up to about $259. Our yearly plan is $39.99, and Bible Chat also lists yearly plans at $39.99 and $59.99 (US App Store).
 
@@ -15942,7 +15942,7 @@ Bible Chat also lists yearly plans at $39.99 and $59.99. US App Store prices, re
 
 | Bible Chat | Peace Be Still
 
-Weekly | $4.99 after its trial, about $259 over a year. Its list also shows $2.99 to $6.99. | None
+Weekly | $4.99 if you pick weekly after its trial, about $259 over a year. Its list also shows $2.99 to $6.99. | None
 
 Monthly | Listed from $4.99 to $19.99 | $7.99
 
@@ -15978,7 +15978,7 @@ The Hush Harbor shelf you would open: a new one is unlocked each day.
 
 ## Cancel a Bible Chat free trial
 
-Bible Chat&rsquo;s listing states a free 7-day trial, then a weekly plan at $4.99 (read 22 Dec 2026). Its terms say you are billed unless you cancel at least 24 hours before the trial ends. Use the iPhone or Android steps above.
+Bible Chat&rsquo;s listing states a free 7-day trial, then a weekly plan at $4.99 or extended plans (read 22 Dec 2026). Its terms say you are billed unless you cancel at least 24 hours before the trial ends. Use the iPhone or Android steps above.
 
 ## Cancel Bible Chat Premium or membership
 
