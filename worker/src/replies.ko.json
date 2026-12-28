@@ -95,5 +95,9 @@
   "overflow.back.daily": "유료 채팅은 내일 다시 돌아와요.",
   "overflow.back.down": "유료 채팅은 곧 돌아와요.",
   "overflow.back.monthly": "유료 채팅은 {date}에 다시 돌아와요.",
-  "contentLanguage": "Korean"
+  "contentLanguage": "Korean",
+  "eating.food": "음식 때문에 지금 겪고 있는 일은 정말 중요해요. 혼자 감당하지 않아도 돼요. 오늘 꼭 누군가에게 이야기해 주세요.",
+  "eating.lifeline": "988에 전화하거나 문자를 보낼 수 있어요. 언제든, 무료예요.",
+  "eating.faint": "쓰러질 것 같거나, 가슴이 아프거나, 물만 마셔도 토한다면 {emergency}에 전화하세요.",
+  "eating.localEmergency": "그 나라의 긴급 번호"
 }

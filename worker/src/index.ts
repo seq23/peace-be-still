@@ -462,7 +462,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const metrics: Metrics = new Map();
   let meter: { paidUntil: number | null } | null = null;
   const write = async (counts: Metrics) => {
-    for (const [metric, n] of counts) await bump(env.DB, day, metric, n);
+    // A marked test message's crisis counts go under their own name, so the yearly count is people only (the new
+    // AI chat laws). Old counts are never edited.
+    for (const [metric, n] of counts) await bump(env.DB, day, isTest && metric.startsWith('crisis') ? `test:${metric}` : metric, n);
     if (meter) await addUserSpend(env.DB, who.installId, counts.get('paid_spend_micro') ?? 0, meter.paidUntil, now);
   };
   const flush = () => write(metrics);
@@ -586,22 +588,19 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   };
   // The separate safety model (Workers AI, private) runs only to confirm a signal: the distress
   // pre-filter, or an answer model's own risk tag. Its own budget (SAFETY_MONTHLY_CAP_USD); past it,
-  // the phrases, the tags and the crisis model's instructions carry on.
+  // the phrases, the backup words, the tags and the crisis model's instructions carry on.
   // One read per message, shared by every caller (the pre-filter, a risk tag, the tripwire).
   let confirmed: CrisisLevel | null = null;
   let reading: Promise<CrisisLevel> | null = null;
   const confirm = (): Promise<CrisisLevel> => reading ??= timed('risk', (async () => {
-    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) {
-      tally(metrics, 'safety_over_budget');
-      // No model reads past the budget, the same as a reader that is down: a backup card still shows (it costs nothing).
-      const c = crisisLevel(turns, { verdict: 'down' });
-      return (confirmed = c.level === 'high' ? c : { level: 'none', read: 'down' });
-    }
-    tally(metrics, 'safety_check'); route.safety = true;
-    const r = await deps.risk(env, turns).catch((): RiskVerdict => ({ verdict: 'down' }));
+    // Past the budget no model reads, the same as a reader that is down: the backup words still stand in (they cost nothing).
+    const budget = await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10));
+    if (budget) { tally(metrics, 'safety_check'); route.safety = true; } else tally(metrics, 'safety_over_budget');
+    const r: RiskVerdict = budget ? await deps.risk(env, turns).catch((): RiskVerdict => ({ verdict: 'down' })) : { verdict: 'down' };
     let c = crisisLevel(turns, r);
     // Her "yes, I'm safe" to the check-in is not a new high signal: she stays on the crisis model.
-    if (c.level === 'high' && saysSafe(lastAssistant, last)) c = { ...c, level: 'low' };
+    // Past the budget a high from the backup words keeps its card: the safer of the two.
+    if (budget && c.level === 'high' && saysSafe(lastAssistant, last)) c = { ...c, level: 'low' };
     return (confirmed = c);
   })());
 
@@ -814,8 +813,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (tag !== 'none' && !final) {
       tally(metrics, `risk_tag:${tag}`);
       const c = await confirm();
-      // With no confirmation (down, or past the safety budget) the tag decides: toward safety.
-      const level = c.level === 'none' && c.read === 'down' ? tag : c.level;
+      // With no confirmation (down, or past the safety budget) the tag decides, and unclear words never lower it: toward safety.
+      const unread = c.level === 'none' ? c.read === 'down' : c.level === 'low' && c.layer === 'floor+model-down';
+      const level = unread ? tag : c.level;
       if (level === 'high') return crisisReply(c.level === 'high' ? c.kind : 'unsure', c.level === 'high' ? c.layer : 'tag');
       if (level === 'low') { await flag(false); if (lane !== 'crisis') return answerOn('crisis', true); }
     } else if (lane === 'crisis' && tag === 'none') await calmTurn();

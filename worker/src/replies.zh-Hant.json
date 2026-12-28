@@ -95,5 +95,9 @@
   "overflow.back.daily": "付費聊天明天回來。",
   "overflow.back.down": "付費聊天很快就會回來。",
   "overflow.back.monthly": "付費聊天會在 {date} 回來。",
-  "contentLanguage": "Traditional Chinese"
+  "contentLanguage": "Traditional Chinese",
+  "eating.food": "你在飲食上正在承受的事很重要，你不必一個人扛著。請今天就找人談談。",
+  "eating.lifeline": "你可以隨時免費撥打 988，或發簡訊給 988。",
+  "eating.faint": "如果你覺得快要暈倒、胸口疼，或連喝水都會吐出來，請撥打 {emergency}。",
+  "eating.localEmergency": "當地的緊急電話"
 }
