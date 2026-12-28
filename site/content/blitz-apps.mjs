@@ -362,7 +362,7 @@ ${pbsRow(`No end date: the whole King James Bible, most chapters read aloud, tod
     ],
     sources: [src("duomo", "Duomo: Daily Prayer & Bible")],
     notAffiliated: "Duomo",
-    related: ["/questions/glorify-app-reviews/", "/questions/hallow-app-cost/", "/questions/how-to-cancel-bible-chat-subscription/", "/free-bible-chat/"],
+    related: ["/questions/glorify-app-reviews/", "/questions/hallow-app-cost/", "/questions/how-to-cancel-bible-chat-subscription/", "/free-bible-chat/", "/bible-chat-promo-code/"],
   },
   // ---- Landing pages ----
   // 25 Dec 2026: "best Bible app for sleep". Every rival fact was read that day from the page its row links.
@@ -457,7 +457,7 @@ ${V("PSA 4:8")}`],
       ["Is AI Bible chat accurate?", "Only as accurate as its design. If the AI writes verses itself, it can get them wrong. If the app pastes verses from a stored Bible, the scripture is exact, though the AI's own words still deserve a careful read."],
     ],
     sources: [KJVSRC(), ["988 Suicide & Crisis Lifeline", "https://988lifeline.org/"]],
-    related: ["/ai-bible-verse/", "/christian-ai/", "/free-bible-chat/", "/bible-chat-alternative/", "/black-bible-chat/"],
+    related: ["/ai-bible-verse/", "/christian-ai/", "/free-bible-chat/", "/bible-chat-alternative/", "/black-bible-chat/", "/bible-chat-promo-code/"],
   },
   {
     ...D, lang: "en", door: "neutral", group: "Bible apps", path: "/ai-bible-verse/",
@@ -546,7 +546,7 @@ ${V("ACT 17:11")}`],
       ["Is Peace Be Still's chat a Christian AI?", "Yes: a Bible chat that answers with King James verses pasted word for word, labelled as AI, in a plain voice, a Black church voice (Hush Harbor), a teen voice (Young Faith) or Spanish (Mi Refugio)."],
     ],
     sources: [bg("1 John 4:1", "1 John 4:1 (KJV), Bible Gateway"), bg("Acts 17:11", "Acts 17:11 (KJV), Bible Gateway"), ["988 Suicide & Crisis Lifeline", "https://988lifeline.org/"]],
-    related: ["/ai-bible/", "/ai-bible-verse/", "/bible-app-for-teens/", "/black-bible-chat/"],
+    related: ["/ai-bible/", "/ai-bible-verse/", "/bible-app-for-teens/", "/black-bible-chat/", "/bible-chat-promo-code/"],
   },
   {
     ...D, lang: "en", door: "neutral", group: "Bible apps", path: "/bible-app-for-women/",

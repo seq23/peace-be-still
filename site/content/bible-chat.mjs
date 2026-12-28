@@ -59,11 +59,11 @@ export const HUSH = ["See yourself in the story", `<p><strong>Hush Harbor · Bla
 ${HEM()}
 <p>Today&rsquo;s story is free every day. A plan opens every past story. <a href="/black-bible-chat/">About Hush Harbor</a>.</p>`];
 
-export const PRICE_LINE = `<p class="price-line"><strong>$4.99 a week is about $259 a year. Peace Be Still is ${yearly} for the whole year.</strong></p>
-<p class="fine">Bible Chat also lists yearly plans at $39.99 and $59.99. US App Store prices, read ${BC_READ} (${listing("Bible Chat&rsquo;s App Store listing")}).</p>`;
+export const priceLine = (read = BC_READ) => `<p class="price-line"><strong>$4.99 a week is about $259 a year. Peace Be Still is ${yearly} for the whole year.</strong></p>
+<p class="fine">Bible Chat also lists yearly plans at $39.99 and $59.99. US App Store prices, read ${read} (${listing("Bible Chat&rsquo;s App Store listing")}).</p>`;
 
 const row = (label, theirs, ours) => `<tr><th scope="row">${label}</th><td data-app="Bible Chat">${theirs}</td><td data-app="Peace Be Still">${ours}</td></tr>`;
-export const comparison = () => `${PRICE_LINE}
+export const comparison = () => `${priceLine()}
 <table class="t cmp"><thead><tr><td></td><th scope="col">Bible Chat</th><th scope="col">Peace Be Still</th></tr></thead><tbody>
 ${row("Weekly", "$4.99 if you pick weekly after its trial, about $259 over a year. Its list also shows $2.99 to $6.99.", "None")}
 ${row("Monthly", "Listed from $4.99 to $19.99", monthly)}

@@ -9,7 +9,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
 import { FREE_LIMIT, PROMO_READ } from "../content/promo-code.mjs";
-import { BC_READ } from "../content/bible-chat.mjs";
 import { decodeEntities, extractHtmlText } from "../../scripts/lib/html-text.mjs";
 
 const pub = join(new URL("../../", import.meta.url).pathname, "site/public/");
@@ -49,7 +48,7 @@ test("the first screen: the answer, free with both limits, sign-up with both sto
   const h1 = promo.indexOf("<h1");
   const first = promo.slice(h1, promo.indexOf('<figure class="shot"', h1));
   const lead = plain(first.match(/<p class="lead"[^>]*>([\s\S]*?)<\/p>/)[1]).trim();
-  assert.match(lead, /^We looked on 22 Dec 2026 and found no public Bible Chat promo code\./);
+  assert.match(lead, /^We looked on 28 Dec 2026 and found no public Bible Chat promo code\./);
   assert.match(lead, /up to 5 messages every day, no trial\. Ages 13 to 17: one AI answer a day\.$/, "lead: free without its 5-message and teen limit");
   assert.ok(first.indexOf('class="lead"') < first.indexOf("not-affiliated") && first.indexOf("not-affiliated") < first.indexOf('id="signup-nocode"'), "order must be H1, lead, small print, sign-up block");
   assert.match(first, /href="\/api\/go\/app-store\?ct=bible-chat-promo-code"/, "App Store button not in the top block");
@@ -126,9 +125,10 @@ test("the 50 is small print: never in a headline, title, description or lead", (
 
 test("every rival price is dated and linked to its own listing", () => {
   assert.equal(PROMO_READ, "19 Dec 2026");
-  assert.equal(BC_READ, "22 Dec 2026");
   assert.ok(promo.includes(`href="${BIBLE_CHAT}"`), "Bible Chat listing not linked");
-  assert.match(plain(promo), /read 22 Dec 2026/);
+  // One honest check date on the Bible Chat promo page: nothing on it is dated earlier than its last read (19 Dec is the publish date).
+  assert.match(plain(promo), /read 28 Dec 2026/);
+  assert.deepEqual([...new Set(plain(promo).match(/\b\d{1,2} Dec 2026\b/g))].sort(), ["19 Dec 2026", "28 Dec 2026"]);
   for (const [h, title, host, read, day] of [[hallow, HALLOW_H2, "id1405323394", "28 Dec 2026", "2026-12-28"], [glorify, "Glorify promo code?", "id1490587079", "19 Dec 2026", "2026-12-19"]]) {
     const s = section(h, title);
     assert.ok(s.includes(`apps.apple.com/us/app/`) && s.includes(host), `${title}: listing link missing`);
@@ -171,7 +171,7 @@ test("the promo page has a Hallow, Haven and Creed section: not ours, not them, 
     const words = plain(s).trim();
     assert.ok(words.startsWith(`${h2} We don't sell ${rival} codes. Peace Be Still is not affiliated with ${rival}.`), `${rival}: first line: ${words.slice(0, 160)}`);
     assert.ok(s.includes("apps.apple.com/us/app/") && s.includes(id), `${rival}: listing link`);
-    assert.match(words, /read 23 Dec 2026/, `${rival}: read date`);
+    assert.match(words, /read 28 Dec 2026/, `${rival}: read date`);
     assert.ok(s.includes(`href="${ours}"`), `${rival}: no link to ${ours}`);
     assert.ok(promo.slice(promo.indexOf("<h2>Sources</h2>")).includes(id), `${rival}: listing missing from Sources`);
   }

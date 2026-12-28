@@ -87,6 +87,12 @@ test("each page is found: in the sitemap, the llms file and linked from the page
   }
 });
 
+test("the Headspace page is held until 11 Jan 2027, so the search loop cannot write its own", () => {
+  const config = JSON.parse(readFileSync(new URL("../../search-loop.config.json", import.meta.url), "utf8"));
+  for (const words of ["headspace promo", "headspace discount", "headspace coupon", "headspace code"])
+    assert.ok(config.find.exclude_words.includes(words), `the search loop could write its own page for "${words}"`);
+});
+
 // Search engines drop near-copies: no run of three sentences may appear on two of the pages that name a rival.
 const sentences = (path) =>
   // The download cards are the one shared block by design, so they are not page copy.
