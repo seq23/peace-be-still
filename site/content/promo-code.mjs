@@ -17,6 +17,10 @@ const HALLOW = "https://apps.apple.com/us/app/hallow-prayer-meditation/id1405323
 const GLORIFY = "https://apps.apple.com/us/app/glorify-devotional-prayer/id1490587079";
 const HAVEN = "https://apps.apple.com/us/app/haven-bible-chat/id6503387382";
 const CREED = "https://apps.apple.com/us/app/creed-bible-chat-companion/id6747326744";
+// The comparison table and the referral answer: Bible Chat's listing, FAQ and privacy policy read again.
+export const TABLE_READ = "28 Dec 2026";
+const BC_FAQ = "https://thebiblechat.com/llms/markdown/enus/faq.md";
+const BC_PRIVACY = "https://thebiblechat.com/privacy-policy/";
 const link = (u, t = "App Store listing") => `<a class="src" rel="nofollow noopener" href="${u}">${t}</a>`;
 
 const N = facts().free; // 5, from app/src/gates/index.ts
@@ -45,9 +49,28 @@ const RIVAL_SECTIONS = [
 <p><a href="/questions/is-creed-bible-app-free/">Is Creed free? The prices on its listing</a></p>`],
 ];
 
+// Side by side: a row Bible Chat wins on is left out, and every one of its cells has its source and the day.
+const theirs = (words, url, name) => `${words} <span class="muted">(${link(url, name)}, read ${TABLE_READ})</span>`;
+const bcRows = () => {
+  const { monthly, yearly } = facts();
+  return [
+    ["A year", `<strong>${yearly}</strong>. A month is ${monthly}.`, theirs("Yearly plans at $39.99 and $59.99.", BIBLE_CHAT, "listing")],
+    ["Billed by the week", "No. There is no weekly plan.", theirs("Weekly plans from $2.99 to $6.99.", BIBLE_CHAT, "listing")],
+    ["Free trial", "None to cancel. The free version stays free.", theirs("7 days, then its weekly plan at $4.99.", BIBLE_CHAT, "listing")],
+    ["AI Bible chat", `Yes. Free: ${FREE_LIMIT}.`, theirs("Yes. Its free plan has a limited number of AI conversations.", BC_FAQ, "FAQ")],
+    ["Bible to read and hear", "The whole King James Bible free, most chapters read aloud.", theirs("Bible reading and audio translations on its free plan.", BC_FAQ, "FAQ")],
+    ["Bible stories", "A new story to open, free, every day.", theirs("Bible stories, some made for kids.", BIBLE_CHAT, "listing")],
+    ["Plus: a Black church voice", "Hush Harbor, with its first three videos free.", theirs("Its App Store description does not mention one.", BIBLE_CHAT, "listing")],
+    ["Plus: what you type", "We do not sell or share personal information.", theirs("Its policy says it may license or sell what you type and its answers, AI developers included.", BC_PRIVACY, "privacy policy")],
+  ];
+};
+const bcTable = () => `<table class="t"><thead><tr><th></th><th>Peace Be Still</th><th>Bible Chat</th></tr></thead><tbody>
+${bcRows().map(([what, ours, them]) => `<tr><th scope="row">${what}</th><td data-label="Peace Be Still">${ours}</td><td data-label="Bible Chat">${them}</td></tr>`).join("\n")}
+</tbody></table>`;
+
 export const PROMO_PAGES = [
   {
-    published: "2026-12-19", updated: "2026-12-23", publishedText: PROMO_READ, updatedText: RIVAL_READ,
+    published: "2026-12-19", updated: "2026-12-28", publishedText: PROMO_READ, updatedText: TABLE_READ,
     lang: "en", door: "neutral", group: "Bible apps compared", path: "/bible-chat-promo-code/",
     title: "Bible Chat Promo Code or Discount Code? Start Free Instead", plainTitle: true,
     description: `We looked for a public Bible Chat promo code on ${BC_READ} and found none. Skip the code: get up to ${N} free Bible chat messages a day, no trial, no card.`,
@@ -59,12 +82,13 @@ export const PROMO_PAGES = [
     videos: [VIDEO],
     freeOffer: FREE_SENTENCE,
     sections: [
-      [null, `<section class="qa">${signup("nocode")}
-${SHOTS.chat(true)}
-</section>`],
+      [`Like Bible Chat? AI Bible chat and daily stories, plus more, at ${facts().yearly} a year`, `${bcTable()}
+${signup("nocode")}
+${SHOTS.chat(true)}`],
       ["Is there a Bible Chat discount code?", `<p>We found none. The Bible Chat: Daily Devotional App Store description (United States, read ${BC_READ}) mentions no discount or promo code. The only offer it states is: “Start with a FREE 7-day trial, then choose our weekly plan at $4.99 or opt for extended plans for greater savings”.</p>
 <p>We do not list codes. We have none to give and we never make one up.</p>`],
-      ["Coupon and redeem codes", `<p>The same listing mentions no coupon and no redeem code. If Bible Chat offers one somewhere we cannot see, it will be in Bible Chat's own app or on its own site. A page that promises you a working code for it is guessing.</p>`],
+      ["Coupon, redeem and referral codes", `<p>The same listing mentions no coupon and no redeem code. If Bible Chat offers one somewhere we cannot see, it will be in Bible Chat's own app or on its own site. A page that promises you a working code for it is guessing.</p>
+<p>Looking for a Bible Chat referral code? We found none. Its ${link(BC_FAQ, "FAQ")} says you can invite friends from Profile with a “Share with friends” button, and it mentions no code there (read ${TABLE_READ}).</p>`],
       [VIDEO_H, videoBlock()],
       [null, `<section class="qa">${signup("middle")}
 ${SHOTS.story()}
@@ -83,6 +107,7 @@ ${legal()}`],
     ],
     faq: [
       ["Is there a Bible Chat promo code or discount code?", `We found none. Bible Chat's App Store description (United States, read ${BC_READ}) mentions no code; the offer it states is a free 7-day trial, then a weekly plan at $4.99.`],
+      ["Does Bible Chat have a referral code?", `We found none. Its FAQ (read ${TABLE_READ}) says you can invite friends from Profile with a “Share with friends” button, and it mentions no code there.`],
       ["Does Bible Chat have a free trial?", `Yes. Its App Store description says “Start with a FREE 7-day trial, then choose our weekly plan at $4.99” (read ${BC_READ}). Cancel at least 24 hours before it ends if you do not want the plan.`],
       ["How much is Bible Chat a year?", `Its In-App Purchases list shows yearly plans at $39.99 and $59.99, and weekly plans from $2.99 to $6.99 (read ${BC_READ}). A $4.99 weekly plan comes to about $259 a year. Peace Be Still's yearly plan is $39.99 too.`],
       ["Is there a free Bible chat with no trial?", "Peace Be Still, {{stores.short}}, has a free version with no trial and no code: " + FREE_LIMIT + "."],
@@ -93,6 +118,8 @@ ${legal()}`],
       [`Hallow: Prayer & Meditation: App Store listing (US), read ${RIVAL_READ}`, HALLOW],
       [`Haven - Bible Chat: App Store listing (US), read ${RIVAL_READ}`, HAVEN],
       [`Creed: Bible Chat & Companion: App Store listing (US), read ${RIVAL_READ}`, CREED],
+      [`Bible Chat: FAQ, read ${TABLE_READ}`, BC_FAQ],
+      [`Bible Chat: privacy policy, read ${TABLE_READ}`, BC_PRIVACY],
       APPLE_CANCEL, PLAY_CANCEL],
     notAffiliated: "Bible Chat (Book Vitals Inc.)",
     relatedTitle: "What should you read next?",
