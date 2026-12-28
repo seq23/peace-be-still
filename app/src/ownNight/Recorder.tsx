@@ -162,7 +162,7 @@ function PhoneRecorder({ nightId, recording, onRecorded, onBusy }: Props) {
 }
 
 /** Plays a recording through once; a missing or unplayable one is said, never silent. */
-export function PlayBack({ uri, maxSeconds }: { uri: string; maxSeconds?: number }) {
+export function PlayBack({ uri, maxSeconds, color }: { uri: string; maxSeconds?: number; color?: string }) {
   const t = useT('journey');
   const c = usePalette();
   const voice = useRef<ReturnType<typeof recordingVoice> | null>(null);
@@ -179,7 +179,7 @@ export function PlayBack({ uri, maxSeconds }: { uri: string; maxSeconds?: number
     await current.say(1).catch(() => setProblem('ownNight.playFailed'));
   }
   return <>
-    <TextLink onPress={() => void play()}>{t('ownNight.playBack')}</TextLink>
-    {problem ? <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body }}>{t(problem)}</Text> : null}
+    <TextLink color={color} onPress={() => void play()}>{t('ownNight.playBack')}</TextLink>
+    {problem ? <Text accessibilityRole="alert" style={{ color: color ?? c.wine, fontFamily: fonts.body }}>{t(problem)}</Text> : null}
   </>;
 }

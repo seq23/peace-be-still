@@ -7576,3 +7576,204 @@ test('verse text: the declaration verse, a moment, a story, the player, chat and
     (globalThis as any).__pbsLocale = 'en';
   }
 });
+
+// "Hear from your future self" (the story form of Write your own night). Ships switched off. -----------------------
+const { futureSelf } = require('../src/ownNight/storySwitch') as typeof import('../src/ownNight/storySwitch');
+const offerStory = (t: { after: (done: () => void) => void }) => {
+  futureSelf.offered = true;
+  local.delete('peace-be-still-own-night-story-consent');
+  clearNights();
+  sceneRequests.length = 0;
+  t.after(() => { futureSelf.offered = false; clearNights(); sceneAnswer = () => Response.json({ error: 'NOT_SET' }, { status: 500 }); (globalThis as any).__pbsAudio = undefined; });
+};
+const STORY = 'This is a story about one day you hope for.\n\nI wake before the alarm and the room is grey and calm.\n\nThat was a story. The hope in it is yours.';
+const HOPE = 'TEST I got the job and I can breathe';
+const answer = (body: object) => { sceneAnswer = () => Response.json(body); };
+const storyRoute = () => asPaid(() => mount('ownNight', mindsetAdult, { form: 'story' }));
+
+/** From an empty screen to a written story: her hope, her one-time yes, then the story. */
+async function writtenStory() {
+  answer({ kind: 'story', story: STORY, remaining: 45 });
+  const tree = await storyRoute();
+  await typeInto(tree, en['ownNight.story.wish'], HOPE);
+  await press(tree, en['ownNight.story.write']);
+  await tick();
+  await press(tree, en['ownNight.story.consent.agree']);
+  await tick();
+  assert.equal(inputs(tree)[0].props.value, STORY);
+  return tree;
+}
+
+test('a future-self story: nothing offers it while its switch is off', async () => {
+  assert.equal(futureSelf.offered, false, 'the switch ships off');
+  clearNights();
+  fakeAudio();
+  const nights = await asPaid(() => mount('nights', mindsetAdult));
+  assert.ok(strings(nights).includes(en['ownNight.title']), strings(nights));
+  assert.ok(!strings(nights).includes(en['ownNight.story.title']), strings(nights));
+  await act(async () => nights.unmount());
+  const link = await storyRoute();
+  assert.equal(host(link, 'Redirect')[0]?.props.href, '/own-night');
+  await act(async () => link.unmount());
+  const paid = await mountPaid({ ...readyForPaid, ...mindsetAdult });
+  assert.ok(!strings(paid).includes(en['paid.ownNightStory']), strings(paid));
+  await act(async () => paid.unmount());
+  (globalThis as any).__pbsAudio = undefined;
+});
+
+test('a future-self story: only an adult Mindset listener in English or Spanish on a phone that records sees it', async t => {
+  offerStory(t);
+  fakeAudio();
+  const cases: Array<[string, Settings, string, boolean]> = [
+    ['adult', mindsetAdult, 'ios', true],
+    ['teen', { ...mindsetAdult, age: 'teen' }, 'ios', false],
+    ['unknown age', { ...mindsetAdult, age: null } as unknown as Settings, 'ios', false],
+    ['faith side', { ...mindsetAdult, door: 'faith', journey: 'psalm-nights' }, 'ios', false],
+    ['Korean', { ...mindsetAdult, language: 'ko' }, 'ios', false],
+    ['Chinese', { ...mindsetAdult, language: 'zh-Hans' }, 'ios', false],
+    ['Android', mindsetAdult, 'android', false],
+  ];
+  const { showsStory } = require('../src/ownNight/Entry') as typeof import('../src/ownNight/Entry');
+  const g = globalThis as any;
+  const was = g.__pbsPlatform;
+  t.after(() => { g.__pbsPlatform = was; });
+  for (const [who, settings, os, shown] of cases) {
+    g.__pbsPlatform = os;
+    assert.equal(showsStory(settings), shown, who);
+  }
+  g.__pbsPlatform = was;
+  const nights = await asPaid(() => mount('nights', mindsetAdult));
+  assert.ok(strings(nights).includes(en['ownNight.story.title']), strings(nights));
+  await act(async () => nights.unmount());
+  for (const settings of [{ ...mindsetAdult, age: 'teen' } as Settings, { ...mindsetAdult, door: 'faith', journey: 'psalm-nights' } as Settings]) {
+    const tree = await mount('ownNight', settings, { form: 'story' });
+    assert.ok(host(tree, 'Redirect').length, 'a link to it is sent back');
+    await act(async () => tree.unmount());
+  }
+});
+
+test('a future-self story: nothing is sent before her yes, and a changed story is read again before it is kept', async t => {
+  offerStory(t);
+  fakeAudio();
+  answer({ kind: 'story', story: STORY, remaining: 45 });
+  const tree = await storyRoute();
+  await typeInto(tree, en['ownNight.story.wish'], HOPE);
+  await press(tree, en['ownNight.story.write']);
+  await tick();
+  assert.ok(strings(tree).includes(en['ownNight.story.consent.title']), strings(tree));
+  assert.equal(sceneRequests.length, 0, 'her hope waits for her yes');
+  await press(tree, en['ownNight.story.consent.agree']);
+  await tick();
+  assert.equal(sceneRequests.length, 1);
+  assert.equal(sceneRequests[0].body.form, 'story');
+  assert.equal(sceneRequests[0].body.wish, HOPE);
+  assert.equal(ownNightsSaved().length, 0, 'nothing is kept until she keeps it');
+
+  const edited = STORY + '\n\nTEST my own line.';
+  await act(async () => inputs(tree)[0].props.onChangeText(edited));
+  sceneAnswer = () => Response.json({}, { status: 500 });
+  await press(tree, en['ownNight.story.keep']);
+  await tick();
+  assert.ok(strings(tree).includes(en['ownNight.story.checkBusy']), strings(tree));
+  assert.equal(ownNightsSaved().length, 0, 'words the server has not read are not kept');
+  assert.equal(inputs(tree)[0].props.value, edited);
+
+  answer({ kind: 'clear' });
+  await press(tree, en['ownNight.story.keep']);
+  await tick();
+  assert.equal(sceneRequests.at(-1)!.body.text, edited.trim());
+  const kept = ownNightsSaved();
+  assert.equal(kept.length, 1);
+  assert.equal(kept[0].form, 'story');
+  assert.equal(kept[0].scene, edited);
+  assert.ok(!JSON.stringify(kept).includes(HOPE), 'what she typed she hoped for is not kept');
+  await act(async () => tree.unmount());
+});
+
+test('a future-self story: a crisis in her changed words shows help and keeps nothing', async t => {
+  offerStory(t);
+  fakeAudio();
+  const tree = await writtenStory();
+  await act(async () => inputs(tree)[0].props.onChangeText('TEST words that the server reads as a crisis'));
+  answer({ kind: 'crisis', crisis: 'selfharm', text: 'TEST crisis reply. Call or text 988.' });
+  await press(tree, en['ownNight.story.keep']);
+  await tick();
+  assert.ok(strings(tree).includes('TEST crisis reply. Call or text 988.'), strings(tree));
+  assert.ok(strings(tree).includes(en['ownNight.crisisNothingSaved']), strings(tree));
+  assert.equal(inputs(tree).length, 0, 'no story is left on the screen');
+  assert.equal(ownNightsSaved().length, 0);
+  await act(async () => tree.unmount());
+});
+
+test('a future-self story: a second tap while it is being written sends one request', async t => {
+  offerStory(t);
+  fakeAudio();
+  local.set('peace-be-still-own-night-story-consent', 'yes');
+  let release!: () => void;
+  sceneAnswer = () => new Promise<Response>(resolve => { release = () => resolve(Response.json({ kind: 'story', story: STORY, remaining: 45 })); });
+  const tree = await storyRoute();
+  await typeInto(tree, en['ownNight.story.wish'], HOPE);
+  const button = host(tree, 'Pressable').find(n => textOf(n).includes(en['ownNight.story.write']))!;
+  await act(async () => { button.props.onPress(); button.props.onPress(); });
+  await tick();
+  assert.equal(sceneRequests.length, 1);
+  assert.ok(strings(tree).includes(en['ownNight.story.writing']), strings(tree));
+  await act(async () => release());
+  await tick();
+  await act(async () => tree.unmount());
+});
+
+test('a future-self story: recorded tonight, the words are kept first and the recording stays on this phone', async t => {
+  offerStory(t);
+  const audio = fakeAudio();
+  const tree = await writtenStory();
+  (globalThis as any).__pbsAwake = false;
+  await press(tree, en['ownNight.story.record']);
+  await tick();
+  assert.equal(ownNightsSaved().length, 1, 'the words are kept before the microphone starts');
+  assert.equal(ownNightsSaved()[0].recording, undefined);
+  assert.ok((globalThis as any).__pbsAwake, 'the screen stays awake while she reads');
+  assert.ok(strings(tree).includes(STORY));
+  await press(tree, en['ownNight.story.record']);
+  await tick();
+  assert.ok(audio.mic.on);
+  assert.ok(strings(tree).includes(en['ownNight.story.recording']), strings(tree));
+  await press(tree, en['ownNight.stop']);
+  await tick();
+  const [row] = ownNightsSaved();
+  assert.equal(row.recordingSeconds, 4);
+  assert.ok(String(row.recording).includes('/own-nights/') && phoneFiles().has(String(row.recording)), 'kept in the own-nights folder');
+  assert.equal(sceneRequests.length, 1, 'the one request was the writing; the recording is never sent');
+  await act(async () => tree.unmount());
+
+  // The saved list opens it on its own screens: never the moment editor, never the phone voice.
+  const list = await asPaid(() => mount('ownNight', mindsetAdult));
+  await tick();
+  assert.ok(strings(list).includes(en['ownNight.story.aiLabel']), strings(list));
+  await press(list, en['ownNight.edit']);
+  assert.equal(inputs(list).length, 0, 'the moment editor does not open for a story');
+  await act(async () => list.unmount());
+});
+
+test('a future-self story: a sample is offered only once its file answers', async t => {
+  offerStory(t);
+  const audio = fakeAudio();
+  const { StorySamples } = require('../src/ownNight/StorySamples') as typeof import('../src/ownNight/StorySamples');
+  const mounted = async (there: (url: string) => boolean) => {
+    const fetcher = (async (url: string) => new Response(null, { status: there(url) ? 200 : 404 })) as unknown as typeof fetch;
+    const Screen = () => <StorySamples lang="en" url={(which, lang) => `https://audio.invalid/sample-${which}-${lang}.mp3`} fetcher={fetcher} />;
+    const tree = await mount('today', mindsetAdult, {}, Screen);
+    await tick();
+    return tree;
+  };
+  const none = await mounted(() => false);
+  assert.equal(strings(none).includes(en['ownNight.story.samples']), false, strings(none));
+  await act(async () => none.unmount());
+  const one = await mounted(url => url.includes('-job-'));
+  assert.ok(strings(one).includes(en['ownNight.story.sample.job']), strings(one));
+  assert.ok(!strings(one).includes(en['ownNight.story.sample.home']), strings(one));
+  await press(one, en['ownNight.story.sample.job']);
+  await tick();
+  assert.deepEqual(audio.played, ['https://audio.invalid/sample-job-en.mp3']);
+  await act(async () => one.unmount());
+});

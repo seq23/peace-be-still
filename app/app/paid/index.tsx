@@ -15,7 +15,7 @@ import { siteLinks } from '../../src/links';
 import { useSettings, useT } from '../../src/settings';
 import { fonts } from '../../src/theme/tokens';
 import { Body, Card, NAME_SCALE, PillButton, Screen, TextLink, Title, styles, usePalette } from '../../src/ui';
-import { showsOwnNight } from '../../src/ownNight/Entry';
+import { showsOwnNight, showsStory } from '../../src/ownNight/Entry';
 import { showsOwnVoice } from '../../src/ownVoice/gate';
 import { madeForYou } from '../../src/madeForYou/switch';
 import { boardOffered } from '../../src/board/open';
@@ -135,6 +135,7 @@ export default function PaidScreen() {
         ))}
         {/* Write your own night: Mindset door, 18 and over, on a binary that has it (a teen is never sold what a teen never gets). */}
         {showsOwnNight(settings) && <Body size={15} muted={false}>{t('paid.ownNight')}</Body>}
+        {showsStory(settings) && <Body size={15} muted={false}>{t('paid.ownNightStory')}</Body>}
         {showsOwnVoice(settings) && <Body size={15} muted={false}>{t('ownVoice.plan')}</Body>}
         {settings.door === 'mindset' && boardOffered(settings, boardCanRun()) && <Body size={15} muted={false}>{t('paid.board')}</Body>}
       </View>

@@ -157,6 +157,8 @@ const MOCKS = {
     for (const name of ['getPermissionsAsync', 'requestPermissionsAsync', 'getAllScheduledNotificationsAsync', 'cancelScheduledNotificationAsync', 'scheduleNotificationAsync'])
       exports[name] = (...args) => n()[name](...args);`,
   'expo-brightness': '',
+  // The screen kept awake while she reads her story aloud: the test sees that it was asked.
+  'expo-keep-awake': `exports.useKeepAwake = () => { globalThis.__pbsAwake = true; };`,
   // The phone's share sheet (a share card's picture): the test's fake records what was handed to it.
   'expo-sharing': `exports.isAvailableAsync = async () => globalThis.__pbsSharing?.available ?? true;
     exports.shareAsync = async (uri, options) => { if (!globalThis.__pbsSharing) throw new Error('no share sheet'); globalThis.__pbsSharing.shared.push([uri, options]); };`,
@@ -186,7 +188,7 @@ for (const file of files) await build({
     b.onResolve({ filter: /\/player\/usePlayer$/ }, () => ({ path: 'player-hook', namespace: 'mock' }));
     b.onResolve({ filter: /\.(db|wasm|mp3)$/ }, args => ({ path: args.path.split('/').at(-1), namespace: 'bible-asset' }));
     b.onLoad({ filter: /.*/, namespace: 'bible-asset' }, args => ({ contents: `module.exports = ${JSON.stringify(args.path)}` }));
-    b.onResolve({ filter: /^(expo|expo-image|expo-image-picker|expo-image-manipulator|expo-video|expo-updates|expo-modules-core|@react-native-community\/datetimepicker|expo-notifications|expo-audio|expo-speech|expo-brightness|expo-sharing|expo-store-review|expo-asset|expo-file-system|sql\.js|react-native|react-native-safe-area-context|react-native-svg|expo-router|expo-constants|expo-font|expo-localization|expo-crypto|@react-native-async-storage\/async-storage|react-native-purchases|@expo-google-fonts\/.*)$/ }, args => ({ path: args.path, namespace: 'mock' }));
+    b.onResolve({ filter: /^(expo|expo-image|expo-keep-awake|expo-image-picker|expo-image-manipulator|expo-video|expo-updates|expo-modules-core|@react-native-community\/datetimepicker|expo-notifications|expo-audio|expo-speech|expo-brightness|expo-sharing|expo-store-review|expo-asset|expo-file-system|sql\.js|react-native|react-native-safe-area-context|react-native-svg|expo-router|expo-constants|expo-font|expo-localization|expo-crypto|@react-native-async-storage\/async-storage|react-native-purchases|@expo-google-fonts\/.*)$/ }, args => ({ path: args.path, namespace: 'mock' }));
     b.onLoad({ filter: /.*/, namespace: 'mock' }, args => ({
       contents: MOCKS[args.path] ?? `module.exports = new Proxy({}, { get: (_, key) => key === '__esModule' ? false : String(key) });`,
       loader: 'js', resolveDir: process.cwd(),
