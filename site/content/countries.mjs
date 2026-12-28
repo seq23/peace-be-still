@@ -184,7 +184,7 @@ ${w.faq.map(([q, a]) => `        <div><h3>${q}</h3><p>${a}</p></div>`).join("\n"
   </section>
 </main>
 ${storeCtaHtml(s.lang === "en" ? "en" : s.lang)}
-${footerHtml(s.lang, "2026-11-29", "neutral")}
+${footerHtml(s.lang, "2026-11-29", "neutral", false, false)}
 </body>
 </html>
 `;
