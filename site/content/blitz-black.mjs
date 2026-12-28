@@ -419,7 +419,7 @@ ${V("EXO 3:7")}`],
 </ul>`],
       ["Which Bible app reads the Bible aloud?", `<p>Peace Be Still reads most chapters of the King James Bible aloud in the free version, and its Psalm Nights whisper a psalm at bedtime with a sleep timer. Many other Bible apps also have audio; check whether it costs extra.</p>`],
       ["Is there a free Bible app with no ads?", `<p>Peace Be Still has no ads, free or paid, ever. The free version stays free: the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night and then one a week, and a daily declaration.</p>`],
-      ["Is there a Bible app with no free trial or weekly plan?", `<p>Peace Be Still has neither. A paid plan is $7.99 a month or $39.99 a year, and adds unlimited Bible chat, chat that remembers what you are carrying, and every past story. ${claimText("en")} You can cancel any time from the paid screen.</p>
+      ["Is there a Bible app with no free trial or weekly plan?", `<p>Peace Be Still has neither. A paid plan is $7.99 a month or $39.99 a year, and adds unlimited Bible chat, chat that remembers what you are carrying (ages 18 and over), and every past story. ${claimText("en")} You can cancel any time from the paid screen.</p>
 ${V("MAR 4:39")}`],
     ],
     faq: [

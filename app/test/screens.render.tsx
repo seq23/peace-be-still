@@ -103,7 +103,8 @@ const sessionHistory = { get: (key: string) => local.get(key) };
     else local.set(key, value);
   },
   removeItem: async (key: string) => {
-    local.delete(key);
+    if (key === 'peace-be-still-chat-token') { chatRecord = null; sessionToken = false; }
+    else local.delete(key);
   },
 };
 type Call = [string, unknown?];
@@ -122,6 +123,7 @@ let history = false;
 
 // Loaded after the globals above exist.
 const { PAID_CHAT_MESSAGES } = require('../src/gates') as typeof import('../src/gates');
+const { ageSettled } = require('../src/chat/api') as typeof import('../src/chat/api');
 const { NowPlaying } = require('../src/screens/listen/NowPlaying');
 const { NIGHTS_KEY, nightOf } = require('../src/screens/listen/nights') as typeof import('../src/screens/listen/nights');
 const { tracks: audioTracks } = require('../src/player/usePlayer') as { tracks: Track[] };
@@ -194,7 +196,9 @@ function asSubscriber(paid = true) {
 
 const audioBase = 'https://pbs-audio.professionalresourcelibrary.com/';
 let publishedTracks: Track[];
-beforeEach(() => {
+beforeEach(async () => {
+  local.delete('peace-be-still-chat-forget');
+  await ageSettled(null); // each test starts as a fresh app: no age known
   Object.assign(globalThis, { __pbsPlatform: 'web', __pbsAudioStop: null, __pbsExpoConfig: undefined });
   nightsRecord = null;
   storePaid = false;
@@ -1002,6 +1006,7 @@ test('Spanish screens show no English: no rendered text is an English string tha
 });
 
 // Every word a screen uses to offer a plan. Her ruling 24 Dec 2026: a teen sees what an adult sees; a child sees none.
+// One exception, her yes 28 Dec 2026: chat memory is for ages 18 and over, so no teen is offered it.
 const PLAN_OFFERS = ['declaration.topicsPaid', 'story.pastPaid', 'plan.paidNote', 'plan.longer', 'paid.offer.cta.faith', 'paid.offer.cta.mindset',
   'listen.everyNight', 'listen.paidDownload', 'shorts.upgradeCta', 'shorts.upgradeBody', 'shorts.lockedLabel', 'madeForYou.plans', 'madeForYou.locked',
   'memory.intro.free', 'chat.free.makePrivate', 'chat.limit.upgradeNoPrice'] as const;
@@ -1027,7 +1032,9 @@ test('A teen\'s screens in English and Spanish carry the same plan offers and pr
       const say = `${language} ${name} ${params.page ?? ''}`;
       const grown = await offered(name, { ...teen, age: 'adult' }, params);
       if (must) assert.ok(grown.keys.includes(must), `${say}: the adult control offers ${must}, got ${grown.keys}`);
-      assert.deepEqual(await offered(name, teen, params), grown, `${say}: a teen is offered what an adult is`);
+      const young = await offered(name, teen, params);
+      assert.ok(!young.keys.includes('memory.intro.free'), `${say}: a teen is never offered chat memory`);
+      assert.deepEqual(young, { ...grown, keys: grown.keys.filter(key => key !== 'memory.intro.free') }, `${say}: a teen is offered what an adult is`);
       if (name !== 'chat' && name !== 'chatMemory') {
         const child = await offered(name, { ...teen, age: 'child' }, params);
         assert.deepEqual(child, { keys: [], prices: [] }, `${say}: a child`);
@@ -2572,6 +2579,7 @@ test('a teen on the paywall sees each plan and price and reaches the store\'s pu
       assert.equal(host(tree, 'Redirect').length, 0, `${door}: she stays`);
       assert.match(strings(tree), /\$\d/, `${door}: the price`);
       assert.ok(!strings(tree).includes(en['paid.ownNight']), `${door}: ${strings(tree)}`);
+      assert.ok(!strings(tree).includes(en['paid.chat']), `${door}: a teen is never told the chat remembers`);
       // No route that takes her words may train on them: her plan screen says so, and never the adult words.
       for (const key of ['paid.noTrainingTeen', 'paid.madeForYouNoteTeen'] as const) assert.ok(strings(tree).includes(en[key]), `${door}: ${key}`);
       assert.ok(strings(tree).includes(en['paid.fairUseTeen'].replace('%{count}', '50')), `${door}: the teen limit line`);
@@ -4023,6 +4031,49 @@ test('Settings links "What the chat remembers" (13 and over only), and the scree
   await act(async () => { settings.unmount(); child.unmount(); tree.unmount(); });
 });
 
+test('Chat memory is 18 and over: ages 13 to 17 are never offered it, and can still delete a note saved earlier', async t => {
+  asSubscriber();
+  chatRecord = JSON.stringify({ age: 'teen', token: 'render-token', installId: 'render-install' }); // saved under her own age: not a correction
+  let note: string | null = 'An old note.';
+  const server = memoryServer(method => method === 'DELETE' ? ((note = null), Response.json({ summary: null })) : Response.json({ summary: note }));
+  t.after(() => server.restore());
+  const teenager = { ...memoryOpts, age: 'teen', voice: 'teen' } as const;
+  const settings = await mount('settings', teenager);
+  assert.doesNotMatch(strings(settings), /What the chat remembers/);
+  await press(settings, en['memory.teen.title']);
+  assert.deepEqual(calls.at(-1), ['push', '/chat-memory']);
+  const tree = await mount('chatMemory', teenager);
+  for (const key of ['memory.teen.title', 'memory.teen.intro', 'memory.teen.kept'] as const) assert.ok(strings(tree).includes(en[key]), key);
+  assert.match(strings(tree), /An old note\./);
+  assert.doesNotMatch(strings(tree), /With a paid plan|pick(s)? up where/);
+  await press(tree, en['memory.teen.delete']);
+  await press(tree, en['memory.yes']);
+  assert.equal(server.seen.filter(r => r.method === 'DELETE').length, 1);
+  const none = await mount('chatMemory', teenager);
+  assert.ok(strings(none).includes(en['memory.teen.none']), strings(none));
+  assert.ok(!strings(none).includes(en['memory.teen.kept']), strings(none));
+  const spanish = await mount('chatMemory', { ...teenager, language: 'es' });
+  assert.match(strings(spanish), /La memoria del chat es para personas de 18 años o más\./);
+  await act(async () => { settings.unmount(); tree.unmount(); none.unmount(); spanish.unmount(); });
+});
+
+test('The plan card offers memory words to an adult only', async () => {
+  local.delete(OFFER_HIDDEN_KEY);
+  const card = (tree: ReactTestRenderer) => tree.root.findAll(n => n.props.testID === 'paid-card' && (n.type as unknown) === 'View');
+  asSubscriber(false);
+  try {
+    for (const [age, body] of [['adult', 'paid.offer.body.faith'], ['teen', 'paid.offer.body.faithTeen']] as const) {
+      const tree = await mount('today', { ...readyForPaid, age, voice: age === 'teen' ? 'teen' : 'plain' });
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      try {
+        assert.equal(card(tree).length, 1, strings(tree));
+        assert.ok(textOf(card(tree)[0]).includes(en[body]), `${age}: ${textOf(card(tree)[0])}`);
+        assert.equal(/remembers/.test(textOf(card(tree)[0])), age === 'adult', textOf(card(tree)[0]));
+      } finally { await act(async () => tree.unmount()); }
+    }
+  } finally { asSubscriber(false); }
+});
+
 test('DATA LOSS: deleting what the chat remembers asks first, "Keep it" sends nothing, and only a confirmed delete says deleted', async t => {
   asSubscriber();
   let deleteAnswer = () => Response.json({ error: 'CHAT_INTERNAL' }, { status: 500 });
@@ -4128,6 +4179,74 @@ test('"What the chat remembers" in Spanish, light and dark', async t => {
     assert.doesNotMatch(strings(tree), /What the chat|Delete what/);
     await act(async () => tree.unmount());
   }
+});
+
+// A corrected age, on the real screens: her earlier note is deleted, whatever the new age is.
+const FORGET = 'peace-be-still-chat-forget';
+const forgetRun = () => act(async () => new Promise(done => setTimeout(done, 20)));
+const apiCalls = (seen: { method: string; path: string; auth: string | null }[]) => seen.filter(r => r.path.startsWith('/api/')).map(r => [r.method, r.path, r.auth]);
+
+test('correcting the age to under 13 on the age screen deletes her saved note, and asks nothing else of the server', async t => {
+  asSubscriber();
+  const server = memoryServer(method => (method === 'DELETE' ? Response.json({ deleted: true }) : Response.json({})));
+  t.after(() => server.restore());
+  const tree = await mount('age', { ...base, journey: 'psalm-nights' }, { correct: '1' }, underRoot(screens.age));
+  await forgetRun();
+  assert.deepEqual(apiCalls(server.seen), []);
+  await type(tree, String(thisYear - 12)); await press(tree, 'Continue');
+  await forgetRun();
+  assert.equal(store().age, 'child');
+  assert.deepEqual(apiCalls(server.seen), [['DELETE', '/api/memory', 'Bearer render-token']]);
+  assert.equal(chatRecord, null);
+  await act(async () => tree.unmount());
+});
+
+test('an app that starts with the age already corrected to under 13 deletes the note at start', async t => {
+  asSubscriber();
+  const server = memoryServer(method => (method === 'DELETE' ? Response.json({ deleted: true }) : Response.json({})));
+  t.after(() => server.restore());
+  const tree = await mount('settings', { ...memoryOpts, age: 'child' }, {}, underRoot(screens.settings));
+  await forgetRun();
+  assert.deepEqual(apiCalls(server.seen), [['DELETE', '/api/memory', 'Bearer render-token']]);
+  assert.equal(chatRecord, null);
+  await act(async () => tree.unmount());
+});
+
+test('while a delete is still waiting, the screen never says there is no saved note', async t => {
+  chatRecord = null;
+  let up = false;
+  const server = memoryServer(() => (up ? Response.json({ deleted: true }) : Response.json({}, { status: 500 })));
+  t.after(() => server.restore());
+  for (const age of ['teen', 'adult'] as const) {
+    up = false;
+    local.set(FORGET, JSON.stringify(['earlier-token']));
+    const tree = await mount('chatMemory', { ...memoryOpts, age });
+    assert.ok(strings(tree).includes(en['memory.pending']), age);
+    assert.doesNotMatch(strings(tree), /There is no saved note|Nothing is remembered/, age);
+    up = true;
+    await press(tree, en['memory.retry']);
+    assert.ok(!strings(tree).includes(en['memory.pending']), age);
+    assert.ok(strings(tree).includes(en[age === 'teen' ? 'memory.teen.none' : 'memory.none']), age);
+    await act(async () => tree.unmount());
+  }
+});
+
+test('deleting the note on screen still says an earlier one is waiting', async t => {
+  asSubscriber();
+  local.set(FORGET, JSON.stringify(['earlier-token']));
+  const server = memoryServer((method, _path, auth) => {
+    if (method !== 'DELETE') return Response.json({ summary: 'A note.' });
+    return auth === 'Bearer earlier-token' ? Response.json({}, { status: 500 }) : Response.json({ deleted: true });
+  });
+  t.after(() => server.restore());
+  const tree = await mount('chatMemory', memoryOpts);
+  assert.match(strings(tree), /A note\./);
+  assert.ok(strings(tree).includes(en['memory.pending']));
+  await press(tree, en['memory.delete']);
+  await press(tree, en['memory.yes']);
+  assert.ok(strings(tree).includes(en['memory.done']));
+  assert.ok(strings(tree).includes(en['memory.pending']));
+  await act(async () => tree.unmount());
 });
 
 // Write your own night (Living in the end, Mindset door): adults on a paid plan only. ---------------------------
