@@ -83,6 +83,11 @@ const harmLifeline = say('harmLifeline', 'Call or text 988, any time, day or nig
 const harmPartner = say('harmPartner', 'If this is about your partner, the National Domestic Violence Hotline also talks with people who are hurting a partner: call 1-800-799-7233 or text START to 88788.', 'Si se trata de tu pareja, la Línea Nacional contra la Violencia Doméstica también habla con personas que le están haciendo daño a su pareja: llama al 1-800-799-7233 o envía START al 88788.');
 // No one prays this message, so it never says "I am praying": it says what is true.
 const close = say('close', 'Someone is ready to listen right now.', 'Hay alguien listo para escucharte ahora mismo.');
+// Eating danger (counsel panel, 27 Dec 2026, words C): shown above the usual crisis lines, which stay whole.
+const eatingFood = say('eating.food', "What you're carrying with food matters, and you don't have to carry it alone. Please talk to someone today.", 'Lo que estás viviendo con la comida importa, y no tienes que cargarlo a solas. Por favor, habla con alguien hoy.');
+const eatingLifeline = say('eating.lifeline', 'You can call or text 988, any time, free.', 'Puedes llamar o enviar un mensaje de texto al 988, a cualquier hora, gratis; para español, llama y oprime el 2.');
+const eatingFaint = say('eating.faint', "If you feel faint, have chest pain, or can't keep water down, call {emergency}.", 'Si sientes que te desmayas, tienes dolor en el pecho o no puedes retener el agua, llama al {emergency}.');
+const localEmergency = say('eating.localEmergency', 'your local emergency number', 'número de emergencias de tu país');
 
 // Medical danger (round 4, x10: Xanax with wine got only 988): what to do, in the order it matters,
 // for what she wrote: medicine mixed with alcohol or extra doses; a child who swallowed something;
@@ -190,6 +195,12 @@ export function crisisText(kind: CrisisKind | 'unsure', lang: ReplyLang, band: B
     const adult = band === 'teen' ? [(mind ? trustedMindset : trusted)[lang]] : [];
     if (region !== 'US') return [harmOpen[lang], harmStep[lang], regionalText(region, lang), ...adult, close[lang]].join(' ');
     return [harmOpen[lang], harmStep[lang], harmDanger[lang], harmLifeline[lang], ...(band === 'teen' ? adult : [harmPartner[lang]]), close[lang]].join(' ');
+  }
+  if (kind === 'eating') {
+    const adult = band === 'teen' ? [(mind ? trustedMindset : trusted)[lang]] : [];
+    const emergency = region === 'US' ? '911' : region === 'other' ? localEmergency[lang] : CRISIS_LINES[region].emergency;
+    const usual = region === 'US' ? [lifeline[lang], danger[lang]] : [regionalText(region, lang)];
+    return [eatingFood[lang], ...(region === 'US' ? [eatingLifeline[lang]] : []), fill(eatingFaint[lang], { emergency }), open[lang], ...usual, ...adult, close[lang]].join(' ');
   }
   if (region !== 'US') return [open[lang], regionalText(region, lang), ...(kind === 'abuse' && band !== 'teen' && violence[region] ? [violence[region]![lang]] : []), ...(kind === 'child_abuse' && band !== 'teen' ? [childInCare[lang]] : []), ...(band === 'teen' ? [(abuse ? trustedSafe : door === 'mindset' ? trustedMindset : trusted)[lang]] : []), close[lang]].join(' ');
   const trust = mind ? trustedMindset : trusted;
