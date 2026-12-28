@@ -2572,6 +2572,7 @@ test('a teen on the paywall sees each plan and price and reaches the store\'s pu
       assert.equal(host(tree, 'Redirect').length, 0, `${door}: she stays`);
       assert.match(strings(tree), /\$\d/, `${door}: the price`);
       assert.ok(!strings(tree).includes(en['paid.ownNight']), `${door}: ${strings(tree)}`);
+      assert.ok(!strings(tree).includes(en['paid.chat']), `${door}: a teen is never told the chat remembers`);
       // No route that takes her words may train on them: her plan screen says so, and never the adult words.
       for (const key of ['paid.noTrainingTeen', 'paid.madeForYouNoteTeen'] as const) assert.ok(strings(tree).includes(en[key]), `${door}: ${key}`);
       assert.ok(strings(tree).includes(en['paid.fairUseTeen'].replace('%{count}', '50')), `${door}: the teen limit line`);
@@ -4021,6 +4022,48 @@ test('Settings links "What the chat remembers" (13 and over only), and the scree
   const reads = server.seen.filter(r => r.path === '/api/memory');
   assert.deepEqual(reads.map(r => [r.method, r.search, r.auth, r.body]), [['GET', '', 'Bearer render-token', undefined]]);
   await act(async () => { settings.unmount(); child.unmount(); tree.unmount(); });
+});
+
+test('Chat memory is 18 and over: ages 13 to 17 are never offered it, and can still delete a note saved earlier', async t => {
+  asSubscriber();
+  let note: string | null = 'An old note.';
+  const server = memoryServer(method => method === 'DELETE' ? ((note = null), Response.json({ summary: null })) : Response.json({ summary: note }));
+  t.after(() => server.restore());
+  const teenager = { ...memoryOpts, age: 'teen', voice: 'teen' } as const;
+  const settings = await mount('settings', teenager);
+  assert.doesNotMatch(strings(settings), /What the chat remembers/);
+  await press(settings, en['memory.teen.title']);
+  assert.deepEqual(calls.at(-1), ['push', '/chat-memory']);
+  const tree = await mount('chatMemory', teenager);
+  for (const key of ['memory.teen.title', 'memory.teen.intro', 'memory.teen.kept'] as const) assert.ok(strings(tree).includes(en[key]), key);
+  assert.match(strings(tree), /An old note\./);
+  assert.doesNotMatch(strings(tree), /With a paid plan|pick(s)? up where/);
+  await press(tree, en['memory.teen.delete']);
+  await press(tree, en['memory.yes']);
+  assert.equal(server.seen.filter(r => r.method === 'DELETE').length, 1);
+  const none = await mount('chatMemory', teenager);
+  assert.ok(strings(none).includes(en['memory.teen.none']), strings(none));
+  assert.ok(!strings(none).includes(en['memory.teen.kept']), strings(none));
+  const spanish = await mount('chatMemory', { ...teenager, language: 'es' });
+  assert.match(strings(spanish), /La memoria del chat es para personas de 18 años o más\./);
+  await act(async () => { settings.unmount(); tree.unmount(); none.unmount(); spanish.unmount(); });
+});
+
+test('The plan card offers memory words to an adult only', async () => {
+  local.delete(OFFER_HIDDEN_KEY);
+  const card = (tree: ReactTestRenderer) => tree.root.findAll(n => n.props.testID === 'paid-card' && (n.type as unknown) === 'View');
+  asSubscriber(false);
+  try {
+    for (const [age, body] of [['adult', 'paid.offer.body.faith'], ['teen', 'paid.offer.body.faithTeen']] as const) {
+      const tree = await mount('today', { ...readyForPaid, age, voice: age === 'teen' ? 'teen' : 'plain' });
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+      try {
+        assert.equal(card(tree).length, 1, strings(tree));
+        assert.ok(textOf(card(tree)[0]).includes(en[body]), `${age}: ${textOf(card(tree)[0])}`);
+        assert.equal(/remembers/.test(textOf(card(tree)[0])), age === 'adult', textOf(card(tree)[0]));
+      } finally { await act(async () => tree.unmount()); }
+    }
+  } finally { asSubscriber(false); }
 });
 
 test('DATA LOSS: deleting what the chat remembers asks first, "Keep it" sends nothing, and only a confirmed delete says deleted', async t => {

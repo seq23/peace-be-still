@@ -839,7 +839,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   }
 
   // Her memory note is private: never sent on the free lane she chose after her private messages.
-  const memory = paid.paid && lane !== 'free' ? await readMemory(env.DB, me.installId) : null;
+  // Chat memory is for ages 18 and over (her yes 28 Dec 2026): a 13 to 17 request, or one of unknown age,
+      // never reads or writes a note. A note saved before stays deletable and ages out with the plan (cleanup.ts).
+      const remembers = paid.paid && !teenOnly;
+      const memory = remembers && lane !== 'free' ? await readMemory(env.DB, me.installId) : null;
   const system: Message[] = [{ role: 'system', content: v.prompt === 'mindset' ? [prompts.mindset, v.teen ? mindsetTeen : '', v.lang === 'es' ? spanishOnly : ''].filter(Boolean).join('\n') : prompts[v.prompt] }];
   // A Korean or Chinese phone: the English prompt, told to answer in her language and quote her Bible by reference only.
   const tongue = answerLanguage(v.lang);
@@ -883,10 +886,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     // Her memory note is rewritten every MEMORY_EVERY messages (not every one: it is a paid call), from
     // the turns since the last rewrite, so nothing she said in between is skipped; and on her first.
     const every = Math.max(1, int(env.MEMORY_EVERY, 3));
-    if (paid.paid && lane === 'paid' && (!memory || (row?.messages ?? 0) % every === 0)) {
+    if (remembers && lane === 'paid' && (!memory || (row?.messages ?? 0) % every === 0)) {
       const since = turns.slice(-(2 * every - 1)).filter(t => t.role === 'user').map(t => t.text).join('\n');
       ctx.waitUntil(remember(env, rungs, { installId: me.installId, day, now, paidUntil: paid.paidUntil, memory, user: since, answer: text }).catch(() => logCode('MEMORY_UPDATE_FAILED')));
-    } else if (paid.paid && lane === 'paid') tally(metrics, 'memory_skipped');
+    } else if (remembers && lane === 'paid') tally(metrics, 'memory_skipped');
   });
   // waitUntil: a read she no longer waits for still finishes, so its calls and cost are counted.
   const judge = (text: string, scripture: Scripture[]) => {

@@ -127,7 +127,8 @@ export default function PaidScreen() {
         {teen && <Body size={14} muted={false}>{t('paid.noTrainingTeen')}</Body>}
         {/* "Private" is the chat's promise, not Made for you's: its notes go to free models first (her ruling 21 Nov
             2026), said in small print directly under the bullet it explains. */}
-        {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].map(key => (
+        {/* Chat memory is for ages 18 and over: only an adult is told the chat remembers. */}
+        {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].filter(key => key !== 'paid.chat' || settings.age === 'adult').map(key => (
           <View key={key}>
             <Body size={15} muted={false}>{t(key === 'paid.nights' && madeForYou.offered ? 'paid.nightsMadeForYou' : key)}</Body>
             {key === 'paid.nights' && madeForYou.offered && <Body size={13}>{t(teen ? 'paid.madeForYouNoteTeen' : 'paid.madeForYouNote')}</Body>}

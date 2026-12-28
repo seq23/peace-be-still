@@ -1260,7 +1260,7 @@ const HUB_EN = {
 </ul>`],
     ["What is free, and what does a plan add?", `<ul>
 <li><strong>Free, for good:</strong> the daily declaration, your first Imagination Night then one a week, one chat a day, and a private journal we never receive. No ads.</li>
-<li><strong>A plan (${F.monthly} a month or ${F.yearly} a year):</strong> chat that remembers what you share, a session every night, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
+<li><strong>A plan (${F.monthly} a month or ${F.yearly} a year):</strong> chat that remembers what you share (ages 18 and over), a session every night, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
 </ul>`],
   ],
   faq: [
@@ -1299,7 +1299,7 @@ const HUB_ES = {
 </ul>`],
     ["¿Qué es gratis y qué suma un plan?", `<ul>
 <li><strong>Gratis, para siempre:</strong> la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario privado que nunca recibimos. Sin anuncios.</li>
-<li><strong>Un plan (${F.monthly} al mes o ${F.yearly} al año):</strong> chat que recuerda lo que compartes, una sesión cada noche, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.</li>
+<li><strong>Un plan (${F.monthly} al mes o ${F.yearly} al año):</strong> chat que recuerda lo que compartes (18 años o más), una sesión cada noche, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.</li>
 </ul>`],
   ],
   faq: [

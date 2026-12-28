@@ -64,8 +64,9 @@ export function canUse(feature: Feature, user: User): boolean {
       const conversations = count(user.conversationsToday ?? 0);
       return conversations === 0 || (conversations === 1 && user.inCurrentConversation === true);
     }
+    // Chat memory (her yes 28 Dec 2026): paid, and 18 and over only; the server holds the same line.
     case 'chatMemory':
-      return user.paid && mayChat(user);
+      return user.paid && user.age === 'adult';
     // Write your own night (her ruling 24 Nov 2026): paid, and 18 and over only; a teen never gets it, paid or not.
     case 'ownNight':
       return user.paid && user.age === 'adult';

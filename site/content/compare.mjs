@@ -363,7 +363,7 @@ ${[...new Map(rivals.flatMap((r) => r.rows.map((x) => [x.id, x]))).values()].map
       ["What the Mindset door holds", `<ul>\n${FEAT.en.words}\n${FEAT.en.nights}\n${FEAT.en.chat}\n${FEAT.en.journal}\n</ul>`],
       ["What is free in Peace Be Still, and what a plan adds", `<ul>
 <li><strong>Free, for good:</strong> ${free}. No ads.</li>
-<li><strong>A plan (${plans}):</strong> chat that remembers what you share, an Imagination Night every night, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
+<li><strong>A plan (${plans}):</strong> chat that remembers what you share (ages 18 and over), an Imagination Night every night, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
 </ul>`],
       ["How were these apps picked?", `<p>They are the manifesting, affirmation and law of attraction apps with the most App Store ratings among the top results for “manifestation”, “manifesting app”, “affirmations”, “law of attraction” and “manifest” (US App Store, read 29 Nov 2026).</p>`],
     ],
