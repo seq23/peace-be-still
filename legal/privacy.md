@@ -48,7 +48,7 @@ With a paid plan, adults (18 and over) on iPhone can record the day's declaratio
 
 ## Fair use and safety records
 
-To keep chat safe and affordable, our service keeps a few records with no words in them, under the anonymous install id: whether chat is paused on an install (by us, or for 24 hours after a flood of messages, repeated messages or attempts to break the app's rules, with the reason as a short code), deleted when the pause ends; the AI cost of a paid install's chat this month, deleted 30 days after the paid plan ends; and, for a conversation where the safety check saw signs of danger, when that happened and how many calm messages followed, deleted after two days. Your consent to free chat is kept on your phone.
+To keep chat safe and affordable, our service keeps a few records with no words in them, under the anonymous install id: whether chat is paused on an install (by us, or for 24 hours after a flood of messages, repeated messages or attempts to break the app's rules, with the reason as a short code), deleted when the pause ends; the AI cost of a paid install's chat this month, deleted 30 days after the paid plan ends; and, for a conversation where the safety check saw signs of danger, when that happened and how many calm messages followed, deleted after two days. After a chat summary is deleted, the time of that delete is kept for up to two days, so a summary still being written is not saved again. Your consent to free chat is kept on your phone.
 
 ## Reporting an answer
 
@@ -86,7 +86,7 @@ No ads, no ad SDKs and no analytics SDKs. The app does not track you across othe
 
 Peace Be Still asks for a birth year right after you choose a door, before any reading, story or chat.
 
-Under 13, the app sends no chat, memory, made-for-you session or install id to our service, and the birth year stays on the device. Audio files are fetched like any web file: the IP address is used only to deliver the file. The paid plan is not offered under 13.
+Under 13, the app sends no chat, memory, made-for-you session or install id to our service, and the birth year stays on the device. Audio files are fetched like any web file: the IP address is used only to deliver the file. The paid plan is not offered under 13. One exception: if an age is corrected to under 13, the app contacts our service, with the install id made earlier, only to delete the chat summary saved under it.
 
 We do not knowingly collect personal information from children under 13. If you believe a child sent us information, write to info@peacebestillapp.com and we will delete it.
 

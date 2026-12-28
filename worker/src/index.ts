@@ -1338,7 +1338,7 @@ export function createApp(deps: Deps = realDeps) {
           const who = await install(request, env, deps.now(), RENEW_GRACE_DAYS);
           if (who === 'missing') return fail('CHAT_TOKEN_SECRET_MISSING', 503);
           if (!who) return json({ error: 'UNAUTHORIZED' }, 401);
-          await deleteMemory(env.DB, who.installId);
+          await deleteMemory(env.DB, who.installId, deps.now());
           return json({ deleted: true });
         }
         return json({ error: 'NOT_FOUND' }, 404);

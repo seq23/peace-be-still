@@ -102,6 +102,7 @@
   "memory.teen.intro": "Chat memory is for ages 18 and over.",
   "memory.teen.kept": "This note was saved earlier. Chat no longer uses it. You can delete it now. It is also removed 30 days after a paid plan ends.",
   "memory.teen.none": "There is no saved note.",
+  "memory.pending": "An earlier saved note is not deleted yet. The app will try again when you open it.",
   "memory.teen.delete": "Delete this note",
   "memory.teen.failed": "We couldn't check for a saved note. Check your connection and try again.",
   "voice.plain": "Plain modern",

@@ -1,19 +1,19 @@
 // "What the chat remembers" (Settings): the one note paid chat keeps about her, read from the server with her
 // signed token, and a delete that asks first. A read that fails says so; "nothing remembered" is shown only when
 // the server said so. Not offered under 13. Memory is for ages 18 and over: ages 13 to 17 see only that, and
-// can still delete a note saved earlier.
+// can still delete a note saved earlier. "No saved note" is never said while an earlier note still waits to be deleted.
 import { Redirect, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator } from 'react-native';
 import { Text } from '../src/ui/Text';
-import { deleteChatMemory, readChatMemory } from '../src/chat/api';
+import { ageSettled, deleteChatMemory, deletePending, readChatMemory } from '../src/chat/api';
 import { onboarded, startRoute } from '../src/model';
 import { usePurchases } from '../src/purchases/provider';
 import { useSettings, useT } from '../src/settings';
 import { fonts } from '../src/theme/tokens';
 import { BackLink, Body, Card, Label, Screen, TextLink, Title, usePalette } from '../src/ui';
 
-type Read = { state: 'loading' } | { state: 'failed' } | { state: 'read'; summary: string | null };
+type Read = { state: 'loading' } | { state: 'failed' } | { state: 'read'; summary: string | null; deleting: boolean };
 type Erase = 'idle' | 'confirm' | 'deleting' | 'done' | 'failed';
 
 export default function ChatMemoryScreen() {
@@ -29,8 +29,9 @@ export default function ChatMemoryScreen() {
 
   const load = useCallback(async () => {
     setRead({ state: 'loading' });
-    try { setRead({ state: 'read', summary: (await readChatMemory()).summary }); } catch { setRead({ state: 'failed' }); }
-  }, []);
+    // First the age is settled and waiting deletes run, so what is read is true for her age now.
+    try { await ageSettled(settings.age); setRead({ state: 'read', ...(await readChatMemory()) }); } catch { setRead({ state: 'failed' }); }
+  }, [settings.age]);
   useEffect(() => { if (!blocked) void load(); }, [blocked, load]);
 
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
@@ -40,8 +41,9 @@ export default function ChatMemoryScreen() {
     setErase('deleting');
     try {
       await deleteChatMemory();
+      const deleting = await deletePending();
       setErase('done');
-      setRead({ state: 'read', summary: null });
+      setRead({ state: 'read', summary: null, deleting });
     } catch { setErase('failed'); }
   }
   const alert = (text: string) => <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body, fontSize: 16, lineHeight: 23 }}>{text}</Text>;
@@ -64,7 +66,11 @@ export default function ChatMemoryScreen() {
           {!adult && <Body muted={false}>{t('memory.teen.kept')}</Body>}
         </>
         : erase === 'done' ? <Body muted={false}>{t('memory.done')}</Body>
-        : <Body muted={false}>{t(adult ? 'memory.none' : 'memory.teen.none')}</Body>}
+        : !read.deleting && <Body muted={false}>{t(adult ? 'memory.none' : 'memory.teen.none')}</Body>}
+      {read.state === 'read' && read.deleting && <>
+        <Body muted={false}>{t('memory.pending')}</Body>
+        <TextLink onPress={() => void load()}>{t('memory.retry')}</TextLink>
+      </>}
       {canDelete && (erase === 'idle'
         ? <TextLink onPress={() => setErase('confirm')}>{t(adult ? 'memory.delete' : 'memory.teen.delete')}</TextLink>
         : <>

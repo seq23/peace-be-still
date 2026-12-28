@@ -50,7 +50,7 @@ Con un plan de pago, las personas adultas (18 años o más) pueden grabar en iPh
 
 ## Uso justo y registros de seguridad
 
-Para que el chat sea seguro y sostenible, nuestro servicio guarda unos pocos registros sin ninguna palabra, bajo el identificador de instalación anónimo: si el chat está en pausa en una instalación (por decisión nuestra, o por 24 horas después de una avalancha de mensajes, mensajes repetidos o intentos de romper las reglas de la app, con el motivo como un código corto), que se borra cuando termina la pausa; el costo de IA del chat de una instalación de pago en el mes, que se borra 30 días después de que termine el plan de pago; y, para una conversación en la que el control de seguridad vio señales de peligro, cuándo pasó y cuántos mensajes en calma siguieron, que se borra a los dos días. Su permiso para el chat gratis se guarda en su teléfono.
+Para que el chat sea seguro y sostenible, nuestro servicio guarda unos pocos registros sin ninguna palabra, bajo el identificador de instalación anónimo: si el chat está en pausa en una instalación (por decisión nuestra, o por 24 horas después de una avalancha de mensajes, mensajes repetidos o intentos de romper las reglas de la app, con el motivo como un código corto), que se borra cuando termina la pausa; el costo de IA del chat de una instalación de pago en el mes, que se borra 30 días después de que termine el plan de pago; y, para una conversación en la que el control de seguridad vio señales de peligro, cuándo pasó y cuántos mensajes en calma siguieron, que se borra a los dos días. Después de borrar un resumen del chat, guardamos la hora de ese borrado hasta dos días, para que no se vuelva a guardar un resumen que todavía se estaba escribiendo. Su permiso para el chat gratis se guarda en su teléfono.
 
 ## Reportar una respuesta
 
@@ -88,7 +88,7 @@ No hay anuncios, ni SDK de anuncios, ni SDK de analítica. La app no le sigue el
 
 Peace Be Still pide el año de nacimiento justo después de elegir una puerta, antes de cualquier lectura, historia o chat.
 
-Para menores de 13 años, la app no envía a nuestro servicio ningún chat, memoria, sesión hecha para ellos ni identificador de instalación, y el año de nacimiento se queda en el dispositivo. Los archivos de audio se descargan como cualquier archivo web: la dirección IP se usa solo para entregar el archivo. El plan de pago no se ofrece a menores de 13 años.
+Para menores de 13 años, la app no envía a nuestro servicio ningún chat, memoria, sesión hecha para ellos ni identificador de instalación, y el año de nacimiento se queda en el dispositivo. Los archivos de audio se descargan como cualquier archivo web: la dirección IP se usa solo para entregar el archivo. El plan de pago no se ofrece a menores de 13 años. Una excepción: si una edad se corrige a menor de 13 años, la app se comunica con nuestro servicio, con el identificador de instalación creado antes, solo para borrar el resumen del chat guardado con él.
 
 No recopilamos a sabiendas información personal de niños menores de 13 años. Si usted cree que un niño nos envió información, escriba a info@peacebestillapp.com y la borraremos.
 

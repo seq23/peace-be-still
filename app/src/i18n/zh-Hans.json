@@ -102,6 +102,7 @@
   "memory.teen.intro": "聊天记忆仅适用于 18 岁及以上用户。",
   "memory.teen.kept": "这条笔记是以前保存的。聊天不再使用它。你现在就可以删除；付费方案结束 30 天后它也会被删除。",
   "memory.teen.none": "没有已保存的笔记。",
+  "memory.pending": "之前保存的一条笔记还没有删除。下次打开应用时会再试。",
   "memory.teen.delete": "删除这条笔记",
   "memory.teen.failed": "无法查看是否有已保存的笔记。请检查网络后重试。",
   "voice.plain": "平常的现代话",

@@ -103,7 +103,8 @@ const sessionHistory = { get: (key: string) => local.get(key) };
     else local.set(key, value);
   },
   removeItem: async (key: string) => {
-    local.delete(key);
+    if (key === 'peace-be-still-chat-token') { chatRecord = null; sessionToken = false; }
+    else local.delete(key);
   },
 };
 type Call = [string, unknown?];
@@ -122,6 +123,7 @@ let history = false;
 
 // Loaded after the globals above exist.
 const { PAID_CHAT_MESSAGES } = require('../src/gates') as typeof import('../src/gates');
+const { ageSettled } = require('../src/chat/api') as typeof import('../src/chat/api');
 const { NowPlaying } = require('../src/screens/listen/NowPlaying');
 const { NIGHTS_KEY, nightOf } = require('../src/screens/listen/nights') as typeof import('../src/screens/listen/nights');
 const { tracks: audioTracks } = require('../src/player/usePlayer') as { tracks: Track[] };
@@ -194,7 +196,9 @@ function asSubscriber(paid = true) {
 
 const audioBase = 'https://pbs-audio.professionalresourcelibrary.com/';
 let publishedTracks: Track[];
-beforeEach(() => {
+beforeEach(async () => {
+  local.delete('peace-be-still-chat-forget');
+  await ageSettled(null); // each test starts as a fresh app: no age known
   Object.assign(globalThis, { __pbsPlatform: 'web', __pbsAudioStop: null, __pbsExpoConfig: undefined });
   nightsRecord = null;
   storePaid = false;
@@ -4029,6 +4033,7 @@ test('Settings links "What the chat remembers" (13 and over only), and the scree
 
 test('Chat memory is 18 and over: ages 13 to 17 are never offered it, and can still delete a note saved earlier', async t => {
   asSubscriber();
+  chatRecord = JSON.stringify({ age: 'teen', token: 'render-token', installId: 'render-install' }); // saved under her own age: not a correction
   let note: string | null = 'An old note.';
   const server = memoryServer(method => method === 'DELETE' ? ((note = null), Response.json({ summary: null })) : Response.json({ summary: note }));
   t.after(() => server.restore());
@@ -4174,6 +4179,74 @@ test('"What the chat remembers" in Spanish, light and dark', async t => {
     assert.doesNotMatch(strings(tree), /What the chat|Delete what/);
     await act(async () => tree.unmount());
   }
+});
+
+// A corrected age, on the real screens: her earlier note is deleted, whatever the new age is.
+const FORGET = 'peace-be-still-chat-forget';
+const forgetRun = () => act(async () => new Promise(done => setTimeout(done, 20)));
+const apiCalls = (seen: { method: string; path: string; auth: string | null }[]) => seen.filter(r => r.path.startsWith('/api/')).map(r => [r.method, r.path, r.auth]);
+
+test('correcting the age to under 13 on the age screen deletes her saved note, and asks nothing else of the server', async t => {
+  asSubscriber();
+  const server = memoryServer(method => (method === 'DELETE' ? Response.json({ deleted: true }) : Response.json({})));
+  t.after(() => server.restore());
+  const tree = await mount('age', { ...base, journey: 'psalm-nights' }, { correct: '1' }, underRoot(screens.age));
+  await forgetRun();
+  assert.deepEqual(apiCalls(server.seen), []);
+  await type(tree, String(thisYear - 12)); await press(tree, 'Continue');
+  await forgetRun();
+  assert.equal(store().age, 'child');
+  assert.deepEqual(apiCalls(server.seen), [['DELETE', '/api/memory', 'Bearer render-token']]);
+  assert.equal(chatRecord, null);
+  await act(async () => tree.unmount());
+});
+
+test('an app that starts with the age already corrected to under 13 deletes the note at start', async t => {
+  asSubscriber();
+  const server = memoryServer(method => (method === 'DELETE' ? Response.json({ deleted: true }) : Response.json({})));
+  t.after(() => server.restore());
+  const tree = await mount('settings', { ...memoryOpts, age: 'child' }, {}, underRoot(screens.settings));
+  await forgetRun();
+  assert.deepEqual(apiCalls(server.seen), [['DELETE', '/api/memory', 'Bearer render-token']]);
+  assert.equal(chatRecord, null);
+  await act(async () => tree.unmount());
+});
+
+test('while a delete is still waiting, the screen never says there is no saved note', async t => {
+  chatRecord = null;
+  let up = false;
+  const server = memoryServer(() => (up ? Response.json({ deleted: true }) : Response.json({}, { status: 500 })));
+  t.after(() => server.restore());
+  for (const age of ['teen', 'adult'] as const) {
+    up = false;
+    local.set(FORGET, JSON.stringify(['earlier-token']));
+    const tree = await mount('chatMemory', { ...memoryOpts, age });
+    assert.ok(strings(tree).includes(en['memory.pending']), age);
+    assert.doesNotMatch(strings(tree), /There is no saved note|Nothing is remembered/, age);
+    up = true;
+    await press(tree, en['memory.retry']);
+    assert.ok(!strings(tree).includes(en['memory.pending']), age);
+    assert.ok(strings(tree).includes(en[age === 'teen' ? 'memory.teen.none' : 'memory.none']), age);
+    await act(async () => tree.unmount());
+  }
+});
+
+test('deleting the note on screen still says an earlier one is waiting', async t => {
+  asSubscriber();
+  local.set(FORGET, JSON.stringify(['earlier-token']));
+  const server = memoryServer((method, _path, auth) => {
+    if (method !== 'DELETE') return Response.json({ summary: 'A note.' });
+    return auth === 'Bearer earlier-token' ? Response.json({}, { status: 500 }) : Response.json({ deleted: true });
+  });
+  t.after(() => server.restore());
+  const tree = await mount('chatMemory', memoryOpts);
+  assert.match(strings(tree), /A note\./);
+  assert.ok(strings(tree).includes(en['memory.pending']));
+  await press(tree, en['memory.delete']);
+  await press(tree, en['memory.yes']);
+  assert.ok(strings(tree).includes(en['memory.done']));
+  assert.ok(strings(tree).includes(en['memory.pending']));
+  await act(async () => tree.unmount());
 });
 
 // Write your own night (Living in the end, Mindset door): adults on a paid plan only. ---------------------------

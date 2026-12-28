@@ -102,6 +102,7 @@
   "memory.teen.intro": "La memoria del chat es para personas de 18 años o más.",
   "memory.teen.kept": "Esta nota se guardó antes. El chat ya no la usa. Puedes borrarla ahora. También se elimina 30 días después de que termine un plan de pago.",
   "memory.teen.none": "No hay ninguna nota guardada.",
+  "memory.pending": "Una nota guardada antes aún no se ha borrado. La app lo intentará de nuevo cuando la abras.",
   "memory.teen.delete": "Borrar esta nota",
   "memory.teen.failed": "No pudimos revisar si hay una nota guardada. Revisa tu conexión e inténtalo de nuevo.",
   "voice.plain": "Moderna y sencilla",

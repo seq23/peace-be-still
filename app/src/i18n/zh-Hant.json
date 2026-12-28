@@ -102,6 +102,7 @@
   "memory.teen.intro": "聊天記憶僅適用於 18 歲及以上使用者。",
   "memory.teen.kept": "這則筆記是以前儲存的。聊天不再使用它。你現在就可以刪除；付費方案結束 30 天後它也會被刪除。",
   "memory.teen.none": "沒有已儲存的筆記。",
+  "memory.pending": "先前儲存的一則筆記還沒有刪除。下次開啟 App 時會再試。",
   "memory.teen.delete": "刪除這則筆記",
   "memory.teen.failed": "無法查看是否有已儲存的筆記。請檢查網路後再試一次。",
   "voice.plain": "平常的現代話",
