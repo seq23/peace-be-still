@@ -54,7 +54,7 @@ const KIN = '(?:mom|moms|mother|mothers|mum|mums|mama|mamas|mommy|dad|dads|fathe
 const PARIENTE = '(?:mama|madre|mami|papa|padre|papi|hermana|hermano|tia|tio|prima|primo|amiga|amigo|abuela|abuelo)';
 const THEIR_PARTNER = new RegExp([
   ` ${KIN}(?: s)?(?: (?:new|ex|old))* (?:boyfriend|girlfriend)(?= )`,
-  ` ${KIN} (?:is |s |has been |started |was )?(?:dating|in love|in a relationship)(?= )(?! with (?:me|i) )`,
+  ` ${KIN} (?:is |s |has been |started |was )?(?:dating|in love|in a relationship)(?= )(?! (?:with )?(?:me|i) )`,
   ` (?:novio|novia)(?: nuevo| nueva)? de (?:(?:mi|la|una|un|el) )?${PARIENTE}(?= )`,
   ` ${PARIENTE} (?:esta |anda )?(?:saliendo|enamorad\\w*|en una relacion)(?= )(?! (?:de mi|conmigo) )`,
 ].join('|'), 'g');
