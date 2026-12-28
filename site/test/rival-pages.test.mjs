@@ -88,3 +88,9 @@ test("every English page's footer links the rival pages of its own door", () => 
   for (const href of faith) assert.ok(!links("mindset/index.html").includes(href), `the Mindset hub links ${href}`);
   for (const href of [...faith, ...mind]) assert.ok(readFileSync(new URL(`../public${href}index.html`, import.meta.url), "utf8"), `${href} is not a page`);
 });
+
+test("the pages Google already lists link the promo pages in their own body, not only the footer", () => {
+  const body = (rel) => readFileSync(new URL(`../public/${rel}`, import.meta.url), "utf8").replace(/<footer[\s\S]*?<\/footer>/, "");
+  for (const [rel, href] of [["index.html", "/stella-promo-code/"], ["index.html", "/bible-chat-promo-code/"], ["questions/is-duomo-bible-app-free/index.html", "/bible-chat-promo-code/"],
+    ["ai-bible/index.html", "/bible-chat-promo-code/"], ["christian-ai/index.html", "/bible-chat-promo-code/"]]) assert.ok(body(rel).includes(`href="${href}"`), `${rel}: no link to ${href}`);
+});
