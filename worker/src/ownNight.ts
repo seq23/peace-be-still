@@ -147,7 +147,7 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
   let hashed = '';
   const region = regionOf(req.region ?? (request as unknown as { cf?: { country?: string } }).cf?.country);
   const crisis = (kind: CrisisKind, refund: boolean) => outcome({ kind: 'crisis', crisis: wireKind(kind), text: crisisText(kind, req.lang, 'adult', req.wish, 'mindset', region) }, refund);
-  const turns: Turn[] = [{ role: 'user', text: req.who ? `${req.wish}\n${req.who}` : req.wish, whole: true }];
+  const turns: Turn[] = [{ role: 'user', text: req.who ? `${req.wish}\n${req.who}` : req.wish, whole: story }];
 
   // 1. Intent phrases (code): the crisis card, and no AI model ever reads these words (the privacy policy's promise).
   const hit = phraseHit(turns);
