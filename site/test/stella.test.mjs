@@ -53,6 +53,13 @@ test("the top of each page is the answer, then not-affiliated, then what is free
   }
 });
 
+test("the side by side has our download card right under the first table, before the price table", () => {
+  const h = html[STELLA_VS];
+  const table = h.indexOf('data-label="Stella"'), card = h.indexOf('id="signup-stellaplus"'), next = h.indexOf("Prices, free use and privacy, side by side");
+  assert.ok(table > 0 && card > table && next > card, "first table, then the download card, then prices");
+  assert.match(h.slice(card, next), /apps\.apple\.com|\/go\/|play\.google\.com|class="stores"/, "the card has no store button");
+});
+
 test("the code page shows what we offer beside Stella first, with a download button under it, and stays honest", () => {
   const h = html[STELLA_PROMO], said = seen(main(h));
   const first = h.indexOf("Like Stella? Affirmations, dream-life sessions and offline listening, plus more"), button = h.indexOf('id="signup-stellaplus"'), next = h.indexOf("Is there a Stella promo code right now?");

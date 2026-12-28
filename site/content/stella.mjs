@@ -102,7 +102,7 @@ const onListing = read(listing("App Store listing"));
 // what its own listing or website says; ours is described exactly (one short moment), and "When Stella is the better choice" names its full stories.
 const featureRows = (src = "") => [
   row("Hear your dream life as if it is already true", `<strong>Yes.</strong> ${NIGHTS} whispered Imagination Nights. First one free, then one a week.`, `Yes${src}`),
-  row("Affirmations", "<strong>Yes, free,</strong> every morning.", `Yes${src}`),
+  row("Affirmations", "<strong>Yes, free,</strong> every morning.", `Yes, made for you${src}`),
   row("Made from what you want", "<strong>Yes, with a plan (adults).</strong> Type your wish, get one short moment written as if it has happened. Hear it in your phone's voice or, on iPhone, your own.", `Yes, full stories${src}`),
   row("Listen offline", "<strong>Yes, with a plan.</strong>", `Yes${src}`),
   row("Plus: made for falling asleep", "<strong>Yes, free.</strong> Dark screen, and a timer that fades the sound out.", `Not mentioned${src}`),
@@ -126,7 +126,7 @@ const promo = {
   heroNote: START,
   sections: [
     [`Like Stella? Affirmations, dream-life sessions and offline listening, plus more, for ${F.yearly} a year`, `${table([row("A year of paying", `<strong>${F.yearly}</strong>`, `${weeks(52)} at ${WEEK} a week. A longer plan could cost less.`), ...featureRows()])}
-<p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it (${listing("listing")}, read ${READ}). The ${WEEK} a week is from a ${out(WALK, "published walkthrough")} of its payment screen. The listing also shows prices up to ${HIGH} without saying how long they last.</p>
+<p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it. Stella's other answers come from that page too (${listing("listing")}, read ${READ}). The ${WEEK} a week is from a ${out(WALK, "published walkthrough")} of its payment screen. The listing also shows prices up to ${HIGH} without saying how long they last.</p>
 <p><a href="${STELLA_VS}">See the full side by side</a></p>
 <!-- signup:start stellaplus --><!-- signup:end -->`],
     ["Is there a Stella promo code right now?", `<p>Not one we could find. On ${READ} we read ${listing("Stella's US App Store listing")}, ${out(SITE, "its website")} and ${out(TERMS, "its terms")}, and searched the web for a promo, discount and referral code. None of them showed one. The codes that do come up belong to other businesses called Stella, such as clothing shops, and are not for this app.</p>
@@ -227,7 +227,8 @@ const versus = {
   heroNote: START,
   sections: [
     ["Like Stella? Affirmations, dream-life sessions and offline listening, plus more", `${table(featureRows(onListing))}
-<p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it (${listing("listing")}, read ${READ}).</p>`],
+<p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it (${listing("listing")}, read ${READ}).</p>
+<!-- signup:start stellaplus --><!-- signup:end -->`],
     ["Prices, free use and privacy, side by side", table(TABLE_ROWS)],
     ["What a night sounds like", `<p>An Imagination Night is a scene whispered to you on a dark screen. Press play, put the phone down, and the sleep timer fades it out. There are ${NIGHTS} of them.</p>
 <p>Stella is built around a new story with your name in it, read by a narrator you pick.${read(out(SITE, "its website"))}</p>`],
