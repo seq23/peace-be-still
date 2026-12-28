@@ -140,7 +140,7 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
     if (running) ctx.waitUntil(running.then(book, book).catch(() => logCode('OWN_NIGHT_SPEND_NOT_BOOKED')));
     else await book();
     const code = reply.kind === 'unavailable' ? `unavailable:${reply.reason}` : reply.kind;
-    ctx.waitUntil(bump(env.DB, day, `own_night:${code}`, 1).catch(() => undefined));
+    ctx.waitUntil(bump(env.DB, day, isTest && reply.kind === 'crisis' ? `test:own_night:${code}` : `own_night:${code}`, 1).catch(() => undefined));
     logCode('OWN_NIGHT', { outcome: code });
     return json(reply);
   };

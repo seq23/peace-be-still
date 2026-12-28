@@ -460,7 +460,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const metrics: Metrics = new Map();
   let meter: { paidUntil: number | null } | null = null;
   const write = async (counts: Metrics) => {
-    for (const [metric, n] of counts) await bump(env.DB, day, metric, n);
+    // A marked test message's crisis counts go under their own name, so the yearly count is people only (the new
+    // AI chat laws). Old counts are never edited.
+    for (const [metric, n] of counts) await bump(env.DB, day, isTest && metric.startsWith('crisis') ? `test:${metric}` : metric, n);
     if (meter) await addUserSpend(env.DB, who.installId, counts.get('paid_spend_micro') ?? 0, meter.paidUntil, now);
   };
   const flush = () => write(metrics);
