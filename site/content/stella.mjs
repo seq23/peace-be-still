@@ -128,6 +128,7 @@ const promo = {
 <p><a href="${STELLA_VS}">Peace Be Still vs Stella, side by side</a></p>`],
   ],
   faq: [
+    ["Is there a Stella discount code?", `We found no Stella discount code on ${READ}. A discount code and a promo code are the same thing for this app, and neither one is on its App Store listing, its website or its terms.`],
     ["Does Stella have a referral code?", `Its sign-up has a box for one, with a Skip button, as a published walkthrough shows. We found no public code to type there on ${READ}, and its App Store listing, website and terms do not mention one.`],
     ["Does Stella have a student discount?", "We found none on its App Store listing, its website or its terms."],
     ["Is there a Peace Be Still promo code?", `No, and you don't need one. The free version stays free, and a plan has just two US prices: ${PLANS}.`],
