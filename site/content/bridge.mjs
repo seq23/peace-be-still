@@ -22,7 +22,7 @@ const PRICE = `<p>Peace Be Still is {{stores.tag}}. It is free to download, with
 const app = (heading, lead) => [heading, `<p>${lead}</p>\n<p>${BRIDGE_LINE}</p>\n<ul>\n${FEAT.en.words}\n${FEAT.en.nights}\n${FEAT.en.chat}\n${FEAT.en.journal}\n</ul>\n${PRICE}`];
 const HONEST = `<p class="muted">A practice for your own mind and prayer life, not a promise of any result. It does not replace work, money advice, health care or other people's choices.</p>`;
 const KJV_SRC = ["King James Version (public domain in the US), quoted word for word from the stored text", "https://ebible.org/kjv/"];
-const RELATED = ["/questions/manifesting-and-the-bible/", "/questions/bible-verses-about-manifesting/", "/questions/law-of-attraction-in-the-bible/", "/questions/is-manifesting-christian/", "/compare/manifestation-apps/", "/mindset/"];
+const RELATED = ["/questions/manifesting-and-the-bible/", "/questions/bible-verses-about-manifesting/", "/questions/law-of-attraction-in-the-bible/", "/questions/is-manifesting-christian/", "/mindset/"];
 const rel = (self) => RELATED.filter((r) => r !== `/questions/${self}/`);
 
 export const BRIDGE = [

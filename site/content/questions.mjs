@@ -24,6 +24,8 @@ import { BRIDGE } from "./bridge.mjs";
 import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS, TEACHER_I18N, TEACHER_PATHS_ES } from "./teachers.mjs";
 import { claimText, priceLine } from "./parts.mjs";
 import { PROMO_PAGES } from "./promo-code.mjs";
+import { STELLA_PAGES } from "./stella.mjs";
+import { RIVAL_PROMO_PAGES } from "./rival-promo.mjs";
 import { CANCEL_PAGE, ES_CANCEL_PAGE, SHOTS, VIDEO, VIDEO_H, videoBlock, HUSH, freeCompare, freeChat, legal, signup, BIBLE_CHAT, BC_READ } from "./bible-chat.mjs";
 
 // A page with a MOVED line (site/src/app.js) is retired: its source stays, it is not built.
@@ -165,7 +167,7 @@ ${V("PSA 4:8")}`],
 <li><strong>The King James Version, word for word.</strong> The AI never writes a verse from memory. It names the reference; the app pastes the stored King James text.</li>
 </ul>`],
       ["Is the Black Bible chat a real pastor?", `<p>No. It is an AI helper, and it says so on every answer. It is not a pastor, a prophet or a person, and it never speaks as God or Jesus. Before your first free chat, the app tells you that what you type goes to free AI providers that may learn from it, so leave out names. If you mention self-harm or abuse, the app does not send it to the AI; it shows the 988 Suicide &amp; Crisis Lifeline and other help straight away.</p>`],
-      ["What does it cost?", `<p>The free version stays free: the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a daily declaration. The paid plan is $7.99 a month or $39.99 a year and adds unlimited chat, chat that remembers what you are carrying, and every past story. ${claimText("en")} There is no trial, no weekly plan and no ads, and you can cancel any time from the paid screen.</p>`],
+      ["What does it cost?", `<p>The free version stays free: the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), and a daily declaration. The paid plan is $7.99 a month or $39.99 a year and adds unlimited chat, chat that remembers what you are carrying (ages 18 and over), and every past story. ${claimText("en")} There is no trial, no weekly plan and no ads, and you can cancel any time from the paid screen.</p>`],
       ["Is the black version of Bible chat a different Bible?", `<p>No. The Bible is the same in every journey: the King James Version in English, and the Reina-Valera 1909 in Spanish. What changes is the voice of the chat and of the stories. The words of scripture are never changed.</p>
 ${V("MAR 4:39")}`],
     ],
@@ -199,7 +201,8 @@ ${SHOTS.chat(true)}
 ${SHOTS.stories()}
 </section>`],
       HUSH,
-      ["What is free in Bible Chat, and what is free here?", freeCompare()],
+      ["What is free in Bible Chat, and what is free here?", `${freeCompare()}
+<p class="muted">We make Peace Be Still, and we are not affiliated with Bible Chat or Book Vitals Inc.</p>`],
       ["What is a Bible chat?", `<p>It is a conversation with an AI about faith and scripture. You might ask what the Bible says about worry, how to pray for a friend, or what a hard passage means. The answer should be short, kind and rooted in named verses, and it should send you to your pastor for your own situation.</p>`],
       ["How accurate are Bible chat apps?", `<p>It varies, which is why the verse matters. YouVersion's founder and CEO, Bobby Gruenewald, said AI models misquote Scripture “at least 15% of the time,” and “Some of them as much as 60% of the time” (reported by <a rel="nofollow noopener" href="https://www.crosswalk.com/headlines/contributors/guest-commentary/ais-bible-misquotes-scripture-according-to-youversion-ceo.html">Crosswalk</a>, 18 Mar 2026). Those are his figures, not a test we ran.</p>
 <p>So ask any Bible chat for a verse you know well, and compare it with your own Bible. The words should match a named translation, and the reference should be one that exists.</p>
@@ -213,16 +216,16 @@ ${V("PRO 30:5-6")}`],
 </ul>`],
       ["What does Bible chat include free in Peace Be Still?", `<table class="t"><thead><tr><th>Free version, forever</th><th>Paid plan ($7.99 a month or $39.99 a year)</th></tr></thead><tbody>
 <tr><td>One chat a day, up to 5 messages, with a count of what is left (ages 13 to 17: one AI answer a day, no count)</td><td>${claimText("en")}</td></tr>
-<tr><td>The whole King James Bible to read, and most chapters read aloud</td><td>Chat that remembers what you are carrying</td></tr>
+<tr><td>The whole King James Bible to read, and most chapters read aloud</td><td>Chat that remembers what you are carrying (ages 18 and over)</td></tr>
 <tr><td>Today's Bible story</td><td>Every past story and longer reading plans</td></tr>
 <tr><td>Your first sleep night free, then one a week</td><td>A sleep session every night</td></tr>
 <tr><td>A daily declaration, basic 7-day plans, saved verses, journal, streak and share cards</td><td>Declaration topics and offline downloads</td></tr>
 </tbody></table>
-<p>There is no trial at all: the free version does not end, and a paid plan starts only when you choose it, with the price shown before you tap. No ads, free or paid.</p>`],
+<p>There is no trial at all: the free version does not end, and a paid plan starts only when you choose it, with the price shown before you tap. No ads, free or paid.</p>
+${signup("end")}`],
       ["Is there a Bible chat in a Black church voice or in Spanish?", `<p>Yes, both are in the app. <a href="/black-bible-chat/">Hush Harbor · Black Bible Chat &amp; Stories</a> answers in a Black church voice, and <a href="/es/chat-biblico-gratis/">Mi Refugio</a> is the whole chat in Spanish with the Reina-Valera 1909. The Bible text is the same; only the voice changes.</p>`],
       ["Is Peace Be Still out yet?", `<p>{{stores.out}}</p>`],
-      [null, `${signup("end")}
-${legal()}`],
+      [null, `${legal()}`],
     ],
     faq: [
       ["Is there a Bible chat app that is free without a subscription?", "Yes. Peace Be Still, {{stores.short}}, has a free version with one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), the whole King James Bible and today's story, with no subscription, no trial and no ads."],
@@ -236,10 +239,10 @@ ${legal()}`],
     alt: "/es/chat-biblico-gratis/",
   },
   {
-    ...D, updated: "2026-12-19", updatedText: "19 Dec 2026", lang: "en", door: "neutral", group: "Bible apps compared", path: "/bible-chat-alternative/",
+    ...D, updated: "2026-12-28", updatedText: "28 Dec 2026", lang: "en", door: "neutral", group: "Bible apps compared", path: "/bible-chat-alternative/",
     heroNote: priceLine("en"),
     title: "Bible Chat Alternative: No Trial, No Weekly Plan", plainTitle: true,
-    description: "What to check in any Bible chat app (price, trial, weekly plans, ads, renewal, verse accuracy) and a sourced comparison of four apps, checked 19 Dec 2026.",
+    description: "What to check in any Bible chat app (price, trial, weekly plans, ads, renewal, verse accuracy) and a sourced comparison of four apps, checked 28 Dec 2026.",
     h1: "Looking for a Bible chat alternative? What to compare first",
     definition: "A Bible chat alternative is another app you can switch to when the one you use costs too much, starts with a trial you did not want, or gets scripture wrong. Before switching, compare five things: the price in dollars, whether there is a trial, whether there is a weekly plan, whether there are ads, and whether the verses come from a real stored Bible.",
     quick: "Check the In-App Purchases list on the App Store page (it shows every price), read the description for the words “free trial” and “weekly”, and ask the chat for a verse you know by heart to see if it quotes it exactly.",
@@ -255,14 +258,15 @@ ${legal()}`],
 <li><strong>Ads.</strong> Check the description and the app's privacy label.</li>
 <li><strong>Scripture accuracy.</strong> Ask for a verse you know. A good app quotes it word for word from a named translation.</li>
 </ol>`],
-      ["How do Bible chat apps compare?", `<p>Facts below come only from each app's own App Store page (United States) as it read on 19 Dec 2026. Prices change; check the listing before you pay. “Not listed” means the listing does not say.</p>
+      ["How do Bible chat apps compare?", `<p>Facts below come from each app's own App Store page (United States) and, where the row says so, its own site, as read on 28 Dec 2026. Prices change; check the listing before you pay. “Not listed” means the listing does not say.</p>
 <table class="t"><thead><tr><th>App</th><th>Prices listed</th><th>Free trial</th><th>Weekly plan</th><th>Source</th></tr></thead><tbody>
-<tr><td>Peace Be Still</td><td>$7.99 a month or $39.99 a year</td><td>No trial</td><td>No</td><td>This site, checked 19 Dec 2026</td></tr>
-<tr><td>Bible Chat: Daily Devotional (Book Vitals Inc.)</td><td>Weekly $2.99 to $6.99; monthly $4.99 and $12.99; yearly $39.99 and $59.99</td><td>The description says “Start with a FREE 7-day trial” (re-checked 19 Dec 2026)</td><td>Yes: “our weekly plan at $4.99” (description, 19 Dec 2026)</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666">App Store listing</a>, checked 19 Dec 2026</td></tr>
-<tr><td>Haven - Bible Chat (E12 Holdings LLC)</td><td>“Unlimited” purchases from $4.99 to $19.99; billing periods not listed. The description says “Access to Haven requires a paid subscription” (19 Dec 2026)</td><td>Not listed</td><td>Not listed</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/haven-bible-chat/id6503387382">App Store listing</a>, checked 19 Dec 2026</td></tr>
-<tr><td>Creed: Bible Chat &amp; Companion (Lemon Tree Labs, Inc.)</td><td>From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99</td><td>Not listed</td><td>Not listed</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/creed-bible-chat-companion/id6747326744">App Store listing</a>, checked 19 Dec 2026</td></tr>
+<tr><td>Peace Be Still</td><td>$7.99 a month or $39.99 a year</td><td>No trial</td><td>No</td><td>This site, checked 28 Dec 2026</td></tr>
+<tr><td>Bible Chat: Daily Devotional (Book Vitals Inc.)</td><td>Weekly $2.99 to $6.99; monthly $4.99, $12.99 and $19.99; yearly $39.99 and $59.99</td><td>The description says “Start with a FREE 7-day trial” (re-checked 28 Dec 2026)</td><td>Yes: “our weekly plan at $4.99” (description, 28 Dec 2026)</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666">App Store listing</a>, checked 28 Dec 2026</td></tr>
+<tr><td>Haven - Bible Chat (E12 Holdings LLC)</td><td>“Unlimited” purchases from $4.99 to $19.99; billing periods not listed. The description says “Access to Haven requires a paid subscription” (28 Dec 2026)</td><td>Its site: “eligible new users can start with a free trial” (<a class="src" rel="nofollow noopener" href="https://havenbibleapp.com/">havenbibleapp.com</a>, 28 Dec 2026)</td><td>Not listed</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/haven-bible-chat/id6503387382">App Store listing</a>, checked 28 Dec 2026</td></tr>
+<tr><td>Creed: Bible Chat &amp; Companion (Lemon Tree Labs, Inc.)</td><td>From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99</td><td>Not listed</td><td>Not listed</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/creed-bible-chat-companion/id6747326744">App Store listing</a>, checked 28 Dec 2026</td></tr>
 </tbody></table>
-<p class="muted">Peace Be Still is not affiliated with Bible Chat, Haven, Creed or any app named here. Names are used only to identify the apps.</p>`],
+<p class="muted">Peace Be Still is not affiliated with Bible Chat, Haven, Creed or any app named here. Names are used only to identify the apps.</p>
+${signup("top")}`],
       ["What do App Store reviewers report? (Nov 2026)", `<ul>
 <li><strong>Bible Chat</strong> (500 most recent US reviews, 10 to 20 Nov 2026): 477 gave 4 or 5 stars and 19 gave 1 or 2. Most of the 19 mention price, the weekly plan or the trial.</li>
 <li><strong>Haven - Bible Chat</strong> (16 May to 19 Nov 2026): 263 gave 4 or 5 stars and 189 gave 1 or 2. Most of the 189 mention price, the subscription or the trial, and many say there is no free version.</li>
@@ -282,7 +286,7 @@ ${legal()}`],
       ["Is there a Bible chat with no weekly plan?", "Peace Be Still, {{stores.short}}, has no weekly plan: $7.99 a month or $39.99 a year, or the free version."],
       ["Is Peace Be Still part of Bible Chat?", "No. Peace Be Still is not affiliated with Bible Chat or any app named on this page."],
     ],
-    sources: [["Apple Support: Cancel a subscription from Apple", "https://support.apple.com/en-us/118428"], ["Google Play Help: Cancel, pause, or change a subscription", "https://support.google.com/googleplay/answer/7018481"]],
+    sources: [["Apple Support: Cancel a subscription from Apple", "https://support.apple.com/en-us/118428"], ["Google Play Help: Cancel, pause, or change a subscription", "https://support.google.com/googleplay/answer/7018481"], ["Haven: its site, read 28 Dec 2026", "https://havenbibleapp.com/", "nofollow"]],
     notAffiliated: true,
     related: ["/bible-chat-promo-code/", "/free-bible-chat/", "/questions/how-to-cancel-bible-app-subscription/", "/questions/haven-bible-chat/", "/christian-ai/"],
   },
@@ -338,7 +342,7 @@ ${legal()}`],
     sections: [
       ["¿Qué incluye gratis Mi Refugio?", `<table class="t"><thead><tr><th>Gratis, para siempre</th><th>Plan pagado ($7.99 al mes o $39.99 al año)</th></tr></thead><tbody>
 <tr><td>Un chat al día, hasta 5 mensajes (de 13 a 17 años: una respuesta de la IA al día)</td><td>${claimText("es")}</td></tr>
-<tr><td>La Biblia completa en la Reina-Valera 1909, para leer</td><td>Un chat que recuerda lo que estás cargando</td></tr>
+<tr><td>La Biblia completa en la Reina-Valera 1909, para leer</td><td>Un chat que recuerda lo que estás cargando (18 años o más)</td></tr>
 <tr><td>La historia bíblica del día</td><td>Todas las historias anteriores y caminos más largos</td></tr>
 <tr><td>Tu primera noche para dormir, después una por semana</td><td>Una sesión para dormir cada noche</td></tr>
 <tr><td>Una declaración diaria, planes de 7 días, versículos guardados, diario y tarjetas</td><td>Temas de declaraciones y descargas sin conexión</td></tr>
@@ -370,6 +374,8 @@ ${V("PSA 91:2", "es")}`],
   ...MINDSET,
   ...comparePages(),
   ...mindsetComparePages(),
+  ...STELLA_PAGES,
+  ...RIVAL_PROMO_PAGES,
   ...BRIDGE,
   ...TEACHER_PAGES,
   ...FAITH_WORDS,

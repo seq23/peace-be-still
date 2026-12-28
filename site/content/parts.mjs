@@ -67,6 +67,25 @@ export function storeWords(lang, store = storeConfig()) {
 }
 /** Fills every {{stores.<form>}} token in a built page or file. A token with no words for that language
  *  is a named stop, never left on a page. */
+// On a phone the table header is hidden and each cell names its own column (styles.css, td[data-label]),
+// so a cell without a name reads as a bare "No trial" / "No". The first cell of a row is the row's name.
+// A header's words: only the runs of text between its tags, so no "<" can ever reach the attribute.
+const headerText = (inner) => [...inner.matchAll(/(?:^|>)([^<>]*)/g)].map((m) => m[1]).join("").trim().replace(/"/g, "&quot;");
+export function labelTables(html) {
+  return html.replace(/<table class="t[^"]*"[^>]*>[\s\S]*?<\/table>/g, (table) => {
+    const head = /<thead>([\s\S]*?)<\/thead>/.exec(table);
+    if (!head) return table;
+    const cols = [...head[1].matchAll(/<(?:th|td)\b[^>]*>([\s\S]*?)<\/(?:th|td)>/g)].map((m) => headerText(m[1]));
+    return table.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/g, (row) => {
+      let i = -1;
+      return row.replace(/<(td|th)\b([^>]*)>/g, (tag, name, attrs) => {
+        i += 1;
+        return name === "td" && i > 0 && cols[i] && !/data-(label|app)=/.test(attrs) ? `<td data-label="${cols[i]}"${attrs}>` : tag;
+      });
+    });
+  });
+}
+
 export function fillStores(text, lang, store = storeConfig()) {
   const w = storeWords(lang, store);
   return String(text).replace(/\{\{stores\.(\w+)\}\}/g, (m, form) => {
@@ -273,6 +292,12 @@ const SIGNUP = {
   en: {
     age: "Ages 13 to 17: one AI answer a day.",
     top: () => ({ h: "Done paying by the week? Chat free tonight.", p: `Up to ${facts().free} free messages every day. No trial, no weekly plan, no card to start. The chat is in the iPhone and Android app, not on this website.`, b: "Get the free chat app" }),
+    // The Stella pages (content/stella.mjs): a Mindset block, with no faith words and no other app's price.
+    stellaplus: () => ({ h: "Try it tonight, free.", p: "Download Peace Be Still and hear your first Imagination Night. No card, no trial to cancel." }),
+    stella: () => ({ h: "Start tonight, free.", p: "A line to say out loud each morning, a private journal and one whispered night a week. Nothing billed by the week, and no card to start." }),
+    // The other promo code pages (content/rival-promo.mjs): the card under the table and the one after ours.
+    hallowplus: () => ({ h: "Start free tonight.", p: `A private journal, today&rsquo;s Bible story, the whole King James Bible and up to ${facts().free} chat messages a day. No card.` }),
+    hallow: () => ({ h: "Try it before the next renewal date.", p: "Get Peace Be Still on your phone and see whether it is enough for you. Nothing to type in and nothing to remember to cancel." }),
     nocode: () => ({ h: "No code. No trial. Just start.", p: `Up to ${facts().free} free messages every day. No trial, no weekly plan, no card to start. The chat is in the iPhone and Android app, not on this website.`, b: "Get the free chat app" }),
     middle: () => ({ h: "Hear the Bible in a Black church voice.", p: "Your first three Hush Harbor videos are free. So are today&rsquo;s story and the whole King James Bible.", b: "Get the app to watch free" }),
     end: () => ({ h: "Keep your $4.99 this week.", p: `Start free and stay free. Want unlimited Bible chat? ${facts().monthly} a month or ${facts().yearly} a year, price shown before you tap.`, small: paidSmallPrint("en"), b: "Get Peace Be Still free" }),
@@ -388,7 +413,19 @@ export function careLineHtml(lang, door = "neutral") {
 }
 
 // noMindset: a neutral page that is about the Bible chat only, so it carries no link to the Mindset door.
-export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral", noMindset = false) {
+// Our pages about other apps, linked from the footer of every English page of the same door: Search Console showed
+// "Referring page: none detected" for the promo pages (28 Dec 2026), so Google had only the sitemap to go on.
+// rivals = false: the crisis, privacy, terms and disclaimer pages and the country pages sell nothing, so they carry none.
+const RIVAL_LINKS = [
+  ["faith", "/bible-chat-promo-code/", "Bible Chat promo code"],
+  ["faith", "/bible-chat-alternative/", "Bible Chat alternative"],
+  ["mindset", "/stella-promo-code/", "Stella promo code"],
+  ["mindset", "/compare/manifestation-apps/", "Affirmation apps compared"],
+];
+const rivalLinks = (door) => RIVAL_LINKS.filter(([d]) => door === "neutral" || d === door)
+  .map(([, href, name]) => `      <a href="${href}">${name}</a>\n`).join("");
+
+export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral", noMindset = false, rivals = true) {
   const loc = LOCAL[lang];
   if (loc) return `<footer class="site-foot">
   <div class="wrap">
@@ -436,7 +473,7 @@ ${door === "faith" ? "" : `      <a href="/mindset/">Mindset</a>
 ${door === "mindset" ? "" : `      <a href="/prayer-points/">Prayer points &amp; vigils</a>
       <a href="/ko/" hreflang="ko" lang="ko">한국어 · 새벽기도</a>
       <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文 · 睡前祷告</a>
-`}      <a href="/es/" hreflang="es" lang="es">Español</a>
+`}${rivals ? rivalLinks(door) : ""}      <a href="/es/" hreflang="es" lang="es">Español</a>
     </nav>
 ${careLineHtml(lang, door)}  </div>
 </footer>`;

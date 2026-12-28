@@ -2,7 +2,7 @@
 // search engines drop near-copies (24 Dec 2026). Reads the built HTML, as a person gets it.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { APPS } from "../content/blitz-apps.mjs";
 import { facts } from "../content/parts.mjs";
 import { extractHtmlText } from "../../scripts/lib/html-text.mjs";
@@ -59,4 +59,53 @@ test("every rival page's sales box and our table row show the price the app char
     }
   }
   assert.ok(rows >= 3, `only ${rows} of our rows read`);
+});
+
+// The review of #366 (28 Dec 2026): three check dates on one page, one rival's phone-only claim its own
+// site contradicts, another app's subtitle, and a student price below ours left unsaid.
+test("a rival page shows one check date, and the facts the review corrected stay", () => {
+  for (const path of ["/questions/is-creed-bible-app-free/", "/questions/is-the-haven-bible-app-free/", "/questions/haven-bible-chat/"]) {
+    const main = html(path).match(/<main[\s\S]*?<\/main>/)[0];
+    // An app release date ("dated 10 Dec 2026") and the page publish date are not check dates.
+    const dates = text(main).replace(/(dated|Published) \d{1,2} \w{3} 2026/g, "").match(/\d{1,2} (?:Nov|Dec) 2026/g) || [];
+    assert.ok(dates.length >= 3, `${path}: only ${dates.length} dates read`);
+    assert.deepEqual([...new Set(dates)], ["28 Dec 2026"], path);
+  }
+  const haven = text(html("/questions/haven-bible-chat/"));
+  assert.doesNotMatch(haven, /is an iPhone app/);
+  assert.match(haven, /Daily Guidance, Study &amp; Prayer/);
+  assert.match(haven, /Daily verses and verse citations, per its listing/);
+  assert.doesNotMatch(haven, /Not described in the listing/);
+  assert.match(text(html("/questions/hallow-app-cost/")), /50% discount, about \$35 on the \$69\.99 yearly price, below our/);
+});
+
+test("every English page's footer links the rival pages of its own door", () => {
+  const foot = (rel) => readFileSync(new URL(`../public/${rel}`, import.meta.url), "utf8").match(/<footer[\s\S]*?<\/footer>/)[0];
+  const links = (rel) => [...foot(rel).matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  const faith = ["/bible-chat-promo-code/", "/bible-chat-alternative/"], mind = ["/stella-promo-code/", "/compare/manifestation-apps/"];
+  for (const rel of ["index.html", "questions/index.html", "about.html"]) for (const href of [...faith, ...mind]) assert.ok(links(rel).includes(href), `${rel}: no footer link to ${href}`);
+  for (const href of mind) assert.ok(links("mindset/index.html").includes(href), `the Mindset hub does not link ${href}`);
+  for (const href of faith) assert.ok(!links("mindset/index.html").includes(href), `the Mindset hub links ${href}`);
+  for (const href of [...faith, ...mind]) assert.ok(readFileSync(new URL(`../public${href}index.html`, import.meta.url), "utf8"), `${href} is not a page`);
+});
+
+test("the pages Google already lists link the promo pages in their own body, not only the footer", () => {
+  const body = (rel) => readFileSync(new URL(`../public/${rel}`, import.meta.url), "utf8").replace(/<footer[\s\S]*?<\/footer>/, "");
+  for (const [rel, href] of [["index.html", "/stella-promo-code/"], ["index.html", "/bible-chat-promo-code/"], ["questions/is-duomo-bible-app-free/index.html", "/bible-chat-promo-code/"],
+    ["ai-bible/index.html", "/bible-chat-promo-code/"], ["christian-ai/index.html", "/bible-chat-promo-code/"]]) assert.ok(body(rel).includes(`href="${href}"`), `${rel}: no link to ${href}`);
+});
+
+test("every indexed English page links its door's rival pages in the footer; the crisis, legal and country pages link none", () => {
+  const root = new URL("../public/", import.meta.url), none = /^(crisis|privacy|terms|disclaimer)\.html$|^(hk|kr|sg|tw)\/en\//;
+  const pages = readdirSync(root, { recursive: true }).map(String).filter((f) => f.endsWith(".html"));
+  const rivals = ["/bible-chat-promo-code/", "/bible-chat-alternative/", "/stella-promo-code/", "/compare/manifestation-apps/"];
+  let linked = 0, bare = 0;
+  for (const rel of pages) {
+    const page = readFileSync(new URL(rel, root), "utf8"), foot = page.match(/<footer class="site-foot"[\s\S]*?<\/footer>/)?.[0];
+    if (!foot || !/<html[^>]* lang="en/.test(page) || (!none.test(rel) && /<meta name="robots"[^>]*noindex/.test(page))) continue;
+    const has = rivals.filter((href) => foot.includes(`href="${href}"`));
+    if (none.test(rel)) { assert.deepEqual(has, [], `${rel} links a rival page`); bare++; }
+    else { assert.ok(has.length >= 2, `${rel}: its footer links ${has.length} rival pages`); linked++; }
+  }
+  assert.ok(linked >= 100 && bare >= 8, `read ${linked} linked and ${bare} bare pages`);
 });

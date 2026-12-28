@@ -374,8 +374,10 @@ function parseChat(body: unknown): ChatRequest | null {
  *  Anything not known to be adult is a teen (unknown age = teen). A request may only make routing
  *  stricter (a teen voice or a teen age field on an adult token), never looser. */
 export const teenInstall = (install: Pick<Install, 'age'>) => install.age !== 'adult';
+export const teenByAge = (install: Pick<Install, 'age'>, raw: Record<string, unknown> | null) =>
+  teenInstall(install) || raw?.age === 'teen' || raw?.ageBand === 'teen';
 export const teenRoute = (install: Pick<Install, 'age'>, raw: Record<string, unknown> | null, req: Pick<ChatRequest, 'voice'>) =>
-  teenInstall(install) || req.voice === 'teen' || raw?.age === 'teen' || raw?.ageBand === 'teen';
+  teenByAge(install, raw) || req.voice === 'teen';
 
 /** Mi Refugio, the Spanish voice or a Spanish phone: Spanish and the Reina-Valera 1909. A Korean or Chinese phone: the
  *  English prompt (base) told to answer in her language, quoting 개역한글 or the 1919 和合本, and every fixed reply
@@ -586,17 +588,19 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   };
   // The separate safety model (Workers AI, private) runs only to confirm a signal: the distress
   // pre-filter, or an answer model's own risk tag. Its own budget (SAFETY_MONTHLY_CAP_USD); past it,
-  // the phrases, the tags and the crisis model's instructions carry on.
+  // the phrases, the backup words, the tags and the crisis model's instructions carry on.
   // One read per message, shared by every caller (the pre-filter, a risk tag, the tripwire).
   let confirmed: CrisisLevel | null = null;
   let reading: Promise<CrisisLevel> | null = null;
   const confirm = (): Promise<CrisisLevel> => reading ??= timed('risk', (async () => {
-    if (!(await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10)))) { tally(metrics, 'safety_over_budget'); return (confirmed = { level: 'none', read: 'down' }); }
-    tally(metrics, 'safety_check'); route.safety = true;
-    const r = await deps.risk(env, turns).catch((): RiskVerdict => ({ verdict: 'down' }));
+    // Past the budget no model reads, the same as a reader that is down: the backup words still stand in (they cost nothing).
+    const budget = await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10));
+    if (budget) { tally(metrics, 'safety_check'); route.safety = true; } else tally(metrics, 'safety_over_budget');
+    const r: RiskVerdict = budget ? await deps.risk(env, turns).catch((): RiskVerdict => ({ verdict: 'down' })) : { verdict: 'down' };
     let c = crisisLevel(turns, r);
     // Her "yes, I'm safe" to the check-in is not a new high signal: she stays on the crisis model.
-    if (c.level === 'high' && saysSafe(lastAssistant, last)) c = { ...c, level: 'low' };
+    // Past the budget a high from the backup words keeps its card: the safer of the two.
+    if (budget && c.level === 'high' && saysSafe(lastAssistant, last)) c = { ...c, level: 'low' };
     return (confirmed = c);
   })());
 
@@ -809,8 +813,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     if (tag !== 'none' && !final) {
       tally(metrics, `risk_tag:${tag}`);
       const c = await confirm();
-      // With no confirmation (down, or past the safety budget) the tag decides: toward safety.
-      const level = c.level === 'none' && c.read === 'down' ? tag : c.level;
+      // With no confirmation (down, or past the safety budget) the tag decides, and unclear words never lower it: toward safety.
+      const unread = c.level === 'none' ? c.read === 'down' : c.level === 'low' && c.layer === 'floor+model-down';
+      const level = unread ? tag : c.level;
       if (level === 'high') return crisisReply(c.level === 'high' ? c.kind : 'unsure', c.level === 'high' ? c.layer : 'tag');
       if (level === 'low') { await flag(false); if (lane !== 'crisis') return answerOn('crisis', true); }
     } else if (lane === 'crisis' && tag === 'none') await calmTurn();
@@ -841,7 +846,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   }
 
   // Her memory note is private: never sent on the free lane she chose after her private messages.
-  const memory = paid.paid && lane !== 'free' ? await readMemory(env.DB, me.installId) : null;
+  // Chat memory is for ages 18 and over (her yes 28 Dec 2026): a 13 to 17 request, or one of unknown age, never reads or
+  // writes a note. Age alone decides, never the voice: an adult may choose the Teen voice in Settings and keeps her memory.
+  // A note saved before stays deletable and ages out with the plan (cleanup.ts).
+  const remembers = paid.paid && !teenByAge(me, raw);
+  const memory = remembers && lane !== 'free' ? await readMemory(env.DB, me.installId) : null;
   const system: Message[] = [{ role: 'system', content: v.prompt === 'mindset' ? [prompts.mindset, v.teen ? mindsetTeen : '', v.lang === 'es' ? spanishOnly : ''].filter(Boolean).join('\n') : prompts[v.prompt] }];
   // A Korean or Chinese phone: the English prompt, told to answer in her language and quote her Bible by reference only.
   const tongue = answerLanguage(v.lang);
@@ -885,10 +894,10 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     // Her memory note is rewritten every MEMORY_EVERY messages (not every one: it is a paid call), from
     // the turns since the last rewrite, so nothing she said in between is skipped; and on her first.
     const every = Math.max(1, int(env.MEMORY_EVERY, 3));
-    if (paid.paid && lane === 'paid' && (!memory || (row?.messages ?? 0) % every === 0)) {
+    if (remembers && lane === 'paid' && (!memory || (row?.messages ?? 0) % every === 0)) {
       const since = turns.slice(-(2 * every - 1)).filter(t => t.role === 'user').map(t => t.text).join('\n');
       ctx.waitUntil(remember(env, rungs, { installId: me.installId, day, now, paidUntil: paid.paidUntil, memory, user: since, answer: text }).catch(() => logCode('MEMORY_UPDATE_FAILED')));
-    } else if (paid.paid && lane === 'paid') tally(metrics, 'memory_skipped');
+    } else if (remembers && lane === 'paid') tally(metrics, 'memory_skipped');
   });
   // waitUntil: a read she no longer waits for still finishes, so its calls and cost are counted.
   const judge = (text: string, scripture: Scripture[]) => {
@@ -1334,7 +1343,7 @@ export function createApp(deps: Deps = realDeps) {
           const who = await install(request, env, deps.now(), RENEW_GRACE_DAYS);
           if (who === 'missing') return fail('CHAT_TOKEN_SECRET_MISSING', 503);
           if (!who) return json({ error: 'UNAUTHORIZED' }, 401);
-          await deleteMemory(env.DB, who.installId);
+          await deleteMemory(env.DB, who.installId, deps.now());
           return json({ deleted: true });
         }
         return json({ error: 'NOT_FOUND' }, 404);

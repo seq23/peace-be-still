@@ -11,7 +11,6 @@ import { MOVED } from "../src/app.js";
 import { MINDSET } from "../content/mindset.mjs";
 import { BRIDGE } from "../content/bridge.mjs";
 import { TEACHERS, TEACHER_BRIDGE, FAITH_WORDS, BY_LANG, KIND_OF } from "../content/teachers.mjs";
-import { mindsetComparePages } from "../content/compare.mjs";
 import { appStoreHref, claimHtml, facts, storeConfig } from "../content/parts.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
@@ -64,26 +63,21 @@ test("at least 24 English and 8 Spanish Mindset question pages are built (hard f
   }
 });
 
-// The Mindset vs pages (site/content/compare.mjs) are the one place a Mindset page brings in the Word, on
-// purpose (her ask 29 Nov 2026: "when on the new age side u can still bring in the word"): exactly those
-// pages, built from compare-mindset.json, and no other.
-// Plus the manifesting-and-the-Bible pages (site/content/bridge.mjs, her ask 29 Nov 2026), and no other.
-const VS_PAGES = new Set(mindsetComparePages().filter((p) => !MOVED[p.path]).map((p) => `${p.path.replace(/^\//, "")}index.html`));
+// The manifesting-and-the-Bible pages (site/content/bridge.mjs, her ask 29 Nov 2026) are the one place a
+// Mindset page brings in the Word, on purpose, and no other. The comparison page is an ordinary Mindset page
+// since 28 Dec 2026 (the two-door split).
 const TEACHER_BRIDGE_ALL = [...KIND_OF].filter(([, k]) => k === "bridge").map(([path]) => path);
 const BRIDGE_Q = new Set([...BRIDGE.map((p) => p.path), ...TEACHER_BRIDGE_ALL].map((p) => `${p.replace(/^\//, "")}index.html`));
-const BRIDGE_PAGES = new Set([...VS_PAGES, ...BRIDGE_Q]);
 
-test("no Mindset page carries a faith word (title, description, body, CTA and footer), the Mindset vs pages aside", () => {
+test("no Mindset page carries a faith word (title, description, body, CTA and footer), the bridge pages aside", () => {
   assert.ok(mindsetBuilt.length >= 34, `only ${mindsetBuilt.length} Mindset pages read`);
-  assert.equal(VS_PAGES.size, 1, "one comparison page holds every compared app");
   assert.equal(BRIDGE_Q.size, 12, "the four manifesting-and-the-Bible pages and the two Neville Goddard pages in each of 4 languages");
-  const hits = mindsetBuilt.filter((rel) => !BRIDGE_PAGES.has(rel)).map((rel) => [rel, seen(read(rel)).match(FAITH)?.[0]]).filter(([, w]) => w);
+  const hits = mindsetBuilt.filter((rel) => !BRIDGE_Q.has(rel)).map((rel) => [rel, seen(read(rel)).match(FAITH)?.[0]]).filter(([, w]) => w);
   assert.deepEqual(hits, []);
 });
 
-test("the Mindset vs and bridge pages bring in the Word only as stored King James verses, and sell Weave scripture in", () => {
-  for (const rel of BRIDGE_PAGES) {
-    assert.ok(rel.startsWith("compare/") || BRIDGE_Q.has(rel), `${rel}: a faith-word exemption outside /compare/ and the bridge pages`);
+test("the Mindset bridge pages bring in the Word only as stored King James verses, and sell Weave scripture in", () => {
+  for (const rel of BRIDGE_Q) {
     const html = read(rel);
     assert.equal(doorOf(html), "mindset", `${rel}: not a Mindset page`);
     // Each language's own Bible and its own name for the app's Weave scripture in switch (app/src/i18n).

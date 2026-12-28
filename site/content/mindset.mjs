@@ -608,7 +608,7 @@ ${CRISIS}`],
       ["Is there a free manifestation app?", "Many apps have a free version with limits. Check what stays free after any introductory period."],
       ["What is the safest way to try a subscription app?", "Use the free version first, and if you subscribe, note the renewal date and where you paid."],
     ],
-    related: ["/questions/free-affirmation-app/", "/questions/mindset-app/", "/questions/how-to-manifest/", "/mindset/"],
+    related: ["/questions/free-affirmation-app/", "/questions/mindset-app/", "/questions/how-to-manifest/", "/mindset/", "/compare/peace-be-still-vs-stella/"],
   }),
   en({
     slug: "gratitude-journal-prompts", group: G.journal, alt: "/es/preguntas/diario-de-gratitud/",
@@ -1260,7 +1260,7 @@ const HUB_EN = {
 </ul>`],
     ["What is free, and what does a plan add?", `<ul>
 <li><strong>Free, for good:</strong> the daily declaration, your first Imagination Night then one a week, one chat a day, and a private journal we never receive. No ads.</li>
-<li><strong>A plan (${F.monthly} a month or ${F.yearly} a year):</strong> chat that remembers what you share, a session every night, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
+<li><strong>A plan (${F.monthly} a month or ${F.yearly} a year):</strong> chat that remembers what you share (ages 18 and over), a session every night, declaration topics and offline downloads. No trial; cancel any time from the paid screen.</li>
 </ul>`],
   ],
   faq: [
@@ -1270,7 +1270,7 @@ const HUB_EN = {
     ["Can teenagers use it?", "Chat is for ages 13 and up. Under 13, the app sends no chat to our service."],
   ],
   relatedTitle: "Mindset questions",
-  related: [...EN.map((p) => p.path), "/questions/law-of-assumption-sleep-meditation/"],
+  related: [...EN.map((p) => p.path), "/questions/law-of-assumption-sleep-meditation/", "/compare/peace-be-still-vs-stella/"],
 };
 const HUB_ES = {
   ...DES, updated: "2026-12-24", updatedText: "24 dic 2026", lang: "es", door: "mindset", hub: true, claim: true, group: "Mentalidad", path: "/es/mentalidad/", alt: "/mindset/",
@@ -1299,7 +1299,7 @@ const HUB_ES = {
 </ul>`],
     ["¿Qué es gratis y qué suma un plan?", `<ul>
 <li><strong>Gratis, para siempre:</strong> la declaración diaria, tu primera Imagination Night y luego una por semana, un chat al día y un diario privado que nunca recibimos. Sin anuncios.</li>
-<li><strong>Un plan (${F.monthly} al mes o ${F.yearly} al año):</strong> chat que recuerda lo que compartes, una sesión cada noche, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.</li>
+<li><strong>Un plan (${F.monthly} al mes o ${F.yearly} al año):</strong> chat que recuerda lo que compartes (18 años o más), una sesión cada noche, temas de declaraciones y descargas sin conexión. Sin prueba; se cancela cuando quieras desde la pantalla de pago.</li>
 </ul>`],
   ],
   faq: [

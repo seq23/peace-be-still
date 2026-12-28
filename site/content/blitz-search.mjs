@@ -302,7 +302,9 @@ ${PLAY_STEPS}`],
 <tr><td>You pray in Spanish</td><td>Look at: Mi Refugio, inside Peace Be Still</td><td>Why: scripture from the Reina-Valera 1909, with whispered audio in Spanish</td></tr>
 </tbody></table>
 <p>Read 25 December 2026: ${a(L.youversion, "YouVersion listing")}, ${a(L.youversionSite, "YouVersion site")}, ${a(L.lifeChurch, "Life.Church beliefs")}, ${a(L.dwell, "Dwell listing")}, ${a(L.abide, "Abide listing")}, ${a(L.abideSite, "Abide site")}, ${a(L.lectio, "Lectio 365 listing")}.</p>
-<p>No app here replaces your church. For a question about your own life, ask your pastor.</p>`],
+<p>No app here replaces your church. For a question about your own life, ask your pastor.</p>
+<p><a href="/hallow-promo-code/">Staying with Hallow? How its promo codes and student half price work</a></p>
+<!-- signup:start hallowplus --><!-- signup:end -->`],
       ["When are YouVersion or Abide the better pick?", `<p><strong>YouVersion</strong> is the better pick when you want your church's translation, reading plans and no bill at all. <strong>Abide</strong> is the better pick when you want many different things to hear at night: it lists 365+ bedtime stories to choose from. Peace Be Still is narrower on purpose: the King James in English, whispered psalms, and a Bible chat.</p>`],
       ["What does Hallow say about non-Catholics?", `<p>From Hallow's help page (${a(L.hallowFaq, "Frequently asked questions")}, read 25 December 2026): to “Is Hallow only for Catholics?” it answers “No.” It says Hallow “is built in close collaboration with leaders of the Catholic Church” to keep content faithful to Church teaching, that it “welcomes people from every faith background”, and that “many non-Catholics use the app as a resource for prayer, meditation, and finding peace.”</p>
 <p>Its ${a(L.hallow, "App Store listing")} (read 25 December 2026) says the same in other words: content is “based on content from the approved Catholic Bible” and reviewed by senior Church leaders, and “it is meant as a resource for people of all faiths &amp; religions.”</p>`],

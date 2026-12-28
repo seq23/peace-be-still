@@ -75,7 +75,7 @@ export const SPEC = [
   { id: "o-method-manifestation", kind: "mind", group: "meth", keys: ["nights","own","journal"], sources: [], verses: [],
     related: ["/questions/369-method/","/questions/whisper-method/","/questions/manifest-a-specific-person/","/questions/sock-method/","/questions/lotus-method/","/questions/how-to-manifest/"] },
   { id: "neville-goddard", kind: "bridge", group: "nev", keys: ["nights","own","words","journal"], noLink: "nev", sources: ["nev","kjv"], verses: ["MAR 11:24","ROM 4:17"],
-    related: ["/questions/neville-goddard-books/","/questions/what-is-the-law-of-assumption/","/questions/neville-goddard-techniques/","/questions/manifesting-and-the-bible/","/questions/sats-method/","/mindset/"] },
+    related: ["/questions/neville-goddard-books/","/questions/what-is-the-law-of-assumption/","/questions/neville-goddard-techniques/","/questions/manifesting-and-the-bible/","/questions/is-manifesting-christian/","/questions/bible-verses-about-manifesting/","/questions/law-of-attraction-in-the-bible/","/questions/sats-method/","/mindset/"] },
   { id: "neville-goddard-books", kind: "bridge", group: "nev", keys: ["nights","own","words","journal"], noLink: "nev", sources: ["nev","kjv"], verses: ["HEB 11:1"],
     related: ["/questions/neville-goddard/","/questions/what-is-the-law-of-assumption/","/questions/neville-goddard-techniques/","/questions/manifesting-and-the-bible/","/mindset/"] },
   { id: "bible-affirmations", kind: "faith", sources: ["kjv"], verses: ["PHI 4:13","ISA 41:10","PSA 139:14","2TI 1:7","ROM 8:37","2CO 5:17","LAM 3:22-23","1PE 5:7","ISA 40:31","ROM 8:28","PHI 4:19","PSA 118:24"],

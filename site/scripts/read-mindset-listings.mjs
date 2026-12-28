@@ -61,8 +61,12 @@ async function readListing(row, get) {
   const url = x.trackViewUrl.split("?")[0];
   const page = await get(url);
   if (!page.ok) throw Error(`${url} ${page.status}`);
+  // The feature words a comparison cell rests on must still be in the listing (description or version notes).
+  const flat = (t) => String(t).replace(/\u2019/g, "'").replace(/\s+/g, " ");
+  const text = flat(`${x.description} ${x.releaseNotes ?? ""}`);
+  const goneQuotes = ["bedtime", "write"].filter((k) => row[k]?.quote && !text.includes(flat(row[k].quote)));
   // Our own row keeps no seller name (the repo is public).
-  return { app: x.trackName.replace(/^[⁠-⁤​-‏]+/, ""), ...(row.slug === "peace-be-still" ? {} : { owner: x.sellerName }), url, ratings: x.userRatingCount, ...parsePage(await page.text()), mentions: mentions(x.description) };
+  return { app: x.trackName.replace(/^[⁠-⁤​-‏]+/, ""), ...(row.slug === "peace-be-still" ? {} : { owner: x.sellerName }), url, ratings: x.userRatingCount, ...parsePage(await page.text()), mentions: mentions(x.description), ...(goneQuotes.length ? { goneQuotes } : {}) };
 }
 
 /** Reads every row. A failed read keeps the row's last listing (and its date) and marks lastTry. */

@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
+import { labelTables } from "../content/parts.mjs";
 import { join, relative } from "node:path";
 
 const pub = new URL("../public/", import.meta.url).pathname;
@@ -31,6 +32,31 @@ test("site/public is exactly what the builders make from today's source (rebuild
     assert.ok(files(out).length >= 200, `only ${files(out).length} files built`);
     assert.deepEqual(stalePages(out, pub), [], "run node site/scripts/build-seed-pages.mjs && node site/scripts/build-sitemap.mjs, then commit site/public");
   } finally { rmSync(out, { recursive: true, force: true }); }
+});
+
+test("a column name is the header's words only: no tag or half tag reaches the attribute", () => {
+  const table = (th) => labelTables(`<table class="t"><thead><tr><th></th><th>${th}</th></tr></thead><tbody><tr><th>a</th><td>b</td></tr></tbody></table>`);
+  assert.match(table('<a href="/x/">Price</a> "now"'), /data-label="Price &quot;now&quot;"/);
+  for (const th of ["<<b>script>Price", "Price<script", "a<<x>>b"]) {
+    assert.doesNotMatch(table(th).match(/data-label="[^"]*"/)[0], /<|script>/i, th);
+  }
+});
+
+test("on a phone every table cell names its column (the header row is hidden there)", () => {
+  let tables = 0;
+  const bare = [];
+  for (const file of files(pub).filter((f) => f.endsWith(".html"))) {
+    for (const [table] of readFileSync(file, "utf8").matchAll(/<table class="t[^"]*"[^>]*>[\s\S]*?<\/table>/g)) {
+      if (!table.includes("<thead>")) continue;
+      tables += 1;
+      for (const [row] of table.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)) {
+        const cells = [...row.matchAll(/<(?:td|th)\b[^>]*>/g)].map((m) => m[0]);
+        if (cells.slice(1).some((c) => c.startsWith("<td") && !/data-(label|app)=/.test(c))) bare.push(relative(pub, file));
+      }
+    }
+  }
+  assert.ok(tables >= 20, `only ${tables} tables with a header row were read`);
+  assert.deepEqual([...new Set(bare)], []);
 });
 
 test("a search-engine page in Spanish gets the Spanish store badges", () => {
