@@ -93,6 +93,7 @@ function parseCheck(raw: Record<string, unknown>): { wish: string; who: string; 
   return { wish: text, who: '', lang: raw.lang, region: typeof raw.region === 'string' && /^[A-Z]{2}$/.test(raw.region) ? raw.region : undefined };
 }
 
+export const STORY_CHECKS_DAILY = 30;
 const hope = (wish: string, who: string) => `<hope>${wish}</hope>${who ? `\n<people>${who}</people>` : ''}`;
 
 export async function ownNightScene(request: Request, env: Env, ctx: ExecutionContext, deps: Deps, install: InstallReader): Promise<Response> {
@@ -151,6 +152,13 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
   // 1. Intent phrases (code): the crisis card, and no AI model ever reads these words (the privacy policy's promise).
   const hit = phraseHit(turns);
   if (hit) return crisis(hit, false);
+  // A check of changed words costs no daily message, so each install gets STORY_CHECKS_DAILY of them a day: a loop
+  // must not spend the safety budget everyone shares. A count that cannot be read is no check, never "clear".
+  if (reading) {
+    const claim = await env.DB.prepare('INSERT INTO chat_short_day (day, device, n) VALUES (?, ?, 1) ON CONFLICT(day, device) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n')
+      .bind(day, `story-check:${who.installId}`, STORY_CHECKS_DAILY).first().then(row => (row === null ? 'used' : 'claimed'), () => 'unread');
+    if (claim !== 'claimed') return outcome({ kind: 'unavailable', reason: claim === 'used' ? 'limit' : 'busy' }, false);
+  }
   // 2. The private safety model reads every wish. A signal of any level is the card; a read that cannot happen
   //    (down, or the safety budget used) is no scene: she can write it herself.
   const read: RiskVerdict = await safetyBudgetLeft(env.DB, now, usd(env.SAFETY_MONTHLY_CAP_USD, 10))

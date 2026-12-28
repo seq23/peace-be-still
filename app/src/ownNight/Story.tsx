@@ -1,6 +1,6 @@
 // "Hear from your future self": her hope -> a story about one day after it came true, every word hers to change ->
 // read it in her own voice tonight, or keep the words. Nothing is kept or recorded until the server has read
-// exactly these words for crisis and refusals (a story as written has been; an edited one is sent again).
+// exactly these words (a story as written has been read; an edited one is sent again, for crisis only).
 import { useKeepAwake } from 'expo-keep-awake';
 import { getLocales } from 'expo-localization';
 import React, { useEffect, useRef, useState } from 'react';
@@ -43,8 +43,8 @@ type Props = {
   id?: string;
 };
 type Words = { id: string; wish: string; who: string; story: string; lang: 'en' | 'es'; recording?: string; recordingSeconds?: number };
-type Notice = 'busy' | 'offline' | 'limit' | 'checkBusy' | 'saveFailed' | 'full';
-const NOTICES = { busy: 'ownNight.story.busy', offline: 'ownNight.story.offline', limit: 'ownNight.story.limit', checkBusy: 'ownNight.story.checkBusy', saveFailed: 'ownNight.saveFailed', full: 'ownNight.full' } as const;
+type Notice = 'busy' | 'offline' | 'limit' | 'checkLimit' | 'checkBusy' | 'saveFailed' | 'full';
+const NOTICES = { busy: 'ownNight.story.busy', offline: 'ownNight.story.offline', limit: 'ownNight.story.limit', checkLimit: 'ownNight.story.checkLimit', checkBusy: 'ownNight.story.checkBusy', saveFailed: 'ownNight.saveFailed', full: 'ownNight.full' } as const;
 const REFUSED = { other: 'ownNight.story.refused', health: 'ownNight.story.refusedHealth', died: 'ownNight.story.refusedDied' } as const;
 
 const region = () => { try { return getLocales()[0]?.regionCode ?? undefined; } catch { return undefined; } };
@@ -65,6 +65,8 @@ export function OwnStoryScreen({ paid, lang, saved, write, check, report, consen
   const busy = useRef(false);
   // Nothing is sent before her yes to the services that read it; an unreadable answer counts as not yet.
   const agreed = useRef(false);
+  // The words the recording says (null: she changed them after recording it).
+  const spoken = useRef<string | null>(null);
   useEffect(() => { let live = true; void consent.given().then(yes => { if (live && yes) agreed.current = true; }, () => undefined); return () => { live = false; }; }, [consent]);
   useEffect(() => {
     let live = true;
@@ -76,6 +78,7 @@ export function OwnStoryScreen({ paid, lang, saved, write, check, report, consen
       if (!row) { setStep('missing'); return; }
       stored.current = true;
       cleared.current = row.scene;
+      spoken.current = row.recordingOld ? null : row.scene;
       setW({ id: row.id, wish: row.wish, who: row.who, story: row.scene, lang: row.lang, recording: row.recording, recordingSeconds: row.recordingSeconds });
       setStep('story');
     });
@@ -89,7 +92,7 @@ export function OwnStoryScreen({ paid, lang, saved, write, check, report, consen
     else if (result.kind === 'paused') setRefused(result.text);
     else if (result.kind === 'unavailable') {
       if (result.reason === 'locked') plans();
-      else setNotice(result.reason === 'limit' ? 'limit' : checking ? 'checkBusy' : result.reason === 'offline' ? 'offline' : 'busy');
+      else setNotice(result.reason === 'limit' ? (checking ? 'checkLimit' : 'limit') : checking ? 'checkBusy' : result.reason === 'offline' ? 'offline' : 'busy');
     }
   };
   /** One thing at a time: a second tap while the first is out does nothing. */
@@ -121,10 +124,11 @@ export function OwnStoryScreen({ paid, lang, saved, write, check, report, consen
     cleared.current = words;
     return true;
   }
+  const oldRecording = (words: Words) => !!words.recording && words.story.trim() !== spoken.current;
   async function keep(words: Words) {
     if (!stored.current && count.current >= SAVED_NIGHTS_MAX) { setNotice('full'); return false; }
     const night: SavedNight = { id: words.id, form: 'story', scene: words.story, wish: words.wish, who: words.who, lang: words.lang, minutes: 45, voice: 'mine', ai: true,
-      recording: words.recording, recordingSeconds: words.recordingSeconds, savedAt: Date.now() };
+      recording: words.recording, recordingSeconds: words.recordingSeconds, recordingOld: oldRecording(words) || undefined, savedAt: Date.now() };
     const result = await saved.save(night);
     if (!result.ok) { setNotice(result.reason === 'full' ? 'full' : 'saveFailed'); return false; }
     stored.current = true;
@@ -182,6 +186,7 @@ export function OwnStoryScreen({ paid, lang, saved, write, check, report, consen
   if (step === 'record') return <Reading words={w} back={() => setStep('story')} kept={kept}
     recorded={async (uri, seconds) => {
       const next = { ...w, recording: uri, recordingSeconds: seconds };
+      spoken.current = next.story.trim();
       if (!(await keep(next))) return false;
       setW(next);
       return true;
@@ -195,6 +200,7 @@ export function OwnStoryScreen({ paid, lang, saved, write, check, report, consen
       onChangeText={story => set({ story })} style={[input, { minHeight: 320, fontFamily: fonts.serif, fontSize: 19, lineHeight: 29 }]} />
     <ReportMoment report={report} labels={{ open: 'ownNight.story.report', sent: 'ownNight.story.report.sent' }} />
     {w.recording ? <PlayBack uri={w.recording} maxSeconds={STORY_RECORDING_MAX_SECONDS} /> : null}
+    {oldRecording(w) && <Body size={14}>{t('ownNight.story.oldRecording')}</Body>}
     {said}
     {(canRecord() || previewRecording(w.lang)) && <PillButton disabled={sending || !w.story.trim()}
       onPress={() => void once(async () => { if ((await isClear()) && (await keep(w))) setStep('record'); })}>{t('ownNight.story.record')}</PillButton>}

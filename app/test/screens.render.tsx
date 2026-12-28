@@ -7747,6 +7747,7 @@ test('a future-self story: recorded tonight, the words are kept first and the re
   await tick();
   const [row] = ownNightsSaved();
   assert.equal(row.recordingSeconds, 4);
+  assert.ok(!JSON.stringify(row).includes(HOPE), 'saving the recording does not write her hope onto the phone');
   assert.ok(String(row.recording).includes('/own-nights/') && phoneFiles().has(String(row.recording)), 'kept in the own-nights folder');
   assert.equal(sceneRequests.length, 1, 'the one request was the writing; the recording is never sent');
   await act(async () => tree.unmount());
@@ -7758,6 +7759,50 @@ test('a future-self story: recorded tonight, the words are kept first and the re
   await press(list, en['ownNight.edit']);
   assert.equal(inputs(list).length, 0, 'the moment editor does not open for a story');
   await act(async () => list.unmount());
+});
+
+test('a future-self story: words changed after recording are said to differ from the recording, then and when she comes back', async t => {
+  offerStory(t);
+  fakeAudio();
+  const note = en['ownNight.story.oldRecording'];
+  const tree = await writtenStory();
+  await press(tree, en['ownNight.story.record']);
+  await tick();
+  await press(tree, en['ownNight.story.record']);
+  await tick();
+  await press(tree, en['ownNight.stop']);
+  await tick();
+  await press(tree, en['common.back']);
+  assert.ok(!strings(tree).includes(note), 'the recording matches the words it was made from');
+  await act(async () => inputs(tree)[0].props.onChangeText(STORY + ' TEST one more line.'));
+  assert.ok(strings(tree).includes(note), strings(tree));
+  await act(async () => inputs(tree)[0].props.onChangeText(STORY));
+  assert.ok(!strings(tree).includes(note), 'put back as recorded, they match again');
+  await act(async () => inputs(tree)[0].props.onChangeText(STORY + ' TEST one more line.'));
+  answer({ kind: 'clear' });
+  await press(tree, en['ownNight.story.keep']);
+  await tick();
+  const [row] = ownNightsSaved();
+  assert.ok(row.recording && row.recordingOld, JSON.stringify(row));
+  await act(async () => tree.unmount());
+  const again = await asPaid(() => mount('ownNight', mindsetAdult, { form: 'story', id: String(row.id) }));
+  await tick();
+  assert.ok(strings(again).includes(note), strings(again));
+  await act(async () => again.unmount());
+});
+
+test('a future-self story: a day with too many checks says so, and keeps nothing unread', async t => {
+  offerStory(t);
+  fakeAudio();
+  const tree = await writtenStory();
+  await act(async () => inputs(tree)[0].props.onChangeText(STORY + ' TEST one more line.'));
+  answer({ kind: 'unavailable', reason: 'limit' });
+  await press(tree, en['ownNight.story.keep']);
+  await tick();
+  assert.ok(strings(tree).includes(en['ownNight.story.checkLimit']), strings(tree));
+  assert.ok(!strings(tree).includes(en['ownNight.story.limit']), 'not the message about writing a new story');
+  assert.equal(ownNightsSaved().length, 0);
+  await act(async () => tree.unmount());
 });
 
 test('a future-self story: a sample is offered only once its file answers', async t => {

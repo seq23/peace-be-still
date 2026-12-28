@@ -22,6 +22,8 @@ export type SavedNight = {
   recording?: string;
   /** How long the recording plays, for the night's schedule. */
   recordingSeconds?: number;
+  /** A story's words were changed after it was recorded, so the recording still says the old ones. */
+  recordingOld?: boolean;
   /** The moment came back from the AI (shown as written with AI), rather than written by her. */
   ai?: boolean;
   savedAt: number;
@@ -55,7 +57,7 @@ const valid = (n: unknown): n is SavedNight => {
     && typeof x.wish === 'string' && x.wish.length <= WISH_MAX && typeof x.who === 'string' && x.who.length <= WHO_MAX
     && (x.lang === 'en' || x.lang === 'es') && OWN_NIGHT_MINUTES.includes(x.minutes as OwnNightMinutes)
     && voiced && (x.recording === undefined || typeof x.recording === 'string')
-    && (x.ai === undefined || typeof x.ai === 'boolean') && typeof x.savedAt === 'number';
+    && (x.ai === undefined || typeof x.ai === 'boolean') && (x.recordingOld === undefined || typeof x.recordingOld === 'boolean') && typeof x.savedAt === 'number';
 };
 
 /** The stored text as rows: nights this version can read, and any it cannot (kept as they are). Throws if unreadable. */
@@ -131,8 +133,10 @@ export function createSavedNights(storage: NightStorage, removeFile: RemoveFile,
         if (at < 0 && nights.length >= SAVED_NIGHTS_MAX) return { ok: false, reason: 'full' };
         const old = at >= 0 ? nights[at] : null;
         // A new night keeps no copy of what she hoped for: nothing reads it after a save, and a copy here would
-        // outlive "Let this one go". A night already saved keeps what it has.
-        const next = at >= 0 ? nights.map((n, i) => (i === at ? clean : n)) : [{ ...clean, wish: '' }, ...nights];
+        // outlive "Let this one go". A night already saved keeps what it has, except a story: saving its
+        // recording is a second save, so a story never keeps the hope at all.
+        const row = clean.form === 'story' ? { ...clean, wish: '' } : clean;
+        const next = at >= 0 ? nights.map((n, i) => (i === at ? row : n)) : [{ ...row, wish: '' }, ...nights];
         await write(next, others);
         // An edit that replaced or dropped the recording deletes the old file (the new list is already saved).
         if (old?.recording && old.recording !== clean.recording) await removeFile(old.recording).catch(() => undefined);
