@@ -32,10 +32,10 @@ const WANT = {
   [HEADSPACE_PAGE]: {
     rival: "Headspace", door: "mindset", card: "headspaceplus",
     h1: `Headspace promo code? Students pay $9.99 a year. For everyone else, ours is ${F.yearly}`,
-    first: "Headspace has a real student plan: $9.99 a year in the US, on its own website",
+    first: "Yes, Headspace takes promo codes, on its own website at headspace.com/code.",
     small: "We have no Headspace codes to sell. Peace Be Still is not affiliated with Headspace Inc.",
     prices: ["$12.99", "$69.99", "$9.99"],
-    facts: ["https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008", "https://www.headspace.com/studentplan", "https://www.headspace.com/subscriptions"],
+    facts: ["https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008", "https://www.headspace.com/code", "https://www.headspace.com/studentplan", "https://www.headspace.com/subscriptions"],
     linkedFrom: ["/questions/how-to-cancel-headspace-subscription/", "/compare/manifestation-apps/"],
   },
 };

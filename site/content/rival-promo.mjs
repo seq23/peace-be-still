@@ -113,8 +113,9 @@ const hallow = {
   related: [],
 };
 
-// Headspace: a Mindset-door page (no faith words). The US App Store listing, and Headspace's own student and
-// subscription pages. Its help pages refused us, so nothing here comes from them.
+// Headspace: a Mindset-door page (no faith words). The US App Store listing, and Headspace's own redeem, student
+// and subscription pages. Its help pages refused us, so nothing here comes from them.
+const HS_CODE = "https://www.headspace.com/code";
 const HS_LIST = "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008";
 const HS_STUDENT = "https://www.headspace.com/studentplan";
 const HS_PLANS = "https://www.headspace.com/subscriptions";
@@ -141,11 +142,11 @@ const headspace = {
   lang: "en", door: "mindset", group: "Mindset: apps, privacy and cancelling", path: HEADSPACE_PAGE,
   title: "Headspace Promo Code or Discount Code: What Is Real",
   plainTitle: true,
-  description: `Headspace students pay ${HS_STUDENT_YEAR} a year on its own website. We saw no public promo code to type. Not a student? A year of Peace Be Still is ${F.yearly}.`,
+  description: `Headspace takes promo codes at headspace.com/code; we saw no public one to copy. Students pay ${HS_STUDENT_YEAR} a year. A year of Peace Be Still is ${F.yearly}.`,
   h1: `Headspace promo code? Students pay ${HS_STUDENT_YEAR} a year. For everyone else, ours is ${F.yearly}`,
   indexLabel: "Headspace promo code or discount code?",
-  indexNote: "The student price, what we found for everyone else, and a lower yearly price.",
-  definition: `Headspace has a real student plan: ${HS_STUDENT_YEAR} a year in the US, on its own website, read ${READ}. Its student page, plans page and App Store listing showed no promo code to type. Not a student? A year of Peace Be Still is ${F.yearly}, against ${HS_YEAR} listed for Headspace.`,
+  indexNote: "Where a Headspace code goes, the student price, and a lower yearly price.",
+  definition: `Yes, Headspace takes promo codes, on its own website at headspace.com/code. We saw no public code to copy. Students pay ${HS_STUDENT_YEAR} a year. Not a student? A year of Peace Be Still is ${F.yearly}, against ${HS_YEAR} listed for Headspace.`,
   smallPrint: "We have no Headspace codes to sell. Peace Be Still is not affiliated with Headspace Inc.",
   heroNote: `<p class="muted">Peace Be Still is our app. It is free to download, shows no ads and asks for no card to use the free version.</p>`,
   nearTop: true,
@@ -157,9 +158,9 @@ const headspace = {
     [`Like Headspace? Guided nights and calm daily practice, plus more, for ${F.yearly} a year`, `${sheet("Headspace", headspaceRows)}
 <p class="muted fine">Headspace's column comes from its ${src(HS_LIST, "US App Store listing")} and its ${src(HS_STUDENT, "student plan page")}, read ${READ}. "${NONE}" means its App Store description and update note do not name it.</p>
 <!-- signup:start headspaceplus --><!-- signup:end -->`],
-    ["Is there a Headspace promo code or discount code?", `<p><strong>If you study:</strong> Headspace's ${out(HS_STUDENT, "student plan page")} offers a year for ${HS_STUDENT_YEAR} in the US, which it calls 85% off. You need to be 18 or older and enrolled in college, university or another post-secondary program, and a service called SheerID checks that. The page also names the UK, Australia, Canada, France, Portugal and Spain.</p>
-<p>Once your student status can no longer be verified, after graduating for example, Headspace says it moves you to a year at 40% off and then to the regular annual price.</p>
-<p><strong>If you do not:</strong> we read the student page, the ${out(HS_PLANS, "plans page")} and the ${src(HS_LIST, "App Store listing")} on ${READ}, and none of them showed a code for you to type. Be careful with any site that wants your Headspace password or a card number in exchange for one.</p>`],
+    ["Is there a Headspace promo code or discount code?", `<p><strong>If you have a code:</strong> type it on Headspace's ${out(HS_CODE, "redeem page")}, which says it gets you a discounted subscription. We saw no public code to copy there, on its student page or plans page, or on its App Store listing, read ${READ}. Be careful with any site that wants your Headspace password or a card number in exchange for one.</p>
+<p><strong>If you study:</strong> Headspace's ${out(HS_STUDENT, "student plan page")} offers a year for ${HS_STUDENT_YEAR} in the US, which it calls 85% off. You need to be 18 or older and enrolled in college, university or another post-secondary program, and a service called SheerID checks that. The page also names the UK, Australia, Canada, France, Portugal and Spain.</p>
+<p>Once your student status can no longer be verified, after graduating for example, Headspace says it moves you to a year at 40% off and then to the regular annual price.</p>`],
     ["What Headspace costs without the student plan", `<p>Its App Store listing gives US prices of ${HS_MONTH} a month and ${HS_YEAR} a year. The same listing also shows $94.99 items, one named Headspace Plus, without saying how long they last. Its plans page points to a family plan as well.${read(src(HS_LIST, "App Store listing"), src(HS_PLANS, "plans page"))}</p>`],
     ["Just saw the renewal on your statement?", `<p>Removing the app from your phone does not end the billing. End it where you pay: our steps for <a href="/questions/how-to-cancel-headspace-subscription/">cancelling a Headspace subscription</a> cover its website, iPhone and Google Play, with what Headspace says about refunds.</p>`],
     [`Peace Be Still: what you get for nothing, and what ${F.yearly} adds`, HEADSPACE_OURS],
@@ -170,13 +171,14 @@ const headspace = {
 </ul>`],
   ],
   faq: [
-    ["Is there a Headspace discount code?", `Students get a year for ${HS_STUDENT_YEAR} in the US after SheerID verification. On ${READ} we saw no public code to type on its student page, plans page or listing.`],
+    ["Is there a Headspace discount code?", `Headspace redeems codes at headspace.com/code. On ${READ} we saw no public one to copy. Verified students get a year for ${HS_STUDENT_YEAR} in the US.`],
     ["How much is Headspace for students?", `${HS_STUDENT_YEAR} a year in the US on ${READ}, for verified post-secondary students aged 18 or older.`],
     ["How much is Headspace if I am not a student?", `Its US App Store listing gave ${HS_MONTH} a month or ${HS_YEAR} a year on ${READ}.`],
     ["Do I need a code for Peace Be Still?", `No. A year is ${F.yearly} and a month is ${F.monthly}, and the free version costs nothing.`],
   ],
   sources: [
     ["Headspace, US App Store listing", HS_LIST, "nofollow"],
+    ["Headspace: redeem a code", HS_CODE, "nofollow"],
     ["Headspace: student plan", HS_STUDENT, "nofollow"],
     ["Headspace: plans and prices", HS_PLANS, "nofollow"],
   ],
