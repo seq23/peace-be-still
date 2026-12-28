@@ -112,7 +112,7 @@ ${shorts.map((v) => `      <figure class="short-card">
   const relatedHtml = related.length ? `  <section class="qa related"><h2>${p.relatedTitle || t.more}</h2><ul>${related.map((r) => `<li><a href="${r.path}"${r.lang !== p.lang ? ` hreflang="${r.lang}"` : ""}>${r.indexLabel || r.h1}</a></li>`).join("")}</ul></section>` : "";
   const translations = (p.alts ?? []).filter(([lang, path]) => path !== p.path && LANGUAGE_NAME[lang]);
   const translationNav = translations.length ? `  <nav class="crumbs" aria-label="${LANGUAGE_LABEL[p.lang]}">${translations.map(([lang, path]) => `<a href="${path}" lang="${lang}" hreflang="${lang}">${LANGUAGE_NAME[lang]}</a>`).join(" · ")}</nav>\n` : "";
-  const pick = p.pick ? `  <aside class="pick" aria-label="${t.pick}"><span class="lab">${t.pick}</span>${p.pick}</aside>\n  <p class="muted disclosure">${es ? "Nosotros hacemos Peace Be Still, así que toma nuestra recomendación con eso en mente; cada dato sobre otras apps enlaza a su propia ficha." : "We make Peace Be Still, so weigh our pick accordingly; every fact about other apps links to their own listing."}</p>\n` : "";
+  const pick = p.pick ? `  <aside class="pick" aria-label="${t.pick}"><span class="lab">${t.pick}</span>${p.pick}</aside>\n  <p class="muted disclosure">${es ? "Nosotros hacemos Peace Be Still, así que toma nuestra recomendación con eso en mente; los datos sobre otras apps enlazan a la página donde los leímos." : "We make Peace Be Still, so weigh our pick accordingly; facts about other apps link to where we read them."}</p>\n` : "";
   const naNames = typeof p.notAffiliated === "string" ? p.notAffiliated : "Bible Chat";
   return `<!doctype html>
 <html lang="${p.lang}">

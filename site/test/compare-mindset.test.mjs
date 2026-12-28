@@ -215,3 +215,16 @@ test("no logo or implied link: names belong to their owners, nothing but our own
     for (const m of html.matchAll(/<a\b[^>]*href="(https?:\/\/(?!peacebestillapp\.com)[^"]+)"[^>]*>/g)) assert.match(m[0], /rel="nofollow noopener"/, `${p.path}: a followed outside link (${m[1]})`);
   }
 });
+
+test("a page that prints a price read off a payment screen never says every fact is from the listing", () => {
+  const shown = MINDSET_DATA.apps.filter((a) => a.paymentScreen);
+  assert.ok(shown.length, "no app carries a payment-screen price, so this checks nothing");
+  const everyFact = /every fact about (?:another|other) apps?[^.<]*listing/i;
+  for (const p of live) {
+    const html = built(p);
+    if (!/payment screen/.test(html)) continue;
+    assert.doesNotMatch(html, everyFact, `${p.path} says every fact is from a listing beside a price that is not`);
+    assert.match(html, /except Stella's weekly price, which is from a published walkthrough/);
+  }
+  assert.match("Every fact about another app is from its own US App Store listing", everyFact, "the old sentence no longer trips the check");
+});

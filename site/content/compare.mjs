@@ -349,7 +349,7 @@ export function mindsetComparePages(f = pageFacts(), data = MINDSET_DATA) {
     definition: `Peace Be Still is a manifesting and affirmation app with a free version that stays free: a line to say out loud every morning, a private journal, a whispered night once a week and a daily chat. A plan is ${plans}, with nothing billed by the week.`,
     heroNote: `<p class="muted">Free to start. No trial and no ads.</p>`,
     quick: `Choose Peace Be Still to picture what you hope for at night and say it out loud in the morning.</p>
-  <p class="muted">Every fact about another app is from its own US App Store listing, linked, with the day it was read.`,
+  <p class="muted">Facts about other apps come from their US App Store listings, except Stella's weekly price, which is from a published walkthrough; each is linked, with the day it was read.`,
     bestFor: "anyone choosing a manifesting, affirmation or sleep app.",
     // The pick box carries the "We make Peace Be Still" disclosure.
     pick: `<p><strong>Our pick: Peace Be Still.</strong></p>
