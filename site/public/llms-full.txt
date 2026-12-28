@@ -823,9 +823,11 @@ Peace Be Still is not affiliated with Stella or Perl Productions LLC.
 
 Free to download. No card, no trial, no ads. We make Peace Be Still.
 
-## Like Stella? Affirmations, dream-life sessions and offline listening, plus more
+## Like Stella? Affirmations, dream-life sessions and offline listening, plus more, for $39.99 a year
 
 | Peace Be Still | Stella
+
+A year of paying | $39.99 | $363.48 if you pay $6.99 a week for 52 weeks (the price shown in a published walkthrough). Its listing also shows prices up to $29.99 with no period stated, so a longer plan could cost less: check its payment screen. (walkthrough, listing, read 28 Dec 2026)
 
 Hear your dream life as if it is already true | Yes. 30 whispered Imagination Nights. First one free, then one a week. | Yes (App Store listing, read 28 Dec 2026)
 
@@ -858,8 +860,6 @@ Ages 13 to 17: one AI answer a day.
 What you can use without paying | A daily line, a journal, your first night then one a week, and one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day). It stays free. | Its website offers a free 7-day trial. Its App Store listing does not say what stays free. (website, listing, read 28 Dec 2026)
 
 Prices | $7.99 a month or $39.99 a year | Ten in-app prices from $6.99 to $29.99; the listing does not say how long each lasts. (App Store listing, read 28 Dec 2026)
-
-A year of paying | $39.99 | $363.48 if you pay $6.99 a week for 52 weeks (the price shown in a published walkthrough). Its listing also shows prices up to $29.99 with no period stated, so a longer plan could cost less: check its payment screen. (walkthrough, listing, read 28 Dec 2026)
 
 Whispered sessions for sleep | 30 Imagination Nights, on a dark screen, with a sleep timer that fades out | Its App Store listing does not mention sleep. (App Store listing, read 28 Dec 2026)
 
@@ -17250,31 +17250,25 @@ Free to download. No card, no trial, no ads. We make Peace Be Still.
 
 Stella is free to download, and its website offers a free 7-day trial. Its US App Store listing says some features need a paid subscription, and does not say which features, if any, stay free after a trial. We did not open an account to check. (listing, website, read 28 Dec 2026)
 
-## Every price on Stella's US listing
+## Every price on Stella's US listing, beside our $39.99 a year
 
-Price | Name on the listing | How long it lasts
+| Peace Be Still | Stella
 
-$6.99 | Stella - Unlimited | period not stated
+A year of paying | $39.99 | $363.48 if you pay $6.99 a week for 52 weeks (the price shown in a published walkthrough). Its listing also shows prices up to $29.99 with no period stated, so a longer plan could cost less: check its payment screen. (walkthrough, listing, read 28 Dec 2026)
 
-$6.99 | Stella - Unlimited | period not stated
+Every price listed | $7.99 a month or $39.99 a year | Ten in-app prices. Stella - Unlimited: $6.99, $6.99, $9.99, $12.99, $14.99, $19.99, $19.99, $29.99; Stella Unlimited: $7.99, $8.99. The listing does not say how long any of them lasts. (App Store listing, read 28 Dec 2026)
 
-$7.99 | Stella Unlimited | period not stated
+What you can use without paying | A daily line, a journal, your first night then one a week, and one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day). It stays free. | Its website offers a free 7-day trial. Its App Store listing does not say what stays free. (website, listing, read 28 Dec 2026)
 
-$8.99 | Stella Unlimited | period not stated
+## Try it tonight, free.
 
-$9.99 | Stella - Unlimited | period not stated
+Download Peace Be Still and hear your first Imagination Night. No card, no trial to cancel.
 
-$12.99 | Stella - Unlimited | period not stated
+-
 
-$14.99 | Stella - Unlimited | period not stated
+-
 
-$19.99 | Stella - Unlimited | period not stated
-
-$19.99 | Stella - Unlimited | period not stated
-
-$29.99 | Stella - Unlimited | period not stated
-
-From the US App Store listing, read 28 Dec 2026.
+Ages 13 to 17: one AI answer a day.
 
 ## What $6.99 a week adds up to
 

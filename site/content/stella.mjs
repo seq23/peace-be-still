@@ -160,8 +160,15 @@ const promo = {
   related: [STELLA_FREE, STELLA_VS],
 };
 
-const priceRows = LISTING.iap.slice().sort((a, b) => Number(a.price.slice(1)) - Number(b.price.slice(1)))
-  .map((i) => `<tr><td>${i.price}</td><td data-label="Name on the listing">${i.name}</td><td data-label="How long it lasts">period not stated</td></tr>`).join("\n");
+// Every price on the listing, under the name it is listed by, lowest first.
+const NAMED = [...new Set(LISTING.iap.map((i) => i.name))].map((name) =>
+  `${name}: ${LISTING.iap.filter((i) => i.name === name).map((i) => i.price).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))).join(", ")}`).join("; ");
+const FREE_ROW = row("What you can use without paying", `A daily line, a journal, your first night then one a week, and ${FREE_CHAT}. It stays free.`, `Its website offers a free 7-day trial. Its App Store listing does not say what stays free.${read(out(SITE, "website"), listing("listing"))}`);
+const PRICE_ROWS = [
+  YEAR_ROW,
+  row("Every price listed", PLANS, `${COUNT.replace(/^./, (c) => c.toUpperCase())} in-app prices. ${NAMED}. The listing does not say how long any of them lasts.${onListing}`),
+  FREE_ROW,
+];
 
 const free = {
   ...D, path: STELLA_FREE,
@@ -176,10 +183,8 @@ const free = {
   heroNote: START,
   sections: [
     ["What can you use without paying?", `<p>Stella is free to download, and ${out(SITE, "its website")} offers a free 7-day trial. Its ${listing("US App Store listing")} says some features need a paid subscription, and does not say which features, if any, stay free after a trial. We did not open an account to check.${read(listing("listing"), out(SITE, "website"))}</p>`],
-    ["Every price on Stella's US listing", `<table class="t"><thead><tr><th>Price</th><th>Name on the listing</th><th>How long it lasts</th></tr></thead><tbody>
-${priceRows}
-</tbody></table>
-<p class="muted">From ${listing("the US App Store listing")}, read ${READ}.</p>`],
+    [`Every price on Stella's US listing, beside our ${F.yearly} a year`, `${table(PRICE_ROWS)}
+<!-- signup:start stellaplus --><!-- signup:end -->`],
     [`What ${WEEK} a week adds up to`, `<p>A ${out(WALK, "published walkthrough of Stella's payment screen")} shows ${WEEK} a week.${read(out(WALK, "walkthrough"))} If you pay that:</p>
 <ul>
 <li>4 weeks: ${weeks(4)}</li>
@@ -204,11 +209,10 @@ ${priceRows}
 const PURPOSES = LISTING.purposes.length < 2 ? LISTING.purposes.join("") : `${LISTING.purposes.slice(0, -1).join(", ")} and ${LISTING.purposes.at(-1)}`;
 if (!PURPOSES) throw new Error("NAMED STOP [NO_STELLA_PURPOSES] the read listing has no data purposes");
 const TABLE_ROWS = [
-  row("What you can use without paying", `A daily line, a journal, your first night then one a week, and ${FREE_CHAT}. It stays free.`, `Its website offers a free 7-day trial. Its App Store listing does not say what stays free.${read(out(SITE, "website"), listing("listing"))}`),
+  FREE_ROW,
   // The one place for a new row: "Audio written for you" goes here, the day it is switched on (then change the
   // matching FAQ answer too). Nothing on the page hints at it until then.
   row("Prices", PLANS, `${COUNT.replace(/^./, (c) => c.toUpperCase())} in-app prices from ${LOW} to ${HIGH}; the listing does not say how long each lasts.${onListing}`),
-  YEAR_ROW,
   row("Whispered sessions for sleep", `${NIGHTS} Imagination Nights, on a dark screen, with a sleep timer that fades out`, `Its App Store listing does not mention sleep.${onListing}`),
   row("What your data is used for (App Store label)", "App Functionality only", `${PURPOSES}.${onListing}`),
 ];
@@ -226,7 +230,7 @@ const versus = {
   smallPrint: UNAFFILIATED,
   heroNote: START,
   sections: [
-    ["Like Stella? Affirmations, dream-life sessions and offline listening, plus more", `${table(featureRows(onListing))}
+    [`Like Stella? Affirmations, dream-life sessions and offline listening, plus more, for ${F.yearly} a year`, `${table([YEAR_ROW, ...featureRows(onListing)])}
 <p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it (${listing("listing")}, read ${READ}).</p>
 <!-- signup:start stellaplus --><!-- signup:end -->`],
     ["Prices, free use and privacy, side by side", table(TABLE_ROWS)],
