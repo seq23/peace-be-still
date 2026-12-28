@@ -73,6 +73,21 @@ test("the code page shows what we offer beside Stella first, with a download but
   assert.doesNotMatch(said, /same features|everything Stella/i, "claims more than we proved");
 });
 
+// Her ask, 28 Dec 2026: our price is in the first table a visitor meets on every Stella page (the live checker's rule).
+test("the first table on each page carries our yearly price beside Stella's, once, with the download card right under it", () => {
+  for (const path of [STELLA_PROMO, STELLA_FREE, STELLA_VS]) {
+    const h = html[path], start = h.indexOf('<table class="t">'), end = h.indexOf("</table>", start);
+    const table = h.slice(start, end), after = h.slice(end).split("<h2>")[0];
+    assert.ok(table.includes("A year of paying") && seen(table).includes(F.yearly), `${path}: our price is not in the first table`);
+    assert.match(after, /id="signup-stellaplus"/, `${path}: no download card right under the first table`);
+    assert.equal(h.match(/<td>A year of paying<\/td>/g).length, 1, `${path}: the year of paying is said twice`);
+    assert.ok((table.match(/<tr\b/g).length - 1) <= 9, `${path}: too many rows for a phone`);
+  }
+  // No Stella price is lost in the merged row.
+  const first = html[STELLA_FREE].slice(html[STELLA_FREE].indexOf('<table class="t">'), html[STELLA_FREE].indexOf("</table>"));
+  for (const { name, price } of STELLA.listing.iap) assert.ok(seen(first).includes(price) && seen(first).includes(name), `${name} ${price} dropped from the price page`);
+});
+
 test("a year of paying Stella is never compared as if its plan lengths were known", () => {
   // Its listing shows prices up to $29.99 with no period, which could be a longer, cheaper plan.
   const high = `$${Math.max(...STELLA.listing.iap.map((i) => Number(i.price.slice(1)))).toFixed(2)}`;
@@ -94,8 +109,8 @@ test("every Stella fact is linked and dated, and the listing read is the one the
     for (const m of main(h).matchAll(/<a\b[^>]*href="(https?:\/\/(?!peacebestillapp\.com)[^"]*(?:stella|screensdesign|priestess)[^"]*)"[^>]*>/gi)) assert.match(m[0], /rel="nofollow noopener"/, `${path}: a followed link to ${m[1]}`);
   }
   // Every Stella cell of the side by side carries its own link and date; our price rows come from facts().
-  const rows = [...html[STELLA_VS].matchAll(/<td data-label="Stella">([\s\S]*?)<\/td>/g)].map((m) => m[1]);
-  assert.ok(rows.length >= 5, `only ${rows.length} rows`);
+  const rows = [STELLA_VS, STELLA_FREE].flatMap((p) => [...html[p].matchAll(/<td data-label="Stella">([\s\S]*?)<\/td>/g)].map((m) => m[1]));
+  assert.ok(rows.length >= 8, `only ${rows.length} rows`);
   for (const cell of rows) assert.ok(/<a\b[^>]*href="https:/.test(cell) && cell.includes(`read ${READ}`), `a Stella cell with no link and date: ${seen(cell)}`);
 });
 
