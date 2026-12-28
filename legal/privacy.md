@@ -32,7 +32,7 @@ We do not store the text of your chat messages. Each one passes through our serv
 
 ## Paid chat memory
 
-Chat memory is for ages 18 and over. If you have a paid plan and are 18 or older, chat can remember what you are carrying. That memory is a short summary, at most 1,000 characters, stored on our service under an anonymous install id and sent with your messages so the answers remember. It is kept until you delete it in Settings, or until 30 days after your paid plan ends, whichever comes first. Memory is not updated on a day our safety check saw signs of self-harm or abuse, and a summary that mentions them is not saved. For ages 13 to 17, chat keeps no memory: a summary saved earlier is no longer sent to any AI model, you can delete it in Settings, and it is removed 30 days after the paid plan ends.
+Chat memory is for ages 18 and over. If you have a paid plan and are 18 or older, chat can remember what you are carrying. That memory is a short summary, at most 1,000 characters, stored on our service under an anonymous install id and sent with your messages so the answers remember. It is kept until you delete it in Settings, or until 30 days after your paid plan ends, whichever comes first. Memory is not updated on a day our safety check saw signs of self-harm or abuse, and a summary that mentions them is not saved. For ages 13 to 17, chat keeps no memory: a summary saved earlier is no longer sent to any AI model, you can delete it in Settings, and it is removed 30 days after the paid plan ends. If an adult age was corrected to 13 to 17, Settings no longer shows the earlier summary: app version 1.1.0 with its latest update deletes it, while on an older app it is no longer used and is removed 30 days after the paid plan ends.
 
 ## Sessions made for you
 
@@ -86,7 +86,7 @@ No ads, no ad SDKs and no analytics SDKs. The app does not track you across othe
 
 Peace Be Still asks for a birth year right after you choose a door, before any reading, story or chat.
 
-Under 13, the app sends no chat, memory, made-for-you session or install id to our service, and the birth year stays on the device. Audio files are fetched like any web file: the IP address is used only to deliver the file. The paid plan is not offered under 13. One exception: if an age is corrected to under 13, the app contacts our service, with the install id made earlier, only to delete the chat summary saved under it.
+Under 13, the app sends no chat, memory, made-for-you session or install id to our service, and the birth year stays on the device. Audio files are fetched like any web file: the IP address is used only to deliver the file. The paid plan is not offered under 13. One exception: if an age is corrected to under 13, app version 1.1.0 with its latest update contacts our service, with the install id made earlier, only to delete the chat summary saved under it. On an older app, that summary is no longer used after the correction and is removed 30 days after the paid plan ends.
 
 We do not knowingly collect personal information from children under 13. If you believe a child sent us information, write to info@peacebestillapp.com and we will delete it.
 
