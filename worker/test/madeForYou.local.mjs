@@ -402,7 +402,10 @@ test('the runner status reports queue depth, held rows and late promises for its
   await call(id.owner, { body: note });
   const status = async now => (await call(secret, { now, path: '/runner/status', body: {} })).json();
   assert.deepEqual(await status(at + HOUR()), { queue: 1, late: 0, held: 0, heldOnShare: 0, refusedFull: 0, oldestHours: 1 });
-  assert.equal((await status(tonight + MIN)).late, 1, 'past 08:00 the promise is broken and the runner says so');
+  // 06:00, two hours before the 08:00 she was shown: still time for the 06:25 job check to see it that morning.
+  assert.equal((await status(tonight - 2 * HOUR() - MIN)).late, 0);
+  assert.equal((await status(tonight - 2 * HOUR())).late, 1, 'unmade at 06:00, the runner says so');
+  assert.equal((await status(tonight + MIN)).late, 1, 'and past 08:00 it still does');
 });
 function HOUR() { return 3_600_000; }
 

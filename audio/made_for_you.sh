@@ -10,4 +10,6 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 git pull --rebase --autostash -q || echo "note: git pull failed; running on the code already here"
 PY="${PBS_WHISPER_PY:-$HOME/Work/codex-briefs/peace-be-still/voice-samples/.venv/bin/python}"
 SCRIPT="$PWD/audio/made_for_you.py"
+# The live API is public, not a secret; a value from the vault still wins.
+export PBS_MADE_FOR_YOU_API="${PBS_MADE_FOR_YOU_API:-https://peacebestillapp.com/api}"
 cd "${BOSS_OS_REPO:-$HOME/GitHub/boss-os}" && exec npm run -s vault:run -- "$PY" "$SCRIPT"
