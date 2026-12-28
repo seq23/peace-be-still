@@ -57,7 +57,7 @@ const OURS = `<p><strong>Free, and it stays free</strong></p>
 <p><strong>With a plan, ${PLANS}</strong></p>
 <ul>
 <li><strong>A whispered night every night,</strong> from ${NIGHTS} Imagination Nights, instead of one a week.</li>
-<li><strong>Write your own night</strong> (adults, in English or Spanish): type what you wish for, get one short moment written as if it has already happened, change any word, and hear it softly repeated as you fall asleep, in your phone's voice or your own recording.</li>
+<li><strong>Write your own night</strong> (adults, in English or Spanish): type what you wish for, get one short moment written as if it has already happened, change any word, and hear it softly repeated as you fall asleep, in your phone's voice or, on iPhone, your own recording.</li>
 <li>More topics for your morning line, chat that remembers what you share (up to ${F.paid} messages a day that the AI service does not use to improve its AI), and downloads for offline.</li>
 </ul>
 <p>Two prices, nothing billed by the week. Cancel any time.</p>
@@ -103,11 +103,9 @@ const onListing = read(listing("App Store listing"));
 const FEATURE_ROWS = [
   row("Hear your dream life as if it is already true", `<strong>Yes.</strong> ${NIGHTS} whispered Imagination Nights. First one free, then one a week.`, "Yes"),
   row("Affirmations", "<strong>Yes, free,</strong> every morning.", "Yes"),
-  row("Made from what you want", "<strong>Yes, with a plan (adults).</strong> Type your wish, get one short moment written as if it has happened.", "Yes"),
+  row("Made from what you want", "<strong>Yes, with a plan (adults).</strong> Type your wish, get one short moment written as if it has happened. Hear it in your phone's voice or, on iPhone, your own.", "Yes, full stories"),
   row("Listen offline", "<strong>Yes, with a plan.</strong>", "Yes."),
-  row("Plus: your own voice", "<strong>Yes, with a plan (adults).</strong> Record your moment and fall asleep to it.", "Not mentioned"),
   row("Plus: made for falling asleep", "<strong>Yes, free.</strong> Dark screen, and a timer that fades the sound out.", "Not mentioned"),
-  row("Plus: a private journal", "<strong>Yes, free.</strong> We never receive your entries.", "Not mentioned"),
   row("Plus: a chat to talk it through", `<strong>Yes, free:</strong> ${FREE_CHAT}.`, "Not mentioned"),
 ];
 const YEAR_ROW = row("A year of paying", `<strong>${F.yearly}</strong>`, `${weeks(52)} if you pay ${WEEK} a week for 52 weeks (the price shown in a published walkthrough). Its listing also shows prices up to ${HIGH} with no period stated, so a longer plan could cost less: check its payment screen.${read(out(WALK, "walkthrough"), listing("listing"))}`);
@@ -127,8 +125,8 @@ const promo = {
   smallPrint: `We don't sell Stella codes. ${UNAFFILIATED}`,
   heroNote: START,
   sections: [
-    [`What you like about Stella, plus more, for ${F.yearly} a year`, `${table([row("A year of paying", `<strong>${F.yearly}</strong>`, `${weeks(52)} at ${WEEK} a week`), ...FEATURE_ROWS])}
-<p class="muted fine">"Not mentioned" means Stella's App Store listing does not mention it (${listing("listing")}, read ${READ}). The ${WEEK} a week is from a ${out(WALK, "published walkthrough")} of its payment screen. The listing also shows prices up to ${HIGH} without saying how long they last, so a longer plan could cost less.</p>
+    [`Like Stella? Here is what you get for ${F.yearly} a year`, `${table([row("A year of paying", `<strong>${F.yearly}</strong>`, `${weeks(52)} at ${WEEK} a week. A longer plan could cost less.`), ...FEATURE_ROWS])}
+<p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it (${listing("listing")}, read ${READ}). The ${WEEK} a week is from a ${out(WALK, "published walkthrough")} of its payment screen. The listing also shows prices up to ${HIGH} without saying how long they last.</p>
 <p><a href="${STELLA_VS}">See the full side by side</a></p>
 <!-- signup:start stellaplus --><!-- signup:end -->`],
     ["Is there a Stella promo code right now?", `<p>Not one we could find. On ${READ} we read ${listing("Stella's US App Store listing")}, ${out(SITE, "its website")} and ${out(TERMS, "its terms")}, and searched the web for a promo, discount and referral code. None of them showed one. The codes that do come up belong to other businesses called Stella, such as clothing shops, and are not for this app.</p>
@@ -228,13 +226,13 @@ const versus = {
   smallPrint: UNAFFILIATED,
   heroNote: START,
   sections: [
-    ["What you like about Stella, plus more", `${table(FEATURE_ROWS)}
-<p class="muted fine">"Not mentioned" means Stella's App Store listing does not mention it (${listing("listing")}, read ${READ}).</p>`],
+    ["Like Stella? Here is what you get here", `${table(FEATURE_ROWS)}
+<p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it (${listing("listing")}, read ${READ}).</p>`],
     ["Prices, free use and privacy, side by side", table(TABLE_ROWS)],
     ["What a night sounds like", `<p>An Imagination Night is a scene whispered to you on a dark screen. Press play, put the phone down, and the sleep timer fades it out. There are ${NIGHTS} of them.</p>
 <p>Stella is built around a new story with your name in it, read by a narrator you pick.${read(out(SITE, "its website"))}</p>`],
     ["What is free, what a plan adds", OURS],
-    ["Write your own night", `<p>Adults on a plan can type what they wish for and get one short moment written as if it has already happened, in English or Spanish. Change any word, then hear it softly repeated as you fall asleep, in your phone's voice or your own recording. It is one short moment, not a full story.</p>`],
+    ["Write your own night", `<p>Adults on a plan can type what they wish for and get one short moment written as if it has already happened, in English or Spanish. Change any word, then hear it softly repeated as you fall asleep, in your phone's voice or, on iPhone, your own recording. It is one short moment, not a full story.</p>`],
     ["When Stella is the better choice", `<ul>
 <li>You want a new story made for you, with your name and the people you love in it, read by a narrator you pick. That is what Stella is built around.${read(out(SITE, "its website"))}</li>
 <li>You are happy with it and only wanted a lower price. Look for a longer plan on its payment screen before you renew.</li>
