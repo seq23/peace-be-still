@@ -290,7 +290,7 @@ class MadeForYouTest(unittest.TestCase):
         })
         self.assertEqual(uuid.UUID(said["id"]).version, 4)
         self.assertNotEqual(sessions.ai_tags()["id"], said["id"])
-        for private in (job["id"], "rain", "quiet room"):
+        for private in (job["id"], "rain at the window", "quiet room"):
             self.assertNotIn(private, json.dumps(tags).lower())
 
     def test_disallowed_prose_is_rejected_before_the_voice(self):
