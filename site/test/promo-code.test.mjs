@@ -9,7 +9,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
 import { FREE_LIMIT, PROMO_READ } from "../content/promo-code.mjs";
-import { BC_READ } from "../content/bible-chat.mjs";
 import { decodeEntities, extractHtmlText } from "../../scripts/lib/html-text.mjs";
 
 const pub = join(new URL("../../", import.meta.url).pathname, "site/public/");
@@ -49,7 +48,7 @@ test("the first screen: the answer, free with both limits, sign-up with both sto
   const h1 = promo.indexOf("<h1");
   const first = promo.slice(h1, promo.indexOf('<figure class="shot"', h1));
   const lead = plain(first.match(/<p class="lead"[^>]*>([\s\S]*?)<\/p>/)[1]).trim();
-  assert.match(lead, /^We looked on 22 Dec 2026 and found no public Bible Chat promo code\./);
+  assert.match(lead, /^We looked on 28 Dec 2026 and found no public Bible Chat promo code\./);
   assert.match(lead, /up to 5 messages every day, no trial\. Ages 13 to 17: one AI answer a day\.$/, "lead: free without its 5-message and teen limit");
   assert.ok(first.indexOf('class="lead"') < first.indexOf("not-affiliated") && first.indexOf("not-affiliated") < first.indexOf('id="signup-nocode"'), "order must be H1, lead, small print, sign-up block");
   assert.match(first, /href="\/api\/go\/app-store\?ct=bible-chat-promo-code"/, "App Store button not in the top block");
@@ -126,9 +125,10 @@ test("the 50 is small print: never in a headline, title, description or lead", (
 
 test("every rival price is dated and linked to its own listing", () => {
   assert.equal(PROMO_READ, "19 Dec 2026");
-  assert.equal(BC_READ, "22 Dec 2026");
   assert.ok(promo.includes(`href="${BIBLE_CHAT}"`), "Bible Chat listing not linked");
-  assert.match(plain(promo), /read 22 Dec 2026/);
+  // One honest check date on the Bible Chat promo page: nothing on it is dated earlier than its last read (19 Dec is the publish date).
+  assert.match(plain(promo), /read 28 Dec 2026/);
+  assert.deepEqual([...new Set(plain(promo).match(/\b\d{1,2} Dec 2026\b/g))].sort(), ["19 Dec 2026", "28 Dec 2026"]);
   for (const [h, title, host, read, day] of [[hallow, HALLOW_H2, "id1405323394", "28 Dec 2026", "2026-12-28"], [glorify, "Glorify promo code?", "id1490587079", "19 Dec 2026", "2026-12-19"]]) {
     const s = section(h, title);
     assert.ok(s.includes(`apps.apple.com/us/app/`) && s.includes(host), `${title}: listing link missing`);
@@ -149,7 +149,6 @@ test("the page links the comparison, the alternative page and the Hush Harbor pa
     assert.ok(promo.includes(`href="${href}"`), `no link to ${href}`);
     assert.ok(existsSync(join(pub, href, "index.html")), `${href} does not exist`);
   }
-  assert.doesNotMatch(promo, /<table/, "a table on the promo page (no duplicated comparison tables)");
   assert.doesNotMatch(plain(promo), /Black Bible Stories/);
 });
 
@@ -172,7 +171,7 @@ test("the promo page has a Hallow, Haven and Creed section: not ours, not them, 
     const words = plain(s).trim();
     assert.ok(words.startsWith(`${h2} We don't sell ${rival} codes. Peace Be Still is not affiliated with ${rival}.`), `${rival}: first line: ${words.slice(0, 160)}`);
     assert.ok(s.includes("apps.apple.com/us/app/") && s.includes(id), `${rival}: listing link`);
-    assert.match(words, /read 23 Dec 2026/, `${rival}: read date`);
+    assert.match(words, /read 28 Dec 2026/, `${rival}: read date`);
     assert.ok(s.includes(`href="${ours}"`), `${rival}: no link to ${ours}`);
     assert.ok(promo.slice(promo.indexOf("<h2>Sources</h2>")).includes(id), `${rival}: listing missing from Sources`);
   }
@@ -240,4 +239,44 @@ test("competitor pages carry their own facts and link the shared answers instead
     assert.match(h, /checked 28 Dec 2026/, `${rel}: no date on the facts`);
   }
   assert.doesNotMatch(html("questions/haven-bible-chat/"), /English only|12\+/, "stale Haven facts");
+});
+
+// The live check of 28 Dec 2026 (skill promo-code-hack): a table, a store button right under it, the
+// not-affiliated line above it, and "referral code" answered on the promo page.
+const TABLE_PAGES = ["bible-chat-promo-code/", "compare/peace-be-still-vs-bible-chat/", "bible-chat-alternative/", "free-bible-chat/"];
+const rows = (h) => [...h.matchAll(/<tr>[\s\S]*?<\/tr>/g)].map((m) => plain(m[0]));
+
+test("each Bible Chat page has one comparison table with a download button right under it and 'not affiliated' above it", () => {
+  for (const rel of TABLE_PAGES) {
+    const h = html(rel);
+    assert.equal(h.split("<table").length - 1, 1, `${rel}: it needs exactly one comparison table`);
+    const at = h.indexOf("<table");
+    assert.match(plain(h.slice(h.indexOf("<main"), at)), /not affiliated/i, `${rel}: no not-affiliated line above the table`);
+    const under = h.slice(h.indexOf("</table>"));
+    const button = under.indexOf("/api/go/app-store");
+    assert.ok(button > 0, `${rel}: no store button under the table`);
+    const between = under.slice(0, button);
+    assert.doesNotMatch(between, /<h2(?![^>]*id="signup-)/, `${rel}: another section sits between the table and the store button`);
+    assert.ok(plain(between).length < 700, `${rel}: too much text between the table and the store button`);
+  }
+});
+
+test("the promo page's own table is not a copy of the compare page's, and it answers 'referral code'", () => {
+  const theirs = new Set(rows(html("compare/peace-be-still-vs-bible-chat/")).slice(1));
+  assert.deepEqual(rows(promo).slice(1).filter((r) => theirs.has(r)), [], "rows copied from the compare page");
+  assert.match(plain(promo), /referral code/i);
+});
+
+// PR 368 review: Bible Chat's listing says "weekly plan at $4.99 or opt for extended plans".
+test("no page says Bible Chat's trial leads to the weekly plan only", () => {
+  let read = 0;
+  for (const rel of [...TABLE_PAGES, "questions/how-to-cancel-bible-chat-subscription/"]) {
+    const text = plain(html(rel));
+    for (const [said] of text.matchAll(/7[- ]days?\b[^$”]{0,80}\$4\.99(?:(?!\. ).){0,80}/g)) {
+      read += 1;
+      assert.match(said, /extended|longer/i, `${rel}: ${said}`);
+    }
+    assert.doesNotMatch(text, /\$4\.99 after (its|the) trial/i, rel);
+  }
+  assert.ok(read >= 4, `only ${read} trial sentences were read`);
 });
