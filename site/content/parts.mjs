@@ -410,6 +410,17 @@ export function careLineHtml(lang, door = "neutral") {
 }
 
 // noMindset: a neutral page that is about the Bible chat only, so it carries no link to the Mindset door.
+// Our pages about other apps, linked from the footer of every English page of the same door: Search Console showed
+// "Referring page: none detected" for the promo pages (28 Dec 2026), so Google had only the sitemap to go on.
+const RIVAL_LINKS = [
+  ["faith", "/bible-chat-promo-code/", "Bible Chat promo code"],
+  ["faith", "/bible-chat-alternative/", "Bible Chat alternative"],
+  ["mindset", "/stella-promo-code/", "Stella promo code"],
+  ["mindset", "/compare/manifestation-apps/", "Affirmation apps compared"],
+];
+const rivalLinks = (door) => RIVAL_LINKS.filter(([d]) => door === "neutral" || d === door)
+  .map(([, href, name]) => `      <a href="${href}">${name}</a>\n`).join("");
+
 export function footerHtml(lang, updated = "18 Nov 2026", door = "neutral", noMindset = false) {
   const loc = LOCAL[lang];
   if (loc) return `<footer class="site-foot">
@@ -458,7 +469,7 @@ ${door === "faith" ? "" : `      <a href="/mindset/">Mindset</a>
 ${door === "mindset" ? "" : `      <a href="/prayer-points/">Prayer points &amp; vigils</a>
       <a href="/ko/" hreflang="ko" lang="ko">한국어 · 새벽기도</a>
       <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文 · 睡前祷告</a>
-`}      <a href="/es/" hreflang="es" lang="es">Español</a>
+`}${rivalLinks(door)}      <a href="/es/" hreflang="es" lang="es">Español</a>
     </nav>
 ${careLineHtml(lang, door)}  </div>
 </footer>`;

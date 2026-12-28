@@ -78,3 +78,13 @@ test("a rival page shows one check date, and the facts the review corrected stay
   assert.doesNotMatch(haven, /Not described in the listing/);
   assert.match(text(html("/questions/hallow-app-cost/")), /50% discount, about \$35 on the \$69\.99 yearly price, below our/);
 });
+
+test("every English page's footer links the rival pages of its own door", () => {
+  const foot = (rel) => readFileSync(new URL(`../public/${rel}`, import.meta.url), "utf8").match(/<footer[\s\S]*?<\/footer>/)[0];
+  const links = (rel) => [...foot(rel).matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  const faith = ["/bible-chat-promo-code/", "/bible-chat-alternative/"], mind = ["/stella-promo-code/", "/compare/manifestation-apps/"];
+  for (const rel of ["index.html", "questions/index.html", "about.html"]) for (const href of [...faith, ...mind]) assert.ok(links(rel).includes(href), `${rel}: no footer link to ${href}`);
+  for (const href of mind) assert.ok(links("mindset/index.html").includes(href), `the Mindset hub does not link ${href}`);
+  for (const href of faith) assert.ok(!links("mindset/index.html").includes(href), `the Mindset hub links ${href}`);
+  for (const href of [...faith, ...mind]) assert.ok(readFileSync(new URL(`../public${href}index.html`, import.meta.url), "utf8"), `${href} is not a page`);
+});
