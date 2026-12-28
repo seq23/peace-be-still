@@ -74,7 +74,7 @@ export function phoneVoice(scene: string, lang: 'en' | 'es'): VoiceOutput {
 
 const FADE_STEP_MS = 50;
 /** Her recording, once per saying; a file that is missing, will not play or never ends is a failed saying, never a hang. */
-export function recordingVoice(ref: string, fade = false): VoiceOutput {
+export function recordingVoice(ref: string, fade = false, maxSeconds: number = RECORDING_MAX_SECONDS): VoiceOutput {
   let player: AudioPlayer | null = null;
   let settle: (() => void) | null = null;
   const release = () => { player?.pause(); player?.remove(); player = null; };
@@ -94,7 +94,7 @@ export function recordingVoice(ref: string, fade = false): VoiceOutput {
         clearTimeout(timer); sub?.remove(); settle = null;
         if (error) reject(error); else resolve();
       };
-      const timer = setTimeout(() => done(new Error('RECORDING_TIMEOUT')), (RECORDING_MAX_SECONDS + 15) * 1000);
+      const timer = setTimeout(() => done(new Error('RECORDING_TIMEOUT')), (maxSeconds + 15) * 1000);
       sub = current.addListener('playbackStatusUpdate', status => { if (status.didJustFinish) done(); });
       settle = () => done();
       try { current.play(); } catch (error) { done(error); }

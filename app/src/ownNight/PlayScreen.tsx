@@ -27,11 +27,13 @@ type Props = {
   children?: React.ReactNode;
   /** Said before it starts. */
   readyText: string;
+  /** Said while it plays, when the usual "until this time, the voice grows quieter" is not what happens. */
+  playingText?: string;
   /** The recording is gone: said instead of the night's state, and the night does not start. */
   missing: string | null;
 };
 
-export function NightScreen({ runner, minutes, close, tag, title, meta, children, readyText, missing }: Props) {
+export function NightScreen({ runner, minutes, close, tag, title, meta, children, readyText, playingText, missing }: Props) {
   const t = useT('journey');
   const { settings } = useSettings();
   const { paid, known } = usePurchases();
@@ -76,7 +78,7 @@ export function NightScreen({ runner, minutes, close, tag, title, meta, children
       </View>
       {children}
       <Text accessibilityLiveRegion="polite" style={s.note}>
-        {missing ? missing : state.paused ? t('ownNight.paused') : state.error === 'voice' ? t('ownNight.voiceFailed') : state.playing && endsAt ? t('ownNight.endsAt', { time: endsAt }) : state.finished ? t('ownNight.ended') : readyText}
+        {missing ? missing : state.paused ? t('ownNight.paused') : state.error === 'voice' ? t('ownNight.voiceFailed') : state.playing && endsAt ? playingText ?? t('ownNight.endsAt', { time: endsAt }) : state.finished ? t('ownNight.ended') : readyText}
       </Text>
       <Pressable onPress={state.paused ? keepGoing : toggle} disabled={blocked} accessibilityRole="button" accessibilityState={{ disabled: blocked }}
         style={[s.pill, blocked && { opacity: 0.55 }]}>
