@@ -177,10 +177,26 @@ def transcribe(path: Path, lang: str, hint_words: str = "", parts: list | None =
         (audio[int(a * 16000):int(b * 16000)], hint(words, lang)) for a, b, words in parts]
     out = []
     for x, h in pieces:
-        segs, _ = judge_model().transcribe(speech_only(x), language=lang, beam_size=5,
-                                           condition_on_previous_text=False, hotwords=h or None)
-        out += [s.text.strip() for s in segs]
+        out += [s.text.strip() for s in judge_segments(speech_only(x), language=lang, beam_size=5,
+                                                       condition_on_previous_text=False, hotwords=h or None)]
     return " ".join(out)
+
+
+def judge_segments(audio, **options) -> list:
+    """The judge's segments, heard to the end. CTranslate2 calls its Metal backend experimental, and it can
+    die part-way through a decode ("IndexError: vector", on a 60 s clip as on a whole session). That audio
+    is then heard again on the CPU, which judges the rest of this process too. A CPU failure is raised."""
+    model = judge_model()
+    try:
+        return list(model.transcribe(audio, **options)[0])
+    except (IndexError, RuntimeError) as e:
+        if getattr(getattr(model, "model", None), "device", None) != "mps":
+            raise
+        print(f"note: whisper on MPS failed ({str(e)[:80]}); hearing this again on the CPU", file=sys.stderr)
+    del model   # the Metal copy is let go before the CPU one loads
+    os.environ["PBS_WHISPER_DEVICE"] = "cpu"
+    _MODELS.pop(JUDGE_MODEL, None)
+    return list(judge_model().transcribe(audio, **options)[0])
 
 
 def aligned(script: str, transcript: str, lang: str) -> tuple[list[str], list[str], list[int | None], int]:

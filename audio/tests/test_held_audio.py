@@ -3,6 +3,7 @@ and the fix (judge r2), without audio engines. The bars themselves never move: t
 of a long chapter by its own part, two-letter and hyphenated names, and the KJV's spellings of the same
 sound; the voices are given respelled names. Run: python3 -m unittest discover -s audio/tests"""
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -391,6 +392,31 @@ class TheHeldFilesComeFirst(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 C.make_story(story, Path(d) / "work")
             self.assertEqual(list((Path(d)).rglob("*.m4a")), [])
+
+
+class TheJudgeFallsBackToTheProcessor(unittest.TestCase):
+    """Whisper on the graphics chip dies on some clips with "IndexError: vector" (28 Dec 2026)."""
+
+    def ears(self, where, outcome):
+        def segments():
+            if isinstance(outcome, Exception):
+                raise outcome
+            yield outcome
+
+        return mock.Mock(model=mock.Mock(device=where), transcribe=mock.Mock(return_value=(segments(), None)))
+
+    def judge(self, *models):
+        with mock.patch.dict(os.environ, {"PBS_WHISPER_DEVICE": "mps"}), mock.patch.dict(qa._MODELS, clear=True), \
+                mock.patch.object(qa, "judge_model", side_effect=list(models)):
+            return qa.judge_segments("clip", language="en"), os.environ["PBS_WHISPER_DEVICE"]
+
+    def test_a_crash_on_the_chip_is_judged_again_on_the_processor(self):
+        heard = self.judge(self.ears("mps", IndexError("vector")), self.ears("cpu", "amen"))
+        self.assertEqual(heard, (["amen"], "cpu"))
+
+    def test_a_crash_on_the_processor_is_not_swallowed(self):
+        with self.assertRaises(IndexError):
+            self.judge(self.ears("cpu", IndexError("vector")), self.ears("cpu", "amen"))
 
 
 if __name__ == "__main__":

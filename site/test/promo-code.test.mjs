@@ -51,7 +51,7 @@ test("the first screen: the answer, free with both limits, sign-up with both sto
   const lead = plain(first.match(/<p class="lead"[^>]*>([\s\S]*?)<\/p>/)[1]).trim();
   assert.match(lead, /^We looked on 22 Dec 2026 and found no public Bible Chat promo code\./);
   assert.match(lead, /up to 5 messages every day, no trial\. Ages 13 to 17: one AI answer a day\.$/, "lead: free without its 5-message and teen limit");
-  assert.ok(first.indexOf('class="lead"') < first.indexOf('id="signup-nocode"') && first.indexOf('id="signup-nocode"') < first.indexOf("not-affiliated"), "order must be H1, lead, sign-up block, small print");
+  assert.ok(first.indexOf('class="lead"') < first.indexOf("not-affiliated") && first.indexOf("not-affiliated") < first.indexOf('id="signup-nocode"'), "order must be H1, lead, small print, sign-up block");
   assert.match(first, /href="\/api\/go\/app-store\?ct=bible-chat-promo-code"/, "App Store button not in the top block");
   assert.match(first, /href="\/api\/go\/google-play\?ct=bible-chat-promo-code"/, "Google Play button not in the top block");
   const small = [...first.matchAll(/<p class="([^"]*)">([^<]*)<\/p>/g)].filter((m) => /not-affiliated/.test(m[1]));

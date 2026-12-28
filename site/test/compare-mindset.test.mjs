@@ -6,14 +6,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { MOVED } from "../src/app.js";
-import { mindsetComparePages, rivalRows, selfFindings, pageFacts, MINDSET_DATA, MINDSET_INDEX } from "../content/compare.mjs";
+import { mindsetComparePages, rivalRows, selfFindings, pageFacts, MINDSET_DATA, MINDSET_INDEX, HAND_WRITTEN } from "../content/compare.mjs";
 import { refresh, parsePage } from "../scripts/read-mindset-listings.mjs";
 
 const PUB = new URL("../public/", import.meta.url).pathname;
 const SRC = readFileSync(new URL("../content/compare.mjs", import.meta.url), "utf8");
 const real = pageFacts();
 const pages = mindsetComparePages();
-// The ten one-app pages are folded into the index (src/app.js MOVED), so only what is left is built.
+// The one-app template pages are folded into the index (src/app.js MOVED), so only what is left is built.
+// The hand-written ones (HAND_WRITTEN, content/stella.mjs) come from no template and answer at their own path.
+const templated = MINDSET_DATA.apps.filter((a) => !HAND_WRITTEN.has(a.slug));
+const handPath = (slug) => `/compare/peace-be-still-vs-${slug}/`;
 const live = pages.filter((p) => !MOVED[p.path]);
 const built = (p) => readFileSync(`${PUB}${p.path.replace(/^\//, "")}index.html`, "utf8");
 const money = (s) => [...String(s).matchAll(/\$\d[\d,]*(?:\.\d\d)?/g)].map((m) => m[0]);
@@ -22,10 +25,19 @@ const rival = (listing) => ({ slug: "x", name: "X", appStoreId: 1, listing: { ap
 
 test("one comparison page for every compared app, on the Mindset door and built; the one-app pages move to it", () => {
   assert.ok(MINDSET_DATA.apps.length >= 8, `only ${MINDSET_DATA.apps.length} apps compared`);
-  assert.equal(pages.length, MINDSET_DATA.apps.length + 1);
+  assert.equal(pages.length, templated.length + 1);
   assert.equal(pages[0].path, MINDSET_INDEX);
   assert.deepEqual(live.map((p) => p.path), [MINDSET_INDEX]);
   for (const p of pages.slice(1)) assert.equal(MOVED[p.path], MINDSET_INDEX, p.path);
+  // Only Stella is hand-written: its old redirect is gone and its page is built. The other nine stay folded.
+  assert.deepEqual([...HAND_WRITTEN], ["stella"]);
+  assert.equal(templated.length, 9);
+  for (const slug of HAND_WRITTEN) {
+    assert.ok(!MOVED[handPath(slug)], `${handPath(slug)} still redirects`);
+    assert.ok(!pages.some((p) => p.path === handPath(slug)), `${slug} is built from the template too`);
+    assert.match(built({ path: handPath(slug) }), /<meta name="pbs:door" content="mindset">/);
+    assert.ok(built(pages[0]).includes(`href="${handPath(slug)}"`), `the index does not link ${handPath(slug)}`);
+  }
   for (const p of live) {
     assert.equal(p.door, "mindset", p.path);
     const html = built(p);
@@ -112,21 +124,20 @@ test("a listing page with no privacy label or purchases line is unread, never 'n
 
 test("every rival claim is on its page with the listing link and checked date right after it", () => {
   const html = built(pages[0]).replace(/&amp;/g, "&");
-  for (const p of pages.slice(1)) {
-    const a = MINDSET_DATA.apps.find((x) => p.path.endsWith(`-vs-${x.slug}/`));
+  for (const a of MINDSET_DATA.apps) {
     assert.ok(html.includes(`<h3 id="app-${a.slug}">Peace Be Still vs ${a.name}</h3>`), `${a.name}: no section`);
     // That app's own section only: two apps can carry the same summary, and each needs its own link.
     const start = html.indexOf(`<h3 id="app-${a.slug}">`);
     const section = html.slice(start, start + html.slice(start).indexOf("</ul>"));
     const rows = rivalRows(a, real);
-    assert.ok(rows.length >= 1, `${p.path}: no rows`);
+    assert.ok(rows.length >= 1, `${a.slug}: no rows`);
     for (const r of rows) {
       assert.match(r.url, /^https:\/\/apps\.apple\.com\/us\/app\//);
       assert.match(r.checked, /^\d{1,2} [A-Z][a-z]{2} 20\d\d$/);
       const at = section.indexOf(r.summary);
-      assert.ok(at >= 0, `${p.path}: row ${r.id} is not on the page`);
+      assert.ok(at >= 0, `${a.slug}: row ${r.id} is not on the page`);
       const tail = section.slice(at + r.summary.length, at + r.summary.length + 300);
-      assert.ok(tail.includes(`href="${r.url}"`) && tail.includes(`checked ${r.checked}`), `${p.path}: row ${r.id} has no listing link and date right after it`);
+      assert.ok(tail.includes(`href="${r.url}"`) && tail.includes(`checked ${r.checked}`), `${a.slug}: row ${r.id} has no listing link and date right after it`);
     }
   }
 });
@@ -158,8 +169,8 @@ test("the vs pages are reached from their Mindset index, never from a neutral li
   for (const p of pages.slice(1)) {
     assert.ok(!questions.includes(`href="${p.path}"`), `${p.path} is on the neutral questions index`);
     assert.ok(!llms.includes(p.path), `${p.path} is in llms.txt`);
-    assert.ok(index.includes(`href="#app-${p.path.match(/-vs-(.+)\/$/)[1]}"`), `${p.path}: the table does not link its section`);
   }
+  for (const a of MINDSET_DATA.apps) assert.ok(index.includes(`href="#app-${a.slug}"`), `${a.slug}: the table does not link its section`);
 });
 
 test("no logo or implied link: names belong to their owners, nothing but our own images", () => {

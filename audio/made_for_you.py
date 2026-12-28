@@ -11,6 +11,7 @@ import signal
 import subprocess
 import sys
 import time
+import uuid
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.error import HTTPError, URLError
@@ -55,6 +56,8 @@ CONFIG = json.loads((Path(__file__).resolve().parents[1] / "worker/src/madeForYo
 MIN_SESSION_SECONDS = CONFIG["sessionMinutes"] * 60
 # A pass drains the whole queue; the box only stops a hung render. launchd starts a pass every 15 minutes.
 BOX_MINUTES = 60
+# The site's Cloudflare refuses Python's default client name (error 1010), so the runner says its own.
+RUNNER_AGENT = "pbs-made-for-you-runner/1"
 HELD_CODES = {
     "MADE_FOR_YOU_DRAFT", "MADE_FOR_YOU_QA", "MADE_FOR_YOU_NO_FREE_MODEL",
     "MADE_FOR_YOU_PSALM_UNAVAILABLE", "MADE_FOR_YOU_ATTEMPTS_EXHAUSTED",
@@ -96,6 +99,47 @@ def session_item(job: dict) -> dict:
     }
 
 
+def ai_tags() -> dict:
+    """What each finished file says about itself (owner, 27 Dec 2026): the audio is AI-generated. The id is
+    fresh for every render: never the request's or the listener's, and no word from the note."""
+    return {
+        "ai_generated": True,
+        "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+        "producer": "Peace Be Still",
+        "date": dt.datetime.now(fill.CT).date().isoformat(),
+        "id": str(uuid.uuid4()),
+    }
+
+
+def log_tag(line: str) -> None:
+    """One line in the run log, and in PBS_MFY_TAG_LOG when the launch script names one."""
+    print(line, flush=True)
+    target = os.environ.get("PBS_MFY_TAG_LOG")
+    if target:
+        try:
+            with open(target, "a", encoding="utf-8") as log:
+                log.write(line + "\n")
+        except OSError:
+            print("NOTE the tag read-back could not be added to PBS_MFY_TAG_LOG", flush=True)
+
+
+def read_back_tag(out: Path, written: dict) -> None:
+    """The finished file is read again before it is uploaded: a tag that is missing, unreadable or not the
+    one written fails the render like an ffmpeg error, so the request is retried. Only tag fields are logged."""
+    try:
+        probe = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format_tags=comment", "-of", "json", str(out)],
+            capture_output=True, text=True, check=True, timeout=60,
+        )
+        said = json.loads(json.loads(probe.stdout)["format"]["tags"]["comment"])
+        if said != written:
+            raise ValueError("the tag is not the one written")
+    except Exception:
+        log_tag("TAG_READBACK FAILED the AI tag is missing or unreadable: not uploaded, the render is retried")
+        raise
+    log_tag("TAG_READBACK ok " + json.dumps(said, separators=(",", ":")))
+
+
 def render_session(item: dict, work: Path) -> dict:
     """Use the library voice, then slow the closing minutes and master the encoded audio."""
     wav, shaped, out = work / "voice.wav", work / "sleep.wav", work / "session.m4a"
@@ -116,10 +160,12 @@ def render_session(item: dict, work: Path) -> dict:
         ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(wav), "-filter_complex", filters, str(shaped)],
         capture_output=True, check=True,
     )
-    fill.master(shaped, out, item["level"])   # ffmpeg's own AAC: no AudioToolbox needed in the background
+    tags = ai_tags()
+    fill.master(shaped, out, item["level"], tags=tags)   # ffmpeg's own AAC: no AudioToolbox needed in the background
     result = qa.check(out, fill.script_of(item), item["lang"], item["level"])
     if not result["pass"] or not 600 <= result["seconds"] <= 1200 or not 90 <= result["wpm"] <= 115:
         return {"status": "FAILED"}
+    read_back_tag(out, tags)
     return {"status": "passed", "seconds": result["seconds"], "sha256": fill.sha256(out), "_local": str(out)}
 
 
@@ -128,7 +174,8 @@ def make_request(base: str, secret: str):
         request = Request(
             f"{base.rstrip('/')}/made-for-you/runner/{target}",
             data=json.dumps(body).encode(), method="POST",
-            headers={"Authorization": f"Bearer {secret}", "Content-Type": "application/json"},
+            headers={"Authorization": f"Bearer {secret}", "Content-Type": "application/json",
+                     "User-Agent": RUNNER_AGENT},
         )
         try:
             with urlopen(request, timeout=300 if target == "claim" else 120) as response:
@@ -258,8 +305,14 @@ def drain_queue(call, render, put, *, drop, deadline: float = float("inf")) -> i
 
 
 def report(call, published: int) -> None:
-    """The pass's one OUTPUT line, then MADE_FOR_YOU_LATE when a request is still unmade within two hours of its time."""
+    """What the pass owed (Boss OS reads it) and its one OUTPUT line, then MADE_FOR_YOU_LATE when a request is
+    still unmade within two hours of its time. Owed = what was made plus what is late: a queued request is not
+    owed until then."""
     status = call("status", {})
+    owed = published + status["late"]
+    print(f"OWED {owed} private sessions", flush=True)
+    if not owed:
+        print("NOTHING OWED because no made-for-you request is due yet", flush=True)
     print(f"OUTPUT {published} published, queue {status['queue']}, held {status['held']}, "
           f"oldest {status['oldestHours']:.1f} hours, late {status['late']}, refused full {status.get('refusedFull', 0)}", flush=True)
     if status["late"]:
@@ -327,8 +380,10 @@ def main() -> int:
         # Publisher exceptions may include storage details. Never log customer data or URLs.
         print(f"NAMED STOP [{error.code}] in private session rendering", file=sys.stderr)
         return error.exit_code
-    except Exception:
-        print("NAMED STOP [MADE_FOR_YOU_RUN_FAILED] in private session rendering", file=sys.stderr)
+    except Exception as error:  # noqa: BLE001
+        # The kind of failure and an HTTP status only: a message could carry her storage details.
+        print(f"NAMED STOP [MADE_FOR_YOU_RUN_FAILED] in private session rendering ({type(error).__name__} "
+              f"{error.code if isinstance(error, HTTPError) else ''})", file=sys.stderr)
         return 1
 
 

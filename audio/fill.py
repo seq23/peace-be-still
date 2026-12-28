@@ -779,7 +779,15 @@ def aac_args() -> list[str]:
     return ["-c:a", AAC, "-b:a", "48k", "-aac_pns", "0"]
 
 
-def master(wav: Path, out: Path, level: str, *, run=None, measure=None) -> dict:
+def tag_args(tags: dict | None) -> list[str]:
+    """`tags` as the file's one comment tag (MP4 ©cmt), JSON, with nothing carried over from the input.
+    No tags, no arguments: library files are written as before. Pure."""
+    if not tags:
+        return []
+    return ["-map_metadata", "-1", "-metadata", "comment=" + json.dumps(tags, separators=(",", ":"))]
+
+
+def master(wav: Path, out: Path, level: str, *, tags: dict | None = None, run=None, measure=None) -> dict:
     """WAV -> mastered AAC-LC mono 48 kbps .m4a inside the level's bars (qa.BARS), judged on the ENCODED
     file by qa.loudness. A peak over the ceiling is limited again lower by the overshoot (+0.3 dB, at most
     LIMIT_DEPTH under the ceiling); a loudness miss moves the gain by the error; at most MASTER_TRIES, all
@@ -795,7 +803,7 @@ def master(wav: Path, out: Path, level: str, *, run=None, measure=None) -> dict:
     gain, limit = round(target - src["lufs"], 2), ceiling - LIMIT_MARGIN
     for n in range(1, MASTER_TRIES + 1):
         run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", master_filter(gain, limit),
-             "-ac", "1", "-ar", str(RATE_OUT), *aac_args(), "-movflags", "+faststart", str(out)],
+             "-ac", "1", "-ar", str(RATE_OUT), *aac_args(), *tag_args(tags), "-movflags", "+faststart", str(out)],
             check=True, timeout=1800)
         got = measure(out)
         peak_ok, loud_ok = got["true_peak"] <= ceiling, lo <= got["lufs"] <= hi

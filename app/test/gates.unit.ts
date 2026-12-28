@@ -38,7 +38,8 @@ test('paid chat: unlimited conversations up to PAID_CHAT_MESSAGES private messag
 
 test('chat that remembers is paid and follows the chat age rule', () => {
   assert.equal(canUse('chatMemory', { paid: true, age: 'adult' }), true);
-  assert.equal(canUse('chatMemory', { paid: true, age: 'teen' }), true);
+  assert.equal(canUse('chatMemory', { paid: true, age: 'teen' }), false);
+  assert.equal(canUse('chatMemory', { paid: true, age: null }), false);
   assert.equal(canUse('chatMemory', { paid: true, age: 'child' }), false);
   assert.equal(canUse('chatMemory', { paid: false, age: 'adult' }), false);
 });
