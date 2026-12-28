@@ -11,6 +11,7 @@ import signal
 import subprocess
 import sys
 import time
+import uuid
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.error import HTTPError, URLError
@@ -96,6 +97,18 @@ def session_item(job: dict) -> dict:
     }
 
 
+def ai_tags() -> dict:
+    """What each finished file says about itself (owner, 27 Dec 2026): the audio is AI-generated. The id is
+    fresh for every render: never the request's or the listener's, and no word from the note."""
+    return {
+        "ai_generated": True,
+        "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+        "producer": "Peace Be Still",
+        "date": dt.datetime.now(fill.CT).date().isoformat(),
+        "id": str(uuid.uuid4()),
+    }
+
+
 def render_session(item: dict, work: Path) -> dict:
     """Use the library voice, then slow the closing minutes and master the encoded audio."""
     wav, shaped, out = work / "voice.wav", work / "sleep.wav", work / "session.m4a"
@@ -116,7 +129,7 @@ def render_session(item: dict, work: Path) -> dict:
         ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(wav), "-filter_complex", filters, str(shaped)],
         capture_output=True, check=True,
     )
-    fill.master(shaped, out, item["level"])   # ffmpeg's own AAC: no AudioToolbox needed in the background
+    fill.master(shaped, out, item["level"], tags=ai_tags())   # ffmpeg's own AAC: no AudioToolbox needed in the background
     result = qa.check(out, fill.script_of(item), item["lang"], item["level"])
     if not result["pass"] or not 600 <= result["seconds"] <= 1200 or not 90 <= result["wpm"] <= 115:
         return {"status": "FAILED"}

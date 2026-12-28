@@ -1,7 +1,10 @@
+import datetime as dt
 import io
 import json
+import subprocess
 import sys
 import unittest
+import uuid
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -260,6 +263,35 @@ class MadeForYouTest(unittest.TestCase):
             self.assertEqual(sessions.render_session(item, Path("/unused"))["status"], "FAILED")
             check["pass"] = True
             self.assertEqual(sessions.render_session(item, Path("/unused"))["status"], "passed")
+
+    @unittest.skipUnless(fill.shutil.which("ffmpeg") and fill.shutil.which("ffprobe"), "ffmpeg not installed")
+    def test_the_finished_file_says_it_was_made_by_ai(self):
+        """Read back with ffprobe from the file render_session leaves for upload: the real filters, encoder
+        and mastering. Only the voice and the speech judge are stood in."""
+        def voice(item, pronunciations, wav, speed):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                            "sine=frequency=220:sample_rate=24000:duration=180", str(wav)], check=True, timeout=120)
+
+        job = self.job()
+        with TemporaryDirectory() as d, patch.object(fill, "render", side_effect=voice), \
+                patch.object(sessions.qa, "check", return_value={"pass": True, "seconds": 680, "wpm": 105}):
+            row = sessions.render_session(sessions.session_item(job), Path(d))
+            self.assertEqual(row["sha256"], fill.sha256(Path(row["_local"])))   # the bytes that are uploaded
+            read = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags", "-of", "json",
+                                   row["_local"]], capture_output=True, text=True, check=True, timeout=60)
+        tags = json.loads(read.stdout)["format"]["tags"]
+        said = json.loads(tags["comment"])
+        self.assertEqual(said, {
+            "ai_generated": True,
+            "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+            "producer": "Peace Be Still",
+            "date": dt.datetime.now(fill.CT).date().isoformat(),
+            "id": said["id"],
+        })
+        self.assertEqual(uuid.UUID(said["id"]).version, 4)
+        self.assertNotEqual(sessions.ai_tags()["id"], said["id"])
+        for private in (job["id"], "rain", "quiet room"):
+            self.assertNotIn(private, json.dumps(tags).lower())
 
     def test_disallowed_prose_is_rejected_before_the_voice(self):
         job = self.job()
