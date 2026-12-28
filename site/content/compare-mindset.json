@@ -27,10 +27,10 @@
     "bible": true,
     "sleep": true
    },
-   "read": "2026-11-29"
+   "read": "2026-12-28"
   },
   "lastTry": {
-   "date": "2026-11-29",
+   "date": "2026-12-28",
    "result": "read"
   }
  },
@@ -44,7 +44,7 @@
     "app": "I am - Daily Affirmations",
     "owner": "Monkey Taps",
     "url": "https://apps.apple.com/us/app/i-am-daily-affirmations/id874656917",
-    "ratings": 741039,
+    "ratings": 746177,
     "tracks": [
      "Purchases",
      "User Content",
@@ -66,12 +66,12 @@
       "price": "$59.99"
      },
      {
-      "name": "I am Premium (1 month)",
-      "price": "$14.99"
-     },
-     {
       "name": "I Am Premium",
       "price": "$47.99"
+     },
+     {
+      "name": "I am Premium (1 month)",
+      "price": "$14.99"
      },
      {
       "name": "I am Premium",
@@ -94,24 +94,36 @@
       "price": "$69.99"
      },
      {
-      "name": "I am Premium (Lifetime)",
-      "price": "$19.99"
-     },
-     {
       "name": "I am Premium",
       "price": "$9.99"
+     },
+     {
+      "name": "I am Premium (Lifetime)",
+      "price": "$89.99"
      }
     ],
     "mentions": {
      "bible": false,
      "sleep": false
     },
-    "read": "2026-11-29"
+    "read": "2026-12-28"
    },
    "lastTry": {
-    "date": "2026-11-29",
+    "date": "2026-12-28",
     "result": "read"
-   }
+   },
+   "bedtime": {
+    "text": "Its listing names reminders through the day",
+    "audio": false,
+    "quote": "set reminders to be delivered throughout the day",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "You choose from daily intentions",
+    "quote": "Choose from many daily intentions",
+    "read": "2026-12-28"
+   },
+   "better": "you only want affirmation reminders on your phone"
   },
   {
    "slug": "mantra",
@@ -190,7 +202,19 @@
     "quote": "A whole new sleep page.",
     "where": "version notes 5.5.1, 25 Jun 2024",
     "read": "2026-12-28"
-   }
+   },
+   "bedtime": {
+    "text": "Bedtime reminders and ambient sounds; a sleep page (version notes, 25 Jun 2024)",
+    "audio": true,
+    "quote": "Smart daytime and bedtime affirmation reminders",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "You can add and record your own",
+    "quote": "Record your voice and listen on repeat",
+    "read": "2026-12-28"
+   },
+   "better": "you want to build your own affirmation collections"
   },
   {
    "slug": "innertune",
@@ -199,9 +223,9 @@
    "why": "12,327 ratings; affirmations audio app in the top results for \"affirmations\"",
    "listing": {
     "app": "Innertune: Daily Affirmations",
-    "owner": "Innertune Media Inc.",
+    "owner": "VUNYO BILGI TEKNOLOJILERI LIMITED SIRKETI",
     "url": "https://apps.apple.com/us/app/innertune-daily-affirmations/id6443625379",
-    "ratings": 12340,
+    "ratings": 12711,
     "tracks": [
      "Purchases",
      "Contact Info",
@@ -262,12 +286,24 @@
      "bible": false,
      "sleep": true
     },
-    "read": "2026-11-29"
+    "read": "2026-12-28"
    },
    "lastTry": {
-    "date": "2026-11-29",
+    "date": "2026-12-28",
     "result": "read"
-   }
+   },
+   "bedtime": {
+    "text": "Sleep beats and a night mode",
+    "audio": true,
+    "quote": "Night mode for sleep",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "You can record in your own voice",
+    "quote": "Record in your own voice",
+    "read": "2026-12-28"
+   },
+   "better": "you want affirmations over binaural beats"
   },
   {
    "slug": "thinkup",
@@ -278,7 +314,7 @@
     "app": "ThinkUp-Daily Affirmations app",
     "owner": "Precise Wellness LLC",
     "url": "https://apps.apple.com/us/app/thinkup-daily-affirmations-app/id906660772",
-    "ratings": 7525,
+    "ratings": 7534,
     "tracks": [],
     "purposes": [
      "Third-Party Advertising",
@@ -330,12 +366,24 @@
      "bible": false,
      "sleep": true
     },
-    "read": "2026-11-29"
+    "read": "2026-12-28"
    },
    "lastTry": {
-    "date": "2026-11-29",
+    "date": "2026-12-28",
     "result": "read"
-   }
+   },
+   "bedtime": {
+    "text": "Your recordings in a loop, before sleep",
+    "audio": true,
+    "quote": "at least once a day before going to sleep",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "You can write and record your own (three free)",
+    "quote": "record up to three affirmations",
+    "read": "2026-12-28"
+   },
+   "better": "you want to record a set list of affirmations and loop it"
   },
   {
    "slug": "manifest-affirmations",
@@ -346,7 +394,7 @@
     "app": "Manifest Affirmations",
     "owner": "AV Wellbeing Solutions Limited",
     "url": "https://apps.apple.com/us/app/manifest-affirmations/id1551665207",
-    "ratings": 6696,
+    "ratings": 6691,
     "tracks": [
      "Purchases",
      "Location",
@@ -405,12 +453,24 @@
      "bible": false,
      "sleep": false
     },
-    "read": "2026-11-29"
+    "read": "2026-12-28"
    },
    "lastTry": {
-    "date": "2026-11-29",
+    "date": "2026-12-28",
     "result": "read"
-   }
+   },
+   "bedtime": {
+    "text": "Its listing names home and lock screen widgets",
+    "audio": false,
+    "quote": "Home screen & lock screen widgets",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "You can create your own affirmations",
+    "quote": "create your own affirmations for success",
+    "read": "2026-12-28"
+   },
+   "better": "you want affirmations on your lock screen"
   },
   {
    "slug": "stella",
@@ -481,7 +541,19 @@
    "lastTry": {
     "date": "2026-12-28",
     "result": "read"
-   }
+   },
+   "bedtime": {
+    "text": "Its listing names personalized audio stories",
+    "audio": false,
+    "quote": "Listen to personalized audio narratives",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "Stories made from your goals",
+    "quote": "generated specifically for you based on your intentions and goals",
+    "read": "2026-12-28"
+   },
+   "better": "you want a long audio story made for you each time"
   },
   {
    "slug": "soul",
@@ -492,7 +564,7 @@
     "app": "Manifest & Affirmations - Soul",
     "owner": "Matthew Leong",
     "url": "https://apps.apple.com/us/app/manifest-affirmations-soul/id6463946050",
-    "ratings": 3823,
+    "ratings": 3904,
     "tracks": [],
     "purposes": [
      "Analytics",
@@ -518,12 +590,24 @@
      "bible": false,
      "sleep": false
     },
-    "read": "2026-11-29"
+    "read": "2026-12-28"
    },
    "lastTry": {
-    "date": "2026-11-29",
+    "date": "2026-12-28",
     "result": "read"
-   }
+   },
+   "bedtime": {
+    "text": "Its listing names visualizations with calming music",
+    "audio": false,
+    "quote": "personalized visualizations accompanied by calming music",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "Words made for you",
+    "quote": "custom-crafted words",
+    "read": "2026-12-28"
+   },
+   "better": "you want affirmations and widgets made around your goals"
   },
   {
    "slug": "aya",
@@ -534,7 +618,7 @@
     "app": "Aya: Manifest Your Dream Self",
     "owner": "Lit Apps LLC (Mobile)",
     "url": "https://apps.apple.com/us/app/aya-manifest-your-dream-self/id6760195623",
-    "ratings": 3224,
+    "ratings": 3223,
     "tracks": [
      "Purchases",
      "Identifiers",
@@ -566,12 +650,12 @@
       "price": "$4.99"
      },
      {
-      "name": "3 Instant Episodes",
-      "price": "$4.99"
-     },
-     {
       "name": "Unlock This Audio",
       "price": "$1.99"
+     },
+     {
+      "name": "3 Instant Episodes",
+      "price": "$4.99"
      },
      {
       "name": "Aya Premium – Monthly",
@@ -582,24 +666,36 @@
       "price": "$19.99"
      },
      {
-      "name": "Aya Premium – Yearly",
-      "price": "$149.99"
+      "name": "Aya Monthly – 25% First Month",
+      "price": "$29.95"
      },
      {
-      "name": "Aya Weekly – 3 Day Trial",
-      "price": "$9.99"
+      "name": "Aya Monthly – 50% First Month",
+      "price": "$29.95"
      }
     ],
     "mentions": {
      "bible": false,
      "sleep": true
     },
-    "read": "2026-11-29"
+    "read": "2026-12-28"
    },
    "lastTry": {
-    "date": "2026-11-29",
+    "date": "2026-12-28",
     "result": "read"
-   }
+   },
+   "bedtime": {
+    "text": "Sleep tracks with your own words, with Aya PRO",
+    "audio": true,
+    "quote": "Sleep tracks: a personal 15-minute track over sleep sounds",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "You can edit the words of any audio",
+    "quote": "Edit the words of any audio and have it re-recorded",
+    "read": "2026-12-28"
+   },
+   "better": "you want to hear affirmations in a copy of your own voice"
   },
   {
    "slug": "law-of-attraction-toolbox",
@@ -610,7 +706,7 @@
     "app": "Law of Attraction Toolbox",
     "owner": "Inspired Apps LLC",
     "url": "https://apps.apple.com/us/app/law-of-attraction-toolbox/id1287758917",
-    "ratings": 3012,
+    "ratings": 3020,
     "tracks": [],
     "purposes": [
      "Analytics",
@@ -665,12 +761,24 @@
      "bible": false,
      "sleep": false
     },
-    "read": "2026-11-29"
+    "read": "2026-12-28"
    },
    "lastTry": {
-    "date": "2026-11-29",
+    "date": "2026-12-28",
     "result": "read"
-   }
+   },
+   "bedtime": {
+    "text": "Its listing names daily questions to keep your focus",
+    "audio": false,
+    "quote": "daily empowering questions to keep your focus sharp",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "A goals list and a progress journal",
+    "quote": "A progress journal lets you record daily insights",
+    "read": "2026-12-28"
+   },
+   "better": "you want a toolbox of goal lists and exercises"
   },
   {
    "slug": "manifest",
@@ -681,7 +789,7 @@
     "app": "Manifest",
     "owner": "Transcend Labs Inc.",
     "url": "https://apps.apple.com/us/app/manifest/id6463312362",
-    "ratings": 2893,
+    "ratings": 3026,
     "tracks": [
      "Usage Data"
     ],
@@ -704,8 +812,8 @@
       "price": "$19.99"
      },
      {
-      "name": "Manifest - Premium Unlimited",
-      "price": "$39.99"
+      "name": "Manifest Unlimited",
+      "price": "$12.99"
      },
      {
       "name": "Manifest Premium - Annual",
@@ -716,8 +824,8 @@
       "price": "$9.99"
      },
      {
-      "name": "Manifest Premium - Annual",
-      "price": "$59.99"
+      "name": "Manifest Premium - Weekly",
+      "price": "$4.99"
      },
      {
       "name": "Manifest Premium - Weekly",
@@ -733,19 +841,204 @@
      },
      {
       "name": "Manifest Premium - Weekly",
-      "price": "$4.99"
+      "price": "$2.99"
      }
     ],
     "mentions": {
      "bible": false,
      "sleep": true
     },
-    "read": "2026-11-29"
+    "read": "2026-12-28"
    },
    "lastTry": {
-    "date": "2026-11-29",
+    "date": "2026-12-28",
     "result": "read"
-   }
+   },
+   "bedtime": {
+    "text": "A journal prompt before sleep",
+    "audio": false,
+    "quote": "Before bed, spend a few moments with a mindful journal prompt",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "A guided journal",
+    "quote": "Unwind with our Guided Journal",
+    "read": "2026-12-28"
+   },
+   "better": "you want a supportive chat beside a mood journal"
+  },
+  {
+   "slug": "calm",
+   "name": "Calm",
+   "appStoreId": 571800810,
+   "why": "A search people type with promo code (panel, 28 Dec 2026)",
+   "tableOnly": true,
+   "listing": {
+    "app": "Calm",
+    "owner": "Calm.com, Inc.",
+    "url": "https://apps.apple.com/us/app/calm/id571800810",
+    "ratings": 2002582,
+    "tracks": [
+     "Purchases",
+     "Identifiers",
+     "Usage Data"
+    ],
+    "purposes": [
+     "Third-Party Advertising",
+     "Developer’s Advertising or Marketing",
+     "Analytics",
+     "Product Personalization",
+     "App Functionality"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "Calm Premium",
+      "price": "$79.99"
+     },
+     {
+      "name": "Calm Premium",
+      "price": "$16.99"
+     },
+     {
+      "name": "Calm Premium",
+      "price": "$69.99"
+     },
+     {
+      "name": "Calm Premium",
+      "price": "$69.99"
+     },
+     {
+      "name": "Calm Premium",
+      "price": "$79.99"
+     },
+     {
+      "name": "Calm Premium",
+      "price": "$14.99"
+     },
+     {
+      "name": "Calm Premium",
+      "price": "$79.99"
+     },
+     {
+      "name": "Calm Premium",
+      "price": "$69.99"
+     },
+     {
+      "name": "Calm Subscription",
+      "price": "$14.99"
+     },
+     {
+      "name": "Calm Premium",
+      "price": "$16.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": true
+    },
+    "read": "2026-12-28"
+   },
+   "lastTry": {
+    "date": "2026-12-28",
+    "result": "read"
+   },
+   "bedtime": {
+    "text": "Sleep Stories, sleep music and sleep sounds",
+    "audio": true,
+    "quote": "Fall asleep faster with Sleep Stories",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "Its listing names ready-made stories and programs",
+    "quote": "mindfulness programs for insomnia",
+    "read": "2026-12-28"
+   },
+   "better": "you want a large library of sleep stories and music"
+  },
+  {
+   "slug": "headspace",
+   "name": "Headspace",
+   "appStoreId": 493145008,
+   "why": "A search people type with promo code (panel, 28 Dec 2026)",
+   "tableOnly": true,
+   "listing": {
+    "app": "Headspace: Sleep & Meditation",
+    "owner": "Headspace Inc.",
+    "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008",
+    "ratings": 973652,
+    "tracks": [],
+    "purposes": [
+     "Developer’s Advertising or Marketing",
+     "Analytics",
+     "Product Personalization",
+     "App Functionality"
+    ],
+    "notCollected": false,
+    "iap": [
+     {
+      "name": "Monthly Subscription",
+      "price": "$12.99"
+     },
+     {
+      "name": "Headspace",
+      "price": "$12.99"
+     },
+     {
+      "name": "Annual Subscription",
+      "price": "$69.99"
+     },
+     {
+      "name": "Headspace Plus",
+      "price": "$94.99"
+     },
+     {
+      "name": "Headspace",
+      "price": "$12.99"
+     },
+     {
+      "name": "Monthly Subscription",
+      "price": "$12.99"
+     },
+     {
+      "name": "Headspace Plus",
+      "price": "$12.99"
+     },
+     {
+      "name": "Headspace",
+      "price": "$94.99"
+     },
+     {
+      "name": "Monthly Subscription",
+      "price": "$12.99"
+     },
+     {
+      "name": "Annual Subscription",
+      "price": "$69.99"
+     }
+    ],
+    "mentions": {
+     "bible": false,
+     "sleep": true
+    },
+    "read": "2026-12-28"
+   },
+   "lastTry": {
+    "date": "2026-12-28",
+    "result": "read"
+   },
+   "bedtime": {
+    "text": "Sleep meditations, sleep sounds and sleepcasts",
+    "audio": true,
+    "quote": "guided sleep meditations, sleep sounds, sleepcasts",
+    "read": "2026-12-28"
+   },
+   "write": {
+    "text": "Its listing names guided, expert-led tools",
+    "quote": "expert-led sleep tools",
+    "read": "2026-12-28"
+   },
+   "better": "you want guided meditation, with coaching or therapy alongside"
   }
  ]
 }
