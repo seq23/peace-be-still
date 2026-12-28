@@ -4,7 +4,8 @@
 # Run it when a key is new or rotated. Deploys go only through .github/workflows/chat-release.yml (staging,
 # TEST smoke, then production; it refuses to deploy while CHAT_TOKEN_SECRET, IP_HASH_SECRET or
 # PBS_FREE_GEMINI_API_KEY is missing). To redeploy main by hand: gh workflow run chat-release.yml --ref main
-# Order: secrets check -> free-lane key -> RevenueCat key check and sync -> DeviceCheck key check and sync -> review code -> R2 bucket.
+# Order: secrets check -> free-lane key -> RevenueCat key check and sync -> DeviceCheck key check and sync -> review code
+# -> R2 bucket -> made-for-you (only once the release with its off switch is live).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 W="npx --prefix worker wrangler"
@@ -47,4 +48,20 @@ if [ -n "${BOSS_OPEN_LOOPS_TOKEN:-}" ]; then printf %s "$BOSS_OPEN_LOOPS_TOKEN" 
 else echo "NOTE BOSS_OPEN_LOOPS_TOKEN_MISSING: a used-up review code is logged (REVIEW_DEVICE_CAP) but files no Open Loops row"; fi
 # Story artwork (worker/src/storyart.ts): the R2 bucket, made once.
 $W r2 bucket list $CFG 2>/dev/null | grep -qE "(^|[ :])pbs-story-art$" || $W r2 bucket create pbs-story-art $CFG
+# Made for you (worker/src/madeForYou.mount.ts): five values from the vault, under the same names. Today's
+# Worker stays closed until MADE_FOR_YOU_OPEN is "on", but a Worker from BEFORE that switch opens the feature to
+# everyone the moment the five are set. So none is put until the last successful production release carries it.
+MFY="PBS_MADE_FOR_YOU_RUNNER_SECRET CF2_ACCOUNT_ID PBS_MFY_R2_ACCESS_KEY_ID PBS_MFY_R2_SECRET_ACCESS_KEY PBS_MFY_R2_BUCKET"
+for name in $MFY; do
+  [ -n "${!name:-}" ] || { echo "NAMED STOP ${name}_MISSING: the vault has no $name. No made-for-you secret put."; exit 3; }
+done
+live=$(gh run list --repo seq23/peace-be-still --workflow chat-release.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha' 2>/dev/null || true)
+released=""
+if [ -n "$live" ]; then git fetch -q origin main 2>/dev/null || true; released=$(git show "$live:worker/src/madeForYou.mount.ts" 2>/dev/null || true); fi
+case "$released" in
+  *"MADE_FOR_YOU_OPEN === 'on'"*) ;;
+  *) echo "NAMED STOP MADE_FOR_YOU_SWITCH_NOT_DEPLOYED: the last successful production release (${live:-unread}) is not shown to have the off switch; wait for chat-release.yml to go green on main. No made-for-you secret put."; exit 3 ;;
+esac
+for name in $MFY; do printf %s "${!name}" | $W secret put "$name" $CFG >/dev/null; done
+echo "OUTPUT made-for-you: 5 Worker secrets put from the vault (the feature stays off until MADE_FOR_YOU_OPEN is on)"
 echo "OUTPUT worker: production secrets checked and put; deploy with: gh workflow run chat-release.yml --ref main"

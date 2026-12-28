@@ -123,3 +123,19 @@ checks, shelved, status, voice).
 - **Not yet here** (Phase 4 proper): A02 verse-by-verse alignment, A03 full name inventory + name
   reel heard by a person, A04 heteronyms, A05 Psalm Nights session pacing. The app's player (reads the R2 manifest) is in `app/src/player/`.
 - Tests: `python3 -m unittest discover -s audio/tests` (needs numpy; `test_publish.py` covers the R2 step) and `python3 audio/check_manifest.py --self-test`.
+
+## Made for you (private sessions, `made_for_you.py`)
+
+- **Job**: launchd `com.seq.pbs-made-for-you`, every 15 minutes, via `made_for_you.sh`; log
+  `~/.peace-be-still/logs/made-for-you.log`. It renders only 22:00–06:45 CT (the same window as the
+  fill); outside it, it only reads the queue, so a late promise still shows.
+- **Install this job alone**: `zsh audio/launchd/install.sh com.seq.pbs-made-for-you` (the two fill
+  jobs stay as they are).
+- **Keys on the Worker**: `npm run worker:secrets` under the vault puts the runner secret and the private
+  bucket's four values, only once the last production release has the off switch. The private bucket
+  is its own, on the second Cloudflare account, with no public address.
+- **While the feature is off** (`MADE_FOR_YOU_OPEN` unset), the server takes one kind of request: an
+  adult token, a note that starts `TEST`, and the server's test key in `x-pbs-test-key`. Everything else
+  gets 503.
+- **Promise**: a note is promised for a night the Mac can still make (window 22:00–06:45, three a night
+  for everybody). A request unmade from 06:00 makes the run exit 9 with `NAMED STOP [MADE_FOR_YOU_LATE]`.

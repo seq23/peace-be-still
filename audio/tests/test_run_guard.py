@@ -41,7 +41,7 @@ INSTALL = pathlib.Path(__file__).resolve().parents[1] / "launchd" / "install.sh"
 
 @unittest.skipUnless(os.path.exists("/bin/zsh") and shutil.which("git"), "install.sh is a Mac zsh script")
 class Install(unittest.TestCase):
-    def run_install(self, td, held=False, reload=True, fail="", central=True):
+    def run_install(self, td, held=False, reload=True, fail="", central=True, args=()):
         home = pathlib.Path(td) / "home"
         (home / "Library" / "LaunchAgents").mkdir(parents=True, exist_ok=True)
         runner = pathlib.Path(td) / "runner"
@@ -61,8 +61,34 @@ class Install(unittest.TestCase):
                 f'import fs from "node:fs"; fs.appendFileSync({str(calls)!r}, "guard " + process.argv[2] + "\\n");\n')
         env = {**os.environ, "HOME": str(home), "PBS_RUNNER": str(runner), "BOSS_RUNTIME": str(boss),
                "LAUNCHD_RELOAD": str(fake if reload else pathlib.Path(td) / "missing")}
-        r = subprocess.run(["/bin/zsh", str(INSTALL)], env=env, capture_output=True, text=True, timeout=60)
+        r = subprocess.run(["/bin/zsh", str(INSTALL), *args], env=env, capture_output=True, text=True, timeout=60)
         return r, (calls.read_text() if calls.exists() else ""), home
+
+    def test_one_named_job_never_touches_the_others(self):
+        # 27 Dec 2026: made-for-you goes on while library-fill and fill-pace stay paused.
+        with tempfile.TemporaryDirectory() as td:
+            agents = pathlib.Path(td) / "home" / "Library" / "LaunchAgents"
+            agents.mkdir(parents=True)
+            others = [agents / f"com.seq.pbs-{j}.plist" for j in ("library-fill", "fill-pace")]
+            for f in others:
+                f.write_text("AS IT WAS")
+            r, calls, home = self.run_install(td, args=["com.seq.pbs-made-for-you"])
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue((agents / "com.seq.pbs-made-for-you.plist").exists())
+            self.assertEqual([f.read_text() for f in others], ["AS IT WAS", "AS IT WAS"])
+            self.assertIn("com.seq.pbs-made-for-you.plist", calls)
+            self.assertNotIn("library-fill", calls)
+            self.assertNotIn("fill-pace", calls)
+
+    def test_a_wrong_job_name_installs_nothing(self):
+        for args in (["made-for-you"], ["com.seq.pbs-made-for-you", "com.seq.pbs-fill-pace"], [""],
+                     ["com.seq.pbs-library-fill com.seq.pbs-made-for-you"]):
+            with self.subTest(args=args), tempfile.TemporaryDirectory() as td:
+                r, calls, home = self.run_install(td, args=args)
+                self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+                self.assertIn("UNKNOWN_JOB", r.stderr)
+                self.assertEqual(calls, "")
+                self.assertEqual(list((home / "Library" / "LaunchAgents").iterdir()), [])
 
     def test_seed_first_then_every_job_through_the_reload(self):
         with tempfile.TemporaryDirectory() as td:

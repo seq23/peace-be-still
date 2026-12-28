@@ -138,6 +138,7 @@ export default {
       },
       runnerSecret: example.secret,
       open: true,
+      testDoor: () => false,
     });
     if (url.pathname === '/_test-cleanup') return Response.json(await service.scheduled());
     if (url.pathname === '/api/report' && request.method === 'POST') {
