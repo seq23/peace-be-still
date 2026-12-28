@@ -308,13 +308,13 @@ Peace Be Still | $7.99 a month or $39.99 a year | None | 30 whispered Imaginatio
 
 Aya | $19.99 to $29.95 a month; no yearly item on its list | Yes, $7.49 to $9.99 | Sleep tracks with your own words, with Aya PRO | You can edit the words of any audio | Purchases, Identifiers and Usage Data | Aya listing, 28 Dec 2026
 
-Calm | $14.99 to $79.99; its list names no period | None on its list | Sleep Stories, sleep music and sleep sounds | Its listing names ready-made stories and programs | Purchases, Identifiers and Usage Data | Calm listing, 28 Dec 2026
+Calm | $14.99 to $79.99; its list names no period | Its list names no period | Sleep Stories, sleep music and sleep sounds | Its listing names ready-made stories and programs | Purchases, Identifiers and Usage Data | Calm listing, 28 Dec 2026
 
-Headspace | $69.99 a year | None on its list | Sleep meditations, sleep sounds and sleepcasts | Its listing names guided, expert-led tools | None on its label | Headspace listing, 28 Dec 2026
+Headspace | $69.99 a year | None named; some prices name no period | Sleep meditations, sleep sounds and sleepcasts | Its listing names guided, expert-led tools | None on its label | Headspace listing, 28 Dec 2026
 
-I am | $59.99 a year | None on its list | Its listing names reminders through the day | You choose from daily intentions | Purchases, User Content, Search History, Identifiers and Usage Data | I am listing, 28 Dec 2026
+I am | $59.99 a year | None named; some prices name no period | Its listing names reminders through the day | You choose from daily intentions | Purchases, User Content, Search History, Identifiers and Usage Data | I am listing, 28 Dec 2026
 
-Innertune | $29.99 a year | Yes, $4.99 | Sleep beats and a night mode | You can record in your own voice | Purchases, Contact Info and Identifiers | Innertune listing, 28 Dec 2026
+Innertune | $29.99 a year | Yes, $4.99 | Sleep beats and a night mode | AI-personalized playlists | Purchases, Contact Info and Identifiers | Innertune listing, 28 Dec 2026
 
 Law of Attraction Toolbox | $19.99 to $29.99 a year | Yes, $2.99 to $4.99 | Its listing names daily questions to keep your focus | A goals list and a progress journal | None on its label | Law of Attraction Toolbox listing, 28 Dec 2026
 
@@ -322,13 +322,13 @@ Manifest | $9.99 to $44.99 a year | Yes, $2.99 to $7.99 | A journal prompt befor
 
 Manifest Affirmations | $19.99 to $89.99 a year | Yes, $3.99 to $6.99 | Its listing names home and lock screen widgets | You can create your own affirmations | Purchases, Location and Identifiers | Manifest Affirmations listing, 28 Dec 2026
 
-Mantra | $14.99 to $59.99 a year | None on its list | Bedtime reminders and ambient sounds; a sleep page (version notes, 25 Jun 2024) | You can add and record your own | Identifiers | Mantra listing, 28 Dec 2026
+Mantra | $14.99 to $59.99 a year | None on its list | Bedtime reminders and ambient sounds; a sleep page (version notes, 25 Jun 2024) | You can add your own and build collections | Identifiers | Mantra listing, 28 Dec 2026
 
 Soul | $19.99 to $29.99 a year | None on its list | Its listing names visualizations with calming music | Words made for you | None on its label | Soul listing, 28 Dec 2026
 
-Stella | $6.99 to $29.99; its list names no period | None on its list | Its listing names personalized audio stories | Stories made from your goals | None on its label | Stella listing, 28 Dec 2026
+Stella | $6.99 to $29.99; its list names no period | Yes, $6.99 on its payment screen, per a published walkthrough | Its listing names personalized audio stories | Stories made from your goals | None on its label | Stella listing, 28 Dec 2026
 
-ThinkUp | $39.99 a year | None on its list | Your recordings in a loop, before sleep | You can write and record your own (three free) | None on its label | ThinkUp listing, 28 Dec 2026
+ThinkUp | $39.99 a year | None named; some prices name no period | Your recordings in a loop, before sleep | You can write and record your own (three free) | None on its label | ThinkUp listing, 28 Dec 2026
 
 Ours first, then A to Z. Prices are US App Store in-app purchases; Apple lists only some of an app's purchases, so check the price on your own screen. Aya, Calm, Headspace, I am, Innertune, Law of Attraction Toolbox, Manifest, Manifest Affirmations, Mantra, Soul, Stella, ThinkUp belong to their owners. No logo is shown, and Peace Be Still has no link with them.
 
@@ -382,7 +382,7 @@ Ten have the most App Store ratings among the top results for â€œmanifestationâ€
 
 ### Which manifestation apps do not bill by the week?
 
-Peace Be Still has none. On the purchase lists read 28 Dec 2026, neither did Calm, Headspace, I am, Mantra, Soul, Stella and ThinkUp.
+Peace Be Still has none. On the purchase lists read 28 Dec 2026, Mantra and Soul name a period for every price and show none by the week.
 
 ### Which of these apps has audio for bedtime?
 
@@ -15276,7 +15276,7 @@ Languages | English, Spanish and 9 others (checked 28 Dec 2026) | English and Sp
 
 Age rating | 13+ (checked 28 Dec 2026) | 13+; under 13 no chat
 
-Verses | Not described in the listing | Pasted word for word from a stored KJV; the AI never writes a verse
+Verses | Daily verses and verse citations, per its listing | Pasted word for word from a stored KJV; the AI never writes a verse
 
 Source | App Store listing, 28 Dec 2026 | This site
 

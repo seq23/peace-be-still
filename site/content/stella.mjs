@@ -24,13 +24,15 @@ const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "e
 const COUNT = WORDS[PRICES.length] ?? String(PRICES.length);
 // $6.99 a week is what a published walkthrough of Stella's payment screen shows; the listing does not say how
 // long a price lasts, so every sum below is said as "if you pay".
-const WEEK_CENTS = 699;
+const SEEN = MINDSET_DATA.apps.find((a) => a.slug === "stella")?.paymentScreen;
+if (!SEEN) throw new Error("NAMED STOP [NO_STELLA_SCREEN] compare-mindset.json has no payment screen for Stella");
+const WEEK_CENTS = Math.round(Number(SEEN.weekly.slice(1)) * 100);
 const WEEK = usd(WEEK_CENTS);
 const weeks = (n) => usd(WEEK_CENTS * n);
 
 const SITE = "https://downloadstella.com/";
 const TERMS = "https://downloadstella.com/terms";
-const WALK = "https://screensdesign.com/showcase/stella-manifest-anything";
+const WALK = SEEN.url;
 // The same publisher's recording of the whole sign-up: screen 8 asks for a referral code and has a Skip button.
 export const SIGNUP_WALK = "https://screensdesign.com/apps/stella-manifest-anything/";
 const PLAY = "https://play.google.com/store/apps/details?id=com.priestess.manifestation";

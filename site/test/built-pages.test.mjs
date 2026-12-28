@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
+import { labelTables } from "../content/parts.mjs";
 import { join, relative } from "node:path";
 
 const pub = new URL("../public/", import.meta.url).pathname;
@@ -31,6 +32,14 @@ test("site/public is exactly what the builders make from today's source (rebuild
     assert.ok(files(out).length >= 200, `only ${files(out).length} files built`);
     assert.deepEqual(stalePages(out, pub), [], "run node site/scripts/build-seed-pages.mjs && node site/scripts/build-sitemap.mjs, then commit site/public");
   } finally { rmSync(out, { recursive: true, force: true }); }
+});
+
+test("a column name is the header's words only: no tag or half tag reaches the attribute", () => {
+  const table = (th) => labelTables(`<table class="t"><thead><tr><th></th><th>${th}</th></tr></thead><tbody><tr><th>a</th><td>b</td></tr></tbody></table>`);
+  assert.match(table('<a href="/x/">Price</a> "now"'), /data-label="Price &quot;now&quot;"/);
+  for (const th of ["<<b>script>Price", "Price<script", "a<<x>>b"]) {
+    assert.doesNotMatch(table(th).match(/data-label="[^"]*"/)[0], /<|script>/i, th);
+  }
 });
 
 test("on a phone every table cell names its column (the header row is hidden there)", () => {

@@ -74,5 +74,7 @@ test("a rival page shows one check date, and the facts the review corrected stay
   const haven = text(html("/questions/haven-bible-chat/"));
   assert.doesNotMatch(haven, /is an iPhone app/);
   assert.match(haven, /Daily Guidance, Study &amp; Prayer/);
+  assert.match(haven, /Daily verses and verse citations, per its listing/);
+  assert.doesNotMatch(haven, /Not described in the listing/);
   assert.match(text(html("/questions/hallow-app-cost/")), /50% discount, about \$35 on the \$69\.99 yearly price, below our/);
 });

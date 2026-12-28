@@ -283,7 +283,16 @@ const span = (items) => {
   return all.length === 1 ? all[0] : `${all[0]} to ${all.at(-1)}`;
 };
 // A purchases list gives a name and a price. A period is printed only where the name says one.
-const YEARLY = /year|annual/i, MONTHLY = /month/i, WEEKLY = /week/i;
+const YEARLY = /year|annual/i, MONTHLY = /month/i, WEEKLY = /week/i, FOREVER = /life/i;
+// "Not billed by the week" is said only of a list that names a period on every price.
+export const NO_WEEKLY = "None on its list";
+function billedWeekly(iap, weekly, seen) {
+  if (weekly.length) return `Yes, ${span(weekly)}`;
+  if (seen) return `Yes, ${seen.weekly} on its payment screen, per a <a class="src" rel="nofollow noopener" href="${seen.url}">published walkthrough</a>`;
+  const unnamed = iap.filter((i) => ![YEARLY, MONTHLY, WEEKLY, FOREVER].some((period) => period.test(i.name)));
+  if (unnamed.length === iap.length) return "Its list names no period";
+  return unnamed.length ? "None named; some prices name no period" : NO_WEEKLY;
+}
 
 /** One app's cells, each from its read listing: the purchases list, the privacy label, and the two feature
  * sentences quoted in the data file. An app with any of them missing or gone stops the build by name. */
@@ -296,7 +305,7 @@ export function appCells(app) {
   const weekly = l.iap.filter((i) => WEEKLY.test(i.name));
   return {
     price: yearly.length ? `${span(yearly)} a year` : monthly.length ? `${span(monthly)} a month; no yearly item on its list` : `${span(l.iap)}; its list names no period`,
-    weekly: weekly.length ? `Yes, ${span(weekly)}` : "None on its list",
+    weekly: billedWeekly(l.iap, weekly, app.paymentScreen),
     sleep: app.bedtime.text,
     write: app.write.text,
     track: l.tracks.length ? list(l.tracks) : "None on its label",
@@ -318,7 +327,8 @@ export function mindsetComparePages(f = pageFacts(), data = MINDSET_DATA) {
   const free = `a line to say out loud every morning, your first Imagination Night then one a week, one chat a day of up to ${f.free} messages (${teen}), and a private journal we never receive`;
   const apps = [...data.apps].sort((a, b) => a.name.localeCompare(b.name)).map((a) => ({ ...a, cells: appCells(a) }));
   const own = data.self.listing;
-  const noWeekly = apps.filter((a) => a.cells.weekly === "None on its list").map((a) => a.name);
+  const noWeekly = apps.filter((a) => a.cells.weekly === NO_WEEKLY).map((a) => a.name);
+  const noWeeklyLine = !noWeekly.length ? "" : ` On the purchase lists read ${day(data.self.listing.read)}, ${list(noWeekly)} ${noWeekly.length === 1 ? "names a period for every price and shows" : "name a period for every price and show"} none by the week.`;
   const audio = apps.filter((a) => a.bedtime.audio).map((a) => a.name);
   const read = day(own.read);
   const ours = {
@@ -370,7 +380,7 @@ ${apps.map((a) => `<li><strong>${a.name}:</strong> if ${a.better}.</li>`).join("
       ["How were these apps picked?", `<p>Ten have the most App Store ratings among the top results for “manifestation”, “manifesting app”, “affirmations”, “law of attraction” and “manifest” (US App Store, read 29 Nov 2026). Calm and Headspace, two sleep and meditation apps people compare them with, were added on 28 Dec 2026.</p>`],
     ],
     faq: [
-      ["Which manifestation apps do not bill by the week?", `Peace Be Still has none. On the purchase lists read ${read}, neither did ${list(noWeekly)}.`],
+      ["Which manifestation apps do not bill by the week?", `Peace Be Still has none.${noWeeklyLine}`],
       ["Which of these apps has audio for bedtime?", `Peace Be Still has ${NIGHTS} whispered Imagination Nights. The listings of ${list(audio)} name sleep audio, sounds or bedtime reminders too.`],
       ["Does Peace Be Still have a trial?", `No. There is no trial and nothing billed by the week. The free version stays free, and a plan is ${plans}.`],
       ["Is Peace Be Still part of any of these apps?", "No. Peace Be Still is made by Spry Labs and is not affiliated with any app named here."],

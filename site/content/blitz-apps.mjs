@@ -276,7 +276,7 @@ ${V("PHI 4:13")}`],
 <tr><td>Price</td><td>“Unlimited” options $4.99 to $19.99; access requires a paid subscription; its site says eligible new users can start with a free trial (28 Dec 2026)</td><td>$7.99 a month or $39.99 a year; free version forever</td></tr>
 <tr><td>Languages</td><td>English, Spanish and 9 others (checked 28 Dec 2026)</td><td>English and Spanish (Mi Refugio, Reina-Valera 1909)</td></tr>
 <tr><td>Age rating</td><td>13+ (checked 28 Dec 2026)</td><td>13+; under 13 no chat</td></tr>
-<tr><td>Verses</td><td>Not described in the listing</td><td>Pasted word for word from a stored KJV; the AI never writes a verse</td></tr>
+<tr><td>Verses</td><td>Daily verses and verse citations, per its listing</td><td>Pasted word for word from a stored KJV; the AI never writes a verse</td></tr>
 <tr><td>Source</td><td>${a("haven")}, ${READ_28}</td><td>This site</td></tr>
 </tbody></table>`],
       ["How do I cancel Haven Bible Chat?", `<p>The steps for iPhone and Android are on <a href="/questions/how-to-cancel-haven-subscription/">how to cancel a Haven subscription</a>.</p>`],

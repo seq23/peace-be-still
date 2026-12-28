@@ -65,6 +65,8 @@ section{padding-top:56px;padding-bottom:56px}
 .article .first-screen{margin:-8px 0 0}
 .first-screen~.soon.live p{flex:1 1 200px;margin:0}
 .first-screen~.soon.live p span{display:none} /* the two store badges under it already say where */
+.first-screen~.soon.live .stores{order:-1;margin:0} /* rival pages: the store badges lead the card, on the first screen */
+.first-screen~.soon.live>img{display:none} /* the decorative app icon only, never a store badge */
 @media (max-width:359px){.lead:has(+.first-screen){font-size:16px}}
 @media (min-width:860px){.hero{grid-template-columns:1.1fr .9fr}}
 

@@ -31,6 +31,22 @@ test("a rival whose version notes name a sleep page shows that page, never a bla
 
 const rival = (listing, row = {}) => ({ slug: "x", name: "X", appStoreId: 1, bedtime: { text: "Stories", quote: "stories" }, write: { text: "Journal", quote: "journal" }, better: "you want X.", listing: { app: "X", owner: "X Inc.", url: "https://apps.apple.com/us/app/x/id1", read: "2026-11-29", tracks: [], purposes: ["App Functionality"], iap: [{ name: "Yearly", price: "$59.99" }], mentions: { sleep: true }, ...listing }, ...row });
 
+test("a price with no period is never called not-weekly, and Stella's weekly price is the one our Stella pages give", () => {
+  const cell = (...names) => appCells(rival({ iap: names.map((name) => ({ name, price: "$4.99" })) })).weekly;
+  assert.equal(cell("Premium"), "Its list names no period");
+  assert.equal(cell("Annual", "Premium"), "None named; some prices name no period");
+  assert.equal(cell("Annual", "Premium For Life"), "None on its list");
+  const answer = pages[0].faq.find(([q]) => q.includes("do not bill by the week"))[1];
+  const unnamed = MINDSET_DATA.apps.filter((a) => a.listing.iap.some((i) => !/year|annual|month|week|life/i.test(i.name)));
+  assert.ok(unnamed.some((a) => a.name === "Stella") && unnamed.some((a) => a.name === "Calm"), "read no list with an unnamed period");
+  for (const a of unnamed) assert.doesNotMatch(answer, new RegExp(`\\b${a.name}\\b`), `${a.name} is called not-weekly`);
+  const row = built(pages[0]).match(/<tr><th scope="row"><a href="\/compare\/peace-be-still-vs-stella\/">[\s\S]*?<\/tr>/)[0];
+  const [, weekly] = row.match(/data-label="Billed weekly">Yes, (\$\d+\.\d\d) on its payment screen/);
+  for (const path of ["/stella-promo-code/", "/questions/is-stella-manifest-app-free/", "/compare/peace-be-still-vs-stella/"]) {
+    assert.ok(built({ path }).includes(`${weekly} a week`), `${path} does not give ${weekly} a week`);
+  }
+});
+
 test("one comparison page holds every compared app, on the Mindset door; the old one-app addresses still move to it", () => {
   assert.ok(MINDSET_DATA.apps.length >= 12, `only ${MINDSET_DATA.apps.length} apps compared`);
   assert.deepEqual(pages.map((p) => p.path), [MINDSET_INDEX]);

@@ -210,8 +210,8 @@
     "read": "2026-12-28"
    },
    "write": {
-    "text": "You can add and record your own",
-    "quote": "Record your voice and listen on repeat",
+    "text": "You can add your own and build collections",
+    "quote": "Add your own affirmations",
     "read": "2026-12-28"
    },
    "better": "you want to build your own affirmation collections"
@@ -299,8 +299,8 @@
     "read": "2026-12-28"
    },
    "write": {
-    "text": "You can record in your own voice",
-    "quote": "Record in your own voice",
+    "text": "AI-personalized playlists",
+    "quote": "AI-personalized playlists",
     "read": "2026-12-28"
    },
    "better": "you want affirmations over binaural beats"
@@ -541,6 +541,11 @@
    "lastTry": {
     "date": "2026-12-28",
     "result": "read"
+   },
+   "paymentScreen": {
+    "weekly": "$6.99",
+    "url": "https://screensdesign.com/showcase/stella-manifest-anything",
+    "read": "2026-12-28"
    },
    "bedtime": {
     "text": "Its listing names personalized audio stories",
