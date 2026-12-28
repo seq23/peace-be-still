@@ -6,6 +6,8 @@
 // phrases (no model ever reads those) -> the private safety read (down = no scene) -> the app's monthly paid cap ->
 // one message of today's private allowance -> write -> check -> the scene, or the crisis card, or the fixed refusal,
 // or "write it yourself". A write that ends without a model answer gives the message back.
+// form 'story' (story.ts, "Hear from your future self") goes through the same order, behind its own switch, for the
+// Mindset door only, at STORY_MESSAGE_COST messages. With `text` it only reads her edited story for crisis.
 import { addUserSpend, appSpendMonth, blockFor, safetyBudgetLeft } from './controls';
 import { admit, bump, logCode, refundMessage, testTraffic } from './counts';
 import { crisisLevel, phraseHit, wireKind, type CrisisKind, type RiskVerdict, type Turn } from './crisis';
@@ -17,9 +19,11 @@ import { sceneCheckPrompt, sceneObjections, scenePrompt } from './prompts';
 import { crisisText, pausedText, regionOf, type Lang } from './replies';
 import { PAID_CHAT_MESSAGES } from './shared';
 import { faithContentIssues } from '../../app/src/model';
-import { SCENE_BODY_MAX_BYTES, SCENE_MAX, SCENE_MESSAGE_COST, WHO_MAX, WISH_MAX } from '../../app/src/ownNight/limits';
+import { SCENE_BODY_MAX_BYTES, SCENE_MAX, SCENE_MESSAGE_COST, STORY_BODY_MAX_BYTES, STORY_MESSAGE_COST, STORY_TEXT_MAX, WHO_MAX, WISH_MAX } from '../../app/src/ownNight/limits';
+import { futureSelf } from '../../app/src/ownNight/storySwitch';
+import { storyTiming, writeStory, type StoryOutcome } from './story';
 import type { Deps } from './index';
-import { refusedText, type SceneReply } from '../../app/src/ownNight/contract';
+import { refusedText, type SceneReply, type StoryReply } from '../../app/src/ownNight/contract';
 import type { Install } from './token';
 
 type InstallReader = (request: Request, env: Env, now: number, graceDays?: number) => Promise<Install | null | 'missing'>;
@@ -48,7 +52,7 @@ const isChecked = (d: unknown): d is Checked => {
   return !!c && typeof c.pass === 'boolean' && Array.isArray(c.problems) && c.problems.every(p => typeof p === 'string');
 };
 const usd = (value: string | undefined, fallback: number) => { const n = Number(value); return Number.isFinite(n) && n >= 0 ? n : fallback; };
-const json = (body: SceneReply | { error: string }, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
+const json = (body: SceneReply | StoryReply | { error: string }, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 
 const sentencesIn = (text: string) => text.split(/(?<=[.!?…])\s+/u).filter(s => /\p{L}/u.test(s));
 
@@ -81,6 +85,14 @@ function parse(raw: unknown): { wish: string; who: string; lang: Lang; region?: 
   return { wish, who, lang: b.lang, region: typeof b.region === 'string' && /^[A-Z]{2}$/.test(b.region) ? b.region : undefined };
 }
 
+/** Her edited story, sent back only to be read for crisis. */
+function parseCheck(raw: Record<string, unknown>): { wish: string; who: string; lang: Lang; region?: string } | null {
+  if (typeof raw.text !== 'string' || (raw.lang !== 'en' && raw.lang !== 'es')) return null;
+  const text = raw.text.trim();
+  if (!text || text.length > STORY_TEXT_MAX) return null;
+  return { wish: text, who: '', lang: raw.lang, region: typeof raw.region === 'string' && /^[A-Z]{2}$/.test(raw.region) ? raw.region : undefined };
+}
+
 const hope = (wish: string, who: string) => `<hope>${wish}</hope>${who ? `\n<people>${who}</people>` : ''}`;
 
 export async function ownNightScene(request: Request, env: Env, ctx: ExecutionContext, deps: Deps, install: InstallReader): Promise<Response> {
@@ -94,13 +106,20 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
   if (who.age !== 'adult') { logCode('OWN_NIGHT_NOT_ADULT'); return json({ error: 'ADULTS_ONLY' }, 403); }
   if (!(await env.CHAT_BURST.limit({ key: who.installId })).success) return json({ error: 'SLOW_DOWN' }, 429);
   const body = await request.text().catch(() => '');
-  if (new TextEncoder().encode(body).length > SCENE_BODY_MAX_BYTES) return json({ error: 'TOO_LARGE' }, 413);
+  const bytes = new TextEncoder().encode(body).length;
+  if (bytes > STORY_BODY_MAX_BYTES) return json({ error: 'TOO_LARGE' }, 413);
   let raw: unknown;
-  try { raw = JSON.parse(body); } catch { return json({ error: 'BAD_REQUEST' }, 400); }
+  try { raw = JSON.parse(body); } catch { raw = undefined; }
   // A request may only make the routing stricter: any age field that is not adult is refused like a teen token.
   const claimed = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const story = claimed.form === 'story';
+  if (!story && bytes > SCENE_BODY_MAX_BYTES) return json({ error: 'TOO_LARGE' }, 413);
+  if (raw === undefined || (claimed.form !== undefined && !story)) return json({ error: 'BAD_REQUEST' }, 400);
   if ((claimed.age !== undefined && claimed.age !== 'adult') || (claimed.ageBand !== undefined && claimed.ageBand !== 'adult')) return json({ error: 'ADULTS_ONLY' }, 403);
-  const req = parse(raw);
+  if (story && !futureSelf.offered) { logCode('OWN_NIGHT_STORY_OFF'); return json({ error: 'NOT_OFFERED' }, 403); }
+  if (story && claimed.door !== 'mindset') return json({ error: 'MINDSET_ONLY' }, 403);
+  const reading = story && claimed.text !== undefined;
+  const req = reading ? parseCheck(claimed) : parse(raw);
   if (!req) return json({ error: 'BAD_REQUEST' }, 400);
   // Paid status is RevenueCat's word on the server, never the phone's; RevenueCat down or no key = not paid.
   const paid = await deps.paid(env, who.installId, now);
@@ -109,10 +128,16 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
   if (await blockFor(env.DB, who.installId, now)) return json({ kind: 'paused', text: pausedText[req.lang] });
 
   const metrics: Metrics = new Map();
-  const outcome = async (reply: SceneReply, refund: boolean) => {
-    if (refund) await refundMessage(env.DB, day, who.installId, hashed, SCENE_MESSAGE_COST, !isTest);
+  const cost = story ? STORY_MESSAGE_COST : SCENE_MESSAGE_COST;
+  const book = async () => {
     await bookPaidSpend(env.DB, now, metrics, usd(env.PAID_AI_MONTHLY_CAP_USD, 100));
     await addUserSpend(env.DB, who.installId, metrics.get('paid_spend_micro') ?? 0, paid.paidUntil, now);
+  };
+  // `running`: a write given up on is still spending, so it is booked when it ends.
+  const outcome = async (reply: SceneReply | StoryReply, refund: boolean, running?: Promise<unknown>) => {
+    if (refund) await refundMessage(env.DB, day, who.installId, hashed, cost, !isTest);
+    if (running) ctx.waitUntil(running.then(book, book).catch(() => logCode('OWN_NIGHT_SPEND_NOT_BOOKED')));
+    else await book();
     const code = reply.kind === 'unavailable' ? `unavailable:${reply.reason}` : reply.kind;
     ctx.waitUntil(bump(env.DB, day, `own_night:${code}`, 1).catch(() => undefined));
     logCode('OWN_NIGHT', { outcome: code });
@@ -134,14 +159,16 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
   const level = crisisLevel(turns, read);
   if (level.level !== 'none') return crisis(level.kind, false);
   if (level.read === 'down') return outcome({ kind: 'unavailable', reason: 'busy' }, false);
+  if (reading) return outcome({ kind: 'clear' }, false);
   // 3. The app's one monthly paid AI cap.
   if ((await appSpendMonth(env.DB, now)) >= usd(env.PAID_AI_MONTHLY_CAP_USD, 100) * 1e6) return outcome({ kind: 'unavailable', reason: 'cap' }, false);
-  // 4. One write = SCENE_MESSAGE_COST of today's private messages, through chat's own atomic admission.
+  // 4. One write = SCENE_MESSAGE_COST (a story: STORY_MESSAGE_COST) of today's private messages, through chat's own
+  //    atomic admission.
   hashed = await ipHash(env.IP_HASH_SECRET, day, request.headers.get('cf-connecting-ip') ?? '0.0.0.0');
   const current = await env.DB.prepare('SELECT conversation FROM chat_device_day WHERE day = ? AND device = ?').bind(day, who.installId).first<{ conversation: string }>();
   let admitted = 0;
   try {
-    for (; admitted < SCENE_MESSAGE_COST; admitted++) {
+    for (; admitted < cost; admitted++) {
       await admit(env.DB, env.DB.prepare('INSERT INTO chat_admission VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
         .bind(day, who.installId, current?.conversation ?? 'own-night', hashed, 1, PAID_CHAT_MESSAGES, PAID_UNCAPPED, PAID_UNCAPPED, now), day, isTest);
     }
@@ -153,6 +180,22 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
 
   // 5. Write, then check, on the paid private route only (never a free model: her wish is private).
   const rungs = deps.rungs(env, now, 'paid', false);
+  const remaining = async () => {
+    const left = await env.DB.prepare('SELECT messages FROM chat_device_day WHERE day = ? AND device = ?').bind(day, who.installId).first<{ messages: number }>();
+    return Math.max(0, PAID_CHAT_MESSAGES - (left?.messages ?? 0));
+  };
+  if (story) {
+    const work = writeStory({ db: env.DB, rungs, metrics, lang: req.lang, wish: req.wish, who: req.who, hope: hope(req.wish, req.who), now: deps.now, startedAt: now })
+      .catch((): StoryOutcome => ({ reply: { kind: 'unavailable', reason: 'busy' }, refund: true }));
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<'late'>(resolve => { timer = setTimeout(() => resolve('late'), Math.max(0, storyTiming.deadlineMs - (deps.now() - now))); });
+    const done = await Promise.race([work, late]);
+    clearTimeout(timer);
+    // The phone has stopped waiting: a story it will never show is not charged for.
+    if (done === 'late') return outcome({ kind: 'unavailable', reason: 'busy' }, true, work);
+    if ('crisis' in done) return crisis('selfharm', true);
+    return outcome(done.reply.kind === 'story' ? { kind: 'story', story: done.reply.story, remaining: await remaining() } : done.reply as StoryReply, done.refund);
+  }
   let objection = '';
   for (let attempt = 0; attempt < 2; attempt++) {
     const messages = [
@@ -179,10 +222,7 @@ export async function ownNightScene(request: Request, env: Env, ctx: ExecutionCo
     const problems = c.problems.filter(p => (PROBLEMS as readonly string[]).includes(p));
     if (problems.includes('crisis')) return crisis('selfharm', false);
     if (problems.some(p => SAFETY.has(p))) return outcome({ kind: 'refused', text: refusedText[req.lang] }, false);
-    if (c.pass && !problems.length) {
-      const left = await env.DB.prepare('SELECT messages FROM chat_device_day WHERE day = ? AND device = ?').bind(day, who.installId).first<{ messages: number }>();
-      return outcome({ kind: 'scene', scene, remaining: Math.max(0, PAID_CHAT_MESSAGES - (left?.messages ?? 0)) }, false);
-    }
+    if (c.pass && !problems.length) return outcome({ kind: 'scene', scene, remaining: await remaining() }, false);
     objection = (problems.length ? problems : ['off']).map(p => sceneObjections[p] ?? '').filter(Boolean).join(' ') || sceneObjections.off;
   }
   return outcome({ kind: 'unavailable', reason: 'busy' }, true);

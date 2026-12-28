@@ -20,3 +20,20 @@ export const SCENE_MESSAGE_COST = 1;
 export const RECORDING_MAX_SECONDS = 60;
 /** Recorded declarations kept per door, counted apart from the saved nights. */
 export const DECLARATIONS_MAX = 20;
+
+// The story (the second form of Write your own night, "Hear from your future self"): about five minutes, told once.
+/** The whole story, fixed opening and closing included, as written or as she edits it. */
+export const STORY_TEXT_MAX = 4500;
+/** The model writes exactly this many paragraphs between the fixed opening and closing. */
+export const STORY_PARAGRAPHS = 6;
+/** Words in the whole story as written: about 490 to 560 is the aim, this much is accepted. */
+export const STORY_WORDS_MIN = 400;
+export const STORY_WORDS_MAX = 700;
+/** One story is this many messages of the paid plan's daily private allowance (10 stories of 50 messages). */
+export const STORY_MESSAGE_COST = 5;
+export const STORY_RECORDING_MAX_SECONDS = 600;
+/** A story request can carry the edited story back for its crisis read, so it may be longer than a moment's. */
+export const STORY_BODY_MAX_BYTES = 16_384;
+/** The phone shows the busy line after this long; the Worker gives up (and gives the messages back) before it. */
+export const STORY_WAIT_MS = 45_000;
+export const STORY_DEADLINE_MS = 40_000;
