@@ -134,3 +134,31 @@ test('the note says "couldn\'t reach us" only for a request that failed at once'
   assert.equal(sendErrorKey(new ChatError('slow'), 100), 'chat.error.slow');
   assert.equal(sendErrorKey(new ChatError('network'), 100), 'chat.error.network');
 });
+
+test('correcting the age deletes the old note with the old token, no message waits for it, and a miss is tried again', { timeout: 2000 }, async () => {
+  store.clear();
+  signedIn(); // an adult token
+  const deletes: string[] = [];
+  let up = false;
+  const fetcher = (async (url: string, init?: RequestInit) => {
+    if (init?.method === 'DELETE') {
+      deletes.push((init.headers as Record<string, string>).authorization);
+      if (!up) return new Promise<Response>(done => setTimeout(() => done(new Response('', { status: 500 })), 30));
+      return new Response(JSON.stringify({ deleted: true }));
+    }
+    if (url.endsWith('/token')) return new Response(JSON.stringify({ token: 'cccccccccccc.dddddddddddd', installId: 'iid-2' }));
+    return new Response(JSON.stringify(reply));
+  }) as typeof fetch;
+  const teen = { ...settings, age: 'teen', voice: 'teen' } as Settings;
+  const say = () => sendChat(teen, 'conversation-1', [{ role: 'user', text: 'hello' }], fetcher);
+  assert.equal((await say()).text, 'Here.');
+  up = true;
+  assert.equal((await say()).text, 'Here.');
+  await new Promise(done => setTimeout(done, 20));
+  assert.deepEqual(new Set(deletes), new Set(['Bearer aaaaaaaaaaaa.bbbbbbbbbbbb']));
+  const tries = deletes.length;
+  assert.ok(tries >= 2);
+  await say();
+  await new Promise(done => setTimeout(done, 20));
+  assert.equal(deletes.length, tries, 'confirmed once, never asked again');
+});

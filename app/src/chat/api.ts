@@ -9,6 +9,9 @@ import { deviceCheckToken } from './devicecheck';
 
 export const CHAT_API = process.env.EXPO_PUBLIC_CHAT_API ?? 'https://peacebestillapp.com/api';
 const TOKEN_KEY = 'peace-be-still-chat-token';
+/** Tokens she was given before she corrected her age. Each new age gets a new install id, so the memory note under the
+ *  old one could no longer be seen or deleted in Settings: it is deleted here instead, and kept trying until confirmed. */
+const FORGET_KEY = 'peace-be-still-chat-forget';
 export const DISCLOSURE_KEY = 'peace-be-still-chat-disclosure-v2';
 
 export { CALL_WAIT_MS, CHAT_WAIT_MS, ChatError };
@@ -49,8 +52,34 @@ function token(age: Age, fetcher: typeof fetch, refresh = false, waitMs = TOKEN_
 /** Only the request itself is removed, never a newer one that has taken its place. */
 const forget = (age: Age, request: Promise<string>) => { if (tokenRequests.get(age) === request) tokenRequests.delete(age); };
 
+const toForget = async (): Promise<string[]> => {
+  try {
+    const list = JSON.parse((await AsyncStorage.getItem(FORGET_KEY)) ?? '[]') as unknown;
+    return Array.isArray(list) ? list.filter((t): t is string => typeof t === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+
+/** Deletes the notes left under her earlier install ids. It never throws and no message waits for it: one the server did
+ *  not confirm stays on the list for the next send. */
+export async function forgetOldNotes(fetcher: typeof fetch = fetch): Promise<void> {
+  for (const old of await toForget()) {
+    try {
+      const deleted = await within(CALL_WAIT_MS, async signal => {
+        const res = await fetcher(`${CHAT_API}/memory`, { method: 'DELETE', headers: { authorization: `Bearer ${old}` }, signal });
+        return res.status === 200 && ((await res.json()) as { deleted?: unknown }).deleted === true;
+      });
+      if (deleted) await AsyncStorage.setItem(FORGET_KEY, JSON.stringify((await toForget()).filter(t => t !== old)));
+    } catch {
+      // Offline or a late answer: still on the list.
+    }
+  }
+}
+
 async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean, signal: AbortSignal): Promise<string> {
   const old = await saved();
+  if ((await toForget()).length) void forgetOldNotes(fetcher);
   if (old?.token && old.age === age) {
     if (!refresh && old.installId) return old.token;
     const res = await fetcher(`${CHAT_API}/token/renew`, { method: 'POST', headers: { authorization: `Bearer ${old.token}` }, signal });
@@ -68,7 +97,9 @@ async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean, sig
   }
   if (!res.ok) throw new ChatError(`token ${res.status}`);
   const { token: value, installId } = (await res.json()) as { token: string; installId: string };
+  if (old?.token && old.age !== age) await AsyncStorage.setItem(FORGET_KEY, JSON.stringify([...(await toForget()), old.token]));
   await AsyncStorage.setItem(TOKEN_KEY, JSON.stringify({ token: value, age, installId }));
+  if (old?.token && old.age !== age) void forgetOldNotes(fetcher);
   return value;
 }
 

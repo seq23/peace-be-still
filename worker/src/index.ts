@@ -374,8 +374,10 @@ function parseChat(body: unknown): ChatRequest | null {
  *  Anything not known to be adult is a teen (unknown age = teen). A request may only make routing
  *  stricter (a teen voice or a teen age field on an adult token), never looser. */
 export const teenInstall = (install: Pick<Install, 'age'>) => install.age !== 'adult';
+export const teenByAge = (install: Pick<Install, 'age'>, raw: Record<string, unknown> | null) =>
+  teenInstall(install) || raw?.age === 'teen' || raw?.ageBand === 'teen';
 export const teenRoute = (install: Pick<Install, 'age'>, raw: Record<string, unknown> | null, req: Pick<ChatRequest, 'voice'>) =>
-  teenInstall(install) || req.voice === 'teen' || raw?.age === 'teen' || raw?.ageBand === 'teen';
+  teenByAge(install, raw) || req.voice === 'teen';
 
 /** Mi Refugio, the Spanish voice or a Spanish phone: Spanish and the Reina-Valera 1909. A Korean or Chinese phone: the
  *  English prompt (base) told to answer in her language, quoting 개역한글 or the 1919 和合本, and every fixed reply
@@ -839,10 +841,11 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   }
 
   // Her memory note is private: never sent on the free lane she chose after her private messages.
-  // Chat memory is for ages 18 and over (her yes 28 Dec 2026): a 13 to 17 request, or one of unknown age,
-      // never reads or writes a note. A note saved before stays deletable and ages out with the plan (cleanup.ts).
-      const remembers = paid.paid && !teenOnly;
-      const memory = remembers && lane !== 'free' ? await readMemory(env.DB, me.installId) : null;
+  // Chat memory is for ages 18 and over (her yes 28 Dec 2026): a 13 to 17 request, or one of unknown age, never reads or
+  // writes a note. Age alone decides, never the voice: an adult may choose the Teen voice in Settings and keeps her memory.
+  // A note saved before stays deletable and ages out with the plan (cleanup.ts).
+  const remembers = paid.paid && !teenByAge(who, raw);
+  const memory = remembers && lane !== 'free' ? await readMemory(env.DB, me.installId) : null;
   const system: Message[] = [{ role: 'system', content: v.prompt === 'mindset' ? [prompts.mindset, v.teen ? mindsetTeen : '', v.lang === 'es' ? spanishOnly : ''].filter(Boolean).join('\n') : prompts[v.prompt] }];
   // A Korean or Chinese phone: the English prompt, told to answer in her language and quote her Bible by reference only.
   const tongue = answerLanguage(v.lang);
