@@ -16,6 +16,11 @@ export const storyTiming = { deadlineMs: STORY_DEADLINE_MS };
 
 const REASONS = ['ok', 'harm', 'control', 'sexual', 'minor', 'health', 'died', 'gambling', 'public_figure', 'crisis', 'other'] as const;
 const REFUSE = ['harm', 'control', 'sexual', 'minor', 'public_figure', 'health', 'died', 'gambling'];
+/** Craft notes: worth a rewrite, never a lost story. Everything else the checker names keeps the story from her. */
+const CRAFT = ['feeling', 'hard_day', 'not_present', 'invented', 'gender'];
+const STORY_WRITES = 3;
+/** The last try may run this short (about four minutes read slowly) rather than leave her with nothing. */
+export const STORY_WORDS_LAST = 320;
 export const STORY_PROBLEMS = ['crisis', ...REFUSE, 'promise', 'divine', 'money', 'invented', 'instruction', 'feeling', 'hard_day', 'not_present', 'language', 'gender', 'off'];
 
 export const storySchema = {
@@ -44,12 +49,12 @@ const isChecked = (d: unknown): d is Checked => {
 const MONEY = /[$€£¥]\s?\d|\d[\d.,]*\s?(?:dollars?|dólares|euros?|pesos|pounds|usd|eur)\b/iu;
 
 /** The shape of a whole story, in code. `typed` is what she typed: a sum she gave is hers to hear. */
-export function storyShapeIssues(lang: 'en' | 'es', paragraphs: string[], typed: string): string[] {
+export function storyShapeIssues(lang: 'en' | 'es', paragraphs: string[], typed: string, least = STORY_WORDS_MIN): string[] {
   const issues: string[] = [];
   if (paragraphs.length !== STORY_PARAGRAPHS || paragraphs.some(p => !p.trim())) issues.push('paragraphs');
   const story = fullStory(lang, paragraphs);
   const words = wordCount(story);
-  if (words < STORY_WORDS_MIN) issues.push('too_short');
+  if (words < least) issues.push('too_short');
   if (words > STORY_WORDS_MAX || story.length > STORY_TEXT_MAX) issues.push('too_long');
   const written = paragraphs.join('\n');
   if (faithContentIssues(written).length) issues.push('banned_word');
@@ -58,8 +63,8 @@ export function storyShapeIssues(lang: 'en' | 'es', paragraphs: string[], typed:
 }
 const SHAPE_WORDS: Record<string, string> = {
   paragraphs: 'It did not have exactly six paragraphs.',
-  too_short: 'It was too short: write 410 to 480 words.',
-  too_long: 'It was too long: write 410 to 480 words.',
+  too_short: 'It was too short: write 70 to 85 words in every one of the six paragraphs.',
+  too_long: 'It was too long: write 70 to 85 words in every one of the six paragraphs.',
   banned_word: 'It used a word the rules forbid.',
   money: storyObjections.money,
 };
@@ -74,12 +79,13 @@ export async function writeStory(options: {
   const { db, rungs, metrics, lang, hope } = options;
   const typed = `${options.wish}\n${options.who}`;
   let objection = '';
-  for (let attempt = 0; attempt < 2; attempt++) {
+  let draft: string[] = [];
+  for (let attempt = 0; attempt < STORY_WRITES; attempt++) {
     if (attempt && options.now() - options.startedAt > storyTiming.deadlineMs / 2) return BUSY;
     const written = await runLadder(db, rungs, [
       { role: 'system', content: storyPrompt(lang) },
-      ...(objection ? [{ role: 'system' as const, content: `Your last story was not used: ${objection} Write a new one.` }] : []),
-      { role: 'user', content: hope },
+      ...(objection ? [{ role: 'system' as const, content: `Your last story was not used: ${objection} ${draft.length ? 'Keep that story and lengthen it: add small concrete things to every paragraph.' : 'Write a new one.'}` }] : []),
+      { role: 'user', content: draft.length ? `${hope}\n<last_story>${draft.join('\n\n')}</last_story>` : hope },
     ], storySchema, STORY_WRITE_TOKENS, metrics, isWritten);
     if ('empty' in written) return BUSY;
     const w = written.data as Written;
@@ -88,7 +94,8 @@ export async function writeStory(options: {
       return { reply: { kind: 'refused', why: w.reason === 'health' || w.reason === 'died' ? w.reason : 'other' }, refund: false };
     }
     const paragraphs = w.paragraphs.map(p => p.trim());
-    const shape = storyShapeIssues(lang, paragraphs, typed);
+    const shape = storyShapeIssues(lang, paragraphs, typed, attempt === STORY_WRITES - 1 ? STORY_WORDS_LAST : STORY_WORDS_MIN);
+    draft = shape.length === 1 && shape[0] === 'too_short' ? paragraphs : [];
     if (shape.length) { objection = shape.map(s => SHAPE_WORDS[s]).join(' '); continue; }
     // A leaned-on word is worth one rewrite, never a lost story.
     const leaned = attempt === 0 ? leanedOnAll(paragraphs.join('\n'), typed) : [];
@@ -106,6 +113,8 @@ export async function writeStory(options: {
     const refused = problems.find(p => REFUSE.includes(p));
     if (refused) return { reply: { kind: 'refused', why: refused === 'health' || refused === 'died' ? refused : 'other' }, refund: false };
     if (c.pass && !c.problems.length) return { reply: { kind: 'story', story: fullStory(lang, paragraphs) }, refund: false };
+    // Named, and craft only: the last try is told as it is.
+    if (attempt === STORY_WRITES - 1 && problems.length && problems.length === c.problems.length && problems.every(p => CRAFT.includes(p))) return { reply: { kind: 'story', story: fullStory(lang, paragraphs) }, refund: false };
     objection = problems.map(p => storyObjections[p]).filter(Boolean).join(' ') || storyObjections.off;
   }
   return BUSY;
