@@ -7662,6 +7662,7 @@ test('a future-self story: nothing is sent before her yes, and a changed story i
   await tick();
   assert.ok(strings(tree).includes(en['ownNight.story.consent.title']), strings(tree));
   assert.equal(sceneRequests.length, 0, 'her hope waits for her yes');
+  assert.match(en['ownNight.story.consent.body'], /change your story[\s\S]*safety model/, 'the agreement says changed words are sent and read');
   await press(tree, en['ownNight.story.consent.agree']);
   await tick();
   assert.equal(sceneRequests.length, 1);
