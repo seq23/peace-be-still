@@ -58,7 +58,7 @@ const OURS = `<p><strong>Free, and it stays free</strong></p>
 <ul>
 <li><strong>A whispered night every night,</strong> from ${NIGHTS} Imagination Nights, instead of one a week.</li>
 <li><strong>Write your own night</strong> (adults, in English or Spanish): type what you wish for, get one short moment written as if it has already happened, change any word, and hear it softly repeated as you fall asleep, in your phone's voice or your own recording.</li>
-<li>More topics for your morning line, chat that remembers what you share (up to ${F.paid} messages a day), and downloads for offline.</li>
+<li>More topics for your morning line, chat that remembers what you share (up to ${F.paid} messages a day that the AI service does not use to improve its AI), and downloads for offline.</li>
 </ul>
 <p>Two prices, nothing billed by the week. Cancel any time.</p>
 <p>This is a practice for your own mind, not a promise of any result.</p>
