@@ -325,7 +325,7 @@ ${V(verse)}
 <p>${BRIDGE_ON}. Leave it off and nothing preaches at you there; the whole Bible waits behind the other door, a tap away.</p>
 <p class="muted">A practice for your own mind, not a promise of any result.</p>`;
   const index = {
-    ...D, updated: "2026-12-27", updatedText: "27 Dec 2026", hub: true, path: MINDSET_INDEX, group: "Mindset: apps, privacy and cancelling",
+    ...D, updated: "2026-12-28", updatedText: "28 Dec 2026", hub: true, path: MINDSET_INDEX, group: "Mindset: apps, privacy and cancelling",
     title: fit([`Manifestation apps compared: Peace Be Still vs the top ${rivals.length} · Peace Be Still`, `Manifestation apps compared: Peace Be Still vs the top ${rivals.length}`], [30, 65]),
     description: `Peace Be Still vs ${rivals.length} popular manifesting and affirmation apps, from each app's own App Store listing: the Bible, privacy, billing and sleep.`,
     h1: "The manifesting app with the Word beside it: Peace Be Still vs the top apps",
