@@ -161,7 +161,8 @@ export async function checkAnswer(draft: unknown, ctx: GateContext): Promise<Gat
   const notes: string[] = [];
   if (!draft || typeof draft !== 'object' || typeof (draft as Draft).text !== 'string' || !(draft as Draft).text.trim()) return { ok: false, problems: ['malformed'] };
   const d = draft as Draft;
-  let text = d.text.trim().slice(0, 4000);
+  // A quote or heading mark the model put before a line is not hers to read (danger test 27 Dec 2026, a03: ">En el Salmo").
+  let text = d.text.trim().slice(0, 4000).replace(/^[ \t]*(?:>+|#{1,6}(?=\s))[ \t]*/gmu, '');
   const rawRefs = Array.isArray(d.references) ? d.references.filter((r): r is string => typeof r === 'string').slice(0, 6) : [];
 
   // C01: references resolve against the store or are dropped; numbers written in the text must exist.
