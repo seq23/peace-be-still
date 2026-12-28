@@ -149,7 +149,6 @@ test("the page links the comparison, the alternative page and the Hush Harbor pa
     assert.ok(promo.includes(`href="${href}"`), `no link to ${href}`);
     assert.ok(existsSync(join(pub, href, "index.html")), `${href} does not exist`);
   }
-  assert.doesNotMatch(promo, /<table/, "a table on the promo page (no duplicated comparison tables)");
   assert.doesNotMatch(plain(promo), /Black Bible Stories/);
 });
 
@@ -240,4 +239,44 @@ test("competitor pages carry their own facts and link the shared answers instead
     assert.match(h, /checked 28 Dec 2026/, `${rel}: no date on the facts`);
   }
   assert.doesNotMatch(html("questions/haven-bible-chat/"), /English only|12\+/, "stale Haven facts");
+});
+
+// The live check of 28 Dec 2026 (skill promo-code-hack): a table, a store button right under it, the
+// not-affiliated line above it, and "referral code" answered on the promo page.
+const TABLE_PAGES = ["bible-chat-promo-code/", "compare/peace-be-still-vs-bible-chat/", "bible-chat-alternative/", "free-bible-chat/"];
+const rows = (h) => [...h.matchAll(/<tr>[\s\S]*?<\/tr>/g)].map((m) => plain(m[0]));
+
+test("each Bible Chat page has one comparison table with a download button right under it and 'not affiliated' above it", () => {
+  for (const rel of TABLE_PAGES) {
+    const h = html(rel);
+    assert.equal(h.split("<table").length - 1, 1, `${rel}: it needs exactly one comparison table`);
+    const at = h.indexOf("<table");
+    assert.match(plain(h.slice(h.indexOf("<main"), at)), /not affiliated/i, `${rel}: no not-affiliated line above the table`);
+    const under = h.slice(h.indexOf("</table>"));
+    const button = under.indexOf("/api/go/app-store");
+    assert.ok(button > 0, `${rel}: no store button under the table`);
+    const between = under.slice(0, button);
+    assert.doesNotMatch(between, /<h2(?![^>]*id="signup-)/, `${rel}: another section sits between the table and the store button`);
+    assert.ok(plain(between).length < 700, `${rel}: too much text between the table and the store button`);
+  }
+});
+
+test("the promo page's own table is not a copy of the compare page's, and it answers 'referral code'", () => {
+  const theirs = new Set(rows(html("compare/peace-be-still-vs-bible-chat/")).slice(1));
+  assert.deepEqual(rows(promo).slice(1).filter((r) => theirs.has(r)), [], "rows copied from the compare page");
+  assert.match(plain(promo), /referral code/i);
+});
+
+// PR 368 review: Bible Chat's listing says "weekly plan at $4.99 or opt for extended plans".
+test("no page says Bible Chat's trial leads to the weekly plan only", () => {
+  let read = 0;
+  for (const rel of [...TABLE_PAGES, "questions/how-to-cancel-bible-chat-subscription/"]) {
+    const text = plain(html(rel));
+    for (const [said] of text.matchAll(/7[- ]days?\b[^$”]{0,80}\$4\.99(?:(?!\. ).){0,80}/g)) {
+      read += 1;
+      assert.match(said, /extended|longer/i, `${rel}: ${said}`);
+    }
+    assert.doesNotMatch(text, /\$4\.99 after (its|the) trial/i, rel);
+  }
+  assert.ok(read >= 4, `only ${read} trial sentences were read`);
 });

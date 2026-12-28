@@ -25,6 +25,7 @@ import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS, TEACHER_I18N, TEACHER_PATHS_
 import { claimText, priceLine } from "./parts.mjs";
 import { PROMO_PAGES } from "./promo-code.mjs";
 import { STELLA_PAGES } from "./stella.mjs";
+import { RIVAL_PROMO_PAGES } from "./rival-promo.mjs";
 import { CANCEL_PAGE, ES_CANCEL_PAGE, SHOTS, VIDEO, VIDEO_H, videoBlock, HUSH, freeCompare, freeChat, legal, signup, BIBLE_CHAT, BC_READ } from "./bible-chat.mjs";
 
 // A page with a MOVED line (site/src/app.js) is retired: its source stays, it is not built.
@@ -200,7 +201,8 @@ ${SHOTS.chat(true)}
 ${SHOTS.stories()}
 </section>`],
       HUSH,
-      ["What is free in Bible Chat, and what is free here?", freeCompare()],
+      ["What is free in Bible Chat, and what is free here?", `${freeCompare()}
+<p class="muted">We make Peace Be Still, and we are not affiliated with Bible Chat or Book Vitals Inc.</p>`],
       ["What is a Bible chat?", `<p>It is a conversation with an AI about faith and scripture. You might ask what the Bible says about worry, how to pray for a friend, or what a hard passage means. The answer should be short, kind and rooted in named verses, and it should send you to your pastor for your own situation.</p>`],
       ["How accurate are Bible chat apps?", `<p>It varies, which is why the verse matters. YouVersion's founder and CEO, Bobby Gruenewald, said AI models misquote Scripture “at least 15% of the time,” and “Some of them as much as 60% of the time” (reported by <a rel="nofollow noopener" href="https://www.crosswalk.com/headlines/contributors/guest-commentary/ais-bible-misquotes-scripture-according-to-youversion-ceo.html">Crosswalk</a>, 18 Mar 2026). Those are his figures, not a test we ran.</p>
 <p>So ask any Bible chat for a verse you know well, and compare it with your own Bible. The words should match a named translation, and the reference should be one that exists.</p>
@@ -219,11 +221,11 @@ ${V("PRO 30:5-6")}`],
 <tr><td>Your first sleep night free, then one a week</td><td>A sleep session every night</td></tr>
 <tr><td>A daily declaration, basic 7-day plans, saved verses, journal, streak and share cards</td><td>Declaration topics and offline downloads</td></tr>
 </tbody></table>
-<p>There is no trial at all: the free version does not end, and a paid plan starts only when you choose it, with the price shown before you tap. No ads, free or paid.</p>`],
+<p>There is no trial at all: the free version does not end, and a paid plan starts only when you choose it, with the price shown before you tap. No ads, free or paid.</p>
+${signup("end")}`],
       ["Is there a Bible chat in a Black church voice or in Spanish?", `<p>Yes, both are in the app. <a href="/black-bible-chat/">Hush Harbor · Black Bible Chat &amp; Stories</a> answers in a Black church voice, and <a href="/es/chat-biblico-gratis/">Mi Refugio</a> is the whole chat in Spanish with the Reina-Valera 1909. The Bible text is the same; only the voice changes.</p>`],
       ["Is Peace Be Still out yet?", `<p>{{stores.out}}</p>`],
-      [null, `${signup("end")}
-${legal()}`],
+      [null, `${legal()}`],
     ],
     faq: [
       ["Is there a Bible chat app that is free without a subscription?", "Yes. Peace Be Still, {{stores.short}}, has a free version with one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), the whole King James Bible and today's story, with no subscription, no trial and no ads."],
@@ -263,7 +265,8 @@ ${legal()}`],
 <tr><td>Haven - Bible Chat (E12 Holdings LLC)</td><td>“Unlimited” purchases from $4.99 to $19.99; billing periods not listed. The description says “Access to Haven requires a paid subscription” (28 Dec 2026)</td><td>Its site: “eligible new users can start with a free trial” (<a class="src" rel="nofollow noopener" href="https://havenbibleapp.com/">havenbibleapp.com</a>, 28 Dec 2026)</td><td>Not listed</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/haven-bible-chat/id6503387382">App Store listing</a>, checked 28 Dec 2026</td></tr>
 <tr><td>Creed: Bible Chat &amp; Companion (Lemon Tree Labs, Inc.)</td><td>From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99</td><td>Not listed</td><td>Not listed</td><td><a class="src" rel="nofollow noopener" href="https://apps.apple.com/us/app/creed-bible-chat-companion/id6747326744">App Store listing</a>, checked 28 Dec 2026</td></tr>
 </tbody></table>
-<p class="muted">Peace Be Still is not affiliated with Bible Chat, Haven, Creed or any app named here. Names are used only to identify the apps.</p>`],
+<p class="muted">Peace Be Still is not affiliated with Bible Chat, Haven, Creed or any app named here. Names are used only to identify the apps.</p>
+${signup("top")}`],
       ["What do App Store reviewers report? (Nov 2026)", `<ul>
 <li><strong>Bible Chat</strong> (500 most recent US reviews, 10 to 20 Nov 2026): 477 gave 4 or 5 stars and 19 gave 1 or 2. Most of the 19 mention price, the weekly plan or the trial.</li>
 <li><strong>Haven - Bible Chat</strong> (16 May to 19 Nov 2026): 263 gave 4 or 5 stars and 189 gave 1 or 2. Most of the 189 mention price, the subscription or the trial, and many say there is no free version.</li>
@@ -372,6 +375,7 @@ ${V("PSA 91:2", "es")}`],
   ...comparePages(),
   ...mindsetComparePages(),
   ...STELLA_PAGES,
+  ...RIVAL_PROMO_PAGES,
   ...BRIDGE,
   ...TEACHER_PAGES,
   ...FAITH_WORDS,

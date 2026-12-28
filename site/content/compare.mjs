@@ -136,7 +136,7 @@ export function comparePages(f = pageFacts()) {
 <li>Cancel any time, from a link on the paid screen. {{stores.line}}</li>
 </ul>`,
     sections: [
-      ["How do Peace Be Still and Bible Chat compare?", `<p>Each row puts Bible Chat's own words next to what Peace Be Still does today. Bible Chat here means ${BIBLE_CHAT.name}, made by ${BIBLE_CHAT.maker}: the app named “Bible Chat” on the App Store.</p>
+      ["How do Peace Be Still and Bible Chat compare?", `<p>Each row puts Bible Chat's own words next to what Peace Be Still does today. Bible Chat here means ${BIBLE_CHAT.name}, made by ${BIBLE_CHAT.maker}: the app named “Bible Chat” on the App Store. We make Peace Be Still, and we are not affiliated with Bible Chat or ${BIBLE_CHAT.maker}</p>
 <table class="t"><thead><tr><th></th><th>Peace Be Still</th><th>Bible Chat</th></tr></thead><tbody>
 <tr><th scope="row">Can what you type be sold to AI developers?</th><td data-label="Peace Be Still">No. We do not sell or share personal information.</td><td data-label="Bible Chat">${said("sell")}</td></tr>
 <tr><th scope="row">Tracking across other apps</th><td data-label="Peace Be Still">None. The app does not track you across other companies' apps or websites.</td><td data-label="Bible Chat">${said("track")}</td></tr>
@@ -146,7 +146,8 @@ export function comparePages(f = pageFacts()) {
 <tr><th scope="row">Free chat</th><td data-label="Peace Be Still">Spelled out: ${freeChat}, every day, for good.</td><td data-label="Bible Chat">${said("free")}</td></tr>
 <tr><th scope="row">Verses in chat</th><td data-label="Peace Be Still">The AI names the verse; the app prints its King James text word for word from a stored copy.</td><td data-label="Bible Chat">${said("mistakes")}</td></tr>
 </tbody></table>
-<p class="muted">Bible Chat, CrossTalk and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.</p>`],
+<p class="muted">Bible Chat, CrossTalk and every other app name on this page belong to their owners. No logo is shown, and Peace Be Still has no link with them.</p>
+<!-- signup:start top --><!-- signup:end -->`],
       ["Who may read or sell what I type?", `<p>With Peace Be Still, nobody buys it: we do not sell or share personal information, there are no ads, and the app does not track you across other companies' apps or websites.</p>
 <p>Bible Chat's privacy policy says: ${said("sell")} It also says ${said("optout")}. Among the service providers it names: ${said("partners")}.</p>
 <p>The plain difference: a paid plan in Peace Be Still gives up to ${f.paid} messages a day that the AI service does not use to improve its AI. Free chat on Peace Be Still goes to free AI providers, which may keep what you type, and the app asks your permission before the first one. You can see paid plans instead.</p>`],
@@ -387,6 +388,6 @@ ${apps.map((a) => `<li><strong>${a.name}:</strong> if ${a.better}.</li>`).join("
     ],
     sources: [...apps.map((a) => [`${a.listing.app}: App Store listing (US), checked ${a.cells.checked}`, a.cells.url]), ["Peace Be Still privacy policy", "/privacy"]],
     notAffiliated: apps.map((a) => a.name).join(", "),
-    related: ["/mindset/", "/questions/manifestation-app/"],
+    related: ["/mindset/", "/questions/manifestation-app/", "/headspace-promo-code/"],
   }];
 }

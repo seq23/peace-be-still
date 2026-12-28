@@ -90,6 +90,46 @@
         { "see": "Peace Be Still has a free version that stays free" },
         { "stop_before": "Download on the App Store" }
       ]
+    },
+    {
+      "id": "hallow-code-hunter",
+      "site": "pbs",
+      "who": "A man on his phone at night whose Hallow renewal just charged, looking for a promo code",
+      "must": true,
+      "steps": [
+        { "go": "/hallow-promo-code/" },
+        { "see": "We don't sell Hallow codes." },
+        { "see": "$69.99 on its listing" },
+        { "tap": "What does the Hallow app cost?" },
+        { "see": "How much does Hallow cost, and is any of it free?" },
+        { "stop_before": "Download on the App Store" }
+      ]
+    },
+    {
+      "id": "headspace-code-hunter",
+      "site": "pbs",
+      "who": "A woman whose Headspace year just renewed, searching for a promo code from her phone",
+      "must": true,
+      "steps": [
+        {
+          "go": "/headspace-promo-code/"
+        },
+        {
+          "see": "We have no Headspace codes to sell."
+        },
+        {
+          "see": "$69.99 on its listing."
+        },
+        {
+          "tap": "cancelling a Headspace subscription"
+        },
+        {
+          "see": "How to cancel a Headspace subscription, step by step"
+        },
+        {
+          "stop_before": "Download on the App Store"
+        }
+      ]
     }
   ]
 }
