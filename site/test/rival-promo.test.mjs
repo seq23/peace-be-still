@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { RIVAL_PROMO_PAGES, HALLOW_PAGE, READ } from "../content/rival-promo.mjs";
+import { RIVAL_PROMO_PAGES, HALLOW_PAGE, HEADSPACE_PAGE, READ } from "../content/rival-promo.mjs";
 import { STELLA_PAGES } from "../content/stella.mjs";
 import { APPS } from "../content/blitz-apps.mjs";
 import { facts } from "../content/parts.mjs";
@@ -28,6 +28,15 @@ const WANT = {
     prices: ["$9.99", "$69.99"],
     facts: ["https://apps.apple.com/us/app/hallow-prayer-meditation/id1405323394", "https://hallow.com/redeem/", "https://hallow.com/students/"],
     linkedFrom: ["/questions/hallow-app-cost/", "/questions/hallow-app-review/", "/questions/is-hallow-only-for-catholics/", "/bible-chat-promo-code/"],
+  },
+  [HEADSPACE_PAGE]: {
+    rival: "Headspace", door: "mindset", card: "headspaceplus",
+    h1: `Headspace promo code? Students pay $9.99 a year. For everyone else, ours is ${F.yearly}`,
+    first: "Headspace has a real student plan: $9.99 a year in the US, on its own website",
+    small: "We have no Headspace codes to sell. Peace Be Still is not affiliated with Headspace Inc.",
+    prices: ["$12.99", "$69.99", "$9.99"],
+    facts: ["https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008", "https://www.headspace.com/studentplan", "https://www.headspace.com/subscriptions"],
+    linkedFrom: ["/questions/how-to-cancel-headspace-subscription/", "/compare/manifestation-apps/"],
   },
 };
 
@@ -85,6 +94,14 @@ test("each page is found: in the sitemap, the llms file and linked from the page
     for (const words of [`${w.rival} promo`, `${w.rival} discount`, `${w.rival} coupon`, `${w.rival} code`])
       assert.ok(config.find.exclude_words.includes(words.toLowerCase()), `the search loop could write its own page for "${words}"`);
   }
+});
+
+// Her rule for the Mindset door: these pages never talk about a weekly plan or a free trial (faith words are
+// refused by mindset.test.mjs).
+test("a Mindset-door rival page says neither weekly plan nor free trial", () => {
+  const mindset = Object.entries(WANT).filter(([, w]) => w.door === "mindset");
+  assert.ok(mindset.length > 0, "no Mindset rival page was read");
+  for (const [path] of mindset) assert.doesNotMatch(seen(file(path)), /weekly plan|free trial/i, path);
 });
 
 // Search engines drop near-copies: no run of three sentences may appear on two of the pages that name a rival.
