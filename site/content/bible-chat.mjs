@@ -169,7 +169,7 @@ ${legal()}`],
     ["Google Play Help: Cancel, pause, or change a subscription", PLAY_CANCEL],
     ["Google Play Help: refund policies", PLAY_REFUND],
   ],
-  relatedTitle: "Keep reading",
+  relatedTitle: "What should you read next?",
   related: ["/bible-chat-promo-code/", "/free-bible-chat/", "/compare/peace-be-still-vs-bible-chat/", "/bible-chat-alternative/"],
 };
 
@@ -246,6 +246,6 @@ ${shot("app-screen-es-story", "Una historia de Peace Be Still en español, La hi
     ["Soporte de Apple: cancela una suscripción de Apple", APPLE_ES],
     ["Ayuda de Google Play: cancela, pausa o cambia una suscripción", PLAY_ES],
   ],
-  relatedTitle: "Sigue leyendo",
+  relatedTitle: "¿Qué puedes leer ahora?",
   related: ["/es/chat-biblico-gratis/"],
 };

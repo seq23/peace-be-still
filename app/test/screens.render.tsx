@@ -1879,6 +1879,7 @@ test('Now Playing restores a saved position and renders pause, continue and the 
     assert.ok(texts(tree).includes(`${Math.floor(track.seconds / 60)}:${String(Math.floor(track.seconds % 60)).padStart(2, '0')}`));
     assert.ok(texts(tree).includes(i18n.t('listen.timerSummary', { locale: 'en', setting: en['listen.timerOff'] })));
     assertRowWraps(tree, en['listen.timer'], en['listen.timerOff']);
+    assertRoomAboveAndBelow(tree, en['listen.timer']);
     await press(tree, '+15');
     assert.equal(player.position(), 27);
     assert.ok(texts(tree).includes('0:27'));
@@ -3109,10 +3110,14 @@ test('only the web preview workflow turns the preview on; no store or phone buil
   const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'node_modules' ? [] : walk(`${dir}/${e.name}`)) : [`${dir}/${e.name}`]);
   const configs = [...walk('../.github/workflows'), 'app.config.ts', 'package.json', ...['eas.json', 'app.json'].filter(f => existsSync(f))];
   const setters = configs.filter(file => /EXPO_PUBLIC_PBS_PREVIEW/.test(readFileSync(file, 'utf8')));
-  assert.deepEqual(setters, ['../.github/workflows/mobile-preview.yml']);
-  const workflow = readFileSync('../.github/workflows/mobile-preview.yml', 'utf8');
-  assert.match(workflow, /expo export --platform web|preview:web/);
-  assert.doesNotMatch(workflow, /eas (build|submit)/);
+  // The two that build a web preview: the published one, and the one the store pictures are captured from.
+  const web = ['../.github/workflows/mobile-preview.yml', '../.github/workflows/store-shots.yml'];
+  assert.deepEqual(setters.sort(), web);
+  for (const file of web) {
+    const workflow = readFileSync(file, 'utf8');
+    assert.match(workflow, /expo export --platform web|preview:web/);
+    assert.doesNotMatch(workflow, /eas (build|submit)|xcodebuild|gradlew|expo prebuild/);
+  }
 });
 
 test('a topic picked behind one door never leaks into the other: no stray "More on" heading, day by day instead', async () => {
@@ -3820,6 +3825,7 @@ test('3 AM: Nights and Today are one calm button on night; 10 PM and 6 AM never 
         assert.deepEqual(texts(tree), [en['hush.label'], en['hush.play'], i18n.t('hush.detail', { locale: 'en', minutes: 6, ref: formatReference(parseReference('PSA 4:8')!, 'en') }), en['hush.showAll']], name);
         assert.equal(screenBg(tree), '#0E1A22', name);
         assert.equal(host(tree, 'Pressable').length, 2, name);
+        assertRoomAboveAndBelow(tree, en['hush.play']);
         await press(tree, en['hush.play']);
         assert.deepEqual(calls.pop(), ['push', { pathname: '/listen/[track]', params: { track: back.sha256, play: '1' } }]);
         // "Show everything" gives the usual screen, still on night colours.
@@ -6531,6 +6537,12 @@ function assertRowWraps(tree: ReactTestRenderer, first: string, second: string) 
   assert.ok(rows.length, `no row holds "${first}" and "${second}"`);
   for (const row of rows) assert.equal(styleOf(row.props.style).flexWrap, 'wrap', `"${first}" and "${second}" share a row that cannot wrap`);
 }
+// A bordered box grows with its words at the largest text sizes, so it needs its own room above and below them.
+function assertRoomAboveAndBelow(tree: ReactTestRenderer, words: string) {
+  const box = host(tree, 'Pressable').find(n => textOf(n).includes(words.replace(/\u00a0/g, ' ')));
+  assert.ok(box, `no button holds "${words}"`);
+  assert.ok(Number(styleOf(box.props.style).paddingVertical) >= 8, `"${words}" touches the top and bottom of its box`);
+}
 const hostView = (node: ReactTestInstance): ReactTestInstance => ((node.parent!.type as unknown) === 'View' ? node.parent! : hostView(node.parent!));
 
 test('at the largest text size the week line wraps instead of running off the screen', async () => {
@@ -7010,6 +7022,149 @@ test('own voice: a free adult sees the offer under Mark as said, and no card on 
   await tick();
   assert.ok(!strings(nights).includes(en['ownVoice.title']), strings(nights));
   await act(async () => nights.unmount());
+});
+
+const koreanLine = (n: ReactTestInstance) => {
+  const own = n.children.filter(x => typeof x === 'string').join('');
+  return /\p{Script=Hangul}/u.test(own) && !/\p{Script=Han}/u.test(own);
+};
+// A nested run of words inherits from the line around it.
+const keepsWords = (node: ReactTestInstance) => {
+  let strategy = false, wordBreak = false;
+  for (let n: ReactTestInstance | null = node; n; n = n.parent) {
+    if ((n.type as unknown) !== 'Text') continue;
+    strategy ||= n.props.lineBreakStrategyIOS === 'hangul-word';
+    wordBreak ||= flatStyle(n.props.style).wordBreak === 'keep-all';
+  }
+  return strategy && wordBreak;
+};
+const wholeWords = (tree: ReactTestRenderer, where: string, ...said: string[]) => {
+  const lines = host(tree, 'Text').filter(koreanLine);
+  for (const words of said) assert.ok(lines.some(n => written(n).includes(words)), `${where}: "${words}" is on the screen: ${strings(tree)}`);
+  assert.deepEqual(lines.filter(n => !keepsWords(n)).map(written), [], where);
+};
+
+// Every Korean line on a night screen breaks between words, never inside one ("조용/히" at the largest text).
+test('the night screens in Korean: no line may break inside a word', async () => {
+  const ko = (key: string) => i18n.t(key, { locale: 'ko' });
+  const who: Settings = { ...mindsetAdult, language: 'ko' };
+  ownPlayer();
+  clearNights();
+  fakeAudio();
+  const record = await paidVoice('ownVoiceRecord', who);
+  await tick();
+  wholeWords(record, 'record', ko('ownVoice.stays'));
+  await press(record, ko('ownVoice.record'));
+  await tick();
+  wholeWords(record, 'recording', ko('ownVoice.stop'));
+  await press(record, ko('ownVoice.stop'));
+  await tick(5);
+  wholeWords(record, 'saved', ko('ownVoice.saved'));
+  await act(async () => record.unmount());
+
+  const playing = await paidVoice('ownVoice', who);
+  await tick(5);
+  wholeWords(playing, 'own voice list', ko('ownVoice.title'));
+  await press(playing, ko('ownVoice.start'));
+  await tick(5);
+  wholeWords(playing, 'own voice night', i18n.t('ownVoice.playerNote', { locale: 'ko', minutes: 20 }), ko('ownNight.start'), ko('listen.close'));
+  await press(playing, ko('ownNight.start'));
+  await tick(5);
+  wholeWords(playing, 'own voice playing', ko('ownNight.stopNight'));
+  await act(async () => playing.unmount());
+
+  // The alert lines are Korean too: a take that is gone from the phone, then a saved list that cannot be read.
+  const takes = declarationFiles();
+  assert.ok(takes.length, 'a take was saved');
+  const shelf = await paidVoice('ownVoice', who);
+  await tick(5);
+  for (const uri of takes) phoneFiles().delete(uri);
+  await press(shelf, ko('ownNight.playBack'));
+  await tick();
+  wholeWords(shelf, 'a take that is gone', ko('ownNight.recordingMissing'));
+  await act(async () => shelf.unmount());
+  const lists = [...phoneFiles().keys()].filter(uri => uri.includes('/declarations/declarations.json'));
+  assert.ok(lists.length, 'the saved list is on the phone');
+  for (const uri of lists) phoneFiles().set(uri, 'TEST not a list');
+  for (const [name, where] of [['ownVoice', 'unreadable list'], ['ownVoiceRecord', 'unreadable list on record']] as const) {
+    const tree = await paidVoice(name, who);
+    await tick(5);
+    wholeWords(tree, where, ko('ownVoice.unreadable'));
+    await act(async () => tree.unmount());
+  }
+
+  // Write your own night is never shown in Korean (mayWriteOwnNight), so it has no Korean line to check.
+  ownPlayer();
+  setNights('[]');
+  // A Korean phone is listed the English night (there is no Korean audio), with Korean words around it.
+  const track = audioTracks.find(t => t.ref === 'PSA 23' && t.lang === 'en')!;
+  testPlayer(track);
+  const listening = await mount('listen', { ...base, language: 'ko', journey: 'psalm-nights' }, { track: track.sha256 });
+  await tick(5);
+  wholeWords(listening, 'the player', ko('listen.close'), ko('listen.timer'));
+  await press(listening, ko('listen.timer'));
+  wholeWords(listening, 'the timer sheet', ko('listen.timerFade'));
+  await act(async () => listening.unmount());
+
+  const nights = await mount('nights', { ...base, language: 'ko', journey: 'psalm-nights' });
+  await tick(5);
+  wholeWords(nights, 'the Nights tab', ko('tabs.nights'), ko('content.audioInEnglish'));
+  await act(async () => nights.unmount());
+
+
+  const { BackToSleep } = require('../src/screens/listen/HushScreen') as typeof import('../src/screens/listen/HushScreen');
+  saved = JSON.stringify({ ...base, language: 'ko', journey: 'psalm-nights' });
+  testPlayer(track);
+  const Ready = () => useSettings().ready ? <PurchasesProvider><BackToSleep track={track} showAll={() => undefined} /></PurchasesProvider> : null;
+  let back!: ReactTestRenderer;
+  await act(async () => { back = create(<SettingsProvider><Ready /></SettingsProvider>); });
+  wholeWords(back, 'back to sleep', ko('hush.play'), ko('hush.showAll'));
+  await act(async () => back.unmount());
+});
+
+// Settings, More and the Short player draw their words through the shared Text too, so it asks for every line.
+test('Settings, More and the Short player in Korean: no line may break inside a word', async () => {
+  const ko = (key: string) => i18n.t(key, { locale: 'ko' });
+  const who: Settings = { ...base, language: 'ko', journey: 'psalm-nights' };
+
+  const settings = await mount('settings', who);
+  await tick(5);
+  wholeWords(settings, 'Settings', ko('settings.title'), ko('settings.door'), ko('settings.language'));
+  await act(async () => settings.unmount());
+
+  const more = await mount('more', who);
+  await tick(5);
+  wholeWords(more, 'More', ko('more.settings'), ko('more.journal'));
+  await act(async () => more.unmount());
+
+  const items = [0, 1, 2, 3, 4].map(n => ({ id: `short-${n}`, storyId: `story-${n}`, posterId: `short-${n}`, title: `Short ${n}`, lang: 'en' }));
+  const Shorts = require('../app/shorts/[id]').default;
+  await (globalThis as any).__pbsStorage.setItem('peace-be-still-story-shorts-manifest', JSON.stringify({ at: Date.now(), manifest: { version: 1, items } }));
+  const tree = await mount('notFound', { ...who, age: 'adult' }, { id: 'short-4' }, Shorts);
+  await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+  try {
+    const list = host(tree, 'FlatList')[0];
+    assert.ok(list, strings(tree));
+    let slide!: ReactTestRenderer;
+    await act(async () => { slide = create(<SettingsProvider><PurchasesProvider>{list.props.renderItem({ item: list.props.data[4], index: 4 })}</PurchasesProvider></SettingsProvider>); });
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    try { wholeWords(slide, 'the Short player, a locked Short', ko('shorts.upgradeCta'), ko('shorts.lockedLabel')); }
+    finally { await act(async () => slide.unmount()); }
+  } finally { await act(async () => tree.unmount()); }
+  await (globalThis as any).__pbsStorage.removeItem('peace-be-still-story-shorts-manifest');
+});
+
+test('own voice: the note above Record has a space between its two sentences, except in Chinese', async () => {
+  for (const [language, gap] of [['en', ' '], ['es', ' '], ['ko', ' '], ['zh-Hans', ''], ['zh-Hant', '']] as const) {
+    ownPlayer();
+    clearNights();
+    fakeAudio();
+    const record = await paidVoice('ownVoiceRecord', { ...mindsetAdult, language });
+    await tick();
+    const note = i18n.t('ownVoice.onlyYourself', { locale: language }) + gap + i18n.t('ownVoice.stays', { locale: language });
+    assert.ok(texts(record).includes(note), `${language}: ${texts(record).join(' | ')}`);
+    await act(async () => record.unmount());
+  }
 });
 
 test('own voice: Record, Stop keeps one file; a lapsed plan can still hear and delete it, and Delete removes the audio', async () => {

@@ -250,7 +250,12 @@ q.v{font-family:var(--serif);font-style:italic}
 .shot figcaption,.painting figcaption,.hh-video figcaption{font-size:14px;color:var(--ink-muted);max-width:36em;text-align:center}
 .shot img{width:300px;max-width:100%;height:auto;border-radius:24px;border:1px solid var(--line)}
 /* The paintings carry faint marks low in the frame: show the top, at a fixed shape so nothing jumps while loading. */
-.painting img{width:100%;height:auto;aspect-ratio:1024/720;object-fit:cover;object-position:top;border-radius:16px}
+/* Safari drops the shape of a picture that fails to load and the page jumped (scroll walk, 25-27 Dec 2026): the empty
+   box behind the picture holds its space whether it loads or not. */
+.painting{display:grid;justify-items:center}
+.painting::before{content:"";grid-area:1/1;width:100%;aspect-ratio:1024/720}
+.painting img{grid-area:1/1;width:100%;height:0;min-height:100%;object-fit:cover;object-position:top;border-radius:16px}
+.painting figcaption{grid-area:2/1}
 .hh-video video{width:320px;max-width:100%;height:auto;aspect-ratio:9/16;background:var(--night);border-radius:16px}
 .jump{display:inline-flex;align-items:center;min-height:44px}
 .price-line{font-size:20px}

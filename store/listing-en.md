@@ -16,7 +16,7 @@ Peace Be Still is one quiet place for the end of the day and the start of the ne
 Choose your way in: God's Word, or meditation & creating your reality. Each one is its own space, and you can switch any time in Settings.
 
 Description body:
-In meditation & creating your reality: My wish, with six quiet ways to keep it, and My board for pictures of what you wish for (6 pictures free; a plan adds more). Your pictures stay on your phone and are never uploaded.
+In meditation & creating your reality: My wish, with six quiet ways to keep it, and My board for pictures of what you wish for (6 pictures free; a plan adds more). Your pictures stay on your phone and are never uploaded. The home screen widget shows your wish only if you choose to.
 
 WHAT YOU GET FREE, AND IT STAYS FREE
 • Full Bible to read, with most chapters read aloud
@@ -30,6 +30,7 @@ WHAT YOU GET FREE, AND IT STAYS FREE
 WHAT A PAID PLAN ADDS (MONTHLY OR YEARLY)
 • A whispered sleep session every night
 • A night you write yourself to fall asleep to, which you can record in your own voice (ages 18 and over)
+• Your declarations recorded in your own voice, played softly at night over a quiet sound (iPhone, ages 18 and over)
 • Every Story Short
 • Unlimited Bible chat that remembers what you are carrying. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI.
 • Every past story, longer plans, declaration topics, and offline listening

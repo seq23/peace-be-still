@@ -4,7 +4,7 @@ export const ENGINE_GROUPS = {
   "Sleep, prayer and Bible verses": [
     "bible-verses-for-sleepless-nights", "bible-verses-for-sleep-8-hours", "psalms-for-sleep-and-comfort",
     "psalm-91-prayer-for-sleep", "psalm-23-sleep-meditation", "kjv-audio-bible-psalm-91",
-    "what-is-the-bible-verse-for-sleep-prayer", "prayer-for-sleep-and-healing-abide-8-hr",
+    "what-is-the-bible-verse-for-sleep-prayer",
     "free-bedtime-scripture-audio-no-credit-card-or-trial", "christian-guided-breathing-with-bible-verses-for-overthinking",
   ],
   "Bible apps": [
@@ -31,7 +31,6 @@ export const ENGINE_NOTES = {
   "psalm-23-sleep-meditation": "Psalm 23, slowly, before sleep.",
   "kjv-audio-bible-psalm-91": "Hearing Psalm 91 in the King James Version.",
   "what-is-the-bible-verse-for-sleep-prayer": "A verse to pray before sleep.",
-  "prayer-for-sleep-and-healing-abide-8-hr": "Scripture and prayer at the end of the day.",
   "free-bedtime-scripture-audio-no-credit-card-or-trial": "What to check before paying for bedtime audio.",
   "christian-guided-breathing-with-bible-verses-for-overthinking": "Scripture for a mind that will not slow down.",
   "is-there-a-bible-app-that-doesnt-require-internet": "What works without a connection.",
@@ -51,4 +50,4 @@ export const ENGINE_NOTES = {
 };
 
 // The day each index's list of links last changed. A newer page on the list moves the date past it.
-export const LIST_CHANGED = { en: "2026-12-23", es: "2026-12-22" };
+export const LIST_CHANGED = { en: "2026-12-27", es: "2026-12-22" };

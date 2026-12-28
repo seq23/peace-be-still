@@ -10,6 +10,7 @@ import { Q, cite } from "./scripture.mjs";
 
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
 const F = facts();
+const LOCAL_NAMES = { ko: "한국어", "zh-Hant": "繁體中文", "zh-Hans": "简体中文" };
 const PUBLISHED = "2026-11-18";
 const UPDATED = "2026-12-24";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -344,7 +345,11 @@ ${t.faq.map(([q, a]) => `      <div><h3>${q}</h3><p>${a}</p></div>`).join("\n")}
   <section class="wrap" aria-labelledby="country-downloads">
     <h2 id="country-downloads">${es ? "Descargas por país o región" : "Downloads by country or region"}</h2>
     <ul>
-${COUNTRIES.filter((country) => country.lang === "en").map((country) => `      <li><a href="${country.path}" hreflang="${country.tag}">${countryNames[country.cc]}</a></li>`).join("\n")}
+${COUNTRIES.filter((country) => country.lang === "en").map((country) => {
+  // The page in the country's own language is the one search may show (the English twin is noindex), so it is linked here too.
+  const local = COUNTRIES.find((x) => x.cc === country.cc && x.lang !== "en");
+  return `      <li><a href="${country.path}" hreflang="${country.tag}">${countryNames[country.cc]}</a> · <a href="${local.path}" hreflang="${local.tag}" lang="${local.tag}">${LOCAL_NAMES[local.lang]}</a></li>`;
+}).join("\n")}
     </ul>
   </section>
 </main>

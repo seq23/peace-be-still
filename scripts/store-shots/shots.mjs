@@ -31,14 +31,18 @@ import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { cleanScroll, cutAtEdges, halfShown, headsOf, spanOf, BUTTON_MAX, SAFE } from './frame.mjs';
 import { uncounted, asNewInstall, CHAT_ATTEMPTS, recordedFor, RECORDED_URL, retryWaitMs } from './chatRetry.mjs';
+import { serve } from '../../app/scripts/preview/check.mjs';
 import { badOnScreen } from './badScreen.mjs';
 import { SHOT_DAY, SHOT_NOW, CARD_DAY, noonOn, readLive, paintingOnPage, artProblem, cardOnPage, cardProblem, cardSpan } from './day.mjs';
 
 const args = process.argv.slice(2);
-const [BASE, OUT_ARG] = args;
+const [TARGET, OUT_ARG] = args;
 const MODE = args.find(a => /^--(apple|play-main|play-custom)$/.test(a))?.slice(2);
 const ONLY = args.find(a => a.startsWith('--only='))?.slice(7);
-if (!/^https:\/\//.test(BASE ?? '') || !OUT_ARG || !MODE) { console.error('usage: node scripts/store-shots/shots.mjs <preview url> <out dir> --apple|--play-main|--play-custom [--only=<id piece>[,<id piece>]]'); process.exit(2); }
+if (!TARGET || !OUT_ARG || !MODE) { console.error('usage: node scripts/store-shots/shots.mjs <preview url or built dist folder> <out dir> --apple|--play-main|--play-custom [--only=<id piece>[,<id piece>]]'); process.exit(2); }
+// A folder is a web preview built from this checkout (the workflow's default), served here with the Bible's two headers.
+const local = /^https:\/\//.test(TARGET) ? null : await serve(TARGET);
+const BASE = local ? local.base : TARGET;
 const PLAY = MODE !== 'apple';
 const OUT = resolve(OUT_ARG);
 const I18N = Object.fromEntries(['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => [l, JSON.parse(readFileSync(fileURLToPath(new URL(`../../app/src/i18n/${l}.json`, import.meta.url)), 'utf8'))]));
@@ -126,7 +130,7 @@ const APPLE = {
     ['01', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to the Psalms', 'Whispered, word for word from the King James Bible', 'my shepherd', night],
     ['02', 'chat', '/chat', 'light', 'Bring what keeps you up at night', 'Bible chat answers with Scripture, day or night. Every answer is marked AI.', ASK.en, { chat: ASK.en }],
     ['03', 'morning', '/today/declaration', 'light', 'A word for every morning', 'One verse, one line to say out loud, and a short prayer', 'Daily declaration', { hour: '7' }],
-    ['04', 'story', '/today/story', 'light', 'A new Bible story every day', 'Say it back, call and response, the way church does', 'Retold with AI help', { day: CARD_DAY.hush, sayCard: true }],
+    ['04', 'story', '/today/story', 'light', 'A new Bible story every day', 'Say it back, call and response, the way church does', 'Say it with me', { day: CARD_DAY.hush, sayCard: true }],
     ['05', 'stories', '/nights', 'dark', 'Bible stories told in a Black church voice', 'Hush Harbor: read aloud, every verse King James', 'Hush Harbor', { tap: ['Hush Harbor · Black Bible Chat & Stories'], scroll: 'Hush Harbor · Black Bible Chat & Stories', gap: 16 }],
     ['06', 'bible', BIBLE_23, 'light', 'The whole King James Bible, free', 'Read every chapter. Hear most of them read aloud.', 'my shepherd'],
     ['07', 'psalms', '/nights', 'dark', 'A whispered Psalm for each night', 'Psalm Nights · Whispered Scripture for Sleep', 'Psalm 1', { tap: ['Psalm Nights'] }],
@@ -138,7 +142,7 @@ const APPLE = {
     ['01', 'night', NIGHT.psalm23es, 'dark', 'Duérmete con los Salmos', 'Susurrados, palabra por palabra de la Reina-Valera 1909', 'JEHOVÁ es mi pastor', night],
     ['02', 'chat', '/chat', 'light', 'Trae lo que no te deja dormir', 'El chat bíblico responde con la Escritura, de día o de noche. Cada respuesta va marcada como IA.', ASK.es, { chat: ASK.es }],
     ['03', 'morning', '/today/declaration', 'light', 'Una palabra para cada mañana', 'Un versículo, una frase para decir en voz alta y una oración corta', 'Declaración diaria', { hour: '7' }],
-    ['04', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA', { day: CARD_DAY.es, sayCard: true }],
+    ['04', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Dilo conmigo', { day: CARD_DAY.es, sayCard: true }],
     ['05', 'stories', '/nights', 'dark', 'Historias de la Biblia, en español', 'Mi Refugio: leídas en voz alta', 'Mi Refugio', { tap: ['Mi Refugio'] }],
     ['06', 'bible', BIBLE_23, 'light', 'Toda la Reina-Valera 1909, gratis', 'Cada capítulo, palabra por palabra', 'JEHOVÁ es mi pastor'],
     ['07', 'psalms', '/nights', 'dark', 'Un Salmo susurrado para cada noche', 'Salmos para dormir: Escritura susurrada', 'Salmo 1', { tap: ['Salmos para dormir'] }],
@@ -219,7 +223,7 @@ const PLAY_CUSTOM = {
     ['08', 'today', '/today', 'light', 'Encuéntralo cualquier día, desde Hoy', 'Gratis y sin anuncios', 'has perdido a alguien', { hideOffer: true, scroll: 'Escrituras susurradas. Tu primera noche es gratis.', gap: 44 }],
   ]),
   'hush-harbor en-US': shots(S.hush, [
-    ['01', 'story', '/today/story', 'light', 'A new Bible story every day', 'Told in a Black church voice, with call and response', 'Retold with AI help', { day: CARD_DAY.hush, sayCard: true }],
+    ['01', 'story', '/today/story', 'light', 'A new Bible story every day', 'Told in a Black church voice, with call and response', 'Say it with me', { day: CARD_DAY.hush, sayCard: true }],
     ['02', 'stories', '/nights', 'dark', 'Bible stories told in a Black church voice', 'Hush Harbor: read aloud, every verse King James', 'Hush Harbor', { tap: ['Hush Harbor · Black Bible Chat & Stories'], scroll: 'Hush Harbor · Black Bible Chat & Stories', gap: 16 }],
     ['03', 'chat', '/chat', 'light', 'Bring what keeps you up at night', 'Bible chat in a Black church voice. Every answer is marked AI.', ASK.en, { chat: ASK.en }],
     ['04', 'night', NIGHT.psalm23, 'dark', 'Fall asleep to the Psalms', 'Whispered, word for word from the King James Bible', 'my shepherd', night],
@@ -233,13 +237,13 @@ const PLAY_CUSTOM = {
     ['02', 'bible', BIBLE_23, 'light', 'Toda la Reina-Valera 1909, gratis', 'Cada capítulo, palabra por palabra', 'JEHOVÁ es mi pastor'],
     ['03', 'chat', '/chat', 'light', 'Trae lo que no te deja dormir', 'El chat bíblico responde con la Escritura. Cada respuesta va marcada como IA.', ASK.es, { chat: ASK.es }],
     ['04', 'stories', '/nights', 'dark', 'Historias de la Biblia, en español', 'Mi Refugio: leídas en voz alta', 'Mi Refugio', { tap: ['Mi Refugio'] }],
-    ['05', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Contada con ayuda de IA', { day: CARD_DAY.es, sayCard: true }],
+    ['05', 'story', '/today/story', 'light', 'Una historia bíblica nueva cada día', 'Dilo conmigo: llamada y respuesta, como en la iglesia', 'Dilo conmigo', { day: CARD_DAY.es, sayCard: true }],
     ['06', 'morning', '/today/declaration', 'light', 'Una palabra para cada mañana', 'Un versículo, una frase para decir en voz alta y una oración corta', 'Declaración diaria', { hour: '7' }],
     ['07', 'grief', '/grief', 'light', 'Para los días después de una pérdida', 'Versículos y unas palabras tranquilas para decir. Gratis.', 'Para cuando has perdido a alguien'],
     ['08', 'free', '/today', 'light', 'Sin anuncios. Sin prueba. Lo gratis sigue gratis.', 'La Biblia, la historia de hoy y un chat cada día', 'Abrir declaración'],
   ]),
   'young-faith en-US': shots(S.teen, [
-    ['01', 'story', '/today/story', 'light', 'A short Bible story, every day', 'Retold for today, every verse King James', 'Retold with AI help'],
+    ['01', 'story', '/today/story', 'light', 'A short Bible story, every day', 'Retold for today, every verse King James', 'Retelling'],
     ['02', 'declaration', '/today/declaration', 'light', 'A declaration for the day', 'One verse and one line to say out loud', 'Daily declaration', { hour: '7' }],
     ['03', 'bible', BIBLE_23, 'light', 'The whole King James Bible, free to read', 'Every chapter, word for word', 'my shepherd'],
     ['04', 'today', '/today', 'light', 'Everything for today on one screen', 'Today’s verse, story and reading plans', 'Open declaration', { hour: '7' }],
@@ -263,7 +267,7 @@ const PLAY_CUSTOM = {
     ['02', 'today', '/today', 'light', 'A word for each morning', 'Today’s verse, story and plans in one place', 'Open declaration', { hour: '7' }],
     ['03', 'bible', BIBLE_23, 'light', 'The whole King James Bible, free to read', 'Every chapter, word for word', 'my shepherd', { hour: '7' }],
     ['04', 'chat', '/chat', 'light', 'Start the day with a word for it', 'Bible chat answers with Scripture. Every answer is marked AI.', ASK.morning, { chat: ASK.morning, hour: '7' }],
-    ['05', 'story', '/today/story', 'light', 'A new Bible story every day', 'Read it in a few minutes', 'Retold with AI help', { hour: '7' }],
+    ['05', 'story', '/today/story', 'light', 'A new Bible story every day', 'Read it in a few minutes', 'Retelling', { hour: '7' }],
     ['06', 'plans', '/today/plans', 'light', 'Reading plans for every season', 'Seven-day plans are free', 'A week of rest', { hour: '7' }],
     ['07', 'night', NIGHT.psalm23, 'dark', 'And a whispered Psalm at night', 'Your first night is free, then one a week', 'my shepherd', night],
     ['08', 'free', ISAIAH_55, 'light', 'No ads. No trial. Free stays free.', 'A morning word, today’s story and a chat every day', 'without money and without price', { hour: '7' }],
@@ -486,7 +490,8 @@ for (const shot of RUN) {
   const t = I18N[shot.settings.language ?? langOf(shot.locale)];
   const VH = 800 - (shot.playAt || shot.wish ? HOME_BAR : 0);
   const ctx = await browser.newContext({ viewport: { width: 390, height: VH }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, colorScheme: shot.scheme, locale: PHONE[shot.locale], timezoneId: 'America/Chicago' });
-  const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
+  // Apple pictures only: the preview stands in for an iPhone, so the iPhone-only way into her own voice shows (1.1.0).
+  const seed = { 'peace-be-still-settings': JSON.stringify(shot.settings), 'pbs-preview-hour': shot.hour ?? '21', 'peace-be-still-own-night-consent': 'yes', ...(PLAY ? {} : { 'pbs-preview-store': 'apple' }), ...(shot.hideOffer ? { 'pbs-paid-offer-hidden-until': '4102444800000' } : {}) };
   await ctx.addInitScript((entries) => {
     // Every audio element the player starts, so the run can move the night to a minute inside it.
     const play = HTMLMediaElement.prototype.play;
@@ -721,8 +726,11 @@ for (const shot of RUN) {
   // A preview-only label (a sample button, a TEST line) fails only where the shot can see it: inside the viewport.
   const onScreen = await page.evaluate(() => { const out = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) { const r = n.parentElement?.getBoundingClientRect(); if (r && r.bottom > 0 && r.top < innerHeight && n.nodeValue.trim()) out.push(n.nodeValue); } return out.join('\n'); });
+  // An adult's Apple declaration picture shows the way into her own voice (1.1.0, iPhone only) on screen.
+  const ownVoiceShot = !PLAY && shot.route === '/today/declaration' && shot.settings.age === 'adult';
+  const noOwnVoice = ownVoiceShot && ![t['ownVoice.offer'], t['ownVoice.link']].some(w => onScreen.includes(w));
   // The line the shot is about must be on screen, not only somewhere below the fold.
-  const missing = !onScreen.includes(shot.must) ? shot.must : !shown ? 'the moment' : null;
+  const missing = !onScreen.includes(shot.must) ? shot.must : !shown ? 'the moment' : noOwnVoice ? t['ownVoice.offer'] : null;
   const chatBad = shot.chat && (answer?.kind !== 'answer' || !answer?.ai || !answer?.text) ? `chat answered ${answer?.kind ?? 'nothing'}` : null;
   const playBad = shot.playAt && position !== 'not started' && !(position ?? []).some(p => p >= shot.playAt - 5) ? `night not moved to ${shot.playAt}s (${JSON.stringify(position)})` : null;
   const english = /^(?:ko|zh)/.test(shot.locale) ? onScreen.replace(/Peace Be Still|\bAI\b/g, '').match(/[A-Za-z]{2,}(?:[ '’-]+[A-Za-z]+)*/)?.[0] : null;
@@ -770,6 +778,7 @@ if (PLAY && !ONLY) {
   if (MODE === 'play-custom' && process.platform === 'darwin') execFileSync('sips', ['-z', '512', '512', fileURLToPath(new URL('../../app/assets/icon.png', import.meta.url)), '--out', join(OUT, 'icon-512.png')], { stdio: 'ignore' });
 }
 await browser.close();
+local?.server.close();
 console.log(`OUTPUT chat: ${askedLive} shot(s) asked the live Worker; every other chat shot replayed a recorded real answer`);
 writeFileSync(join(OUT, 'shots.json'), JSON.stringify({ base: BASE, log, art, bad }, null, 2));
 if (log.length !== RUN.length) { console.error('NAMED STOP STORE_SHOTS_SHORT'); process.exit(1); }

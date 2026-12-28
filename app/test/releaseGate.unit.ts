@@ -419,14 +419,15 @@ test('every free chat count in a store, review or legal file, in every language,
   assert.ok(seenKoZh >= 6, `only ${seenKoZh} Korean and Chinese free counts read`);
 });
 
-test('what\'s new: every store language, within Play\'s 500 characters, names the God\'s Word door and Story Shorts as the app shows them, and never Write your own night where phones do not show it', () => {
+test('what\'s new: every store language, within Play\'s 500 characters, names In your own voice on the App Store only, and never Write your own night where phones do not show it', () => {
   assert.deepEqual(Object.keys(whatsNew).sort(), ['en-US', 'es-MX', 'ko', 'play-en-US', 'play-es-MX', 'play-ko-KR', 'play-zh-CN', 'play-zh-TW', 'zh-Hans', 'zh-Hant']);
   const ownNight = ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant'].map(l => (JSON.parse(read(`app/src/i18n/${l}.json`)) as Record<string, string>)['ownNight.title']);
-  // 1.0.3: every note names Story Shorts and the door it lives in by the words the app shows in that language.
+  // 1.1.0: every App Store note names In your own voice as the app shows it. Android cannot record, so no Play note does.
   const langOf: Record<string, string> = { 'en-US': 'en', 'es-MX': 'es', ko: 'ko', 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant', 'play-en-US': 'en', 'play-es-MX': 'es', 'play-ko-KR': 'ko', 'play-zh-CN': 'zh-Hans', 'play-zh-TW': 'zh-Hant' };
   for (const [locale, text] of Object.entries(whatsNew)) {
-    const t = JSON.parse(read(`app/src/i18n/${langOf[locale]}.json`)) as Record<string, string>;
-    for (const key of ['shorts.label', 'door.faith.title']) assert.ok(t[key] && text.includes(t[key]), `${locale}: the note does not name ${key} ("${t[key]}") as the app shows it`);
+    const title = (JSON.parse(read(`app/src/i18n/${langOf[locale]}.json`)) as Record<string, string>)['ownVoice.title'];
+    assert.ok(title, `${langOf[locale]}: the app has no ownVoice.title`);
+    assert.equal(text.toLowerCase().includes(title.toLowerCase()), !locale.startsWith('play-'), `${locale}: "${title}" is named on the App Store and never on Google Play`);
   }
   for (const [locale, text] of Object.entries(whatsNew)) {
     assert.ok([...text].length >= 40 && [...text].length <= 500, `${locale}: ${[...text].length} characters`);
@@ -556,7 +557,7 @@ test('every EAS build profile pins the iOS image to the proven Xcode 26.6 image'
   for (const [name, profile] of profiles) assert.equal(profile.ios?.image, 'macos-tahoe-26.5-xcode-26.6', `${name}: iOS image not pinned`);
 });
 
-// Store screenshots (scripts/store-shots/shots.mjs, from a main web preview): Apple's two iPhone sizes for every store
+// Store screenshots (scripts/store-shots/shots.mjs, from a web preview of the run's commit): Apple's two iPhone sizes for every store
 // language, no alpha channel (App Store Connect refuses it), and Write your own night (adults, Mindset door) only on
 // the Imagination Nights custom page, never on a default page a teen sees.
 const APPLE_SIZES = { APP_IPHONE_67: [1320, 2868], APP_IPHONE_65: [1284, 2778] } as const;

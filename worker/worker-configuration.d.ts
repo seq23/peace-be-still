@@ -24,7 +24,7 @@ declare namespace Cloudflare {
 		GEMINI_CALLS_DAILY: "200";
 		OPENROUTER_CALLS_DAILY: "900";
 		WORKERS_AI_ANSWER_MODEL: "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-		WORKERS_AI_JUDGE_MODEL: "@cf/openai/gpt-oss-120b";
+		WORKERS_AI_JUDGE_MODEL: "@cf/mistralai/mistral-small-3.1-24b-instruct";
 		JUDGE_MAX_TOKENS: "1500";
 		WORKERS_AI_RISK_MODEL: "@cf/meta/llama-3.1-8b-instruct-fp8-fast";
 		WORKERS_AI_RISK_CONFIRM_MODEL: "@cf/meta/llama-3.3-70b-instruct-fp8-fast";

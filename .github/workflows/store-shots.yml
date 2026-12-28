@@ -1,5 +1,5 @@
 # Store screenshots (scripts/store-shots/shots.mjs; storyboard docs/store-shots.md): the full App Store and Google Play
-# set, captured from a main web preview on GitHub's runners, never on the 8 GB Mac. Three jobs on three runners (each
+# set, captured on GitHub's runners (never on the 8 GB Mac) from a web preview built from the commit the run is on. Three jobs on three runners (each
 # chat shot makes a fresh install, and the Worker allows 20 installs a day per network). The pictures come back as
 # artifacts; the `proof` job bundles a full run's pictures with every file's sha256 (store-shots-store, store-shots-proof),
 # and only `node scripts/store-shots/take.mjs <run id>` copies them into store/ (ci.yml's store-proof job checks the
@@ -9,8 +9,8 @@ on:
   workflow_dispatch:
     inputs:
       preview:
-        description: 'Main web preview URL (https://<id>.peace-be-still-app-preview.pages.dev)'
-        required: true
+        description: 'Optional web preview URL to capture instead of building this commit'
+        default: ''
       only:
         description: 'Optional comma list of shot id pieces, e.g. grief-es-US,psalm-nights (rerun a few)'
         default: ''
@@ -35,15 +35,30 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      # The app this commit builds, the way mobile-preview.yml builds it, so the pictures show what the version ships
+      # (the published preview is main's, which lags a version that has not landed).
+      - name: Build the web preview
+        if: ${{ !inputs.preview }}
+        working-directory: app
+        env:
+          CI: '1'
+          EXPO_NO_TELEMETRY: '1'
+          EXPO_PUBLIC_PBS_PREVIEW: '1'
+          EXPO_PUBLIC_CHAT_API: https://peace-be-still-chat-staging.seq-taylor.workers.dev/api
+        run: |
+          npm ci --no-audit --no-fund
+          npm run preview:web
+          node scripts/preview/host.mjs --prepare dist
       # Korean and Chinese screens need CJK system fonts (the app's own text renders with the phone's fonts).
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji >/dev/null
       - run: npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright-core@1.62.1 >/dev/null
       - name: Capture
         env:
           PW_DIR: ${{ runner.temp }}/pw
-          # On a pull request, the preview of main's current commit (the same app the store build carries).
-          PREVIEW: ${{ inputs.preview || vars.STORE_SHOTS_PREVIEW || 'https://44c5e36a.peace-be-still-app-preview.pages.dev' }}
+          PREVIEW: ${{ inputs.preview || 'app/dist' }}
           ONLY: ${{ inputs.only }}
           # Keeps the captures' live chat calls out of the shared free budget; the script stops if it is empty.
           PBS_CHAT_TEST_KEY: ${{ secrets.PBS_CHAT_TEST_KEY }}

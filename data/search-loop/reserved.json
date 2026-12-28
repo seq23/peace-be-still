@@ -23,5 +23,10 @@
   {
     "route": "/questions/bedtime-prayer-for-adults/",
     "title": "bedtime prayer for adults"
+  },
+  {
+    "route": "/questions/prayer-for-sleep-and-healing-abide-8-hr/",
+    "title": "prayer for sleep and healing abide 8 hr",
+    "question": "prayer for sleep and healing"
   }
 ]

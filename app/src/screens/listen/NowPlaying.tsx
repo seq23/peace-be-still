@@ -347,7 +347,7 @@ const styles = StyleSheet.create({
   response: { color: night.ink, fontFamily: fonts.serif, fontSize: 21, lineHeight: 30, textAlign: 'center' },
   play: { width: 84, height: 84, borderRadius: 42, backgroundColor: night.glow, alignItems: 'center', justifyContent: 'center' },
   timerValue: { color: night.glow, fontFamily: fonts.mono, fontSize: 13 },
-  timer: { flexDirection: 'row', flexWrap: 'wrap', alignContent: 'center', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 52, paddingHorizontal: 14,
+  timer: { flexDirection: 'row', flexWrap: 'wrap', alignContent: 'center', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 52, paddingHorizontal: 14, paddingVertical: 8,
     borderRadius: 16, borderWidth: 1, borderColor: night.line, backgroundColor: night.raised },
   dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(14,26,34,0.88)' },
   modal: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(14,26,34,0.72)' },
