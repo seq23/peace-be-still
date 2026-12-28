@@ -87,7 +87,8 @@ export const APPS = [
 <tr><td>Hallow: Prayer &amp; Meditation (Hallow, Inc.)</td><td>$9.99 a month or $69.99 a year (description)</td><td>Offers vary, mostly for first-time subscribers (${a("hallowTrial", "Hallow help")}, read ${READ_28})</td><td>Daily prayers (including the rosary) and the 9-day Intro Prayer Challenge</td><td>${a("hallow")}, checked ${READ_28}</td></tr>
 ${pbsRow(`Daily declaration, today's story, the whole King James Bible to read with most chapters read aloud, 1 chat a day (${P.free} messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week`)}
 </tbody></table>
-<p class="muted">Prices are for the United States and change. Check the listing before you pay.</p>`],
+<p class="muted">Prices are for the United States and change. Check the listing before you pay.</p>
+<!-- signup:start hallowplus --><!-- signup:end -->`],
       ["Is Hallow free?", `<p>Partly. Hallow's own description: “Users can access our daily prayers (including the rosary) and the 9-day Intro Prayer Challenge for free. To access the full suite of Hallow, Hallow offers two auto-renewing subscription options: $9.99 per month, $69.99 per year.” Source: ${a("hallow")}, checked ${READ_28}.</p>
 <p>What App Store reviewers say about charges and cancelling is on <a href="/questions/hallow-app-review/">our Hallow app review</a>.</p>`],
       ["Monthly or yearly: the maths", `<table class="t"><thead><tr><th>Plan</th><th>One year</th><th>Two years</th></tr></thead><tbody>
@@ -140,7 +141,8 @@ ${pbsRow(`Daily declaration, today's story, the whole King James Bible to read w
 <tr><td>Free</td><td>Daily prayers and the 9-day Intro Prayer Challenge</td><td>Whole KJV to read, most chapters read aloud, today's story, 1 chat a day, first sleep night then 1 a week, daily declaration</td></tr>
 <tr><td>Rating shown</td><td>4.9 out of 5, 384,119 ratings (checked 21 Nov 2026)</td><td>None quoted here: the app is new</td></tr>
 <tr><td>Source</td><td>${a("hallow")}, ${CHECKED}</td><td>This site</td></tr>
-</tbody></table>`],
+</tbody></table>
+<p><a href="/hallow-promo-code/">Here for a Hallow discount code? Where one is typed, and who gets half off</a></p>`],
       HALLOW_REVIEWS,
       ["Is Hallow only for Catholics?", `<p>Hallow's own help page answers “No”: it welcomes people from every faith background, while its content is Catholic and reviewed by Church leaders. See <a href="/questions/is-hallow-only-for-catholics/">is Hallow only for Catholics?</a></p>`],
       ["Is it worth paying for a prayer app?", `<p>Pay when the free part has become a habit and the paid part adds something you will use weekly. A review score tells you other people liked it; your own two weeks on the free part tell you whether you will.</p>`],

@@ -25,6 +25,7 @@ import { TEACHER_PAGES, TEACHER_PATHS, FAITH_WORDS, TEACHER_I18N, TEACHER_PATHS_
 import { claimText, priceLine } from "./parts.mjs";
 import { PROMO_PAGES } from "./promo-code.mjs";
 import { STELLA_PAGES } from "./stella.mjs";
+import { RIVAL_PROMO_PAGES } from "./rival-promo.mjs";
 import { CANCEL_PAGE, ES_CANCEL_PAGE, SHOTS, VIDEO, VIDEO_H, videoBlock, HUSH, freeCompare, freeChat, legal, signup, BIBLE_CHAT, BC_READ } from "./bible-chat.mjs";
 
 // A page with a MOVED line (site/src/app.js) is retired: its source stays, it is not built.
@@ -372,6 +373,7 @@ ${V("PSA 91:2", "es")}`],
   ...comparePages(),
   ...mindsetComparePages(),
   ...STELLA_PAGES,
+  ...RIVAL_PROMO_PAGES,
   ...BRIDGE,
   ...TEACHER_PAGES,
   ...FAITH_WORDS,

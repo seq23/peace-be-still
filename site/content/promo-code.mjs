@@ -35,6 +35,7 @@ const TEENS = " Ages 13 to 17: one AI answer a day."; // right after a heading t
 const RIVAL_SECTIONS = [
   [HALLOW_H2, `${notOurs("Hallow")}
 <p>Hallow: $69.99 a year. Peace Be Still: $39.99 a year. Hallow also has a free version. So does Peace Be Still ({{stores.short}}): ${FREE_LIMIT}. Prices read ${RIVAL_READ} (${link(HALLOW)}).</p>
+<p><a href="/hallow-promo-code/">Have a Hallow code? Where it goes, plus the student and referral offers</a></p>
 <p><a href="/questions/hallow-app-cost/">Hallow's monthly and yearly prices, and what it gives free</a></p>`],
   [startFree("Haven"), `${notOurs("Haven", TEENS)}
 <p>The App Store description for Haven - Bible Chat (E12 Holdings LLC) says “Access to Haven requires a paid subscription” (${link(HAVEN)}, United States, read ${RIVAL_READ}). In Peace Be Still ({{stores.short}}) you get ${FREE_LIMIT}, with no trial and no code.</p>
@@ -114,7 +115,8 @@ export const HALLOW_PROMO = [HALLOW_H2, `<p><strong>Hallow does take codes.</str
 <p>Students are offered a 50% discount (${link(HALLOW_URLS.students, "Hallow for students")}), about $35 on the $69.99 yearly price, which is below our $39.99. A friend's referral link gives a new subscriber a free trial when they sign up on Hallow's website, not in the app store (${link(HALLOW_URLS.referral, "Hallow help")}). We did not find a public code to copy on Hallow's redeem, help or student pages, or in its ${link(HALLOW, "App Store listing")} (all read ${HALLOW_READ}).</p>
 <p><strong>No code? Peace Be Still's free version stays free, with no trial to cancel</strong> (${FREE_LIMIT}). It is a King James Bible and Bible chat, not a Catholic guided-prayer library.</p>
 <p>Hallow's App Store description (United States, read ${HALLOW_READ}) states $9.99 a month or $69.99 a year, and says its daily prayers (including the rosary) and the 9-day Intro Prayer Challenge are free. Peace Be Still's yearly plan is $39.99, which is $30.00 less than Hallow's listed $69.99.</p>
-<p class="muted fine">We don't sell Hallow codes. Its prices here are from its own listing (${link(HALLOW, "App Store listing")}). Peace Be Still is not affiliated with Hallow. Prices change; check the listing.</p>`];
+<p class="muted fine">We don't sell Hallow codes. Its prices here are from its own listing (${link(HALLOW, "App Store listing")}). Peace Be Still is not affiliated with Hallow. Prices change; check the listing.</p>
+<p><a href="/hallow-promo-code/">Everything on Hallow promo codes: where to type one and which plan it fits</a></p>`];
 
 export const GLORIFY_PROMO = ["Glorify promo code?", `<p><strong>Skip the code: Peace Be Still's free version stays free, with no trial to cancel</strong> (${FREE_LIMIT}).</p>
 <p>Glorify's In-App Purchases list (United States, read ${PROMO_READ}) shows Glorify Plus monthly at $6.99 and $9.99 and annual at $41.99 and $69.99, and an item named “Glorify Monthly Intro Offer” at $9.99; the listing does not say what the intro offer is, so read the price on Glorify's own subscribe screen before you pay. Peace Be Still's yearly plan is $39.99 against Glorify's lowest listed annual $41.99, and its monthly plan is $7.99 against Glorify's lowest listed monthly $6.99.</p>
