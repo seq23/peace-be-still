@@ -47,7 +47,8 @@ else echo "NOTE PBS_PLAY_REVIEW_CODE_MISSING: review code not refreshed (the Wor
 if [ -n "${BOSS_OPEN_LOOPS_TOKEN:-}" ]; then printf %s "$BOSS_OPEN_LOOPS_TOKEN" | $W secret put BOSS_OPEN_LOOPS_TOKEN $CFG >/dev/null
 else echo "NOTE BOSS_OPEN_LOOPS_TOKEN_MISSING: a used-up review code is logged (REVIEW_DEVICE_CAP) but files no Open Loops row"; fi
 # Story artwork (worker/src/storyart.ts): the R2 bucket, made once.
-$W r2 bucket list $CFG 2>/dev/null | grep -qE "(^|[ :])pbs-story-art$" || $W r2 bucket create pbs-story-art $CFG
+# `bucket list` shows only the first 20 buckets of the account, so ask for this one by name.
+$W r2 bucket info pbs-story-art $CFG >/dev/null 2>&1 || $W r2 bucket create pbs-story-art $CFG
 # Made for you (worker/src/madeForYou.mount.ts): five values from the vault, under the same names. Today's
 # Worker stays closed until MADE_FOR_YOU_OPEN is "on", but a Worker from BEFORE that switch opens the feature to
 # everyone the moment the five are set. So none is put until the last successful production release carries it.

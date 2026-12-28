@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# git pre-push (https://git-scm.com/docs/githooks#_pre_push): typecheck the Worker on this Mac before a push
+# that changes worker/ or app/src (the Worker imports from it).
+#
+# Why: the Worker's tests are git-crypt encrypted and PR runs have no key, so GitHub first typechecks them on
+# main, where one error stops every chat release (#350, 27 Dec 2026). This Mac has the plain files.
+#
+# Set once per clone by scripts/git-crypt-unlock.sh (git config core.hooksPath .githooks). It refuses
+# whenever it cannot check: a push it lets through was typechecked.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+stop() { echo "NAMED STOP $1: $2" >&2; exit 1; }
+zero=0000000000000000000000000000000000000000
+check=()
+
+while read -r _ sha remote _; do
+  [ "$sha" = "$zero" ] && continue # a branch being deleted: nothing to check
+  # land's own revert and re-land branches: made in a bare temporary worktree to put a red main right.
+  case "$remote" in refs/heads/land-batch-*) continue ;; esac
+  changed=$(git diff --name-only "origin/main...$sha" -- worker app/src) ||
+    stop PREPUSH_UNREAD "could not list what this push changes against origin/main (git fetch origin, then push again)"
+  if [ -n "$changed" ]; then check+=("$sha"); fi
+done
+
+[ ${#check[@]} -gt 0 ] || exit 0
+
+for sha in "${check[@]}"; do
+  [ "$(git rev-parse "$sha^{commit}")" = "$(git rev-parse HEAD)" ] ||
+    stop PREPUSH_NOT_CHECKED_OUT "$sha is not what this folder has checked out, so it cannot be typechecked here; push it from its own worktree"
+done
+[ -z "$(git status --porcelain -- worker app/src)" ] ||
+  stop PREPUSH_UNCOMMITTED "worker/ or app/src holds changes that are not in this push; commit them or move them out first"
+[ -x worker/node_modules/.bin/tsc ] ||
+  stop PREPUSH_NO_TSC "worker/node_modules is missing here; link the main checkout's: ln -s <main checkout>/worker/node_modules worker/node_modules (and app's)"
+
+echo "pre-push: worker/ or app/src changed, running the Worker typecheck (waits its turn in ~/bin/heavy)" >&2
+"$HOME/bin/heavy" npm --prefix worker run typecheck >&2 ||
+  stop PREPUSH_TYPECHECK "the Worker typecheck did not pass (exit $?; see above; 75 means it never got a turn), so nothing was pushed"

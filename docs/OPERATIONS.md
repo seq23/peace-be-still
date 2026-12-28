@@ -40,6 +40,19 @@ Google Play's reviewer reaches the paid plan with a 10-digit code (Android only:
 The Android launcher icon's foreground (`app/assets/adaptive-icon.png`) is the approved mark rendered with resvg, the tile dropped (the tile colour is `adaptiveIcon.backgroundColor`), from `app/`:
 `sed -E 's#<rect[^>]*></rect>##; s#viewBox="0 0 64 64"#viewBox="-4.056 -4.056 72.113 72.113" width="1024" height="1024"#' assets/brand/pbs-mark-dark.svg > /tmp/fg.svg && npx --yes @resvg/resvg-js-cli@2.6.2-beta.1 /tmp/fg.svg assets/adaptive-icon.png`
 
+## Pushing: the Mac typechecks the Worker first
+`.githooks/pre-push` runs the Worker typecheck (`~/bin/heavy`) on a push that changes `worker/` or `app/src/`. It exists because the Worker's tests are encrypted and PR runs have no key, so GitHub first typechecks them on main, where an error stops every chat release. `scripts/git-crypt-unlock.sh` turns it on for the clone (`git config core.hooksPath .githooks`); a branch made before the hook existed has no `.githooks/` and so no check.
+
+| Stop | Means | Do |
+| --- | --- | --- |
+| `PREPUSH_TYPECHECK` | The typecheck failed, or never got its turn (exit 75) | Fix the error, or push again |
+| `PREPUSH_NOT_CHECKED_OUT` | The commit being pushed is not the one checked out here | Push it from its own worktree |
+| `PREPUSH_UNCOMMITTED` | `worker/` or `app/src/` holds changes that are not in the push | Commit them or move them out |
+| `PREPUSH_NO_TSC` | This worktree has no `worker/node_modules` | Link the main checkout's `worker/node_modules` and `app/node_modules` |
+| `PREPUSH_UNREAD` | What the push changes could not be listed against `origin/main` | `git fetch origin`, push again |
+
+`land`'s own revert and re-land branches (`land-batch-*`) are not checked, so putting a red main right is never held up.
+
 ## Spend
 
 `GET /api/admin/spend` (same token): the paid-route spend this calendar month (Central), the cap (`PAID_AI_MONTHLY_CAP_USD`, $100) and which alerts fired.
