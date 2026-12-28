@@ -67,6 +67,25 @@ export function storeWords(lang, store = storeConfig()) {
 }
 /** Fills every {{stores.<form>}} token in a built page or file. A token with no words for that language
  *  is a named stop, never left on a page. */
+// On a phone the table header is hidden and each cell names its own column (styles.css, td[data-label]),
+// so a cell without a name reads as a bare "No trial" / "No". The first cell of a row is the row's name.
+// A header's words: only the runs of text between its tags, so no "<" can ever reach the attribute.
+const headerText = (inner) => [...inner.matchAll(/(?:^|>)([^<>]*)/g)].map((m) => m[1]).join("").trim().replace(/"/g, "&quot;");
+export function labelTables(html) {
+  return html.replace(/<table class="t[^"]*"[^>]*>[\s\S]*?<\/table>/g, (table) => {
+    const head = /<thead>([\s\S]*?)<\/thead>/.exec(table);
+    if (!head) return table;
+    const cols = [...head[1].matchAll(/<(?:th|td)\b[^>]*>([\s\S]*?)<\/(?:th|td)>/g)].map((m) => headerText(m[1]));
+    return table.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/g, (row) => {
+      let i = -1;
+      return row.replace(/<(td|th)\b([^>]*)>/g, (tag, name, attrs) => {
+        i += 1;
+        return name === "td" && i > 0 && cols[i] && !/data-(label|app)=/.test(attrs) ? `<td data-label="${cols[i]}"${attrs}>` : tag;
+      });
+    });
+  });
+}
+
 export function fillStores(text, lang, store = storeConfig()) {
   const w = storeWords(lang, store);
   return String(text).replace(/\{\{stores\.(\w+)\}\}/g, (m, form) => {

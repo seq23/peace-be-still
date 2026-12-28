@@ -23,6 +23,9 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 const FIRST_SCREEN = ["stella-promo-code/index.html", "questions/is-stella-manifest-app-free/index.html",
   "compare/peace-be-still-vs-stella/index.html", "bible-chat-promo-code/index.html"];
 const SCREEN = 844;
+// On the Stella pages the first store button sits higher still: inside what a phone shows with the browser's
+// own bars on screen, at 390 and at 320 px (review of #366, 28 Dec 2026).
+const BUTTON_BY = 700;
 
 const walk = (d) => readdirSync(d).flatMap((f) => {
   const p = join(d, f);
@@ -131,6 +134,8 @@ for (const rel of FIRST_SCREEN) {
     console.log(`first screen ${rel} at ${width}: not-affiliated line ${p.line?.join("-") ?? "missing"}, store button ${p.button?.join("-") ?? "missing"}`);
     if (p.sideways) faults.push(`${rel} at ${width}: the page scrolls sideways`);
     if (p.covered) faults.push(`${rel} at ${width}: the store button covers the card's words`);
+    if (/stella/.test(rel) && (!p.button || p.button[1] > BUTTON_BY))
+      faults.push(`${rel} at ${width}: the first store button is ${p.button ? `too low (ends at ${p.button[1]}px, needs ${BUTTON_BY})` : "missing"}`);
     if (width !== 390) continue;
     for (const [what, at] of [["the not-affiliated line", p.line], ["the first store button", p.button]])
       if (!at || at[1] > SCREEN) faults.push(`${rel} at 390x${SCREEN}: ${what} is ${at ? `below the first screen (ends at ${at[1]}px)` : "missing"}`);

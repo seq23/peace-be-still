@@ -237,7 +237,7 @@ test("competitor pages carry their own facts and link the shared answers instead
   for (const [rel, dev] of [["is-creed-bible-app-free", "Lemon Tree Labs"], ["is-the-haven-bible-app-free", "E12 Holdings"]]) {
     const h = plain(html(`questions/${rel}/`));
     assert.match(h, new RegExp(`Developer\\s*${dev}`), `${rel}: developer`);
-    assert.match(h, /checked 23 Dec 2026/, `${rel}: no date on the facts`);
+    assert.match(h, /checked 28 Dec 2026/, `${rel}: no date on the facts`);
   }
   assert.doesNotMatch(html("questions/haven-bible-chat/"), /English only|12\+/, "stale Haven facts");
 });
