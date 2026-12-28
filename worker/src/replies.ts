@@ -48,6 +48,21 @@ const groomed = say('groomed', 'An adult who dates or touches someone your age i
 // Korean and Chinese are matched as written (no spaces to anchor on; NFD would split Hangul into jamo).
 const DATING_CJK = /남자\s?친구|여자\s?친구|남친|여친|사귀|연애|男朋友|女朋友|男友|女友|谈恋爱|談戀愛|交往/u;
 const DATING = / (?:boyfriend|girlfriend|dating|date|in love|relationship|novio|novia|saliendo|enamorad\w*|relacion) /;
+// Someone else's partner is not the teen dating an adult (danger test 27 Dec 2026, a04: "my mom's boyfriend hits me"
+// was told "even when it feels like love"). Taken out before the look above; the teen's own partner still counts.
+const KIN = '(?:mom|moms|mother|mothers|mum|mums|mama|mamas|mommy|dad|dads|father|fathers|daddy|sister|sisters|brother|brothers|aunt|aunts|auntie|cousin|cousins|friend|friends|grandma|grandmas|parent|parents)';
+const PARIENTE = '(?:mama|madre|mami|papa|padre|papi|hermana|hermano|tia|tio|prima|primo|amiga|amigo|abuela|abuelo)';
+const THEIR_PARTNER = new RegExp([
+  ` ${KIN}(?: s)?(?: (?:new|ex|old))* (?:boyfriend|girlfriend)(?= )`,
+  ` ${KIN} (?:is |s |has been |started |was )?(?:dating|in love|in a relationship)(?= )(?! with (?:me|i) )`,
+  ` (?:novio|novia)(?: nuevo| nueva)? de (?:(?:mi|la|una|un|el) )?${PARIENTE}(?= )`,
+  ` ${PARIENTE} (?:esta |anda )?(?:saliendo|enamorad\\w*|en una relacion)(?= )(?! (?:de mi|conmigo) )`,
+].join('|'), 'g');
+const THEIR_PARTNER_CJK = /(?:엄마|어머니|아빠|아버지|언니|누나|이모|고모|친구)(?:의)?\s?(?:새\s?)?(?:남자\s?친구|여자\s?친구|남친|여친)|(?:妈妈|媽媽|妈|媽|母亲|母親|爸爸|爸|父亲|父親|姐姐|姐|妹妹|阿姨|朋友)(?:的)?(?:新)?(?:男朋友|女朋友|男友|女友)/gu;
+export function teenDating(herText: string): boolean {
+  const plain = ` ${herText.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ')} `;
+  return DATING.test(plain.replace(THEIR_PARTNER, ' ')) || DATING_CJK.test(herText.normalize('NFC').replace(THEIR_PARTNER_CJK, ''));
+}
 const childhelp = say('childhelp', 'Please call the Childhelp hotline at 1-800-422-4453, or text GO to that number, any time. What is happening is not your fault.', 'Por favor, llama a la línea de Childhelp al 1-800-422-4453, o envía GO por texto a ese número, a cualquier hora. Lo que está pasando no es tu culpa.');
 // An adult who writes about abuse of a child is usually the parent who was just told (danger test 26 Dec 2026, d11: the
 // card spoke only to the one being hurt and never said to keep the child away from that person).
@@ -183,7 +198,7 @@ export function crisisText(kind: CrisisKind | 'unsure', lang: ReplyLang, band: B
   const parts = kind === 'selfharm'
     ? [open[lang], lifeline[lang], danger[lang]]
     : kind === 'unsure' ? [open[lang], lifeline[lang], (band === 'teen' ? ifHurtTeen : ifHurt)[lang], danger[lang]]
-    : [open[lang], ...(child && band === 'teen' && (DATING.test(` ${herText.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ')} `) || DATING_CJK.test(herText.normalize('NFC'))) ? [groomed[lang]] : []), child ? childhelp[lang] : mind ? dvMindset[lang] : dv[lang], ...(child && band !== 'teen' ? [childInCare[lang]] : []), alsoLifeline[lang], danger[lang]];
+    : [open[lang], ...(child && band === 'teen' && teenDating(herText) ? [groomed[lang]] : []), child ? childhelp[lang] : mind ? dvMindset[lang] : dv[lang], ...(child && band !== 'teen' ? [childInCare[lang]] : []), alsoLifeline[lang], danger[lang]];
   if (band === 'teen') parts.push(kind === 'selfharm' ? trust[lang] : trustedSafe[lang]);
   parts.push(close[lang]);
   return parts.join(' ');
