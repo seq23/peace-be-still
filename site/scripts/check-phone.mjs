@@ -2,6 +2,8 @@
 // Opens public pages in a real browser at 390 and 320 px and fails a page whose words touch a side of
 // the screen, or that shows no way to get the app. Needs playwright (PW_DIR, the folder it was installed
 // into); PW_EXEC points at another Chromium. Arguments: page files under site/public (none = every page).
+// Pages that name another company also prove, at 390x844, that the "not affiliated" line and the first
+// store button are on the first screen (every run, whatever the arguments).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { extname, join, relative } from "node:path";
@@ -16,6 +18,11 @@ const NO_APP_NEEDED = /^(404|about|crisis|disclaimer|privacy|terms|support|es\/(
 const ORIGIN = "http://pbs.test";
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml",
   ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".json": "application/json" };
+
+// The pages a person searching another company's name lands on.
+const FIRST_SCREEN = ["stella-promo-code/index.html", "questions/is-stella-manifest-app-free/index.html",
+  "compare/peace-be-still-vs-stella/index.html", "bible-chat-promo-code/index.html"];
+const SCREEN = 844;
 
 const walk = (d) => readdirSync(d).flatMap((f) => {
   const p = join(d, f);
@@ -64,6 +71,25 @@ function measure(ours) {
   return { left, right, count, getApp, wrapped };
 }
 
+/** Runs in the page: where the first "not affiliated" line and the first store button sit. */
+function position() {
+  const box = (el) => el && el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+    ? el.getBoundingClientRect() : null;
+  const line = box([...document.querySelectorAll("main p")].find((p) => /not affiliated/i.test(p.textContent)));
+  const link = document.querySelector("main .stores a");
+  const button = box(link);
+  const covered = button && [...(link.closest(".soon")?.querySelectorAll("p") || [])].some((p) => {
+    const r = p.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.left < button.right && r.right > button.left && r.top < button.bottom - 1 && r.bottom > button.top + 1;
+  });
+  return {
+    line: line && [Math.round(line.top), Math.round(line.bottom)],
+    button: button && [Math.round(button.top), Math.round(button.bottom)],
+    covered: Boolean(covered),
+    sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  };
+}
+
 const store = JSON.parse(readFileSync(new URL("../config/store.json", import.meta.url), "utf8"));
 const ours = { apple: new URL(store.app_store_url).pathname.split("/").pop(), play: new URL(store.play_url).searchParams.get("id") };
 const pages = process.argv.length > 2 ? process.argv.slice(2) : walk(pub);
@@ -94,10 +120,26 @@ for (const rel of pages) {
     if (!m.getApp && !NO_APP_NEEDED.test(rel)) faults.push(`${rel} at ${width}: no way to get the app`);
   }
 }
+for (const rel of FIRST_SCREEN) {
+  await page.setViewportSize({ width: 390, height: SCREEN });
+  const reply = await page.goto(`${ORIGIN}/${rel}`, { waitUntil: "load" });
+  if (!reply.ok()) { faults.push(`${rel} at 390: the page is missing`); continue; }
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: SCREEN });
+    const p = await page.evaluate(position);
+    console.log(`first screen ${rel} at ${width}: not-affiliated line ${p.line?.join("-") ?? "missing"}, store button ${p.button?.join("-") ?? "missing"}`);
+    if (p.sideways) faults.push(`${rel} at ${width}: the page scrolls sideways`);
+    if (p.covered) faults.push(`${rel} at ${width}: the store button covers the card's words`);
+    if (width !== 390) continue;
+    for (const [what, at] of [["the not-affiliated line", p.line], ["the first store button", p.button]])
+      if (!at || at[1] > SCREEN) faults.push(`${rel} at 390x${SCREEN}: ${what} is ${at ? `below the first screen (ends at ${at[1]}px)` : "missing"}`);
+  }
+}
 await browser.close();
 if (faults.length) {
   console.error(faults.join("\n"));
-  console.error(`NAMED STOP [PHONE_PAGE] ${faults.length} faults on ${new Set(faults.map((f) => f.split(" ")[0])).size} of ${pages.length} pages`);
+  console.error(`NAMED STOP [PHONE_PAGE] ${faults.length} faults on ${new Set(faults.map((f) => f.split(" ")[0])).size} of ${new Set([...pages, ...FIRST_SCREEN]).size} pages`);
   process.exit(1);
 }
-console.log(`OUTPUT check-phone: ${pages.length} pages clean at 390 and 320 px`);
+console.log(`OUTPUT check-phone: ${pages.length} pages clean at 390 and 320 px; ${FIRST_SCREEN.length} first screens proven at 390x${SCREEN}`);

@@ -77,6 +77,19 @@
         { "see": "Your recordings" },
         { "see": "stays on that" }
       ]
+    },
+    {
+      "id": "stella-code-hunter",
+      "site": "pbs",
+      "who": "A woman on her phone with Stella's checkout open and an empty promo box",
+      "must": true,
+      "steps": [
+        { "go": "/stella-promo-code/" },
+        { "see": "Not one we could find." },
+        { "tap": "Peace Be Still vs Stella, side by side" },
+        { "see": "Peace Be Still has a free version that stays free" },
+        { "stop_before": "Download on the App Store" }
+      ]
     }
   ]
 }
