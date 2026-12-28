@@ -6,10 +6,11 @@ import { Text } from '../ui/Text';
 import { useT } from '../settings';
 import { fonts } from '../theme/tokens';
 import { Body, Card, Label, usePalette } from '../ui';
-import { recordingSession } from './adapters';
+import { prepareAudioSession } from '../player/adapters';
 
 export const SAMPLES = ['job', 'home'] as const;
 export type SampleName = (typeof SAMPLES)[number];
+const TITLE = { job: 'ownNight.story.sample.job', home: 'ownNight.story.sample.home' } as const;
 /** The object key on the audio host, one file per sample and language. */
 export const sampleFile = (which: SampleName, lang: 'en' | 'es') => `content/future-self/sample-${which}-${lang}.mp3`;
 /** Where a sample plays from; null when no audio host is set. */
@@ -40,7 +41,7 @@ export function StorySamples({ lang, url, fetcher = fetch }: { lang: 'en' | 'es'
     const at = url(which, lang);
     if (same || !at) return;
     // The app's sound settings first, so the silent switch does not mute it.
-    await recordingSession(false).catch(() => undefined);
+    await prepareAudioSession().catch(() => undefined);
     const current = createAudioPlayer({ uri: at });
     player.current = current;
     current.addListener('playbackStatusUpdate', status => { if (status.didJustFinish && player.current === current) { stop(); setPlaying(null); } });
@@ -52,8 +53,8 @@ export function StorySamples({ lang, url, fetcher = fetch }: { lang: 'en' | 'es'
   return <>
     <Label>{t('ownNight.story.samples')}</Label>
     {there.map(which => <Card key={which} role="button" selected={playing === which}
-      label={`${t(`ownNight.story.sample.${which}`)}. ${t('ownNight.story.sample.label')}`} onPress={() => void toggle(which)} style={{ minHeight: 52, gap: 2 }}>
-      <Text style={{ color: c.ink, fontFamily: fonts.strong, fontSize: 16 }}>{`${playing === which ? '■' : '▶'}  ${t(`ownNight.story.sample.${which}`)}`}</Text>
+      label={`${t(TITLE[which])}. ${t('ownNight.story.sample.label')}`} onPress={() => void toggle(which)} style={{ minHeight: 52, gap: 2 }}>
+      <Text style={{ color: c.ink, fontFamily: fonts.strong, fontSize: 16 }}>{`${playing === which ? '■' : '▶'}  ${t(TITLE[which])}`}</Text>
       <Body size={14}>{t('ownNight.story.sample.label')}</Body>
     </Card>)}
   </>;

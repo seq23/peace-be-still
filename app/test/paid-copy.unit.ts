@@ -185,10 +185,12 @@ test('every selling line on the paywall is mapped to a tap-through step, and its
   assert.ok(end > 0 && source.indexOf("'paid.madeForYouNote'") < end, 'the selling lines are on the paywall');
   // Made for you ships off (src/madeForYou/switch.ts): its two lines are not on the paywall the tap-through walks.
   assert.match(read('app/src/madeForYou/switch.ts'), /offered: false/, 'switched on: map its lines in the tap-through flows and drop this filter');
+  // The future-self story ships off too; a render test holds that the paywall does not show its line.
+  assert.match(read('app/src/ownNight/storySwitch.ts'), /offered: false/, 'switched on: map paid.ownNightStory in the tap-through flows and drop it from this filter');
   const block = source.slice(source.indexOf('<View style={{ gap: 8 }}>'), end);
   const faith = /faith: \[([^\]]+)\]/.exec(source)![1];
   const keys = [...new Set([...block.matchAll(/'(paid\.[A-Za-z.]+)'/g), ...faith.matchAll(/'(paid\.[A-Za-z.]+)'/g)].map(m => m[1]))]
-    .filter(k => k !== 'paid.chatHeadlineMindset' && !/MadeForYou/i.test(k));
+    .filter(k => k !== 'paid.chatHeadlineMindset' && k !== 'paid.ownNightStory' && !/MadeForYou/i.test(k));
   // A teen reads her own words for three of these lines. The tap-through walks an adult, so hers are held by the
   // render test (screens.render.tsx, "a teen on the paywall"); each one stands beside the adult line it replaces.
   const teenKeys = keys.filter(k => k.endsWith('Teen'));
