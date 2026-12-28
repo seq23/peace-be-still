@@ -73,7 +73,7 @@ test("a referral-code searcher is told the sign-up asks for one, with the walkth
   assert.ok(said.includes("Stella's sign-up does ask for one."), "the page does not say the sign-up has a referral box");
   assert.ok(said.includes("A referral code goes in that sign-up box."), "the page does not say where a referral code goes");
   assert.ok(said.includes("Its sign-up has a box for one, with a Skip button"), "the referral question's answer does not say there is a box");
-  assert.ok(hrefs(page).includes("https://screensdesign.com/apps/stella-manifest-anything/"), "the walkthrough that shows the box is not linked");
+  assert.ok(new Set(hrefs(page)).has("https://screensdesign.com/apps/stella-manifest-anything/"), "the walkthrough that shows the box is not linked");
 });
 
 test("no dollar amount is invented: each is in Stella's listing, a multiple of the walkthrough week, or ours", () => {
@@ -91,7 +91,7 @@ test("nothing is promised or claimed that was not ruled: no code, no coupon, no 
     const text = seen(html[path]);
     assert.doesNotMatch(text, /use (the )?code\s+[A-Z0-9]{3,}/, `${path}: a code`);
     assert.doesNotMatch(text, /no free version|\bscam\b|\btrap\b|\bhidden\b|\bsave\b|\bguarantee|\bbest\b/i, `${path}: a banned word`);
-    assert.doesNotMatch(html[path].replace(/<!--[\s\S]*?-->/g, ""), /Audio written for you|Made for you|Hear from your future self/, `${path}: names something that is not on`);
+    assert.doesNotMatch(html[path], /Audio written for you|Made for you|Hear from your future self/, `${path}: names something that is not on`);
     assert.match(text, /not affiliated with Stella or Perl Productions LLC/, `${path}: affiliation`);
     assert.match(text, /We make Peace Be Still/, `${path}: who wrote it`);
     // Stella's own lines are said in our words, never copied.
