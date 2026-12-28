@@ -296,7 +296,7 @@ const SIGNUP = {
     stellaplus: () => ({ h: "Try it tonight, free.", p: "Download Peace Be Still and hear your first Imagination Night. No card, no trial to cancel." }),
     stella: () => ({ h: "Start tonight, free.", p: "A line to say out loud each morning, a private journal and one whispered night a week. Nothing billed by the week, and no card to start." }),
     // The other promo code pages (content/rival-promo.mjs): the card under the table and the one after ours.
-    hallowplus: () => ({ h: "Start free tonight.", p: `Today&rsquo;s Bible story, the whole King James Bible, a private journal and up to ${facts().free} chat messages a day. No card.` }),
+    hallowplus: () => ({ h: "Start free tonight.", p: `A private journal, today&rsquo;s Bible story, the whole King James Bible and up to ${facts().free} chat messages a day. No card.` }),
     hallow: () => ({ h: "Try it before the next renewal date.", p: "Get Peace Be Still on your phone and see whether it is enough for you. Nothing to type in and nothing to remember to cancel." }),
     nocode: () => ({ h: "No code. No trial. Just start.", p: `Up to ${facts().free} free messages every day. No trial, no weekly plan, no card to start. The chat is in the iPhone and Android app, not on this website.`, b: "Get the free chat app" }),
     middle: () => ({ h: "Hear the Bible in a Black church voice.", p: "Your first three Hush Harbor videos are free. So are today&rsquo;s story and the whole King James Bible.", b: "Get the app to watch free" }),
