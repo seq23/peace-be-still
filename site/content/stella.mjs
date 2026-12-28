@@ -125,7 +125,7 @@ const promo = {
   smallPrint: `We don't sell Stella codes. ${UNAFFILIATED}`,
   heroNote: START,
   sections: [
-    [`Like Stella? Here is what you get for ${F.yearly} a year`, `${table([row("A year of paying", `<strong>${F.yearly}</strong>`, `${weeks(52)} at ${WEEK} a week. A longer plan could cost less.`), ...FEATURE_ROWS])}
+    [`Like Stella? Affirmations, dream-life sessions and offline listening, plus more, for ${F.yearly} a year`, `${table([row("A year of paying", `<strong>${F.yearly}</strong>`, `${weeks(52)} at ${WEEK} a week. A longer plan could cost less.`), ...FEATURE_ROWS])}
 <p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it (${listing("listing")}, read ${READ}). The ${WEEK} a week is from a ${out(WALK, "published walkthrough")} of its payment screen. The listing also shows prices up to ${HIGH} without saying how long they last.</p>
 <p><a href="${STELLA_VS}">See the full side by side</a></p>
 <!-- signup:start stellaplus --><!-- signup:end -->`],
@@ -226,7 +226,7 @@ const versus = {
   smallPrint: UNAFFILIATED,
   heroNote: START,
   sections: [
-    ["Like Stella? Here is what you get here", `${table(FEATURE_ROWS)}
+    ["Like Stella? Affirmations, dream-life sessions and offline listening, plus more", `${table(FEATURE_ROWS)}
 <p class="muted fine">"Not mentioned" means Stella's App Store page, update notes included, does not mention it (${listing("listing")}, read ${READ}).</p>`],
     ["Prices, free use and privacy, side by side", table(TABLE_ROWS)],
     ["What a night sounds like", `<p>An Imagination Night is a scene whispered to you on a dark screen. Press play, put the phone down, and the sleep timer fades it out. There are ${NIGHTS} of them.</p>

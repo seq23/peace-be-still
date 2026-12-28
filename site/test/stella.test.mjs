@@ -55,7 +55,7 @@ test("the top of each page is the answer, then not-affiliated, then what is free
 
 test("the code page shows what we offer beside Stella first, with a download button under it, and stays honest", () => {
   const h = html[STELLA_PROMO], said = seen(main(h));
-  const first = h.indexOf("Like Stella? Here is what you get"), button = h.indexOf('id="signup-stellaplus"'), next = h.indexOf("Is there a Stella promo code right now?");
+  const first = h.indexOf("Like Stella? Affirmations, dream-life sessions and offline listening, plus more"), button = h.indexOf('id="signup-stellaplus"'), next = h.indexOf("Is there a Stella promo code right now?");
   assert.ok(first > 0 && button > first && next > button, "comparison, then the download card, then the rest");
   assert.match(h.slice(button, next), /apps\.apple\.com|\/go\/|play\.google\.com|class="stores"/, "the card has no store button");
   for (const row of ["Hear your dream life", "Affirmations", "Made from what you want", "Listen offline", "Plus: made for falling asleep", "Plus: a chat"]) assert.ok(said.includes(row), `no row: ${row}`);
