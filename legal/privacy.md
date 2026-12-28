@@ -28,11 +28,11 @@ Every message first goes through a safety check in our own code. When that check
 
 For ages 13 to 17, no Google Gemini model reads any message. When the safety check or the safety model sees clear signs of danger, the app shows crisis lines for your region and asks "Are you safe right now?" at once, in words written by people, not by AI, and no AI model writes anything in reply. A message with less clear signs, and the rest of that conversation, is answered by Cloudflare Workers AI, which does not use what you type to train AI models, and the paid AI, which keeps nothing you send, checks those answers before they are shown. Each person aged 13 to 17 gets one answer a day written by Cloudflare Workers AI, which also has a small daily limit shared by everyone using the app. After that answer, in any conversation that day, the reply is in words written by people and names free crisis lines for your region, and chat stays open. When you reach your free chat limit for the day, the reply names the free crisis lines for your region at any age. In a conversation about your safety, when Cloudflare Workers AI has no answer, you see the crisis lines the first time, and after that a short note that points back to them. "Are you safe right now?" is asked again only if new signs of danger appear or you say you are not safe.
 
-We do not store the text of your chat messages. Each one passes through our service to the provider and is gone from our service once the answer is returned. Two things are kept, each described below: an answer you choose to report, and, with a paid plan, the short memory summary.
+We do not store the text of your chat messages. Each one passes through our service to the provider and is gone from our service once the answer is returned. Two things are kept, each described below: an answer you choose to report, and, with a paid plan for ages 18 and over, the short memory summary.
 
 ## Paid chat memory
 
-If you have a paid plan, chat can remember what you are carrying. That memory is a short summary, at most 1,000 characters, stored on our service under an anonymous install id and sent with your messages so the answers remember. It is kept until you delete it in Settings, or until 30 days after your paid plan ends, whichever comes first. Memory is not updated on a day our safety check saw signs of self-harm or abuse, and a summary that mentions them is not saved.
+Chat memory is for ages 18 and over. If you have a paid plan and are 18 or older, chat can remember what you are carrying. That memory is a short summary, at most 1,000 characters, stored on our service under an anonymous install id and sent with your messages so the answers remember. It is kept until you delete it in Settings, or until 30 days after your paid plan ends, whichever comes first. Memory is not updated on a day our safety check saw signs of self-harm or abuse, and a summary that mentions them is not saved. For ages 13 to 17, chat keeps no memory: a summary saved earlier is no longer sent to any AI model, you can delete it in Settings, and it is removed 30 days after the paid plan ends. If an adult age was corrected to 13 to 17, Settings no longer shows the earlier summary: app version 1.1.0 with its latest update deletes it, while on an older app it is no longer used and is removed 30 days after the paid plan ends.
 
 ## Sessions made for you
 
@@ -48,7 +48,7 @@ With a paid plan, adults (18 and over) on iPhone can record the day's declaratio
 
 ## Fair use and safety records
 
-To keep chat safe and affordable, our service keeps a few records with no words in them, under the anonymous install id: whether chat is paused on an install (by us, or for 24 hours after a flood of messages, repeated messages or attempts to break the app's rules, with the reason as a short code), deleted when the pause ends; the AI cost of a paid install's chat this month, deleted 30 days after the paid plan ends; and, for a conversation where the safety check saw signs of danger, when that happened and how many calm messages followed, deleted after two days. Your consent to free chat is kept on your phone.
+To keep chat safe and affordable, our service keeps a few records with no words in them, under the anonymous install id: whether chat is paused on an install (by us, or for 24 hours after a flood of messages, repeated messages or attempts to break the app's rules, with the reason as a short code), deleted when the pause ends; the AI cost of a paid install's chat this month, deleted 30 days after the paid plan ends; and, for a conversation where the safety check saw signs of danger, when that happened and how many calm messages followed, deleted after two days. After a chat summary is deleted, the time of that delete is kept for up to two days, so a summary still being written is not saved again. Your consent to free chat is kept on your phone.
 
 ## Reporting an answer
 
@@ -86,7 +86,7 @@ No ads, no ad SDKs and no analytics SDKs. The app does not track you across othe
 
 Peace Be Still asks for a birth year right after you choose a door, before any reading, story or chat.
 
-Under 13, the app sends no chat, memory, made-for-you session or install id to our service, and the birth year stays on the device. Audio files are fetched like any web file: the IP address is used only to deliver the file. The paid plan is not offered under 13.
+Under 13, the app sends no chat, memory, made-for-you session or install id to our service, and the birth year stays on the device. Audio files are fetched like any web file: the IP address is used only to deliver the file. The paid plan is not offered under 13. One exception: if an age is corrected to under 13, app version 1.1.0 with its latest update contacts our service, with the install id made earlier, only to delete the chat summary saved under it. On an older app, that summary is no longer used after the correction and is removed 30 days after the paid plan ends.
 
 We do not knowingly collect personal information from children under 13. If you believe a child sent us information, write to info@peacebestillapp.com and we will delete it.
 

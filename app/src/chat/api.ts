@@ -1,6 +1,6 @@
 // The app's side of chat: the install token, sending a message, reporting an answer and deleting chat memory.
-// The base URL is ONE config value. Under 13 nothing here is ever called (buildChatRequest is null,
-// and the Chat tab is hidden), so no install id is made for a child.
+// The base URL is ONE config value. Under 13 no chat call is ever made (buildChatRequest is null and the Chat tab is
+// hidden) and no install id is made. The one call for a child is a delete: a note saved before her age was corrected.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Age, Settings } from '../model';
 import { CALL_WAIT_MS, CHAT_WAIT_MS, ChatError, within } from '../net';
@@ -9,6 +9,9 @@ import { deviceCheckToken } from './devicecheck';
 
 export const CHAT_API = process.env.EXPO_PUBLIC_CHAT_API ?? 'https://peacebestillapp.com/api';
 const TOKEN_KEY = 'peace-be-still-chat-token';
+/** Tokens she was given before she corrected her age. The memory note under one is deleted here, and kept trying until
+ *  the server confirms it or refuses the token for good. */
+const FORGET_KEY = 'peace-be-still-chat-forget';
 export const DISCLOSURE_KEY = 'peace-be-still-chat-disclosure-v2';
 
 export { CALL_WAIT_MS, CHAT_WAIT_MS, ChatError };
@@ -49,15 +52,93 @@ function token(age: Age, fetcher: typeof fetch, refresh = false, waitMs = TOKEN_
 /** Only the request itself is removed, never a newer one that has taken its place. */
 const forget = (age: Age, request: Promise<string>) => { if (tokenRequests.get(age) === request) tokenRequests.delete(age); };
 
-async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean, signal: AbortSignal): Promise<string> {
+/** The tokens still to be deleted. A list that cannot be read throws: it is never taken for an empty one. */
+const toForget = async (): Promise<string[]> => {
+  const stored = (await AsyncStorage.getItem(FORGET_KEY)) ?? '[]';
+  try {
+    const list = JSON.parse(stored) as unknown;
+    return Array.isArray(list) ? list.filter((t): t is string => typeof t === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+
+/** One after another, so two callers never interleave a read with a write. */
+function inTurn() {
+  let last: Promise<unknown> = Promise.resolve();
+  return <T>(work: () => Promise<T>): Promise<T> => {
+    const next = last.then(work);
+    last = next.catch(() => {});
+    return next;
+  };
+}
+const storeTurn = inTurn(); // every write of her token and of the delete list
+const deleteTurn = inTurn(); // the delete runs
+
+/** Her age as the app now has it, and how many times it has changed since the app started. */
+let phoneAge: Age | null = null;
+let ageChanges = 0;
+
+/** A token made for another age goes on the delete list and out of use (listed first: a kill half way loses nothing).
+ *  Returns the age-change count the caller's own token must still match when it is saved. */
+const useOnly = (age: Age) => storeTurn(async () => {
+  if (phoneAge && phoneAge !== age) throw new ChatError('chat closed'); // left over from before a correction
   const old = await saved();
-  if (old?.token && old.age === age) {
+  if (old?.token && old.age !== age) {
+    await AsyncStorage.setItem(FORGET_KEY, JSON.stringify([...new Set([...(await toForget()), old.token])]));
+    await AsyncStorage.removeItem(TOKEN_KEY);
+  }
+  return ageChanges;
+});
+
+/** The only write of her token. One asked for before an age change is never saved or used. */
+const keep = (next: Saved, asked: number) => storeTurn(async () => {
+  if (asked !== ageChanges) throw new ChatError('chat closed');
+  await AsyncStorage.setItem(TOKEN_KEY, JSON.stringify(next));
+  return next.token;
+});
+
+/** On app start and on each age change: the token made for another age is put aside, for a child too, and every note
+ *  still waiting is deleted. null: her age is not known, so nothing is sent. */
+export async function ageSettled(age: Age | null, fetcher: typeof fetch = fetch): Promise<void> {
+  if (phoneAge && phoneAge !== age) { ageChanges++; tokenRequests.clear(); }
+  phoneAge = age;
+  if (!age) return;
+  await useOnly(age).catch(() => {}); // storage failed: the next start does it
+  await forgetOldNotes(fetcher);
+}
+
+let queued: Promise<void> | null = null;
+/** Deletes the notes left under her earlier install ids. It never throws and no message waits for it: one the server did
+ *  not confirm stays on the list for the next start or send. A 401 is final (the server will never take that token),
+ *  so it comes off. At most one run waits behind the one going. */
+export function forgetOldNotes(fetcher: typeof fetch = fetch): Promise<void> {
+  return (queued ??= deleteTurn(async () => {
+    queued = null;
+    for (const old of await toForget().catch(() => [])) { // unreadable now: the next start or send
+      try {
+        const done = await within(CALL_WAIT_MS, async signal => {
+          const res = await fetcher(`${CHAT_API}/memory`, { method: 'DELETE', headers: { authorization: `Bearer ${old}` }, signal });
+          return res.status === 401 || (res.status === 200 && ((await res.json()) as { deleted?: unknown }).deleted === true);
+        });
+        if (done) await storeTurn(async () => AsyncStorage.setItem(FORGET_KEY, JSON.stringify((await toForget()).filter(t => t !== old))));
+      } catch {
+        // Offline or a late answer: still on the list.
+      }
+    }
+  }));
+}
+
+async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean, signal: AbortSignal): Promise<string> {
+  const asked = await useOnly(age);
+  const old = await saved();
+  if ((await toForget().catch(() => [])).length) void forgetOldNotes(fetcher);
+  if (old?.token) {
     if (!refresh && old.installId) return old.token;
     const res = await fetcher(`${CHAT_API}/token/renew`, { method: 'POST', headers: { authorization: `Bearer ${old.token}` }, signal });
     if (res.ok) {
       const { token: value, installId } = (await res.json()) as { token: string; installId: string };
-      await AsyncStorage.setItem(TOKEN_KEY, JSON.stringify({ token: value, age, installId }));
-      return value;
+      return keep({ token: value, age, installId }, asked);
     }
     if (res.status !== 401) throw new ChatError(res.status === 429 ? 'slow' : `renew ${res.status}`);
   }
@@ -68,8 +149,7 @@ async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean, sig
   }
   if (!res.ok) throw new ChatError(`token ${res.status}`);
   const { token: value, installId } = (await res.json()) as { token: string; installId: string };
-  await AsyncStorage.setItem(TOKEN_KEY, JSON.stringify({ token: value, age, installId }));
-  return value;
+  return keep({ token: value, age, installId }, asked);
 }
 
 /** freeConsent: she said yes on the free-chat screen (free chat goes to a free AI service that may keep it).
@@ -149,9 +229,13 @@ export async function reportAnswer(answer: string, reason: ReportReason, fetcher
  *  from the request). No token means she never chatted, so nothing is stored. An old token is renewed for the
  *  SAME install id, never swapped for a new one (a new id would read someone new's empty note and show "nothing").
  *  Anything but a clear answer throws, so the screen says it couldn't load, never "nothing remembered". */
-export async function readChatMemory(fetcher: typeof fetch = fetch): Promise<{ summary: string | null }> {
+/** True while a note under an earlier install id has not been confirmed gone. */
+export const deletePending = async (): Promise<boolean> => (await toForget()).length > 0;
+
+export async function readChatMemory(fetcher: typeof fetch = fetch): Promise<{ summary: string | null; deleting: boolean }> {
   const old = await saved();
-  if (!old?.token) return { summary: null };
+  const asked = ageChanges;
+  if (!old?.token) return { summary: null, deleting: await deletePending() };
   return within(CALL_WAIT_MS, async signal => {
     const read = (value: string) => fetcher(`${CHAT_API}/memory`, { headers: { authorization: `Bearer ${value}` }, signal });
     let res = await read(old.token);
@@ -159,13 +243,13 @@ export async function readChatMemory(fetcher: typeof fetch = fetch): Promise<{ s
       const renew = await fetcher(`${CHAT_API}/token/renew`, { method: 'POST', headers: { authorization: `Bearer ${old.token}` }, signal });
       if (!renew.ok) throw new ChatError(`renew ${renew.status}`);
       const { token: value, installId } = (await renew.json()) as { token: string; installId: string };
-      await AsyncStorage.setItem(TOKEN_KEY, JSON.stringify({ token: value, age: old.age, installId }));
+      await keep({ token: value, age: old.age, installId }, asked);
       res = await read(value);
     }
     if (res.status !== 200) throw new ChatError(`memory ${res.status}`);
     const body = (await res.json().catch(() => null)) as { summary?: unknown } | null;
     if (!body || !('summary' in body) || (body.summary !== null && typeof body.summary !== 'string')) throw new ChatError('memory unreadable');
-    return { summary: body.summary || null };
+    return { summary: body.summary || null, deleting: await deletePending() };
   });
 }
 

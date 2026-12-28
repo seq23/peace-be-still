@@ -341,7 +341,9 @@ test('one word for the paid plan in each language; only the store\'s own lines s
 test('only these strings say "Unlimited", in all five languages: each is shown beside paid.fairUse (render tests)', () => {
   const beside = ['chat.limit.upgrade', 'chat.limit.upgradeNoPrice', 'paid.chatHeadline', 'paid.chatHeadlineMindset', 'paid.offer.head.faith', 'paid.offer.body.mindset', 'paid.offer.body.mindsetOwnNight', 'paid.offer.cta.faith',
     // The same two card lines with Made for you in them: shown only when that switch is on.
-    'paid.offer.body.mindsetMadeForYou', 'paid.offer.body.mindsetOwnNightMadeForYou'];
+    'paid.offer.body.mindsetMadeForYou', 'paid.offer.body.mindsetOwnNightMadeForYou',
+    // The faith card for someone not confirmed 18 or over: the same card, without the memory words.
+    'paid.offer.body.faithTeen', 'paid.offer.body.faithMadeForYouTeen'];
   for (const lang of ['en', 'es', 'ko', 'zh-Hans', 'zh-Hant']) {
     const all = JSON.parse(read(`app/src/i18n/${lang}.json`)) as Record<string, string>;
     assert.deepEqual(Object.keys(all).filter(key => /unlimited|ilimitad|무제한|无限|無限/i.test(all[key]!)).sort(), [...beside].sort(), lang);

@@ -31,7 +31,10 @@ export function offerAction(settings: Who): Key {
 /** The card's words: a headline and the paid things that matter on her door (each one built: app-review check 13). */
 function offerWords(settings: Who): { head: Key; body: Key } {
   const on = madeForYou.offered;
-  if (settings.door !== 'mindset') return { head: 'paid.offer.head.faith', body: on ? 'paid.offer.body.faithMadeForYou' : 'paid.offer.body.faith' };
+  // Chat memory is for ages 18 and over: anyone else is offered the same plan without the memory words.
+  if (settings.door !== 'mindset') return { head: 'paid.offer.head.faith', body: settings.age === 'adult'
+    ? (on ? 'paid.offer.body.faithMadeForYou' : 'paid.offer.body.faith')
+    : (on ? 'paid.offer.body.faithMadeForYouTeen' : 'paid.offer.body.faithTeen') };
   return { head: 'paid.offer.head.mindset', body: showsOwnNight(settings)
     ? (on ? 'paid.offer.body.mindsetOwnNightMadeForYou' : 'paid.offer.body.mindsetOwnNight')
     : (on ? 'paid.offer.body.mindsetMadeForYou' : 'paid.offer.body.mindset') };

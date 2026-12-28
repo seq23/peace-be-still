@@ -572,7 +572,7 @@ ${V("EST 4:14")}`],
       ["Is there a free Bible app with no ads?", `<p>Peace Be Still has no ads, free or paid, ever. Its free version holds the whole King James Bible to read, and most chapters read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), your first sleep night then one a week, and a daily declaration.</p>`],
       ["Which Bible app reads the Bible aloud?", `<p>Peace Be Still reads most chapters of the King James Bible aloud in the free version, and of the Reina-Valera 1909 in Spanish. Psalm Nights whisper a psalm at bedtime with a sleep timer.</p>`],
       ["Is there a Bible app with no free trial or weekly plan?", `<p>Yes: Peace Be Still has neither. $7.99 a month or $39.99 a year, cancel any time from the paid screen, and your price never rises while you stay.</p>`],
-      ["Can you use a Bible chat app for free?", `<p>In Peace Be Still, yes: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), for good. A paid plan adds unlimited Bible chat and a chat that remembers what you are carrying. ${claimText("en")}</p>`],
+      ["Can you use a Bible chat app for free?", `<p>In Peace Be Still, yes: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), for good. A paid plan adds unlimited Bible chat and a chat that remembers what you are carrying (ages 18 and over). ${claimText("en")}</p>`],
     ],
     faq: [
       ["What is the best Bible app for women?", "Our pick is Peace Be Still, {{stores.short}}: the women of scripture in its stories, a morning declaration and whispered psalms at night, the whole KJV free to read, with most chapters read aloud, no ads and no trial. We make it, so weigh that."],

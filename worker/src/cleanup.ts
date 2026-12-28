@@ -1,8 +1,8 @@
 // The hourly cron keeps the privacy policy's promises (test/privacy-promises.test.ts):
 // - counters (device, IP hash, token issue, store review tries): deleted the first run after their Central day ends,
 //   with an hour's grace for a reply still in flight, so at most ~26 hours old (policy: within 48);
-// - the entitlement cache and her install's answer shapes (keyed hashes, quality/variety.ts) carry
-//   the install id, so they go with the counters: within 48 hours;
+// - the entitlement cache, her install's answer shapes (keyed hashes, quality/variety.ts) and the time of a
+//   memory delete carry the install id, so they go with the counters: within 48 hours;
 // - everyone's answer shapes (scope 'all', no identifier): deleted after 14 days;
 // - reported answers (the answer text and a reason, no identifier, src/report.ts): after 90 days;
 // - crash reports (no identifier, no words, src/crash.ts): after 90 days;
@@ -41,6 +41,8 @@ export async function cleanup(db: D1Database, now: number): Promise<Record<strin
     // so that conversation never carries its private turns to free chat on a later day (review 21 Nov 2026).
     db.prepare('UPDATE chat_first_private SET ip_hash = NULL WHERE day < ? AND ip_hash IS NOT NULL').bind(ended),
     db.prepare('DELETE FROM chat_first_private WHERE decided_at < ?').bind(now - FIRST_PRIVATE_KEEP_DAYS * DAY),
+    // When a memory was deleted (install id and a time): only a summary still being written needs it.
+    db.prepare('DELETE FROM chat_forgotten WHERE at < ?').bind(now - DAY),
   ]);
   const [device, ip, token, entitlement, memory, installShapes, shapes, reports, crashes, abuse, blocks, crisis, spend, short, reviewTries, reviewIp, reviewGrants, firstCleared, firstDeleted] = results.map(r => r.meta.changes ?? 0);
   return { device, ip, token, entitlement, memory, shapes: installShapes + shapes, reports, crashes, abuse, blocks, crisis, spend, short, reviewTries: reviewTries + reviewIp, reviewGrants, firstCleared, firstDeleted };
