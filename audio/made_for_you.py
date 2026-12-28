@@ -55,6 +55,8 @@ CONFIG = json.loads((Path(__file__).resolve().parents[1] / "worker/src/madeForYo
 MIN_SESSION_SECONDS = CONFIG["sessionMinutes"] * 60
 # A pass drains the whole queue; the box only stops a hung render. launchd starts a pass every 15 minutes.
 BOX_MINUTES = 60
+# The site's Cloudflare refuses Python's default client name (error 1010), so the runner says its own.
+RUNNER_AGENT = "pbs-made-for-you-runner/1"
 HELD_CODES = {
     "MADE_FOR_YOU_DRAFT", "MADE_FOR_YOU_QA", "MADE_FOR_YOU_NO_FREE_MODEL",
     "MADE_FOR_YOU_PSALM_UNAVAILABLE", "MADE_FOR_YOU_ATTEMPTS_EXHAUSTED",
@@ -128,7 +130,8 @@ def make_request(base: str, secret: str):
         request = Request(
             f"{base.rstrip('/')}/made-for-you/runner/{target}",
             data=json.dumps(body).encode(), method="POST",
-            headers={"Authorization": f"Bearer {secret}", "Content-Type": "application/json"},
+            headers={"Authorization": f"Bearer {secret}", "Content-Type": "application/json",
+                     "User-Agent": RUNNER_AGENT},
         )
         try:
             with urlopen(request, timeout=300 if target == "claim" else 120) as response:
@@ -258,12 +261,18 @@ def drain_queue(call, render, put, *, drop, deadline: float = float("inf")) -> i
 
 
 def report(call, published: int) -> None:
-    """The pass's one OUTPUT line, then MADE_FOR_YOU_LATE when any request is past the time she was shown."""
+    """What the pass owed (Boss OS reads it) and its one OUTPUT line, then MADE_FOR_YOU_LATE when a request is
+    still unmade within two hours of its time. Owed = what was made plus what is late: a queued request is not
+    owed until then."""
     status = call("status", {})
+    owed = published + status["late"]
+    print(f"OWED {owed} private sessions", flush=True)
+    if not owed:
+        print("NOTHING OWED because no made-for-you request is due yet", flush=True)
     print(f"OUTPUT {published} published, queue {status['queue']}, held {status['held']}, "
           f"oldest {status['oldestHours']:.1f} hours, late {status['late']}, refused full {status.get('refusedFull', 0)}", flush=True)
     if status["late"]:
-        raise fill.NamedStop("MADE_FOR_YOU_LATE", f"{status['late']} private session(s) past the promised time.")
+        raise fill.NamedStop("MADE_FOR_YOU_LATE", f"{status['late']} private session(s) unmade with under two hours to the promised time, or past it.")
 
 
 def work(*, deadline: float = float("inf"), render: bool = True) -> int:
@@ -327,8 +336,10 @@ def main() -> int:
         # Publisher exceptions may include storage details. Never log customer data or URLs.
         print(f"NAMED STOP [{error.code}] in private session rendering", file=sys.stderr)
         return error.exit_code
-    except Exception:
-        print("NAMED STOP [MADE_FOR_YOU_RUN_FAILED] in private session rendering", file=sys.stderr)
+    except Exception as error:  # noqa: BLE001
+        # The kind of failure and an HTTP status only: a message could carry her storage details.
+        print(f"NAMED STOP [MADE_FOR_YOU_RUN_FAILED] in private session rendering ({type(error).__name__} "
+              f"{error.code if isinstance(error, HTTPError) else ''})", file=sys.stderr)
         return 1
 
 

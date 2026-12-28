@@ -4,7 +4,16 @@
 # fill is not killed (its new file is applied after it ends), and a reload that fails puts the last good
 # file back. A fill whose plist is HELD (~/.peace-be-still/held/, moved in by its own one-shot) is never
 # written or loaded from here: the hold is the one-shot's to end.
+# `install.sh <job>` writes and loads that ONE job and leaves the others' files and schedules as they
+# are (27 Dec 2026: made-for-you goes on while the two fill jobs stay paused).
 set -eu
+JOBS=(com.seq.pbs-library-fill com.seq.pbs-made-for-you com.seq.pbs-fill-pace)
+if [ $# -gt 0 ]; then
+  if [ $# -ne 1 ] || (( ! ${JOBS[(Ie)$1]} )); then   # exact name, never a part of the list
+    echo "NAMED STOP [UNKNOWN_JOB] give one job name of: ${JOBS[*]} (got: $*). Nothing installed." >&2; exit 2
+  fi
+  JOBS=("$1")
+fi
 RUNNER="${PBS_RUNNER:-$HOME/GitHub/.pbs-runner}"
 RELOAD="${LAUNCHD_RELOAD:-$HOME/bin/launchd-reload}"
 HELD="$HOME/.peace-be-still/held"
@@ -21,7 +30,7 @@ CENTRAL="$BOSS/scripts/ops/plist-central.mjs"
 git -C "$RUNNER" pull --rebase -q
 mkdir -p "$HOME/.peace-be-still/logs"
 rc=0
-for JOB in com.seq.pbs-library-fill com.seq.pbs-made-for-you com.seq.pbs-fill-pace; do
+for JOB in "${JOBS[@]}"; do
   if [ -e "$HELD/$JOB.plist" ]; then
     echo "HELD $JOB: its plist is held in $HELD; left alone (its one-shot moves it in)"
     continue

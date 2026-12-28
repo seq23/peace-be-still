@@ -4,7 +4,9 @@
 // deploys production only after the staging smoke is green.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import {
   WORKERS, releasePlan, deployCredentials, secretNames, stagingSecretPlan, productionSecretCheck,
@@ -266,4 +268,73 @@ test('the Cloudflare token is never a Worker variable', () => {
   for (const f of ['worker/wrangler.jsonc', 'site/wrangler.jsonc']) assert.doesNotMatch(read(f), /CLOUDFLARE_API_TOKEN|CF_RELEASE/, f);
   const secretsScript = read('scripts/worker-secrets.sh');
   assert.doesNotMatch(secretsScript, /secret put CLOUDFLARE|CLOUDFLARE_API_TOKEN" \| \$W secret put/);
+});
+
+// Made for you (27 Dec 2026): the five values go on only once the last good production release has the off
+// switch, because a Worker from before it opens the feature to every released app the moment they are set.
+const MFY = ['PBS_MADE_FOR_YOU_RUNNER_SECRET', 'CF2_ACCOUNT_ID', 'PBS_MFY_R2_ACCESS_KEY_ID', 'PBS_MFY_R2_SECRET_ACCESS_KEY', 'PBS_MFY_R2_BUCKET'];
+const SWITCHED = "open: ready && env.MADE_FOR_YOU_OPEN === 'on',";
+
+/** Runs the real secrets script with every outside tool faked; returns what it asked wrangler to put. */
+function putSecrets({ without = '', released = SWITCHED, sha = 'abc123', hasStoryBucket = true } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'pbs-secrets-'));
+  const fake = (name, body) => writeFileSync(join(dir, 'bin', name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
+  for (const d of ['bin', 'scripts', 'worker']) mkdirSync(join(dir, d));
+  writeFileSync(join(dir, 'scripts/worker-secrets.sh'), read('scripts/worker-secrets.sh'));
+  writeFileSync(join(dir, 'worker/wrangler.jsonc'), '{}\n');
+  writeFileSync(join(dir, 'released'), released);
+  // R2 as wrangler answers it: `list` shows only the first 20 buckets (ours is past them), `info` asks by name,
+  // and `create` fails on a name that is taken.
+  if (hasStoryBucket) writeFileSync(join(dir, 'bucket'), '');
+  fake('npx', `case "$*" in *"secret put"*) echo "$*" | sed 's/.*secret put \\([A-Z0-9_]*\\).*/\\1/' >> "${dir}/puts"; cat >/dev/null ;; *"secret list"*) echo '[{"name":"CHAT_TOKEN_SECRET"},{"name":"IP_HASH_SECRET"}]' ;; *"bucket list"*) echo "name:           some-other-bucket" ;; *"bucket info pbs-story-art"*) [ -f "${dir}/bucket" ] ;; *"bucket create pbs-story-art"*) [ -f "${dir}/bucket" ] && { echo "already exists [code: 10004]" >&2; exit 1; }; echo made >> "${dir}/created" ;; esac`);
+  fake('node', 'exit 0');
+  fake('gh', `printf %s "${sha}"`);
+  fake('git', `case "$1" in show) cat "${dir}/released" ;; esac`);
+  const env = { PATH: `${join(dir, 'bin')}:/usr/bin:/bin`, PBS_FREE_GEMINI_API_KEY: 'x', REVENUECAT_PBS_V2_SECRET_KEY: 'x', APPLE_DEVICECHECK_KEY: 'x', APPLE_DEVICECHECK_KEY_ID: 'x', APPLE_TEAM_ID_PBS: 'x', ...Object.fromEntries(MFY.map(n => [n, 'x'])) };
+  delete env[without];
+  const r = spawnSync('bash', [join(dir, 'scripts/worker-secrets.sh')], { env, encoding: 'utf8' });
+  const puts = existsSync(join(dir, 'puts')) ? readFileSync(join(dir, 'puts'), 'utf8').split('\n') : [];
+  const created = existsSync(join(dir, 'created'));
+  rmSync(dir, { recursive: true, force: true });
+  return { status: r.status, out: r.stdout + r.stderr, mfy: puts.filter(n => MFY.includes(n)), created };
+}
+
+test('a story-art bucket that exists is left alone, even past the first page of the bucket list', () => {
+  const r = putSecrets();
+  assert.equal(r.status, 0, r.out);
+  assert.equal(r.created, false);
+});
+
+test('a missing story-art bucket is made', () => {
+  const r = putSecrets({ hasStoryBucket: false });
+  assert.equal(r.status, 0, r.out);
+  assert.equal(r.created, true);
+});
+
+test('the made-for-you values are all put once the release with the off switch is live', () => {
+  const r = putSecrets();
+  assert.equal(r.status, 0, r.out);
+  assert.deepEqual(r.mfy, MFY);
+});
+
+test('one made-for-you value missing from the vault is a named stop, and none is put', () => {
+  for (const name of MFY) {
+    const r = putSecrets({ without: name });
+    assert.equal(r.status, 3, r.out);
+    assert.match(r.out, new RegExp(`NAMED STOP ${name}_MISSING`));
+    assert.deepEqual(r.mfy, []);
+  }
+});
+
+test('no made-for-you value is put while the live release is older than the off switch, or cannot be read', () => {
+  for (const state of [{ released: 'open: !!(env.CF2_ACCOUNT_ID),' }, { released: '' }, { sha: '' }]) {
+    const r = putSecrets(state);
+    assert.equal(r.status, 3, r.out);
+    assert.match(r.out, /NAMED STOP MADE_FOR_YOU_SWITCH_NOT_DEPLOYED/);
+    assert.deepEqual(r.mfy, []);
+  }
+});
+
+test('the switch the secrets script looks for is the one the Worker reads', () => {
+  assert.ok(read('worker/src/madeForYou.mount.ts').includes("MADE_FOR_YOU_OPEN === 'on'"));
 });

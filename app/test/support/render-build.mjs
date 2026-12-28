@@ -193,5 +193,9 @@ for (const file of files) await build({
     }));
   } }],
 });
-const result = spawnSync(process.execPath, ['--test', ...process.argv.slice(2), ...files.map(f => join(dir, f.replace(/\.tsx$/, '.cjs')))], { stdio: 'inherit', env: { ...process.env, NODE_PATH: join(process.cwd(), 'node_modules') } });
+// It is always 2 PM for these tests: the app turns to night between midnight and 5 AM, and on GitHub's UTC clock that
+// is 6 to 11 PM Central, when every push turned main red (27 Dec 2026). A test about another hour sets it itself.
+const ahead = 14 - new Date().getUTCHours();
+const TZ = `Etc/GMT${ahead > 0 ? '-' : '+'}${Math.abs(ahead)}`;
+const result = spawnSync(process.execPath, ['--test', ...process.argv.slice(2), ...files.map(f => join(dir, f.replace(/\.tsx$/, '.cjs')))], { stdio: 'inherit', env: { ...process.env, TZ, NODE_PATH: join(process.cwd(), 'node_modules') } });
 process.exit(result.status ?? 1);

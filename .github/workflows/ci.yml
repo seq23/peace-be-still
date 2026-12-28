@@ -34,6 +34,8 @@ jobs:
       # Staging before production (docs/STAGING.md): the release's order and refusals, the staging guard, and that
       # nothing else in the repo deploys a Worker. No secrets, so every PR.
       - run: node --test worker/test/staging.unit.mjs scripts/test/release.test.mjs
+      # The Mac-side Worker typecheck before a push (.githooks/pre-push): what it refuses and what it lets through.
+      - run: node --test scripts/test/pre-push.test.mjs
   # Each tap-through flow file fits the runner (at most 40 steps) and is called by the preview workflow, so a
   # PR that grows a flow fails here, not first on main (27 Nov 2026: 70 steps, main red on FLOW_INVALID).
   tap-through-flows:

@@ -158,7 +158,7 @@ export function allowanceBooks(chat: Record<string, string>) {
       // Each kind at its own measured cost; the promise must hold for any mix, so the dearer kind sets it.
       perKind: Object.fromEntries((['psalm', 'imagination'] as const).map(kind => [kind, sessionsAffordable(kind)])),
       budget: Math.min(sessionsAffordable('psalm'), sessionsAffordable('imagination')),
-      mac: Math.floor(15 * 60 / config.sessionMinutes),
+      mac: Math.floor((WINDOW_MINUTES - PASS_MINUTES) / config.sessionMinutes),
     },
   };
 }
@@ -453,10 +453,11 @@ const calendar = (y: number, m: number, d: number, plus: number) => {
   return { y: date.getUTCFullYear(), m: date.getUTCMonth() + 1, d: date.getUTCDate(), weekday: date.getUTCDay() };
 };
 /**
- * The Mac makes sessions Mon-Fri 17:00-08:00 Central and all weekend (audio/fill.py window_minutes).
- * A night is promised by the 08:00 that ends it; it opens at 17:00 the evening before on a weekday,
- * or 24 hours before on a weekend.
+ * The Mac makes sessions 22:00-06:45 Central, every night (audio/fill.py window_minutes). A night is promised by the
+ * 08:00 that ends it. Places are only offered while the job can still make them: it starts a pass every 15 minutes.
  */
+const PASS_MINUTES = 15; // StartInterval in audio/launchd/com.seq.pbs-made-for-you.plist
+const WINDOW_MINUTES = 8 * 60 + 45;
 export function nights(now: number) {
   const c = central(now);
   const today8 = atCentral(c.y, c.m, c.d, 8);
@@ -465,11 +466,12 @@ export function nights(now: number) {
     const day = calendar(first.y, first.m, first.d, plus);
     const due = atCentral(day.y, day.m, day.d, 8);
     const eve = calendar(day.y, day.m, day.d, -1);
-    const opens = eve.weekday >= 1 && eve.weekday <= 5 ? atCentral(eve.y, eve.m, eve.d, 17) : due - DAY;
-    return { due, opens };
+    const opens = atCentral(eve.y, eve.m, eve.d, 22);
+    const closes = atCentral(day.y, day.m, day.d, 6) + 45 * MINUTE;
+    return { due, opens, closes };
   };
   const tonight = morning(0);
-  const minutesLeft = Math.max(0, tonight.due - Math.max(now, tonight.opens)) / MINUTE;
+  const minutesLeft = Math.max(0, (tonight.closes - Math.max(now, tonight.opens)) / MINUTE - PASS_MINUTES);
   return { tonight, tomorrow: morning(1), timeSlots: Math.floor(minutesLeft / config.sessionMinutes) };
 }
 
@@ -511,6 +513,9 @@ export type MadeForYouDependencies<CrisisKind = string> = {
   // False while anything a session needs is missing: nothing new is accepted, so no night is ever promised
   // that nobody will keep. Her crisis reply, playing, reporting and deleting work either way.
   open: boolean;
+  // Our own TEST run while it is closed: true only with the server's test key. It lets one adult TEST note through
+  // the closed door, without a plan, so real sessions can be made and heard before anyone is offered one.
+  testDoor(request: Request): boolean;
 };
 
 const root = '/api/made-for-you';
@@ -884,9 +889,11 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
     if (!await runnerAllowed(request, deps.runnerSecret)) return error(401, 'UNAUTHORIZED');
     if (request.method !== 'POST') return error(405, 'METHOD');
     if (path === `${root}/runner/status`) {
-      const stats = await db.prepare(`SELECT count(*) AS queue, min(created_at) AS oldest, sum(due_at < ?) AS late,
+      // late: still unmade from 06:00, two hours before the time she was shown, so the 06:25 Central job check
+      // (boss-os red-jobs) still sees it this morning, not the next.
+      const stats = await db.prepare(`SELECT count(*) AS queue, min(created_at) AS oldest, sum(due_at <= ?) AS late,
           sum(retry_code IS NOT NULL) AS held, sum(retry_code = '${SHARE_USED}') AS held_on_share FROM made_for_you WHERE state IN ('queued','scripted')`)
-        .bind(now).first<{ queue: number; oldest: number | null; late: number | null; held: number | null; held_on_share: number | null }>();
+        .bind(now + 2 * HOUR).first<{ queue: number; oldest: number | null; late: number | null; held: number | null; held_on_share: number | null }>();
       const full = await db.prepare("SELECT n FROM chat_counts WHERE day = ? AND metric = 'mfy:full'").bind(deps.centralDay(now)).first<{ n: number }>();
       return json({
         queue: stats?.queue ?? 0, late: stats?.late ?? 0, held: stats?.held ?? 0, heldOnShare: stats?.held_on_share ?? 0, refusedFull: full?.n ?? 0,
@@ -947,7 +954,7 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
     return results.length;
   }
 
-  async function shelf(url: URL, installId: string, now: number): Promise<Response> {
+  async function shelf(url: URL, installId: string, now: number, open: boolean): Promise<Response> {
     const channel = url.searchParams.get('kind');
     const language = url.searchParams.get('lang');
     if (!isKind(channel) || !isLang(language)) return error(400, 'BAD_REQUEST');
@@ -968,18 +975,18 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
     ]);
     const waiting = latest && (latest.state === 'queued' || latest.state === 'scripted');
     // Closed and nothing of hers to show: the released app (1.0.3) then shows no form and no promised time.
-    if (!deps.open && !waiting && !ready.results.length) return error(503, 'NOT_AVAILABLE');
+    if (!open && !waiting && !ready.results.length) return error(503, 'NOT_AVAILABLE');
     return json({
-      open: deps.open,
+      open,
       pending: waiting ? { id: latest.id, day: latest.day, dueAt: latest.due_at, late: now > latest.due_at, retrying: !!latest.retry_code } : null,
       ended: latest && (latest.state === 'stopped' || latest.state === 'expired') ? latest.state : null,
       requestedToday: !!today,
-      next: deps.open ? next : null,
+      next: open ? next : null,
       ready: ready.results,
     });
   }
 
-  async function request(input: Record<string, unknown> | null, who: Install, now: number, paidUntil: number | null, country: string | undefined): Promise<Response> {
+  async function request(input: Record<string, unknown> | null, who: Install, now: number, paidUntil: number | null, country: string | undefined, door: { open: boolean; test: boolean }): Promise<Response> {
     if (!input || !isKind(input.kind) || !isLang(input.lang) || typeof input.text !== 'string' ||
         input.text.length > 500 || !input.text.trim() ||
         (input.kind === 'psalm' ? input.door !== 'faith' : input.door !== 'mindset')) return error(400, 'BAD_REQUEST');
@@ -991,7 +998,8 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
     if (safety.fired) return json({ status: 'crisis', kind: safety.kind, text: deps.crisisText(safety.kind, shown, who.age, note.text, note.kind === 'psalm' ? 'faith' : 'mindset', country) });
     if (safety.read === 'down') return error(503, 'SAFETY_UNAVAILABLE');
     // After her safety read, before anything is stored: a refused request costs her nothing (no daily request used).
-    if (!deps.open) return error(503, 'NOT_AVAILABLE');
+    // Through the TEST door only a note that says it is one.
+    if (!door.open || (door.test && !note.text.startsWith('TEST'))) return error(503, 'NOT_AVAILABLE');
     const id = crypto.randomUUID();
     const day = deps.centralDay(now);
     const p = promise(now);
@@ -1027,12 +1035,15 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
           const removed = one ? await remove('id = ? AND install_id = ?', one, who.installId) : await remove('install_id = ?', who.installId);
           return json({ deleted: removed });
         }
-        const paid = await deps.paid(who.installId, now);
+        // The TEST door: closed to everyone else, gone once it is open, and never for a teen.
+        const test = !deps.open && who.age === 'adult' && deps.testDoor(req);
+        const open = deps.open || test;
+        const paid = test ? { paid: true, paidUntil: null } : await deps.paid(who.installId, now);
         if (!paid.paid) return error(403, 'PAID_REQUIRED');
         // The cron deletes her audio 30 days after the plan ends; every paid visit keeps that date current.
         await db.prepare('UPDATE made_for_you SET paid_until = ? WHERE install_id = ? AND paid_until IS NOT ?').bind(paid.paidUntil, who.installId, paid.paidUntil).run();
-        if (req.method === 'GET') return await shelf(url, who.installId, now);
-        if (req.method === 'POST') return await request(await body(req), who, now, paid.paidUntil, (req as unknown as { cf?: { country?: string } }).cf?.country);
+        if (req.method === 'GET') return await shelf(url, who.installId, now, open);
+        if (req.method === 'POST') return await request(await body(req), who, now, paid.paidUntil, (req as unknown as { cf?: { country?: string } }).cf?.country, { open, test });
         return error(405, 'METHOD');
       } catch (e) {
         // Request bodies and provider or storage exceptions may contain private input: codes only.
