@@ -60,3 +60,19 @@ test("every rival page's sales box and our table row show the price the app char
   }
   assert.ok(rows >= 3, `only ${rows} of our rows read`);
 });
+
+// The review of #366 (28 Dec 2026): three check dates on one page, one rival's phone-only claim its own
+// site contradicts, another app's subtitle, and a student price below ours left unsaid.
+test("a rival page shows one check date, and the facts the review corrected stay", () => {
+  for (const path of ["/questions/is-creed-bible-app-free/", "/questions/is-the-haven-bible-app-free/", "/questions/haven-bible-chat/"]) {
+    const main = html(path).match(/<main[\s\S]*?<\/main>/)[0];
+    // An app release date ("dated 10 Dec 2026") and the page publish date are not check dates.
+    const dates = text(main).replace(/(dated|Published) \d{1,2} \w{3} 2026/g, "").match(/\d{1,2} (?:Nov|Dec) 2026/g) || [];
+    assert.ok(dates.length >= 3, `${path}: only ${dates.length} dates read`);
+    assert.deepEqual([...new Set(dates)], ["28 Dec 2026"], path);
+  }
+  const haven = text(html("/questions/haven-bible-chat/"));
+  assert.doesNotMatch(haven, /is an iPhone app/);
+  assert.match(haven, /Daily Guidance, Study &amp; Prayer/);
+  assert.match(text(html("/questions/hallow-app-cost/")), /50% discount, about \$35 on the \$69\.99 yearly price, below our/);
+});

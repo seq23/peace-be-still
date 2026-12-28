@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from "node:path";
 import { PAGES } from "../content/questions.mjs";
 import { ENGINE_GROUPS, ENGINE_NOTES, GENERAL_GROUPS, LIST_CHANGED } from "../content/question-groups.mjs";
-import { storeCtaHtml, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSameAs, storeConfig, storeWords, INDEX_WORDS, STORE_STATES, snippetFindings, signupHtml, sourceOf } from "../content/parts.mjs";
+import { storeCtaHtml, labelTables, headerHtml, footerHtml, isLocal, BASE, fillStores, orgSameAs, storeConfig, storeWords, INDEX_WORDS, STORE_STATES, snippetFindings, signupHtml, sourceOf } from "../content/parts.mjs";
 import { applyCta } from "./apply-cta.mjs";
 import { legalPages } from "../content/legal.mjs";
 import { EN_TWIN, twinAlts } from "../content/diaspora-zh.mjs";
@@ -246,7 +246,7 @@ ${footerHtml(lang)}
 function write(path, html) {
   const file = join(pub, path.replace(/^\//, ""), "index.html");
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, html);
+  writeFileSync(file, labelTables(html));
 }
 
 const UPDATED = PAGES.map((p) => p.updated).sort().at(-1);

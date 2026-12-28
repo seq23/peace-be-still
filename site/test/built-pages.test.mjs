@@ -33,6 +33,23 @@ test("site/public is exactly what the builders make from today's source (rebuild
   } finally { rmSync(out, { recursive: true, force: true }); }
 });
 
+test("on a phone every table cell names its column (the header row is hidden there)", () => {
+  let tables = 0;
+  const bare = [];
+  for (const file of files(pub).filter((f) => f.endsWith(".html"))) {
+    for (const [table] of readFileSync(file, "utf8").matchAll(/<table class="t[^"]*"[^>]*>[\s\S]*?<\/table>/g)) {
+      if (!table.includes("<thead>")) continue;
+      tables += 1;
+      for (const [row] of table.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)) {
+        const cells = [...row.matchAll(/<(?:td|th)\b[^>]*>/g)].map((m) => m[0]);
+        if (cells.slice(1).some((c) => c.startsWith("<td") && !/data-(label|app)=/.test(c))) bare.push(relative(pub, file));
+      }
+    }
+  }
+  assert.ok(tables >= 20, `only ${tables} tables with a header row were read`);
+  assert.deepEqual([...new Set(bare)], []);
+});
+
 test("a search-engine page in Spanish gets the Spanish store badges", () => {
   const out = mkdtempSync(join(tmpdir(), "pbs-lang-"));
   try {
