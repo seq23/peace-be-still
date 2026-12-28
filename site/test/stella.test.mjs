@@ -41,6 +41,14 @@ test("each page is built at its own address with the approved title and heading,
   }
 });
 
+test("a reader with no money sees what they can use before the first store button", () => {
+  const lines = { [STELLA_PROMO]: "You can also use Peace Be Still without paying, for as long as you like:", [STELLA_FREE]: "Peace Be Still has a free version that stays free:" };
+  for (const [path, line] of Object.entries(lines)) {
+    const at = html[path].indexOf(line);
+    assert.ok(at > 0 && at < html[path].indexOf('class="stores"'), `${path}: the free version is not said above the first store button`);
+  }
+});
+
 test("every Stella fact is linked and dated, and the listing read is the one the pages say they read", () => {
   // A later listing read without a new READ would show new prices under an old date.
   const [y, m, d] = STELLA.listing.read.split("-").map(Number);
