@@ -25,7 +25,7 @@ test("each page is built at its own address with the approved title and heading,
   assert.deepEqual(STELLA_PAGES.map((p) => p.path), PATHS);
   const want = {
     [STELLA_PROMO]: ["Stella Manifestation App Promo, Discount or Referral Code?", `Stella manifest app promo code? We found none. Our whole year is ${F.yearly}`, `We looked on ${READ} and found no public promo, discount or referral code for the Stella manifest app.`],
-    [STELLA_FREE]: ["Is the Stella Manifest App Free? What It Costs in 2026", "Is the Stella manifest app free? To download, yes. Here is every price", "Stella is free to download, and its website offers a free 7-day trial;"],
+    [STELLA_FREE]: ["Is the Stella Manifest App Free? What It Costs in 2026", "Is the Stella manifest app free? To download, yes. Here is every App Store price", "Stella is free to download, and its website offers a free 7-day trial;"],
     [STELLA_VS]: ["Apps Like Stella: a Manifesting App With a Free Version", "Looking for an app like Stella? Peace Be Still has a free version that stays free", "Peace Be Still is a manifesting app like Stella for people who want a free version that stays free:"],
   };
   for (const [path, [title, h1, first]] of Object.entries(want)) {
@@ -51,6 +51,26 @@ test("the top of each page is the answer, then not-affiliated, then what is free
     const free = h.indexOf("<b>Free: your daily line, a private journal,");
     assert.ok(free > small.index && free < h.indexOf('class="stores"'), `${path}: the free version is not said above the first store button`);
   }
+});
+
+test("the side by side has our download card right under the first table, before the price table", () => {
+  const h = html[STELLA_VS];
+  const table = h.indexOf('data-label="Stella"'), card = h.indexOf('id="signup-stellaplus"'), next = h.indexOf("Prices, free use and privacy, side by side");
+  assert.ok(table > 0 && card > table && next > card, "first table, then the download card, then prices");
+  assert.match(h.slice(card, next), /apps\.apple\.com|\/go\/|play\.google\.com|class="stores"/, "the card has no store button");
+});
+
+test("the code page shows what we offer beside Stella first, with a download button under it, and stays honest", () => {
+  const h = html[STELLA_PROMO], said = seen(main(h));
+  const first = h.indexOf("Like Stella? Affirmations, dream-life sessions and offline listening, plus more"), button = h.indexOf('id="signup-stellaplus"'), next = h.indexOf("Is there a Stella promo code right now?");
+  assert.ok(first > 0 && button > first && next > button, "comparison, then the download card, then the rest");
+  assert.match(h.slice(button, next), /apps\.apple\.com|\/go\/|play\.google\.com|class="stores"/, "the card has no store button");
+  for (const row of ["Hear your dream life", "Affirmations", "Made from what you want", "Listen offline", "Plus: made for falling asleep", "Plus: a chat"]) assert.ok(said.includes(row), `no row: ${row}`);
+  // Stella writes a full story; ours is one short moment. The page must keep saying so.
+  assert.ok(said.includes("You want a new story made for you") && said.includes("one short moment"), "the real difference is not said");
+  // Stella's update notes (2.3.19, 2.3.20) mention journal responses and recording your own voice (read 28 Dec 2026).
+  assert.doesNotMatch(said, /Plus: (your own voice|a private journal)/, "says Stella lacks something its update notes name");
+  assert.doesNotMatch(said, /same features|everything Stella/i, "claims more than we proved");
 });
 
 test("a year of paying Stella is never compared as if its plan lengths were known", () => {
