@@ -69,7 +69,7 @@ test("every rival fact has a linked source and the day it was read, and nothing 
     for (const source of w.facts) assert.ok(hrefs(h).includes(source), `${path}: no link to ${source}`);
     assert.ok(said.includes(`read ${READ}`) && said.includes(`Read on ${READ}`), `${path}: the facts are not dated`);
     // A code we could not read on the rival's own page is never printed, and "same features" is never claimed.
-    assert.doesNotMatch(said, /\b(?:use|enter|apply) (?:the )?(?:promo |discount )?code [A-Z0-9]{4,}\b/, `${path}: prints a code`);
+    assert.doesNotMatch(said, /\b(?:[Uu]se|[Ee]nter|[Aa]pply|[Tt]ype) (?:the )?(?:promo |discount )?code [A-Z0-9]{4,}\b/, `${path}: prints a code`);
     assert.doesNotMatch(said, /same features|everything \w+ (?:has|does)/i, `${path}: claims more than we proved`);
     assert.doesNotMatch(said, new RegExp(`${w.rival} (?:has|offers) no (?:AI|chat)`, "i"), `${path}: says ${w.rival} has no chat`);
   }
