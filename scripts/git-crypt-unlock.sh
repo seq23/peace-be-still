@@ -34,3 +34,5 @@ fi
 left=$(node scripts/check-encrypted.mjs --locked | tr -cd '\0' | wc -c | tr -d ' ')
 [ "$left" = 0 ] || { echo "NAMED STOP GIT_CRYPT_STILL_LOCKED: $left files did not decrypt (wrong key in the vault?)"; exit 3; }
 echo "OUTPUT git-crypt: unlocked (${#locked[@]} files decrypted now)"
+# Outside CI, this clone (and every worktree of it) typechecks the Worker before a push: .githooks/pre-push.
+[ -n "${CI:-}" ] || git config core.hooksPath .githooks
