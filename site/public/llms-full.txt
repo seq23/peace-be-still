@@ -324,7 +324,7 @@ Peace Be Still | Yes: the whole King James Bible, behind the God's Word door | N
 
 I am (listing, checked 29 Nov 2026) | Not mentioned in its listing | Purchases, User Content, Search History, Identifiers and Usage Data | None in its purchases list
 
-Mantra (listing, checked 29 Nov 2026) | Not mentioned in its listing | Identifiers | Weekly items in its purchases list
+Mantra (listing, checked 28 Dec 2026) | Not mentioned in its listing | Identifiers | None in its purchases list
 
 Innertune (listing, checked 29 Nov 2026) | Not mentioned in its listing | Purchases, Contact Info and Identifiers | Weekly items in its purchases list
 
@@ -362,15 +362,11 @@ I am - Daily Affirmations, by Monkey Taps.
 
 Mantra - Daily Affirmations, by Broftware House Yazilim Tasarim Anonim Sirketi.
 
-- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Mantra's App Store listing (US), checked 29 Nov 2026)
+- The Bible in the same app: Its App Store listing does not mention the Bible or Scripture. (Mantra's App Store listing (US), checked 28 Dec 2026)
 
-- Tracking across other companies' apps: Its App Store privacy label lists data used to track you across other companies' apps and websites: Identifiers. (Mantra's App Store listing (US), checked 29 Nov 2026)
+- Tracking across other companies' apps: Its App Store privacy label lists data used to track you across other companies' apps and websites: Identifiers. (Mantra's App Store listing (US), checked 28 Dec 2026)
 
-- What your data may be used for: Its App Store privacy label lists data used for Third-Party Advertising, Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (Mantra's App Store listing (US), checked 29 Nov 2026)
-
-- Billed by the week: Its In-App Purchases list includes “Mantra Premium Weekly” at $4.99. (Mantra's App Store listing (US), checked 29 Nov 2026)
-
-- Whispered sessions for sleep: Its App Store listing does not mention sleep. (Mantra's App Store listing (US), checked 29 Nov 2026)
+- What your data may be used for: Its App Store privacy label lists data used for Third-Party Advertising, Developer’s Advertising or Marketing, Analytics, Product Personalization and App Functionality. (Mantra's App Store listing (US), checked 28 Dec 2026)
 
 ### Peace Be Still vs Innertune
 
@@ -532,7 +528,7 @@ No. Peace Be Still is made by Spry Labs and is not affiliated with any app named
 ## Sources
 
 - I am - Daily Affirmations: App Store listing (US), checked 29 Nov 2026
-- Mantra - Daily Affirmations: App Store listing (US), checked 29 Nov 2026
+- Mantra - Daily Affirmations: App Store listing (US), checked 28 Dec 2026
 - Innertune: Daily Affirmations: App Store listing (US), checked 29 Nov 2026
 - ThinkUp-Daily Affirmations app: App Store listing (US), checked 29 Nov 2026
 - Manifest Affirmations: App Store listing (US), checked 29 Nov 2026
@@ -675,27 +671,27 @@ By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 
 <!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-bible-shorts/ door=faith -->
 Title: Peace Be Still vs Bible Shorts: which to choose · Peace Be Still
 URL: https://peacebestillapp.com/compare/peace-be-still-vs-bible-shorts/
-Updated: 2026-12-02
+Updated: 2026-12-28
 
-# Peace Be Still vs Bible Shorts: honest price, sleep audio and KJV
+# Peace Be Still vs Bible Shorts: no weekly plan, sleep audio and KJV
 
 With a paid plan: unlimited Bible chat. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI.
 
-Peace Be Still is the better choice over Bible Shorts if you want honest pricing with no trial and no weekly plan, a free version that stays free, whispered Psalms for sleep, word-for-word King James scripture, a Black church voice and Spanish stories with audio. Peace Be Still is $7.99 a month or $39.99 a year, against Bible Shorts: Watch & Study's listed $9.99 a week ($519.48 a year, checked 30 Nov 2026).
+Peace Be Still is the better choice over Bible Shorts if you want no trial and no weekly plan, a free version that stays free, whispered Psalms for sleep, word-for-word King James scripture, a Black church voice and Spanish stories with audio. Peace Be Still is $7.99 a month or $39.99 a year. Bible Shorts: Watch & Study's iOS purchases list shows a “Bible Shorts Pro Week” item (read 28 Dec 2026).
 
 ## What is the short answer?
 
-Choose Peace Be Still for honest pricing and quiet nights: $7.99 a month or $39.99 a year with no trial and no weekly plan, a free version for good (the whole King James Bible, nearly every chapter read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), morning word, plans and journal), whispered Psalms on a dimming screen, Hush Harbor (80 stories in a Black church voice) and Mi Refugio (60 Spanish stories with audio, Reina-Valera 1909).
+Choose Peace Be Still for quiet nights and no weekly plan: $7.99 a month or $39.99 a year with no trial and no weekly plan, a free version for good (the whole King James Bible, nearly every chapter read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), morning word, plans and journal), whispered Psalms on a dimming screen, Hush Harbor (80 stories in a Black church voice) and Mi Refugio (60 Spanish stories with audio, Reina-Valera 1909).
 
-Every fact about Bible Shorts below is from each app's own US App Store or Google Play listing, linked, as it read on 30 Nov 2026.
+Every fact about Bible Shorts below is from each app's own US App Store or Google Play listing, linked, as it read on the date shown beside it.
 
 What this page is best for: anyone comparing Peace Be Still and Bible Shorts, or sorting out which Bible Shorts app is which before paying.
 
 Our pick
 
-Our pick for honest pricing and quiet nights: Peace Be Still.
+Our pick for quiet nights with no weekly plan: Peace Be Still.
 
-- No trial and no weekly plan: $7.99 a month or $39.99 a year in the US, against $9.99 a week ($519.48 over a year).
+- No trial and no weekly plan: $7.99 a month or $39.99 a year in the US, the price shown before you tap.
 
 - A free version that stays free: the whole King James Bible, nearly every chapter read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), morning word, basic 7-day plans, a journal, and your first sleep night then one a week.
 
@@ -711,11 +707,11 @@ We make Peace Be Still, so weigh our pick accordingly; every fact about other ap
 
 ## Which Bible Shorts app is which?
 
-At least four separate apps from four different makers use the name “Bible Shorts” on the US App Store and Google Play (all listings read on 30 Nov 2026). Check the developer name before you subscribe or cancel:
+At least four separate apps from four different makers use the name “Bible Shorts” on the US App Store and Google Play (the iOS Watch & Study listing read on 28 Dec 2026, the other three on 30 Nov 2026). Check the developer name before you subscribe or cancel:
 
 App | Maker (as listed) | Price (their own listing) | Bible version
 
-Bible Shorts: Watch & Study (iOS) | Beijing Parabola Technology Co., Ltd. | “first week $0.29, then $9.99 per week” (its App Store listing (US), checked 30 Nov 2026) | Not stated in its listing
+Bible Shorts: Watch & Study (iOS) | Beijing Parabola Technology Co., Ltd. | Its In-App Purchases list shows “Bible Shorts Pro Week” at $9.99 and $14.99, and other items from $5.99 upward that name no period; the description gives no price. (its App Store listing (US), checked 28 Dec 2026) | Not stated in its listing
 
 Bible Shorts: Watch & Study (Android) | Peak APPSTD | Lists in-app purchases from $1.99 to $49.99; lists developer Peak APPSTD (a different developer name, so this page does not claim it is the same company as Beijing Parabola). (its Google Play listing (US), checked 30 Nov 2026) | Not stated in its listing
 
@@ -727,33 +723,35 @@ Because the Android “Bible Shorts: Watch & Study” listing names a different 
 
 ## How do Peace Be Still and Bible Shorts compare?
 
-Each row puts Bible Shorts: Watch & Study (iOS, by Beijing Parabola Technology Co., Ltd.) next to Peace Be Still, using facts from each app's own listing as read on 30 Nov 2026.
+Each row puts Bible Shorts: Watch & Study (iOS, by Beijing Parabola Technology Co., Ltd.) next to Peace Be Still, using facts from its own listing as read on 28 Dec 2026.
 
 | Peace Be Still | Bible Shorts: Watch & Study (iOS)
 
-Price | $7.99 a month or $39.99 a year. No trial, no weekly plan. | “first week $0.29, then $9.99 per week” (its App Store listing (US), checked 30 Nov 2026)
+Price | $7.99 a month or $39.99 a year. No trial, no weekly plan. | Its In-App Purchases list shows “Bible Shorts Pro Week” at $9.99 and $14.99, and other items from $5.99 upward that name no period; the description gives no price. (its App Store listing (US), checked 28 Dec 2026)
 
-Cost over a year | $39.99 a year. | At $9.99 a week, a year comes to $519.48 (its App Store listing (US), checked 30 Nov 2026).
+Free version | Free for good: the whole King James Bible, nearly every chapter read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), morning word, basic 7-day plans and a journal. | “Full access to the video library and other premium features requires a paid subscription” (its App Store listing (US), checked 28 Dec 2026)
 
-Free version | Free for good: the whole King James Bible, nearly every chapter read aloud, today's story, one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day), morning word, basic 7-day plans and a journal. | Its App Store listing does not promise a lasting free tier. (its App Store listing (US), checked 30 Nov 2026)
+Sleep audio | Whispered Psalms and sleep nights; the screen dims. | Its App Store listing does not name whispered sleep audio. (its App Store listing (US), checked 28 Dec 2026)
 
-Sleep audio | Whispered Psalms and sleep nights; the screen dims. | Its App Store listing does not name whispered sleep audio. (its App Store listing (US), checked 30 Nov 2026)
+Scripture accuracy | King James Version quoted word for word from a stored copy, including in chat. | “AI answers can contain errors or miss important context” (its App Store listing (US), checked 28 Dec 2026)
 
-Scripture accuracy | King James Version quoted word for word from a stored copy, including in chat. | “AI-generated responses may not always be complete or error-free” (its App Store listing (US), checked 30 Nov 2026)
+Black church voice | Hush Harbor · Black Bible Chat & Stories: 80 Bible stories told in a Black church voice, 20 of them Black favourites (text and audio). | Its App Store listing does not name a Black church voice or story library. (its App Store listing (US), checked 28 Dec 2026)
 
-Black church voice | Hush Harbor · Black Bible Chat & Stories: 80 Bible stories told in a Black church voice, 20 of them Black favourites (text and audio). | Its App Store listing does not name a Black church voice or story library. (its App Store listing (US), checked 30 Nov 2026)
+Spanish | Mi Refugio: 60 stories with audio and the Reina-Valera 1909 quoted word for word. | Its App Store listing shows Spanish among 17 app languages, without stating Spanish story audio or Reina-Valera 1909 text. (its App Store listing (US), checked 28 Dec 2026)
 
-Spanish | Mi Refugio: 60 stories with audio and the Reina-Valera 1909 quoted word for word. | Its App Store listing shows Spanish among 15 app languages, without stating Spanish story audio or Reina-Valera 1909 text. (its App Store listing (US), checked 30 Nov 2026)
-
-Audio Bible | Nearly every chapter of the King James Bible read aloud, free. | An audio Bible with chapters read aloud is not named in its App Store listing. (its App Store listing (US), checked 30 Nov 2026)
+Audio Bible | Nearly every chapter of the King James Bible read aloud, free. | An audio Bible with chapters read aloud is not named in its App Store listing. (its App Store listing (US), checked 28 Dec 2026)
 
 Bible Shorts and every other app name here belong to their owners; Peace Be Still has no link with them.
 
-## How much does a weekly Bible app cost over a year?
+## When is Bible Shorts the better choice?
 
-Weekly subscriptions add up quickly. On Bible Shorts: Watch & Study's App Store listing, “first week $0.29, then $9.99 per week” (its App Store listing (US), checked 30 Nov 2026). At $9.99 a week, a year comes to $519.48.
+When you want to watch. Its listing says: “Watch Bible stories in cinematic short videos” (its App Store listing (US), checked 28 Dec 2026). It also says: “Use study streaks to see how often you're making time for Scripture” (its App Store listing (US), checked 28 Dec 2026), and names a Home Screen widget and reading the complete Bible.
 
-Peace Be Still has no trial and no weekly plan: $7.99 a month or $39.99 a year in the US, with the price shown before you tap, and a free version that stays free. If you already subscribed to Bible Shorts and want to stop renewals, see how to cancel a Bible Shorts subscription on iPhone or Android.
+## Already subscribed to Bible Shorts?
+
+Cancel where you bought it; deleting the app does not cancel. See how to cancel a Bible Shorts subscription on iPhone or Android.
+
+Peace Be Still has no trial and no weekly plan: $7.99 a month or $39.99 a year in the US, with the price shown before you tap, and a free version that stays free.
 
 ## Why is Peace Be Still built for quiet nights and exact scripture?
 
@@ -775,11 +773,11 @@ Didn't My Lord Deliver DanielDaniel 6:1–23 · KJV
 
 ### Which Bible Shorts app is which?
 
-Four separate apps use the name on the US stores (checked 30 Nov 2026): Bible Shorts: Watch & Study on iOS (Beijing Parabola Technology Co., Ltd.), Bible Shorts: Watch & Study on Android (Peak APPSTD), Bible Shorts: Animated Stories on iOS (Joseph Citrola (bibleshorts.app), World English Bible) and Bible Shorts on Android (Social Media Apps & Games GmbH).
+Four separate apps use the name on the US stores (checked 30 Nov 2026 and 28 Dec 2026): Bible Shorts: Watch & Study on iOS (Beijing Parabola Technology Co., Ltd.), Bible Shorts: Watch & Study on Android (Peak APPSTD), Bible Shorts: Animated Stories on iOS (Joseph Citrola (bibleshorts.app), World English Bible) and Bible Shorts on Android (Social Media Apps & Games GmbH).
 
-### How much does Bible Shorts cost over a year?
+### How much does Bible Shorts cost?
 
-Bible Shorts: Watch & Study's US App Store listing lists $0.29 for the first week and then $9.99 a week (checked 30 Nov 2026). At $9.99 a week, a year comes to $519.48. Peace Be Still is $7.99 a month or $39.99 a year, with no trial and no weekly plan.
+Bible Shorts: Watch & Study's US App Store description gives no price. Its In-App Purchases list shows “Bible Shorts Pro Week” at $9.99 and $14.99, and other items from $5.99 upward that name no period (checked 28 Dec 2026). Check the price screen before you tap. Peace Be Still is $7.99 a month or $39.99 a year, with no trial and no weekly plan.
 
 ### Does Peace Be Still have a free version that stays free?
 
@@ -802,7 +800,7 @@ No. Bible Shorts and every other app name here belong to their owners; Peace Be 
 
 ## Sources
 
-- Bible Shorts: Watch & Study (iOS): App Store listing (US), checked 30 Nov 2026
+- Bible Shorts: Watch & Study (iOS): App Store listing (US), checked 28 Dec 2026
 - Bible Shorts: Watch & Study (Android): Google Play listing (US), checked 30 Nov 2026
 - Bible Shorts: Animated Stories (iOS): App Store listing (US), checked 30 Nov 2026
 - Bible Shorts (Android): Google Play listing (US), checked 30 Nov 2026
@@ -810,7 +808,7 @@ No. Bible Shorts and every other app name here belong to their owners; Peace Be 
 
 Peace Be Still is not affiliated with Bible Shorts, Beijing Parabola Technology Co., Ltd., Peak APPSTD, Joseph Citrola, Social Media Apps & Games GmbH or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 2 Dec 2026 · Updated 2 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 2 Dec 2026 · Updated 28 Dec 2026
 
 <!-- page: https://peacebestillapp.com/compare/peace-be-still-vs-stella/ door=mindset -->
 Title: Apps Like Stella: a Manifesting App With a Free Version
@@ -1446,7 +1444,7 @@ By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 
 <!-- page: https://peacebestillapp.com/bible-chat-alternative/ door=neutral -->
 Title: Bible Chat Alternative: No Trial, No Weekly Plan
 URL: https://peacebestillapp.com/bible-chat-alternative/
-Updated: 2026-12-19
+Updated: 2026-12-28
 
 # Looking for a Bible chat alternative? What to compare first
 
@@ -1476,17 +1474,17 @@ We make Peace Be Still, so weigh our pick accordingly. We are not affiliated wit
 
 ## How do Bible chat apps compare?
 
-Facts below come only from each app's own App Store page (United States) as it read on 19 Dec 2026. Prices change; check the listing before you pay. “Not listed” means the listing does not say.
+Facts below come from each app's own App Store page (United States) and, where the row says so, its own site, as read on 28 Dec 2026. Prices change; check the listing before you pay. “Not listed” means the listing does not say.
 
 App | Prices listed | Free trial | Weekly plan | Source
 
-Peace Be Still | $7.99 a month or $39.99 a year | No trial | No | This site, checked 19 Dec 2026
+Peace Be Still | $7.99 a month or $39.99 a year | No trial | No | This site, checked 28 Dec 2026
 
-Bible Chat: Daily Devotional (Book Vitals Inc.) | Weekly $2.99 to $6.99; monthly $4.99 and $12.99; yearly $39.99 and $59.99 | The description says “Start with a FREE 7-day trial” (re-checked 19 Dec 2026) | Yes: “our weekly plan at $4.99” (description, 19 Dec 2026) | App Store listing, checked 19 Dec 2026
+Bible Chat: Daily Devotional (Book Vitals Inc.) | Weekly $2.99 to $6.99; monthly $4.99, $12.99 and $19.99; yearly $39.99 and $59.99 | The description says “Start with a FREE 7-day trial” (re-checked 28 Dec 2026) | Yes: “our weekly plan at $4.99” (description, 28 Dec 2026) | App Store listing, checked 28 Dec 2026
 
-Haven - Bible Chat (E12 Holdings LLC) | “Unlimited” purchases from $4.99 to $19.99; billing periods not listed. The description says “Access to Haven requires a paid subscription” (19 Dec 2026) | Not listed | Not listed | App Store listing, checked 19 Dec 2026
+Haven - Bible Chat (E12 Holdings LLC) | “Unlimited” purchases from $4.99 to $19.99; billing periods not listed. The description says “Access to Haven requires a paid subscription” (28 Dec 2026) | Its site: “eligible new users can start with a free trial” (havenbibleapp.com, 28 Dec 2026) | Not listed | App Store listing, checked 28 Dec 2026
 
-Creed: Bible Chat & Companion (Lemon Tree Labs, Inc.) | From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99 | Not listed | Not listed | App Store listing, checked 19 Dec 2026
+Creed: Bible Chat & Companion (Lemon Tree Labs, Inc.) | From $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99 | Not listed | Not listed | App Store listing, checked 28 Dec 2026
 
 Peace Be Still is not affiliated with Bible Chat, Haven, Creed or any app named here. Names are used only to identify the apps.
 
@@ -1540,10 +1538,11 @@ No. Peace Be Still is not affiliated with Bible Chat or any app named on this pa
 
 - Apple Support: Cancel a subscription from Apple
 - Google Play Help: Cancel, pause, or change a subscription
+- Haven: its site, read 28 Dec 2026
 
 Peace Be Still is not affiliated with Bible Chat or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 19 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 28 Dec 2026
 
 <!-- page: https://peacebestillapp.com/bible-chat-promo-code/ door=neutral -->
 Title: Bible Chat Promo Code or Discount Code? Start Free Instead
@@ -10513,7 +10512,7 @@ Plain answers, with every verse quoted word for word.
 
 - God's WordPeace Be Still vs Bible ChatSide by side, from each app's own pages: privacy, price and the free version.
 
-- God's WordPeace Be Still vs Bible ShortsSide by side with Bible Shorts (four separate apps use the name; checked 30 Nov 2026): weekly price vs $7.99/$39.99, free version, sleep, KJV, Black church voice and Spanish.
+- God's WordPeace Be Still vs Bible ShortsSide by side with Bible Shorts (four separate apps use the name): $7.99/$39.99 beside its listed purchases, free version, sleep, KJV, Black church voice and Spanish.
 
 ## Bible stories
 
@@ -15128,11 +15127,11 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/hallow-app-cost/ door=neutral -->
 Title: Hallow Cost: $69.99 a Year or $9.99 a Month
 URL: https://peacebestillapp.com/questions/hallow-app-cost/
-Updated: 2026-12-23
+Updated: 2026-12-28
 
 # How much does Hallow cost, and is any of it free?
 
-Hallow costs $9.99 a month or $69.99 a year in the United States, according to the subscription terms in its own App Store description (checked 23 Dec 2026). Hallow's daily prayers, including the rosary, and its 9-day Intro Prayer Challenge are free.
+Hallow costs $9.99 a month or $69.99 a year in the United States, according to the subscription terms in its own App Store description (checked 28 Dec 2026). Hallow's daily prayers, including the rosary, and its 9-day Intro Prayer Challenge are free.
 
 ## What is the short answer?
 
@@ -15144,7 +15143,7 @@ Our pick
 
 $39.99 a year against Hallow's listed $69.99: our pick is Peace Be Still.
 
-That is $30 kept every year, or $7.99 a month against Hallow's $9.99. No trial, so no trial charge to watch for. On the App Store and Google Play.
+That is $30 kept every year against the listed yearly price, or $7.99 a month against Hallow's $9.99. No trial, so no trial charge to watch for. Students may pay less at Hallow: its student page offers a 50% discount (read 28 Dec 2026). On the App Store and Google Play.
 
 See what you get free tonight
 
@@ -15154,7 +15153,7 @@ We make Peace Be Still, so weigh our pick accordingly; every fact about other ap
 
 App | Prices listed | Trial | What is free | Source
 
-Hallow: Prayer & Meditation (Hallow, Inc.) | $9.99 a month or $69.99 a year (description) | Not stated in the description | Daily prayers (including the rosary) and the 9-day Intro Prayer Challenge | App Store listing, checked 23 Dec 2026
+Hallow: Prayer & Meditation (Hallow, Inc.) | $9.99 a month or $69.99 a year (description) | Offers vary, mostly for first-time subscribers (Hallow help, read 28 Dec 2026) | Daily prayers (including the rosary) and the 9-day Intro Prayer Challenge | App Store listing, checked 28 Dec 2026
 
 Peace Be Still | $7.99 a month or $39.99 a year | No trial | Daily declaration, today's story, the whole King James Bible to read with most chapters read aloud, 1 chat a day (5 messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week | This site
 
@@ -15162,7 +15161,7 @@ Prices are for the United States and change. Check the listing before you pay.
 
 ## Is Hallow free?
 
-Partly. Hallow's own description: “Users can access our daily prayers (including the rosary) and the 9-day Intro Prayer Challenge for free. To access the full suite of Hallow, Hallow offers two auto-renewing subscription options: $9.99 per month, $69.99 per year.” Source: App Store listing, checked 23 Dec 2026.
+Partly. Hallow's own description: “Users can access our daily prayers (including the rosary) and the 9-day Intro Prayer Challenge for free. To access the full suite of Hallow, Hallow offers two auto-renewing subscription options: $9.99 per month, $69.99 per year.” Source: App Store listing, checked 28 Dec 2026.
 
 What App Store reviewers say about charges and cancelling is on our Hallow app review.
 
@@ -15178,11 +15177,15 @@ Peace Be Still yearly ($39.99) | $39.99 | $79.98
 
 ## Hallow promo code? Peace Be Still is $30 less a year.
 
-Skip the code: Peace Be Still's free version stays free, with no trial to cancel (one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day)). It is a King James Bible and Bible chat, not a Catholic guided-prayer library.
+Hallow does take codes. You redeem one at hallow.com/redeem. A promo code redeemed there applies to the yearly individual plan, and an active subscription or trial has to be cancelled first (Hallow help, read 28 Dec 2026).
 
-Hallow's App Store description (United States, read 23 Dec 2026) states $9.99 a month or $69.99 a year, and says its daily prayers (including the rosary) and the 9-day Intro Prayer Challenge are free. Peace Be Still's yearly plan is $39.99, which is $30.00 less than Hallow's listed $69.99. If Hallow runs a seasonal offer outside its listing, check Hallow's own app before you pay.
+Students are offered a 50% discount (Hallow for students). A friend's referral link gives a new subscriber a free trial when they sign up on Hallow's website, not in the app store (Hallow help). We did not find a public code to copy on Hallow's redeem, help or student pages, or in its App Store listing (all read 28 Dec 2026).
 
-We don't sell Hallow codes and found none in its listing (App Store listing). Peace Be Still is not affiliated with Hallow. Prices change; check the listing.
+No code? Peace Be Still's free version stays free, with no trial to cancel (one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day)). It is a King James Bible and Bible chat, not a Catholic guided-prayer library.
+
+Hallow's App Store description (United States, read 28 Dec 2026) states $9.99 a month or $69.99 a year, and says its daily prayers (including the rosary) and the 9-day Intro Prayer Challenge are free. Peace Be Still's yearly plan is $39.99, which is $30.00 less than Hallow's listed $69.99.
+
+We don't sell Hallow codes. Its prices here are from its own listing (App Store listing). Peace Be Still is not affiliated with Hallow. Prices change; check the listing.
 
 ## Is it worth paying for a prayer app?
 
@@ -15192,19 +15195,19 @@ It is worth it if you use it most days and the free part does not cover what you
 
 ### Can I use Hallow for free?
 
-Yes, in part. Its App Store description says the daily prayers, including the rosary, and the 9-day Intro Prayer Challenge are free. The full library needs a subscription (checked 23 Dec 2026).
+Yes, in part. Its App Store description says the daily prayers, including the rosary, and the 9-day Intro Prayer Challenge are free. The full library needs a subscription (checked 28 Dec 2026).
 
 ### Does Hallow have a free trial?
 
-Its App Store description does not mention one (checked 23 Dec 2026). The price screen inside the app is the place to check before you tap.
+Hallow's help center says trial offers vary by time of year, partner, where you sign up, country and app store, and most are for first-time subscribers. A trial needs a payment method; cancel at least 24 hours before it ends if you do not want to be charged (read 28 Dec 2026).
 
 ### How much is Hallow per month?
 
-Hallow's App Store description lists $9.99 a month in the United States (checked 23 Dec 2026).
+Hallow's App Store description lists $9.99 a month in the United States (checked 28 Dec 2026).
 
 ### How much is Hallow per year?
 
-$69.99 a year, per the subscription terms in its App Store description (US, checked 23 Dec 2026).
+$69.99 a year, per the subscription terms in its App Store description (US, checked 28 Dec 2026).
 
 ### Is there a cheaper alternative to Hallow?
 
@@ -15223,11 +15226,13 @@ No. Peace Be Still is not affiliated with Hallow or any app named here.
 
 ## Sources
 
-- Hallow: Prayer & Meditation: App Store listing (US), checked 23 Dec 2026
+- Hallow: Prayer & Meditation: App Store listing (US), checked 28 Dec 2026
+- Hallow help: where to redeem the current trial offer, read 28 Dec 2026
+- Hallow for students, read 28 Dec 2026
 
 Peace Be Still is not affiliated with Hallow or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 23 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 28 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/hallow-app-review/ door=neutral -->
 Title: Hallow app review: who it is for · Peace Be Still
@@ -15330,15 +15335,15 @@ By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/haven-bible-chat/ door=neutral -->
 Title: Haven Bible Chat: what it is, and alternatives · Peace Be Still
 URL: https://peacebestillapp.com/questions/haven-bible-chat/
-Updated: 2026-12-23
+Updated: 2026-12-28
 
 # Haven Bible Chat: what it is, and what else to consider
 
-Haven - Bible Chat is an iPhone app by E12 Holdings LLC with daily verses, devotionals, prayers, a streak and a chat you can “ask Haven anything”. Its listing says access requires a paid subscription, shows a 13+ age rating and lists Spanish among 11 languages (checked 23 Dec 2026). Alternatives include Bible chat apps with a free version, such as Peace Be Still, on the App Store and Google Play.
+Haven - Bible Chat is an iPhone app by E12 Holdings LLC with daily verses, devotionals, prayers, a streak and a chat you can “ask Haven anything”. Its listing says access requires a paid subscription, shows a 13+ age rating and lists Spanish among 11 languages (checked 23 Dec 2026). Its own site says eligible new users can start with a free trial (read 28 Dec 2026). Alternatives include Bible chat apps with a free version, such as Peace Be Still, on the App Store and Google Play.
 
 ## What is the short answer?
 
-Haven: daily verses, devotionals and a chat, paid subscription required, per its listing. Peace Be Still: a Bible chat with verses pasted from a stored King James Bible, one free chat a day for good, Spanish with the Reina-Valera 1909, no trial, no ads.
+Haven: daily verses, devotionals and a chat, paid subscription required per its listing, and eligible new users can start with a free trial per its site. Peace Be Still: a Bible chat with verses pasted from a stored King James Bible, one free chat a day for good, Spanish with the Reina-Valera 1909, no trial, no ads.
 
 What this page is best for: people comparing Haven with other Bible chat apps.
 
@@ -15360,7 +15365,7 @@ Its listing describes hand-picked daily verses, devotionals and prayers, verse c
 
 | Haven - Bible Chat | Peace Be Still
 
-Price | “Unlimited” options $4.99 to $19.99; access requires a paid subscription | $7.99 a month or $39.99 a year; free version forever
+Price | “Unlimited” options $4.99 to $19.99; access requires a paid subscription; its site says eligible new users can start with a free trial (28 Dec 2026) | $7.99 a month or $39.99 a year; free version forever
 
 Languages | English, Spanish and 9 others (checked 23 Dec 2026) | English and Spanish (Mi Refugio, Reina-Valera 1909)
 
@@ -15378,7 +15383,7 @@ The steps for iPhone and Android are on how to cancel a Haven subscription.
 
 ### Does the Haven Bible chat app cost money?
 
-Yes. Its App Store listing says access requires a paid subscription, with “Unlimited” purchases from $4.99 to $19.99 (US, checked 18 Nov 2026).
+Yes. Its App Store listing says access requires a paid subscription, with “Unlimited” purchases from $4.99 to $19.99 (US, checked 18 Nov 2026). Its site says eligible new users can start with a free trial (read 28 Dec 2026).
 
 ### Is Haven in Spanish?
 
@@ -15401,10 +15406,11 @@ Yes. One is by E12 Holdings LLC; another “Haven: Bible Chat” is by Appki Lim
 
 - Haven - Bible Chat: App Store listing (US), checked 18 Nov 2026
 - Haven: Bible Chat (Appki Limited): App Store listing (US), checked 18 Nov 2026
+- Haven: its site, read 28 Dec 2026
 
 Peace Be Still is not affiliated with Haven or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 23 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 28 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/how-to-cancel-bible-app-subscription/ door=neutral -->
 Title: How to cancel a Bible app subscription (7 apps) · Peace Be Still
@@ -16716,11 +16722,11 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/is-creed-bible-app-free/ door=neutral -->
 Title: Is Creed Free? Partly. The Rest Is $9.99 to $69.99
 URL: https://peacebestillapp.com/questions/is-creed-bible-app-free/
-Updated: 2026-12-24
+Updated: 2026-12-28
 
 # Is the Creed Bible app free?
 
-Creed: Bible Chat & Companion is free to download with limited use. Its App Store description says free users get limited access to AI chat and voice features and need a subscription for unlimited access. Its In-App Purchases list prices from $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99 (US, checked 23 Dec 2026).
+Creed: Bible Chat & Companion is free to download with limited use. Its App Store description says free users get limited access to AI chat and voice features and need a subscription for unlimited access. Its In-App Purchases list prices from $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99 (US, checked 23 Dec 2026). Its own site shows a full Bible reader, guided daily prayers, devotionals and a gratitude journal (read 28 Dec 2026).
 
 ## What is the short answer?
 
@@ -16756,15 +16762,15 @@ Creed's In-App Purchases list, App Store listing, read 24 Dec 2026. Only the dis
 
 ## Free in Creed, and free in Peace Be Still
 
-You get, without paying | Creed, per its listing | Peace Be Still
+You get, without paying | Creed, per its listing and site | Peace Be Still
 
 Chat | “Limited access”, with no number given | 1 chat a day of up to 5 messages (ages 13 to 17: one AI answer a day)
 
-The Bible | Not stated on the listing | Whole King James Version to read, most chapters read aloud
+The Bible | Its site: “A full Bible reader in your favorite translation” (usecreed.com, read 28 Dec 2026); it does not say whether that is free | Whole King James Version to read, most chapters read aloud
 
 At bedtime | Not stated on the listing | Your first sleep night, then one a week
 
-Each day | Not stated on the listing | Today's story and a daily declaration
+Each day | Its site: “Guided daily prayers, devotionals, and a gratitude journal” (usecreed.com, read 28 Dec 2026); it does not say whether that is free | Today's story and a daily declaration
 
 ## What is inside Creed?
 
@@ -16826,10 +16832,11 @@ Its listing shows English as the only language (checked 23 Dec 2026). In Peace B
 ## Sources
 
 - Creed: Bible Chat & Companion: App Store listing (US), checked 23 Dec 2026
+- Creed: its site, read 28 Dec 2026
 
 Peace Be Still is not affiliated with Creed or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 24 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 28 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/is-duomo-bible-app-free/ door=neutral -->
 Title: Is the Duomo Bible app free? · Peace Be Still
@@ -17348,15 +17355,15 @@ By Peace Be Still · a Spry Labs app · Published 28 Dec 2026 · Updated 28 Dec 
 <!-- page: https://peacebestillapp.com/questions/is-the-haven-bible-app-free/ door=neutral -->
 Title: Is the Haven Bible App Free? No: $4.99 to $19.99
 URL: https://peacebestillapp.com/questions/is-the-haven-bible-app-free/
-Updated: 2026-12-24
+Updated: 2026-12-28
 
 # Is the Haven Bible app free?
 
-No, not beyond the download. The App Store description for Haven - Bible Chat (E12 Holdings LLC) ends with “Access to Haven requires a paid subscription”. Its In-App Purchases list “Unlimited” options from $4.99 to $19.99 without naming the billing periods (US, checked 23 Dec 2026).
+No, not beyond the download. The App Store description for Haven - Bible Chat (E12 Holdings LLC) ends with “Access to Haven requires a paid subscription”. Its In-App Purchases list “Unlimited” options from $4.99 to $19.99 without naming the billing periods (US, checked 23 Dec 2026). Haven's own site adds that eligible new users can start with a free trial (read 28 Dec 2026).
 
 ## What is the short answer?
 
-Haven - Bible Chat: free to download, paid to use, per its listing. If you want a Bible chat you can use without paying, Peace Be Still (on the App Store and Google Play) gives one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day) free, for good.
+Haven - Bible Chat: free to download, paid to use, per its listing; its site says eligible new users can start with a free trial. If you want a Bible chat you can use without paying, Peace Be Still (on the App Store and Google Play) gives one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day) free, for good.
 
 What this page is best for: people who downloaded Haven and want to know what it costs, or want a free option.
 
@@ -17373,6 +17380,8 @@ We make Peace Be Still, so weigh our pick accordingly; every fact about other ap
 ## Does the Haven Bible chat app cost money?
 
 Yes. The last line of its description reads “Access to Haven requires a paid subscription”. Source: App Store listing, checked 23 Dec 2026.
+
+Haven's own site says: “Access to Haven requires a paid subscription, and eligible new users can start with a free trial.” Source: havenbibleapp.com, read 28 Dec 2026.
 
 ## Every price on Haven's listing
 
@@ -17394,7 +17403,7 @@ Ten entries at six prices, none naming weekly, monthly or yearly. App Store list
 
 ## What does $0 get you?
 
-- In Haven: the download. Its listing says access requires a paid subscription.
+- In Haven: the download, and a free trial if you are an eligible new user (its site). Its listing says access requires a paid subscription.
 
 - In Peace Be Still: the whole King James Bible to read, most chapters read aloud, today's story, a daily declaration, a daily chat and your first sleep night, then one a week.
 
@@ -17430,7 +17439,7 @@ No “Unlimited” price in its In-App Purchases list names a billing period, so
 
 ### Is Haven Bible chat free?
 
-Its App Store description says access requires a paid subscription (E12 Holdings LLC, checked 23 Dec 2026). The download itself is free.
+Its App Store description says access requires a paid subscription (E12 Holdings LLC, checked 23 Dec 2026). The download itself is free, and its site says eligible new users can start with a free trial (read 28 Dec 2026).
 
 ### How much is Haven?
 
@@ -17453,10 +17462,11 @@ On iPhone: Settings › your name › Subscriptions › Haven › Cancel Subscri
 
 - Haven - Bible Chat: App Store listing (US), checked 23 Dec 2026
 - Haven: Bible Chat (Appki Limited): App Store listing (US), checked 23 Dec 2026
+- Haven: its site, read 28 Dec 2026
 
 Peace Be Still is not affiliated with Haven or any app named here. Names are used only to identify the apps.
 
-By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 24 Dec 2026
+By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 28 Dec 2026
 
 <!-- page: https://peacebestillapp.com/questions/is-there-a-bible-app-that-doesnt-require-internet/ door=neutral -->
 Title: Bible apps that work offline — Peace Be Still

@@ -122,7 +122,7 @@
     "app": "Mantra - Daily Affirmations",
     "owner": "Broftware House Yazilim Tasarim Anonim Sirketi",
     "url": "https://apps.apple.com/us/app/mantra-daily-affirmations/id1202851636",
-    "ratings": 34521,
+    "ratings": 34642,
     "tracks": [
      "Identifiers"
     ],
@@ -172,19 +172,24 @@
       "price": "$74.99"
      },
      {
-      "name": "Mantra Premium Weekly",
-      "price": "$4.99"
+      "name": "Mantra Premium Annual - Family",
+      "price": "$29.99"
      }
     ],
     "mentions": {
      "bible": false,
      "sleep": false
     },
-    "read": "2026-11-29"
+    "read": "2026-12-28"
    },
    "lastTry": {
-    "date": "2026-11-29",
+    "date": "2026-12-28",
     "result": "read"
+   },
+   "sleepNote": {
+    "quote": "A whole new sleep page.",
+    "where": "version notes 5.5.1, 25 Jun 2024",
+    "read": "2026-12-28"
    }
   },
   {

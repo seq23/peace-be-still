@@ -15,6 +15,10 @@ const D1224 = { updated: "2026-12-24", updatedText: READ_24 };
 const READ_25 = "25 December 2026";
 const D1225 = { published: "2026-12-25", updated: "2026-12-25", publishedText: "25 Dec 2026", updatedText: "25 Dec 2026" };
 
+// Listings, help pages and student pages read again 28 Dec 2026 (copies kept off the repo).
+const READ_28 = "28 Dec 2026";
+const D1228 = { updated: "2026-12-28", updatedText: READ_28 };
+
 const G = "Bible apps compared";
 const L = {
   hallow: "https://apps.apple.com/us/app/hallow-prayer-meditation/id1405323394",
@@ -34,6 +38,10 @@ const L = {
   praySite: "https://www.pray.com/",
   lectio: "https://apps.apple.com/us/app/lectio-365-daily-bible-prayer/id1483974820",
   youtube: "https://support.google.com/youtube/answer/6308116",
+  hallowTrial: "https://help.hallow.com/en/articles/11401945-where-do-i-redeem-hallow-s-current-trial-offer",
+  hallowStudents: "https://hallow.com/students/",
+  havenSite: "https://havenbibleapp.com/",
+  creedSite: "https://usecreed.com/",
 };
 const src = (k, name, on = CHECKED) => [`${name}: App Store listing (US), checked ${on}`, L[k]];
 const a = (k, text = "App Store listing") => `<a class="src" rel="nofollow noopener" href="${L[k]}">${text}</a>`;
@@ -62,25 +70,25 @@ const HALLOW_REVIEWS = ["What App Store reviewers report (Nov 2026)", `<p>Among 
 
 export const APPS = [
   {
-    ...D, ...D1223, lang: "en", door: "neutral", group: G, path: "/questions/hallow-app-cost/",
+    ...D, ...D1228, lang: "en", door: "neutral", group: G, path: "/questions/hallow-app-cost/",
     title: "Hallow Cost: $69.99 a Year or $9.99 a Month", plainTitle: true,
-    description: "How much Hallow costs on the US App Store: $9.99 a month or $69.99 a year per its listing, what is free, and lower-cost options. Checked 23 Dec 2026.",
+    description: "How much Hallow costs on the US App Store: $9.99 a month or $69.99 a year per its listing, what is free, and lower-cost options. Checked 28 Dec 2026.",
     h1: "How much does Hallow cost, and is any of it free?",
     indexLabel: "Hallow app cost",
     indexNote: "$9.99 a month or $69.99 a year per the listing, and what is free.",
-    definition: "Hallow costs $9.99 a month or $69.99 a year in the United States, according to the subscription terms in its own App Store description (checked 23 Dec 2026). Hallow's daily prayers, including the rosary, and its 9-day Intro Prayer Challenge are free.",
+    definition: "Hallow costs $9.99 a month or $69.99 a year in the United States, according to the subscription terms in its own App Store description (checked 28 Dec 2026). Hallow's daily prayers, including the rosary, and its 9-day Intro Prayer Challenge are free.",
     quick: "Hallow: $9.99 a month or $69.99 a year (listing, US). Over a year, monthly billing comes to $119.88, so the yearly plan saves $49.89. For comparison, Peace Be Still ({{stores.short}}) is $7.99 a month or $39.99 a year, with no trial and a free version that stays free.",
     bestFor: "people deciding whether to pay for Hallow, and anyone wanting a lower yearly price.",
     pick: PICK(`${P.yearly} a year against Hallow's listed $69.99: our pick is Peace Be Still.`,
-      `<p>That is $30 kept every year, or ${P.monthly} a month against Hallow's $9.99. No trial, so no trial charge to watch for. {{stores.line}}</p>
+      `<p>That is $30 kept every year against the listed yearly price, or ${P.monthly} a month against Hallow's $9.99. No trial, so no trial charge to watch for. Students may pay less at Hallow: its <a rel="nofollow noopener" href="${L.hallowStudents}">student page</a> offers a 50% discount (read ${READ_28}). {{stores.line}}</p>
 <p><a href="/free-bible-chat/">See what you get free tonight</a></p>`),
     sections: [
       ["What Hallow's listing says it costs", `${HEAD}
-<tr><td>Hallow: Prayer &amp; Meditation (Hallow, Inc.)</td><td>$9.99 a month or $69.99 a year (description)</td><td>Not stated in the description</td><td>Daily prayers (including the rosary) and the 9-day Intro Prayer Challenge</td><td>${a("hallow")}, checked ${RE_READ}</td></tr>
+<tr><td>Hallow: Prayer &amp; Meditation (Hallow, Inc.)</td><td>$9.99 a month or $69.99 a year (description)</td><td>Offers vary, mostly for first-time subscribers (${a("hallowTrial", "Hallow help")}, read ${READ_28})</td><td>Daily prayers (including the rosary) and the 9-day Intro Prayer Challenge</td><td>${a("hallow")}, checked ${READ_28}</td></tr>
 ${pbsRow(`Daily declaration, today's story, the whole King James Bible to read with most chapters read aloud, 1 chat a day (${P.free} messages; ages 13 to 17: one AI answer a day), first sleep night then 1 a week`)}
 </tbody></table>
 <p class="muted">Prices are for the United States and change. Check the listing before you pay.</p>`],
-      ["Is Hallow free?", `<p>Partly. Hallow's own description: “Users can access our daily prayers (including the rosary) and the 9-day Intro Prayer Challenge for free. To access the full suite of Hallow, Hallow offers two auto-renewing subscription options: $9.99 per month, $69.99 per year.” Source: ${a("hallow")}, checked ${RE_READ}.</p>
+      ["Is Hallow free?", `<p>Partly. Hallow's own description: “Users can access our daily prayers (including the rosary) and the 9-day Intro Prayer Challenge for free. To access the full suite of Hallow, Hallow offers two auto-renewing subscription options: $9.99 per month, $69.99 per year.” Source: ${a("hallow")}, checked ${READ_28}.</p>
 <p>What App Store reviewers say about charges and cancelling is on <a href="/questions/hallow-app-review/">our Hallow app review</a>.</p>`],
       ["Monthly or yearly: the maths", `<table class="t"><thead><tr><th>Plan</th><th>One year</th><th>Two years</th></tr></thead><tbody>
 <tr><td>Hallow monthly ($9.99)</td><td>$119.88</td><td>$239.76</td></tr>
@@ -91,14 +99,16 @@ ${pbsRow(`Daily declaration, today's story, the whole King James Bible to read w
       ["Is it worth paying for a prayer app?", `<p>It is worth it if you use it most days and the free part does not cover what you need. Use the free part for two weeks first. Then ask: did I open it daily, and would I pay for a book or a class that did the same? Hallow is a Catholic app with thousands of guided sessions; if that fits your church, its free prayers are a good test.</p>`],
     ],
     faq: [
-      ["Can I use Hallow for free?", "Yes, in part. Its App Store description says the daily prayers, including the rosary, and the 9-day Intro Prayer Challenge are free. The full library needs a subscription (checked 23 Dec 2026)."],
-      ["Does Hallow have a free trial?", "Its App Store description does not mention one (checked 23 Dec 2026). The price screen inside the app is the place to check before you tap."],
-      ["How much is Hallow per month?", "Hallow's App Store description lists $9.99 a month in the United States (checked 23 Dec 2026)."],
-      ["How much is Hallow per year?", "$69.99 a year, per the subscription terms in its App Store description (US, checked 23 Dec 2026)."],
+      ["Can I use Hallow for free?", "Yes, in part. Its App Store description says the daily prayers, including the rosary, and the 9-day Intro Prayer Challenge are free. The full library needs a subscription (checked 28 Dec 2026)."],
+      ["Does Hallow have a free trial?", "Hallow's help center says trial offers vary by time of year, partner, where you sign up, country and app store, and most are for first-time subscribers. A trial needs a payment method; cancel at least 24 hours before it ends if you do not want to be charged (read 28 Dec 2026)."],
+      ["How much is Hallow per month?", "Hallow's App Store description lists $9.99 a month in the United States (checked 28 Dec 2026)."],
+      ["How much is Hallow per year?", "$69.99 a year, per the subscription terms in its App Store description (US, checked 28 Dec 2026)."],
       ["Is there a cheaper alternative to Hallow?", "Peace Be Still, {{stores.short}}, is $7.99 a month or $39.99 a year with a free version that stays free. It is a different kind of app: King James Bible, whispered psalms and a Bible chat, not a Catholic guided-prayer library."],
       ["Is Peace Be Still part of Hallow?", "No. Peace Be Still is not affiliated with Hallow or any app named here."],
     ],
-    sources: [src("hallow", "Hallow: Prayer & Meditation", RE_READ)],
+    sources: [src("hallow", "Hallow: Prayer & Meditation", READ_28),
+      [`Hallow help: where to redeem the current trial offer, read ${READ_28}`, L.hallowTrial],
+      [`Hallow for students, read ${READ_28}`, L.hallowStudents]],
     notAffiliated: "Hallow",
     related: ["/bible-chat-promo-code/", "/questions/hallow-app-review/", "/questions/is-hallow-only-for-catholics/", "/questions/how-to-cancel-bible-app-subscription/"],
   },
@@ -145,13 +155,13 @@ ${pbsRow(`Daily declaration, today's story, the whole King James Bible to read w
     related: ["/questions/hallow-app-cost/", "/questions/is-hallow-only-for-catholics/", "/questions/how-to-cancel-bible-app-subscription/", "/free-bible-chat/"],
   },
   {
-    ...D, ...D1224, lang: "en", door: "neutral", group: G, path: "/questions/is-creed-bible-app-free/",
+    ...D, ...D1228, lang: "en", door: "neutral", group: G, path: "/questions/is-creed-bible-app-free/",
     title: "Is Creed Free? Partly. The Rest Is $9.99 to $69.99", plainTitle: true,
-    description: "Is Creed: Bible Chat & Companion free? Its listing says free users get limited AI chat and voice; unlimited needs a subscription. Checked 23 Dec 2026.",
+    description: "Is Creed: Bible Chat & Companion free? Its listing says free users get limited AI chat and voice; unlimited needs a subscription. Checked 28 Dec 2026.",
     h1: "Is the Creed Bible app free?",
     indexLabel: "Is the Creed Bible app free?",
     indexNote: "Limited free chat; subscriptions from $9.99 to $69.99 listed.",
-    definition: "Creed: Bible Chat & Companion is free to download with limited use. Its App Store description says free users get limited access to AI chat and voice features and need a subscription for unlimited access. Its In-App Purchases list prices from $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99 (US, checked 23 Dec 2026).",
+    definition: "Creed: Bible Chat & Companion is free to download with limited use. Its App Store description says free users get limited access to AI chat and voice features and need a subscription for unlimited access. Its In-App Purchases list prices from $9.99 to $69.99, including “Annual - Discounted” at $34.99 and $44.99 (US, checked 23 Dec 2026). Its own site shows a full Bible reader, guided daily prayers, devotionals and a gratitude journal (read 28 Dec 2026).",
     quick: "Creed: limited free chat, then a subscription (listed from $9.99 to $69.99). Peace Be Still, {{stores.short}}: one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day) free for good, with every verse pasted from a stored King James Bible.",
     bestFor: "people trying Creed who want to know where free ends.",
     pick: PICK(`Know exactly what you get free: our pick is Peace Be Still.`,
@@ -165,11 +175,11 @@ ${pbsRow(`Daily declaration, today's story, the whole King James Bible to read w
 <tr><td>Annual - Discounted</td><td>$34.99 and $44.99</td></tr>
 </tbody></table>
 <p class="muted">Creed's In-App Purchases list, ${a("creed")}, read ${READ_24}. Only the discounted entries name a period.</p>`],
-      ["Free in Creed, and free in Peace Be Still", `<table class="t"><thead><tr><th>You get, without paying</th><th>Creed, per its listing</th><th>Peace Be Still</th></tr></thead><tbody>
+      ["Free in Creed, and free in Peace Be Still", `<table class="t"><thead><tr><th>You get, without paying</th><th>Creed, per its listing and site</th><th>Peace Be Still</th></tr></thead><tbody>
 <tr><td>Chat</td><td>“Limited access”, with no number given</td><td>1 chat a day of up to ${P.free} messages (ages 13 to 17: one AI answer a day)</td></tr>
-<tr><td>The Bible</td><td>Not stated on the listing</td><td>Whole King James Version to read, most chapters read aloud</td></tr>
+<tr><td>The Bible</td><td>Its site: “A full Bible reader in your favorite translation” (${a("creedSite", "usecreed.com")}, read ${READ_28}); it does not say whether that is free</td><td>Whole King James Version to read, most chapters read aloud</td></tr>
 <tr><td>At bedtime</td><td>Not stated on the listing</td><td>Your first sleep night, then one a week</td></tr>
-<tr><td>Each day</td><td>Not stated on the listing</td><td>Today's story and a daily declaration</td></tr>
+<tr><td>Each day</td><td>Its site: “Guided daily prayers, devotionals, and a gratitude journal” (${a("creedSite", "usecreed.com")}, read ${READ_28}); it does not say whether that is free</td><td>Today's story and a daily declaration</td></tr>
 </tbody></table>`],
       ["What is inside Creed?", `<p>Its listing, subtitled “Faith Mentor &amp; Bible Bff”, describes a companion named Lenny for faith-based conversation and comfort, daily devotionals, personalised prayers, a private space for your worries, reflections on scripture and a voice feature. Source: ${a("creed")}, read ${READ_24}.</p>`],
       ["What else does Creed's listing show?", `<table class="t"><tbody>
@@ -191,25 +201,26 @@ ${V("PHI 4:13")}`],
       ["How much is Creed?", "Its In-App Purchases list shows prices from $9.99 to $69.99, including annual discounted options at $34.99 and $44.99, on the US App Store, checked 23 Dec 2026."],
       ["Is Creed in Spanish?", "Its listing shows English as the only language (checked 23 Dec 2026). In Peace Be Still, Spanish readers have Mi Refugio today: screens, chat, stories and whispered audio in Spanish, with the Reina-Valera 1909."],
     ],
-    sources: [src("creed", "Creed: Bible Chat & Companion", RE_READ)],
+    sources: [src("creed", "Creed: Bible Chat & Companion", RE_READ), [`Creed: its site, read ${READ_28}`, L.creedSite, "nofollow"]],
     notAffiliated: "Creed",
     related: ["/bible-chat-promo-code/", "/questions/is-the-haven-bible-app-free/", "/questions/haven-bible-chat/", "/free-bible-chat/", "/ai-bible/", "/questions/how-to-cancel-bible-app-subscription/"],
   },
   {
-    ...D, ...D1224, lang: "en", door: "neutral", group: G, path: "/questions/is-the-haven-bible-app-free/",
+    ...D, ...D1228, lang: "en", door: "neutral", group: G, path: "/questions/is-the-haven-bible-app-free/",
     title: "Is the Haven Bible App Free? No: $4.99 to $19.99", plainTitle: true,
-    description: "Is Haven - Bible Chat free? Its App Store listing says access needs a paid subscription, with purchases from $4.99 to $19.99. Checked 23 Dec 2026.",
+    description: "Is Haven - Bible Chat free? Its App Store listing says access needs a paid subscription, with purchases from $4.99 to $19.99. Checked 28 Dec 2026.",
     h1: "Is the Haven Bible app free?",
     indexLabel: "Is the Haven Bible app free?",
     indexNote: "Its listing says a paid subscription is required.",
-    definition: "No, not beyond the download. The App Store description for Haven - Bible Chat (E12 Holdings LLC) ends with “Access to Haven requires a paid subscription”. Its In-App Purchases list “Unlimited” options from $4.99 to $19.99 without naming the billing periods (US, checked 23 Dec 2026).",
-    quick: "Haven - Bible Chat: free to download, paid to use, per its listing. If you want a Bible chat you can use without paying, Peace Be Still ({{stores.short}}) gives one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day) free, for good.",
+    definition: "No, not beyond the download. The App Store description for Haven - Bible Chat (E12 Holdings LLC) ends with “Access to Haven requires a paid subscription”. Its In-App Purchases list “Unlimited” options from $4.99 to $19.99 without naming the billing periods (US, checked 23 Dec 2026). Haven's own site adds that eligible new users can start with a free trial (read 28 Dec 2026).",
+    quick: "Haven - Bible Chat: free to download, paid to use, per its listing; its site says eligible new users can start with a free trial. If you want a Bible chat you can use without paying, Peace Be Still ({{stores.short}}) gives one chat a day of up to 5 messages (ages 13 to 17: one AI answer a day) free, for good.",
     bestFor: "people who downloaded Haven and want to know what it costs, or want a free option.",
     pick: PICK(`Haven asks you to subscribe. Peace Be Still chats with you free every day.`,
       `<p>Ask what is on your heart once a day, up to ${P.free} messages (ages 13 to 17: one AI answer a day), and pay nothing. When you want the rest it is ${P.yearly} a year or ${P.monthly} a month. {{stores.line}}</p>
 <p><a href="/free-bible-chat/">Start with the free chat</a></p>`),
     sections: [
-      ["Does the Haven Bible chat app cost money?", `<p>Yes. The last line of its description reads “Access to Haven requires a paid subscription”. Source: ${a("haven")}, checked ${RE_READ}.</p>`],
+      ["Does the Haven Bible chat app cost money?", `<p>Yes. The last line of its description reads “Access to Haven requires a paid subscription”. Source: ${a("haven")}, checked ${RE_READ}.</p>
+<p>Haven's own site says: “Access to Haven requires a paid subscription, and eligible new users can start with a free trial.” Source: ${a("havenSite", "havenbibleapp.com")}, read ${READ_28}.</p>`],
       ["Every price on Haven's listing", `<table class="t"><thead><tr><th>“Unlimited” price</th><th>Entries in the list</th></tr></thead><tbody>
 <tr><td>$4.99</td><td>1</td></tr>
 <tr><td>$5.99</td><td>2</td></tr>
@@ -220,7 +231,7 @@ ${V("PHI 4:13")}`],
 </tbody></table>
 <p class="muted">Ten entries at six prices, none naming weekly, monthly or yearly. ${a("haven")}, read ${READ_24}.</p>`],
       ["What does $0 get you?", `<ul>
-<li><strong>In Haven:</strong> the download. Its listing says access requires a paid subscription.</li>
+<li><strong>In Haven:</strong> the download, and a free trial if you are an eligible new user (its site). Its listing says access requires a paid subscription.</li>
 <li><strong>In Peace Be Still:</strong> the whole King James Bible to read, most chapters read aloud, today's story, a daily declaration, a daily chat and your first sleep night, then one a week.</li>
 </ul>
 <p class="muted">Two apps on the App Store are called “Haven: Bible Chat”. This page is about the one by E12 Holdings LLC. The other, by Appki Limited, lists weekly, monthly and yearly “Premium” access from $4.99 to $99.99 (${a("haven2", "its listing")}, ${RE_READ}).</p>`],
@@ -238,23 +249,23 @@ ${V("PHI 4:13")}`],
       ["What should you check before you pay for Haven?", `<p>No “Unlimited” price in its In-App Purchases list names a billing period, so a $4.99 and a $19.99 entry cannot be compared from the listing alone. Read the period and the renewal price on the payment sheet before you confirm.</p>`],
     ],
     faq: [
-      ["Is Haven Bible chat free?", "Its App Store description says access requires a paid subscription (E12 Holdings LLC, checked 23 Dec 2026). The download itself is free."],
+      ["Is Haven Bible chat free?", "Its App Store description says access requires a paid subscription (E12 Holdings LLC, checked 23 Dec 2026). The download itself is free, and its site says eligible new users can start with a free trial (read 28 Dec 2026)."],
       ["How much is Haven?", "Its In-App Purchases list shows “Unlimited” options from $4.99 to $19.99 on the US App Store, without the billing periods. The price screen inside the app shows the period."],
       ["How do I cancel Haven?", "On iPhone: Settings › your name › Subscriptions › Haven › Cancel Subscription. On Android: Google Play › Payments & subscriptions › Subscriptions. Deleting the app does not cancel it."],
     ],
-    sources: [src("haven", "Haven - Bible Chat", RE_READ), src("haven2", "Haven: Bible Chat (Appki Limited)", RE_READ)],
+    sources: [src("haven", "Haven - Bible Chat", RE_READ), src("haven2", "Haven: Bible Chat (Appki Limited)", RE_READ), [`Haven: its site, read ${READ_28}`, L.havenSite, "nofollow"]],
     notAffiliated: "Haven",
     related: ["/bible-chat-promo-code/", "/questions/haven-bible-chat/", "/questions/how-to-cancel-haven-subscription/", "/free-bible-chat/", "/questions/is-creed-bible-app-free/", "/questions/how-to-cancel-bible-app-subscription/"],
   },
   {
-    ...D, ...D1223, lang: "en", door: "neutral", group: G, path: "/questions/haven-bible-chat/",
+    ...D, ...D1228, lang: "en", door: "neutral", group: G, path: "/questions/haven-bible-chat/",
     title: "Haven Bible Chat: what it is, and alternatives · Peace Be Still",
     description: "What Haven - Bible Chat is per its App Store listing, what it costs, how to cancel, and Bible chat alternatives with a free version. Checked 18 Nov 2026.",
     h1: "Haven Bible Chat: what it is, and what else to consider",
     indexLabel: "Haven Bible Chat and alternatives",
     indexNote: "What the listing says, the cost, cancelling, and alternatives.",
-    definition: "Haven - Bible Chat is an iPhone app by E12 Holdings LLC with daily verses, devotionals, prayers, a streak and a chat you can “ask Haven anything”. Its listing says access requires a paid subscription, shows a 13+ age rating and lists Spanish among 11 languages (checked 23 Dec 2026). Alternatives include Bible chat apps with a free version, such as Peace Be Still, {{stores.short}}.",
-    quick: "Haven: daily verses, devotionals and a chat, paid subscription required, per its listing. Peace Be Still: a Bible chat with verses pasted from a stored King James Bible, one free chat a day for good, Spanish with the Reina-Valera 1909, no trial, no ads.",
+    definition: "Haven - Bible Chat is an iPhone app by E12 Holdings LLC with daily verses, devotionals, prayers, a streak and a chat you can “ask Haven anything”. Its listing says access requires a paid subscription, shows a 13+ age rating and lists Spanish among 11 languages (checked 23 Dec 2026). Its own site says eligible new users can start with a free trial (read 28 Dec 2026). Alternatives include Bible chat apps with a free version, such as Peace Be Still, {{stores.short}}.",
+    quick: "Haven: daily verses, devotionals and a chat, paid subscription required per its listing, and eligible new users can start with a free trial per its site. Peace Be Still: a Bible chat with verses pasted from a stored King James Bible, one free chat a day for good, Spanish with the Reina-Valera 1909, no trial, no ads.",
     bestFor: "people comparing Haven with other Bible chat apps.",
     pick: PICK(`Looking past Haven? Start free with Peace Be Still.`,
       `<p>Every verse arrives word for word from a stored King James Bible, and Mi Refugio speaks Spanish with the Reina-Valera 1909. ${P.monthly} a month or ${P.yearly} a year when you want more. {{stores.line}}</p>
@@ -262,7 +273,7 @@ ${V("PHI 4:13")}`],
     sections: [
       ["What is Haven Bible Chat?", `<p>Its listing describes hand-picked daily verses, devotionals and prayers, verse citations, a daily streak, and a chat: “ask Haven anything”. Subtitle on the listing: “Bible Widget, Verse, Pet, Grow”. Source: ${a("haven")}, checked ${CHECKED}.</p>`],
       ["Haven and Peace Be Still, fact by fact", `<table class="t"><thead><tr><th></th><th>Haven - Bible Chat</th><th>Peace Be Still</th></tr></thead><tbody>
-<tr><td>Price</td><td>“Unlimited” options $4.99 to $19.99; access requires a paid subscription</td><td>$7.99 a month or $39.99 a year; free version forever</td></tr>
+<tr><td>Price</td><td>“Unlimited” options $4.99 to $19.99; access requires a paid subscription; its site says eligible new users can start with a free trial (28 Dec 2026)</td><td>$7.99 a month or $39.99 a year; free version forever</td></tr>
 <tr><td>Languages</td><td>English, Spanish and 9 others (checked 23 Dec 2026)</td><td>English and Spanish (Mi Refugio, Reina-Valera 1909)</td></tr>
 <tr><td>Age rating</td><td>13+ (checked 23 Dec 2026)</td><td>13+; under 13 no chat</td></tr>
 <tr><td>Verses</td><td>Not described in the listing</td><td>Pasted word for word from a stored KJV; the AI never writes a verse</td></tr>
@@ -271,11 +282,11 @@ ${V("PHI 4:13")}`],
       ["How do I cancel Haven Bible Chat?", `<p>The steps for iPhone and Android are on <a href="/questions/how-to-cancel-haven-subscription/">how to cancel a Haven subscription</a>.</p>`],
     ],
     faq: [
-      ["Does the Haven Bible chat app cost money?", "Yes. Its App Store listing says access requires a paid subscription, with “Unlimited” purchases from $4.99 to $19.99 (US, checked 18 Nov 2026)."],
+      ["Does the Haven Bible chat app cost money?", "Yes. Its App Store listing says access requires a paid subscription, with “Unlimited” purchases from $4.99 to $19.99 (US, checked 18 Nov 2026). Its site says eligible new users can start with a free trial (read 28 Dec 2026)."],
       ["Is Haven in Spanish?", "Its listing shows Spanish among its languages (checked 23 Dec 2026). Peace Be Still has a full Spanish journey, Mi Refugio, with the Reina-Valera 1909."],
       ["Are there two Haven Bible chat apps?", "Yes. One is by E12 Holdings LLC; another “Haven: Bible Chat” is by Appki Limited. Check the developer name on the listing before you subscribe or cancel."],
     ],
-    sources: [src("haven", "Haven - Bible Chat"), src("haven2", "Haven: Bible Chat (Appki Limited)")],
+    sources: [src("haven", "Haven - Bible Chat"), src("haven2", "Haven: Bible Chat (Appki Limited)"), [`Haven: its site, read ${READ_28}`, L.havenSite, "nofollow"]],
     notAffiliated: "Haven",
     related: ["/questions/is-the-haven-bible-app-free/", "/black-bible-chat/", "/questions/how-to-cancel-haven-subscription/", "/bible-chat-alternative/", "/free-bible-chat/", "/questions/how-to-cancel-bible-app-subscription/"],
   },

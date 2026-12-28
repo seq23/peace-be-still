@@ -21,6 +21,16 @@ const live = pages.filter((p) => !MOVED[p.path]);
 const built = (p) => readFileSync(`${PUB}${p.path.replace(/^\//, "")}index.html`, "utf8");
 const money = (s) => [...String(s).matchAll(/\$\d[\d,]*(?:\.\d\d)?/g)].map((m) => m[0]);
 const clone = () => structuredClone(MINDSET_DATA);
+test("a rival whose version notes name a sleep page is never told it does not mention sleep", () => {
+  const data = JSON.parse(readFileSync(new URL("../content/compare-mindset.json", import.meta.url), "utf8"));
+  const mantra = data.apps.find((r) => r.slug === "mantra");
+  assert.match(mantra.sleepNote.quote, /sleep/i);
+  assert.equal(mantra.listing.mentions.sleep, false, "the description still does not say it: the note is what holds the row back");
+  const found = rivalRows(mantra, pageFacts()).map((r) => r.id);
+  assert.ok(!found.includes("sleep"), found.join());
+  assert.ok(!found.includes("weekly"), "Mantra's list has no weekly item since the 28 Dec 2026 read");
+});
+
 const rival = (listing) => ({ slug: "x", name: "X", appStoreId: 1, listing: { app: "X", owner: "X Inc.", url: "https://apps.apple.com/us/app/x/id1", read: "2026-11-29", tracks: [], purposes: ["App Functionality"], iap: [], mentions: { bible: true, sleep: true }, ...listing } });
 
 test("one comparison page for every compared app, on the Mindset door and built; the one-app pages move to it", () => {
