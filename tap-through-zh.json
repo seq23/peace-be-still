@@ -423,6 +423,18 @@
       ]
     }
   ],
+  "switched_off": [
+    {
+      "route": "/own-night",
+      "lands": "/nights",
+      "why": "Write your own night is written in English and Spanish only (mayWriteOwnNight in app/src/model.ts), so a Chinese reader is sent to Nights"
+    },
+    {
+      "route": "/own-night/play",
+      "lands": "/nights",
+      "why": "Write your own night is written in English and Spanish only (mayWriteOwnNight in app/src/model.ts), so a Chinese reader is sent to Nights"
+    }
+  ],
   "route_storage_for": {
     "/own-voice": {"peace-be-still-settings": {"door": "faith", "age": "adult", "ageSetAt": 0, "voice": "church", "language": "zh-Hans", "journey": "hush-harbor"}, "pbs-preview-hour": "21", "pbs-preview-store": "apple", "pbs-preview-paid": "1"},
     "/own-voice/record": {"peace-be-still-settings": {"door": "faith", "age": "adult", "ageSetAt": 0, "voice": "church", "language": "zh-Hans", "journey": "hush-harbor"}, "pbs-preview-hour": "21", "pbs-preview-store": "apple", "pbs-preview-paid": "1"},
