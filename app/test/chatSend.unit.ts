@@ -239,6 +239,16 @@ test('a delete refused for good (401) comes off the list; a dropped line or an a
   assert.deepEqual(waiting(), ['offline', 'not-deleted', 'broken']);
 });
 
+test('a delete list that reads but does not parse keeps the delete that was waiting', async () => {
+  store.clear();
+  signedIn();
+  store.set(FORGET, '["earlier-token.earlier-signature","cut');
+  const { calls, fetcher } = server(() => { throw new TypeError('Network request failed'); });
+  await ageSettled('child', fetcher);
+  assert.deepEqual(waiting(), ['earlier-token.earlier-signature', 'aaaaaaaaaaaa.bbbbbbbbbbbb'], 'written over, but nothing lost');
+  assert.ok(calls.includes('DELETE /memory earlier-token.earlier-signature'));
+});
+
 test('a delete list the phone cannot read is never taken for an empty one', async () => {
   store.clear();
   signedIn();

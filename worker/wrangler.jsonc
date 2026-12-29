@@ -62,6 +62,8 @@
     //   The judge (mistral-small-3.1-24b since 27 Dec 2026, ~1,785 in + ~170 out per read) is ~70 neurons by list price.
     //   Screens (400: 1,080) and confirms (100: 1,900) fit the free 10,000. The judge at its cap (250 reads:
     //   ~17,500) does not: worst case ~10,500 past free at $0.011 per 1,000 = ~$0.12 a day, ~$3.50 a month.
+    //   A story's large read has its own 100 (WORKERS_AI_STORY_CONFIRM_CALLS_DAILY, 1,900 neurons, ~$0.65 a month past
+    //   free), so chat and stories cannot use up each other's; on the $16.77 below that makes ~$17.42, under the $17.50.
     //   Real use was about 64 reads a day on 27 Dec 2026 (~4,500 neurons).
     //   Free chat has no other judge: past the 250 an answer goes out on the code checks, counted as shown_unjudged.
     //   Answers (her ruling 30 Nov 2026, "yes 220 cloudflare catching everything ---worst case $9"):
@@ -94,6 +96,7 @@
     "WORKERS_AI_RISK_CALLS_DAILY": "400",
     "WORKERS_AI_JUDGE_CALLS_DAILY": "250",
     "WORKERS_AI_RISK_CONFIRM_CALLS_DAILY": "100",
+    "WORKERS_AI_STORY_CONFIRM_CALLS_DAILY": "100",
     "GEMINI_CALLS_DAILY": "200",
     "OPENROUTER_CALLS_DAILY": "900",
     "WORKERS_AI_ANSWER_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
@@ -179,6 +182,7 @@
       "WORKERS_AI_RISK_CALLS_DAILY": "400",
       "WORKERS_AI_JUDGE_CALLS_DAILY": "250",
       "WORKERS_AI_RISK_CONFIRM_CALLS_DAILY": "100",
+      "WORKERS_AI_STORY_CONFIRM_CALLS_DAILY": "100",
       "GEMINI_CALLS_DAILY": "200",
       "OPENROUTER_CALLS_DAILY": "900",
       "WORKERS_AI_ANSWER_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",

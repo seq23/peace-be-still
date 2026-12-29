@@ -186,8 +186,10 @@ export function OwnStoryScreen({ paid, lang, saved, write, check, report, consen
   if (step === 'record') return <Reading words={w} back={() => setStep('story')} kept={kept}
     recorded={async (uri, seconds) => {
       const next = { ...w, recording: uri, recordingSeconds: seconds };
+      // keep() marks the row from these words; a save that fails leaves the old recording's words as they were.
+      const before = spoken.current;
       spoken.current = next.story.trim();
-      if (!(await keep(next))) return false;
+      if (!(await keep(next))) { spoken.current = before; return false; }
       setW(next);
       return true;
     }} />;

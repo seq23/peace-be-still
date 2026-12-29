@@ -133,7 +133,7 @@ export function allowanceBooks(chat: Record<string, string>) {
   const n = (key: string) => Number(chat[key]);
   const per = config.chatNeuronsPerCall;
   // The danger reads (and made-for-you) stay inside the free daily neurons. The judge at its cap does not.
-  const chatNeurons = n('WORKERS_AI_RISK_CALLS_DAILY') * per.risk + n('WORKERS_AI_RISK_CONFIRM_CALLS_DAILY') * per.riskConfirm;
+  const chatNeurons = n('WORKERS_AI_RISK_CALLS_DAILY') * per.risk + (n('WORKERS_AI_RISK_CONFIRM_CALLS_DAILY') + n('WORKERS_AI_STORY_CONFIRM_CALLS_DAILY')) * per.riskConfirm;
   const judgeNeurons = n('WORKERS_AI_JUDGE_CALLS_DAILY') * per.judge;
   const mfyNeurons = config.draft['workers-ai'] * config.draftNeuronsWorstCase + config.judge['workers-ai'] * config.judgeNeuronsWorstCase;
   const a = config.allowance;

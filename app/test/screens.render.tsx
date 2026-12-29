@@ -7913,6 +7913,38 @@ test('a future-self story: words changed after recording are said to differ from
   await act(async () => again.unmount());
 });
 
+test('a future-self story: a new recording that cannot be saved leaves the old one marked as saying other words', async t => {
+  offerStory(t);
+  fakeAudio();
+  const note = en['ownNight.story.oldRecording'];
+  const tree = await writtenStory();
+  const record = async () => {
+    await press(tree, en['ownNight.story.record']);
+    await tick();
+    await press(tree, en['ownNight.story.record']);
+    await tick();
+  };
+  await record();
+  await press(tree, en['ownNight.stop']);
+  await tick();
+  await press(tree, en['common.back']);
+  await act(async () => inputs(tree)[0].props.onChangeText(STORY + ' TEST one more line.'));
+  answer({ kind: 'clear' });
+  await record();
+  // The saved list cannot be written (a full phone); the recording's own file still can.
+  const files = phoneFiles();
+  const set = files.set.bind(files);
+  files.set = (uri, data) => { if (!uri.endsWith('.m4a')) throw new Error('QUOTA_EXCEEDED'); return set(uri, data); };
+  try {
+    await press(tree, en['ownNight.stop']);
+    await tick();
+  } finally { files.set = set; }
+  assert.ok(strings(tree).includes(en['ownNight.story.recordFailed']), strings(tree));
+  await press(tree, en['common.back']);
+  assert.ok(strings(tree).includes(note), 'the recording still says the old words');
+  await act(async () => tree.unmount());
+});
+
 test('a future-self story: a day with too many checks says so, and keeps nothing unread', async t => {
   offerStory(t);
   fakeAudio();

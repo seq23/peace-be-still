@@ -52,14 +52,15 @@ function token(age: Age, fetcher: typeof fetch, refresh = false, waitMs = TOKEN_
 /** Only the request itself is removed, never a newer one that has taken its place. */
 const forget = (age: Age, request: Promise<string>) => { if (tokenRequests.get(age) === request) tokenRequests.delete(age); };
 
-/** The tokens still to be deleted. A list that cannot be read throws: it is never taken for an empty one. */
+/** The tokens still to be deleted. A list that cannot be read throws: it is never taken for an empty one. One that
+ *  reads but does not parse (cut off half way) gives up every token still in it, so the next write keeps them. */
 const toForget = async (): Promise<string[]> => {
   const stored = (await AsyncStorage.getItem(FORGET_KEY)) ?? '[]';
   try {
     const list = JSON.parse(stored) as unknown;
     return Array.isArray(list) ? list.filter((t): t is string => typeof t === 'string') : [];
   } catch {
-    return [];
+    return stored.match(/[\w-]{8,}\.[\w-]{8,}/g) ?? [];
   }
 };
 
