@@ -43,7 +43,7 @@ function PreviewRecorder({ lang, recording, onRecorded }: Props) {
 
 /** One take at a time on the phone's microphone, however it ends: stopped, the limit, a call, the app left. `keep`
  *  moves the finished file where it stays. The saved-night recorder and the declaration screen share it. */
-export function useTake(keep: (uri: string) => string, onRecorded: Props['onRecorded'], onBusy?: Props['onBusy']) {
+export function useTake(keep: (uri: string) => string, onRecorded: Props['onRecorded'], onBusy?: Props['onBusy'], maxSeconds: number = RECORDING_MAX_SECONDS) {
   const recorder = useAudioRecorder(OPTIONS);
   const [state, setState] = useState<'idle' | 'recording' | keyof typeof NOTES | keyof typeof PROBLEMS>('idle');
   const loudest = useRef<number | null>(null);
@@ -78,7 +78,7 @@ export function useTake(keep: (uri: string) => string, onRecorded: Props['onReco
       active.current = true;
       setState('recording');
       timers.current = {
-        limit: setTimeout(() => void finish.current(false), RECORDING_MAX_SECONDS * 1000),
+        limit: setTimeout(() => void finish.current(false), maxSeconds * 1000),
         // A call or another app stops the recorder without telling the screen.
         poll: setInterval(() => {
           const status = recorder.getStatus();
@@ -108,7 +108,7 @@ export function useTake(keep: (uri: string) => string, onRecorded: Props['onReco
       const uri = recorder.uri;
       if (ms < MIN_KEPT_MS) { dropCapture(captured.current); setState('short'); return; }
       if (!uri) throw new Error('NO_RECORDING');
-      onRecorded(keep(uri), Math.min(Math.max(1, Math.round(ms / 1000)), RECORDING_MAX_SECONDS), interrupted);
+      onRecorded(keep(uri), Math.min(Math.max(1, Math.round(ms / 1000)), maxSeconds), interrupted);
       setState(interrupted ? 'stopped' : loudest.current !== null && loudest.current < QUIET_DB ? 'quiet' : 'idle');
     } catch {
       dropCapture(captured.current);
@@ -162,7 +162,7 @@ function PhoneRecorder({ nightId, recording, onRecorded, onBusy }: Props) {
 }
 
 /** Plays a recording through once; a missing or unplayable one is said, never silent. */
-export function PlayBack({ uri }: { uri: string }) {
+export function PlayBack({ uri, maxSeconds, color }: { uri: string; maxSeconds?: number; color?: string }) {
   const t = useT('journey');
   const c = usePalette();
   const voice = useRef<ReturnType<typeof recordingVoice> | null>(null);
@@ -174,12 +174,12 @@ export function PlayBack({ uri }: { uri: string }) {
     if (!recordingExists(uri)) { setProblem('ownNight.recordingMissing'); return; }
     // The app's sound settings first, so the silent switch does not mute it.
     await recordingSession(false).catch(() => undefined);
-    const current = recordingVoice(uri);
+    const current = recordingVoice(uri, false, maxSeconds);
     voice.current = current;
     await current.say(1).catch(() => setProblem('ownNight.playFailed'));
   }
   return <>
-    <TextLink onPress={() => void play()}>{t('ownNight.playBack')}</TextLink>
-    {problem ? <Text accessibilityRole="alert" style={{ color: c.wine, fontFamily: fonts.body }}>{t(problem)}</Text> : null}
+    <TextLink color={color} onPress={() => void play()}>{t('ownNight.playBack')}</TextLink>
+    {problem ? <Text accessibilityRole="alert" style={{ color: color ?? c.wine, fontFamily: fonts.body }}>{t(problem)}</Text> : null}
   </>;
 }

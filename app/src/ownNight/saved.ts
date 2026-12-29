@@ -2,12 +2,16 @@
 // A night is her moment, how long it plays, its voice and language, and (for "my voice") the recording's file.
 // Deleting a night deletes its recording file first; if the file cannot be deleted the night stays listed, so
 // nothing is ever shown as gone while it is still on the phone.
-import { OWN_NIGHT_MINUTES, RECORDING_MAX_SECONDS, SAVED_NIGHTS_MAX, SCENE_MAX, WHO_MAX, WISH_MAX, type OwnNightMinutes } from './limits';
+import { OWN_NIGHT_MINUTES, RECORDING_MAX_SECONDS, SAVED_NIGHTS_MAX, SCENE_MAX, STORY_RECORDING_MAX_SECONDS, STORY_TEXT_MAX, WHO_MAX, WISH_MAX, type OwnNightMinutes } from './limits';
 
 export const SAVED_NIGHTS_KEY = 'peace-be-still-own-nights';
 export type NightVoice = 'mine' | 'phone';
 export type SavedNight = {
   id: string;
+  /** 'story': the future-self story (its text in `scene`), told once and only ever in her own recorded voice.
+   *  Its `minutes` is unused (it plays as long as the recording). Versions before the story cannot read such a
+   *  row (too long, or no recording), so they keep it as it is. */
+  form?: 'story';
   scene: string;
   wish: string;
   who: string;
@@ -18,6 +22,8 @@ export type SavedNight = {
   recording?: string;
   /** How long the recording plays, for the night's schedule. */
   recordingSeconds?: number;
+  /** A story's words were changed after it was recorded, so the recording still says the old ones. */
+  recordingOld?: boolean;
   /** The moment came back from the AI (shown as written with AI), rather than written by her. */
   ai?: boolean;
   savedAt: number;
@@ -40,12 +46,18 @@ const withRef = (night: SavedNight): SavedNight => (night.recording ? { ...night
 
 const valid = (n: unknown): n is SavedNight => {
   const x = n as Partial<SavedNight> | null;
-  return !!x && typeof x.id === 'string' && typeof x.scene === 'string' && x.scene.trim().length > 0 && x.scene.length <= SCENE_MAX
+  if (!x || (x.form !== undefined && x.form !== 'story')) return false;
+  const story = x.form === 'story';
+  const seconds = x.recordingSeconds;
+  const timed = typeof x.recording === 'string' && Number.isFinite(seconds) && seconds! >= 1 && seconds! <= (story ? STORY_RECORDING_MAX_SECONDS : RECORDING_MAX_SECONDS);
+  // A night in her voice needs its recording. A story may be kept as words and recorded later; the phone
+  // voice never tells one.
+  const voiced = story ? x.voice === 'mine' && (x.recording === undefined || timed) : x.voice === 'phone' || (x.voice === 'mine' && timed);
+  return typeof x.id === 'string' && typeof x.scene === 'string' && x.scene.trim().length > 0 && x.scene.length <= (story ? STORY_TEXT_MAX : SCENE_MAX)
     && typeof x.wish === 'string' && x.wish.length <= WISH_MAX && typeof x.who === 'string' && x.who.length <= WHO_MAX
     && (x.lang === 'en' || x.lang === 'es') && OWN_NIGHT_MINUTES.includes(x.minutes as OwnNightMinutes)
-    && (x.voice === 'mine' || x.voice === 'phone') && (x.recording === undefined || typeof x.recording === 'string')
-    && (x.voice === 'phone' || (typeof x.recording === 'string' && Number.isFinite(x.recordingSeconds) && x.recordingSeconds! >= 1 && x.recordingSeconds! <= RECORDING_MAX_SECONDS))
-    && (x.ai === undefined || typeof x.ai === 'boolean') && typeof x.savedAt === 'number';
+    && voiced && (x.recording === undefined || typeof x.recording === 'string')
+    && (x.ai === undefined || typeof x.ai === 'boolean') && (x.recordingOld === undefined || typeof x.recordingOld === 'boolean') && typeof x.savedAt === 'number';
 };
 
 /** The stored text as rows: nights this version can read, and any it cannot (kept as they are). Throws if unreadable. */
@@ -121,8 +133,10 @@ export function createSavedNights(storage: NightStorage, removeFile: RemoveFile,
         if (at < 0 && nights.length >= SAVED_NIGHTS_MAX) return { ok: false, reason: 'full' };
         const old = at >= 0 ? nights[at] : null;
         // A new night keeps no copy of what she hoped for: nothing reads it after a save, and a copy here would
-        // outlive "Let this one go". A night already saved keeps what it has.
-        const next = at >= 0 ? nights.map((n, i) => (i === at ? clean : n)) : [{ ...clean, wish: '' }, ...nights];
+        // outlive "Let this one go". A night already saved keeps what it has, except a story: saving its
+        // recording is a second save, so a story never keeps the hope at all.
+        const row = clean.form === 'story' ? { ...clean, wish: '' } : clean;
+        const next = at >= 0 ? nights.map((n, i) => (i === at ? row : n)) : [{ ...row, wish: '' }, ...nights];
         await write(next, others);
         // An edit that replaced or dropped the recording deletes the old file (the new list is already saved).
         if (old?.recording && old.recording !== clean.recording) await removeFile(old.recording).catch(() => undefined);

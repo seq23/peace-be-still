@@ -1,7 +1,7 @@
 {
   "app": "Peace Be Still",
   "brand": "every-tongue",
-  "about": "Write your own night and the Mindset door price screen, split from tap-through.json on 27 Nov 2026 because one flow holds at most 40 steps (boss-os MAX_STEPS). Preview switches only: ?paid=1 (preview paid access, no purchase), /own-night?state=scene|busy|limit|refused|crisis (Write your own night's server replies, fixed TEST words, no network). Journeys seed the settings onboarding writes (an adult, or a teen, on the Mindset door). No account exists; every request that is not a read is blocked. Every journey states its hour (pbs-preview-hour 21, 9 PM): the robot's browser runs on UTC, so without it a run between 6 and 11 PM Central met the small hours.",
+  "about": "Write your own night and the Mindset door price screen, split from tap-through.json on 27 Nov 2026 because one flow holds at most 40 steps (boss-os MAX_STEPS). Preview switches only: ?paid=1 (preview paid access, no purchase), /own-night?state=scene|busy|limit|refused|crisis (Write your own night's server replies, fixed TEST words, no network). Journeys seed the settings onboarding writes (an adult, or a teen, on the Mindset door). No account exists; every request that is not a read is blocked. Every journey states its hour (pbs-preview-hour 21, 9 PM): the robot's browser runs on UTC, so without it a run between 6 and 11 PM Central met the small hours. The future-self journeys walk the story form (/own-night?form=story) on the same fixed TEST replies.",
   "route_storage": {
     "peace-be-still-settings": {
       "door": "faith",
@@ -22,10 +22,65 @@
     "/way/[way]": "/way/369"
   },
   "route_storage_for": {
-    "/own-voice": {"peace-be-still-settings": {"door": "faith", "age": "adult", "ageSetAt": 0, "voice": "church", "language": "en", "journey": "hush-harbor"}, "pbs-preview-hour": "21", "pbs-preview-store": "apple", "pbs-preview-paid": "1"},
-    "/own-voice/record": {"peace-be-still-settings": {"door": "faith", "age": "adult", "ageSetAt": 0, "voice": "church", "language": "en", "journey": "hush-harbor"}, "pbs-preview-hour": "21", "pbs-preview-store": "apple", "pbs-preview-paid": "1"},
-    "/door": {"pbs-preview-hour": "21"},
-    "/shorts/[id]": {"peace-be-still-settings": {"door": "faith", "age": "adult", "ageSetAt": 0, "voice": "church", "language": "en", "journey": "hush-harbor"}, "pbs-preview-hour": "21", "peace-be-still-story-shorts-manifest": {"at": 4102444800000, "manifest": {"version": 1, "items": [{"id": "hh-core-001-peace-be-still", "storyId": "core-001-peace-be-still", "posterId": "hh-core-001-peace-be-still", "title": "Peace, Be Still", "passageRef": "Mark 4:35–41", "translation": "KJV", "durationS": 55.4, "lane": "hush-harbor", "lang": "en"}]}}},
+    "/own-voice": {
+      "peace-be-still-settings": {
+        "door": "faith",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "church",
+        "language": "en",
+        "journey": "hush-harbor"
+      },
+      "pbs-preview-hour": "21",
+      "pbs-preview-store": "apple",
+      "pbs-preview-paid": "1"
+    },
+    "/own-voice/record": {
+      "peace-be-still-settings": {
+        "door": "faith",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "church",
+        "language": "en",
+        "journey": "hush-harbor"
+      },
+      "pbs-preview-hour": "21",
+      "pbs-preview-store": "apple",
+      "pbs-preview-paid": "1"
+    },
+    "/door": {
+      "pbs-preview-hour": "21"
+    },
+    "/shorts/[id]": {
+      "peace-be-still-settings": {
+        "door": "faith",
+        "age": "adult",
+        "ageSetAt": 0,
+        "voice": "church",
+        "language": "en",
+        "journey": "hush-harbor"
+      },
+      "pbs-preview-hour": "21",
+      "peace-be-still-story-shorts-manifest": {
+        "at": 4102444800000,
+        "manifest": {
+          "version": 1,
+          "items": [
+            {
+              "id": "hh-core-001-peace-be-still",
+              "storyId": "core-001-peace-be-still",
+              "posterId": "hh-core-001-peace-be-still",
+              "title": "Peace, Be Still",
+              "passageRef": "Mark 4:35–41",
+              "translation": "KJV",
+              "durationS": 55.4,
+              "lane": "hush-harbor",
+              "lang": "en"
+            }
+          ]
+        }
+      }
+    },
     "/own-night": {
       "peace-be-still-settings": {
         "door": "mindset",
@@ -255,6 +310,78 @@
       ]
     },
     {
+      "name": "future-self-story",
+      "start": "/own-night?form=story&paid=1&state=story",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "mindset",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "plain",
+          "language": "en",
+          "journey": "living-in-the-end"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "fill": "What do you hope for?",
+          "value": "TEST tap-through wish: I got the job"
+        },
+        {
+          "tap": "Write my story",
+          "then": "Before your first story",
+          "id": "consent"
+        },
+        {
+          "tap": "Agree and write my story",
+          "then": "Written with AI. Every word is yours to change.",
+          "id": "story"
+        },
+        {
+          "sweep": true
+        },
+        {
+          "tap": "Keep the words",
+          "then": "1 of 20 saved on this phone",
+          "id": "kept"
+        }
+      ]
+    },
+    {
+      "name": "future-self-crisis",
+      "start": "/own-night?form=story&paid=1&state=crisis",
+      "storage": {
+        "peace-be-still-settings": {
+          "door": "mindset",
+          "age": "adult",
+          "ageSetAt": 0,
+          "voice": "plain",
+          "language": "en",
+          "journey": "living-in-the-end"
+        },
+        "pbs-preview-hour": "21"
+      },
+      "steps": [
+        {
+          "fill": "What do you hope for?",
+          "value": "TEST tap-through crisis path"
+        },
+        {
+          "tap": "Write my story",
+          "then": "Before your first story"
+        },
+        {
+          "tap": "Agree and write my story",
+          "then": {
+            "role": "link",
+            "name": "Call 988"
+          },
+          "id": "crisis"
+        }
+      ]
+    },
+    {
       "name": "own-night-outage",
       "start": "/own-night?paid=1&state=busy",
       "storage": {
@@ -397,6 +524,11 @@
       "text": "Write your own night: hear the moment you hope for, read softly as you fall asleep.",
       "on": "paywall-mindset:plans",
       "built": "own-night-write:playing"
+    },
+    {
+      "text": "Hear from your future self: a five-minute bedtime story about the day you hope for.",
+      "on": "paywall-mindset:plans",
+      "built": "future-self-story:story"
     },
     {
       "text": "More than six pictures on your board.",

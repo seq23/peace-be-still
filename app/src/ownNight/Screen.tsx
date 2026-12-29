@@ -5,7 +5,7 @@ import { getLocales } from 'expo-localization';
 import React, { useEffect, useRef, useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 import { Text, TextInput } from '../ui/Text';
-import { t as say } from '../i18n';
+import { t as say, type Key } from '../i18n';
 import { crisisLinks } from '../chat/crisisLines';
 import { lineLinkProps } from '../chat/HelpLine';
 import { PAID_CHAT_MESSAGES } from '../gates';
@@ -26,6 +26,8 @@ export type OwnNightConsent = { given: () => Promise<boolean>; give: () => Promi
 /** The privacy policy in her language (legal/privacy.md, legal/es/privacidad.md). */
 const POLICY = { en: 'https://peacebestillapp.com/privacy', es: 'https://peacebestillapp.com/es/privacidad' } as const;
 type Props = {
+  /** A saved "future self" story, opened on its own screen; it never opens the moment editor. */
+  editStory?: (id: string) => void;
   paid: boolean;
   lang: 'en' | 'es';
   saved: SavedNights;
@@ -59,7 +61,7 @@ function readDraft(text: string | null): Partial<Draft> | null {
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 const blank = (lang: 'en' | 'es'): Draft => ({ id: newId(), wish: '', who: '', scene: '', lang, minutes: 45, voice: 'phone', ai: false, isNew: true });
 
-export function OwnNightScreen({ paid, lang, saved, write, report, consent, close, plans, play, startEditing, hope, drafts }: Props) {
+export function OwnNightScreen({ paid, lang, saved, write, report, consent, close, plans, play, startEditing, hope, drafts, editStory }: Props) {
   const t = useT('journey');
   const c = usePalette();
   const [nights, setNights] = useState<SavedNight[] | null>(null);
@@ -95,13 +97,14 @@ export function OwnNightScreen({ paid, lang, saved, write, report, consent, clos
     <Body size={14}>{!paid ? t('ownNight.savedLocked') : nights.length ? t('ownNight.savedCount', { count: nights.length, max: SAVED_NIGHTS_MAX }) : t('ownNight.none')}</Body>
     {nights.map(night => {
       const found = !night.recording || recordingExists(night.recording);
+      const story = night.form === 'story';
       const words = <>
-        <Text numberOfLines={2} style={[styles.t3, { color: c.ink }]}>{night.scene}</Text>
-        <Body size={14}>{t('ownNight.row', { minutes: night.minutes, voice: voiceName(night.voice) })}</Body>
+        <Text numberOfLines={2} style={[styles.t3, { color: c.ink }]}>{story ? t('ownNight.story.title') : night.scene}</Text>
+        <Body size={14}>{story ? t(night.recording ? 'ownNight.story.aiLabel' : 'ownNight.story.writtenWithAi') : t('ownNight.row', { minutes: night.minutes, voice: voiceName(night.voice) })}</Body>
         {!found && <Body size={14} muted={false}>{t('ownNight.recordingMissing')}</Body>}
       </>;
       return <Card key={night.id}>
-        {paid ? <Pressable accessibilityRole="button" onPress={() => play(night.id)} style={{ gap: 4, minHeight: 44 }}>{words}</Pressable>
+        {paid ? <Pressable accessibilityRole="button" onPress={() => (story && !(night.recording && found) ? editStory?.(night.id) : play(night.id))} style={{ gap: 4, minHeight: 44 }}>{words}</Pressable>
           : <View style={{ gap: 4 }}>{words}</View>}
         {confirming === night.id ? <View style={{ gap: 4 }}>
           <Body muted={false}>{t('ownNight.deleteConfirm')}</Body>
@@ -110,7 +113,7 @@ export function OwnNightScreen({ paid, lang, saved, write, report, consent, clos
             <TextLink onPress={() => setConfirming(null)}>{t('ownNight.deleteNo')}</TextLink>
           </View>
         </View> : <View style={[styles.row, { flexWrap: 'wrap' }]}>
-          {paid ? <TextLink onPress={() => setDraft({ ...night, ai: night.ai ?? false, isNew: false })}>{t('ownNight.edit')}</TextLink>
+          {paid ? <TextLink onPress={() => (story ? editStory?.(night.id) : setDraft({ ...night, ai: night.ai ?? false, isNew: false }))}>{t('ownNight.edit')}</TextLink>
             : night.recording && found ? <PlayBack uri={night.recording} /> : null}
           <TextLink onPress={() => { setDeleteFailed(false); setConfirming(night.id); }}>{t('ownNight.delete')}</TextLink>
         </View>}
@@ -336,13 +339,13 @@ function Editor({ draft: start, hope, write, report, consent, saved, drafts, cou
 
 const REPORT_KEYS = { hurtful: 'ownNight.report.hurtful', wrong: 'ownNight.report.wrong', unsafe: 'ownNight.report.unsafe', other: 'ownNight.report.other' } as const;
 /** App Review 1.2: an AI-written moment can be reported. Only the reason is sent. */
-function ReportMoment({ report }: { report: Props['report'] }) {
+export function ReportMoment({ report, labels = { open: 'ownNight.report', sent: 'ownNight.report.sent' } }: { report: Props['report']; labels?: { open: Key; sent: Key } }) {
   const t = useT('journey');
   const c = usePalette();
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
-  if (state === 'sent') return <Body size={14}>{t('ownNight.report.sent')}</Body>;
-  if (!open) return <TextLink onPress={() => setOpen(true)}>{t('ownNight.report')}</TextLink>;
+  if (state === 'sent') return <Body size={14}>{t(labels.sent)}</Body>;
+  if (!open) return <TextLink onPress={() => setOpen(true)}>{t(labels.open)}</TextLink>;
   return <View style={{ gap: 2 }}>
     <Body muted={false} size={15}>{t('ownNight.report.why')}</Body>
     {REPORT_REASONS.map(reason => <TextLink key={reason} disabled={state === 'sending'} onPress={() => {

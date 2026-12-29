@@ -65,6 +65,8 @@ export function createNight(options: {
   sayS: number;
   every?: (fn: () => void, ms: number) => () => void;
   onFinish?: () => void;
+  /** A story: told once, whole. The bed stays until the telling ends, then fades out; the chosen length is not used. */
+  once?: boolean;
 }) {
   const now = options.now ?? Date.now;
   const every = options.every ?? ((fn, ms) => { const id = setInterval(fn, ms); return () => clearInterval(id); });
@@ -73,7 +75,8 @@ export function createNight(options: {
   const set = (patch: Partial<NightState>) => { state = { ...state, ...patch }; for (const l of listeners) l(state); };
   let startedAt = 0, total = 0, nextAt = 0, speaking = false, fails = 0, generation = 0;
   let cancel: (() => void) | null = null;
-  let pausedAt = 0, heard = false, silent = 0;
+  let pausedAt = 0, heard = false, silent = 0, told = false;
+  const once = !!options.once;
 
   const end = (finished: boolean) => {
     generation++;
@@ -96,6 +99,8 @@ export function createNight(options: {
   const unpause = () => {
     startedAt += now() - pausedAt;
     nextAt = (now() - startedAt) / 1000 + LEAD_IN_S;
+    // An interrupted telling is told again from its first word, so the night is measured again from here.
+    if (once && !told) total = nextAt + options.sayS + BED_FADE_S;
     set({ paused: false, endsAt: startedAt + total * 1000 });
   };
   /** The night is only playing while the bed is. */
@@ -108,13 +113,15 @@ export function createNight(options: {
 
   const tick = () => {
     if (!state.playing) return;
-    if (!state.paused && (now() - startedAt) / 1000 >= total) { end(true); return; }
+    // The night never ends in the middle of a story (the voice itself gives up on a file that never ends).
+    if (!state.paused && !(once && speaking) && (now() - startedAt) / 1000 >= total) { end(true); return; }
     check();
     if (!state.paused && !heard && ++silent > BED_WAIT_TICKS) pause();
     if (state.paused) return;
     const elapsed = (now() - startedAt) / 1000;
-    options.bed.setVolume(bedVolumeAt(elapsed, total));
-    if (!options.bed.playing() || speaking || elapsed < nextAt || elapsed > lastStart(total, options.sayS) || fails >= VOICE_FAILS_MAX) return;
+    options.bed.setVolume(once && !told ? BED_VOLUME : bedVolumeAt(elapsed, total));
+    const due = once ? !told : elapsed <= lastStart(total, options.sayS) && fails < VOICE_FAILS_MAX;
+    if (!options.bed.playing() || speaking || elapsed < nextAt || !due) return;
     speaking = true;
     const mine = generation;
     const done = (ok: boolean) => {
@@ -122,6 +129,12 @@ export function createNight(options: {
       speaking = false;
       fails = ok ? 0 : fails + 1;
       const at = (now() - startedAt) / 1000;
+      if (once) {
+        told = true;
+        total = at + BED_FADE_S;
+        set({ said: state.said + (ok ? 1 : 0), error: ok ? null : 'voice', endsAt: startedAt + total * 1000 });
+        return;
+      }
       nextAt = at + gapAfter(at, total);
       set(ok ? { said: state.said + 1, error: null } : { error: fails >= VOICE_FAILS_MAX ? 'voice' : state.error });
     };
@@ -134,7 +147,8 @@ export function createNight(options: {
     start(minutes: OwnNightMinutes) {
       if (state.playing) end(false);
       generation++;
-      startedAt = now(); total = minutes * 60; nextAt = LEAD_IN_S; fails = 0; speaking = false; heard = false; silent = 0;
+      startedAt = now(); nextAt = LEAD_IN_S; fails = 0; speaking = false; heard = false; silent = 0; told = false;
+      total = once ? LEAD_IN_S + options.sayS + BED_FADE_S : minutes * 60;
       options.bed.start(BED_VOLUME, check);
       set({ playing: true, paused: false, endsAt: startedAt + total * 1000, said: 0, error: null, finished: false });
       cancel = every(tick, TICK_MS);

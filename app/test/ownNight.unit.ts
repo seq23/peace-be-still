@@ -11,7 +11,7 @@ import { BED_FADE_S, BED_VOLUME, BED_WAIT_TICKS, CLIP_FADE_S, GAP_END_S, GAP_STA
 import { rotationVoice } from '../src/ownVoice/rotation';
 import { createSavedNights, parseNights, SAVED_NIGHTS_KEY, type SavedNight, type Phone } from '../src/ownNight/saved';
 
-function fakeNight(sayS = 10, failing = false) {
+function fakeNight(sayS = 10, failing = false, once = false) {
   let clock = 1_000_000;
   let tick: (() => void) | null = null;
   const bed: number[] = [];
@@ -22,7 +22,7 @@ function fakeNight(sayS = 10, failing = false) {
   // The bed sounds once started; a test drops it as the phone does for a call or pulled-out headphones.
   const sound = { on: false, resumes: true, changed: undefined as (() => void) | undefined };
   const night = createNight({
-    now: () => clock, sayS,
+    now: () => clock, sayS, once,
     every: fn => { tick = fn; return () => { tick = null; }; },
     bed: {
       start: (v, changed) => { events.push('bed:start'); bed.push(v); sound.on = true; sound.changed = changed; },
@@ -66,6 +66,15 @@ test('a 20-minute night: bed from the start, the moment after the lead-in, quiet
   assert.equal(f.night.getState().finished, true);
   assert.equal(f.finished, 1);
   assert.ok(f.events.includes('bed:stop') && !f.ticking);
+});
+
+test('a story is told once: never repeated, the chosen length is not used, and the night ends after the telling', async () => {
+  const f = fakeNight(300, false, true);
+  f.night.start(20);
+  await f.run(LEAD_IN_S + 300 + BED_FADE_S + 5);
+  assert.equal(f.said.length, 1, `told ${f.said.length} times`);
+  assert.equal(f.night.getState().finished, true, 'ends with the telling, not at twenty minutes');
+  assert.equal(f.finished, 1);
 });
 
 test('the bed fades over the last minute and is silent at the end', () => {
