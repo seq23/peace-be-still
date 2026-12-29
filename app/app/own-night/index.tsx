@@ -42,7 +42,7 @@ export default function OwnNightRoute() {
   const preview = isOwnNightPreview();
   const previewState = preview ? state : undefined;
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
-  // 18 and over, Mindset door only: anyone else is sent back, whatever link they followed.
+  // 18 and over, Mindset door, English or Spanish only: anyone else is sent back, whatever link they followed.
   if (!showsOwnNight(settings)) return <Redirect href="/nights" />;
   const lang = locale === 'es' ? 'es' : 'en';
   const close = () => (router.canGoBack() ? router.back() : router.replace('/nights'));
