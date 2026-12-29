@@ -164,6 +164,9 @@ def render_session(item: dict, work: Path) -> dict:
     fill.master(shaped, out, item["level"], tags=tags)   # ffmpeg's own AAC: no AudioToolbox needed in the background
     result = qa.check(out, fill.script_of(item), item["lang"], item["level"])
     if not result["pass"] or not 600 <= result["seconds"] <= 1200 or not 90 <= result["wpm"] <= 115:
+        # Measurements only (judge's problems are numbers): never a word of the note, the script or what was heard.
+        print(f"NOTE audio check failed ({item['lang']}): {result['seconds']} s, {result['wpm']} wpm; "
+              f"{'; '.join(result.get('problems') or []) or 'length or pace outside 600-1200 s, 90-115 wpm'}", flush=True)
         return {"status": "FAILED"}
     read_back_tag(out, tags)
     return {"status": "passed", "seconds": result["seconds"], "sha256": fill.sha256(out), "_local": str(out)}
@@ -260,7 +263,8 @@ def process_one(call, render, put, drop) -> bool:
                 row = render(item, Path(directory))
             except fill.NamedStop:
                 raise
-            except Exception:
+            except Exception as error:
+                print(f"NOTE the render crashed ({type(error).__name__})", flush=True)   # the kind only: a message can quote text
                 # A crash in the voice, ffmpeg or the QA check is a failed try (the third stops the request),
                 # never an aborted pass that leaves the same row first in line for 7 days.
                 raise failed("MADE_FOR_YOU_QA") from None

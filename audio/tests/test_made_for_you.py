@@ -257,9 +257,21 @@ class MadeForYouTest(unittest.TestCase):
 
         render = Mock(side_effect=[RuntimeError("kokoro failed"),
                                    {"status": "passed", "seconds": 680, "sha256": "hash", "_local": "session.m4a"}])
-        with redirect_stdout(io.StringIO()):
+        with redirect_stdout(io.StringIO()) as said:
             self.assertEqual(sessions.drain_queue(call, render, Mock(), drop=Mock()), 1)
         self.assertEqual(seen, ["claim", f"{crashed['id']}/qa-failed", "claim", ready_id, "claim"])
+        self.assertIn("the render crashed (RuntimeError)", said.getvalue())
+        self.assertNotIn("kokoro failed", said.getvalue())
+
+    def test_a_failed_audio_check_says_which_measure_and_no_words(self):
+        check = {"pass": False, "seconds": 680, "wpm": 105, "problems": ["A01 word accuracy 0.7 < 0.9"],
+                 "transcript_tail": "a private closing line"}
+        with patch.object(fill, "render"), patch.object(sessions.qa, "ffprobe_seconds", return_value=600), \
+                patch.object(sessions.subprocess, "run"), patch.object(fill, "master"), \
+                patch.object(sessions.qa, "check", return_value=check), redirect_stdout(io.StringIO()) as said:
+            self.assertEqual(sessions.render_session(sessions.session_item(self.job()), Path("/unused"))["status"], "FAILED")
+        self.assertIn("680 s, 105 wpm; A01 word accuracy 0.7 < 0.9", said.getvalue())
+        self.assertNotIn("private closing line", said.getvalue())
 
     def test_timebox_kills_a_slow_render_and_raises_a_named_stop(self):
         with self.assertRaisesRegex(fill.NamedStop, "MADE_FOR_YOU_TIMEBOX") as stopped:
