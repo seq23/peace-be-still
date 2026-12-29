@@ -61,6 +61,14 @@ test("Bible Shorts cancel page has iPhone & Android steps, refund links, and exa
   }
 });
 
+test("llms.txt summarizes the verified iPhone Story Shorts feature and free limit", () => {
+  const guide = readFileSync(join(PUB, "llms.txt"), "utf8");
+  assert.match(guide, /Story Shorts: the iPhone App Store listing describes one-minute Bible story videos in English and Spanish/);
+  assert.match(guide, /The first three are free, as is today's short when there is one; paid members can watch every Story Short/);
+  const links = [...guide.matchAll(/^[-] \[[^\]]+\]\(([^)]+)\)/gm)].map((match) => match[1]);
+  assert.ok(links.some((link) => link === "https://peacebestillapp.com/questions/short-bible-stories/"));
+});
+
 test("all new priority question pages and existing bible-stories-for-adults are built, in sitemap, and quote scripture", () => {
   const sitemap = readFileSync(join(PUB, "sitemap.xml"), "utf8");
   const full = readFileSync(join(PUB, "llms-full.txt"), "utf8");
