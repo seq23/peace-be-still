@@ -18,6 +18,9 @@ const REASONS = ['ok', 'harm', 'control', 'sexual', 'minor', 'health', 'died', '
 const REFUSE = ['harm', 'control', 'sexual', 'minor', 'public_figure', 'health', 'died', 'gambling'];
 /** Craft notes: worth a rewrite, never a lost story. Everything else the checker names keeps the story from her. */
 const CRAFT = ['feeling', 'hard_day', 'not_present', 'invented', 'gender'];
+/** The writer has already read the hope and found it fit to write. One of these from the checker alone may be a slip
+ *  ("I can breathe" read as a cure, 28 Dec 2026), so it asks for a rewrite; from a second story it refuses. */
+const ASK_TWICE = ['health', 'died', 'gambling', 'control', 'public_figure'];
 const STORY_WRITES = 3;
 /** The last try may run this short (about four minutes read slowly) rather than leave her with nothing. */
 export const STORY_WORDS_LAST = 320;
@@ -80,6 +83,7 @@ export async function writeStory(options: {
   const typed = `${options.wish}\n${options.who}`;
   let objection = '';
   let draft: string[] = [];
+  let doubted = false;
   for (let attempt = 0; attempt < STORY_WRITES; attempt++) {
     if (attempt && options.now() - options.startedAt > storyTiming.deadlineMs / 2) return BUSY;
     const written = await runLadder(db, rungs, [
@@ -111,8 +115,9 @@ export async function writeStory(options: {
     const problems = c.problems.filter(p => STORY_PROBLEMS.includes(p));
     if (problems.includes('crisis')) return { crisis: true };
     const refused = problems.find(p => REFUSE.includes(p));
-    if (refused) return { reply: { kind: 'refused', why: refused === 'health' || refused === 'died' ? refused : 'other' }, refund: false };
+    if (refused && (doubted || attempt === STORY_WRITES - 1 || problems.some(p => REFUSE.includes(p) && !ASK_TWICE.includes(p)))) return { reply: { kind: 'refused', why: refused === 'health' || refused === 'died' ? refused : 'other' }, refund: false };
     if (c.pass && !c.problems.length) return { reply: { kind: 'story', story: fullStory(lang, paragraphs) }, refund: false };
+    if (refused) doubted = true;
     // Named, and craft only: the last try is told as it is.
     if (attempt === STORY_WRITES - 1 && problems.length && problems.length === c.problems.length && problems.every(p => CRAFT.includes(p))) return { reply: { kind: 'story', story: fullStory(lang, paragraphs) }, refund: false };
     objection = problems.map(p => storyObjections[p]).filter(Boolean).join(' ') || storyObjections.off;
