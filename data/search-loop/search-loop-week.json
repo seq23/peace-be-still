@@ -3,56 +3,19 @@
   "week": "2026-W53",
   "site": "peacebestillapp.com",
   "tier": "own",
-  "generated_at": "2026-12-28T10:38:27.383Z",
+  "generated_at": "2026-12-29T10:39:54.929Z",
   "state": "off",
-  "published": 3,
+  "published": 0,
   "indexed": 0,
   "pace": 0,
   "ai_visitors": 0,
-  "ai_bot_hits": 421,
+  "ai_bot_hits": 439,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
-  "merged": 4,
+  "merged": 3,
   "held_by_cap": 0,
-  "redirected": [
-    {
-      "query": "bible verses for sleep and peace",
-      "strengthen": "https://peacebestillapp.com/questions/bible-verses-for-sleep-and-anxiety/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-22"
-    },
-    {
-      "query": "bible verses for sleep and rest",
-      "strengthen": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-22"
-    },
-    {
-      "query": "bible verses for sleeping at night",
-      "strengthen": "https://peacebestillapp.com/questions/bible-verses-for-sleepless-nights/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-22"
-    },
-    {
-      "query": "bedtime prayer for couples",
-      "strengthen": "https://peacebestillapp.com/zh/questions/bedtime-prayer/",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-22"
-    },
-    {
-      "query": "bible verses to relax and sleep",
-      "strengthen": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-22"
-    },
-    {
-      "query": "calming bible verses for sleep",
-      "strengthen": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-22"
-    }
-  ],
+  "redirected": [],
   "cap": {
     "max_live_pages": 27,
     "live": 23,
@@ -63,8 +26,8 @@
     "Search loop is switched off (mode=off)",
     "site config lowers the mode to off",
     "BUILD skipped: mode=off",
-    "REFRESH: /questions/daily-devotional-tips/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 3 page(s) due, 1 checked, 0 changed"
+    "REFRESH: /questions/psalm-23-sleep-meditation/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 2 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -79,7 +42,7 @@
     },
     "striking": {
       "pages": 25,
-      "measured": 18,
+      "measured": 21,
       "top3": 0,
       "hit_rate": 0
     },
@@ -208,5 +171,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/52277458021"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/52502915934"
 }
