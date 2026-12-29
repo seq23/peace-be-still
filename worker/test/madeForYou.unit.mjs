@@ -36,6 +36,9 @@ test('chat caps plus made-for-you caps fit inside every free allowance, and the 
     assert.ok(row.chat + row.madeForYou <= row.allowance, `${name} is over its free allowance: ${JSON.stringify(row)}`);
   }
   assert.ok(books.workersAiNeurons.madeForYou > 0, 'Workers AI stays the first rung with a real share');
+  // Both large safety reads are booked: chat's and the story's own.
+  assert.equal(books.workersAiNeurons.chat, Number(config.vars.WORKERS_AI_RISK_CALLS_DAILY) * mfyConfig.chatNeuronsPerCall.risk
+    + (Number(config.vars.WORKERS_AI_RISK_CONFIRM_CALLS_DAILY) + Number(config.vars.WORKERS_AI_STORY_CONFIRM_CALLS_DAILY)) * mfyConfig.chatNeuronsPerCall.riskConfirm);
   // Workers AI past the free neurons is billed: one ceiling for every capped call together, the judge's included,
   // every cap full for 31 days (30 Nov 2026, then 24 Dec 2026: "ok $17 is fine do what needs to be done; Yes").
   const billed = books.workersAiBilled;
