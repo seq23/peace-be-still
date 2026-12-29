@@ -20,6 +20,7 @@ export default function OwnNightPlayRoute() {
   useEffect(() => { let live = true; void savedNights.list().then(list => { if (live) { setUnread(!list); setNight(list?.find(n => n.id === id) ?? null); } }); return () => { live = false; }; }, [id]);
   const close = () => router.canGoBack() ? router.back() : router.replace('/own-night');
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
+  // The same readers as the screen before it: 18 and over, Mindset door, English or Spanish only.
   if (!showsOwnNight(settings)) return <Redirect href="/nights" />;
   if (!canUse('ownNight')) return <Redirect href="/own-night" />;
   if (night === undefined) return null;
