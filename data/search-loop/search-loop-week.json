@@ -3,7 +3,7 @@
   "week": "2026-W53",
   "site": "peacebestillapp.com",
   "tier": "own",
-  "generated_at": "2026-12-30T10:38:35.292Z",
+  "generated_at": "2026-12-31T10:38:19.040Z",
   "state": "off",
   "published": 0,
   "indexed": 0,
@@ -26,9 +26,7 @@
     "Search loop is switched off (mode=off)",
     "site config lowers the mode to off",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W52 (status not_read)); could not tell this run",
-    "BUILD skipped: mode=off",
-    "REFRESH: /questions/what-is-the-bible-verse-for-sleep-prayer/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 1 page(s) due, 1 checked, 0 changed"
+    "BUILD skipped: mode=off"
   ],
   "lanes": {
     "ratio": {
@@ -64,7 +62,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 1
+    "could_not_tell": 2
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -143,5 +141,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/52732525046"
+  "run_url": "https://github.com/seq23/peace-be-still/actions/runs/52949458643"
 }
