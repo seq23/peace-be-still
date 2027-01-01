@@ -84,9 +84,11 @@ test("the Mindset bridge pages bring in the Word only as stored King James verse
     const [tr, sells] = rel.startsWith("es/") ? ["RV1909", /activa Incluir las Escrituras y un versículo de la Reina-Valera 1909 se suma a tu frase de la mañana y a las respuestas del chat/]
       : rel.startsWith("ko/") ? ["KRV", /성경 말씀 함께 보기 ?를 켜면 아침 한 줄과 채팅 답변에 성경 구절이 함께 나와요/]
       : rel.startsWith("zh/") ? ["CUVS", /打开 ?加入经文 ?，早晨的一句话和聊天回答里就会加上一节圣经经文/]
-      : ["KJV", /turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions/];
+      : ["KJV", /turn on Weave scripture in and a King James verse joins your morning line and your chat answers/];
     assert.match(html, new RegExp(`<blockquote class="verse" data-ref="[1-3A-Z]{3} \\d+:\\d+(?:-\\d+)?" data-tr="${tr}">`), `${rel}: no stored ${tr} verse`);
     assert.match(words(html), sells, `${rel}: does not sell the bridge`);
+    // The night sessions never get a verse (only Daily.tsx and chat read the switch), so no page may say they do.
+    assert.doesNotMatch(words(html), /(King James|KJV) verse[^.]*\bnight/i, `${rel}: says a verse joins the nights`);
   }
 });
 
