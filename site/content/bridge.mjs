@@ -16,7 +16,7 @@ const GROUP = "Mindset: manifesting and the Bible";
 // Off the general questions index (it is read from both doors); reached from the compare index, each other and the sitemap.
 const page = (slug, p) => ({ ...D, listed: false, group: GROUP, ...p, path: `/questions/${slug}/` });
 // The one sentence that sells the bridge (the vs pages use it too); mindset.test.mjs requires it on every bridge page.
-export const BRIDGE_ON = "On the Mindset door the Word is yours to bring in: turn on <strong>Weave scripture in</strong> and a King James verse joins your morning line, your chat answers and your night sessions";
+export const BRIDGE_ON = "On the Mindset door the Word is yours to bring in: turn on <strong>Weave scripture in</strong> and a King James verse joins your morning line and your chat answers";
 export const BRIDGE_LINE = `Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. ${BRIDGE_ON}.`;
 const PRICE = `<p>Peace Be Still is {{stores.tag}}. It is free to download, with a free version that stays free. A plan is ${F.monthly} a month or ${F.yearly} a year: no trial, no ads, and you can cancel any time from the paid screen.</p>`;
 const app = (heading, lead) => [heading, `<p>${lead}</p>\n<p>${BRIDGE_LINE}</p>\n<ul>\n${FEAT.en.words}\n${FEAT.en.nights}\n${FEAT.en.chat}\n${FEAT.en.journal}\n</ul>\n${PRICE}`];
@@ -54,7 +54,7 @@ ${HONEST}`],
     faq: [
       ["Is manifesting in the Bible?", "Not by that name. The Bible speaks about faith before sight (Hebrews 11:1), renewing the mind (Romans 12:2) and writing a vision (Habakkuk 2:2), which are the ideas manifesting borrows."],
       ["Can I manifest and still trust God?", "Many Christians picture and declare what they hope for in prayer, and leave the result with God. That is the line most draw: hope placed before God, not a technique to control outcomes."],
-      ["Is there an app for manifesting with the Bible?", "Yes. Peace Be Still has a Mindset door for imagination and declarations, a God's Word door with the whole King James Bible, and Weave scripture in, which brings a KJV verse into the Mindset morning line, chat and nights."],
+      ["Is there an app for manifesting with the Bible?", "Yes. Peace Be Still has a Mindset door for imagination and declarations, a God's Word door with the whole King James Bible, and Weave scripture in, which brings a KJV verse into the Mindset morning line and chat answers."],
     ],
     sources: [KJV_SRC],
     related: rel("manifesting-and-the-bible"),
@@ -85,7 +85,7 @@ ${V("JAM 2:17")}
 ${V("PRO 10:4")}
 <p>Read honestly, these verses tie provision to God and to diligent work. No verse promises a sum of money for believing.</p>
 ${HONEST}`],
-      app("Read these verses beside your hopes, in one app", "In Peace Be Still you can keep a verse with your morning line and your night scene."),
+      app("Read these verses beside your hopes, in one app", "In Peace Be Still you can keep a verse with your morning line and your chat answers."),
     ],
     faq: [
       ["What is the Bible verse about manifesting?", "Hebrews 11:1 and Mark 11:24 are the two most quoted: faith as the substance of things hoped for, and believing as you pray. Romans 12:2, Proverbs 4:23 and Habakkuk 2:2 are close behind."],

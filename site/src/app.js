@@ -20,7 +20,7 @@
 //    /api/go/app-store with its ppid, Android to /api/go/google-play with its listing, anything else to its site page.
 import STORE from "../config/store.json" with { type: "json" };
 import CAMPAIGNS from "../config/campaigns.json" with { type: "json" };
-import { storeTarget } from "../content/store-links.mjs";
+import { PAGE_TAGS, storeTarget } from "../content/store-links.mjs";
 
 export const APEX = "peacebestillapp.com";
 const MAX_BODY = 2048;
@@ -207,11 +207,20 @@ export function openTarget(url, userAgent = "", store = STORE) {
 const GO_PATHS = { "/api/go/app-store": "ios", "/api/go/google-play": "play" };
 export const TAP_SOURCES = [...SOCIAL, "direct"];
 
+/** The Facebook Page tag on the page the person tapped from (our own page's ?ct=, carried by the Referer), or "". */
+function pageTag(request) {
+  try {
+    const from = new URL(request.headers.get("Referer") || "");
+    const ct = from.searchParams.get("ct");
+    return from.hostname === APEX && PAGE_TAGS.includes(ct) ? ct : "";
+  } catch { return ""; }
+}
+
 /** Where /api/go/<store> sends a person (store.json is bundled; tests pass their own), or null for any other path. */
-export function goTarget(url, store = STORE, campaigns = CAMPAIGNS) {
+export function goTarget(url, store = STORE, campaigns = CAMPAIGNS, page = "") {
   const kind = GO_PATHS[url.pathname.replace(/\/+$/, "")];
   if (!kind) return null;
-  const target = storeTarget(kind, store, { ct: url.searchParams.get("ct") || "", ppid: url.searchParams.get("ppid") || "", listing: url.searchParams.get("listing") || "", sf: url.searchParams.get("sf") || "" }, campaigns);
+  const target = storeTarget(kind, store, { ct: url.searchParams.get("ct") || "", ppid: url.searchParams.get("ppid") || "", listing: url.searchParams.get("listing") || "", sf: url.searchParams.get("sf") || "", page }, campaigns);
   return { kind, target, location: target ?? `https://${APEX}/#get-the-app` };
 }
 
@@ -230,7 +239,8 @@ export function tapSource(request, store = STORE) {
   try { from = new URL(request.headers.get("Referer") || ""); } catch {}
   // Our own page: its query names the channel the person arrived from. Another site: its host.
   const src = from && from.hostname === APEX ? socialOf(from, null) : socialOf(new URL(`https://${APEX}/`), from?.href ?? "");
-  return { source: src ?? "direct", store: go.kind };
+  const tag = pageTag(request);
+  return { source: src ?? "direct", store: go.kind, ...(tag ? { tag } : {}) };
 }
 
 export async function countTap(request, env, store = STORE) {
@@ -242,6 +252,7 @@ export async function countTap(request, env, store = STORE) {
   }
   const day = new Date().toISOString().slice(0, 10);
   await env.DB.prepare("INSERT INTO store_taps (day, source, store, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, source, store) DO UPDATE SET n = n + 1").bind(day, tap.source, tap.store).run();
+  if (tap.tag) await env.DB.prepare("INSERT INTO store_tag_taps (day, tag, store, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, tag, store) DO UPDATE SET n = n + 1").bind(day, tap.tag, tap.store).run();
   return true;
 }
 
@@ -264,6 +275,19 @@ async function readTaps(env, since) {
   }
 }
 
+/** The 28-day store taps per Facebook Page tag. A failed read answers pages null with the reason, never 0. */
+async function readPageTaps(env, since) {
+  try {
+    const { results = [] } = await env.DB.prepare("SELECT tag, store, SUM(n) AS n FROM store_tag_taps WHERE day >= ? GROUP BY tag, store").bind(since).all();
+    const started = await env.DB.prepare("SELECT substr(applied_at, 1, 10) AS day FROM schema_version WHERE version = 4").first();
+    const pages = Object.fromEntries(PAGE_TAGS.map((t) => [t, { ios: 0, play: 0 }]));
+    for (const r of results) if (Object.hasOwn(pages, r.tag) && Object.hasOwn(pages[r.tag], r.store)) pages[r.tag][r.store] = Number(r.n) || 0;
+    return { pages, pages_counting_since: started?.day ?? null };
+  } catch (e) {
+    return { pages: null, pages_why: `store_tag_taps could not be read: ${String(e?.message || e).slice(0, 200)}` };
+  }
+}
+
 export async function readVisits(url, env) {
   const days = Math.min(90, Math.max(1, Number.parseInt(url.searchParams.get("days") || "28", 10) || 28));
   const since = new Date(Date.now() - (days - 1) * 86_400_000).toISOString().slice(0, 10);
@@ -272,7 +296,7 @@ export async function readVisits(url, env) {
   const sources = Object.fromEntries(SOCIAL.map((s) => [s, 0]));
   for (const r of results) if (SOCIAL.includes(r.source)) sources[r.source] = Number(r.n) || 0;
   const total = SOCIAL.reduce((a, s) => a + sources[s], 0);
-  const store = await readTaps(env, since);
+  const store = { ...(await readTaps(env, since)), ...(await readPageTaps(env, since)) };
   return new Response(JSON.stringify({ days, since, counting_since: first?.day ?? null, sources, total, store }), {
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300" },
   });
@@ -328,7 +352,7 @@ async function route(request, env) {
   }
   const open = openTarget(url, request.headers.get("User-Agent") || "");
   if (open) return new Response(null, { status: 302, headers: { Location: open, "Cache-Control": "no-store", Vary: "User-Agent" } });
-  const go = goTarget(url);
+  const go = goTarget(url, STORE, CAMPAIGNS, pageTag(request));
   if (go) return new Response(null, { status: 302, headers: { Location: go.location, "Cache-Control": "no-store" } });
   if (p === "/waitlist/remove" || p === "/es/waitlist/remove") return removeForm(p.startsWith("/es/") ? "es" : "en", url.searchParams.get("t"));
   if (p.startsWith("/media/") && p.endsWith(".mp4")) return video(request, env);

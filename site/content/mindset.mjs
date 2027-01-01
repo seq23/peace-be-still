@@ -1275,6 +1275,8 @@ const HUB_EN = {
 const HUB_ES = {
   ...DES, updated: "2026-12-24", updatedText: "24 dic 2026", lang: "es", door: "mindset", hub: true, claim: true, group: "Mentalidad", path: "/es/mentalidad/", alt: "/mindset/",
   title: "App para manifestar: frases para dormir · Peace Be Still",
+  ogTitle: "App para manifestar mientras te duermes · Peace Be Still",
+  ogDescription: "Una frase para la mañana, tu escena en un diario privado y una sesión susurrada para dormirte. La primera noche es gratis; después, una por semana.",
   description: `Una app para manifestar con calma: una frase para la mañana, tu escena en un diario y ${NIGHTS} Imagination Nights susurradas para dormir.`,
   h1: "Dilo en la mañana y duérmete imaginándolo.",
   indexLabel: "Mentalidad: qué trae la segunda puerta", indexNote: "Morning Word, Imagination Nights y el chat de Mentalidad.",
@@ -1290,8 +1292,8 @@ const HUB_ES = {
 <li><strong>Noche:</strong> duérmete con una Imagination Night, una escena leída en voz baja con la pantalla oscura. Con un plan de pago, las personas adultas además pueden escribir su propia noche.</li>
 </ul>
 <p>Nada de esto promete un resultado. Son unos minutos tranquilos con lo que quieres.</p>`],
-    ["What is in Morning Word · Daily Declarations?", `<p>Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como ${say("mindset.calm.1", "es")} o ${say("mindset.confidence.2", "es")} La frase diaria es gratis. Un plan suma temas: ${TOPICS("es")}. Hay como mucho un recordatorio suave al día, y se puede apagar.</p>`],
-    ["What are Imagination Nights?", `<p>Sesiones nocturnas susurradas en cuatro partes: soltar el cuerpo, una enseñanza corta, una escena leída en voz baja (“Alguien que se alegra de verte”, “La mañana de después”, “En paz contigo”) y luego silencio. La pantalla se queda oscura, un temporizador baja la voz poco a poco y no sigue nada después. También puedes escribir tu propia escena. La primera noche es gratis, luego una por semana; un plan abre una cada noche.</p>`],
+    ["¿Qué hay en Morning Word · Daily Declarations?", `<p>Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como ${say("mindset.calm.1", "es")} o ${say("mindset.confidence.2", "es")} La frase diaria es gratis. Un plan suma temas: ${TOPICS("es")}. Hay como mucho un recordatorio suave al día, y se puede apagar.</p>`],
+    ["¿Qué son las Imagination Nights?", `<p>Sesiones nocturnas susurradas en cuatro partes: soltar el cuerpo, una enseñanza corta, una escena leída en voz baja (“Alguien que se alegra de verte”, “La mañana de después”, “En paz contigo”) y luego silencio. La pantalla se queda oscura, un temporizador baja la voz poco a poco y no sigue nada después. También puedes escribir tu propia escena. La primera noche es gratis, luego una por semana; un plan abre una cada noche.</p>`],
     ["¿Qué hace el chat de Mentalidad?", `<p>Escribe lo que tienes en mente y recibe una respuesta corta y tranquila. Cada respuesta está marcada como IA; no es un consejero ni una persona. Si mencionas hacerte daño o abuso, muestra la línea 988 y otras ayudas de inmediato.</p>
 <ul>
 <li><strong>El chat gratis</strong> es un chat al día, hasta ${F.free} mensajes (de 13 a 17 años: una respuesta de la IA al día). Usa un servicio de IA gratis que puede guardar lo que escribes, por eso la app pregunta antes del primero.</li>

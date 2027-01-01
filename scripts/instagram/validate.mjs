@@ -25,7 +25,7 @@ import path from 'node:path';
 import { ORG_SPLIT, TOKEN_ENV } from '../threads/buffer.mjs';
 import { SPLIT, quotedVerses, slotUtc } from '../threads/threads_loop.mjs';
 import { frameHash, frameHtml, frameText, postFrames } from './frames.mjs';
-import { FB_LINK, HH_AI, HH_FULL, fbText, igProblems, igStoreText, italicProblem, main, planRun, postInput, slotsAhead } from './ig_loop.mjs';
+import { FB_LINK, FB_LINK_ES, HH_AI, HH_FULL, fbText, igProblems, igStoreText, italicProblem, main, planRun, postInput, slotsAhead } from './ig_loop.mjs';
 
 const bank = JSON.parse(fs.readFileSync('data/instagram/posts.json', 'utf8'));
 const lock = JSON.parse(fs.readFileSync('data/instagram/frames.lock.json', 'utf8'));
@@ -260,6 +260,11 @@ await check('connected: the same post at 20:00 CT to instagram and facebook, roo
   assert.equal(f.made[1].text, fbText(bank.posts[0].caption));
   assert.ok(f.made[1].text.includes(FB_LINK) && !f.made[1].text.includes('link in bio'), 'facebook post has no tagged link');
   assert.ok(f.made[1].text.indexOf(FB_LINK) < f.made[1].text.indexOf('#blackbiblechat'), 'link goes above the hashtags');
+  // The link opens a faith page with the Page's tag, never the two-door home page; a Spanish post opens the Spanish one.
+  assert.match(FB_LINK, /^peacebestillapp\.com\/best-bible-app-for-sleep\/\?utm_source=facebook&ct=fb-peace-be-still$/);
+  const es = bank.posts.find((p) => p.lang === 'es');
+  assert.ok(fbText(es.caption, es.lang).includes(FB_LINK_ES) && !fbText(es.caption, es.lang).includes(FB_LINK), 'Spanish post has the English link');
+  assert.ok(postInput({ post: es, channel: 'facebook', channelId: 'fb', dueAt: '2026-11-20T02:00:00.000Z', text: es.caption, lock: liveLock }).text.includes(FB_LINK_ES), 'Spanish post queued with the English link');
   assert.equal(f.made[0].assets.length, 3); assert.equal(f.made[0].metadata.instagram.type, 'post', 'a carousel is a post with several images'); assert.equal(f.made[1].metadata.facebook.type, 'post');
   assert.match(f.made[0].assets[0].image.url, /^https:\/\/peacebestillapp\.com\/social\/ig\/p1-1\.png\?v=[0-9a-f]{8}$/);
   assert.ok(f.made[0].assets[0].image.metadata.altText.includes('Hush Harbor'));

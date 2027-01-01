@@ -13,6 +13,7 @@ import { legalPages } from "../content/legal.mjs";
 import { EN_TWIN, twinAlts } from "../content/diaspora-zh.mjs";
 import { homeHtml } from "../content/home.mjs";
 import { countryPages } from "../content/countries.mjs";
+import { PICTURE_ALT, linkPicture } from "../content/link-pictures.mjs";
 
 const pub = process.env.PBS_SITE_OUT || new URL("../public/", import.meta.url).pathname; // PBS_SITE_OUT: site/test/built-pages.test.mjs builds into a copy
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
@@ -31,10 +32,10 @@ const text = (html) => extractHtmlText(html, { skipElements: [], quoteTags: true
 // 24 Nov 2026, 32 pages had none). Korean and Chinese pages crumb to their landing (/ko/,
 // /zh/), which lists every page in that language; there is no Korean or Chinese question index.
 const L = {
-  en: { home: "/", index: "/questions/", indexName: "Questions", crumbs: "Breadcrumb", quick: "What is the short answer?", best: "What this page is best for", pick: "Our pick", faq: "What else do people ask?", more: "What should you read next?", sources: "Sources", by: "By", maker: "a Spry Labs app", pub: "Published", upd: "Updated", og: "og.png" },
-  es: { home: "/es/", index: "/es/preguntas/", indexName: "Preguntas", crumbs: "Ruta", quick: "¿Cuál es la respuesta corta?", best: "Para quién es esta página", pick: "Nuestra recomendación", faq: "¿Qué más se pregunta?", more: "¿Qué puedes leer ahora?", sources: "Fuentes", by: "Por", maker: "una app de Spry Labs", pub: "Publicado", upd: "Actualizado", og: "og-es.png" },
-  ko: { home: "/ko/", index: "/ko/", indexName: "새벽기도", crumbs: "현재 위치", quick: "짧게 답하면 무엇인가요?", best: "이런 분께 맞는 글이에요", pick: "추천", faq: "더 궁금한 점이 있으신가요?", more: "다음에는 무엇을 읽을까요?", sources: "출처", by: "", maker: "Spry Labs가 만든 앱", pub: "처음 올린 날", upd: "수정한 날", og: "og-ko.png" },
-  "zh-Hans": { home: "/zh/", index: "/zh/", indexName: "中文首页", crumbs: "当前位置", quick: "简单来说是什么？", best: "适合谁读", pick: "推荐", faq: "大家还常问什么？", more: "接下来可以读什么？", sources: "出处", by: "", maker: "Spry Labs 出品的应用", pub: "发布于", upd: "更新于", og: "og-zh.png", colon: "：" },
+  en: { home: "/", index: "/questions/", indexName: "Questions", crumbs: "Breadcrumb", quick: "What is the short answer?", best: "What this page is best for", pick: "Our pick", faq: "What else do people ask?", more: "What should you read next?", sources: "Sources", by: "By", maker: "a Spry Labs app", pub: "Published", upd: "Updated" },
+  es: { home: "/es/", index: "/es/preguntas/", indexName: "Preguntas", crumbs: "Ruta", quick: "¿Cuál es la respuesta corta?", best: "Para quién es esta página", pick: "Nuestra recomendación", faq: "¿Qué más se pregunta?", more: "¿Qué puedes leer ahora?", sources: "Fuentes", by: "Por", maker: "una app de Spry Labs", pub: "Publicado", upd: "Actualizado" },
+  ko: { home: "/ko/", index: "/ko/", indexName: "새벽기도", crumbs: "현재 위치", quick: "짧게 답하면 무엇인가요?", best: "이런 분께 맞는 글이에요", pick: "추천", faq: "더 궁금한 점이 있으신가요?", more: "다음에는 무엇을 읽을까요?", sources: "출처", by: "", maker: "Spry Labs가 만든 앱", pub: "처음 올린 날", upd: "수정한 날" },
+  "zh-Hans": { home: "/zh/", index: "/zh/", indexName: "中文首页", crumbs: "当前位置", quick: "简单来说是什么？", best: "适合谁读", pick: "推荐", faq: "大家还常问什么？", more: "接下来可以读什么？", sources: "出处", by: "", maker: "Spry Labs 出品的应用", pub: "发布于", upd: "更新于", colon: "：" },
 };
 
 // hreflang: p.alt (the Spanish/English twin) or p.alts ([[lang, path], ...], self included), plus x-default.
@@ -53,7 +54,7 @@ function render(p) {
   const home = t.home;
   const index = t.index;
   const indexName = t.indexName;
-  const og = p.og || t.og;
+  const og = p.og || linkPicture(p);
   // A door's hub (the Mindset page) crumbs straight to home; question pages go through the index; a page
   // with a parent ([name, path], the Mindset vs pages) goes through that parent instead.
   const crumbs = [["Peace Be Still", isLocal(p.lang) ? "/" : home], ...(p.parent ? [p.parent] : (isLocal(p.lang) && p.path === index) || p.hub ? [] : [[indexName, index]])];
@@ -133,11 +134,11 @@ ${shorts.map((v) => `      <figure class="short-card">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Peace Be Still">
 <meta property="og:title" content="${esc(p.ogTitle || p.title)}">
-<meta property="og:description" content="${esc(p.description)}">
+<meta property="og:description" content="${esc(p.ogDescription || p.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}/${og}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">${p.ogAlt ? `\n<meta property="og:image:alt" content="${esc(p.ogAlt)}">` : ""}
+<meta property="og:image:height" content="630">${p.ogAlt || PICTURE_ALT[og] ? `\n<meta property="og:image:alt" content="${esc(p.ogAlt || PICTURE_ALT[og])}">` : ""}
 <meta property="og:locale" content="${{ en: "en_US", es: "es_US", ko: "ko_KR", "zh-Hans": "zh_CN" }[p.lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -221,7 +222,7 @@ function renderIndex(lang, list) {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${BASE}${path}">
-<meta property="og:image" content="${BASE}/${es ? "og-es.png" : "og.png"}">
+<meta property="og:image" content="${BASE}/${linkPicture({ path, lang, door: "neutral" })}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

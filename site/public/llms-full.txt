@@ -1056,7 +1056,7 @@ Only as accurate as its design. If the AI writes verses itself, it can get them 
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
 
-<!-- page: https://peacebestillapp.com/best-bible-app-for-sleep/ door=neutral -->
+<!-- page: https://peacebestillapp.com/best-bible-app-for-sleep/ door=faith -->
 Title: Best Bible app for sleep: free and paid · Peace Be Still
 URL: https://peacebestillapp.com/best-bible-app-for-sleep/
 Updated: 2026-12-25
@@ -2292,7 +2292,7 @@ Por Peace Be Still · una app de Spry Labs · Publicado el 18 nov 2026 · Actual
 
 - Singapur · 简体中文
 
-<!-- page: https://peacebestillapp.com/es/chat-biblico-gratis/ door=neutral -->
+<!-- page: https://peacebestillapp.com/es/chat-biblico-gratis/ door=faith -->
 Title: Chat bíblico gratis: lo que siempre es gratis · Peace Be Still
 URL: https://peacebestillapp.com/es/chat-biblico-gratis/
 Updated: 2026-11-18
@@ -2392,11 +2392,11 @@ Mentalidad es una de las dos puertas de Peace Be Still, para palabras tranquilas
 
 Nada de esto promete un resultado. Son unos minutos tranquilos con lo que quieres.
 
-## What is in Morning Word · Daily Declarations?
+## ¿Qué hay en Morning Word · Daily Declarations?
 
 Una frase corta para decir en voz alta cada mañana, y otra vez en la noche, como “Bajo los hombros. Nada me obliga a correr esta mañana.” o “Hoy hablo una vez, con voz tranquila, de algo que me importa.” La frase diaria es gratis. Un plan suma temas: Calma, Confianza en ti, Trabajo, La gente en tu vida, El hogar, Volver a empezar. Hay como mucho un recordatorio suave al día, y se puede apagar.
 
-## What are Imagination Nights?
+## ¿Qué son las Imagination Nights?
 
 Sesiones nocturnas susurradas en cuatro partes: soltar el cuerpo, una enseñanza corta, una escena leída en voz baja (“Alguien que se alegra de verte”, “La mañana de después”, “En paz contigo”) y luego silencio. La pantalla se queda oscura, un temporizador baja la voz poco a poco y no sigue nada después. También puedes escribir tu propia escena. La primera noche es gratis, luego una por semana; un plan abre una cada noche.
 
@@ -2479,7 +2479,7 @@ Respuestas claras, con versículos citados palabra por palabra.
 
 ## Chat bíblico
 
-- Para todosChat bíblico gratis: qué es gratis de verdad, y por cuánto tiempoLo que es gratis para siempre y lo que agrega el plan pagado.
+- Palabra de DiosChat bíblico gratis: qué es gratis de verdad, y por cuánto tiempoLo que es gratis para siempre y lo que agrega el plan pagado.
 
 ## Historias de la Biblia
 
@@ -4366,7 +4366,7 @@ Unos diez libros cortos, de At Your Command (1939) a Resurrection (1966), ademá
 
 ### ¿Hay una app para practicar los libros de Neville?
 
-Peace Be Still tiene noches susurradas para sus métodos y un versículo opcional de la Reina-Valera 1909, en el App Store y en Google Play.
+Peace Be Still tiene noches susurradas para sus métodos y un versículo opcional de la Reina-Valera 1909 en tu frase de la mañana y en las respuestas del chat, en el App Store y en Google Play.
 
 ## ¿Qué puedes leer ahora?
 
@@ -5215,7 +5215,7 @@ Feeling Is the Secret (El sentir es el secreto, 1944) es el más leído, junto c
 
 ### ¿Hay una app con los métodos de Neville Goddard?
 
-Peace Be Still tiene noches susurradas para SATS, vivir en el final y la revisión, y puede sumar un versículo de la Reina-Valera 1909 si lo quieres. No tiene vínculo con los herederos de Neville Goddard.
+Peace Be Still tiene noches susurradas para SATS, vivir en el final y la revisión. Si quieres, un versículo de la Reina-Valera 1909 se suma a tu frase de la mañana y a las respuestas del chat. No tiene vínculo con los herederos de Neville Goddard.
 
 ## ¿Qué puedes leer ahora?
 
@@ -7736,7 +7736,7 @@ Psalm Nights | 잠들기 전 시편을 속삭이듯 읽어 주는 밤 시간 (�
 
 2027년 1월 4일 월요일부터 9일 토요일까지, 하루 하나의 주제와 개역한글 말씀, 기도 제목을 신년 특새 6일 말씀과 기도에 정리했어요. 교회 특새와 함께 쓰셔도, 갈 수 없는 날 집에서 따라 하셔도 좋아요.
 
-앱 안의 새벽기도 40일은 휴대폰 언어가 한국어일 때 “하나님의 말씀과 함께”를 고르면 나와요. 매일 새벽 말씀 한 구절과 짧은 기도를 주고, 원하는 시간에 알림을 보내요. 한국어 성경 본문은 개역한글판을 써요.
+앱 안의 새벽기도 40일은 휴대폰 언어가 한국어일 때 “하나님의 말씀과 함께”를 고르면 나와요. 휴대폰이 영어여도 앱 설정에서 언어를 한국어로 바꾸면 새벽기도 40일이 나와요. 매일 새벽 말씀 한 구절과 짧은 기도를 주고, 원하는 시간에 알림을 보내요. 한국어 성경 본문은 개역한글판을 써요.
 
 새 소식은 이 페이지와 인스타그램 @peacebestillapp에 가장 먼저 알려 드릴게요. 이메일 알림 신청은 따로 받지 않아요.
 
@@ -8989,7 +8989,7 @@ App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 
 
 ### 네빌의 책을 연습할 앱이 있나요?
 
-Peace Be Still에 그의 방법을 위한 속삭이는 밤 세션(음성은 지금 영어와 스페인어)과 선택해서 더하는 성경 구절이 있어요. App Store와 Google Play에 있어요.
+Peace Be Still에 그의 방법을 위한 속삭이는 밤 세션(음성은 지금 영어와 스페인어)이 있고, 원하시면 아침 한 줄과 채팅 답변에 성경 구절을 더할 수 있어요. App Store와 Google Play에 있어요.
 
 ## 다음에는 무엇을 읽을까요?
 
@@ -9234,7 +9234,7 @@ App Store나 Google Play에서 Peace Be Still을 무료로 받으세요. 오늘 
 
 ### 네빌 고다드의 기법이 담긴 앱이 있나요?
 
-Peace Be Still에 SATS, 끝에서 살기, 리비전을 위한 속삭이는 밤 세션이 있고(음성은 지금 영어와 스페인어), 원하시면 성경 구절도 더할 수 있어요. 네빌 고다드의 유족과는 관련이 없어요.
+Peace Be Still에 SATS, 끝에서 살기, 리비전을 위한 속삭이는 밤 세션이 있어요(음성은 지금 영어와 스페인어). 원하시면 아침 한 줄과 채팅 답변에 성경 구절을 더할 수 있어요. 네빌 고다드의 유족과는 관련이 없어요.
 
 ## 다음에는 무엇을 읽을까요?
 
@@ -10571,7 +10571,7 @@ Plain answers, with every verse quoted word for word.
 
 - God's WordBlack Bible appHush Harbor: a Black church voice, daily stories, KJV.
 
-- For everyoneBest Bible app for sleepWhat reads scripture at bedtime, what is free tonight, what costs money.
+- God's WordBest Bible app for sleepWhat reads scripture at bedtime, what is free tonight, what costs money.
 
 - For everyoneAI BibleHow to spot an AI that invents verses, and one that cannot.
 
@@ -12732,9 +12732,9 @@ A practice for your own mind and prayer life, not a promise of any result. It do
 
 ## Read these verses beside your hopes, in one app
 
-In Peace Be Still you can keep a verse with your morning line and your night scene.
+In Peace Be Still you can keep a verse with your morning line and your chat answers.
 
-Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions.
+Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line and your chat answers.
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
@@ -17229,7 +17229,7 @@ A practice for your own mind and prayer life, not a promise of any result. It do
 
 Peace Be Still keeps both worlds in one app, so you choose how much of each you bring in.
 
-Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions.
+Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line and your chat answers.
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
@@ -18166,7 +18166,7 @@ A practice for your own mind and prayer life, not a promise of any result. It do
 
 If you want the calm, focused parts of manifesting with the Bible beside them, Peace Be Still is made for you.
 
-Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions.
+Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line and your chat answers.
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
@@ -18593,7 +18593,7 @@ A practice for your own mind and prayer life, not a promise of any result. It do
 
 Peace Be Still is built for people who hold both worlds.
 
-Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions.
+Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line and your chat answers.
 
 - Morning Word · Daily Declarations: one line to say out loud each morning, such as “Yesterday does not get to decide who I am this morning.” Free every day; a plan adds topics (Calm, Confidence, Work, The people in your life, Home, Beginning again).
 
@@ -18617,7 +18617,7 @@ Many Christians picture and declare what they hope for in prayer, and leave the 
 
 ### Is there an app for manifesting with the Bible?
 
-Yes. Peace Be Still has a Mindset door for imagination and declarations, a God's Word door with the whole King James Bible, and Weave scripture in, which brings a KJV verse into the Mindset morning line, chat and nights.
+Yes. Peace Be Still has a Mindset door for imagination and declarations, a God's Word door with the whole King James Bible, and Weave scripture in, which brings a KJV verse into the Mindset morning line and chat answers.
 
 ## What should you read next?
 
@@ -18825,7 +18825,7 @@ A practice for your own mind, not a promise of any result. It does not replace w
 
 Reading is the start; practice is nightly. Peace Be Still turns his methods into whispered Imagination Nights, with a morning line and a journal kept on your phone.
 
-Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions.
+Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line and your chat answers.
 
 Neville Goddard is named here only to explain a public teaching. Peace Be Still has no link with his estate or any publisher of the work, and is not endorsed by them.
 
@@ -18853,7 +18853,7 @@ About ten short books, from At Your Command (1939) to Resurrection (1966), plus 
 
 ### Is there an app to practise Neville's books?
 
-Peace Be Still has whispered nights for his methods and an optional King James verse, on the App Store and Google Play.
+Peace Be Still has whispered nights for his methods, and an optional King James verse in your morning line and chat answers, on the App Store and Google Play.
 
 ## What should you read next?
 
@@ -19075,7 +19075,7 @@ A practice for your own mind, not a promise of any result. It does not replace w
 
 Peace Be Still has an Imagination Night for each of his methods, from Living in the End to It Is Done.
 
-Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line, your chat answers and your night sessions.
+Peace Be Still is one app with two doors: Mindset, for picturing what you hope for at night and saying it out loud in the morning, and God's Word, with the whole King James Bible. On the Mindset door the Word is yours to bring in: turn on Weave scripture in and a King James verse joins your morning line and your chat answers.
 
 Neville Goddard is named here only to explain a public teaching. Peace Be Still has no link with his estate or any publisher of the work, and is not endorsed by them.
 
@@ -19103,7 +19103,7 @@ Feeling Is the Secret (1944) is the most read, with The Power of Awareness and A
 
 ### Is there an app with Neville Goddard's methods?
 
-Peace Be Still has whispered nights for SATS, living in the end and revision, and can add a King James verse if you want it. It is not linked with Neville Goddard's estate.
+Peace Be Still has whispered nights for SATS, living in the end and revision. If you want it, a King James verse can join your morning line and chat answers. It is not linked with Neville Goddard's estate.
 
 ## What should you read next?
 
@@ -24103,7 +24103,7 @@ Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费�
 
 ### 有练习内维尔书中方法的应用吗？
 
-Peace Be Still 有他各种方法的轻声夜间练习（语音目前是英文和西班牙文），还能选加一节圣经经文，在 App Store 和 Google Play 都有。
+Peace Be Still 有他各种方法的轻声夜间练习（语音目前是英文和西班牙文）。早晨的一句话和聊天回答里还能选加一节圣经经文，在 App Store 和 Google Play 都有。
 
 ## 接下来可以读什么？
 
@@ -24348,7 +24348,7 @@ Peace Be Still 已在 App Store 和 Google Play 上架。免费下载，免费�
 
 ### 有包含内维尔·戈达德方法的应用吗？
 
-Peace Be Still 有 SATS、活在结局里和修正法的轻声夜间练习（语音目前是英文和西班牙文），你愿意的话还能加上一节圣经经文。它和内维尔·戈达德的遗产管理方没有关系。
+Peace Be Still 有 SATS、活在结局里和修正法的轻声夜间练习（语音目前是英文和西班牙文）。你愿意的话，早晨的一句话和聊天回答里还能加上一节圣经经文。它和内维尔·戈达德的遗产管理方没有关系。
 
 ## 接下来可以读什么？
 

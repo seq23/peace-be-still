@@ -367,7 +367,9 @@ ${pbsRow(`No end date: the whole King James Bible, most chapters read aloud, tod
   // ---- Landing pages ----
   // 25 Dec 2026: "best Bible app for sleep". Every rival fact was read that day from the page its row links.
   {
-    ...D1225, lang: "en", door: "neutral", group: "Bible apps", path: "/best-bible-app-for-sleep/",
+    ...D1225, lang: "en", door: "faith", group: "Bible apps", path: "/best-bible-app-for-sleep/",
+    ogTitle: "Fall asleep to the Psalms, whispered · Peace Be Still",
+    ogDescription: "King James, word for word. Your first night is free, then one a week. No ads, no trial.",
     title: "Best Bible app for sleep: free and paid · Peace Be Still",
     description: "Which Bible app reads scripture at bedtime, what is free tonight and what costs money: Peace Be Still, Abide, Dwell, YouVersion, Pray.com and Hallow.",
     h1: "What is the best Bible app for sleep?",

@@ -20,9 +20,9 @@ export const LEGAL = [
 
 // Per language: the page's lang tag, home link, back link, share image, title and description.
 const PAGE = {
-  en: { tag: "en", home: "/", back: "← Back to Peace Be Still", og: "og.png", title: (t) => `${t} for the app and website · Peace Be Still`,
+  en: { tag: "en", home: "/", back: "← Back to Peace Be Still", og: "og-brand.png", title: (t) => `${t} for the app and website · Peace Be Still`,
     desc: (doc, more) => `The Peace Be Still ${doc.title.toLowerCase()}, for the app and peacebestillapp.com. ${doc.effective}. Also in ${more ? "Spanish, Korean and Chinese" : "Spanish"}; the English text controls.` },
-  es: { tag: "es", home: "/es/", back: "← Volver a Peace Be Still", og: "og-es.png", title: (t) => `${t} de la app y el sitio · Peace Be Still`,
+  es: { tag: "es", home: "/es/", back: "← Volver a Peace Be Still", og: "og-brand-es.png", title: (t) => `${t} de la app y el sitio · Peace Be Still`,
     desc: (doc) => `${doc.title} de Peace Be Still, la app de Spry Labs. ${doc.effective}. También en inglés, que es la versión que rige.` },
   ko: { tag: "ko", home: "/ko/", back: "← Peace Be Still 첫 페이지로", og: "og-ko.png", title: (t) => `${t} · 앱과 웹사이트 · Peace Be Still`,
     desc: (doc) => `Peace Be Still 앱과 웹사이트의 ${doc.title}. 무엇을 저장하고 어디로 보내는지, 어떻게 삭제하는지 알려 드립니다. ${doc.effective}.` },

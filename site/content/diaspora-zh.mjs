@@ -69,6 +69,7 @@ export const ZH = [
     audience: "Mandarin-speaking Christians in the United States",
     title: "睡前祷告和经文：夜里睡不着的时候 · Peace Be Still 中文介绍",
     ogTitle: "夜里睡不着的时候，有一节经文陪你 · Peace Be Still",
+    ogDescription: "睡前怎样祷告，睡不着的时候读哪些经文。整本和合本圣经免费读，没有广告。",
     description: "写给在美国的华人基督徒：睡前怎样祷告，睡不着的时候读哪些经文，以及 Peace Be Still 这个应用现在能做什么、还不能做什么。经文用1919年和合本。手机语言设为中文时，应用的界面、整本圣经（和合本）和圣经聊天都是中文；朗读目前是英文。",
     h1: "夜里睡不着的时候，有一节经文陪你",
     indexLabel: "睡前祷告和 Peace Be Still",

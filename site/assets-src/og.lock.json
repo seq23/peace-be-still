@@ -11,15 +11,51 @@
     },
     "og-ko.png": {
       "line": "App Store와 Google Play에 있어요",
-      "sha256": "80fe85df6af2f825cee21655d729e90920a2441eb70e4d696efef4f7e2ed83cf"
+      "sha256": "ee5eeadd7d3caefd2b3e368dbb98cc51807e0f55518fb978356d46011cf8a156"
     },
     "og-zh.png": {
       "line": "已在 App Store 和 Google Play 上架",
-      "sha256": "d117232b5cc9988d4035998c03ba5b0b7e4e3ae65074b816cecb0eab868fdbbc"
+      "sha256": "1f4a00a8a20cabb3351050853f23f125b5fbebee4f1da5edd726a11b76dee766"
     },
     "og-prayer-points.png": {
       "line": "On the App Store and Google Play",
-      "sha256": "84073db2b82ad10192a9b1d84dd07f09a7c527d40c7d01fefec5a5949d7b61c6"
+      "sha256": "f9c134073cb63b7cb6fa1a1cc954cd5c74835fce861a84a4224aa0676e22c686"
+    },
+    "og-faith.jpg": {
+      "line": "On the App Store and Google Play",
+      "sha256": "7fdeb1a1705211eeb09d3a43b664996c76f72e4906c8fa31693abe8692d0ff73"
+    },
+    "og-hush-harbor.jpg": {
+      "line": "On the App Store and Google Play",
+      "sha256": "ac68b260fccaf8095d2f3686c145818bb94ebb0ae2a8bae4b45ee8e9c7f639fd"
+    },
+    "og-mindset.png": {
+      "line": "On the App Store and Google Play",
+      "sha256": "03e444549b05100d092961bf8bec84b62da9196dad3b2dfdd53fff08c486510d"
+    },
+    "og-mindset-es.png": {
+      "line": "Ya está en el App Store y en Google Play",
+      "sha256": "db7fd49f3b2bdc7332d484c983d5d4769b57bb07217dae62a43fec9472d26d1d"
+    },
+    "og-mindset-ko.png": {
+      "line": "App Store와 Google Play에 있어요",
+      "sha256": "de1ad8a21b87b890ecd9b0c9048ee65cb22bf87108ac4036d15a9cf06c28dff8"
+    },
+    "og-mindset-zh.png": {
+      "line": "已在 App Store 和 Google Play 上架",
+      "sha256": "08c402d2a225db00d264b4c3431d742c18cf0471be5b8512b448b3c16b6ab65e"
+    },
+    "og-brand.png": {
+      "line": "On the App Store and Google Play",
+      "sha256": "e7009e648dfe1f5314db7a24c6870b3ab9f5d43c76b5944e1e8533c3fda949c0"
+    },
+    "og-brand-es.png": {
+      "line": "Ya está en el App Store y en Google Play",
+      "sha256": "924a4c1a34c7d81703ff915030321f82956f60e9dcb037d73c74cc7dd3ed7a46"
+    },
+    "og-mi-refugio.jpg": {
+      "line": "Ya está en el App Store y en Google Play",
+      "sha256": "236adcbd3d70c05ba57bbc0077f664101ae0deabc0b3da46faf834f2cbec378c"
     },
     "og-plain.png": {
       "line": "On the App Store and Google Play",
