@@ -149,7 +149,10 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   }, [paid, freeOk]);
   // Once any reply says teen rules, this phone keeps them: a new chat or a restart does not go back.
   const saidNow = entries.some(e => e.role === 'reply' && e.res.teenRules);
-  useEffect(() => { if (saidNow && !settings.saidTeen) save({ ...settings, saidTeen: true }); }, [saidNow, settings, save]);
+  const childNow = entries.some(e => e.role === 'reply' && e.res.chatClosed);
+  useEffect(() => {
+    if (childNow ? !settings.saidChild : saidNow && !settings.saidTeen) save({ ...settings, saidTeen: true, saidChild: childNow || settings.saidChild });
+  }, [saidNow, childNow, settings, save]);
   if (accepted === null || freeOk === null) return null;
   const disclosure = <>
     <Text style={[s.title, { color: c.ink }]}>{t('chat.disclosure.title')}</Text>
@@ -166,8 +169,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const remember = (key: string) => AsyncStorage.setItem(key, 'yes').catch(() => undefined);
   // What she just had, at the store's monthly price.
   const count = PAID_CHAT_MESSAGES;
-  const age = rulesAge({ age: settings.age, saidTeen: saidNow || settings.saidTeen });
-  const teen = age === 'teen';
+  const age = rulesAge({ age: settings.age, saidTeen: saidNow || settings.saidTeen, saidChild: childNow || settings.saidChild });
+  const teen = age === 'teen' || age === 'child';
   // A teen's words are never training data on any route, so her card never says a free service may use them.
   const keepPrivate = monthly ? t(teen ? 'chat.teen.plan' : 'chat.limit.firstPrivate', { price: monthly, count }) : t(teen ? 'chat.teen.planNoPrice' : 'chat.limit.firstPrivateNoPrice', { count });
 

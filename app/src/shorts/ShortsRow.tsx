@@ -1,5 +1,6 @@
 // Horizontal Story Shorts row for Today (right below Today's Story on the God's Word door).
 // Renders nothing when the manifest is empty or offline so Today never shows an empty box.
+import { rulesAge } from '../model';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import React from 'react';
@@ -36,7 +37,7 @@ export function ShortsRow({ todayStoryId }: { todayStoryId?: string }) {
 
   if (!items.length) return null;
 
-  const isTeen = settings.age !== 'adult';
+  const isTeen = rulesAge(settings) !== 'adult';
 
   return (
     <View testID="story-shorts-row" style={{ gap: 10 }}>

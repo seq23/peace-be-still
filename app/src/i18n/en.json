@@ -81,6 +81,8 @@
   "settings.version": "Version %{version}",
   "settings.door": "Your door",
   "settings.birthYear": "Birth year",
+  "settings.ageMark": "Something said in chat set a younger age. Wrong, or 18 now? Email us.",
+  "settings.ageMark.subject": "Age correction",
   "settings.voice": "Chat voice",
   "settings.language": "Language",
   "memory.title": "What the chat remembers",

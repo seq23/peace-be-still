@@ -81,6 +81,8 @@
   "settings.version": "버전 %{version}",
   "settings.door": "나의 문",
   "settings.birthYear": "태어난 해",
+  "settings.ageMark": "채팅에서 한 말 때문에 더 어린 나이로 표시되었습니다. 잘못되었거나 이제 18세라면 이메일로 알려 주세요.",
+  "settings.ageMark.subject": "나이 정정",
   "settings.voice": "대화 목소리",
   "settings.language": "언어",
   "memory.title": "대화가 기억하는 것",

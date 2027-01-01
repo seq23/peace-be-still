@@ -81,6 +81,8 @@
   "settings.version": "版本 %{version}",
   "settings.door": "你的门",
   "settings.birthYear": "出生年份",
+  "settings.ageMark": "聊天中说过的话把这里标记为较小的年龄。如果有误，或你已满18岁，请发邮件给我们。",
+  "settings.ageMark.subject": "年龄更正",
   "settings.voice": "聊天语气",
   "settings.language": "语言",
   "memory.title": "聊天记得的内容",

@@ -61,6 +61,8 @@ export type ChatResponse = {
   upgrade?: boolean;
   /** She said she is under 18, now or before: the Worker keeps teen rules for this install, and so does the app. */
   teenRules?: boolean;
+  /** She said she is under 13: chat is closed to her, as for a typed age under 13. */
+  chatClosed?: boolean;
 };
 
 /** Null when chat is closed to her (under 13, or no door chosen yet). Only the last 12 turns travel. */

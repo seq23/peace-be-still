@@ -5,7 +5,7 @@ import { Text, TextInput } from '../../src/ui/Text';
 import type { PurchasesPackage } from 'react-native-purchases';
 import { reviewOpen, type ReviewResult } from '../../src/chat/api';
 import { PAID_CHAT_MESSAGES } from '../../src/gates';
-import { onboarded, startRoute } from '../../src/model';
+import { onboarded, rulesAge, startRoute } from '../../src/model';
 import { usePurchases } from '../../src/purchases/provider';
 import { plansFrom, type Plan } from '../../src/purchases/revenuecat';
 import { yearlySaving } from '../../src/purchases/saving';
@@ -90,11 +90,11 @@ export default function PaidScreen() {
   }, [store, preview, requested, paid]);
 
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
-  if (settings.age === 'child') return <Redirect href="/settings" />;
+  if (rulesAge(settings) === 'child') return <Redirect href="/settings" />;
 
   const busy = status === 'buying' || status === 'restoring';
   // A teen's words are never training data on any route (see chat/contract disclosureWords).
-  const teen = settings.age === 'teen';
+  const teen = rulesAge(settings) === 'teen';
   const offers = plans?.preview ?? plans?.live;
   const pkg = plans?.live?.[selected];
   const values = { price: offers?.[selected].product.priceString ?? '' };
@@ -104,7 +104,7 @@ export default function PaidScreen() {
   };
   const links = siteLinks(t.locale);
   const shop = Platform.OS === 'android' ? playCopy : appleCopy;
-  const message = status === 'pending' && settings.age === 'teen' ? 'paid.askToBuy' : statusCopy[status](shop);
+  const message = status === 'pending' && teen ? 'paid.askToBuy' : statusCopy[status](shop);
 
   return (
     <Screen>
@@ -128,7 +128,7 @@ export default function PaidScreen() {
         {/* "Private" is the chat's promise, not Made for you's: its notes go to free models first (her ruling 21 Nov
             2026), said in small print directly under the bullet it explains. */}
         {/* Chat memory is for ages 18 and over: only an adult is told the chat remembers. */}
-        {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].filter(key => key !== 'paid.chat' || settings.age === 'adult').map(key => (
+        {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].filter(key => key !== 'paid.chat' || rulesAge(settings) === 'adult').map(key => (
           <View key={key}>
             <Body size={15} muted={false}>{t(key === 'paid.nights' && madeForYou.offered ? 'paid.nightsMadeForYou' : key)}</Body>
             {key === 'paid.nights' && madeForYou.offered && <Body size={13}>{t(teen ? 'paid.madeForYouNoteTeen' : 'paid.madeForYouNote')}</Body>}
@@ -137,7 +137,7 @@ export default function PaidScreen() {
         {/* Write your own night: Mindset door, 18 and over, on a binary that has it (a teen is never sold what a teen never gets). */}
         {showsOwnNight(settings) && <Body size={15} muted={false}>{t('paid.ownNight')}</Body>}
         {showsStory(settings) && <Body size={15} muted={false}>{t('paid.ownNightStory')}</Body>}
-        {showsOwnVoice(settings) && <Body size={15} muted={false}>{t('ownVoice.plan')}</Body>}
+        {showsOwnVoice({ age: rulesAge(settings) }) && <Body size={15} muted={false}>{t('ownVoice.plan')}</Body>}
         {settings.door === 'mindset' && boardOffered(settings, boardCanRun()) && <Body size={15} muted={false}>{t('paid.board')}</Body>}
       </View>
       {paid ? <Body muted={false}>{t('paid.active')}</Body> : null}
