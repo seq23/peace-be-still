@@ -57,13 +57,15 @@ export async function check(target) {
   const shots = process.env.SHOTS_DIR ? resolve(process.env.SHOTS_DIR) : null;
   if (shots) mkdirSync(shots, { recursive: true });
   const shot = async (page, name) => { if (shots) await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true }).catch(() => undefined); };
-  async function open(path, settings, scheme = 'light', extra = {}, at = null) {
+  // `before` sets up the context (fake routes) before the page's first request.
+  async function open(path, settings, scheme = 'light', extra = {}, at = null, before = null) {
     say(`  open ${path} (${settings ? [settings.door, settings.age, settings.language].join(' ') : 'fresh'}, ${scheme})`);
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: scheme, ...extra });
     // A fixed clock where the check is about the daytime screen: from midnight to 5 AM Today is the one
     // back-to-sleep button (its own render tests), so a run after midnight UTC failed on the week count.
     if (at) await context.clock.setFixedTime(at);
     if (settings) await context.addInitScript(([key, value]) => { if (!localStorage.getItem(key)) localStorage.setItem(key, value); }, [KEY, JSON.stringify(settings)]);
+    if (before) await before(context);
     const page = await context.newPage();
     await page.goto(base + path, { waitUntil: 'commit', timeout: 60000 });
     return { page, context };
@@ -333,7 +335,9 @@ export async function check(target) {
     // 19. A chat that closes while it is being read (1 Jan 2027: saying an age under 13 in chat closed chat, and the
     // tab bar sent her to Today before the closing message and its help lines could be read; the render tests mount
     // the chat screen without the tab bar and passed). The chat server is faked; English and Mi Refugio's Spanish,
-    // an adult and a teen. The reply stays until she leaves, and the next visit has no chat.
+    // an adult and a teen. The reply stays until she leaves, and the next visit has no chat. Chat opens on one of two
+    // cards first: the private one, or the free one (the teen here, and any phone whose private-first answer is slow,
+    // as on a cold CI run), so the step takes whichever shows.
     for (const [name, settings, today] of [
       ['adult en', adult, 'Today'],
       ['teen en', { ...adult, age: 'teen', voice: 'teen' }, 'Today'],
@@ -341,23 +345,27 @@ export async function check(target) {
     ]) {
       await section(`19. chat closes while open, ${name}`, async () => {
         const noon = new Date(); noon.setHours(12, 0, 0, 0);
-        const { page, context } = await open('/today', settings, 'light', {}, noon);
         const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'cross-origin-resource-policy': 'cross-origin' };
         const replies = {
           token: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: '00000000-0000-4000-8000-000000000001' },
-          'chat/first': { private: true },
+          'chat/first': { private: name !== 'teen en' },
           'age-mark': { cleared: false },
           chat: { kind: 'answer', ai: false, fixed: true, helpLines: true, teenRules: true, chatClosed: true, text: 'TEST closing reply. Call or text 988.', scripture: [], remaining: null, limit: null, reminder: false },
         };
-        await context.route(/\/api\//, route => {
+        const { page, context } = await open('/today', settings, 'light', {}, noon, c => c.route(/\/api\//, route => {
           if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
           const path = new URL(route.request().url()).pathname.split('/api/')[1];
           return route.fulfill({ status: 200, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify(replies[path] ?? {}) });
-        });
+        }));
         const chatTab = page.locator('a[href="/chat"]');
         await chatTab.first().click({ timeout: 30000 });
         const box = page.locator('textarea');
-        await page.locator('[role=button]', { hasText: /I understand|Entiendo/ }).first().click({ timeout: 30000 });
+        const card = page.locator('[role=button]', { hasText: /I understand|Entiendo|Continue with free chat|Seguir con el chat gratis/ }).first();
+        if (!await card.waitFor({ timeout: 30000 }).then(() => true, () => false)) {
+          throw new Error(`no consent card 30 s after the Chat tab; on ${new URL(page.url()).pathname}, still loading: ${await page.locator('[data-testid=chat-loading]').count()}, screen ends: ${(await body(page)).replace(/\n+/g, ' | ').slice(-600)}`);
+        }
+        say(`   card: ${await card.innerText()}`);
+        await card.click();
         await box.fill('TEST I am 12');
         await page.getByRole('button', { name: /^(Send|Enviar)$/ }).click();
         const reply = page.getByText('TEST closing reply', { exact: false });
@@ -366,6 +374,7 @@ export async function check(target) {
         const text = await body(page);
         expect(new URL(page.url()).pathname === '/chat' && /TEST closing reply\. Call or text 988\./.test(text), `closing chat (${name}): 3 s after it closed she is on ${new URL(page.url()).pathname} and the reply with 988 is ${/TEST closing reply/.test(text) ? 'there' : 'gone'}`);
         expect(await fits(page), `closing chat (${name}) is wider than 390 px`);
+        expect(await page.locator('textarea:visible, [data-testid=chat-new]:visible').count() === 0, `closing chat (${name}): the message box or New chat is still there`);
         await shot(page, `19-chat-closed-${name.replace(' ', '-')}`);
         await page.getByText(today, { exact: true }).last().click();
         const left = await page.waitForURL(url => new URL(url).pathname === '/today', { timeout: 30000 }).then(() => true, () => false);

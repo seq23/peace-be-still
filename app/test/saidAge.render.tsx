@@ -91,11 +91,14 @@ for (const language of ['en', 'es']) {
     store.set(DISCLOSURE_KEY, 'yes');
     replies.push({ kind: 'answer', ai: false, fixed: true, helpLines: true, chatClosed: true, text: 'CLOSED-REPLY 988', scripture: [], remaining: null, limit: null, reminder: false });
     const tree = await mount(ChatTab, language, {});
+    assert.ok(tree.root.findAll(n => n.props.testID === 'chat-new').length > 0, 'New chat is there while chat is open');
     await act(async () => { tree.root.find(n => (n.type as unknown) === 'TextInput').props.onChangeText('i am 11'); });
     await act(async () => { tree.root.findAll(n => n.props.accessibilityLabel === words['chat.send'])[0].props.onPress(); await new Promise(done => setTimeout(done, 30)); });
     assert.deepEqual([saved().saidTeen, saved().saidChild], [true, true], 'the mark is kept on the phone');
     assert.equal(redirect(tree), undefined, 'the reply is not yanked away');
     assert.ok(texts(tree).includes('CLOSED-REPLY 988'), texts(tree));
+    assert.equal(tree.root.findAll(n => n.props.testID === 'chat-new').length, 0, 'no New chat to clear the reply with');
+    assert.equal(tree.root.findAll(n => (n.type as unknown) === 'TextInput').length, 0, 'no message box after it closed');
     // Next time: no chat, no plan, no memory.
     const marks = { saidTeen: true, saidChild: true };
     assert.equal(redirect(await mount(ChatTab, language, marks)), '/today');

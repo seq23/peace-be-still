@@ -290,7 +290,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
         {notPrivateNow && <Text testID="not-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.free.notPrivate'))]}>{t('chat.free.notPrivate')}</Text>}
         {!paid && firstPrivate && <Text testID="first-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.firstPrivate'))]}>{t('chat.firstPrivate')}</Text>}
       </View>
-      <Pressable accessibilityRole="button" testID="chat-new" onPress={() => { setConversation(randomUUID()); setEntries([]); }} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' }}><Text maxFontSizeMultiplier={NAME_SCALE} style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>
+      {/* Closed here and now: a new chat would clear the reply and its help lines, and there is nothing more to write. */}
+      {!childNow && <Pressable accessibilityRole="button" testID="chat-new" onPress={() => { setConversation(randomUUID()); setEntries([]); }} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' }}><Text maxFontSizeMultiplier={NAME_SCALE} style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>}
     </View>
     {entries.length === 0 && <Text style={[s.body, { color: c.muted, marginTop: 16 }]}>{t(mind ? 'chat.empty.mindset' : 'chat.empty.faith')}</Text>}
     {/* The paid card waits under the empty chat only: once she writes, the conversation is all there is. */}
@@ -348,12 +349,12 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     {left && <Text style={[s.left, { color: c.muted }]}>{t('chat.left', { count: left.remaining, limit: left.limit })}</Text>}
     <TooLong text={input} helpShown={sending || entries.some(e => e.role === 'note')} c={c} t={t} />
     {/* Focus shows on the pill's border (the accent), never as the browser's rectangle inside it. */}
-    <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
+    {!childNow && <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
       <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
       <Pressable accessibilityRole="button" accessibilityLabel={t('chat.send')} disabled={sending || closed || input.trim().length > MESSAGE_MAX} onPress={() => void send()} style={[s.send, { backgroundColor: c.accent, opacity: sending || closed || input.trim().length > MESSAGE_MAX ? 0.5 : 1 }]}>
         <Text style={{ color: c.on, fontSize: 18 }}>↑</Text>
       </Pressable>
-    </View>
+    </View>}
   </View>;
 }
 
