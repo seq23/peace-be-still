@@ -12,7 +12,8 @@
 //    /api/go/google-play, which adds 1 to D1 table store_taps (day, source, store) and 302s to the listing built
 //    by site/content/store-links.mjs from site/config/store.json only (Apple pt/ct/mt=8 and Play referrer= kept).
 //    The source is the page the person tapped on: its own ?utm_source=/?src= tag (the same-origin Referer
-//    carries it), else a Threads/Instagram/Facebook Referer, else "direct". A ct, ppid or Play listing that is not ours
+//    carries it), else a Threads/Instagram/Facebook Referer, else "facebook" when that page carries one of our
+//    Facebook Page tags, else "direct". A ct, ppid or Play listing that is not ours
 //    is dropped, so the target never carries anything else from the request. While a store has no URL, /api/go/
 //    answers 302 to /#get-the-app and counts nothing. /api/go/ is never a page view (4). A failed count never
 //    stops the 302. GET /api/social-visits answers the 28-day taps in its "store" block.
@@ -267,7 +268,8 @@ export function tapSource(request, store = STORE) {
   // Our own page: its query names the channel the person arrived from. Another site: its host.
   const src = from && from.hostname === APEX ? socialOf(from, null) : socialOf(new URL(`https://${APEX}/`), from?.href ?? "");
   const tag = pageTag(request);
-  return { source: src ?? "direct", store: go.kind, ...(tag ? { tag } : {}) };
+  // A later page keeps only the Page's tag, and every Page is a Facebook one (PAGE_TAGS).
+  return { source: src ?? (tag ? "facebook" : "direct"), store: go.kind, ...(tag ? { tag } : {}) };
 }
 
 export async function countTap(request, env, store = STORE) {

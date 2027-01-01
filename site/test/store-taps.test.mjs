@@ -218,6 +218,19 @@ test("a made-up tag, or a tag on another site's address, changes nothing and cou
   assert.equal(storeTarget("play", BOTH, { page: "fb-made-up" }), PLAY);
 });
 
+test("a tap after a second page, where only the Page's tag is left, is counted as Facebook in the store total", async () => {
+  const env = mkEnv();
+  const store = async () => (await (await hit(env, new Request("https://peacebestillapp.com/api/social-visits"))).json()).store;
+  await hit(env, tap("/api/go/app-store?ct=home", from("/about?ct=fb-hush-harbor")));
+  assert.deepEqual(rows(env).map((r) => [r.source, r.n]), [["facebook", 1]]);
+  assert.equal((await store()).total, 1);
+  assert.deepEqual((await store()).pages["fb-hush-harbor"], { ios: 1, play: 0 });
+  // A name that is not a Page's is not Facebook.
+  await hit(env, tap("/api/go/app-store?ct=home", from("/about?ct=fb-made-up")));
+  assert.equal((await store()).total, 1);
+  assert.equal((await store()).sources.direct, 1);
+});
+
 test("when the per-Page counts cannot be read, pages is null with the reason, never 0, and the totals still answer", async () => {
   const DB = d1();
   for (const f of migrations().filter((f) => !f.startsWith("0004"))) DB.db.exec(readFileSync(new URL(f, MIG), "utf8"));

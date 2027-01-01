@@ -223,6 +223,7 @@ function renderIndex(lang, list) {
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${BASE}${path}">
 <meta property="og:image" content="${BASE}/${linkPicture({ path, lang, door: "neutral" })}">
+<meta property="og:image:alt" content="${esc(PICTURE_ALT[linkPicture({ path, lang, door: "neutral" })])}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

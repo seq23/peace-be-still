@@ -27,8 +27,21 @@ export const HUSH_PATHS = new Set([
   "/questions/who-are-black-people-in-the-bible/",
 ]);
 
-// What each Bible picture shows, for someone who cannot see it.
+// What each picture shows, for someone who cannot see it, in the picture's own language.
 export const PICTURE_ALT = {
+  // The country pages are neutral, so these words leave out the two the picture has for the second choice.
+  "og.png": "Peace Be Still. A great calm, every night: whispered Psalms and Bible chat, or Imagination Nights. On the App Store and Google Play.",
+  "og-es.png": "Peace Be Still. La Biblia o la manifestación. Una gran calma, cada noche. Salmos susurrados y chat bíblico, o Imagination Nights para manifestar. Ya está en el App Store y en Google Play.",
+  "og-brand.png": "Peace Be Still. A great calm, every night. On the App Store and Google Play.",
+  "og-brand-es.png": "Peace Be Still. Una gran calma, cada noche. Ya está en el App Store y en Google Play.",
+  "og-mindset.png": "Peace Be Still. Fall asleep inside the scene you hope for. Whispered manifesting nights, one free every week. On the App Store and Google Play. Beside the words, an audio player.",
+  "og-mindset-es.png": "Peace Be Still. Duérmete imaginando lo que deseas. Sesiones susurradas para manifestar, una gratis cada semana. Ya está en el App Store y en Google Play. Al lado, un reproductor de audio.",
+  "og-mindset-ko.png": "Peace Be Still 로고와 ‘원하는 장면을 그리며 잠드는 밤’이라는 문구. 속삭이는 목소리로 듣는 끌어당김 명상, 영어·스페인어 음성, 매주 한 편 무료. 옆에는 오디오 재생 화면",
+  "og-mindset-zh.png": "Peace Be Still 标志和“在向往的画面里，慢慢入睡”字样。睡前显化，轻声引导，英语或西班牙语朗读，每周免费听一晚。旁边是一个音频播放器",
+  "og-plain.png": "The Peace Be Still logo and name. On the App Store and Google Play.",
+  "og-plain-es.png": "El logotipo y el nombre de Peace Be Still. Ya está en el App Store y en Google Play.",
+  "og-plain-ko.png": "Peace Be Still 로고와 이름. App Store와 Google Play에 있어요.",
+  "og-plain-zh.png": "Peace Be Still 标志和名称。已在 App Store 和 Google Play 上架。",
   "og-hush-harbor.jpg": "Hush Harbor · Black Bible Chat & Stories. Bible stories in a Black church voice. A painting of a Black family at a child’s bedside.",
   "og-faith.jpg": "Peace Be Still. God’s Word, whispered as you fall asleep. A painting of two men talking by lamplight.",
   "og-mi-refugio.jpg": "Mi Refugio · Biblia y Chat en Español. La Palabra de Dios, en susurros, mientras te duermes. Pintura de dos hombres que conversan a la luz de una lámpara.",
