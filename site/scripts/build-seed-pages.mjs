@@ -333,5 +333,23 @@ for (const [zh, en] of Object.entries(EN_TWIN)) {
   if (!/<link\b[^>]*rel="canonical"[^>]*>\n?/.test(html)) { console.error(`NAMED STOP [TWIN_NO_CANONICAL] ${en}`); process.exit(1); }
   writeFileSync(f, html.replace(/<link\b[^>]*rel="canonical"[^>]*>\n?/, (c) => `${c.trimEnd()}\n${links}\n`));
 }
+// The Search Loop engine writes its pages with a share picture and no words for it. This builder is its
+// post_build_command, so a new page gets its picture's description here, and an old one is rewritten so it
+// follows store.json like every built page.
+for (const slug of readdirSync(join(pub, "questions"))) {
+  const f = join(pub, "questions", slug, "index.html");
+  if (!existsSync(f)) continue;
+  const html = readFileSync(f, "utf8");
+  if (!html.includes('class="search-loop-page"')) continue;
+  const metas = [...html.matchAll(/<meta\b[^>]*>/g)].map((m) => m[0]);
+  const image = metas.find((m) => /\bproperty="og:image"/.test(m));
+  const alt = pictureAlt(image?.match(/\bcontent="[^"]*\/([^"/]+)"/)?.[1]);
+  if (!alt) continue;
+  const old = metas.find((m) => /\bproperty="og:image:alt"/.test(m));
+  const out = old
+    ? html.replace(old, () => old.replace(/\bcontent="[^"]*"/, () => `content="${esc(alt)}"`))
+    : html.replace(image, () => `${image}\n<meta property="og:image:alt" content="${esc(alt)}">`);
+  if (out !== html) writeFileSync(f, out);
+}
 const cta = applyCta();
 console.log(`OUTPUT build-seed-pages: ${PAGES.length} pages + ${COUNTRY.length} country pages + 2 indexes + ${legal.length} legal pages; store CTA on ${cta} pages`);

@@ -5,8 +5,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { storeConfig, storeState } from "../content/parts.mjs";
-import { PICTURE_ALT, pictureAlt } from "../content/link-pictures.mjs";
+import { STORE_STATES, storeConfig, storeState } from "../content/parts.mjs";
+import { HOME_ALT, PICTURE_ALT, pictureAlt } from "../content/link-pictures.mjs";
 import { LOCK, OG, PUB, SRC, ogLine, sha } from "../scripts/og-render.mjs";
 
 test("every share picture was drawn in today's store state, from the one store line", () => {
@@ -70,11 +70,7 @@ test("the Korean and Chinese descriptions name the painting, not only the headli
 });
 
 test("each share picture is described in words where it is shared", () => {
-  // The Search Loop engine (content first in a tag) gives a new page its default picture and no words:
-  // such a page is not a failure until the engine writes them, or every weekly run would turn main red.
-  const engine = JSON.parse(readFileSync(join(SRC, "..", "..", "search-loop.config.json"), "utf8")).template.og_image.url.split("/").pop();
-  const byEngine = (html) => /<meta content="[^"]*" property="og:image"/.test(html);
-  const without = PAGES.filter((p) => p.shown.length && !meta(p.html, "og:image:alt")[0] && !(byEngine(p.html) && p.shown[0] === engine));
+  const without = PAGES.filter((p) => p.shown.length && !meta(p.html, "og:image:alt")[0]);
   assert.deepEqual(without.map((p) => p.f), [], "a share picture with no description");
   for (const [file, alt] of Object.keys(PICTURE_ALT).map((f) => [f, pictureAlt(f)])) {
     const pages = showing(file);
@@ -82,11 +78,35 @@ test("each share picture is described in words where it is shared", () => {
     const text = (v) => v.replaceAll("&amp;", "&");
     for (const f of pages) {
       const { html } = PAGES.find((p) => p.f === f);
-      if (file === engine && byEngine(html) && !meta(html, "og:image:alt").length) continue;
-      assert.deepEqual(meta(html, "og:image:alt").map(text), [alt], `${f}: og:image:alt`);
+      const want = f === "index.html" ? pictureAlt(file, undefined, { home: true }) : alt;
+      assert.deepEqual(meta(html, "og:image:alt").map(text), [want], `${f}: og:image:alt`);
       for (const other of [...meta(html, "twitter:image"), ...meta(html, "og:image")]) assert.ok(other.endsWith(`/${file}`), `${f}: ${other}`);
     }
   }
+});
+
+test("every picture description follows all four store states and types no store name", () => {
+  let checked = 0;
+  for (const [state, urls] of Object.entries(STORE_STATES)) {
+    const store = { ...storeConfig(), ...urls };
+    for (const [file, home] of [...Object.keys(PICTURE_ALT).map((f) => [f, false]), ...Object.keys(HOME_ALT).map((f) => [f, true])]) {
+      const { src, lang } = OG.find((o) => o.file === file);
+      const alt = pictureAlt(file, store, { home });
+      const line = ogLine(lang, store);
+      const drawn = readFileSync(join(SRC, src), "utf8").includes("{{stores.line}}");
+      if (drawn) assert.ok(alt.includes(line), `${file} (${state}): the picture says "${line}" and its description does not`);
+      assert.doesNotMatch(alt.replace(line, ""), /App Store|Google Play|Play Store|\{\{/, `${file} (${state}): a store named by hand`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 40, `only ${checked} descriptions checked`);
+});
+
+test("the English home description says the picture's headline", () => {
+  const picture = readFileSync(join(SRC, "og-en.html"), "utf8");
+  const headline = /<h1>([\s\S]*?)<br/.exec(picture)?.[1].trim();
+  assert.ok(headline, "og-en.html has a headline");
+  assert.ok(meta(built("index.html"), "og:image:alt")[0]?.includes(headline), headline);
 });
 
 test("a new page gets the picture of neither side, and no mindset page shows a Bible picture", () => {

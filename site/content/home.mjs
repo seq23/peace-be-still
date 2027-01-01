@@ -208,7 +208,7 @@ export function homeHtml(lang, store = storeConfig()) {
 <meta property="og:image" content="${BASE}/${t.og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(pictureAlt(t.og, store))}">
+<meta property="og:image:alt" content="${esc(pictureAlt(t.og, store, { home: true }))}">
 <meta property="og:locale" content="${t.locale}">
 <meta property="og:locale:alternate" content="${es ? "en_US" : "es_US"}">
 <meta name="twitter:card" content="summary_large_image">
