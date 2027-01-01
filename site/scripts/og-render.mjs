@@ -16,6 +16,11 @@ export const OG = [
   { src: "og-ko.html", png: "og-ko.png", lang: "ko" },
   { src: "og-zh.html", png: "og-zh.png", lang: "zh-Hans" },
   { src: "og-prayer-points.html", png: "og-prayer-points.png", lang: "en" },
+  // No headline: for a page whose subject must not sit under a verse, a prayer or a sales line.
+  { src: "og-plain.html", png: "og-plain.png", lang: "en" },
+  { src: "og-plain-es.html", png: "og-plain-es.png", lang: "es" },
+  { src: "og-plain-ko.html", png: "og-plain-ko.png", lang: "ko" },
+  { src: "og-plain-zh.html", png: "og-plain-zh.png", lang: "zh-Hans" },
 ];
 const here = new URL("..", import.meta.url).pathname;
 export const SRC = join(here, "assets-src"), PUB = join(here, "public"), LOCK = join(SRC, "og.lock.json");

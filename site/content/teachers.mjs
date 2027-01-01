@@ -72,7 +72,7 @@ export const SPEC = [
     related: ["/questions/369-method/","/questions/whisper-method/","/questions/manifest-a-specific-person/","/questions/lotus-method/","/questions/how-to-manifest/","/mindset/"] },
   { id: "lotus-method", kind: "mind", group: "meth", keys: ["nights","own","words","journal"], sources: [], verses: [],
     related: ["/questions/369-method/","/questions/whisper-method/","/questions/manifest-a-specific-person/","/questions/sock-method/","/questions/how-to-manifest/","/mindset/"] },
-  { id: "o-method-manifestation", kind: "mind", group: "meth", keys: ["nights","own","journal"], sources: [], verses: [],
+  { id: "o-method-manifestation", plainPicture: true, kind: "mind", group: "meth", keys: ["nights","own","journal"], sources: [], verses: [],
     related: ["/questions/369-method/","/questions/whisper-method/","/questions/manifest-a-specific-person/","/questions/sock-method/","/questions/lotus-method/","/questions/how-to-manifest/"] },
   { id: "neville-goddard", kind: "bridge", group: "nev", keys: ["nights","own","words","journal"], noLink: "nev", sources: ["nev","kjv"], verses: ["MAR 11:24","ROM 4:17"],
     related: ["/questions/neville-goddard-books/","/questions/what-is-the-law-of-assumption/","/questions/neville-goddard-techniques/","/questions/manifesting-and-the-bible/","/questions/is-manifesting-christian/","/questions/bible-verses-about-manifesting/","/questions/law-of-attraction-in-the-bible/","/questions/sats-method/","/mindset/"] },
@@ -127,6 +127,8 @@ export function textIssues(texts = TEXTS) {
   if (bad.length) throw new Error(`NAMED STOP [TEACHER_TEXT]\n${bad.join("\n")}`);
 }
 
+// A sexual topic: its shared link must not show a verse, a prayer or a sales line (1 Jan 2027).
+const PLAIN = { en: "og-plain.png", es: "og-plain-es.png", ko: "og-plain-ko.png", "zh-Hans": "og-plain-zh.png" };
 const pathOf = (lang, id) => PATH[lang](id, TEXTS[lang].pages[id]);
 const relOf = (lang, list) => (lang === "en" ? list : list.map((r) => (r.startsWith("/questions/") && IDS.has(r.split("/")[2]) ? pathOf(lang, r.split("/")[2]) : TWIN[r]?.[lang])).filter(Boolean));
 
@@ -139,7 +141,7 @@ function build(lang) {
       : [t.app[0], `<p>${t.app[1]}</p>\n${s.kind === "bridge" ? `<p>${w.bridge}</p>\n` : ""}${s.noLink ? w.noLink[s.noLink] : ""}<ul>\n${s.keys.map((k) => w.feat[k]).join("\n")}\n</ul>\n${w.price}\n${w.get}`];
     const door = s.kind === "faith" ? "faith" : "mindset";
     return {
-      ...w.dates, lang, door, ...(door === "mindset" ? { listed: false } : {}), group: w.groups[s.group || "faith"],
+      ...w.dates, lang, door, ...(s.plainPicture ? { og: PLAIN[lang] } : {}), ...(door === "mindset" ? { listed: false } : {}), group: w.groups[s.group || "faith"],
       ...Object.fromEntries(FIELDS.map((k) => [k, t[k]])),
       sections: [...t.sections.map(([h, b]) => [h, fill(b)]), last],
       faq: t.faq.map(([q, a]) => [q, fill(a)]),
