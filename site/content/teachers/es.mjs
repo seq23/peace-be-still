@@ -536,7 +536,7 @@ export const pages = {
     faq: [
       ["¿Quién fue Neville Goddard?", "Un conferencista y autor nacido en Barbados (1905-1972) que enseñó que la imaginación crea la experiencia; su enseñanza se conoce como la ley de la asunción."],
       ["¿Cuál es el libro más famoso de Neville Goddard?", "Feeling Is the Secret (El sentir es el secreto, 1944) es el más leído, junto con The Power of Awareness y At Your Command."],
-      ["¿Hay una app con los métodos de Neville Goddard?", "Peace Be Still tiene noches susurradas para SATS, vivir en el final y la revisión, y puede sumar un versículo de la Reina-Valera 1909 si lo quieres. No tiene vínculo con los herederos de Neville Goddard."],
+      ["¿Hay una app con los métodos de Neville Goddard?", "Peace Be Still tiene noches susurradas para SATS, vivir en el final y la revisión. Si quieres, un versículo de la Reina-Valera 1909 se suma a tu frase de la mañana y a las respuestas del chat. No tiene vínculo con los herederos de Neville Goddard."],
     ],
   },
   "neville-goddard-books": {
@@ -566,7 +566,7 @@ export const pages = {
     faq: [
       ["¿Qué libro de Neville Goddard leo primero?", "Feeling Is the Secret: es corto y práctico."],
       ["¿Cuántos libros escribió Neville Goddard?", "Unos diez libros cortos, de At Your Command (1939) a Resurrection (1966), además de muchas conferencias publicadas."],
-      ["¿Hay una app para practicar los libros de Neville?", "Peace Be Still tiene noches susurradas para sus métodos y un versículo opcional de la Reina-Valera 1909, en el App Store y en Google Play."],
+      ["¿Hay una app para practicar los libros de Neville?", "Peace Be Still tiene noches susurradas para sus métodos y un versículo opcional de la Reina-Valera 1909 en tu frase de la mañana y en las respuestas del chat, en el App Store y en Google Play."],
     ],
   },
   "bible-affirmations": {

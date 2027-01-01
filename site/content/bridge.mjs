@@ -85,7 +85,7 @@ ${V("JAM 2:17")}
 ${V("PRO 10:4")}
 <p>Read honestly, these verses tie provision to God and to diligent work. No verse promises a sum of money for believing.</p>
 ${HONEST}`],
-      app("Read these verses beside your hopes, in one app", "In Peace Be Still you can keep a verse with your morning line and your night scene."),
+      app("Read these verses beside your hopes, in one app", "In Peace Be Still you can keep a verse with your morning line and your chat answers."),
     ],
     faq: [
       ["What is the Bible verse about manifesting?", "Hebrews 11:1 and Mark 11:24 are the two most quoted: faith as the substance of things hoped for, and believing as you pray. Romans 12:2, Proverbs 4:23 and Habakkuk 2:2 are close behind."],

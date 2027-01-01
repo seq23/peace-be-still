@@ -88,7 +88,7 @@ test("the Mindset bridge pages bring in the Word only as stored King James verse
     assert.match(html, new RegExp(`<blockquote class="verse" data-ref="[1-3A-Z]{3} \\d+:\\d+(?:-\\d+)?" data-tr="${tr}">`), `${rel}: no stored ${tr} verse`);
     assert.match(words(html), sells, `${rel}: does not sell the bridge`);
     // The night sessions never get a verse (only Daily.tsx and chat read the switch), so no page may say they do.
-    assert.doesNotMatch(words(html), /(King James|KJV) verse[^.]*\bnight/i, `${rel}: says a verse joins the nights`);
+    assert.doesNotMatch(words(html), /\bverse\b[^.]*\b(night scene|your night|the nights)\b/i, `${rel}: says a verse joins the nights`);
   }
 });
 
