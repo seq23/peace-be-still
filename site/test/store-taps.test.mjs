@@ -188,7 +188,7 @@ const from = (path) => ({ Referer: `https://peacebestillapp.com${path}` });
 const location = async (env, path, headers) => (await hit(env, tap(path, headers))).headers.get("Location");
 
 test("a Facebook Page's tag goes from the landing page to both store links, and is counted under its name", async () => {
-  for (const [page, tag] of [["/black-bible-chat/", "fb-hush-harbor"], ["/es/chat-biblico-gratis/", "fb-mi-refugio"], ["/mindset/", "fb-imagination-nights"], ["/best-bible-app-for-sleep/", "fb-peace-be-still"]]) {
+  for (const [page, tag] of [["/black-bible-chat/", "fb-hush-harbor"], ["/es/chat-biblico-gratis/", "fb-mi-refugio"], ["/mindset/", "fb-imagination-nights"], ["/best-bible-app-for-sleep/", "fb-peace-be-still"], ["/ko/", "fb-saebyeok"]]) {
     const env = mkEnv();
     const landed = from(`${page}?utm_source=facebook&ct=${tag}`);
     const ios = await location(env, "/api/go/app-store?ct=top-black-bible-chat", landed);

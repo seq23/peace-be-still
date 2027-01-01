@@ -26,7 +26,7 @@ function inStorefront(url, kind, sf) {
 }
 
 /** The tags our Facebook Pages' links carry (?ct= on the page they open). Exact values only: anything else is ignored. */
-export const PAGE_TAGS = ["fb-peace-be-still", "fb-hush-harbor", "fb-mi-refugio", "fb-imagination-nights"];
+export const PAGE_TAGS = ["fb-peace-be-still", "fb-hush-harbor", "fb-mi-refugio", "fb-imagination-nights", "fb-saebyeok"];
 
 /** The listing URL with its campaign tags (Apple App Analytics reads pt + ct; Play reads the referrer's utm fields).
  *  A Facebook Page's tag (page) is the campaign when there is one; Play keeps the site page's own campaign as
