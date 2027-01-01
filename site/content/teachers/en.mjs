@@ -521,7 +521,7 @@ export const pages = {
     faq: [
       ["Who was Neville Goddard?", "A Barbados-born lecturer and author (1905-1972) who taught that imagination creates experience; his teaching is known as the law of assumption."],
       ["What is Neville Goddard's most famous book?", "Feeling Is the Secret (1944) is the most read, with The Power of Awareness and At Your Command."],
-      ["Is there an app with Neville Goddard's methods?", "Peace Be Still has whispered nights for SATS, living in the end and revision, and can add a King James verse if you want it. It is not linked with Neville Goddard's estate."],
+      ["Is there an app with Neville Goddard's methods?", "Peace Be Still has whispered nights for SATS, living in the end and revision. If you want it, a King James verse can join your morning line and chat answers. It is not linked with Neville Goddard's estate."],
     ],
   },
   "neville-goddard-books": {
@@ -550,7 +550,7 @@ export const pages = {
     faq: [
       ["Which Neville Goddard book should I read first?", "Feeling Is the Secret: it is short and practical."],
       ["How many books did Neville Goddard write?", "About ten short books, from At Your Command (1939) to Resurrection (1966), plus many published lectures."],
-      ["Is there an app to practise Neville's books?", "Peace Be Still has whispered nights for his methods and an optional King James verse, on the App Store and Google Play."],
+      ["Is there an app to practise Neville's books?", "Peace Be Still has whispered nights for his methods, and an optional King James verse in your morning line and chat answers, on the App Store and Google Play."],
     ],
   },
   "bible-affirmations": {

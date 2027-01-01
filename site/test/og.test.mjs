@@ -77,6 +77,14 @@ test("each Bible picture is described in words where it is shared", () => {
   }
 });
 
+test("a new page gets the picture of neither side, and no mindset page shows a Bible picture", () => {
+  const engine = JSON.parse(readFileSync(join(SRC, "..", "..", "search-loop.config.json"), "utf8")).template.og_image.url;
+  assert.equal(engine, "https://peacebestillapp.com/og-brand.png", "search-loop's default picture for a new page");
+  const mindset = PAGES.filter((p) => meta(p.html, "pbs:door")[0] === "mindset");
+  assert.ok(mindset.length > 20, "mindset pages were read");
+  assert.deepEqual(mindset.filter((p) => p.shown.some((s) => ["og-faith.jpg", "og-mi-refugio.jpg", "og-hush-harbor.jpg"].includes(s))).map((p) => p.f), []);
+});
+
 // Every <meta> of a built page, whichever order its attributes are written in.
 const metas = (html) => [...html.matchAll(/<meta\b[^>]*>/g)].map(([t]) => ({
   key: /\b(?:name|property)="([^"]*)"/.exec(t)?.[1], content: /\bcontent="([^"]*)"/.exec(t)?.[1] || "" }));
