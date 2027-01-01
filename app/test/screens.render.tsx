@@ -910,21 +910,21 @@ test('the clock and battery are right before the app is: the spinner and a faile
   await act(async () => tree.unmount());
 });
 
-test('settings has help, privacy, terms and the version; a child gets no page that shows prices', async () => {
+test('settings has help, privacy, the crisis protocol, terms and the version; a child gets no page that shows prices and no chat row', async () => {
   (globalThis as any).__pbsExpoConfig = { version: '9.8.7' };
   const opened: string[] = [];
   const openURL = (globalThis as any).__pbsOpenURL;
   (globalThis as any).__pbsOpenURL = (url: string) => { opened.push(url); };
   try {
-    for (const [language, words, help, privacy, terms] of [
-      ['en', en, '/support', '/privacy', '/terms'],
-      ['es', es, '/es/soporte', '/es/privacidad', '/es/terminos'],
-      ['ko', ko, '/support', '/privacy', '/terms'],
+    for (const [language, words, help, privacy, crisis, terms] of [
+      ['en', en, '/support', '/privacy', '/crisis', '/terms'],
+      ['es', es, '/es/soporte', '/es/privacidad', '/es/crisis', '/es/terminos'],
+      ['ko', ko, '/support', '/privacy', '/crisis', '/terms'],
     ] as const) {
       opened.length = 0;
       const tree = await mount('settings', { ...base, language, journey: 'psalm-nights' });
-      for (const label of [words['settings.help'], words['paid.privacy'], words['paid.terms']]) await press(tree, label);
-      assert.deepEqual(opened, [help, privacy, terms].map(path => 'https://peacebestillapp.com' + path), language);
+      for (const label of [words['settings.help'], words['paid.privacy'], words['settings.crisis'], words['paid.terms']]) await press(tree, label);
+      assert.deepEqual(opened, [help, privacy, crisis, terms].map(path => 'https://peacebestillapp.com' + path), language);
       assert.ok(texts(tree).includes(words['settings.version'].replace('%{version}', '9.8.7')), language);
     }
     const child = await mount('settings', { ...base, age: 'child', journey: 'psalm-nights' });
@@ -932,6 +932,9 @@ test('settings has help, privacy, terms and the version; a child gets no page th
     assert.ok(rows.includes(en['paid.privacy']));
     assert.ok(!rows.includes(en['settings.help']));
     assert.ok(!rows.includes(en['paid.terms']));
+    assert.ok(!rows.includes(en['settings.crisis']));
+    const teen = await mount('settings', { ...base, age: 'teen', journey: 'psalm-nights' });
+    assert.ok(host(teen, 'Pressable').map(n => n.props['aria-label']).includes(en['settings.crisis']));
   } finally {
     delete (globalThis as any).__pbsExpoConfig;
     (globalThis as any).__pbsOpenURL = openURL;

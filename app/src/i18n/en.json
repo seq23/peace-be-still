@@ -77,6 +77,7 @@
   "more.journal": "Journal",
   "settings.title": "Settings",
   "settings.helpPrivacy": "Help and privacy",
+  "settings.crisis": "Crisis protocol",
   "settings.help": "Help",
   "settings.version": "Version %{version}",
   "settings.door": "Your door",

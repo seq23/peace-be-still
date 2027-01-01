@@ -69,6 +69,8 @@ export default function SettingsScreen() {
         <Label>{t('settings.helpPrivacy')}</Label>
         {grown ? <LinkRow label={t('settings.help')} onPress={() => open(links.help)} /> : null}
         <LinkRow label={t('paid.privacy')} onPress={() => open(links.privacy)} />
+        {/* Chat is for 13 and over, so its crisis protocol is linked for every age that can chat. */}
+        {grown ? <LinkRow label={t('settings.crisis')} onPress={() => open(links.crisis)} /> : null}
         {grown ? <LinkRow label={t('paid.terms')} onPress={() => open(links.terms)} /> : null}
         {linkFailed ? <Body size={14}>{t('paid.linkFailed')}</Body> : null}
         {version ? <Body size={14}>{t('settings.version', { version })}</Body> : null}
