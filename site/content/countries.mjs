@@ -15,7 +15,7 @@
 import { readFileSync } from "node:fs";
 import { facts, BASE, fillStores, headerHtml, footerHtml, storeCtaHtml, storeHeroHtml, sourceOf, snippetFindings, STORE_STATES } from "./parts.mjs";
 import { V } from "./scripture.mjs";
-import { PICTURE_ALT } from "./link-pictures.mjs";
+import { pictureAlt } from "./link-pictures.mjs";
 import * as EN from "./countries/en.mjs";
 import * as KO from "./countries/ko.mjs";
 import * as TW from "./countries/zh-Hant-TW.mjs";
@@ -133,7 +133,7 @@ export function countryHtml(s) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}/${s.og}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">${PICTURE_ALT[s.og] ? `\n<meta property="og:image:alt" content="${esc(PICTURE_ALT[s.og])}">` : ""}
+<meta property="og:image:height" content="630">${pictureAlt(s.og) ? `\n<meta property="og:image:alt" content="${esc(pictureAlt(s.og))}">` : ""}
 <meta property="og:locale" content="${s.locale}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>

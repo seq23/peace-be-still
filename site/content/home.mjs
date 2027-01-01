@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { BASE, facts, fillStores, footerHtml, headerHtml, orgSameAs, priceLine, privacyClaim, storeConfig } from "./parts.mjs";
 import { SPEC as COUNTRIES } from "./countries.mjs";
 import { Q, cite } from "./scripture.mjs";
+import { pictureAlt } from "./link-pictures.mjs";
 
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
 const F = facts();
@@ -207,6 +208,7 @@ export function homeHtml(lang, store = storeConfig()) {
 <meta property="og:image" content="${BASE}/${t.og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(pictureAlt(t.og, store))}">
 <meta property="og:locale" content="${t.locale}">
 <meta property="og:locale:alternate" content="${es ? "en_US" : "es_US"}">
 <meta name="twitter:card" content="summary_large_image">
