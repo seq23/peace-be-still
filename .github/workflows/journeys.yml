@@ -11,7 +11,7 @@ permissions:
   contents: read
 env:
   # seq-bin at the commit whose scroll check waits for a late scroll and reads a tall page to its end (seq-bin #546, #548).
-  JOURNEYS_REF: cb5695faa95aee09ed82d40bb981ba00437e49d0
+  JOURNEYS_REF: fe22e9996e59fb3276f1f78365c139b738cb4f05
 jobs:
   walk:
     runs-on: ubuntu-latest
