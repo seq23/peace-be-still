@@ -164,7 +164,7 @@ test('chat: production top level unchanged; staging has its own D1 and R2, no ro
   assert.equal(c.name, 'peace-be-still-chat');
   assert.equal(c.d1_databases[0].database_id, '472cc560-8ee6-43fd-89ca-21953d4400de');
   assert.equal(c.r2_buckets[0].bucket_name, 'pbs-story-art');
-  assert.equal(c.routes.length, 11);
+  assert.equal(c.routes.length, 12);
   assert.deepEqual(c.triggers.crons, ['0 * * * *']);
   assert.ok(c.ai);
   assert.equal(c.vars.APP_ENV, undefined, 'production must never carry APP_ENV');
