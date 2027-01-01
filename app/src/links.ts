@@ -1,4 +1,4 @@
-// The public pages the app opens. Help, privacy and terms exist in English and Spanish; other languages read English.
+// The public pages the app opens. Help, privacy, terms and the crisis protocol exist in English and Spanish; other languages read English.
 export function siteLinks(language: string) {
   const site = 'https://peacebestillapp.com';
   const es = language === 'es';
@@ -6,5 +6,6 @@ export function siteLinks(language: string) {
     help: site + (es ? '/es/soporte' : '/support'),
     privacy: site + (es ? '/es/privacidad' : '/privacy'),
     terms: site + (es ? '/es/terminos' : '/terms'),
+    crisis: site + (es ? '/es/crisis' : '/crisis'),
   };
 }
