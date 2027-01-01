@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { storeConfig, storeState } from "../content/parts.mjs";
-import { PICTURE_ALT } from "../content/link-pictures.mjs";
+import { PICTURE_ALT, pictureAlt } from "../content/link-pictures.mjs";
 import { LOCK, OG, PUB, SRC, ogLine, sha } from "../scripts/og-render.mjs";
 
 test("every share picture was drawn in today's store state, from the one store line", () => {
@@ -76,7 +76,7 @@ test("each share picture is described in words where it is shared", () => {
   const byEngine = (html) => /<meta content="[^"]*" property="og:image"/.test(html);
   const without = PAGES.filter((p) => p.shown.length && !meta(p.html, "og:image:alt")[0] && !(byEngine(p.html) && p.shown[0] === engine));
   assert.deepEqual(without.map((p) => p.f), [], "a share picture with no description");
-  for (const [file, alt] of Object.entries(PICTURE_ALT)) {
+  for (const [file, alt] of Object.keys(PICTURE_ALT).map((f) => [f, pictureAlt(f)])) {
     const pages = showing(file);
     assert.ok(pages.length > 0, `${file}: on no page`);
     const text = (v) => v.replaceAll("&amp;", "&");

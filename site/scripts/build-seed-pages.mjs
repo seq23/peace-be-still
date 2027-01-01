@@ -13,7 +13,7 @@ import { legalPages } from "../content/legal.mjs";
 import { EN_TWIN, twinAlts } from "../content/diaspora-zh.mjs";
 import { homeHtml } from "../content/home.mjs";
 import { countryPages } from "../content/countries.mjs";
-import { PICTURE_ALT, linkPicture } from "../content/link-pictures.mjs";
+import { linkPicture, pictureAlt } from "../content/link-pictures.mjs";
 
 const pub = process.env.PBS_SITE_OUT || new URL("../public/", import.meta.url).pathname; // PBS_SITE_OUT: site/test/built-pages.test.mjs builds into a copy
 const ENTITY = JSON.parse(readFileSync(new URL("../../entity.json", import.meta.url), "utf8"));
@@ -138,7 +138,7 @@ ${shorts.map((v) => `      <figure class="short-card">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}/${og}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">${p.ogAlt || PICTURE_ALT[og] ? `\n<meta property="og:image:alt" content="${esc(p.ogAlt || PICTURE_ALT[og])}">` : ""}
+<meta property="og:image:height" content="630">${p.ogAlt || pictureAlt(og) ? `\n<meta property="og:image:alt" content="${esc(p.ogAlt || pictureAlt(og))}">` : ""}
 <meta property="og:locale" content="${{ en: "en_US", es: "es_US", ko: "ko_KR", "zh-Hans": "zh_CN" }[p.lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -223,7 +223,7 @@ function renderIndex(lang, list) {
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${BASE}${path}">
 <meta property="og:image" content="${BASE}/${linkPicture({ path, lang, door: "neutral" })}">
-<meta property="og:image:alt" content="${esc(PICTURE_ALT[linkPicture({ path, lang, door: "neutral" })])}">
+<meta property="og:image:alt" content="${esc(pictureAlt(linkPicture({ path, lang, door: "neutral" })))}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
