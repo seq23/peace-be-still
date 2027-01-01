@@ -32,6 +32,8 @@ export const PICTURE_ALT = {
   "og-hush-harbor.jpg": "Hush Harbor · Black Bible Chat & Stories. Bible stories in a Black church voice. A painting of a Black family at a child’s bedside.",
   "og-faith.jpg": "Peace Be Still. God’s Word, whispered as you fall asleep. A painting of two men talking by lamplight.",
   "og-mi-refugio.jpg": "Mi Refugio · Biblia y Chat en Español. La Palabra de Dios, en susurros, mientras te duermes. Pintura de dos hombres que conversan a la luz de una lámpara.",
+  "og-ko.png": "Peace Be Still 로고와 ‘새벽 5시의 기도, 어디에 있든’이라는 문구, 옆에는 동트기 전 창가 탁자에 펼쳐진 성경과 안경, 켜진 스탠드, 빈 의자를 그린 그림",
+  "og-zh.png": "Peace Be Still 标志和“夜里睡不着的时候，有一节经文陪你”字样，旁边是一幅画：天亮前窗边的桌上，一本翻开的圣经、一副眼镜和一盏亮着的台灯",
 };
 
 const PICTURES = {

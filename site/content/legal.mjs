@@ -5,6 +5,7 @@
 // paths here are also what the store listings link (site/scripts/store-set.mjs --es-legal).
 import { readFileSync } from "node:fs";
 import { BASE, headerHtml, footerHtml } from "./parts.mjs";
+import { PICTURE_ALT } from "./link-pictures.mjs";
 
 const legalDir = new URL("../../legal/", import.meta.url);
 
@@ -153,7 +154,7 @@ ${alternates}
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}/${page.og}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="630">${PICTURE_ALT[page.og] ? `\n<meta property="og:image:alt" content="${esc(PICTURE_ALT[page.og])}">` : ""}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>

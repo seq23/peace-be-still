@@ -64,6 +64,11 @@ test("the Hush Harbor picture is on her Black-reader pages and no others; Spanis
   assert.deepEqual(showing("og-faith.jpg").filter((f) => f.startsWith("es/")), [], "English words on a Spanish page");
 });
 
+test("the Korean and Chinese descriptions name the painting, not only the headline", () => {
+  assert.match(PICTURE_ALT["og-ko.png"] || "", /성경.*스탠드/);
+  assert.match(PICTURE_ALT["og-zh.png"] || "", /圣经.*台灯/);
+});
+
 test("each Bible picture is described in words where it is shared", () => {
   for (const [file, alt] of Object.entries(PICTURE_ALT)) {
     const pages = showing(file);

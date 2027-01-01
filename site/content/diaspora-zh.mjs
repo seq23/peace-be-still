@@ -65,7 +65,7 @@ export const ZH = [
   {
     ...BASE_ZH, path: LANDING,
     alts: [["zh-Hans", LANDING], ["en", "/"], ["es", "/es/"], ["ko", "/ko/"]], xDefault: "/",
-    og: "og-zh.png", ogAlt: "Peace Be Still 标志，旁边写着“夜里睡不着的时候，有一节经文陪你”",
+    og: "og-zh.png",
     audience: "Mandarin-speaking Christians in the United States",
     title: "睡前祷告和经文：夜里睡不着的时候 · Peace Be Still 中文介绍",
     ogTitle: "夜里睡不着的时候，有一节经文陪你 · Peace Be Still",

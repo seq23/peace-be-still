@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import worker, { goTarget, tapSource, visitSource } from "../src/app.js";
+import worker, { goTarget, taggedHref, tapSource, visitSource } from "../src/app.js";
 import STORE from "../config/store.json" with { type: "json" };
 import { PAGE_TAGS, storeTarget } from "../content/store-links.mjs";
 
@@ -225,4 +225,63 @@ test("when the per-Page counts cannot be read, pages is null with the reason, ne
   assert.equal(body.store.total, 0);
   assert.equal(body.store.pages, null);
   assert.match(body.store.pages_why, /store_tag_taps could not be read: .*no such table/);
+});
+
+/** Stands in for Cloudflare's HTMLRewriter, which Node has none of: one "a[href]" handler over a page's links. */
+class LinkRewriter {
+  on(selector, handlers) { assert.equal(selector, "a[href]"); this.handlers = handlers; return this; }
+  transform(res) {
+    const { handlers } = this;
+    const body = new ReadableStream({
+      async start(out) {
+        const html = (await res.text()).replace(/(<a\b[^>]*?\shref=")([^"]*)"/g, (_, open, href) => {
+          let value = href;
+          handlers.element({ getAttribute: () => value, setAttribute: (__, v) => { value = v; } });
+          return `${open}${value}"`;
+        });
+        out.enqueue(new TextEncoder().encode(html));
+        out.close();
+      },
+    });
+    return new Response(body, res);
+  }
+}
+const site = () => ({ fetch: async (request) => {
+  const path = new URL(request.url).pathname;
+  return new Response(readFileSync(new URL(`../public${path}index.html`, import.meta.url), "utf8"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+} });
+const links = (html) => [...html.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)].map((m) => m[1]);
+const page = (path) => new Request(`https://peacebestillapp.com${path}`, { headers: { "User-Agent": PHONE, "Sec-Fetch-Dest": "document" } });
+
+test("a Page's tag survives a second page: the store tap there still names the Page", async (t) => {
+  globalThis.HTMLRewriter = LinkRewriter;
+  t.after(() => { delete globalThis.HTMLRewriter; });
+  const env = mkEnv({ ASSETS: site() });
+  const first = await (await hit(env, page("/?ct=fb-hush-harbor"))).text();
+  const next = links(first).find((h) => h.startsWith("/black-bible-chat/"));
+  assert.equal(next, "/black-bible-chat/?ct=fb-hush-harbor");
+  const second = await (await hit(env, page(next))).text();
+  assert.ok(links(second).includes("/?ct=fb-hush-harbor"), "the tag goes on to a third page");
+  assert.ok(!links(second).some((h) => h.startsWith("/api/go/") && h.includes("fb-hush-harbor")), "the store link itself is left as it was");
+  const badge = links(second).find((h) => h.startsWith("/api/go/app-store")).replaceAll("&amp;", "&");
+  const res = await hit(env, tap(badge, { Referer: `https://peacebestillapp.com${next}` }));
+  assert.match(res.headers.get("Location"), /ct=fb-hush-harbor/);
+  assert.deepEqual(env.DB.db.prepare("SELECT tag, n FROM store_tag_taps").all().map((r) => ({ ...r })), [{ tag: "fb-hush-harbor", n: 1 }]);
+});
+
+test("a visit with no Page tag, or a made-up one, gets the page exactly as built", async (t) => {
+  globalThis.HTMLRewriter = LinkRewriter;
+  t.after(() => { delete globalThis.HTMLRewriter; });
+  const built = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  for (const path of ["/", "/?ct=home", "/?ct=%22%3E%3Cscript%3E"]) assert.equal(await (await hit(mkEnv({ ASSETS: site() }), page(path))).text(), built, path);
+});
+
+test("only our own pages' links are tagged", () => {
+  const tag = (h) => taggedHref(h, "fb-saebyeok");
+  assert.equal(tag("/ko/"), "/ko/?ct=fb-saebyeok");
+  assert.equal(tag("/#get-the-app"), "/?ct=fb-saebyeok#get-the-app");
+  assert.equal(tag("https://peacebestillapp.com/es/"), "https://peacebestillapp.com/es/?ct=fb-saebyeok");
+  assert.equal(tag("/ko/?a=1"), "/ko/?a=1&amp;ct=fb-saebyeok");
+  assert.equal(tag("https://peacebestillapp.com"), "https://peacebestillapp.com/?ct=fb-saebyeok");
+  for (const h of ["#faq", "https://apps.apple.com/app/id1", "https://peacebestillapp.com.evil.example/", "//evil.example/", "mailto:a@b.example", "tel:988", "/api/go/app-store?ct=home", "/open/ko", "/llms.txt", "/ko/?ct=fb-hush-harbor"]) assert.equal(tag(h), null, h);
 });

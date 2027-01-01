@@ -216,6 +216,33 @@ function pageTag(request) {
   } catch { return ""; }
 }
 
+/** An own-page link with the Page tag kept on it, or null to leave the link alone (another site, a same-page
+ *  anchor, a file, /api/go/ which reads the Referer itself, /open/ whose own ct is a campaign name). */
+export function taggedHref(href, tag) {
+  const own = `https://${APEX}`;
+  const full = href === own ? `${own}/` : href; // some pages link home with no trailing slash
+  const path = full.startsWith(`${own}/`) ? full.slice(own.length) : full;
+  if (!/^\/(?!\/)/.test(path)) return null;
+  const [, bare, hash = ""] = path.match(/^([^#]*)(#.*)?$/s);
+  const pathname = bare.split("?")[0];
+  if (/^\/(api|open)\//.test(pathname) || /\.(?!html$)[a-z0-9]+$/i.test(pathname) || /[?&](?:amp;)?ct=/.test(bare)) return null;
+  return `${full.slice(0, full.length - path.length)}${bare}${bare.includes("?") ? "&amp;" : "?"}ct=${tag}${hash}`;
+}
+
+/** A reader who came from one of our Facebook Pages and opens a second page first: the tag rides on the
+ *  page's own links, so the store tap's Referer still names the Page. No cookie, storage or script.
+ *  https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/ */
+function keepPageTag(request, res) {
+  const tag = new URL(request.url).searchParams.get("ct");
+  if (request.method !== "GET" || !PAGE_TAGS.includes(tag) || !/^text\/html\b/i.test(res.headers.get("Content-Type") || "")) return res;
+  return new HTMLRewriter().on("a[href]", {
+    element(a) {
+      const to = taggedHref(a.getAttribute("href") || "", tag);
+      if (to) a.setAttribute("href", to);
+    },
+  }).transform(res);
+}
+
 /** Where /api/go/<store> sends a person (store.json is bundled; tests pass their own), or null for any other path. */
 export function goTarget(url, store = STORE, campaigns = CAMPAIGNS, page = "") {
   const kind = GO_PATHS[url.pathname.replace(/\/+$/, "")];
@@ -374,6 +401,6 @@ export default {
     if (new URL(request.url).pathname.startsWith("/fonts/")) out.headers.set("Cache-Control", "public, max-age=31536000, immutable");
     // The staging copy (wrangler.jsonc env.staging, workers.dev only) is never indexed beside the real site.
     if (env?.APP_ENV === "staging") out.headers.set("X-Robots-Tag", "noindex, nofollow");
-    return out;
+    return keepPageTag(request, out);
   },
 };
