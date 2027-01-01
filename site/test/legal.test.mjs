@@ -107,10 +107,11 @@ test("the Spanish privacy policy names every AI provider on the chat ladder", ()
 
 // What the AI chat laws in force on 1 January 2027 ask of the crisis page (safety text, in both
 // languages): eating disorders, that detection can miss, that chat may not suit some minors, the
-// yearly count of crisis lines shown with the day counting began, and a link from the app.
+// yearly count of the times the crisis card was shown, with the day counting began and what it leaves
+// out. The app's own link to the page is not built yet.
 const CRISIS_2027 = {
-  "en": [/^## Eating disorders$/m, /No check catches everything\./, /AI chat may not be suitable for some minors\./, /In \d{4}, chat showed crisis lines \d+ times\. We began counting on [A-Z][a-z]+ \d{1,2}, \d{4}\./],
-  "es": [/^## Trastornos de la alimentación$/m, /Ningún control lo detecta todo\./, /El chat con IA puede no ser adecuado para algunos menores\./, /En \d{4}, el chat mostró líneas de crisis \d+ veces\. Empezamos a contar el \d{1,2} de [a-z]+ de \d{4}\./],
+  "en": [/^## Eating disorders$/m, /No check catches everything\./, /AI chat may not be suitable for some minors\./, /In \d{4}, chat showed its crisis card, with crisis lines, \d+ times\. We began counting on [A-Z][a-z]+ \d{1,2}, \d{4}\./, /This total may include our own test messages, because we did not count them separately until [A-Z][a-z]+ \d{1,2}, \d{4}\./, /It does not include times when chat added crisis lines to another reply\./],
+  "es": [/^## Trastornos de la alimentación$/m, /Ningún control lo detecta todo\./, /El chat con IA puede no ser adecuado para algunos menores\./, /En \d{4}, el chat mostró su tarjeta de crisis, con líneas de crisis, \d+ veces\. Empezamos a contar el \d{1,2} de [a-z]+ de \d{4}\./, /Este total puede incluir nuestros propios mensajes de prueba, porque no los contamos por separado hasta el \d{1,2} de [a-z]+ de \d{4}\./, /No incluye las veces que el chat añadió líneas de crisis a otra respuesta\./],
 };
 
 test("the crisis page says what the 2027 chat laws ask, in English and Spanish", () => {
@@ -118,6 +119,29 @@ test("the crisis page says what the 2027 chat laws ask, in English and Spanish",
   for (const lang of ["en", "es"]) {
     const text = readLegal(crisis[lang].file);
     for (const line of CRISIS_2027[lang]) assert.match(text, line, `${crisis[lang].file} lacks ${line}`);
+  }
+});
+
+// A person in distress taps the number: every help number in the page's own words is a call or text
+// link that cannot split across two lines, and help is the first thing on the page.
+test("the crisis pages put help first, with every help number a link that stays on one line", () => {
+  const css = readFileSync(new URL("../public/styles.css", import.meta.url), "utf8");
+  assert.match(css, /^\.call\{[^}]*white-space:nowrap/m, "the call link can split across lines");
+  const crisis = LEGAL.find((e) => e.key === "crisis");
+  const first = { en: "If you need help now", es: "Si necesita ayuda ahora" };
+  for (const lang of ["en", "es"]) {
+    const file = new URL(`../public${crisis[lang].path}.html`, import.meta.url);
+    const html = readFileSync(file, "utf8");
+    const body = html.slice(html.indexOf("<h1"), html.indexOf("<footer"));
+    assert.equal(body.match(/<h2[^>]*>([^<]*)<\/h2>/)?.[1], first[lang], `${crisis[lang].path}: help is not the first section`);
+    const calls = [...body.matchAll(/<a class="call" href="(tel|sms):(\d+)">([^<]*)<\/a>/g)];
+    for (const [, , to, shown] of calls) if (/\d/.test(shown)) assert.equal(to, shown.replace(/-/g, ""), `${crisis[lang].path}: "${shown}" dials ${to}`);
+    for (const need of ["tel:911", "tel:988", "sms:988", "tel:18007997233", "tel:18004224453", "tel:18002221222"]) {
+      assert.ok(calls.some(([, scheme, to]) => `${scheme}:${to}` === need), `${crisis[lang].path}: no ${need} link`);
+    }
+    const unlinked = body.replace(/<a class="call"[^>]*>[^<]*<\/a>/g, "").match(/(?<![\d,])(911|988|1-800-\d{3}-\d{4})(?![\d,])/g);
+    assert.equal(unlinked, null, `${crisis[lang].path}: a number with no link`);
+    assert.match(html, /"datePublished":"2026-12-26"/, `${crisis[lang].path}: the day it was first published moved`);
   }
 });
 

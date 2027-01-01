@@ -15,7 +15,7 @@ export const LEGAL = [
   { key: "terms", en: { file: "terms.md", path: "/terms" }, es: { file: "es/terminos.md", path: "/es/terminos" } },
   { key: "disclaimer", en: { file: "disclaimer.md", path: "/disclaimer" }, es: { file: "es/aviso.md", path: "/es/aviso" } },
   // What chat does with a message about suicide, self-harm or abuse (California SB 243 asks for it on the website).
-  { key: "crisis", en: { file: "crisis.md", path: "/crisis" }, es: { file: "es/crisis.md", path: "/es/crisis" } },
+  { key: "crisis", published: "2026-12-26", en: { file: "crisis.md", path: "/crisis" }, es: { file: "es/crisis.md", path: "/es/crisis" } },
 ];
 
 // Per language: the page's lang tag, home link, back link, share image, title and description.
@@ -74,7 +74,7 @@ export function inline(text) {
     parts.push(esc(curly(text.slice(last, m.index))));
     const href = m[2].startsWith(BASE) ? m[2].slice(BASE.length) || "/" : m[2];
     // Outside links use the one shape check-site allows for a sourced link (incl. Apple's pages).
-    parts.push(href.startsWith("/") ? `<a href="${esc(href)}">${esc(curly(m[1]))}</a>` : `<a class="src" rel="nofollow noopener" href="${esc(href)}">${esc(curly(m[1]))}</a>`);
+    parts.push(/^(tel|sms):/.test(href) ? `<a class="call" href="${esc(href)}">${esc(curly(m[1]))}</a>` : href.startsWith("/") ? `<a href="${esc(href)}">${esc(curly(m[1]))}</a>` : `<a class="src" rel="nofollow noopener" href="${esc(href)}">${esc(curly(m[1]))}</a>`);
     last = m.index + m[0].length;
   }
   parts.push(esc(curly(text.slice(last))));
@@ -107,7 +107,7 @@ export function renderLegal(entry, lang) {
   const updated = `${Number(iso.slice(8))} ${SHORT[iso.slice(5, 7)]} ${iso.slice(0, 4)}`;
   const desc = page.desc(doc, langs.length > 2);
   const title = page.title(doc.title);
-  const ld = { "@context": "https://schema.org", "@type": "WebPage", url, name: title, inLanguage: page.tag, isPartOf: { "@id": `${BASE}/#site` }, datePublished: iso, dateModified: iso,
+  const ld = { "@context": "https://schema.org", "@type": "WebPage", url, name: title, inLanguage: page.tag, isPartOf: { "@id": `${BASE}/#site` }, datePublished: entry.published ?? iso, dateModified: iso,
     breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Peace Be Still", item: `${BASE}${page.home}` }, { "@type": "ListItem", position: 2, name: doc.title, item: url }] } };
   const alternates = [...langs.map((l) => [PAGE[l].tag, entry[l].path]), ["x-default", entry.en.path]]
     .map(([tag, path]) => `<link rel="alternate" hreflang="${tag}" href="${BASE}${path}">`).join("\n");
