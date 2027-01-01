@@ -138,7 +138,7 @@ ${shorts.map((v) => `      <figure class="short-card">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}/${og}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">${p.ogAlt || pictureAlt(og) ? `\n<meta property="og:image:alt" content="${esc(p.ogAlt || pictureAlt(og))}">` : ""}
+<meta property="og:image:height" content="630">${pictureAlt(og) ? `\n<meta property="og:image:alt" content="${esc(pictureAlt(og))}">` : ""}
 <meta property="og:locale" content="${{ en: "en_US", es: "es_US", ko: "ko_KR", "zh-Hans": "zh_CN" }[p.lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>

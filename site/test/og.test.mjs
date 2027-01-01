@@ -72,8 +72,9 @@ test("the Korean and Chinese descriptions name the painting, not only the headli
 test("each share picture is described in words where it is shared", () => {
   const without = PAGES.filter((p) => p.shown.length && !meta(p.html, "og:image:alt")[0]);
   assert.deepEqual(without.map((p) => p.f), [], "a share picture with no description");
-  for (const [file, alt] of Object.keys(PICTURE_ALT).map((f) => [f, pictureAlt(f)])) {
+  for (const [file, alt] of OG.map(({ file }) => [file, pictureAlt(file)])) {
     const pages = showing(file);
+    assert.ok(alt, `${file}: drawn with no description in the table`);
     assert.ok(pages.length > 0, `${file}: on no page`);
     const text = (v) => v.replaceAll("&amp;", "&");
     for (const f of pages) {
@@ -89,10 +90,11 @@ test("every picture description follows all four store states and types no store
   let checked = 0;
   for (const [state, urls] of Object.entries(STORE_STATES)) {
     const store = { ...storeConfig(), ...urls };
-    for (const [file, home] of [...Object.keys(PICTURE_ALT).map((f) => [f, false]), ...Object.keys(HOME_ALT).map((f) => [f, true])]) {
+    for (const [file, home] of [...OG.map((o) => [o.file, false]), ...Object.keys(HOME_ALT).map((f) => [f, true])]) {
       const { src, lang } = OG.find((o) => o.file === file);
       const alt = pictureAlt(file, store, { home });
       const line = ogLine(lang, store);
+      assert.ok(alt, `${file}: drawn with no description in the table`);
       const drawn = readFileSync(join(SRC, src), "utf8").includes("{{stores.line}}");
       if (drawn) assert.ok(alt.includes(line), `${file} (${state}): the picture says "${line}" and its description does not`);
       assert.doesNotMatch(alt.replace(line, ""), /App Store|Google Play|Play Store|\{\{/, `${file} (${state}): a store named by hand`);

@@ -41,7 +41,7 @@ export const AFRICA = [
   {
     ...BASE_AF, path: LANDING,
     alts: [["en", LANDING]],
-    og: "og-prayer-points.png", ogAlt: "Peace Be Still logo with the words Prayer points, declarations and night vigils, with the King James open.",
+    og: "og-prayer-points.png",
     audience: "African Christians in the United States, including Nigerian and Ghanaian believers",
     title: "Prayer points and night vigils, with the KJV · Peace Be Still",
     ogTitle: "Prayer points, declarations and vigils, with the King James open",

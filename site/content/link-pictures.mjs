@@ -54,6 +54,7 @@ export const PICTURE_ALT = {
   "og-plain-es.png": "El logotipo y el nombre de Peace Be Still. {{stores.line}}.",
   "og-plain-ko.png": "Peace Be Still 로고와 이름. {{stores.line}}.",
   "og-plain-zh.png": "Peace Be Still 标志和名称。{{stores.line}}。",
+  "og-prayer-points.png": "The Peace Be Still logo and name with the words Prayer points, declarations and night vigils. King James verses to pray, morning and night. {{stores.line}}.",
   "og-hush-harbor.jpg": "Hush Harbor · Black Bible Chat & Stories. Bible stories in a Black church voice. {{stores.line}}. A painting of a Black family at a child’s bedside.",
   "og-faith.jpg": "Peace Be Still. God’s Word, whispered as you fall asleep. {{stores.line}}. A painting of two men talking by lamplight.",
   "og-mi-refugio.jpg": "Mi Refugio · Biblia y Chat en Español. La Palabra de Dios, en susurros, mientras te duermes. {{stores.line}}. Pintura de dos hombres que conversan a la luz de una lámpara.",
