@@ -43,7 +43,9 @@ export async function cleanup(db: D1Database, now: number): Promise<Record<strin
     db.prepare('DELETE FROM chat_first_private WHERE decided_at < ?').bind(now - FIRST_PRIVATE_KEEP_DAYS * DAY),
     // When a memory was deleted (install id and a time): only a summary still being written needs it.
     db.prepare('DELETE FROM chat_forgotten WHERE at < ?').bind(now - DAY),
+    // A note still held for someone who said they are under 13: the delete at that moment failed.
+    db.prepare('DELETE FROM chat_memory WHERE install_id IN (SELECT install_id FROM chat_said_minor WHERE under13 = 1 AND cleared_at IS NULL)'),
   ]);
-  const [device, ip, token, entitlement, memory, installShapes, shapes, reports, crashes, abuse, blocks, crisis, spend, short, reviewTries, reviewIp, reviewGrants, firstCleared, firstDeleted] = results.map(r => r.meta.changes ?? 0);
-  return { device, ip, token, entitlement, memory, shapes: installShapes + shapes, reports, crashes, abuse, blocks, crisis, spend, short, reviewTries: reviewTries + reviewIp, reviewGrants, firstCleared, firstDeleted };
+  const [device, ip, token, entitlement, memory, installShapes, shapes, reports, crashes, abuse, blocks, crisis, spend, short, reviewTries, reviewIp, reviewGrants, firstCleared, firstDeleted, childNotes] = results.map(r => r.meta.changes ?? 0);
+  return { device, ip, token, entitlement, memory: memory + childNotes, shapes: installShapes + shapes, reports, crashes, abuse, blocks, crisis, spend, short, reviewTries: reviewTries + reviewIp, reviewGrants, firstCleared, firstDeleted };
 }

@@ -20,9 +20,9 @@ export async function saveMemory(db: D1Database, args: { installId: string; day:
   if (f.sure || f.ambiguous) return 'crisis';
   const fired = await db.prepare('SELECT crisis FROM chat_device_day WHERE day = ? AND device = ?').bind(args.day, args.installId).first<{ crisis: number }>();
   if (fired?.crisis) return 'crisis';
-  // One statement, so no delete can land between the check and the write.
-  const written = await db.prepare('INSERT INTO chat_memory (install_id, summary, updated_at, paid_until) SELECT ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM chat_forgotten WHERE install_id = ? AND at >= ?) ON CONFLICT(install_id) DO UPDATE SET summary = excluded.summary, updated_at = excluded.updated_at, paid_until = excluded.paid_until')
-    .bind(args.installId, summary, args.now, args.paidUntil ?? args.now + 365 * DAY, args.installId, args.now).run();
+  // One statement, so no delete and no under-13 mark can land between the check and the write.
+  const written = await db.prepare('INSERT INTO chat_memory (install_id, summary, updated_at, paid_until) SELECT ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM chat_forgotten WHERE install_id = ? AND at >= ?) AND NOT EXISTS (SELECT 1 FROM chat_said_minor WHERE install_id = ? AND under13 = 1 AND cleared_at IS NULL) ON CONFLICT(install_id) DO UPDATE SET summary = excluded.summary, updated_at = excluded.updated_at, paid_until = excluded.paid_until')
+    .bind(args.installId, summary, args.now, args.paidUntil ?? args.now + 365 * DAY, args.installId, args.now, args.installId).run();
   return written.meta.changes ? 'saved' : 'deleted';
 }
 

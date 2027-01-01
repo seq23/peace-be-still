@@ -1,6 +1,6 @@
 // The tab bar (expo-router Tabs) follows the door and the age: tabsFor() hides Chat under 13 and Bible on
 // the Mindset door. Inside the tabs the journey's language applies (Mi Refugio is Spanish).
-import { Redirect, Tabs } from 'expo-router';
+import { Redirect, Tabs, usePathname } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
 import { AppState, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -25,6 +25,12 @@ export default function TabsLayout() {
   const t = useT('journey');
   const c = usePalette();
   const shown = tabsFor(settings);
+  // A chat that closes while it is being read keeps its tab until she leaves: expo-router sends a focused tab that
+  // turns hidden (href: null) straight to Today, and the closing message and its help lines were never read. Set
+  // while rendering, because the navigator's own redirect runs before any effect here could.
+  const onChat = usePathname() === '/chat';
+  const reading = useRef(false);
+  reading.current = onChat && (reading.current || shown.includes('chat'));
   const insets = useSafeAreaInsets();
   const ready = onboarded(settings);
   // Each day she opens the app counts once toward Today's "N days this week".
@@ -68,7 +74,7 @@ export default function TabsLayout() {
       {ALL.map(tab => (
         <Tabs.Screen key={tab} name={tab} options={{
           title: t(`tabs.${tab}`),
-          href: shown.includes(tab) ? undefined : null,
+          href: shown.includes(tab) || (tab === 'chat' && reading.current) ? undefined : null,
           tabBarIcon: ({ color }) => <TabIcon tab={tab} color={String(color)} />,
         }} />
       ))}

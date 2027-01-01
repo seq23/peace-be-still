@@ -526,6 +526,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
         await env.DB.prepare('INSERT INTO chat_said_minor (install_id, at, under13) VALUES (?, ?, ?) ON CONFLICT(install_id) DO UPDATE SET at = excluded.at, under13 = MAX(under13, excluded.under13), cleared_at = NULL')
           .bind(me.installId, now, child ? 1 : 0).run();
       } catch { logCode('SAID_MINOR_UNSAVED'); }
+      // Under 13, nothing they told us is kept: the saved note goes now, on every app version. Its own try, so
+      // a mark that could not be saved still loses the note.
+      if (child) try { await deleteMemory(env.DB, me.installId, now); } catch { logCode('UNDER13_NOTE_KEPT'); }
     }
     return r;
   };

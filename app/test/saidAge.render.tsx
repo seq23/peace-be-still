@@ -104,6 +104,23 @@ for (const language of ['en', 'es']) {
     assert.equal(redirect(await mount(Memory, language, marks)), '/settings');
   });
 
+  test(`under 13 said in chat is turned away from Made for you, and can still delete what was made, ${language}`, async () => {
+    const Route = require('../app/made-for-you/index').default;
+    const { MadeForYouSettings } = require('../src/madeForYou/Settings');
+    const copy = require('../src/madeForYou/copy').madeForYouCopy(language);
+    let listed = 0;
+    const api = { list: async () => { listed++; return { ready: [{}] }; }, remove: async () => ({ deleted: 1 }) };
+    const Section = () => <MadeForYouSettings api={api} />;
+    const marks = { saidTeen: true, saidChild: true };
+    assert.equal(redirect(await mount(Route, language, marks)), '/nights');
+    const adult = texts(await mount(Section, language, {}));
+    assert.ok(adult.includes(copy('shelf')) && listed === 1, `the unmarked adult is shown her shelf: ${adult}`);
+    const child = texts(await mount(Section, language, marks));
+    assert.equal(listed, 1, 'the shelf is not asked for');
+    assert.ok(!child.includes(copy('shelf')), child);
+    assert.ok(child.includes(copy('settingsDelete')), child);
+  });
+
   test(`a marked phone has one line to email us, and no button that undoes it, ${language}`, async () => {
     assert.ok(!texts(await mount(Settings, language, {})).includes(words['settings.ageMark']));
     for (const marks of [{ saidTeen: true }, { saidTeen: true, saidChild: true }]) {

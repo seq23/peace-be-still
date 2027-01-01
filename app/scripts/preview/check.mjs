@@ -330,6 +330,56 @@ export async function check(target) {
         }
       }
     }
+    // 19. A chat that closes while it is being read (1 Jan 2027: saying an age under 13 in chat closed chat, and the
+    // tab bar sent her to Today before the closing message and its help lines could be read; the render tests mount
+    // the chat screen without the tab bar and passed). The chat server is faked; English and Mi Refugio's Spanish,
+    // an adult and a teen. The reply stays until she leaves, and the next visit has no chat.
+    for (const [name, settings, today] of [
+      ['adult en', adult, 'Today'],
+      ['teen en', { ...adult, age: 'teen', voice: 'teen' }, 'Today'],
+      ['adult es', { ...adult, journey: 'mi-refugio', voice: 'spanish' }, 'Hoy'],
+    ]) {
+      await section(`19. chat closes while open, ${name}`, async () => {
+        const noon = new Date(); noon.setHours(12, 0, 0, 0);
+        const { page, context } = await open('/today', settings, 'light', {}, noon);
+        const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'cross-origin-resource-policy': 'cross-origin' };
+        const replies = {
+          token: { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: '00000000-0000-4000-8000-000000000001' },
+          'chat/first': { private: true },
+          'age-mark': { cleared: false },
+          chat: { kind: 'answer', ai: false, fixed: true, helpLines: true, teenRules: true, chatClosed: true, text: 'TEST closing reply. Call or text 988.', scripture: [], remaining: null, limit: null, reminder: false },
+        };
+        await context.route(/\/api\//, route => {
+          if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+          const path = new URL(route.request().url()).pathname.split('/api/')[1];
+          return route.fulfill({ status: 200, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify(replies[path] ?? {}) });
+        });
+        const chatTab = page.locator('a[href="/chat"]');
+        await chatTab.first().click({ timeout: 30000 });
+        const box = page.locator('textarea');
+        await page.locator('[role=button]', { hasText: /I understand|Entiendo/ }).first().click({ timeout: 30000 });
+        await box.fill('TEST I am 12');
+        await page.getByRole('button', { name: /^(Send|Enviar)$/ }).click();
+        const reply = page.getByText('TEST closing reply', { exact: false });
+        expect(await reply.first().waitFor({ timeout: 30000 }).then(() => true, () => false), `closing chat (${name}): the reply never appeared`);
+        await page.waitForTimeout(3000);
+        const text = await body(page);
+        expect(new URL(page.url()).pathname === '/chat' && /TEST closing reply\. Call or text 988\./.test(text), `closing chat (${name}): 3 s after it closed she is on ${new URL(page.url()).pathname} and the reply with 988 is ${/TEST closing reply/.test(text) ? 'there' : 'gone'}`);
+        expect(await fits(page), `closing chat (${name}) is wider than 390 px`);
+        await shot(page, `19-chat-closed-${name.replace(' ', '-')}`);
+        await page.getByText(today, { exact: true }).last().click();
+        const left = await page.waitForURL(url => new URL(url).pathname === '/today', { timeout: 30000 }).then(() => true, () => false);
+        expect(left, `closing chat (${name}): the ${today} tab did not leave chat`);
+        expect(await chatTab.count() === 0, `closing chat (${name}): the Chat tab is still there after leaving`);
+        await page.goBack().catch(() => undefined);
+        await page.waitForTimeout(1500);
+        expect(new URL(page.url()).pathname !== '/chat' && !await reply.first().isVisible(), `closing chat (${name}): going back shows the closed chat again (${new URL(page.url()).pathname})`);
+        await page.goto(base + '/chat', { waitUntil: 'commit', timeout: 60000 });
+        const turned = await page.waitForURL(url => new URL(url).pathname === '/today', { timeout: 30000 }).then(() => true, () => false);
+        expect(turned && !await reply.first().isVisible(), `closing chat (${name}): opening /chat again does not go to Today`);
+        await context.close();
+      });
+    }
   } finally {
     await browser.close();
     local?.server.close();
