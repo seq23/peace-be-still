@@ -31,7 +31,7 @@ const ZQ = {
 const ALL_Q = Object.values(ZQ);
 // The Chinese pages with an English page on the same question (hreflang both ways, 24 Dec 2026). The other
 // four have no real English counterpart and carry none.
-export const EN_TWIN = { [ZQ.bedtime]: "/questions/bedtime-prayer/", [ZQ.verses]: "/questions/bible-verses-for-sleepless-nights/" };
+export const EN_TWIN = { [ZQ.bedtime]: "/questions/bedtime-prayer/", [ZQ.verses]: "/questions/bible-verses-for-sleep/" };
 export const twinAlts = (zh) => ({ alts: [["zh-Hans", zh], ["en", EN_TWIN[zh]]], xDefault: EN_TWIN[zh] });
 export const CUV_CREDIT = "和合本（1919年版，公有领域）";
 export const CUV_SRC = [`经文：${CUV_CREDIT}，维基文库《圣经（和合本）》，按1919年版用字`, "https://zh.wikisource.org/wiki/%E8%81%96%E7%B6%93_(%E5%92%8C%E5%90%88%E6%9C%AC)"];

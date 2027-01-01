@@ -51,6 +51,21 @@ export const MOVED = {
   "/questions/is-hallow-app-free/": "/questions/hallow-app-cost/",
   // 27 Dec 2026: one sleep prayer page; Google had never picked up this thinner copy.
   "/questions/prayer-for-sleep-and-healing-abide-8-hr/": "/questions/prayer-for-sleep/",
+  // 1 Jan 2027 search recovery: same-need pages Google had never fetched, folded into the stronger page.
+  "/questions/bible-verses-for-sleepless-nights/": "/questions/bible-verses-for-sleep/",
+  "/questions/bible-verses-for-sleep-8-hours/": "/questions/bible-verses-for-sleep/",
+  "/questions/what-is-the-bible-verse-for-sleep-prayer/": "/questions/bible-verses-for-sleep/",
+  "/questions/psalms-for-sleep-and-comfort/": "/questions/psalms-for-sleep/",
+  "/questions/kjv-audio-bible-psalm-91/": "/questions/psalm-91-prayer-for-sleep/",
+  "/questions/bible-stories-for-adults-for-sleep/": "/questions/bible-stories-for-sleep/",
+  "/questions/bible-sleep-stories-no-ads/": "/questions/bible-stories-for-sleep/",
+  "/questions/who-are-black-americans-in-the-bible/": "/questions/who-are-black-people-in-the-bible/",
+  "/questions/what-tribe-are-black-people-in-the-bible-verse/": "/questions/who-are-black-people-in-the-bible/",
+  "/questions/african-american-vernacular-bible/": "/questions/african-american-bible/",
+  "/questions/daily-devotional-for-black-woman/": "/questions/free-daily-devotional-for-black-women/",
+  "/questions/bible-asmr-app/": "/questions/bible-asmr/",
+  "/questions/bible-chat-app-download/": "/free-bible-chat/",
+  "/questions/bible-chat-app-customer-service/": "/questions/how-to-cancel-bible-chat-subscription/",
 };
 
 const HEADERS = {

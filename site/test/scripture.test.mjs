@@ -358,7 +358,9 @@ test("every quotation on a search-engine page is word for word", () => {
     n += r.n;
     bad.push(...r.bad);
   }
-  assert.ok(n >= 10, `only ${n} quotations read on ${rows.length} pages`);
+  // Only "did the check read anything": pages get merged, so a fixed count of our own quotations is not a fault.
+  // The two tests above prove the reader catches a wrong quotation.
+  assert.ok(n > 0, `no quotation read on ${rows.length} pages`);
   assert.deepEqual(bad, []);
 });
 

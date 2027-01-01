@@ -28,12 +28,11 @@ const FAITH_PATHS = new Set([
 // files, so they carry the same picture in their own HTML (test/og.test.mjs holds both to this list).
 export const HUSH_PATHS = new Set([
   "/black-bible-app/", "/black-bible-chat/", "/questions/african-american-bible/",
-  "/questions/african-american-vernacular-bible/", "/questions/black-bible-verses/", "/questions/black-christian/",
-  "/questions/black-history-in-the-bible/", "/questions/daily-devotional-for-black-woman/",
+  "/questions/black-bible-verses/", "/questions/black-christian/",
+  "/questions/black-history-in-the-bible/",
   "/questions/free-daily-devotional-for-black-women/", "/questions/hush-harbor/",
   "/questions/was-bathsheba-black-in-the-bible/", "/questions/was-jesus-black-in-the-bible/",
   "/questions/was-samson-black-in-the-bible/", "/questions/watch-night-service/",
-  "/questions/what-tribe-are-black-people-in-the-bible-verse/", "/questions/who-are-black-americans-in-the-bible/",
   "/questions/who-are-black-people-in-the-bible/",
 ]);
 

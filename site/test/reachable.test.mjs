@@ -67,3 +67,18 @@ test("the engine rebuilds the index after it writes a page", () => {
   assert.ok(at("npm ci") >= 0 && at("build-seed-pages.mjs") > at("npm ci"), command);
   assert.ok(at("build-sitemap.mjs") > at("build-seed-pages.mjs") && at("check-site.mjs") > at("build-sitemap.mjs"), command);
 });
+
+// Search recovery, 1 Jan 2027: pages that lost views on 25 Nov and fell out of the index are linked straight from
+// pages Google still indexes. A rebuild that drops one of these links undoes the repair.
+test("pages that lost search views are linked from pages Google indexes", () => {
+  for (const [from, to] of [
+    ["index.html", "/questions/is-creed-bible-app-free/"],
+    ["index.html", "/questions/how-to-cancel-haven-subscription/"],
+    ["es/index.html", "/es/preguntas/salmo-4-8/"],
+    ["es/index.html", "/es/preguntas/versiculos-para-jovenes/"],
+    ["questions/black-christian/index.html", "/questions/watch-night-service/"],
+    ["questions/bible-verses-for-sleep/index.html", "/questions/bible-stories-for-adults/"],
+  ]) {
+    assert.ok(readFileSync(join(pub, from), "utf8").includes(`href="${to}"`), `${from} no longer links ${to}`);
+  }
+});
