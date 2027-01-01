@@ -147,6 +147,9 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     setFreeOk(false);
     void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined);
   }, [paid, freeOk]);
+  // Once any reply says teen rules, this phone keeps them: a new chat or a restart does not go back.
+  const saidNow = entries.some(e => e.role === 'reply' && e.res.teenRules);
+  useEffect(() => { if (saidNow && !settings.saidTeen) save({ ...settings, saidTeen: true }); }, [saidNow, settings, save]);
   if (accepted === null || freeOk === null) return null;
   const disclosure = <>
     <Text style={[s.title, { color: c.ink }]}>{t('chat.disclosure.title')}</Text>
@@ -163,9 +166,6 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const remember = (key: string) => AsyncStorage.setItem(key, 'yes').catch(() => undefined);
   // What she just had, at the store's monthly price.
   const count = PAID_CHAT_MESSAGES;
-  // Once any reply says teen rules, this phone keeps them: a new chat or a restart does not go back.
-  const saidNow = entries.some(e => e.role === 'reply' && e.res.teenRules);
-  useEffect(() => { if (saidNow && !settings.saidTeen) save({ ...settings, saidTeen: true }); }, [saidNow, settings, save]);
   const age = rulesAge({ age: settings.age, saidTeen: saidNow || settings.saidTeen });
   const teen = age === 'teen';
   // A teen's words are never training data on any route, so her card never says a free service may use them.
