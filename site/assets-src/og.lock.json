@@ -56,6 +56,22 @@
     "og-mi-refugio.jpg": {
       "line": "Ya está en el App Store y en Google Play",
       "sha256": "236adcbd3d70c05ba57bbc0077f664101ae0deabc0b3da46faf834f2cbec378c"
+    },
+    "og-plain.png": {
+      "line": "On the App Store and Google Play",
+      "sha256": "ba6d264386bd2ff44b7b8210195bf816affe82f2e4b266d07aed47020de22935"
+    },
+    "og-plain-es.png": {
+      "line": "Ya está en el App Store y en Google Play",
+      "sha256": "1696ad14ee8b8b8e551929f7c80ddf52c3d31e24c30044c85919c584511cce5d"
+    },
+    "og-plain-ko.png": {
+      "line": "App Store와 Google Play에 있어요",
+      "sha256": "ce60831a279df18386fd89add916b1578c4e83618afe69bc342f64c65fe70fdd"
+    },
+    "og-plain-zh.png": {
+      "line": "已在 App Store 和 Google Play 上架",
+      "sha256": "d137ef49c0a0fde7881db848d2e2ad56419fad15b744e17919e1d247233f3e77"
     }
   }
 }

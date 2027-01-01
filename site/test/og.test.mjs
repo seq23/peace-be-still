@@ -76,3 +76,46 @@ test("each Bible picture is described in words where it is shared", () => {
     }
   }
 });
+
+// Every <meta> of a built page, whichever order its attributes are written in.
+const metas = (html) => [...html.matchAll(/<meta\b[^>]*>/g)].map(([t]) => ({
+  key: /\b(?:name|property)="([^"]*)"/.exec(t)?.[1], content: /\bcontent="([^"]*)"/.exec(t)?.[1] || "" }));
+const built = (rel) => readFileSync(join(PUB, rel), "utf8");
+
+test("the O method pages share a plain picture: no verse, prayer or sales line over a sexual topic", () => {
+  for (const [rel, png] of [["questions/o-method-manifestation", "og-plain.png"], ["es/preguntas/metodo-o-manifestacion", "og-plain-es.png"],
+    ["ko/questions/o-method-manifestation", "og-plain-ko.png"], ["zh/questions/o-method-manifestation", "og-plain-zh.png"]]) {
+    const html = built(`${rel}/index.html`);
+    assert.deepEqual([...new Set([...html.matchAll(/\/(og(?:-[a-z]+)*\.png)/g)].map((m) => m[1]))], [png], rel);
+    assert.ok(metas(html).some((m) => m.key === "og:image" && m.content.endsWith(`/${png}`)), rel);
+  }
+});
+
+test("no Chinese share text says a sentence twice", () => {
+  const pages = readdirSync(join(PUB, "zh"), { recursive: true }).filter((f) => f.endsWith(".html"));
+  assert.ok(pages.length > 10, "no Chinese pages were read");
+  const doubled = pages.filter((f) => metas(built(`zh/${f}`)).some((m) => {
+    if (m.key !== "og:description" && m.key !== "description") return false;
+    const starts = m.content.split(/(?<=[。！？])/).filter((s) => s.trim()).map((s) => s.trim().slice(0, 10));
+    return new Set(starts).size !== starts.length;
+  }));
+  assert.deepEqual(doubled, []);
+});
+
+test("an 18+ label on a Korean or Chinese page never uses the word readers see on pornography", () => {
+  for (const lang of ["ko", "zh"]) {
+    const pages = readdirSync(join(PUB, lang), { recursive: true }).filter((f) => f.endsWith(".html"));
+    assert.ok(pages.length > 10, `no ${lang} pages were read`);
+    assert.deepEqual(pages.filter((f) => /성인용|成人向|成人内容/.test(built(`${lang}/${f}`))), []);
+  }
+});
+
+// The words beside the picture on the faith link a Facebook Page's button uses (1 Jan 2027).
+test("the faith link's share title and text name neither manifesting nor another app", () => {
+  const html = built("best-bible-app-for-sleep/index.html");
+  for (const key of ["og:title", "og:description"]) {
+    const [text] = meta(html, key);
+    assert.ok(text, `no ${key}`);
+    assert.doesNotMatch(text, /manifest|Abide|Dwell|YouVersion|Pray\.com|Hallow/i, key);
+  }
+});

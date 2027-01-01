@@ -26,6 +26,11 @@ export const OG = [
   { src: "og-brand.html", file: "og-brand.png", lang: "en" },
   { src: "og-brand-es.html", file: "og-brand-es.png", lang: "es" },
   { src: "og-mi-refugio.html", file: "og-mi-refugio.jpg", lang: "es" },
+  // No headline: for a page whose subject must not sit under a verse, a prayer or a sales line.
+  { src: "og-plain.html", file: "og-plain.png", lang: "en" },
+  { src: "og-plain-es.html", file: "og-plain-es.png", lang: "es" },
+  { src: "og-plain-ko.html", file: "og-plain-ko.png", lang: "ko" },
+  { src: "og-plain-zh.html", file: "og-plain-zh.png", lang: "zh-Hans" },
 ];
 const here = new URL("..", import.meta.url).pathname;
 export const SRC = join(here, "assets-src"), PUB = join(here, "public"), LOCK = join(SRC, "og.lock.json");
