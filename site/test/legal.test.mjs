@@ -127,6 +127,7 @@ test("the crisis page says what the 2027 chat laws ask, in English and Spanish",
 test("the crisis pages put help first, with every help number a link that stays on one line", () => {
   const css = readFileSync(new URL("../public/styles.css", import.meta.url), "utf8");
   assert.match(css, /^\.call\{[^}]*white-space:nowrap/m, "the call link can split across lines");
+  assert.doesNotMatch(css, /^\.call\{[^}]*inline-block/m, "an inline-block call link lets the full stop fall onto its own line");
   const crisis = LEGAL.find((e) => e.key === "crisis");
   const first = { en: "If you need help now", es: "Si necesita ayuda ahora" };
   for (const lang of ["en", "es"]) {
