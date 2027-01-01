@@ -49,10 +49,10 @@ test("a shared link shows only the side the page is for: the two-sided picture i
 });
 
 // Her ruling, 1 Jan 2027: English pages about Hush Harbor or for Black readers show the Hush Harbor picture.
-const HUSH = ["black-bible-app", "black-bible-chat", ...["african-american-bible", "african-american-vernacular-bible", "black-bible-verses",
-  "black-christian", "black-history-in-the-bible", "daily-devotional-for-black-woman", "free-daily-devotional-for-black-women",
+const HUSH = ["black-bible-app", "black-bible-chat", ...["african-american-bible", "black-bible-verses",
+  "black-christian", "black-history-in-the-bible", "free-daily-devotional-for-black-women",
   "hush-harbor", "was-bathsheba-black-in-the-bible", "was-jesus-black-in-the-bible", "was-samson-black-in-the-bible",
-  "watch-night-service", "what-tribe-are-black-people-in-the-bible-verse", "who-are-black-americans-in-the-bible",
+  "watch-night-service", 
   "who-are-black-people-in-the-bible"].map((slug) => `questions/${slug}`)].map((p) => `${p}/index.html`).sort();
 
 test("the Hush Harbor picture is on her Black-reader pages and no others; Spanish Bible pages share the one Mi Refugio picture", () => {

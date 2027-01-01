@@ -25,7 +25,7 @@
       "route": "/questions/bible-verses-for-sleepless-nights/",
       "url": "https://peacebestillapp.com/questions/bible-verses-for-sleepless-nights/",
       "published_at": "2026-11-18",
-      "status": "live",
+      "status": "merged",
       "hash": "c2c40a1ce43b9887e46bd6f7afa52e754e85b285da61f6f5cbd7118f8e5c801f",
       "model": "free-route",
       "facts": [
@@ -77,7 +77,12 @@
       },
       "extra_queries": [
         "bible verses for sleeping at night"
-      ]
+      ],
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/bible-verses-for-sleep/",
+        "reason": "same need as the indexed verses for sleep page; this page was unknown to Google and had no views"
+      }
     },
     {
       "slug": "psalm-91-prayer-for-sleep",
@@ -356,7 +361,7 @@
       "route": "/questions/daily-devotional-for-black-woman/",
       "url": "https://peacebestillapp.com/questions/daily-devotional-for-black-woman/",
       "published_at": "2026-11-19",
-      "status": "live",
+      "status": "merged",
       "hash": "ba919e982b0e990f82f5fbce30cb0fb5b8905a96a7d230502e80be7e0c2daa1b",
       "model": "free-route",
       "facts": [
@@ -400,6 +405,11 @@
       "refreshed": {
         "at": "2026-12-25",
         "changes": []
+      },
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/free-daily-devotional-for-black-women/",
+        "reason": "same search in the singular; unknown to Google, no views"
       }
     },
     {
@@ -583,7 +593,7 @@
       "route": "/questions/what-is-the-bible-verse-for-sleep-prayer/",
       "url": "https://peacebestillapp.com/questions/what-is-the-bible-verse-for-sleep-prayer/",
       "published_at": "2026-11-21",
-      "status": "live",
+      "status": "merged",
       "hash": "30c19c7a33d3ba25c0e171652ca4532bda11589ca0918613bd27761d077c28e4",
       "model": "free-route",
       "facts": [
@@ -629,6 +639,11 @@
         "left": [
           "the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"we offer a free plan that you can use forever this includes access to ...\", the page does not)"
         ]
+      },
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/bible-verses-for-sleep/",
+        "reason": "same need as the indexed verses for sleep page; unknown to Google, no views"
       }
     },
     {
@@ -798,7 +813,7 @@
       "route": "/questions/bible-stories-for-adults-for-sleep/",
       "url": "https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/",
       "published_at": "2026-12-05",
-      "status": "live",
+      "status": "merged",
       "hash": "c999181da3b7079713ac6a1c00dea003832615566a43f01cbb1b6f8ae0efb167",
       "model": "free-route",
       "facts": [
@@ -826,7 +841,12 @@
         "bedtime bible stories audio"
       ],
       "inspected_at": "2027-01-01",
-      "indexed": false
+      "indexed": false,
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/bible-stories-for-sleep/",
+        "reason": "same need as the hand-written Bible stories for sleep page; unknown to Google, no views"
+      }
     },
     {
       "slug": "kjv-audio-bible-psalm-91",
@@ -851,7 +871,7 @@
       "route": "/questions/kjv-audio-bible-psalm-91/",
       "url": "https://peacebestillapp.com/questions/kjv-audio-bible-psalm-91/",
       "published_at": "2026-12-05",
-      "status": "live",
+      "status": "merged",
       "hash": "5c854752a69ba4d211dad0a37fa7f45894f699a3f3a19d0c8f849e0fff184ef5",
       "model": "free-route",
       "facts": [
@@ -879,7 +899,12 @@
       ],
       "indexnow_at": "2026-12-06",
       "inspected_at": "2027-01-01",
-      "indexed": false
+      "indexed": false,
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/psalm-91-prayer-for-sleep/",
+        "reason": "same psalm, same bedtime listening need as the Psalm 91 page; unknown to Google, no views"
+      }
     },
     {
       "slug": "african-american-vernacular-bible",
@@ -905,7 +930,7 @@
       "route": "/questions/african-american-vernacular-bible/",
       "url": "https://peacebestillapp.com/questions/african-american-vernacular-bible/",
       "published_at": "2026-12-05",
-      "status": "live",
+      "status": "merged",
       "hash": "38c99b58217b863178554cd2e30a0b2263673598aad0bc0afd83772e591a5854",
       "model": "free-route",
       "facts": [
@@ -932,7 +957,12 @@
         "african american bible stories"
       ],
       "inspected_at": "2027-01-01",
-      "indexed": false
+      "indexed": false,
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/african-american-bible/",
+        "reason": "same need as the indexed African American Bible page; unknown to Google, no views"
+      }
     },
     {
       "slug": "bible-sleep-stories-no-ads",
@@ -959,7 +989,7 @@
       "route": "/questions/bible-sleep-stories-no-ads/",
       "url": "https://peacebestillapp.com/questions/bible-sleep-stories-no-ads/",
       "published_at": "2026-12-06",
-      "status": "live",
+      "status": "merged",
       "hash": "9514e7a8a053e1595f41697d467a5f35531bc4d8e6b81ea2a010359c8e76db06",
       "model": "free-route",
       "facts": [
@@ -983,7 +1013,12 @@
       },
       "indexnow_at": "2026-12-08",
       "inspected_at": "2027-01-01",
-      "indexed": false
+      "indexed": false,
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/bible-stories-for-sleep/",
+        "reason": "same need as the hand-written Bible stories for sleep page; unknown to Google, no views"
+      }
     },
     {
       "slug": "who-are-black-americans-in-the-bible",
@@ -1007,7 +1042,7 @@
       "route": "/questions/who-are-black-americans-in-the-bible/",
       "url": "https://peacebestillapp.com/questions/who-are-black-americans-in-the-bible/",
       "published_at": "2026-12-06",
-      "status": "live",
+      "status": "merged",
       "hash": "fe92623554aba18b1c6d61974fb5cef1b38fceae7015c98954dbf05b691ac89f",
       "model": "free-route",
       "facts": [
@@ -1031,7 +1066,12 @@
       },
       "indexnow_at": "2026-12-08",
       "inspected_at": "2027-01-01",
-      "indexed": false
+      "indexed": false,
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/who-are-black-people-in-the-bible/",
+        "reason": "same question as the indexed page; unknown to Google, no views"
+      }
     },
     {
       "slug": "what-tribe-are-black-people-in-the-bible-verse",
@@ -1055,7 +1095,7 @@
       "route": "/questions/what-tribe-are-black-people-in-the-bible-verse/",
       "url": "https://peacebestillapp.com/questions/what-tribe-are-black-people-in-the-bible-verse/",
       "published_at": "2026-12-06",
-      "status": "live",
+      "status": "merged",
       "hash": "0463905305f19b4215a689282e1eaecda7cca38266e9f4946389b321f73172d6",
       "model": "free-route",
       "facts": [
@@ -1082,7 +1122,12 @@
       ],
       "indexnow_at": "2026-12-08",
       "inspected_at": "2027-01-01",
-      "indexed": false
+      "indexed": false,
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/who-are-black-people-in-the-bible/",
+        "reason": "same question as the indexed page; unknown to Google, no views"
+      }
     },
     {
       "slug": "prayer-for-sleep-and-healing-abide-8-hr",
@@ -1207,7 +1252,7 @@
       "route": "/questions/bible-chat-app-customer-service/",
       "url": "https://peacebestillapp.com/questions/bible-chat-app-customer-service/",
       "published_at": "2026-12-08",
-      "status": "live",
+      "status": "merged",
       "hash": "395f211e713e5062ff75cccbcfc5438c754973c571f75625b1c6f7171ed40e7f",
       "model": "free-route",
       "facts": [
@@ -1231,7 +1276,12 @@
       },
       "indexnow_at": "2026-12-09",
       "inspected_at": "2027-01-01",
-      "indexed": false
+      "indexed": false,
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/how-to-cancel-bible-chat-subscription/",
+        "reason": "the page did not answer a Bible Chat support search; the cancel page covers cancelling and refunds; unknown to Google, no views"
+      }
     },
     {
       "slug": "bible-asmr-app",
@@ -1258,7 +1308,7 @@
       "route": "/questions/bible-asmr-app/",
       "url": "https://peacebestillapp.com/questions/bible-asmr-app/",
       "published_at": "2026-12-08",
-      "status": "live",
+      "status": "merged",
       "hash": "12d02224bad9d640e7a4a28efc1708b785aac054fee0ec2be22c258ea04a08f4",
       "model": "free-route",
       "facts": [
@@ -1282,7 +1332,12 @@
       },
       "indexnow_at": "2026-12-09",
       "inspected_at": "2027-01-01",
-      "indexed": false
+      "indexed": false,
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/bible-asmr/",
+        "reason": "same need as the hand-written Bible ASMR page; unknown to Google, no views"
+      }
     },
     {
       "slug": "does-the-haven-app-cost-money",
@@ -1519,7 +1574,7 @@
       "route": "/questions/bible-chat-app-download/",
       "url": "https://peacebestillapp.com/questions/bible-chat-app-download/",
       "published_at": "2026-12-15",
-      "status": "live",
+      "status": "merged",
       "hash": "b20f385bbf52ad7cd472cab70040135f0323323827d4dbab97dca7ce4a78287c",
       "model": "free-route",
       "facts": [
@@ -1543,7 +1598,12 @@
       },
       "indexnow_at": "2026-12-15",
       "inspected_at": "2027-01-01",
-      "indexed": false
+      "indexed": false,
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/free-bible-chat/",
+        "reason": "same need as the free Bible chat page; unknown to Google, no views"
+      }
     },
     {
       "slug": "psalms-for-sleep-and-comfort",
@@ -1569,7 +1629,7 @@
       "route": "/questions/psalms-for-sleep-and-comfort/",
       "url": "https://peacebestillapp.com/questions/psalms-for-sleep-and-comfort/",
       "published_at": "2026-12-22",
-      "status": "live",
+      "status": "merged",
       "hash": "1c2c42defe7a316da46c37bc0f572f652f0fbaab9a077ee22de96f98070e9b10",
       "model": "free-route",
       "facts": [
@@ -1579,7 +1639,12 @@
       ],
       "linked_from": [],
       "checks": {},
-      "indexnow_at": "2026-12-23"
+      "indexnow_at": "2026-12-23",
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/psalms-for-sleep/",
+        "reason": "same need as the indexed psalms for sleep page; unknown to Google, no views"
+      }
     },
     {
       "slug": "bible-verses-for-sleep-8-hours",
@@ -1605,7 +1670,7 @@
       "route": "/questions/bible-verses-for-sleep-8-hours/",
       "url": "https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/",
       "published_at": "2026-12-22",
-      "status": "live",
+      "status": "merged",
       "hash": "8aed5f0588efaca57271702df212028b76d65078a52598d3f99d928efdddaa04",
       "model": "free-route",
       "facts": [
@@ -1620,7 +1685,12 @@
         "bible verses to relax and sleep",
         "calming bible verses for sleep"
       ],
-      "indexnow_at": "2026-12-23"
+      "indexnow_at": "2026-12-23",
+      "merged": {
+        "at": "2027-01-01",
+        "into": "/questions/bible-verses-for-sleep/",
+        "reason": "same need as the indexed verses for sleep page; unknown to Google, no views"
+      }
     },
     {
       "slug": "salmo-4-vers-culo-8",

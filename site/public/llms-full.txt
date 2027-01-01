@@ -2,7 +2,7 @@
 
 > Every public page of https://peacebestillapp.com, one section per page, built from the pages themselves each time the site is built (the page list is https://peacebestillapp.com/sitemap.xml). The short guide is https://peacebestillapp.com/llms.txt.
 
-268 pages.
+254 pages.
 
 <!-- page: https://peacebestillapp.com/ door=neutral -->
 Title: Peace Be Still: Bible and Manifesting App for iPhone and Android
@@ -122,6 +122,10 @@ Psalm 23:2 · KJV
 - Is the Haven Bible app free?
 
 - Psalms for sleep
+
+- Is the Creed Bible app free?
+
+- How to cancel a Haven subscription
 
 - Chat bíblico gratis, en español
 
@@ -2152,9 +2156,13 @@ Salmos 23:2 · RV 1909
 
 ⏲ Temporizador15 min · se apaga suave
 
-### ¿Buscas un chat bíblico gratis?
+### Chat bíblico gratis y preguntas de la Biblia
 
 - Chat bíblico gratis: lo que siempre es gratis
+
+- Salmo 4:8: qué dice y cómo orarlo antes de dormir
+
+- Versículos para jóvenes
 
 Con mente y manifestación
 
@@ -10501,7 +10509,7 @@ By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 
 <!-- page: https://peacebestillapp.com/questions/ door=neutral -->
 Title: Bible, sleep and app questions · Peace Be Still
 URL: https://peacebestillapp.com/questions/
-Updated: 2026-12-28
+Updated: 2027-01-01
 
 # Questions
 
@@ -10529,23 +10537,13 @@ Plain answers, with every verse quoted word for word.
 
 - God's WordNight prayerA prayer for tonight, five steps, and a 3 a.m. prayer.
 
-- God's WordBible Verses for a Nightly Practice of RestVerses to read before a long night.
-
-- God's WordBible verses for sleepless nightsKing James verses for a night without sleep.
-
 - God's WordHow to find Christian guided breathing and scripture for overthinkingScripture for a mind that will not slow down.
 
 - God's WordHow to find free bedtime scripture audio without a trialWhat to check before paying for bedtime audio.
 
-- God's WordListening to Psalm 91 in the King James VersionHearing Psalm 91 in the King James Version.
-
 - God's WordIs Psalm 23 a Good Choice for Sleep Meditation?Psalm 23, slowly, before sleep.
 
 - God's WordPsalm 91 Prayer for Sleep: Rest in the Shadow of the AlmightyPsalm 91 as a bedtime prayer.
-
-- God's WordPsalms for Sleep and ComfortKing James Psalms for bedtime.
-
-- God's WordWhat is a Bible verse for sleep prayer?A verse to pray before sleep.
 
 ## Mindset
 
@@ -10586,12 +10584,6 @@ Plain answers, with every verse quoted word for word.
 - For everyoneKJV Bible appWhat to check in a King James app, and what Peace Be Still holds free.
 
 - For everyoneDaily Bible verse appWhat to look for, and Morning Word in Peace Be Still.
-
-- For everyoneIs there a Bible ASMR app for quiet reflection?Whispered scripture at bedtime.
-
-- For everyoneHow do I reach customer service for Bible chat?Where to get help.
-
-- For everyoneHow do I find a Bible chat app for my daily walk?What to look for in a Bible chat app.
 
 - For everyoneDoes the Holy Bible app cost money to use?What is free and what costs money.
 
@@ -10639,10 +10631,6 @@ Plain answers, with every verse quoted word for word.
 
 - God's WordChristian short filmsHow to choose faithful Christian short films and check their scripture.
 
-- God's WordWhere can I find Bible sleep stories with no ads?Bible sleep stories without ads.
-
-- God's WordFinding Bible Stories for Adults to Listen to at NightBible stories to hear at night.
-
 ## Morning
 
 - God's WordDaily Bible declarationsSeven declarations for a week, each tied to a KJV verse.
@@ -10652,8 +10640,6 @@ Plain answers, with every verse quoted word for word.
 - God's WordChristian affirmationsDaily affirmations for Christians, each tied to a verse.
 
 - God's WordFaith declarationsDeclarations to speak in faith, each tied to a verse.
-
-- God's WordA Daily Devotional for the Black WomanA verse and a prayer for the day.
 
 - God's WordHow to Build a Daily Devotional PracticeHow to keep a daily devotional habit.
 
@@ -10688,12 +10674,6 @@ Plain answers, with every verse quoted word for word.
 - God's WordWas Bathsheba Black?Her family, her marriages and her place in Jesus's line.
 
 - God's WordWhat was a hush harbor?Secret worship under slavery, in the words of people who were there.
-
-- God's WordIs there an African American vernacular Bible?Scripture told in a Black church voice.
-
-- God's WordWhat Tribe Are Black People in the Bible Verse?What the text says about African peoples.
-
-- God's WordWho are the Black Americans in the Bible?African people named in scripture.
 
 ## Prayer points, declarations and vigils
 
@@ -10791,7 +10771,7 @@ Plain answers, with every verse quoted word for word.
 
 - God's Word21-day fastKinds of fast, a fasting prayer, and a plan for every day.
 
-By Peace Be Still · a Spry Labs app · Updated 28 Dec 2026
+By Peace Be Still · a Spry Labs app · Updated 1 Jan 2027
 
 <!-- page: https://peacebestillapp.com/questions/21-day-fast/ door=faith -->
 Title: 21-day fast: a day-by-day prayer plan (KJV) · Peace Be Still
@@ -11646,77 +11626,6 @@ No. The scripture is the translation named on the cover, such as the KJV. The di
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
 
-<!-- page: https://peacebestillapp.com/questions/african-american-vernacular-bible/ door=neutral -->
-Title: African American vernacular Bible — Peace Be Still
-URL: https://peacebestillapp.com/questions/african-american-vernacular-bible/
-Updated: 2026-12-05
-
-# Is there an African American vernacular Bible?
-
-An African American vernacular Bible is a way of engaging with scripture that honors the oral traditions and cultural cadence of the Black church. While the text remains the King James Version, the delivery carries the rhythm, warmth, and emphasis familiar to many believers who grew up hearing the Word proclaimed in this heritage.
-
-Published 5 December 2026 · Peace Be Still
-
-## Where can you hear the Word in a familiar voice?
-
-Many people find that the way they hear scripture matters as much as the words themselves. When you sit down at the end of a long day, you may want to hear the Bible read in a way that feels like home. This is the heart of what we call Hush Harbor within the Peace Be Still app. It is not a different translation of the Bible, but rather a way to experience the familiar text through Bible stories told in a Black church voice.
-
-The King James Version is the foundation for this practice. Its language has been a companion to generations. By focusing on the cadence and the spirit of the delivery, the stories of the patriarchs, prophets, and apostles come to life in a way that resonates deeply with the soul. This is a nightly practice for many who seek to end their day in quiet reflection and prayer, resting in the truth of the scriptures.
-
-- Read the whole King James Bible at your own pace.
-- Listen to chapters read aloud for quiet reflection.
-- Experience Bible stories told in a Black church voice.
-- Use whispered Psalms for a gentle end to your day.
-- Engage with AI-powered Bible chat that quotes the KJV.
-
-## How can you connect with the history of the text?
-
-You might wonder if there is a specific edition of the Bible that captures this vernacular. It is helpful to look at the history of how these stories have been passed down. We explore this in our page, Is there an African American Bible? The editions and the apps. It is a common question for those who want to see their own history reflected in the pages of the holy book.
-
-The Bible itself is full of people who were African. When we look closely at the text, we find figures whose lives and stories are central to the narrative. Our page, Who is Black in the Bible? Seven people the text itself calls African, helps to clarify these connections. By understanding these roots, the reading of the King James Version becomes a more personal and grounded experience for many families.
-
-## What could a morning and evening practice look like?
-
-Whether you are looking for morning declarations or a way to settle your spirit at night, the goal is to remain in the Word. Peace Be Still provides a space for this. You can open the app and choose between the God's Word door or the Mindset door. The God's Word door is where you will find the daily stories, the whispered Psalms, and the Bible chat.
-
-The Bible chat is an AI tool that quotes the King James Version word for word. It is there to help you find verses when you need them or to answer questions about the text. It is a simple, unhurried way to keep scripture at the center of your daily life. There is no need for complex setups. Just open the app and let the Word speak to you in the quiet of your home.
-
-## Which path is right for your family?
-
-We know that families have different needs. Some prefer to read, while others prefer to listen. The app is designed to support both. You can read the text of the King James Bible or listen to the audio versions. For those who speak Spanish, Mi Refugio offers the Reina-Valera 1909, providing a way for Spanish-speaking families to engage with the scriptures in their own language.
-
-We believe in keeping things plain and accessible. There are no ads to distract you and no surprise charges. You can use the free version for as long as you like, or choose a paid plan if you want full access to all the features, including the daily sleep nights and extended chat options. It is a tool built for your peace and your walk with God.
-
-## Before you start your nightly practice
-
-- The paid plan for Peace Be Still costs $7.99 a month or $39.99 a year. (Prices and how to cancel)
-- Peace Be Still is available on the App Store for iPhone and on Google Play for Android. (Peace Be Still: the app, its doors and its plans)
-
-## Frequently asked questions
-
-### Does the app use a special translation for the Black church voice?
-
-The app uses the King James Version for every reading and chat session. We do not use a special translation for the Black church voice. Instead, this voice is simply our unique way of telling these stories. The text remains the same, but the delivery style provides a distinct experience.
-
-### Can I use the app on my Android phone?
-
-Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone.
-
-### Is there a free trial for the paid plan?
-
-We do not offer a free trial for the paid subscription plan. However, you are welcome to use the free version of the app for as long as you like. If you decide you want full access to all features, you can choose to subscribe to the paid plan anytime.
-
-### How do I cancel my subscription?
-
-You may cancel your subscription whenever you choose. To do this, navigate to the paid screen located within the app. There, you will find a link that allows you to manage your account settings or cancel your plan. Follow those instructions to complete the process and stop your future billing.
-
-## Related questions
-
-- Is there an African American Bible? The editions and the apps
-- Who are Black people in the Bible? Names, verses and how readers tell
-
-Where to get Peace Be Still
-
 <!-- page: https://peacebestillapp.com/questions/bedtime-bible-stories/ door=faith -->
 Title: Bedtime Bible stories: 10 gentle ones · Peace Be Still
 URL: https://peacebestillapp.com/questions/bedtime-bible-stories/
@@ -12030,78 +11939,6 @@ Peace Be Still's Morning Word gives a daily declaration tied to a KJV verse, fre
 
 By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
 
-<!-- page: https://peacebestillapp.com/questions/bible-asmr-app/ door=neutral -->
-Title: Bible ASMR and quiet scripture reading — Peace Be Still
-URL: https://peacebestillapp.com/questions/bible-asmr-app/
-Updated: 2026-12-08
-
-# Is there a Bible ASMR app for quiet reflection?
-
-Peace Be Still is an app for the end of the day, on iPhone and Android. It provides a nightly practice through whispered scripture readings and Bible stories. You can listen to the King James Bible read aloud or hear whispered Psalms for sleep. It is a space for quiet reflection and reading.
-
-Published 8 December 2026 · Peace Be Still
-
-## What does a whispered Bible practice look like?
-
-Many people find that the end of the day is the best time to settle the spirit. A whispered Bible practice involves listening to the cadence of scripture as you prepare for rest. Peace Be Still provides this through the Psalm Nights journey. These are whispered readings of the Psalms, meant to accompany you as you wind down. You will hear the words of the King James Bible, read in a gentle, unhurried tone. There is no music or distraction, only the text itself.
-
-The app opens with a simple question: What do you need tonight? From there, you choose between God's Word and Mindset. The God's Word door holds the resources for your nightly practice. You can read the full King James Bible or listen to chapters read aloud. This is a space to sit with the text without the noise of the world. It is a quiet way to end your day in the presence of scripture.
-
-- Whispered Psalms for sleep
-- Full King James Bible text
-- Chapters read aloud
-- Daily Bible stories
-- Bible chat with AI
-
-## Where can you find comfort in the Word?
-
-The Bible contains many stories that speak to the heart. In Hush Harbor, you will find Bible stories told in a Black church voice. They are meant to be read or heard during your quiet time. They offer a way to engage with the narrative of scripture in a familiar and comforting tone.
-
-For those who prefer to read or listen in Spanish, Mi Refugio provides the Reina-Valera 1909. This section includes both the Bible text and a chat feature. It is a way to keep your practice rooted in the language of your home. Whether you are reading in English or Spanish, the goal is the same: to provide a steady, quiet place for your nightly routine. It is a simple, plain way to keep the Word close.
-
-## How do you use the Bible chat?
-
-The Bible chat feature is an AI tool designed to help you find specific verses. It is clearly labelled as AI and quotes the King James Bible word for word. You might ask a question about a specific verse or a theme you are thinking about. The chat will provide the scripture directly from the text. It does not offer advice or personal opinions. It simply serves as a bridge to the Word.
-
-This tool is available within the God's Word door. It is meant to be a helpful companion during your study or reflection. Because it uses the stored King James text, you can be sure of the words you are reading. It is a straightforward way to look up verses without needing to flip through pages. You can use it as part of your morning or evening routine to focus your thoughts.
-
-## What could a daily practice look like?
-
-Consistency is the heart of any practice. Peace Be Still includes features like Morning Word, which offers daily declarations to start your day. These are short, simple reminders of truth. For younger members of the family, Young Faith provides a Bible experience tailored for teens. These journeys are designed to fit into the rhythm of your life, whether you have five minutes or an hour.
-
-The app is built to be a quiet companion. It does not use ads, and it does not try to change your mindset with modern trends. It stays focused on the text of the Bible. By keeping the interface plain and the content centered on scripture, it allows you to focus on what matters. It is a tool for those who want to read the Bible, hear it read aloud, or simply sit in silence with the Word.
-
-## Before you begin your nightly practice
-
-- The paid plan costs $7.99 a month or $39.99 a year with no free trial and no ads. (Prices and how to cancel)
-- Peace Be Still is an app for iPhone and Android that includes the whole King James Bible to read and most chapters read aloud. (King James Bible app)
-
-## Frequently asked questions
-
-### Is this app available on Android?
-
-Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone.
-
-### Does the app have a free trial?
-
-We do not offer a trial period for our paid subscription plan. However, you are welcome to use the free version of the app for as long as you like. This version provides access to the complete King James Bible and a selection of other helpful features at no cost.
-
-### Can I cancel my subscription easily?
-
-You have the freedom to cancel your subscription whenever you choose. To do this, simply navigate to the paid screen located inside the app. There, you will find a direct link that allows you to manage your account settings and complete the cancellation process whenever you are ready to stop.
-
-### Does the app have pictures or videos?
-
-Yes. Hush Harbor stories have paintings, and some have short videos. Your first three videos are free, plus today's story when it has one. If you would rather not look at the screen, you can listen with your eyes closed.
-
-## Related questions
-
-- Bible ASMR: whispered scripture you can fall asleep to
-- Does the Holy Bible app cost money to use?
-- How to cancel a Bible app subscription: 7 apps, step by step
-
-Where to get Peace Be Still
-
 <!-- page: https://peacebestillapp.com/questions/bible-asmr/ door=faith -->
 Title: Bible ASMR: whispered scripture for sleep · Peace Be Still
 URL: https://peacebestillapp.com/questions/bible-asmr/
@@ -12192,292 +12029,6 @@ Turn off autoplay, set a sleep timer, and use an ad-free option: a membership, a
 - John 14:1-3 (KJV), Bible Gateway
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
-
-<!-- page: https://peacebestillapp.com/questions/bible-chat-app-customer-service/ door=neutral -->
-Title: Reaching Bible chat customer service — Peace Be Still
-URL: https://peacebestillapp.com/questions/bible-chat-app-customer-service/
-Updated: 2026-12-08
-
-# How do I reach customer service for Bible chat?
-
-Peace Be Still is an app for the end of the day, on iPhone and Android. If you need help with your account or have questions about the app, you can reach our support team directly through the support page on our website. We are here to assist you with your nightly practice.
-
-Published 8 December 2026 · Peace Be Still
-
-## Where can you find help when you need it?
-
-We know that when you sit down to read the Word or spend time in prayer, you want your experience to be quiet and steady. Sometimes, questions come up about how the app works or how to manage your account. We want to make sure you have a clear way to get the answers you need. Whether you are using our Bible chat, exploring Hush Harbor, or spending time with Mi Refugio, our goal is to keep your time in scripture simple and unhurried.
-
-Our support team is ready to help you with any technical questions or account concerns. You do not need to worry about navigating complex menus or waiting for long periods. We keep our support process plain and direct so you can return to your nightly practice as soon as possible. If you are curious about how our AI chat works, or if you need help with your subscription settings, our support page is the place to start.
-
-- Visit our support page for direct assistance.
-- Send us a message about your account or app questions.
-- Review our help guides for common app features.
-- Manage your subscription settings through your account link.
-
-## How does your Bible chat work?
-
-Bible chat is a tool designed to help you engage with the King James Version of the Bible. It uses AI to provide answers that are rooted in the text. We label this clearly so you know exactly what you are interacting with. Because we believe in the importance of the Word, the chat quotes verses word for word from the King James text. This keeps your focus on the scripture itself during your morning or evening time.
-
-If you are looking for other ways to engage with the Bible, you might compare our approach to other apps. You may have wondered, Is the Creed Bible app free? Or perhaps you have asked, Is the Duomo Bible app free? or Is the Haven Bible app free? Each app has its own way of serving its community. At Peace Be Still, we offer a free plan that stays free for good, along with a paid plan for those who want full access to all our journeys and features.
-
-## What could you do in your quiet time?
-
-Your time in the Word is a personal practice. Whether you are listening to whispered Psalms for sleep or reading daily declarations in the morning, we want the app to be a steady companion. We do not use ads, and we do not include pictures or faces, so your screen remains a quiet space for reading and reflection. We focus on the text and the audio to help you keep your mind on the scriptures.
-
-We have built this app to be a simple tool for your daily life. It is not meant to replace your church or your personal prayer life, but to support you as you seek the Lord. By keeping the app free of distractions, we hope to provide a space where you can be still and listen. If you ever find that something is not working as expected, our support team is just a message away.
-
-## How do you keep your focus on the Word?
-
-The Bible is a source of comfort and truth. When you use our app, you are engaging with the King James Version in a way that is meant to be gentle and unhurried. We invite you to explore the different doors in the app, from God's Word to our various journeys. Each one is designed to help you draw closer to the scriptures in your own time.
-
-Our app is for both iPhone and Android. We are always working to make the experience better for everyone who uses it. If you have feedback or suggestions, please share them with our support team. We listen to the people who use our app, as your experience helps us keep the focus on what matters most: the Word of God.
-
-## Before you reach out for help
-
-- The paid plan for Peace Be Still costs $7.99 a month or $39.99 a year with no free trial and no ads. (Prices and how to cancel)
-- Peace Be Still offers a free plan that includes the whole King James Bible to read, most chapters read aloud, today's story, and limited chat features. (Free Bible chat)
-
-## Frequently asked questions
-
-### How do I get help with my account?
-
-To get help with your account, please visit the support page on our website. Our team is ready to assist you with any questions regarding your subscription or app features. We want to ensure you have a smooth experience, so reach out whenever you need guidance or have a concern.
-
-### Is there a way to cancel my subscription?
-
-You are free to cancel your subscription whenever you choose. To do this, simply navigate to the paid screen inside the app where you will find a link to manage or end your plan. We designed this process to be straightforward and easy for you to complete at any time.
-
-### What if I have trouble with the Bible chat?
-
-If you encounter any problems while using the AI Bible chat, please contact us through our support page. We want your experience reading and discussing scripture to be positive and helpful. Let us know what is happening so we can assist you and keep your daily practice running very smoothly.
-
-### Where can I find more information about the app?
-
-To learn more about our features, our mission, and how to navigate the app, please visit our about page. We provide detailed information there so you know exactly what to expect from your nightly practice. This resource is designed to help you understand everything we offer for your spiritual journey.
-
-## Related questions
-
-- Is the Creed Bible app free?
-- Is the Duomo Bible app free?
-- Is the Haven Bible app free?
-
-Where to get Peace Be Still
-
-<!-- page: https://peacebestillapp.com/questions/bible-chat-app-download/ door=neutral -->
-Title: Finding a Bible chat app for your walk — Peace Be Still
-URL: https://peacebestillapp.com/questions/bible-chat-app-download/
-Updated: 2026-12-15
-
-# How do I find a Bible chat app for my daily walk?
-
-Peace Be Still is an app for iPhone and Android, designed for your morning and evening quiet time. It provides a space to read the King James Bible, listen to whispered Psalms, and engage with an AI-powered Bible chat that quotes scripture word for word. It is a simple tool for your nightly practice.
-
-Published 15 December 2026 · Peace Be Still
-
-## What is the Bible chat experience?
-
-When you open the app, you are greeted with a simple question: What do you need tonight? From there, you choose between two doors: God's Word or Mindset. The God's Word door holds the heart of the app. Here, you find the full King James Bible. You can read the text or listen to most chapters read aloud. The Bible chat feature is built to help you reflect on the scriptures. It uses AI to answer your questions by pulling directly from the King James text. You will see the verses quoted word for word, ensuring you stay close to the source. It is a quiet way to end your day or begin your morning with the Word.
-
-The app is built to be a steady companion for your faith. It does not rush you. It does not demand your attention with noise or flashing lights. It is meant to be a place where you can sit, read, and pray in peace. Whether you are looking for comfort in the Psalms or seeking to understand a specific passage, the chat is there to assist you. It is a tool for your nightly practice, helping you keep your focus on the scriptures.
-
-- AI-powered chat quoting the King James Bible word for word.
-- Full access to the King James Bible text.
-- Audio readings for most chapters.
-- A quiet, unhurried interface for reflection.
-
-## Where can you find comfort in the Word?
-
-Many people find that ending the day with scripture helps them settle their hearts. Peace Be Still offers specific journeys to guide this time. You might choose Hush Harbor, which features Bible stories told in a Black church voice. If you prefer to read or chat in Spanish, Mi Refugio provides the Reina-Valera 1909. For those who need a gentle sound to help them wind down, Psalm Nights offers whispered scripture readings with a sleep timer. These are not meant to solve problems or provide medical help. They are simply a nightly practice to keep your mind on the Lord.
-
-The app also includes Morning Word for daily declarations and Young Faith for teens. Each journey is designed to be simple and accessible. You will not find any pictures or faces here. The focus remains entirely on the text and the audio. It is a clean, quiet space for anyone who wants to spend more time in the Bible.
-
-## What do people ask about our app?
-
-You may wonder if this app is right for your needs. We often hear from people asking about the difference between our free and paid plans. We believe in keeping the Word accessible. The free version allows you to read the full King James Bible and listen to most chapters. You also get the daily story, one chat per day, and the daily declaration. If you want more, our paid plan is available. We do not have ads, and we do not use free trials. We want you to know exactly what you are getting from the start.
-
-If you have questions about how to use the app or need help with your account, our support team is ready to assist. You can find more information on our support page. We are here to ensure your experience is smooth and meaningful. Please check our other pages, such as Is there a Bible ASMR app for quiet reflection? or How do I reach customer service for Bible chat?, to learn more about how we serve our community.
-
-## What should you know about your journey?
-
-We know that finding the right digital space for your faith is important. Peace Be Still is not for everyone, and that is okay. We are available on iPhone through the App Store and on Android through Google Play. We do not offer medical advice or promise specific outcomes for your sleep or your mood. We simply provide the Word of God in a quiet, digital format. We hope that this app serves as a helpful tool for your daily walk with the Lord.
-
-As you consider your options, remember that your time with the Bible is personal. Whether you are reading the Psalms or chatting with the AI, the goal is to draw closer to the truth. We invite you to explore the app and see if it fits your nightly practice. Thank you for letting us be a part of your quiet moments.
-
-## Before you start your nightly practice
-
-- The paid plan is available for 7.99 dollars a month or 39.99 dollars a year with no free trial. (Prices and how to cancel)
-- Peace Be Still is available on the App Store for iPhone and on Google Play for Android. (Peace Be Still: the app, its doors and its plans)
-
-## Frequently asked questions
-
-### Is there a free version of the app?
-
-Yes, there is a free plan that stays free forever. It includes the full King James Bible, audio readings, the daily story, one chat per day, and the daily declaration. It is a simple way to start your practice without any surprise charges.
-
-### Does the app work on Android devices?
-
-Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone.
-
-### Can I cancel my paid subscription?
-
-Yes, you can cancel your paid plan at any time. There is a link provided on the paid screen within the app that makes the process straightforward. We do not have a free trial, so you decide when you are ready to subscribe.
-
-### Does the Bible chat use different versions?
-
-The Bible chat uses the King James Version for English and the Reina-Valera 1909 for Spanish. It quotes these texts word for word. We do not use other versions like the NIV, ESV, or NLT in our chat or reading features.
-
-## Related questions
-
-- Is there a Bible ASMR app for quiet reflection?
-- How do I reach customer service for Bible chat?
-- Does the Holy Bible app cost money to use?
-
-Where to get Peace Be Still
-
-<!-- page: https://peacebestillapp.com/questions/bible-sleep-stories-no-ads/ door=neutral -->
-Title: Bible sleep stories with no ads — Peace Be Still
-URL: https://peacebestillapp.com/questions/bible-sleep-stories-no-ads/
-Updated: 2026-12-06
-
-# Where can I find Bible sleep stories with no ads?
-
-Peace Be Still is an app for iPhone and Android, designed for your nightly scripture practice. It provides a quiet, ad-free space to listen to whispered Psalms, Bible stories, and daily declarations. You can read the full King James Bible or listen to chapters read aloud as you settle in for the night.
-
-Published 6 December 2026 · Peace Be Still
-
-## Where can you keep a quiet nightly practice?
-
-The end of the day is a time to set aside the noise of the world. Many find rest in the steady, unchanging words of the King James Bible. Peace Be Still offers a simple way to bring these readings into your evening. You will find no advertisements here to break your focus. The app is built to be a steady companion for your nightly practice, whether you are reading the text or listening to the chapters read aloud.
-
-When you open the app, you are met with one question: What do you need tonight? From there, you choose between God's Word and Mindset. This path leads you to the full King James Bible, whispered Psalms for sleep, and daily Bible stories. In Hush Harbor, you can listen to Bible stories told in a Black church voice. If you prefer Spanish, Mi Refugio provides the Reina-Valera 1909 translation for your reading and chat.
-
-- Full King James Bible for reading and listening
-- Whispered Psalms for sleep with a sleep timer
-- Bible stories told in a Black church voice
-- Spanish language support with Reina-Valera 1909
-- Daily Bible declarations for your morning
-
-## How does the Bible chat work?
-
-The Bible chat feature is a way to engage with scripture through a conversation. It is powered by AI and clearly labeled as such. When you ask a question, the chat provides answers by quoting verses word for word from the King James Bible. It does not offer personal advice or opinions. Instead, it serves as a tool to help you find specific passages that may be on your heart. It stays true to the text, ensuring that the words you hear are those of the scripture itself.
-
-This tool is available to help you reflect on the Word throughout your day. Whether you are seeking a specific verse or just looking to spend time in the Psalms, the chat is there to assist. It is designed to be a simple, respectful way to interact with the Bible. You can use it as part of your morning routine or as you wind down before sleep.
-
-## How do you find a morning and evening rhythm?
-
-A daily practice helps keep the heart centered. Peace Be Still supports this by offering content for both the start and the end of your day. In the morning, you might listen to a daily declaration to begin your time with the Lord. As the day closes, the Psalm Nights feature provides whispered scripture to accompany your rest. These journeys are crafted to be unhurried and plain, much like sitting on a front porch after the sun has gone down.
-
-Young Faith is also included for teens who want to engage with the Bible in their own way. The app stays focused on the text, avoiding distractions or complex setups. By keeping the interface clean and the content centered on the King James Bible and Reina-Valera 1909, the app remains a humble tool for your walk of faith. It is a space where you can return to the scriptures whenever you need them.
-
-## What do the plans include?
-
-There is a free version that stays free for good. This includes the full King James Bible, most chapters read aloud, the daily story, and one chat session per day. You also get access to the first sleep night and one additional night each week, along with your daily declaration. For those who want more, a paid plan is available. This plan removes limits on your sleep nights and chat sessions. There are no ads in either version of the app, ensuring your time remains focused on the Word.
-
-The paid plan is simple and transparent. You can choose to pay monthly or yearly. There is no free trial, and you will not find any surprise charges. If you ever decide to change your plan, you can cancel at any time using the link provided on the paid screen. This structure is meant to keep things straightforward so you can focus on your nightly practice without worry.
-
-## Before you begin your practice
-
-- The paid plan costs $7.99 a month or $39.99 a year with no free trial and no ads. (Peace Be Still Support)
-- The free version includes the full King James Bible, daily stories, and limited access to sleep nights and chat. (Peace Be Still Free Bible Chat)
-
-## Frequently asked questions
-
-### Are there any ads in the app?
-
-No, there are no advertisements in Peace Be Still. Whether you use the free version or the paid plan, your experience remains focused on the scripture. The app is designed to be a quiet, ad-free space for your nightly practice, ensuring that nothing interrupts your time with the Word of God.
-
-### Is there a free trial for the paid version?
-
-There is no free trial for the paid plan. The app offers a free version that is free for good, which includes the full King James Bible, daily stories, and limited access to sleep nights and chat. You can choose to upgrade to the paid plan at any time without a trial period.
-
-### Can I use this app on my Android device?
-
-Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone.
-
-### What Bible translations are included?
-
-The app includes the full King James Bible for English readers. For those who prefer Spanish, the app provides the Reina-Valera 1909 translation. These are the only two translations used within the app to ensure consistency and faithfulness to the text during your daily reading and Bible chat sessions.
-
-## Related questions
-
-- Bible stories for sleep: calm passages to listen to at night
-- Finding Bible Stories for Adults to Listen to at Night
-- What is a Bible verse for sleep prayer?
-
-Where to get Peace Be Still
-
-<!-- page: https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/ door=neutral -->
-Title: Bible stories for adults for sleep — Peace Be Still
-URL: https://peacebestillapp.com/questions/bible-stories-for-adults-for-sleep/
-Updated: 2026-12-05
-
-# Finding Bible Stories for Adults to Listen to at Night
-
-Peace Be Still is an app for iPhone and Android, designed for your nightly practice. It offers whispered Psalms for sleep, Bible stories told in a Black church voice, and Spanish scripture readings. It provides a quiet space to engage with the King James Bible or Reina-Valera 1909 through audio and text at the day's end.
-
-Published 5 December 2026 · Peace Be Still
-
-## How do you make a quiet space at the end of the day?
-
-Many people find that the hours after dark are the best time to settle the mind. A nightly practice of reading or listening to scripture can help you transition from the busyness of the day to a time of rest. Peace Be Still provides a dedicated space for this, focusing on the text of the Bible rather than distractions. When you open the app, you are greeted with a simple question: What do you need tonight? From there, you can choose to enter the God's Word door to find readings, stories, and whispered prayers.
-
-For those who prefer to hear the Word spoken, most chapters of the King James Bible are available as audio. You might also explore Bible stories for adults: 12 that hit differently as a grown-up, which offers a fresh perspective on familiar narratives. If you are looking for something specifically for the evening, Bible stories for sleep: calm passages to listen to at night provides a gentle way to wind down. These selections are meant to be heard in a quiet room, allowing the rhythm of the scripture to fill the space.
-
-- Whispered Psalms for sleep with a sleep timer
-- Daily Bible stories to listen to or read
-- Morning Word for daily declarations
-- Young Faith section for teens
-- Mi Refugio for Spanish speakers
-
-## Where can you hear scripture in a familiar voice?
-
-The way we hear scripture matters. In Hush Harbor, you will find Bible stories told in a Black church voice. You can read them or listen to them. It is a way to connect with the heritage of faith through stories that have been passed down for generations. By listening to these readings, you can create a consistent rhythm for your evenings.
-
-Sleep stories for adults: slow, low-stakes and softly read are also available for those who want a calm experience. These are not meant to solve sleep problems or provide medical advice, but rather to offer a steady, quiet companion for your bedtime routine. Whether you are listening to a Psalm or a story from the Gospels, the goal is simply to spend time with the Word of God before you close your eyes for the night.
-
-## Can you use the Bible in Spanish?
-
-For Spanish-speaking families, Mi Refugio offers a way to engage with the Bible and chat in Spanish using the Reina-Valera 1909 translation. This section allows you to read the text or use the AI-powered chat to ask questions about scripture. The chat is clearly labeled as AI and quotes verses word for word from the Reina-Valera 1909 text. This ensures that your study remains grounded in the scripture itself, providing a reliable resource for your daily devotionals or evening reading.
-
-The app is designed to be straightforward and unhurried. There are no ads to interrupt your time, and the interface is kept clean to avoid unnecessary clutter. You can move through the app at your own pace, whether you have five minutes or an hour. By making this a regular part of your evening, you can cultivate a sense of peace that carries you through the night.
-
-## How does the app work?
-
-Peace Be Still is built to be a tool for your personal walk with God. The Bible chat feature is helpful for those who want to explore specific verses or themes. Because the chat is AI, it is programmed to quote verses word for word from the stored King James text. This keeps the conversation focused on the Bible's own language. You can use this feature to look up passages or reflect on a specific verse that has been on your heart throughout the day.
-
-The app is available on the App Store for iPhone and on Google Play for Android. We have kept the structure simple: a free plan that is available forever, and a paid plan for those who want full access to all features. We believe that everyone should have the opportunity to engage with the Bible in a way that fits their life, whether they are just beginning their journey or have been reading the Word for many years.
-
-## Things to know before you begin
-
-- The paid plan for full access costs $7.99 a month or $39.99 a year with no free trial and no ads. (Prices and how to cancel)
-- The free version includes the whole King James Bible to read, most chapters read aloud, today's story, and the daily declaration. (Free Bible chat: what is free and what is paid)
-
-## Frequently asked questions
-
-### Are there pictures or faces in the bedtime stories?
-
-Yes. Hush Harbor stories have paintings, and some have short videos. You do not have to look at them: you can put the phone down and listen with your eyes closed.
-
-### What Bible translations are included in the app?
-
-The app features the complete King James Bible for English readers, which is used for all readings and AI-powered chat. For Spanish-speaking users, the app includes the Reina-Valera 1909 translation. We do not use or include other translations such as the Reina-Valera 1960, the NIV, the ESV, or the NLT.
-
-### Can I use the app on an Android phone?
-
-Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone.
-
-### Is there a free trial for the paid plan?
-
-There is no free trial for the paid plan. We offer a free version that is free for good, which includes the whole King James Bible, most chapters read aloud, today's story, and limited access to other features. If you choose to upgrade, the paid plan is available without a trial period.
-
-## Related questions
-
-- Bible stories for adults: 12 that hit differently as a grown-up
-- Bible stories for sleep: calm passages to listen to at night
-- Sleep stories for adults: slow, low-stakes and softly read
-
-Where to get Peace Be Still
 
 <!-- page: https://peacebestillapp.com/questions/bible-stories-for-adults/ door=faith -->
 Title: Bible stories for adults: 12 to read or hear · Peace Be Still
@@ -13034,73 +12585,6 @@ For believers, Scripture speaks of death as sleep and of a resurrection to come 
 
 By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 2026
 
-<!-- page: https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/ door=neutral -->
-Title: Bible verses for sleep 8 hours — Peace Be Still
-URL: https://peacebestillapp.com/questions/bible-verses-for-sleep-8-hours/
-Updated: 2026-12-22
-
-# Bible Verses for a Nightly Practice of Rest
-
-Bible verses for sleep are scriptures read or heard to help settle the mind before a full night of rest. This nightly practice involves turning away from the day's labor and leaning on the Word of God. It is a time to trust in His protection while the world is dark.
-
-Published 22 December 2026 · Peace Be Still
-
-## What does the Bible say about resting through the night?
-
-The scriptures remind us that rest is a gift from the Father. When you seek to close your eyes for the night, you are placing your life in His hands. The King James Version speaks of a peace that passes understanding. This is not something the world gives. It is a quietness that comes from knowing you are loved. Many people find that reading a few verses before turning out the lamp helps the heart feel still. It is a way to end the day on a good note. You are not just closing your eyes; you are resting in His promises. The night is long, but He does not slumber. He watches over your house and your family while you sleep. This practice is a simple way to honor the body He gave you. It allows the mind to stop racing and start listening to the soft whisper of the Spirit.
-
-Setting aside time for the Word is a holy habit. It does not matter if you have had a hard day or a joyful one. The Lord is the same yesterday, today, and forever. You can lean on Him when the house is quiet and the streets are still. This nightly practice is for anyone who wants to feel closer to the Shepherd. He leads us beside the still waters. He restores our souls when we are weary from the walk.
-
-## Which scriptures can you read before a long night of rest?
-
-The Book of Psalms is a well of comfort for the nighttime. These words were written by those who knew what it was like to face the dark. They found their strength in the Lord. You can read these verses slowly. Let every word sink into your spirit. There is no rush when the sun has gone down. The King James Bible offers these word-for-word truths for your nightly practice.
-
-- I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety. (Psalm 4:8)
-- When thou liest down, thou shalt not be afraid: yea, thou shalt lie down, and thy sleep shall be sweet. (Proverbs 3:24)
-- It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep. (Psalm 127:2)
-- The Lord is thy keeper: the Lord is thy shade upon thy right hand. (Psalm 121:5)
-- In the multitude of my thoughts within me thy comforts delight my soul. (Psalm 94:19)
-
-## How do you make a quiet space for the Word?
-
-Creating a space for the Word is about more than just the room. It is about the state of your heart. You might choose to listen to the Bible being read aloud in a warm voice. This can feel like sitting on a porch with a grandmother who knows the Lord. Some prefer to read the text themselves under a soft light. If you find yourself awake in the middle of the night, you can return to these verses. They are always there for you. You do not have to find your own words when you are tired. The Bible provides the words for you. You can talk to the Lord through a Bible chat or simply listen to a whispered Psalm. This is a time for you and God alone. No ads or distractions should break this moment. It is a dedicated time to focus on what is pure and lovely. For more on this, you might look at Bible verses for sleep and anxiety: what to read when worry keeps you up or Bible verses for sleep: 10 to read before bed.
-
-## Can the whole family share a nightly practice?
-
-This practice is not just for adults. Children and teens also benefit from hearing the Word before they close their eyes. Bible stories told in a Black church voice can bring a sense of home and heritage to the evening. For those who speak Spanish, the Reina-Valera 1909 provides a familiar and beautiful way to connect with scripture. It is important to have a reliable source for these readings. You want a Bible app that stays true to the text without adding its own ideas. Whether you are looking at Bible verses for sleepless nights or just want to start the morning with a declaration, the Word is your foundation. It is a lamp unto your feet and a light unto your path. Even when the path is just the walk from the chair to the bed, His light shines. You can trust that He is with you through every hour of the night.
-
-## Before you begin your nightly practice
-
-- Peace Be Still is an app for iPhone and Android that offers the King James Bible and whispered Psalms for a nightly practice. (Peace Be Still)
-- The paid plan for the app is $7.99 a month or $39.99 a year with no free trial and no ads. (Peace Be Still Support)
-- The app is available on Google Play for Android devices. (About Peace Be Still)
-
-## Frequently asked questions
-
-### What is the best Bible verse for a long night of sleep?
-
-Psalm 4:8 is a favorite for many. It says, 'I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety.' This verse acknowledges that our safety and our ability to rest come directly from the Lord's hand.
-
-### Can I listen to the Bible while I am in bed?
-
-Yes, listening to the King James Bible read aloud is a common nightly practice. Many people find that hearing the Word whispered, such as in the Psalm Nights journey, helps them settle into a quiet state of mind before they go to sleep for the night.
-
-### Is there a Spanish Bible for nightly reading?
-
-The Reina-Valera 1909 is a classic Spanish translation used for nightly scripture reading. It offers a traditional and reverent way for Spanish-speaking families to engage with the Word of God together before they rest, providing comfort in a familiar tongue.
-
-### How can I focus on God when I cannot sleep?
-
-When sleep is slow to come, you can turn to Bible chat or daily stories. Using a tool that quotes the King James Version word for word ensures you are focusing on the true scripture. This helps keep your mind stayed on Him during the quiet hours.
-
-## Related questions
-
-- Bible verses for sleep and anxiety: what to read when worry keeps you up
-- Bible verses for sleep: 10 to read before bed
-- Bible verses for sleepless nights
-
-Where to get Peace Be Still
-
 <!-- page: https://peacebestillapp.com/questions/bible-verses-for-sleep-and-anxiety/ door=faith -->
 Title: Bible verses for sleep and anxiety (KJV) · Peace Be Still
 URL: https://peacebestillapp.com/questions/bible-verses-for-sleep-and-anxiety/
@@ -13292,6 +12776,7 @@ Yes. Every verse here is pasted from a stored copy of the King James Version, wo
 - Prayer for sleep
 - Bible verses for sleep and anxiety
 - Bible ASMR
+- Bible stories for adults
 
 ## Sources
 
@@ -13300,93 +12785,6 @@ Yes. Every verse here is pasted from a stored copy of the King James Version, wo
 - King James Version, eBible.org
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
-
-<!-- page: https://peacebestillapp.com/questions/bible-verses-for-sleepless-nights/ door=neutral -->
-Title: Bible verses for sleepless nights — Peace Be Still
-URL: https://peacebestillapp.com/questions/bible-verses-for-sleepless-nights/
-Updated: 2026-11-18
-
-# Bible verses for sleepless nights
-
-Bible verses for sleepless nights are passages from the Holy Scriptures that you read or hear in the dark to quiet your racing thoughts and anchor your heart in God's peace. A nightly practice of scripture helps your mind let go of the day before you rest.
-
-Published 18 November 2026 · Peace Be Still
-
-## What does the Bible say about quiet rest?
-
-When the night is long and sleep stays away, your bed can feel like a lonely place. The quiet hours often bring worries that hid in the sun. God knows every toss and turn. He does not sleep. He watches over you in the dark just as He does in the day.
-
-The King James Version gives us words to lean on when your eyes remain open. You can turn to the Psalms when the house is still. Listen to a whispered voice read the ancient verses that have comforted generations of believers before you.
-
-Psalm 4:8 says: "I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety." This is a quiet promise to hold in your heart. You are safe in your room. The Lord is keeping watch while you close your eyes.
-
-You might also read Bible verses for anxiety (KJV), grouped by what you feel to find the exact words that match your burden tonight. Let the scriptures wash over your mind. Put down the cares of tomorrow until the morning sun rises.
-
-- Read the whole King James Bible at any hour
-- Listen to whispered Psalms for sleep with a sleep timer
-- Explore Bible verses for sleep and anxiety: a night routine (KJV)
-- Find Bible verses for sleep (KJV): 10 to read before bed
-
-## How can whispered Psalms help your night routine?
-
-Listening to scripture in the dark is an old and gentle habit. A soft, whispered voice reads the verses without rushing. You can set a sleep timer so the reading fades away as your breathing slows down. This keeps the room peaceful.
-
-Many women find that hearing the words read aloud takes the effort out of reading tiny print in a dim room. You simply lie back and listen. The rhythm of the King James Version calms a busy mind. It reminds you of God's steady hand on your life.
-
-If you prefer to read yourself, the pages glow softly on your screen. You can move at your own pace through the chapters. There are no ads to jank your focus or bright flashing lights to wake you up further. Just the plain text of Scripture.
-
-Peace Be Still brings these quiet readings directly to your phone. You can prepare your heart for rest without distractions or loud noises interrupting your holy hour.
-
-## Can I talk to an AI Bible chat in the middle of the night?
-
-Sometimes a specific question keeps you awake. You might wonder where a certain verse is located or what a passage means. You can open the Bible chat feature to ask your questions at any hour of the night.
-
-This tool is clearly labelled as artificial intelligence. It does not pretend to be a person or a pastor. It simply searches the text and answers you by quoting KJV verses word for word. You get direct scripture without human opinions getting in the way.
-
-If you share your home with Spanish speakers, the app includes Mi Refugio: Biblia y chat en español con la Reina-Valera 1909. Your whole family can read and listen in the language of their heart. Everyone finds comfort before the morning light.
-
-You can also read Hush Harbor for a daily Bible story, featuring Bible stories told in a Black church voice. These narratives bring the rich heritage of the faith to life. They connect your spirit to the ancestors who also looked to God in the night watches.
-
-## What is the cost of this Bible app?
-
-Choosing a tool for your devotional life should be straightforward. Many apps trap you with hidden fees or sudden charges after a short week. This app offers a free version forever so you can read without paying a dime.
-
-If you choose to unlock the full library of whispered Psalms and extra tools, a paid plan is seven dollars and ninety-nine cents a month or thirty-nine dollars and ninety-year. There is no trial period that rolls over into a surprise bill.
-
-You always know what you pay. There are zero advertisements to break your concentration during prayer. Your quiet time belongs to you and the Lord alone.
-
-The bottom of this page shows where to get Peace Be Still.
-
-## What the sources say
-
-- The King James Version is an English translation of the Christian Bible completed in 1611 under the sponsorship of King James I of England. (Wikipedia)
-- The Reina-Valera is one of the most frequently used Spanish translations of the Bible among Protestants. (Wikipedia)
-
-## Frequently asked questions
-
-### What Bible version does the app use?
-
-The app uses the King James Version for English readers and the Reina-Valera 1909 for Spanish speakers. Every verse is quoted word for word from these classic texts without any paraphrasing or modern changes to the holy language.
-
-### How do the whispered Psalms work at bedtime?
-
-Whispered Psalms are audio recordings of scripture read in a very soft voice designed for night listening. You can set a sleep timer so the audio stops automatically after a set duration while you drift off.
-
-### Are there Spanish scriptures available for bedtime?
-
-Yes, Spanish-speaking families can use Mi Refugio to read the Reina-Valera 1909 Bible and chat in Spanish. This ensures everyone in your household finds comfort in their preferred language during the late hours of the night.
-
-### How much does the app cost after I download it?
-
-There is a free version that costs nothing forever. A paid plan is seven dollars and ninety-nine cents a month or thirty-nine dollars and ninety-nine cents a year with no trial and no surprise charges.
-
-## Related questions
-
-- Bible verses for anxiety, grouped by what you are feeling
-- Bible verses for sleep and anxiety: what to read when worry keeps you up
-- Bible verses for sleep: 10 to read before bed
-
-Where to get Peace Be Still
 
 <!-- page: https://peacebestillapp.com/questions/black-bible-verses/ door=faith -->
 Title: Black Bible verses: Africa, skin and freedom · Peace Be Still
@@ -13549,6 +12947,7 @@ The African Methodist Episcopal Church, founded by Richard Allen and others in P
 - What was a hush harbor?
 - African American Bible
 - Black Bible chat: a Bible chat in a Black church voice
+- Watch Night service
 
 ## Sources
 
@@ -13807,7 +13206,7 @@ The app does not provide a free trial period. However, you can use the free vers
 
 ## Related questions
 
-- Bible verses for sleepless nights
+- Bible verses for sleep: 10 to read before bed
 - Bible verses for anxiety, grouped by what you are feeling
 
 Where to get Peace Be Still
@@ -14142,73 +13541,6 @@ Make it from a verse, keep the verse's meaning, and put the reference beside it.
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
 
-<!-- page: https://peacebestillapp.com/questions/daily-devotional-for-black-woman/ door=neutral -->
-Title: Daily Devotional for Black Woman — Peace Be Still
-URL: https://peacebestillapp.com/questions/daily-devotional-for-black-woman/
-Updated: 2026-11-19
-
-# A Daily Devotional for the Black Woman
-
-A daily devotional for the Black woman is a dedicated time of prayer and scripture reading to center the spirit. It is a practice of opening the Word of God each morning or evening. This routine provides a steady foundation through the King James Version and stories that reflect her own image.
-
-Published 19 November 2026 · Peace Be Still
-
-## How do I start a daily practice with the Word?
-
-A daily practice begins with a quiet heart and an open Bible. You might choose to sit on your porch or find a soft chair before the sun rises. Reading the Word of God provides a lamp unto your feet. It is a time to set aside the noise of the world and listen to the ancient truths found in the King James Version. Many women find comfort in starting with the Psalms. These verses speak to the soul in every season of life. You can read them slowly or listen to them whispered as you prepare for the day. A devotional is not a task to finish but a well to draw from. It is a moment to breathe and remember the promises written long ago. This practice becomes a steady anchor for your household and your peace.
-
-The Peace Be Still app is designed to support this rhythm. It offers the whole King James Bible to read, and most chapters read aloud. You can find a daily Bible story to guide your thoughts. For those who speak Spanish, Mi Refugio provides the Reina-Valera 1909. This ensures the Word is accessible in the language of your heart. There are no ads to distract you from your prayer. There are no surprise charges or trials to track. It is a simple space for a sacred habit. You can return to it every morning and every night without interruption.
-
-## What is the Hush Harbor in Peace Be Still?
-
-The Hush Harbor is a special place within the app for reflection and storytelling. It features Bible stories told in a Black church voice. Seeing the people of the Bible reflected in your own image is a powerful experience. It reminds the reader that the Word of God is for everyone. These stories are told with care and reverence. They are perfect for a mother to share with her children or for a woman to enjoy in her own quiet time. The Hush Harbor honors the tradition of finding a safe space to worship and learn. It is a digital sanctuary where the stories of old come to life through beautiful illustrations and faithful narration.
-
-Each story stays true to the scripture. You will find the accounts of faith, courage, and grace that have sustained generations. The Hush Harbor is part of the daily Bible story offering. It helps make the devotional time feel personal and welcoming. You can spend time here whenever you need to see the beauty of the Word in a way that feels like home. It is a place of rest and recognition for the Black woman seeking a deeper connection to her faith.
-
-- Bible stories told in a Black church voice for daily reflection
-- Whispered Psalms for sleep with a sleep timer
-- The complete King James Version for reading and listening
-- Bible chat that is AI and quotes scripture word for word
-- A free version that remains free forever
-
-## Can I listen to scripture at bedtime?
-
-Bedtime is a natural season for the Word. Many people find that listening to the Bible helps them settle their thoughts after a long day. Peace Be Still offers Psalm Nights for this very purpose. These are whispered readings of the Psalms. The voice is soft and unhurried. It is like a grandmother reading to you by the light of a lamp. You can set a sleep timer so the reading ends on its own. This allows you to focus on the words of the King James Version as you close your eyes. The scripture remains the focus of the night.
-
-The Bible says in Psalm 4:8, "I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety." This verse from the King James Version reminds us where our safety lies. A nightly practice of hearing the Word can be a gentle way to end the day. There are no loud sounds or bright ads to wake you. The app is designed to be dark and quiet. It respects your need for a peaceful environment as you prepare for rest. You can choose different Psalms each night to keep your practice fresh and meaningful.
-
-## How does the Bible chat work?
-
-Sometimes you have a question about a verse or need a specific prayer. The app includes a Bible chat feature. This tool is AI and is clearly labelled as AI. It is designed to help you find scripture quickly. When you ask a question, it responds by quoting King James Version verses word for word. It does not paraphrase the holy text. This ensures that you are always receiving the actual Word of God. It is a helpful companion for your daily devotional when you want to explore a specific topic like patience or strength.
-
-The chat is there to support your study, not to replace your own reading. It can point you toward a Psalm or a story in the Hush Harbor. For Spanish speakers, the chat in Mi Refugio uses the Reina-Valera 1909. This makes it easy to find the right words in your preferred translation. It is a simple way to interact with the Bible throughout the day. Whether you are looking for a morning declaration or a verse for a friend, the chat provides a direct path to the scriptures you need.
-
-## What the sources say
-
-- The King James Version was first published in 1611 and remains a widely read English translation of the Bible. (Wikipedia)
-- The Peace Be Still app offers a subscription for seven dollars and ninety-nine cents a month or thirty-nine dollars and ninety-nine cents a year. (Peace Be Still)
-- The Reina-Valera 1909 is a classic Spanish translation of the Bible used by many Protestant congregations. (Bible Gateway)
-
-## Frequently asked questions
-
-### Is there a version of the app for Spanish speakers?
-
-Yes, the app includes Mi Refugio. This section offers the Biblia y chat en español using the Reina-Valera 1909 translation. It provides the same quiet experience and whispered readings for Spanish-speaking families to enjoy during their daily devotional time.
-
-### What Bible translation is used in the app?
-
-Peace Be Still uses the King James Version (KJV) for all English scripture. Every verse quoted in the chat or read in the audio sections is taken word for word from this historic translation. For Spanish, the app uses the Reina-Valera 1909.
-
-### Are there any hidden fees or trials?
-
-There are no trials and no surprise charges. The app has a free version that stays free forever. For those who want more features, there is a paid plan with a clear monthly or yearly price. You will never see an ad in the app.
-
-### What are Bible stories told in a Black church voice?
-
-These are Bible stories told in a Black church voice, found in the Hush Harbor section of the app. They depict biblical figures as people of color. This allows Black women and their families to see themselves reflected in the sacred stories of the Bible while staying true to the scripture.
-
-Where to get Peace Be Still
-
 <!-- page: https://peacebestillapp.com/questions/daily-devotional-tips/ door=neutral -->
 Title: Daily devotional tips for your quiet time — Peace Be Still
 URL: https://peacebestillapp.com/questions/daily-devotional-tips/
@@ -14275,7 +13607,6 @@ Yes, an app can be a helpful tool for your daily devotional. It can hold the Bib
 
 ## Related questions
 
-- A Daily Devotional for the Black Woman
 - Where can I find a daily devotional for Black women?
 
 Where to get Peace Be Still
@@ -17901,77 +17232,6 @@ Keep it short, use the sorting prompts, and always end on one next step. If worr
 
 By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 2026
 
-<!-- page: https://peacebestillapp.com/questions/kjv-audio-bible-psalm-91/ door=neutral -->
-Title: Psalm 91 in the King James Version — Peace Be Still
-URL: https://peacebestillapp.com/questions/kjv-audio-bible-psalm-91/
-Updated: 2026-12-05
-
-# Listening to Psalm 91 in the King James Version
-
-Psalm 91 is a passage of scripture found in the King James Bible. It is often turned to for comfort and reflection at the end of the day. Peace Be Still provides a way to listen to this chapter read aloud as part of a nightly practice of quiet reflection.
-
-Published 5 December 2026 · Peace Be Still
-
-## Where can you find rest in the words of the Psalm?
-
-Many people find that ending the day with the familiar cadence of the King James Version brings a sense of stillness. When the house is quiet and the day is done, listening to the scriptures can help you set aside the burdens of the hours that have passed. Psalm 91:1-2 says, "He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty. I will say of the LORD, He is my refuge and my fortress: my God; in him will I trust."
-
-This chapter is a frequent companion for those who seek to center their thoughts on scripture before sleep. By listening to the verses, you engage in a nightly practice that keeps your focus on the text itself. You may choose to read the words on your screen or listen to the audio as you prepare for rest. The goal is to provide a space where the Bible is the primary focus, free from the noise of the world.
-
-- Read the full King James Bible text.
-- Listen to most chapters read aloud.
-- Use whispered Psalms for sleep.
-- Reflect on daily Bible stories.
-
-## Where can you reflect quietly?
-
-Peace Be Still is designed to be a simple tool for your evening routine. When you open the app, you are greeted with a single question: "What do you need tonight?" From there, you can choose to enter the God's Word door. This space contains the complete King James Bible, along with audio readings for most chapters. It is a place to be still and listen.
-
-For those who prefer a guided experience, the app offers Psalm Nights. These are whispered readings of the Psalms, intended to accompany your nightly practice. There are no distractions here, no advertisements, and no complicated settings to navigate. It is simply you and the scripture, presented in a way that respects the quiet of the evening. Whether you are seeking the comfort of Psalm 91 or another passage, the text remains the same, word for word, as it is written in the King James Version.
-
-## Are there Bible stories and daily declarations?
-
-In addition to the Psalms, you can explore other journeys within the app. Hush Harbor offers Bible stories told in a Black church voice, providing a familiar and comforting way to hear the scriptures. For those who speak Spanish, Mi Refugio provides access to the Reina-Valera 1909 translation, along with a chat feature that quotes the text directly. These resources are meant to support your personal walk with the Word.
-
-The app also features a daily Bible story and a morning declaration. These are intended to help you start and end your day with scripture. The Bible chat feature is powered by AI and is clearly labeled as such. It is designed to quote verses word for word from the King James text, ensuring that your interactions remain rooted in the Bible. It is a straightforward approach to engaging with the Word of God.
-
-## How is the app laid out?
-
-Peace Be Still is an app for iPhone and Android developed by Spry Labs. It is available on the App Store and Google Play for those who wish to use it as part of their nightly practice. The app is built on the belief that scripture should be accessible and easy to navigate. There is a free version available that allows you to read the entire King James Bible, listen to most chapters, and access a daily story, among other features.
-
-For those who wish to access more, there is a paid plan. This plan includes full access to all features, such as the complete library of whispered Psalms and unlimited chat. Up to 50 messages a day that the AI service does not use to improve its AI. After that, if you say yes, chat keeps going on free AI services that may use what you type, when they are available. What you type in messages the paid AI service answers is not used to improve its AI. There is no free trial, and there are no advertisements. You can manage your subscription directly through the app. This structure is intended to keep the experience focused and simple, allowing you to concentrate on the scripture without interruption or surprise charges.
-
-## Before you start your nightly practice
-
-- The paid plan costs $7.99 a month or $39.99 a year with no free trial and no ads. (Prices and how to cancel)
-- Peace Be Still is available on the App Store for iPhone and on Google Play for Android. (Peace Be Still: the app, its doors and its plans)
-
-## Frequently asked questions
-
-### Can I listen to Psalm 91 in the app?
-
-Yes, you can listen to Psalm 91 in the King James Version. The app includes audio readings for most chapters of the Bible, allowing you to hear the scripture read aloud as part of your nightly practice.
-
-### Is the Bible chat accurate to the text?
-
-The Bible chat is powered by AI and is clearly labeled as such. It is designed to quote verses word for word from the King James Bible text, ensuring that the responses you receive are based directly on the scriptures.
-
-### Does the app have a free version?
-
-Yes, we offer a free version that provides full access to the King James Bible. You can read the text, listen to most chapters, enjoy today's story, use one daily chat, and read the daily declaration. This version remains free forever, allowing you to use these core features without any cost.
-
-### Are there advertisements in the app?
-
-No, there are no advertisements within our app. We believe in providing a peaceful environment for your spiritual growth. Whether you choose to use the free version or decide to upgrade to a paid plan, your experience will always remain quiet, focused, and completely free from any distracting commercial advertisements.
-
-## Related questions
-
-- Feeling invisible? KJV Bible verses about the God who sees you
-- Psalm 91 Prayer for Sleep: Rest in the Shadow of the Almighty
-- Bible stories for sleep: calm passages to listen to at night
-
-Where to get Peace Be Still
-
 <!-- page: https://peacebestillapp.com/questions/ladder-method/ door=mindset -->
 Title: Neville Goddard's ladder experiment · Peace Be Still
 URL: https://peacebestillapp.com/questions/ladder-method/
@@ -20258,68 +19518,6 @@ Yes, Spanish-speaking families can use Mi Refugio for Bible reading and chat ent
 
 Where to get Peace Be Still
 
-<!-- page: https://peacebestillapp.com/questions/psalms-for-sleep-and-comfort/ door=neutral -->
-Title: Psalms for Sleep and Comfort — Peace Be Still
-URL: https://peacebestillapp.com/questions/psalms-for-sleep-and-comfort/
-Updated: 2026-12-22
-
-# Psalms for Sleep and Comfort
-
-Psalms for sleep and comfort are specific passages from the Book of Psalms used to invite a sense of calm before rest. This nightly practice involves reading or listening to the King James Version to focus on God's protection. It is a way to end the day with scripture in your heart.
-
-Published 22 December 2026 · Peace Be Still
-
-## Which Psalms bring comfort at night?
-
-The Book of Psalms has been a well for weary souls for generations. Many people turn to these verses when the house is quiet and the day is done. Psalm 4:8 says, "I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety." These words remind us that safety comes from the Lord alone. Another verse often read is Psalm 121:4, which states, "Behold, he that keepeth Israel shall neither slumber nor sleep." It is a comfort to know that while we rest, the Creator is awake and watching over us. Reading these aloud or hearing them whispered can be a gentle way to transition into the night. The language of the King James Version carries a weight and a rhythm that feels like a steady hand. It does not change with the seasons. It stays firm like an old oak tree in the yard.
-
-## How do you use scripture for a nightly practice?
-
-A nightly practice is not about a quick fix. It is about building a habit of turning to the Word. You might start by lighting a small lamp and sitting in your favorite chair. Open to the Psalms and read slowly. Let the words settle in your mind. If you prefer to listen, hearing the scriptures read in a soft voice can help you focus on the promise of God's presence. Peace Be Still offers Psalm Nights, which are whispered readings of these very chapters. You can also find comfort in Mi Refugio, where the Reina-Valera 1909 version provides the same ancient truths in Spanish. For example, Salmos 4:8 says, "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado." Whether in English or Spanish, the message of trust remains the same for every family.
-
-- Psalm 23:1 - The Lord is my shepherd; I shall not want.
-- Psalm 91:1 - He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.
-- Psalm 34:7 - The angel of the Lord encampeth round about them that fear him, and delivereth them.
-- Psalm 46:1 - God is our refuge and strength, a very present help in trouble.
-
-## How can Bible chat and stories fit your evening?
-
-Sometimes your heart has a specific question at bedtime. You might wonder about God's mercy or how to handle a heavy burden. Peace Be Still includes a Bible chat feature that is AI. It is clearly labelled as AI and provides answers by quoting King James Version verses word for word. This allows you to see exactly what the Bible says about your situation without any added opinions. For those who grew up in the church, the Hush Harbor section offers Bible stories told in a Black church voice. These stories bring the familiar accounts of Daniel, Esther, and Joseph to life in a way that feels like home. It is a way to remember the faithfulness of God throughout history. This practice of hearing the Word can be a quiet companion when the world feels too loud.
-
-## What is a simple way to start your morning?
-
-The comfort found in the Psalms at night can carry over into the next day. The Morning Word section provides daily declarations to help you begin your morning with a focus on scripture. Just as you lay down with the Word, you can rise with it. This creates a circle of faith that surrounds your daily life. The app is designed to be simple and unhurried. There are no flashing lights or busy pictures to distract you. It is just you and the Word of God. You can explore more in our guide, Psalms for sleep: 6 bedtime psalms to read or hear tonight. This journey is available for anyone looking for a clean, honest space to engage with the Bible. There are no surprise charges or hidden fees to worry about as you seek a quiet moment with the Lord.
-
-## Before you begin your nightly practice
-
-- Peace Be Still is an app for iPhone and Android that offers a free plan forever and a paid plan for $7.99 a month or $39.99 a year. (Peace Be Still)
-- The app provides Bible chat that is AI, labelled as AI, and quotes King James Version verses word for word. (Peace Be Still)
-- Peace Be Still does not have a free trial and you can cancel the paid subscription at any time from a link on the paid screen. (Peace Be Still)
-
-## Frequently asked questions
-
-### Does Peace Be Still have a free version?
-
-Yes, a free version is available. It includes the entire King James Bible for reading, most chapters with audio, the daily story, one chat daily, and one sleep night each week. Because it remains free forever without ads, users can enjoy these helpful spiritual resources anytime.
-
-### What Bible versions are used in the app?
-
-The app uses the King James Version for English and the Reina-Valera from the early twentieth century for Spanish. It avoids modern translations like the NIV or ESV. Every single verse is copied word for word from these specific source texts to keep the traditional wording intact.
-
-### Is there a trial period for the paid plan?
-
-Peace Be Still bypasses any trial period, providing direct access to the paid plan instead. Users may choose a monthly or yearly subscription at the listed rates. Because cancellation is straightforward, you can stop payments easily through the designated link found right on the billing screen.
-
-### Can I use the app on an Android phone?
-
-Yes. Peace Be Still is on Google Play for Android phones and on the App Store for iPhone.
-
-## Related questions
-
-- Psalms for sleep: 6 bedtime psalms to read or hear tonight
-
-Where to get Peace Be Still
-
 <!-- page: https://peacebestillapp.com/questions/psalms-for-sleep/ door=faith -->
 Title: Psalms for sleep: 6 bedtime psalms (KJV) · Peace Be Still
 URL: https://peacebestillapp.com/questions/psalms-for-sleep/
@@ -21244,77 +20442,6 @@ Whatever your church usually wears on Sunday. Some churches dress up for the new
 
 By Peace Be Still · a Spry Labs app · Published 21 Nov 2026 · Updated 21 Nov 2026
 
-<!-- page: https://peacebestillapp.com/questions/what-is-the-bible-verse-for-sleep-prayer/ door=neutral -->
-Title: Finding a Bible verse for sleep prayer — Peace Be Still
-URL: https://peacebestillapp.com/questions/what-is-the-bible-verse-for-sleep-prayer/
-Updated: 2026-11-21
-
-# What is a Bible verse for sleep prayer?
-
-A Bible verse for sleep prayer is a passage of scripture used to center your heart on God before rest. Many find peace in reading or listening to the Psalms. This nightly practice helps quiet the mind by focusing on the word of God rather than the worries of the day.
-
-Published 21 November 2026 · Peace Be Still
-
-## Which verses help with rest?
-
-Many people turn to the Psalms when they seek quiet at the end of the day. The words of David offer a way to speak to God when the house is still. You might read Psalm 4:8, which says: 'I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety.' This verse reminds us that our safety rests in the hands of the Creator. It is a simple, honest prayer for a tired soul.
-
-Another passage often used for sleep is Psalm 121:4: 'Behold, he that keepeth Israel shall neither slumber nor sleep.' Knowing that God is always watching provides a sense of comfort. You do not need to carry the weight of the world through the night. You can set your burdens down. Reading these words slowly allows them to sink deep into your spirit. It is not about rushing through a list of verses. It is about dwelling in the truth of the text until your heart feels settled.
-
-- Psalm 4:8: I will both lay me down in peace, and sleep.
-- Psalm 121:4: He that keepeth Israel shall neither slumber nor sleep.
-- Psalm 3:5: I laid me down and slept; I awaked; for the Lord sustained me.
-- Psalm 91:1: He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.
-
-## How do you build a nightly practice?
-
-A nightly practice is a rhythm of turning your thoughts toward scripture. You might start by reading a short passage. Then, you can sit in the silence for a few moments. Our app provides whispered readings of the Psalms to help you focus. These recordings are designed to be heard in the quiet of your bedroom. You can use the sleep timer to let the reading fade away as you drift toward rest.
-
-Consistency matters more than the length of your reading. Even five minutes of focused time can change the tone of your evening. You may choose to read the same verse for a week. Let the words become familiar. When you hear them whispered, you can let your guard down. You are not performing a task. You are simply being present with the word of God. This is the foundation of our approach to evening rest.
-
-## Can you read scripture in Spanish and English?
-
-We believe that the word of God should be accessible to every family. For those who prefer to read or hear the Bible in Spanish, we offer the Reina-Valera 1909. You can find comfort in Salmo 4:8: 'En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado.' The beauty of these ancient words remains the same in every language. Whether you read in English or Spanish, the goal is the same.
-
-Our app includes a space called Mi Refugio. This is where you can find Bible chat and readings in Spanish. It is a dedicated area for your family to engage with the text. We want you to feel at home as you seek the Lord. You can explore our other resources, such as Bible verses for sleep and anxiety: what to read when worry keeps you up or Bible verses for sleep: 10 to read before bed. Each page is meant to guide you toward a quiet heart.
-
-## Are there Bible stories told in a Black church voice?
-
-Representation in scripture is a vital part of our connection to the stories of the Bible. We feature Hush Harbor, a collection of Bible stories told in a Black church voice. These stories bring the history of the faith to life in a way that honors the heritage of many of our readers. You can learn more about this in our guide, Black people in the Bible: who they are, with chapter and verse.
-
-These stories are not just for children. They are for anyone who wants to see themselves in the narrative of God. By centering these accounts, we hope to provide a deeper sense of belonging. You are part of a long line of believers. Their struggles and their triumphs are yours as well. As you prepare for sleep, remember that you are part of a story that spans generations. Let these accounts fill your mind as you close your eyes for the night.
-
-## What the sources say
-
-- The King James Version of the Bible is a public domain work in the United States. (U.S. Copyright Office)
-- The Reina-Valera 1909 is a historical Spanish translation of the Bible. (Wikipedia)
-
-## Frequently asked questions
-
-### What is the best Bible verse to read before going to sleep?
-
-There is no single best verse, as every person finds comfort in different passages. Many readers prefer Psalm 4:8 for its direct mention of lying down in peace. You should choose a verse that speaks to your current need and read it slowly until you feel a sense of calm in your heart.
-
-### Can I listen to whispered Psalms in Spanish?
-
-Yes, you can listen to whispered Psalms in Spanish through our app. We provide the Reina-Valera 1909 translation for our Spanish-speaking community. These readings are designed to be a gentle part of your nightly practice, helping you focus on the word of God as you prepare for your time of rest.
-
-### How does the sleep timer work on the app?
-
-The sleep timer allows you to set a specific duration for your whispered Bible readings. Once the time is reached, the audio will gently fade out. This feature helps you listen to scripture without needing to interact with your device again, allowing you to remain in a state of quiet and focus.
-
-### Is there a way to use the app without a subscription?
-
-We offer a free version that you can use forever. This includes access to a variety of features to support your daily Bible practice. If you choose to support our work further, you can move to a paid plan. We provide these options to ensure that everyone has access to the word of God.
-
-## Related questions
-
-- Bible verses for sleep and anxiety: what to read when worry keeps you up
-- Bible verses for sleep: 10 to read before bed
-- Who are Black people in the Bible? Names, verses and how readers tell
-
-Where to get Peace Be Still
-
 <!-- page: https://peacebestillapp.com/questions/what-is-the-law-of-assumption/ door=mindset -->
 Title: What is the law of assumption? · Peace Be Still
 URL: https://peacebestillapp.com/questions/what-is-the-law-of-assumption/
@@ -21410,75 +20537,6 @@ Peace Be Still has whispered Imagination Nights for living in the end, the drows
 - Neville Goddard, Wikipedia (read 29 Nov 2026)
 
 By Peace Be Still · a Spry Labs app · Published 29 Nov 2026 · Updated 29 Nov 2026
-
-<!-- page: https://peacebestillapp.com/questions/what-tribe-are-black-people-in-the-bible-verse/ door=neutral -->
-Title: Black people in the Bible and their tribes — Peace Be Still
-URL: https://peacebestillapp.com/questions/what-tribe-are-black-people-in-the-bible-verse/
-Updated: 2026-12-06
-
-# What Tribe Are Black People in the Bible Verse?
-
-The Bible does not assign a single tribal identity to all Black people. Instead, it records specific individuals and nations from Africa, such as the Cushites. These accounts are found throughout the Old and New Testaments, offering a window into the presence of African people in the ancient world.
-
-Published 6 December 2026 · Peace Be Still
-
-## Where do African people appear in scripture?
-
-Many readers look to the Bible to find their own reflection in the stories of old. When you read the King James Version, you encounter people from many lands. The text often refers to the land of Cush, which is associated with regions in modern-day Africa. These references provide a historical context for the people who walked alongside the figures of the Bible.
-
-It is helpful to look at the text itself to see how these individuals are described. Rather than looking for a modern tribal label, we look for the names of nations and the roles these people played in the unfolding of history. Whether it is Ebed-melech the Ethiopian or the treasurer of Queen Candace, the scriptures document their lives with care and detail.
-
-- Cush is mentioned frequently in the Old Testament.
-- Ebed-melech is described as an Ethiopian in Jeremiah 38:7.
-- The treasurer of the Queen of the Ethiopians appears in Acts 8:27.
-- The Song of Solomon speaks of a woman who is black and comely in Song of Solomon 1:5.
-
-## How can you read these stories in a quiet moment?
-
-Finding time to sit with these verses can be a nightly practice. You might choose to read these accounts as part of your evening routine. Peace Be Still offers a way to engage with the King James Bible through reading or listening. You can explore the stories of those who lived in the lands of Africa and consider their place in the narrative of faith.
-
-In our Hush Harbor journey, you will find Bible stories told in a Black church voice. This allows you to hear the familiar words of the King James Bible in a way that feels like home. It is a quiet, unhurried way to end your day. You can reflect on the verses that mention the people of Cush and other African nations as you prepare for rest.
-
-## Can you explore the text through whispered readings?
-
-Sometimes the best way to understand the Bible is to hear it read aloud. Peace Be Still provides whispered Psalms for sleep, which can help you settle your mind after a long day. As you listen, you may find yourself drawn to the verses that speak of the diversity of the ancient world. You can use the Bible chat feature to ask questions about specific passages.
-
-The Bible chat is an AI tool that quotes the King James Version word for word. If you are curious about a specific verse, you can ask the chat to find it for you. This helps you stay close to the text without needing to search through pages. It is a simple tool for a daily practice of reading and reflection.
-
-## What could a nightly practice for your spirit look like?
-
-You do not need to rush through your study of the Bible. Peace Be Still is designed to be a companion for your quiet times. Whether you are reading the whole King James Bible or listening to a story, you can take your time. The app opens with a simple question: What do you need tonight? From there, you can choose the path that best suits your heart.
-
-For those who prefer Spanish, Mi Refugio offers the Bible and chat in the Reina-Valera 1909. This allows families to share in the reading of scripture in their own language. It is a way to keep the Word of God at the center of your home. By making this a nightly practice, you invite peace into your space and your thoughts.
-
-## Things to know before you start your practice
-
-- Peace Be Still is an app for iPhone and Android that offers a free version for life and a paid plan for $7.99 a month or $39.99 a year with no free trial. (Prices and how to cancel)
-- The app features the full King James Bible and the Reina-Valera 1909 for Spanish speakers, with no ads and no medical advice. (Peace Be Still: the app, its doors and its plans)
-
-## Frequently asked questions
-
-### Does the Bible mention Black people?
-
-Yes, the Bible mentions people from African nations such as Cush and Ethiopia. These individuals are part of the historical narrative of the scriptures, appearing in both the Old and New Testaments as participants in the events recorded in the King James Version.
-
-### How can I find these verses in the app?
-
-You can use the Bible chat feature in Peace Be Still to ask about specific verses. The AI will provide answers using the King James Version text word for word. You can also read the full text of the Bible directly within the app at your own pace.
-
-### Are there stories about Black people in the app?
-
-Yes, the Hush Harbor journey features Bible stories told in a Black church voice. These stories are based on the text of the King James Bible and are designed to be heard in a quiet, unhurried way as part of your nightly practice.
-
-### Can I read the Bible in Spanish?
-
-Yes, the Mi Refugio journey provides the Bible and chat in Spanish using the Reina-Valera 1909. This is available alongside the English King James Version to support your family's daily reading and prayer time.
-
-## Related questions
-
-- Who are Black people in the Bible? Names, verses and how readers tell
-
-Where to get Peace Be Still
 
 <!-- page: https://peacebestillapp.com/questions/when-god-feels-quiet/ door=faith -->
 Title: When God feels quiet: KJV verses for silence · Peace Be Still
@@ -21792,76 +20850,6 @@ Yes. The King James Version is in the public domain in the United States, so any
 - Psalm 4:8 (KJV), Bible Gateway
 
 By Peace Be Still · a Spry Labs app · Published 18 Nov 2026 · Updated 18 Nov 2026
-
-<!-- page: https://peacebestillapp.com/questions/who-are-black-americans-in-the-bible/ door=neutral -->
-Title: Who are the Black Americans in the Bible? — Peace Be Still
-URL: https://peacebestillapp.com/questions/who-are-black-americans-in-the-bible/
-Updated: 2026-12-06
-
-# Who are the Black Americans in the Bible?
-
-The Bible does not contain modern national identities like Black American. It does, however, mention many people from Africa, such as those from Cush and Egypt. These figures are part of the historical narrative of scripture. You can explore these accounts through our daily Bible stories and our AI-powered Bible chat.
-
-Published 6 December 2026 · Peace Be Still
-
-## How can you read the text for yourself?
-
-When we look at the scriptures, we see people from many lands. The text mentions Cush, which is often identified as a region in ancient Africa. We also see individuals like Ebed-melech, an Ethiopian who showed great courage. The Bible tells us in Jeremiah 38:7, "Now when Ebed-melech the Ethiopian, one of the eunuchs which was in the king's house, heard that they had put Jeremiah in the dungeon; the king then sitting in the gate of Benjamin."
-
-These stories are not just names on a page. They are part of a long history of faith. Many readers find comfort in these accounts during their quiet time. Whether you are reading in the morning or as you prepare for rest, the scriptures offer a steady anchor. You can explore these narratives through our daily Bible stories or by asking our AI-powered chat questions about specific verses. We use the King James Version to ensure you hear the words as they were written.
-
-- Cush is mentioned frequently as a land of people.
-- Ebed-melech is noted for his kindness to the prophet.
-- The Queen of Sheba traveled from a distance to hear wisdom.
-- Simon of Cyrene helped carry the cross.
-- The Ethiopian eunuch sought understanding of the prophet Isaiah.
-
-## How do you find a quiet rhythm?
-
-A nightly practice of reading scripture can help settle the mind. Many of our users enjoy the stillness of the evening. You might choose to listen to whispered Psalms as you lie down. This is not about changing your circumstances, but about keeping a steady heart. The app provides a space where you can be alone with the text.
-
-Our Hush Harbor journey offers Bible stories told in a Black church voice. This is a way to hear the familiar accounts of the faithful in a tone that feels like home. It is a simple, unhurried experience. You can also use our Bible chat to look up specific verses. If you have a question about a person or a place in the text, the chat will provide the answer using the King James Version word for word.
-
-## Can you read scripture in your own language?
-
-For our Spanish-speaking families, we offer Mi Refugio. This journey uses the Reina-Valera 1909. You can read the Bible and chat with the AI in Spanish. It is designed to be a companion for your morning or evening routine. The goal is to make the word of God accessible and plain.
-
-We believe in keeping things simple. There are no ads to interrupt your time. There are no complex settings to navigate. You simply open the app, choose your door, and begin. Whether you are reading the morning declarations or settling in with a Psalm, the app is here to support your daily walk.
-
-## Is there a steady path for every reader?
-
-We know that many people look for a reliable way to engage with the Bible without surprise charges. Our app offers a free version that is free for good. You can read the whole King James Bible and listen to most chapters read aloud. You also get one chat a day and access to the daily story.
-
-If you choose to go deeper, our paid plan is available. It is a straightforward monthly or yearly commitment. There is no trial period, which means there are no surprise charges once a trial ends. You can manage your subscription easily from the app. We want your time in the word to be focused and peaceful, without any distractions.
-
-## Before you begin your practice
-
-- The paid plan for the app costs $7.99 a month or $39.99 a year with no free trial and no ads. (Peace Be Still)
-- The app is available on the App Store for iPhone and on Google Play for Android. (Peace Be Still)
-
-## Frequently asked questions
-
-### What does the King James Bible call people from Africa?
-
-The King James Bible often refers to people from the region of Cush as Ethiopians. For example, in Acts 8:27, it speaks of a man of great authority under Candace queen of the Ethiopians. These references highlight the presence of African individuals throughout the historical accounts of the Old and New Testaments.
-
-### Is Peace Be Still available on Android phones?
-
-Yes. Peace Be Still is made by Spry Labs and is on Google Play for Android phones and on the App Store for iPhone.
-
-### Does Peace Be Still offer a free trial before charging?
-
-Peace Be Still does not have a free trial. We offer a free version that is free for good, which includes the full King James Bible, daily stories, and limited chat. If you choose to upgrade to the paid plan, there are no surprise charges from ending a trial period.
-
-### Can I read the Bible in Spanish on this app?
-
-Yes, you can read the Bible in Spanish through our Mi Refugio journey. This section uses the Reina-Valera 1909 text. It includes the ability to chat with an AI in Spanish about the scriptures, providing a helpful way to engage with the word of God in your preferred language.
-
-## Related questions
-
-- Who are Black people in the Bible? Names, verses and how readers tell
-
-Where to get Peace Be Still
 
 <!-- page: https://peacebestillapp.com/questions/who-are-black-people-in-the-bible/ door=faith -->
 Title: Who are Black people in the Bible? With verses · Peace Be Still

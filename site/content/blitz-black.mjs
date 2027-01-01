@@ -278,7 +278,7 @@ ${V("MIC 6:8")}`],
       ["What is the oldest Black denomination in the US?", "The African Methodist Episcopal Church, founded by Richard Allen and others in Philadelphia in 1816, is the oldest independent Black denomination."],
     ],
     sources: [PEW, NMAAHC_WATCH, ["Britannica: African Methodist Episcopal Church", "https://www.britannica.com/topic/African-Methodist-Episcopal-Church"]],
-    related: ["/black-bible-app/", "/questions/hush-harbor/", "/questions/african-american-bible/", "/black-bible-chat/"],
+    related: ["/black-bible-app/", "/questions/hush-harbor/", "/questions/african-american-bible/", "/black-bible-chat/", "/questions/watch-night-service/"],
   },
   {
     ...D, lang: "en", door: "faith", group: G, path: "/questions/was-jesus-black-in-the-bible/",
