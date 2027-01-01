@@ -1,6 +1,6 @@
 // Who sees "My board". It is part of My wish (../wish/open.ts), with its own release hold, and only a build that has
 // the phone's picker and picture tools offers it. Pictures already on a board are never hidden by any of those.
-import type { Settings } from '../model';
+import { rulesAge, type Settings } from '../model';
 import { wishOffered } from '../wish/open';
 import type { BoardState } from './book';
 
@@ -10,7 +10,7 @@ export const boardRelease = { boardWordsPublic: true };
 
 /** Whether someone with no pictures yet is offered it: a teen or an adult, never a child or an age not yet given. */
 export const boardOffered = (settings: Settings, canRun: boolean) =>
-  boardRelease.boardWordsPublic && (settings.age === 'teen' || settings.age === 'adult') && wishOffered(settings) && canRun;
+  boardRelease.boardWordsPublic && (rulesAge(settings) === 'teen' || rulesAge(settings) === 'adult') && wishOffered(settings) && canRun;
 
 /** null: not offered, and what is on her phone has not been read yet. Unreadable counts as saved. */
 export function boardShown(settings: Settings, { photos, failed }: Pick<BoardState, 'photos' | 'failed'>, canRun: boolean): boolean | null {

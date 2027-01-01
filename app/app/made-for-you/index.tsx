@@ -20,7 +20,7 @@ export default function MadeForYouRoute() {
   const api = React.useMemo(() => preview ? previewApi(previewState) : undefined, [preview, previewState]);
 
   if (!onboarded(settings) || !settings.door || !settings.age) return <Redirect href={startRoute(settings)} />;
-  if (settings.age === 'child') return <Redirect href="/nights" />;
+  if (settings.age === 'child' || settings.saidChild) return <Redirect href="/nights" />;
   const { age, door } = settings;
   const kind = door === 'faith' ? 'psalm' : 'imagination';
   return <MadeForYouScreen key={`${age}:${door}:${locale}:${paid}:${previewState ?? ''}`} paid={paid && previewState !== 'locked'} api={api} ui={locale}

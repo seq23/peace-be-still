@@ -5,14 +5,15 @@ import React, { useState } from 'react';
 import { Linking, View } from 'react-native';
 import { Text } from '../src/ui/Text';
 import { LANGUAGES } from '../src/i18n';
-import { onboarded, startRoute, voicesFor, type Language, type Voice } from '../src/model';
+import { onboarded, rulesAge, startRoute, voicesFor, type Language, type Voice } from '../src/model';
+import { installId } from '../src/chat/api';
 import { useSettings, useT } from '../src/settings';
-import { BackLink, Body, Card, Label, LinkRow, NAME_SCALE, Screen, SwitchRow, Title, usePalette } from '../src/ui';
+import { BackLink, Body, Card, Label, LinkRow, NAME_SCALE, Screen, SwitchRow, TextLink, Title, usePalette } from '../src/ui';
 import { fonts } from '../src/theme/tokens';
 import { MadeForYouSettings } from '../src/madeForYou/Settings';
 import { ReminderSettings } from '../src/reminders';
 import { PaidButton } from '../src/purchases/PaidOffer';
-import { siteLinks } from '../src/links';
+import { siteLinks, SUPPORT_EMAIL } from '../src/links';
 import { WidgetSettings } from '../src/widget/Settings';
 
 export default function SettingsScreen() {
@@ -23,7 +24,8 @@ export default function SettingsScreen() {
   const c = usePalette();
   const router = useRouter();
   const [linkFailed, setLinkFailed] = useState(false);
-  const voices = voicesFor(settings.age);
+  // The chat voice list follows the teen mark; a mark under 13 closes chat, not the voices of her reading.
+  const voices = voicesFor(settings.saidTeen && settings.age === 'adult' ? 'teen' : settings.age);
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
   const links = siteLinks(settings.language);
   const open = (url: string) => {
@@ -31,7 +33,13 @@ export default function SettingsScreen() {
     void Linking.openURL(url).catch(() => setLinkFailed(true));
   };
   // The help page and the terms talk about paid plans and prices, which a child is kept away from.
-  const grown = settings.age !== 'child';
+  const band = rulesAge(settings);
+  const grown = band !== 'child';
+  // Only support can clear a mark set in chat; the email carries the code that finds this phone's record.
+  const askToCorrect = async () => {
+    const id = await installId(settings.age ?? undefined).catch(() => null);
+    open(`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t('settings.ageMark.subject'))}&body=${encodeURIComponent(id ?? '')}`);
+  };
   const version = Constants.expoConfig?.version;
 
   const radio = (key: string, text: string, selected: boolean, onPress: () => void) => (
@@ -45,9 +53,10 @@ export default function SettingsScreen() {
       <BackLink onPress={() => (router.canGoBack() ? router.back() : router.replace('/more'))}>{tabs('tabs.more')}</BackLink>
       <Title>{t('settings.title')}</Title>
       <PaidButton />
-      {settings.age !== 'child' && <LinkRow label={t(settings.age === 'adult' ? 'memory.title' : 'memory.teen.title')} onPress={() => router.push('/chat-memory')} />}
+      {grown && <LinkRow label={t(band === 'adult' ? 'memory.title' : 'memory.teen.title')} onPress={() => router.push('/chat-memory')} />}
       <LinkRow label={t('settings.door')} value={settings.door ? t(`doorName.${settings.door}`) : null} onPress={() => router.push({ pathname: '/door', params: { change: '1' } })} />
       <LinkRow label={t('settings.birthYear')} onPress={() => router.push({ pathname: '/age', params: { correct: '1' } })} />
+      {settings.saidTeen || settings.saidChild ? <TextLink onPress={() => void askToCorrect()}>{t('settings.ageMark')}</TextLink> : null}
       {settings.door === 'mindset' ? (
         <SwitchRow title={t('journeys.scripture.title')} detail={t('journeys.scripture.detail')} value={!!settings.scripture}
           onChange={on => save({ ...settings, scripture: on || undefined })} />

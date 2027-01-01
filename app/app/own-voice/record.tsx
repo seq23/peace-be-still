@@ -1,6 +1,6 @@
 import { Redirect, useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { onboarded, startRoute } from '../../src/model';
+import { rulesAge, onboarded, startRoute } from '../../src/model';
 import { showsOwnVoice } from '../../src/ownVoice/gate';
 import { RecordDeclaration } from '../../src/ownVoice/Record';
 import { spokenFor } from '../../src/ownVoice/rules';
@@ -27,7 +27,7 @@ export default function RecordRoute() {
   const canUse = useCanUse();
   const state = daily.useRecord();
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
-  if (!showsOwnVoice(settings)) return <Redirect href="/nights" />;
+  if (!showsOwnVoice({ age: rulesAge(settings) })) return <Redirect href="/nights" />;
   if (!canUse('ownNight')) return <Redirect href="/paid" />;
   // Her declaration topic is read first, so the words here match the ones on the page she came from.
   if (!state.ready && !state.failed) return <Screen>{null}</Screen>;

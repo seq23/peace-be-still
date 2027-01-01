@@ -8,7 +8,7 @@ import { FREE_BOARD, type Photo } from '../src/board/book';
 import { boardOffered, boardShown } from '../src/board/open';
 import { board, boardCanRun, dropPickedCopies, pickPictures, pictureUri, useBoard } from '../src/board/phone';
 import { canUse } from '../src/gates';
-import { onboarded, startRoute } from '../src/model';
+import { rulesAge, onboarded, startRoute } from '../src/model';
 import { usePurchases } from '../src/purchases/provider';
 import { useSettings } from '../src/settings';
 import { fonts } from '../src/theme/tokens';
@@ -134,7 +134,7 @@ function BoardScreen() {
     </View>
     {full && canAdd ? <View style={{ gap: 2 }}>
       <Body muted={false} size={15}>{t('board.full', { count: FREE_BOARD })}</Body>
-      {settings.age === 'child' ? null : <TextLink onPress={() => router.push('/paid')}>{`${t('board.plans')}  ›`}</TextLink>}
+      {rulesAge(settings) === 'child' ? null : <TextLink onPress={() => router.push('/paid')}>{`${t('board.plans')}  ›`}</TextLink>}
     </View> : null}
     <Body size={13}>{t('board.private')}</Body>
     <Body size={13}>{t('board.practice')}</Body>

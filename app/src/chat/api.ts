@@ -197,6 +197,16 @@ export async function authorizedPost(age: Age, path: string, body: unknown, fetc
   });
 }
 
+/** Whether support cleared this phone's age mark. Any failure keeps the mark. */
+export async function ageMarkCleared(age: Age, fetcher: typeof fetch = fetch): Promise<boolean> {
+  try {
+    const res = await authorizedPost(age, '/age-mark', {}, fetcher);
+    return res.status === 200 && ((await res.json()) as { cleared?: unknown } | null)?.cleared === true;
+  } catch {
+    return false;
+  }
+}
+
 /** Whether this conversation is the install's private first chat. The Worker decides (Apple DeviceCheck,
  *  per-network and daily caps); any failure or slowness is "no": the normal free chat, with its consent. */
 export async function askFirstPrivate(settings: Settings, conversation: string, fetcher: typeof fetch = fetch, waitMs = 6000): Promise<boolean> {

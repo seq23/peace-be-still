@@ -1,11 +1,12 @@
 // The tab bar (expo-router Tabs) follows the door and the age: tabsFor() hides Chat under 13 and Bible on
 // the Mindset door. Inside the tabs the journey's language applies (Mi Refugio is Spanish).
-import { Redirect, Tabs } from 'expo-router';
-import React, { useEffect } from 'react';
+import { Redirect, Tabs, usePathname } from 'expo-router';
+import React, { useEffect, useRef } from 'react';
 import { AppState, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { askForRatingOnOpen } from '../../src/askForRating';
-import { markOpened, onboarded, startRoute, tabsFor, type Tab } from '../../src/model';
+import { markOpened, onboarded, rulesAge, startRoute, tabsFor, type Tab } from '../../src/model';
+import { ageMarkCleared } from '../../src/chat/api';
 import { useSettings, useT } from '../../src/settings';
 import { TabIcon } from '../../src/ui/art';
 import { usePalette } from '../../src/ui';
@@ -24,6 +25,12 @@ export default function TabsLayout() {
   const t = useT('journey');
   const c = usePalette();
   const shown = tabsFor(settings);
+  // A chat that closes while it is being read keeps its tab until she leaves: expo-router sends a focused tab that
+  // turns hidden (href: null) straight to Today, and the closing message and its help lines were never read. Set
+  // while rendering, because the navigator's own redirect runs before any effect here could.
+  const onChat = usePathname() === '/chat';
+  const reading = useRef(false);
+  reading.current = onChat && (reading.current || shown.includes('chat'));
   const insets = useSafeAreaInsets();
   const ready = onboarded(settings);
   // Each day she opens the app counts once toward Today's "N days this week".
@@ -34,12 +41,22 @@ export default function TabsLayout() {
   // Native in-app review prompt: asked on a calm daytime open after a completed whispered sleep session.
   useEffect(() => {
     if (!ready || Platform.OS === 'web') return;
-    void askForRatingOnOpen(settings.age);
+    void askForRatingOnOpen(rulesAge(settings));
     const sub = AppState.addEventListener('change', next => {
-      if (next === 'active') void askForRatingOnOpen(settings.age);
+      if (next === 'active') void askForRatingOnOpen(rulesAge(settings));
     });
     return () => sub.remove();
-  }, [ready, settings.age]);
+  }, [ready, settings.age, settings.saidTeen, settings.saidChild]);
+  // Support can clear an age mark set in chat; asked once as the app opens. No answer keeps the mark.
+  const latest = useRef(settings);
+  latest.current = settings;
+  const marked = ready && !!(settings.saidTeen || settings.saidChild);
+  useEffect(() => {
+    if (!marked || !latest.current.age) return;
+    void ageMarkCleared(latest.current.age).then(cleared => {
+      if (cleared) save({ ...latest.current, saidTeen: undefined, saidChild: undefined });
+    });
+  }, [marked, save]);
   // The tabs exist only once onboarding is done; a deep link before that goes to the first unfinished step.
   if (!ready) return <Redirect href={startRoute(settings)} />;
   return (
@@ -57,7 +74,7 @@ export default function TabsLayout() {
       {ALL.map(tab => (
         <Tabs.Screen key={tab} name={tab} options={{
           title: t(`tabs.${tab}`),
-          href: shown.includes(tab) ? undefined : null,
+          href: shown.includes(tab) || (tab === 'chat' && reading.current) ? undefined : null,
           tabBarIcon: ({ color }) => <TabIcon tab={tab} color={String(color)} />,
         }} />
       ))}

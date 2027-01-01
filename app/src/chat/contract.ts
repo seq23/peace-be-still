@@ -59,6 +59,10 @@ export type ChatResponse = {
   /** Free chat could not answer a free adult: show the paid-plans button under the reply, below any help lines. Never set
    *  for a teen, a paid user or a crisis reply (the Worker decides; her rulings 23 and 30 Nov 2026). */
   upgrade?: boolean;
+  /** She said she is under 18, now or before: the Worker keeps teen rules for this install, and so does the app. */
+  teenRules?: boolean;
+  /** She said she is under 13: chat is closed to her, as for a typed age under 13. */
+  chatClosed?: boolean;
 };
 
 /** Null when chat is closed to her (under 13, or no door chosen yet). Only the last 12 turns travel. */
@@ -68,7 +72,7 @@ export function buildChatRequest(settings: Settings, conversation: string, messa
     conversation,
     messages: messages.slice(-12),
     door: settings.door,
-    voice: settings.age === 'teen' ? 'teen' : settings.voice,
+    voice: settings.age === 'teen' || settings.saidTeen ? 'teen' : settings.voice,
     // The screen language: chat answers in it, quoting that language's Bible (KJV, RV1909, 개역한글, 1919 和合本).
     language: settings.language,
     ...(settings.journey ? { journey: settings.journey } : {}),

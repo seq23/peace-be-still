@@ -9,3 +9,6 @@ export function siteLinks(language: string) {
     crisis: site + (es ? '/es/crisis' : '/crisis'),
   };
 }
+
+/** The app's support address, the one the help and legal pages give. */
+export const SUPPORT_EMAIL = 'info@peacebestillapp.com';

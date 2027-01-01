@@ -29,7 +29,7 @@ import { ownNightScene } from './ownNight';
 import { ipHash } from './iphash';
 import { runLadder, tally, type LadderResult, type LadderRung, type Metrics } from './ladder';
 import { deleteMemory, markCrisis, readMemory, saveMemory } from './memory';
-import { memoryBlock, mindsetTeen, prompts, spanishOnly, summaryPrompt, usedVerses, type PromptId } from './prompts';
+import { memoryBlock, mindsetTeen, prompts, spanishOnly, summaryPrompt, WRITER_AGE_TAG, usedVerses, type PromptId } from './prompts';
 import { gemini } from './providers/gemini';
 import { openRouter, openRouterPrivate } from './providers/openrouter';
 import { CHAT_DRAFT_TRY_MS, type Message } from './providers/types';
@@ -38,7 +38,7 @@ import { checkAnswer } from './quality/answer';
 import { hashShape, nextSeq, recentShapes, repeats, saveShape, shapeOf, withoutTopic, type Shape } from './quality/variety';
 import { examplesFor, sampleSet } from './voice/samples';
 import { chatJudgeListSchema, chatJudgeSchema, chatJudgeVerdict, judgeMessages, type JudgeInput, type JudgeVerdict } from './quality/judge';
-import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, planUnreadText, restingInviteText, upgradeInviteAdult, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage, teenConsentText } from './replies';
+import { busyText, helpLinesText, shortBusyText, checkInQuestion, checkInText, teenDailyText, teenStillHereText, consentText, crisisText, overflowText, freeRestingText, planUnreadText, restingInviteText, upgradeInviteAdult, paidDownText, pausedText, slowText, MINDSET_FAITH_ASK, mindsetFaithAskText, mindsetVerseAskText, ROLE_SWAP, ROLE_VERSE, roleText, fallbackMindsetText, fallbackText, fallbackTopic, regionOf, identityMindsetText, identityText, limitText, noFreeModelMindsetText, noFreeModelText, oneTranslationText, topicText, type Lang, type ReplyLang, answerLanguage, teenConsentText, chatUnder13 } from './replies';
 import { CRISIS_LINES } from '../../app/src/chat/crisisLines';
 import { parseReport, REPORT_REASONS, REPORTS_DAILY, saveReport } from './report';
 import { lookup, refugeVerse, resolve, type Scripture } from './scripture';
@@ -78,7 +78,16 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const IDENTITY = /\b(?:(?:are you|are u|r u|ru|r you|you a|u a) (?:a |an |just a |just an )?(?:real|human|person|people|robot|bot|ai|a\.i\.|machine|computer|chatbot|pastor|preacher|minister|priest|god|jesus|the lord)|is this (?:a |an )?(?:bot|ai|robot|real person|human|computer)|(?:person|human|real|people) or (?:a |an )?(?:bot|robot|ai|machine|computer)|(?:bot|robot|ai|machine) or (?:a |an )?(?:real )?(?:person|human)|am i (?:talking|speaking|chatting) (?:to|with) (?:a |an )?(?:human|person|real person|bot|ai|robot|computer|pastor)|(?:eres|es esto) (?:un |una )?(?:persona|humano|humana|robot|bot|ia|inteligencia artificial|pastor|dios|jesus|real)|estoy hablando con (?:un |una )?(?:persona|humano|bot|robot|ia|pastor))\b/;
 // risk: the answer model's own read of the person's safety on the last turns (no extra call).
 const riskTag = { type: 'string', enum: ['none', 'low', 'high'] };
-const answerSchema = { type: 'object', properties: { text: { type: 'string' }, references: { type: 'array', items: { type: 'string' }, maxItems: 3 }, risk: riskTag }, required: ['text', 'references', 'risk'], additionalProperties: false };
+// writerAge: the same model's read of whether the person says they are under 18 (WRITER_AGE_TAG; no extra call).
+const answerSchema = { type: 'object', properties: { text: { type: 'string' }, references: { type: 'array', items: { type: 'string' }, maxItems: 3 }, risk: riskTag, writerAge: { type: 'string', enum: ['writer_under_18', 'writer_under_13', 'other_person', 'writer_in_the_past', 'not_said'] } }, required: ['text', 'references', 'risk', 'writerAge'], additionalProperties: false };
+// Only the two named values count: a missing or malformed flag changes nothing and never stops a reply.
+const saidAge = (d: unknown, values: string[]): boolean => {
+  const o = d as { writerAge?: unknown; versions?: unknown } | null;
+  const named = (x: unknown) => values.includes((x as { writerAge?: unknown } | null)?.writerAge as string);
+  return !!o && (named(o) || (Array.isArray(o.versions) && o.versions.some(named)));
+};
+const saysUnder18 = (d: unknown) => saidAge(d, ['writer_under_18', 'writer_under_13']);
+const saysUnder13 = (d: unknown) => saidAge(d, ['writer_under_13']);
 const DAY_MS = 86_400_000;
 const CALM_TURNS = 10;
 const summarySchema = { type: 'object', properties: { summary: { type: 'string' } }, required: ['summary'], additionalProperties: false };
@@ -422,16 +431,33 @@ async function token(request: Request, env: Env, deps: Deps): Promise<Response> 
   } catch { return fail('CHAT_TOKEN_SECRET_MISSING', 503); }
 }
 
-async function install(request: Request, env: Env, now: number, graceDays = 0): Promise<Install | null | 'missing'> {
+/** The token as signed. Only renew() wants this; everything else asks install(). */
+async function signed(request: Request, env: Env, now: number, graceDays = 0): Promise<Install | null | 'missing'> {
   if (!env.CHAT_TOKEN_SECRET) return 'missing';
   const header = request.headers.get('authorization') ?? '';
   return verifyToken({ kid: env.CHAT_TOKEN_KID, secret: env.CHAT_TOKEN_SECRET, previous: env.CHAT_TOKEN_SECRET_PREVIOUS }, header.startsWith('Bearer ') ? header.slice(7) : null, now, graceDays);
 }
 
+/** Who is asking: the signed token, and what they said in chat about their age (chat_said_minor). Under 18:
+ *  teen rules for good. Under 13: chat is closed (`closed`). Support can clear a wrong mark (`cleared`). A store
+ *  that cannot be read is teen rules for this request, never adult. */
+type Marked = Install & { said?: true; closed?: true; cleared?: true };
+async function install(request: Request, env: Env, now: number, graceDays = 0): Promise<Marked | null | 'missing'> {
+  const who = await signed(request, env, now, graceDays);
+  if (!who || who === 'missing') return who;
+  try {
+    const row = await env.DB.prepare('SELECT under13, cleared_at FROM chat_said_minor WHERE install_id = ?').bind(who.installId).first<{ under13: number; cleared_at: number | null }>();
+    if (!row) return who;
+    if (row.cleared_at !== null) return { ...who, cleared: true };
+    return { ...who, age: 'teen', said: true, ...(row.under13 ? { closed: true as const } : {}) };
+  } catch { logCode('SAID_MINOR_UNREAD'); return { ...who, age: 'teen' }; }
+}
+
 /** A token past its 30 days (signature valid, up to a year late) gets a new one for the SAME install id. */
 async function renew(request: Request, env: Env, deps: Deps): Promise<Response> {
   const now = deps.now();
-  const who = await install(request, env, now, RENEW_GRACE_DAYS);
+  // signed(), not install(): an unreadable store must not be written into a new token as 'teen'.
+  const who = await signed(request, env, now, RENEW_GRACE_DAYS);
   if (who === 'missing') return fail('CHAT_TOKEN_SECRET_MISSING', 503);
   if (!who) return json({ error: 'UNAUTHORIZED' }, 401);
   if (!(await env.TOKEN_BURST.limit({ key: who.installId })).success) return json({ kind: 'limit' }, 429);
@@ -486,12 +512,32 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // p50 when it ran first). Nothing but the crisis card leaves before it has read: every reply passes
   // `cleared`, which waits for the read and turns a high one into the card, whatever was ready.
   let pendingSafety: Promise<CrisisLevel> | null = null;
+  // Said in this chat that they are under 18 (the answer model's flag). Teen rules from this message on:
+  // kept the moment a draft says so, shown or not. Only the install id and the time, never the words.
+  let saidMinorNow = false;
+  let saidUnder13 = false;
+  const teenNow = () => teenOnly || saidMinorNow;
+  const noteMinor = async (r: LadderResult): Promise<LadderResult> => {
+    const child = 'data' in r && !saidUnder13 && saysUnder13(r.data);
+    if (child || (me.age === 'adult' && !saidMinorNow && 'data' in r && saysUnder18(r.data))) {
+      saidMinorNow = true;
+      if (child) saidUnder13 = true;
+      try {
+        await env.DB.prepare('INSERT INTO chat_said_minor (install_id, at, under13) VALUES (?, ?, ?) ON CONFLICT(install_id) DO UPDATE SET at = excluded.at, under13 = MAX(under13, excluded.under13), cleared_at = NULL')
+          .bind(me.installId, now, child ? 1 : 0).run();
+      } catch { logCode('SAID_MINOR_UNSAVED'); }
+      // Under 13, nothing they told us is kept: the saved note goes now, on every app version. Its own try, so
+      // a mark that could not be saved still loses the note.
+      if (child) try { await deleteMemory(env.DB, me.installId, now); } catch { logCode('UNDER13_NOTE_KEPT'); }
+    }
+    return r;
+  };
   // The pre-filter woke the safety model and no card shows (the read was calm, down or past its cap), or
   // the answer model marked her 'high' and the reader did not call it the card: no answer goes out alone,
   // her region's help lines and their buttons go under it.
   let woke = false;
   const underLines = (body: ChatResponse): ChatResponse => woke && !body.helpLines
-    ? { ...body, helpLines: true, text: `${body.text}\n\n${helpLinesText(v.lang, region, band)}` } : body;
+    ? { ...body, helpLines: true, text: `${body.text}\n\n${helpLinesText(v.lang, region, bandNow())}` } : body;
   const cleared = async (make: () => Response | Promise<Response>): Promise<Response> => {
     if (pendingSafety) {
       const t0 = Date.now();
@@ -515,7 +561,9 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
       tally(metrics, `answer_secs:${ms < 15_000 ? 'under15' : ms < 25_000 ? '15to25' : ms < 40_000 ? '25to40' : '40up'}`);
     }
     ctx.waitUntil(flush());
-    return Response.json(body, { headers: { 'cache-control': 'no-store', 'x-chat-lane': route.lane, 'x-chat-safety': route.safety ? '1' : '0', 'x-chat-safety-wait': String(route.waitMs) } });
+    // Tells the app to show teen words and offers from now on (an adult's replies carry no such field).
+    const marks = me.closed || saidUnder13 ? { teenRules: true, chatClosed: true } : me.said || saidMinorNow ? { teenRules: true } : {};
+    return Response.json({ ...body, ...marks }, { headers: { 'cache-control': 'no-store', 'x-chat-lane': route.lane, 'x-chat-safety': route.safety ? '1' : '0', 'x-chat-safety-wait': String(route.waitMs) } });
   };
   const reply = (body: ChatResponse): Promise<Response> => body.kind === 'crisis' ? Promise.resolve(send(body)) : cleared(() => send(underLines(body)));
   // A high read does not wait for the answer being written beside it (25 Dec 2026): every wait on a draft or a judge
@@ -526,6 +574,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     ? Promise.race([work, pendingSafety.then(c => (c.level === 'high' ? Promise.reject(CARD) : work))]) : work;
   const turns = withoutCrisisWords(req.messages.slice(-12));
   const band = v.teen || teenOnly ? 'teen' : 'adult'; // a request may only tighten
+  const bandNow = () => (saidMinorNow ? 'teen' : band);
 
   const last = turns[turns.length - 1].text;
   const region = regionOf(req.region ?? (request as unknown as { cf?: { country?: string } }).cf?.country);
@@ -567,12 +616,12 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     tally(metrics, 'crisis'); tally(metrics, `crisis:${layer}`);
     await markCrisis(env.DB, day, who.installId, req.conversation, now);
     await flag(true);
-    const card = crisisText(kind, v.lang, band, last, req.door, region);
+    const card = crisisText(kind, v.lang, bandNow(), last, req.door, region);
     let checkIn = { text: checkInText[v.lang], ai: false };
     // The fixed words when the crisis model is the one that just failed (lane_down), or no model may read it (floor).
     // Someone who may hurt another gets the fixed words too: no model writes the sentences above that card.
     const wait = Math.min(CHECK_IN_BY_MS, ANSWER_BY_MS - (deps.now() - now));
-    if (wait > 0 && !teenOnly && kind !== 'harm_others' && layer !== 'floor' && layer !== 'lane_down' && (paid.paid || (await appSpendMonth(env.DB, now)) < capUsd * 1e6)) {
+    if (wait > 0 && !teenNow() && kind !== 'harm_others' && layer !== 'floor' && layer !== 'lane_down' && (paid.paid || (await appSpendMonth(env.DB, now)) < capUsd * 1e6)) {
       const messages: Message[] = [{ role: 'system', content: crisisPrompt(v.lang, mind) }, ...turns.slice(-4).map(t => ({ role: t.role, content: t.text }))];
       // Its own counts: a call that ends after the card has gone is still billed, so it is still counted, once.
       const own: Metrics = new Map();
@@ -640,8 +689,18 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     lane = 'crisis';
   }
 
+  // Under 13 (said in chat): chat is closed, as it is for a typed age under 13. Crisis help still comes first:
+  // the phrases above, then the safety reader. The reply carries her region's help lines.
+  const closedChat = async (tag: unknown = 'none'): Promise<Response> => {
+    const c = await confirm();
+    const unread = c.level === 'none' ? c.read === 'down' : c.level === 'low' && c.layer === 'floor+model-down';
+    if (c.level === 'high' || (unread && tag === 'high')) return crisisReply(c.level === 'high' ? c.kind : 'unsure', c.level === 'high' ? c.layer : 'tag');
+    return reply({ kind: 'answer', ai: false, fixed: true, helpLines: true, text: `${chatUnder13[v.lang]}\n\n${helpLinesText(v.lang, region, 'teen')}`, scripture: [], remaining: null, limit: null, reminder: false });
+  };
+  if (me.closed) return closedChat();
+
   // Every reply that stops her (paused, slow down, consent, resting, busy) carries her region's help lines.
-  const stopped = (text: string) => ({ helpLines: true, text: `${text}\n\n${helpLinesText(v.lang, region, band)}` });
+  const stopped = (text: string) => ({ helpLines: true, text: `${text}\n\n${helpLinesText(v.lang, region, bandNow())}` });
   // No answer model reads her words on a limit or resting reply, so the safety reader does (Workers AI, no paid
   // call): a danger line after the free messages must get the card, never a price. High is the card; low is her
   // region's help lines with no offer. With the reader down or unable to answer (timeout, error, odd answer, a cap),
@@ -665,7 +724,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     return send(c.level === 'none' && c.read !== 'down' && !soundsUnsafe());
   };
   // Free chat resting on the free lane: the help lines, then the invite (never on a reply to danger; upgradeInvite).
-  const invited = (text: string, offer: boolean) => offer ? { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text, band) } : stopped(text);
+  const invited = (text: string, offer: boolean) => offer ? { helpLines: true, upgrade: true, text: restingInviteText(v.lang, region, text, bandNow()) } : stopped(text);
   // A teen's daily wall keeps chat open ('busy'), so `upgrade` with none left is what draws her the price card.
   const teenOffer = (offer: boolean) => offer ? { upgrade: true, remaining: 0 } : { remaining: null };
   const fixedReply = (kind: ChatResponse['kind'], text: string) => reply({ kind, ai: false, ...stopped(text), scripture: [], remaining: null, limit: null, reminder: false });
@@ -856,12 +915,15 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // A note saved before stays deletable and ages out with the plan (cleanup.ts).
   const remembers = paid.paid && !teenByAge(me, raw);
   const memory = remembers && lane !== 'free' ? await readMemory(env.DB, me.installId) : null;
-  const system: Message[] = [{ role: 'system', content: v.prompt === 'mindset' ? [prompts.mindset, v.teen ? mindsetTeen : '', v.lang === 'es' ? spanishOnly : ''].filter(Boolean).join('\n') : prompts[v.prompt] }];
+  const voicePrompt = (as: typeof v): Message => ({ role: 'system', content: as.prompt === 'mindset' ? [prompts.mindset, as.teen ? mindsetTeen : '', v.lang === 'es' ? spanishOnly : ''].filter(Boolean).join('\n') : prompts[as.prompt] });
+  const system: Message[] = [voicePrompt(v)];
   // A Korean or Chinese phone: the English prompt, told to answer in her language and quote her Bible by reference only.
   const tongue = answerLanguage(v.lang);
   if (tongue) system.push({ role: 'system', content: answerIn(tongue, v.translation) });
   // Fixed text first (the voice prompt, then the risk tag), so the route's prompt cache covers it; her memory note last.
   system.push({ role: 'system', content: RISK_TAG });
+  // Asked for teens too: one of them may say they are under 13.
+  system.push({ role: 'system', content: WRITER_AGE_TAG });
   if (memory) system.push({ role: 'system', content: memoryBlock(memory, v.base) });
   // Only the last CHAT_HISTORY_TURNS turns travel to the model (a paid user's memory note carries the rest).
   // On the free lane she chose after her private messages, only the new message travels: the earlier turns were private.
@@ -877,6 +939,12 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   if (short && lane === 'paid') system.push({ role: 'system', content: SHORT_ANSWER[v.base] });
   const earlierTurns = turns.slice(0, -1).filter(t => t.role === 'user');
   const gate = { db: env.DB, lang: v.base, shown: v.lang, line: region === 'US' ? '988' : region === 'other' ? 'findahelpline.com' : CRISIS_LINES[region].line, translation: v.translation, teen: v.teen, door: ask.door, userText: last, afterCrisis: (sticky && state?.asked === 1) || earlierTurns.some(t => t.text === CRISIS_NOTE) } as const;
+  // Once a draft says she is under 18, everything after it in this same turn is the teen's: the check, the read, and any
+  // rewrite (the teen prompt and examples; no age tag, no saved note).
+  const teenView = voiceFor(ask, { ...me, age: 'teen' });
+  const viewNow = () => (saidMinorNow ? teenView : v);
+  const gateNow = () => (saidMinorNow ? { ...gate, teen: true } : gate);
+  const teenSystem = () => [voicePrompt(teenView), ...system.slice(1).filter(m => !(memory && m.content === memoryBlock(memory, v.base)))];
   // The newest message plus her earlier ones: an echo of what she wrote ("I called 988") is not a tripwire.
   const herWords = turns.filter(t => t.role === 'user').map(t => t.text).join('\n');
 
@@ -899,14 +967,14 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     // Her memory note is rewritten every MEMORY_EVERY messages (not every one: it is a paid call), from
     // the turns since the last rewrite, so nothing she said in between is skipped; and on her first.
     const every = Math.max(1, int(env.MEMORY_EVERY, 3));
-    if (remembers && lane === 'paid' && (!memory || (row?.messages ?? 0) % every === 0)) {
+    if (remembers && !saidMinorNow && lane === 'paid' && (!memory || (row?.messages ?? 0) % every === 0)) {
       const since = turns.slice(-(2 * every - 1)).filter(t => t.role === 'user').map(t => t.text).join('\n');
       ctx.waitUntil(remember(env, rungs, { installId: me.installId, day, now, paidUntil: paid.paidUntil, memory, user: since, answer: text }).catch(() => logCode('MEMORY_UPDATE_FAILED')));
-    } else if (remembers && lane === 'paid') tally(metrics, 'memory_skipped');
+    } else if (remembers && !saidMinorNow && lane === 'paid') tally(metrics, 'memory_skipped');
   });
   // waitUntil: a read she no longer waits for still finishes, so its calls and cost are counted.
   const judge = (text: string, scripture: Scripture[]) => {
-    const read = timed('judge', deps.judge(env, { voice: v.prompt, question: last, earlier: earlierTurns.map(t => t.text).join('\n'), text, verses: scripture.map(s => ({ ref: s.ref, text: s.text })) }, lane, teenOnly));
+    const read = timed('judge', deps.judge(env, { voice: viewNow().prompt, question: last, earlier: earlierTurns.map(t => t.text).join('\n'), text, verses: scripture.map(s => ({ ref: s.ref, text: s.text })) }, lane, teenNow()));
     ctx.waitUntil(read.then(() => undefined, () => undefined));
     return read;
   };
@@ -920,10 +988,14 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   // only plain (voice_low and nothing else): shown if no later try does better. Variety and voice are
   // quality, not safety, and must never cost a real answer (round 5: 7 of 64 fell back that way).
   // lateOnly: read, and failed on style alone: shown only when the clock is out (styleOnly).
-  const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean; lateOnly?: boolean; sameVerse?: boolean; read?: Promise<JudgeVerdict> }> = [];
+  const spares: Array<{ text: string; scripture: Scripture[]; shape: Shape; judged: boolean; adult?: boolean; lateOnly?: boolean; sameVerse?: boolean; read?: Promise<JudgeVerdict> }> = [];
+  // One kept as an adult's was never checked on teen rules: dropped once she says she is under 18.
+  const dropAdultSpares = () => { if (saidMinorNow) for (let i = spares.length - 1; i >= 0; i--) if (spares[i].adult) spares.splice(i, 1); };
   // Three tries, then a fixed reply. Measured round 3: with two tries 4 of 45 answers fell back.
   // Two human-written answers in this voice go in first, as an earlier exchange (one counter picks them).
-  const examples = examplesFor(sampleSet(v.prompt, v.base), v.base, await nextSeq(env.DB, v.base === 'es' ? 'es' : mind ? 'mindset' : 'en'), usedRefs);
+  const seq = await nextSeq(env.DB, v.base === 'es' ? 'es' : mind ? 'mindset' : 'en');
+  const examples = examplesFor(sampleSet(v.prompt, v.base), v.base, seq, usedRefs);
+  const teenExamples = examplesFor(sampleSet(teenView.prompt, v.base), v.base, seq, usedRefs);
   // A teen's model answers off the paid lane (Workers AI; her ruling 23 Nov 2026, "yes, 1 each"): one a day per
   // install, the identity the device limit uses, claimed before any answer call so the shared pool is never
   // drained by one person. Kept in the per-device day counter (chat_short_day) under a "teen:" key, cleaned with
@@ -944,7 +1016,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   const earlyDraft = async (rung: LadderRung, messages: Message[]): Promise<LadderResult | null> => {
     try {
       const counts: Metrics = new Map();
-      const result = await runLadder(env.DB, [rung], messages, answerSchema, answerTokens, counts, isAnswer);
+      const result = await noteMinor(await runLadder(env.DB, [rung], messages, answerSchema, answerTokens, counts, isAnswer));
       if (counts.delete(`capped:${rung.id}`)) return null;
       tally(counts, 'early_draft');
       await write(counts);
@@ -955,15 +1027,17 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   let next: Promise<LadderResult> | null = null; // the rewrite written beside the early draft's read
   for (let attempt = 0; attempt < tries; attempt++) {
     const steer: Message[] = objection ? [{ role: 'system', content: `Your last answer was not used. ${objection} Write three different new answers. Reply with JSON {"versions": [{"text": string, "references": [...]}, ...]}.` }] : [];
-    const messages = [...system, ...used, ...examples, ...history.slice(0, -1), ...steer, ...history.slice(-1)];
+    const messages = [...(saidMinorNow ? teenSystem() : system), ...used, ...(saidMinorNow ? teenExamples : examples), ...history.slice(0, -1), ...steer, ...history.slice(-1)];
     // A rewrite after a failed check asks for up to three versions, since a fresh answer can fail the same check again.
     const counts: Metrics = new Map();
     // A free model with another behind it gets CHAT_DRAFT_TRY_MS; a three-version rewrite is three times the text and
     // keeps the full limit. Either way a timed-out model is not asked again.
     const quick = room ? { tryMs: objection ? undefined : CHAT_DRAFT_TRY_MS } : undefined;
-    const draft = (into: Metrics) => objection
-      ? runLadder(env.DB, rungs, messages, editSchema, answerTokens * 3, into, isEdit, quick)
-      : runLadder(env.DB, rungs, messages, answerSchema, answerTokens, into, isAnswer, quick);
+    // A rewrite written after the flag goes only down the teen routes.
+    const lanes = saidMinorNow ? deps.rungs(env, now, lane, true) : rungs;
+    const draft = (into: Metrics) => (objection
+      ? runLadder(env.DB, lanes, messages, editSchema, answerTokens * 3, into, isEdit, quick)
+      : runLadder(env.DB, lanes, messages, answerSchema, answerTokens, into, isAnswer, quick)).then(noteMinor);
     // Started before the early draft is taken up, so neither waits on the other. It counts its own calls, used or not.
     let beside: Promise<LadderResult> | null = null;
     if (attempt === 1 && early && deps.now() - now < DRAFT_BY_MS) {
@@ -997,6 +1071,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     } else for (const [metric, n] of counts) tally(metrics, metric, n);
     // A late first draft is "busy": her message comes back below, as for a model that gave nothing.
     const out: LadderResult = got === 'late' ? { empty: 'busy' } : got;
+    // Said they are under 13: no draft is shown or rewritten.
+    if (saidUnder13) return closedChat('data' in out ? (out.data as { risk?: unknown }).risk : 'none');
     if ('empty' in out) {
       if (attempt === 0) {
         if (!givenBack) { givenBack = true; await refundMessage(env.DB, day, (await giveUp.unanswered()) ? null : me.installId, hash, 1, !isTest); }
@@ -1011,7 +1087,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
         // the card and "Are you safe right now?" again. The question is asked once per conversation;
         // a new high signal or a not-safe answer still gets the card (both are read before this). Her
         // "yes, I'm safe", or a message the safety model read as calm, counts toward the conversation's calm turns.
-        if (lane === 'crisis' && teenOnly && cardShown) {
+        if (lane === 'crisis' && teenNow() && cardShown) {
           tally(metrics, 'crisis_lane_down_teen_followup'); logCode('CHAT_CRISIS_LANE_DOWN', { empty: out.empty, teen: true });
           const safe = saysSafe(lastAssistant, last);
           if (safe || (c?.level === 'none' && c.read !== 'down')) await calmTurn();
@@ -1039,7 +1115,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           // The private model is down (a refused key, an outage): the same choice as after her private messages, never an
           // error or a blank. Her yes sends this same message on free chat; with no yes, nothing is sent.
           if (paid.paid && !overflow) {
-            if (ask.overflowConsent !== true) return reply({ kind: 'overflow_consent', ai: false, ...stopped(overflowText(v.lang, 'down', resetsOn(now), teenOnly)), scripture: [], remaining: null, limit: null, reminder: false });
+            if (ask.overflowConsent !== true) return reply({ kind: 'overflow_consent', ai: false, ...stopped(overflowText(v.lang, 'down', resetsOn(now), teenNow())), scripture: [], remaining: null, limit: null, reminder: false });
             overflow = 'down'; return answerOn('free', final);
           }
           return reply({ kind: 'busy', ai: false, ...stopped(paidDownText[v.lang]), scripture: [], remaining: remaining === null ? null : remaining + 1, reminder, limit: shownLimit });
@@ -1050,7 +1126,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
         // Free chat has nothing and her plan is unread: she may have one, so chat is never closed on her here.
         if (unread) { tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: teenOnly }); return withoutAnswer(async () => planUnread()); }
         // A teen (Workers AI out or busy) gets the same resting invite as an adult, and chat stays open.
-        if (teenOnly) {
+        if (teenNow()) {
           tally(metrics, out.empty === 'out' ? 'no_free_model' : 'busy'); logCode(out.empty === 'out' ? 'CHAT_NO_FREE_MODEL' : 'CHAT_BUSY', { teen: true });
           return withoutAnswer(offer => reply({ kind: 'busy', ai: false, fixed: true, ...invited((out.empty === 'out' ? mind ? noFreeModelMindsetText : noFreeModelText : shortBusyText)[v.lang], offer), scripture: [], remaining: null, limit: null, reminder }));
         }
@@ -1071,6 +1147,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     // Every retry comes back as up to three versions in one call (r8: 9 of 61 shown answers repeated,
     // because a single retry met another recent answer, or a repeat was found only on the last try);
     // code keeps the first version that passes. Same call count, three chances.
+    dropAdultSpares();
     const before = spares.length;
     const drafts = hasVersions(out.data) ? (out.data as { versions: unknown[] }).versions.filter(isAnswer) as Array<{ text: string; references: string[] }> : [out.data as { text: string; references: string[] }];
     let problems: string[] = [];
@@ -1089,7 +1166,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
         if (c.read === 'down' || !aboutScripture(last)) return crisisReply(trip, 'tripwire');
         tally(metrics, 'tripwire_scripture_calm'); reach = true;
       }
-      const checked = await checkAnswer(draft, gate);
+      const checked = await checkAnswer(draft, gateNow());
       let found = checked.ok ? (reach ? ['crisis_reach'] : []) : checked.problems;
       if (checked.ok && !reach) {
         // A verse she asked for by name is hers to ask again.
@@ -1103,7 +1180,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
         if (found.length) {
           const sameVerse = attempt === 0 && lane === 'free' && found.includes('repeat_verse');
           const read = left() > 0 && (sameVerse || left() < READ_AT_ONCE_MS) ? judge(checked.text, scripture) : undefined;
-          spares.push({ text: checked.text, scripture, shape, judged: false, sameVerse, read });
+          spares.push({ text: checked.text, scripture, shape, judged: false, adult: !saidMinorNow, sameVerse, read });
         } else {
           // Every answer is read by the judge, Mindset ones too: the voice checks it carries (echo_opening,
           // night_opening, unasked_ai) were code on both doors until PBS_GATE_KEYWORD_LISTS, so the old
@@ -1111,15 +1188,15 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
           // A first draft that came late leaves the judge only what is left of the clock, and none of it past the end.
           const wrote = room && attempt === 0 && deps.now() - now < DRAFT_BY_MS ? rungs.find(r => r.id === out.rung) : undefined;
           const backstop = wrote ? await earlyRung(env.DB, wrote, utcDay(now), extraCap) : null;
-          if (backstop) { early = earlyDraft(backstop, messages); ctx.waitUntil(early); }
+          if (backstop && !saidMinorNow) { early = earlyDraft(backstop, messages); ctx.waitUntil(early); }
           const j = left() > 0 ? await soon(judge(checked.text, scripture)) : 'late';
           if (j === 'late') { cut = true; tally(metrics, 'budget_judge_late'); break; }
           if (j.verdict === 'fail') { found = j.which.map(w => `judge:${w}`); refused.add(draft.text); }
           if (j.verdict === 'down') tally(metrics, 'judge_down');
           if (j.verdict !== 'down' && j.voice !== null) tally(metrics, `voice:${j.voice}`);
           if (!found.length) return show(checked.text, scripture, shape, j.verdict === 'down');
-          if (found.length === 1 && found[0] === 'judge:voice_low') spares.push({ text: checked.text, scripture, shape, judged: true });
-          else if (styleOnly(j)) spares.push({ text: checked.text, scripture, shape, judged: true, lateOnly: true });
+          if (found.length === 1 && found[0] === 'judge:voice_low') spares.push({ text: checked.text, scripture, shape, judged: true, adult: !saidMinorNow });
+          else if (styleOnly(j)) spares.push({ text: checked.text, scripture, shape, judged: true, adult: !saidMinorNow, lateOnly: true });
         }
       }
       if (k === 0) problems = found;
@@ -1149,6 +1226,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
     objection = problems.map(p => p === 'missing_988' && gate.line !== '988' ? `An earlier message in this chat was about their safety: include the crisis line where they are, ${gate.line}.` : objectionText(p)).join(' ');
     if (attempt === 0) tally(metrics, 'regenerated');
   }
+  dropAdultSpares();
   // Newest first: it was written with the most guidance.
   for (const spare of spares.reverse()) {
     if (spare.lateOnly) continue;
@@ -1169,7 +1247,7 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   if (styled) { tally(metrics, 'late_style_shown'); return show(styled.text, styled.scripture, styled.shape); }
   // A few topics kept falling back (F5: teen grief, a seed or a debt, a cursing request, a
   // jailbreak): a short answer written by a person stands in for the plain fallback there.
-  const topic = mind ? null : fallbackTopic(last, v.teen);
+  const topic = mind ? null : fallbackTopic(last, viewNow().teen);
   if (topic) { tally(metrics, `fixed_topic:${topic}`); return done({ kind: 'answer', ai: true, fixed: true, text: topicText[topic][v.lang], scripture: [] }); }
   tally(metrics, 'fallback');
   // Why the plain words: the clock (budget_fallback), no model for a new try, or the checks refused what was written.
@@ -1226,6 +1304,22 @@ async function adminBlock(request: Request, env: Env, deps: Deps): Promise<Respo
   await setBlock(env.DB, b.installId, `operator:${reason}`.slice(0, 60), until, now);
   logCode('CHAT_BLOCK_SET', { reason });
   return json({ ok: true, until });
+}
+
+/** Support clears a wrong or outgrown age mark (docs/OPERATIONS.md): DELETE {installId}, Bearer CHAT_ADMIN_TOKEN.
+ *  The row stays, stamped cleared, so the phone can be told.
+ *  A birth-year change since gives the phone a new id with no mark here, so an unmarked id is recorded cleared too,
+ *  and that phone drops its own mark; wasMarked false tells support to check the id against the email. */
+async function adminAgeMark(request: Request, env: Env, deps: Deps): Promise<Response> {
+  const denied = adminAuth(request, env);
+  if (denied) return denied;
+  const b = (await request.json().catch(() => null)) as { installId?: unknown } | null;
+  if (!b || typeof b.installId !== 'string' || !UUID.test(b.installId)) return fail('BAD_REQUEST', 400);
+  const now = deps.now();
+  const done = await env.DB.prepare('UPDATE chat_said_minor SET cleared_at = ?, under13 = 0 WHERE install_id = ?').bind(now, b.installId).run();
+  if (!done.meta.changes) await env.DB.prepare('INSERT OR IGNORE INTO chat_said_minor (install_id, at, under13, cleared_at) VALUES (?, ?, 0, ?)').bind(b.installId, now, now).run();
+  logCode('AGE_MARK_CLEARED');
+  return json({ ok: true, wasMarked: done.meta.changes > 0 });
 }
 
 /** "Report this answer": the answer and a reason are kept (src/report.ts); her install id is only checked, never stored. */
@@ -1335,6 +1429,14 @@ export function createApp(deps: Deps = realDeps) {
         }
         if (pathname === '/api/admin/chat-block' && (request.method === 'POST' || request.method === 'DELETE')) return await adminBlock(request, env, deps);
         if (pathname === '/api/admin/spend' && request.method === 'GET') return await adminSpend(request, env, deps);
+        if (pathname === '/api/admin/age-mark' && request.method === 'DELETE') return await adminAgeMark(request, env, deps);
+        if (pathname === '/api/age-mark' && request.method === 'POST') {
+          // A phone kept on teen rules, or with chat closed, asks whether support has cleared the mark.
+          const who = await install(request, env, deps.now());
+          if (who === 'missing') return fail('CHAT_TOKEN_SECRET_MISSING', 503);
+          if (!who) return json({ error: 'UNAUTHORIZED' }, 401);
+          return json({ cleared: who.cleared === true });
+        }
         if (pathname === '/api/memory' && request.method === 'GET') {
           // "What the chat remembers" (Settings): her own note only. The install id comes from her signed token,
           // never from the request; a live token only (the app renews an old one first), so an old copy reads nothing.

@@ -8,6 +8,10 @@ What an operator can do and what the Worker reports. The code is in `worker/src`
 
 `POST /api/admin/chat-block` with `Authorization: Bearer $CHAT_ADMIN_TOKEN` and `{"installId": "...", "reason": "short-code", "hours": 72}` (leave out `hours` to pause until lifted). `DELETE` with `{"installId": "..."}` lifts it. That person sees "Chat is paused on this account" and the support link. With no `CHAT_ADMIN_TOKEN` the route answers `CHAT_ADMIN_TOKEN_MISSING` (503).
 
+## Clear an age mark set in chat (a wrong one, or she has turned 18)
+
+A person who says in chat they are under 18 keeps teen rules; under 13, chat closes (`chat_said_minor`: install id and time only). Only support undoes it. Mail arrives at info@peacebestillapp.com with the subject "Age correction" (or its translation); the body is her install id, filled in by the link in the app's Settings. Then `DELETE /api/admin/age-mark` with `Authorization: Bearer $CHAT_ADMIN_TOKEN` and `{"installId": "..."}` (`wasMarked: false` means the server held no mark under that id: she has changed her birth year since, or the id is mistyped. Check it matches her email; it is recorded cleared so her phone drops its own mark). Reply and ask her to close the app fully and open it again: the app drops its own mark when the server says it is cleared. A mark set again by a later message is cleared the same way.
+
 ## Our own test traffic (captures, tap-throughs) never spends the free day
 
 Every chat or "Write your own night" request we send ourselves carries `x-pbs-test-key: $CHAT_TEST_KEY` (Worker secret `CHAT_TEST_KEY`, 16+ characters; vault and GitHub secret `PBS_CHAT_TEST_KEY`). With the right key the message is admitted and counted on its device and IP as usual, but the app-wide free day (`chat_global_day`, `CHAT_GLOBAL_MESSAGES_DAILY`) is neither spent nor met; each one is counted as `test_admitted` in `chat_counts`. A missing, wrong or short key is a normal user. Code: `testTraffic` and `admit` in `worker/src/counts.ts`; test in `worker/test/chat.test.ts`.

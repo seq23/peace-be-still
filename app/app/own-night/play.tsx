@@ -20,8 +20,9 @@ export default function OwnNightPlayRoute() {
   useEffect(() => { let live = true; void savedNights.list().then(list => { if (live) { setUnread(!list); setNight(list?.find(n => n.id === id) ?? null); } }); return () => { live = false; }; }, [id]);
   const close = () => router.canGoBack() ? router.back() : router.replace('/own-night');
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
-  // The same readers as the screen before it: 18 and over, Mindset door, English or Spanish only.
-  if (!showsOwnNight(settings)) return <Redirect href="/nights" />;
+  // The same readers as the screen before it: 18 and over, Mindset door, English or Spanish only. By the age she
+  // entered: a night she already kept stays hers to play after chat moves her to teen rules (no new ones are written).
+  if (!showsOwnNight({ ...settings, saidTeen: undefined })) return <Redirect href="/nights" />;
   if (!canUse('ownNight')) return <Redirect href="/own-night" />;
   if (night === undefined) return null;
   if (!night) return <Screen><BackLink onPress={close}>{t('common.back')}</BackLink><Body>{t(unread ? 'ownNight.readFailed' : 'ownNight.notFound')}</Body></Screen>;

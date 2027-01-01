@@ -89,6 +89,8 @@ export function madeForYou(env: Env & MadeForYouEnv, deps: Deps, install: Instal
     async install(request, at) {
       // An expired token still deletes (her delete must work whenever she asks), as /api/memory does.
       const who = await install(request, env, at, request.method === 'DELETE' ? graceDays : 0);
+      // Said in chat they are under 13: nothing more is written for them; what was saved can still be deleted.
+      if (who && who !== 'missing' && 'closed' in who && request.method !== 'DELETE') return null;
       return who === 'missing' ? null : who;
     },
     limit: async installId => (await env.CHAT_BURST.limit({ key: installId })).success,

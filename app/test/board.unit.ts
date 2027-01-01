@@ -172,6 +172,7 @@ test('a child, and an age not yet given, is never offered the board; a picture a
     release.privacyWordsPublic = true;
     assert.equal(boardOffered(settings({ age: 'adult' }), true), true);
     assert.equal(boardOffered(settings({ age: 'teen' }), true), true);
+    assert.equal(boardOffered(settings({ age: 'adult', saidChild: true }), true), false, 'said under 13 in chat');
     for (const age of ['child', null] as const) {
       assert.equal(boardOffered(settings({ age }), true), false, String(age));
       assert.equal(boardShown(settings({ age }), { photos: [], failed: false }, true), false, String(age));

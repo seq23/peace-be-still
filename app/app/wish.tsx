@@ -3,7 +3,7 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { mayWriteOwnNight, onboarded, startRoute } from '../src/model';
+import { rulesAge, mayWriteOwnNight, onboarded, startRoute } from '../src/model';
 import { useSettings } from '../src/settings';
 import { BackLink, Body, Card, PillButton, Screen, TextLink, Title } from '../src/ui';
 import { wishAsk } from '../src/wish/ask';
@@ -58,7 +58,7 @@ function WishScreens({ mode }: { mode: Mode }) {
   const starters = (['have', 'am', 'love', 'thanks', 'learning', 'allowed', 'ready'] as const).map(starter);
   const text = typed ?? (mode === 'edit' ? book.wish?.text ?? '' : '');
   const empty = step === 'hope' ? !text.trim() : isBareStarter(text, starters);
-  const chips = CHIPS.filter(chip => chip !== 'love' || settings.age === 'adult');
+  const chips = CHIPS.filter(chip => chip !== 'love' || rulesAge(settings) === 'adult');
   const examples: string[] = chips.map(chip => t(`wish.example.${chip}`));
   const write = (words: string) => { setNotSaved(false); setTyped(cut(words, WISH_MAX)); };
 

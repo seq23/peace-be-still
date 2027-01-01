@@ -173,7 +173,7 @@ test('wired to player completion and native tab open only, with no review-gating
 
   const tabsLayout = readFileSync(new URL('../app/(tabs)/_layout.tsx', import.meta.url), 'utf8');
   assert.match(tabsLayout, /Platform\.OS === 'web'/);
-  assert.match(tabsLayout, /askForRatingOnOpen\(settings\.age\)/);
+  assert.match(tabsLayout, /askForRatingOnOpen\(rulesAge\(settings\)\)/);
 
   const wiredFiles = ['src/ratingPrompt.ts', 'src/askForRating.ts', 'app/(tabs)/_layout.tsx']
     .map(f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))

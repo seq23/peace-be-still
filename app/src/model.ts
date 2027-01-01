@@ -79,6 +79,12 @@ export type Settings = {
   /** Mindset door only: the id of the wish whose words she chose to show on the home-screen widget. Absent, or
    * any other wish's id, keeps the widget on its quiet line. */
   widgetWish?: string;
+  /** She said in chat that she is under 18: teen rules from then on. The age she entered is kept, because changing
+   * it drops her chat token, and with it the server's record and her plan. */
+  saidTeen?: boolean;
+  /** She said in chat that she is under 13: chat closes as it does for a typed age under 13. Only support clears
+   * this and saidTeen (chat/api ageMarkCleared). */
+  saidChild?: boolean;
 };
 
 export const initial: Settings = { door: null, age: null, voice: 'plain', language: 'en' };
@@ -107,6 +113,8 @@ export function migrateSettings(raw: unknown, now = Date.now()): Settings {
     dawnStart: typeof saved.dawnStart === 'string' && DAY.test(saved.dawnStart) ? saved.dawnStart : undefined,
     scripture: saved.scripture === true || undefined,
     widgetWish: typeof saved.widgetWish === 'string' && saved.widgetWish ? saved.widgetWish : undefined,
+    saidTeen: saved.saidTeen === true || undefined,
+    saidChild: saved.saidChild === true || undefined,
   };
 }
 
@@ -206,13 +214,17 @@ export type Tab = 'today' | 'chat' | 'bible' | 'nights' | 'more';
 /** The tab bar follows the door and the age: no Chat under 13, no Bible on the Mindset door. */
 export function tabsFor(settings: Settings): Tab[] {
   return (['today', 'chat', 'bible', 'nights', 'more'] as const).filter(tab =>
-    !(tab === 'chat' && settings.age === 'child') && !(tab === 'bible' && settings.door === 'mindset'));
+    !(tab === 'chat' && rulesAge(settings) === 'child') && !(tab === 'bible' && settings.door === 'mindset'));
 }
+
+/** The age whose rules and words she gets: what she said in chat beats an older age she typed. */
+export const rulesAge = <A extends string | null>(s: { age: A; saidTeen?: boolean; saidChild?: boolean }): A | 'teen' | 'child' =>
+  s.saidChild ? 'child' : s.saidTeen && s.age === 'adult' ? 'teen' : s.age;
 
 /** Who may see "Write your own night", the one screen that can send her saved wish off the phone: adults on the Mindset
  *  door, and never a Korean or Chinese phone, which has no notice of that in its language (test/wishStays.unit.ts). */
-export const mayWriteOwnNight = (settings: { age: string | null; door: string | null; language?: string }) =>
-  settings.age === 'adult' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
+export const mayWriteOwnNight = (settings: { age: string | null; door: string | null; language?: string; saidTeen?: boolean }) =>
+  rulesAge(settings) === 'adult' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
 
 /** Screens inside a journey speak its language (Mi Refugio is Spanish); the rest follow the app language. */
 export function journeyLanguage(settings: Settings): Language {

@@ -7,7 +7,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator } from 'react-native';
 import { Text } from '../src/ui/Text';
 import { ageSettled, deleteChatMemory, deletePending, readChatMemory } from '../src/chat/api';
-import { onboarded, startRoute } from '../src/model';
+import { rulesAge, onboarded, startRoute } from '../src/model';
 import { usePurchases } from '../src/purchases/provider';
 import { useSettings, useT } from '../src/settings';
 import { fonts } from '../src/theme/tokens';
@@ -24,8 +24,8 @@ export default function ChatMemoryScreen() {
   const { paid } = usePurchases();
   const [read, setRead] = useState<Read>({ state: 'loading' });
   const [erase, setErase] = useState<Erase>('idle');
-  const blocked = !onboarded(settings) || settings.age === 'child';
-  const adult = settings.age === 'adult';
+  const blocked = !onboarded(settings) || rulesAge(settings) === 'child';
+  const adult = rulesAge(settings) === 'adult';
 
   const load = useCallback(async () => {
     setRead({ state: 'loading' });
@@ -35,7 +35,7 @@ export default function ChatMemoryScreen() {
   useEffect(() => { if (!blocked) void load(); }, [blocked, load]);
 
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
-  if (settings.age === 'child') return <Redirect href="/settings" />;
+  if (rulesAge(settings) === 'child') return <Redirect href="/settings" />;
 
   async function remove() {
     setErase('deleting');

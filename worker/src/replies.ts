@@ -341,6 +341,8 @@ export const topicText: Record<Topic, Record<ReplyLang, string>> = {
 
 // Two lanes (21 Nov 2026). Free chat goes to a free AI service that may keep and use what is typed;
 // paid chat is not used to improve the paid service's AI. These lines are what she sees at each edge, never an error.
+/** The Terms' own sentence: shown once someone says in chat that they are under 13. */
+export const chatUnder13 = say('chatUnder13', 'You must be at least 13 to use chat.', 'Debes tener al menos 13 años para usar el chat.');
 export const consentText = filled({ n: String(PAID_CHAT_MESSAGES) }, say('consent', 'Free chat uses a free AI service that may keep and use what you type to improve its AI, and people there may read it. Please do not share names or private details. With a paid plan, for up to {n} messages a day the AI service does not use what you type to improve its AI. After that, the free AI services may use what you type, and we ask before you use it.', 'El chat gratis usa un servicio de IA gratuito que puede guardar y usar lo que escribes para mejorar su IA, y personas de ese servicio pueden leerlo. Por favor, no compartas nombres ni datos privados. Con un plan de pago, en hasta {n} mensajes al día el servicio de IA no usa lo que escribes para mejorar su IA. Después, los servicios de IA gratuitos pueden usar lo que escribes, y te preguntamos antes de que lo uses.'));
 /** A teen's free-chat words. No route that takes a teen's words may train on them (test/teen-routing.test.ts
  *  holds the route list to that), so hers never say a free service may use what she types. */

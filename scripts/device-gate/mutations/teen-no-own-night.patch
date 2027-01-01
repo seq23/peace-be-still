@@ -2,14 +2,15 @@
 # build: gate
 # breaks: a teen on the Mindset door is shown and sold Write your own night
 diff --git a/app/src/model.ts b/app/src/model.ts
+index f53974c8..d4a62e6a 100644
 --- a/app/src/model.ts
 +++ b/app/src/model.ts
-@@ -208,7 +208,7 @@
+@@ -219,7 +219,7 @@ export const rulesAge = <A extends string | null>(s: { age: A; saidTeen?: boolea
  /** Who may see "Write your own night", the one screen that can send her saved wish off the phone: adults on the Mindset
   *  door, and never a Korean or Chinese phone, which has no notice of that in its language (test/wishStays.unit.ts). */
- export const mayWriteOwnNight = (settings: { age: string | null; door: string | null; language?: string }) =>
--  settings.age === 'adult' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
-+  settings.age !== 'child' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
-
+ export const mayWriteOwnNight = (settings: { age: string | null; door: string | null; language?: string; saidTeen?: boolean }) =>
+-  rulesAge(settings) === 'adult' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
++  rulesAge(settings) !== 'child' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
+ 
  /** Screens inside a journey speak its language (Mi Refugio is Spanish); the rest follow the app language. */
  export function journeyLanguage(settings: Settings): Language {

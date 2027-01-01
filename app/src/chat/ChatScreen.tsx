@@ -11,6 +11,7 @@ import { Text, TextInput } from '../ui/Text';
 import { parseReference, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core';
 import { ScriptureText } from '../ui/scripture';
 import { NAME_SCALE, noTracking, styles as ui, useBigText } from '../ui';
+import { rulesAge } from '../model';
 import type { Key, Language } from '../i18n';
 import { crisisLinks as linksFor, type HelpLink } from './crisisLines';
 import { FREE_CHAT_MESSAGES, offersPlans, PAID_CHAT_MESSAGES, TEEN_AI_ANSWERS_DAILY } from '../gates';
@@ -25,7 +26,9 @@ import { MESSAGE_MAX, TooLong } from './TooLong';
 
 type Palette = ReturnType<typeof usePalette>;
 type T = ((key: Key, values?: Record<string, string | number>) => string) & { locale: Language };
-type Entry = { role: 'user'; text: string } | { role: 'reply'; res: ChatResponse } | { role: 'note'; text: string; region: string | null };
+type Entry = { role: 'user'; text: string; at: number } | { role: 'reply'; res: ChatResponse; at: number } | { role: 'note'; text: string; region: string | null };
+/** A teen's chat carries nothing older than this into the next message (1 Jan 2027). */
+const TEEN_CARRY_MS = 12 * 60 * 60 * 1000;
 /** Her one-time yes that free chat goes to a free AI service that may keep what she types (two lanes, 21 Nov 2026). */
 export const FREE_CONSENT_KEY = 'peace-be-still-free-chat-consent-v2';
 
@@ -88,7 +91,7 @@ const today = () => new Date().toDateString();
 
 /** `seed`: her first words from a "For when…" moment's "Talk it through", put in the box for her to send or change (never sent for her). */
 export default function ChatScreen({ seed }: { seed?: string } = {}) {
-  const { settings } = useSettings();
+  const { settings, save } = useSettings();
   const { paid } = usePurchases();
   // The monthly price for the free day's last message, from the store product (never hard-coded).
   const monthly = usePlanPrices()?.monthly ?? null;
@@ -144,6 +147,12 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     setFreeOk(false);
     void AsyncStorage.removeItem(FREE_CONSENT_KEY).catch(() => undefined);
   }, [paid, freeOk]);
+  // Once any reply says teen rules, this phone keeps them: a new chat or a restart does not go back.
+  const saidNow = entries.some(e => e.role === 'reply' && e.res.teenRules);
+  const childNow = entries.some(e => e.role === 'reply' && e.res.chatClosed);
+  useEffect(() => {
+    if (childNow ? !settings.saidChild : saidNow && !settings.saidTeen) save({ ...settings, saidTeen: true, saidChild: childNow || settings.saidChild });
+  }, [saidNow, childNow, settings, save]);
   if (accepted === null || freeOk === null) return null;
   const disclosure = <>
     <Text style={[s.title, { color: c.ink }]}>{t('chat.disclosure.title')}</Text>
@@ -160,7 +169,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const remember = (key: string) => AsyncStorage.setItem(key, 'yes').catch(() => undefined);
   // What she just had, at the store's monthly price.
   const count = PAID_CHAT_MESSAGES;
-  const teen = settings.age === 'teen';
+  const age = rulesAge({ age: settings.age, saidTeen: saidNow || settings.saidTeen, saidChild: childNow || settings.saidChild });
+  const teen = age === 'teen' || age === 'child';
   // A teen's words are never training data on any route, so her card never says a free service may use them.
   const keepPrivate = monthly ? t(teen ? 'chat.teen.plan' : 'chat.limit.firstPrivate', { price: monthly, count }) : t(teen ? 'chat.teen.planNoPrice' : 'chat.limit.firstPrivateNoPrice', { count });
 
@@ -178,7 +188,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       </Pressable>
       {/* The plan sits apart, under a line, with its own button: what she is agreeing to reads first and
           on its own. A child, or an age not yet known, is not offered a plan (gates offersPlans). */}
-      {offersPlans(settings.age) && <View testID="free-plan" style={{ borderTopWidth: 1, borderColor: c.line, paddingTop: 16, marginTop: 8, gap: 12 }}>
+      {offersPlans(age) && <View testID="free-plan" style={{ borderTopWidth: 1, borderColor: c.line, paddingTop: 16, marginTop: 8, gap: 12 }}>
         <Text testID={hadFirst ? 'free-had-private' : undefined} style={[s.body, { color: c.ink }]}>{hadFirst ? keepPrivate : (teen ? t('chat.teen.planNoPrice', { count }) : t('chat.free.private', { line: t('paid.fairUse', { count }) }))}</Text>
         <Pressable accessibilityRole="button" testID="free-private" onPress={() => router.push('/paid')} style={[s.button, { borderWidth: 1.5, borderColor: c.accent }]}>
           <Text style={[s.buttonText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
@@ -204,18 +214,19 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   async function send() {
     const text = input.trim();
     if (!text || text.length > MESSAGE_MAX || sending || closed) return;
-    const history: ChatTurn[] = [...entries.flatMap((e): ChatTurn[] => e.role === 'user' ? [{ role: 'user', text: e.text }] : e.role === 'reply' && e.res.ai ? [{ role: 'assistant', text: e.res.text }] : e.role === 'reply' && e.res.checkIn ? [{ role: 'assistant', text: e.res.checkIn.text }] : []), { role: 'user', text }];
+    const carried = teen ? entries.filter(e => e.role !== 'note' && Date.now() - e.at < TEEN_CARRY_MS) : entries;
+    const history: ChatTurn[] = [...carried.flatMap((e): ChatTurn[] => e.role === 'user' ? [{ role: 'user', text: e.text }] : e.role === 'reply' && e.res.ai ? [{ role: 'assistant', text: e.res.text }] : e.role === 'reply' && e.res.checkIn ? [{ role: 'assistant', text: e.res.checkIn.text }] : []), { role: 'user', text }];
     setInput('');
     if (firstConv && conversation === firstConv.id && (firstConv.day !== today() || firstPrivate === false)) {
       const fresh = randomUUID();
       setFirstConv(null);
       setConversation(fresh);
-      setEntries([{ role: 'user', text }]);
+      setEntries([{ role: 'user', text, at: Date.now() }]);
       await deliver([{ role: 'user', text }], overflowDay === today(), fresh);
       return;
     }
     // An older failure's note goes as she sends again: one note, so one help line.
-    setEntries(list => [...list.filter(e => e.role !== 'note'), { role: 'user', text }]);
+    setEntries(list => [...list.filter(e => e.role !== 'note'), { role: 'user', text, at: Date.now() }]);
     await deliver(history, overflowDay === today());
   }
 
@@ -242,7 +253,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       // A plan's message count comes back only from the paid service: today's yes to free chat is used up,
       // so the next switch to free chat asks again.
       if (paid && res.remaining !== null) { setOverflowDay(null); void AsyncStorage.removeItem(OVERFLOW_KEY).catch(() => undefined); }
-      setEntries(list => [...list.filter(e => e.role !== 'note'), { role: 'reply', res }]);
+      setEntries(list => [...list.filter(e => e.role !== 'note'), { role: 'reply', res, at: Date.now() }]);
       // Someone who cannot see the screen hears the answer arrive.
       if (res.text) AccessibilityInfo.announceForAccessibility(res.text);
       if (res.remaining !== null && res.limit) setLeft({ remaining: res.remaining, limit: res.limit });
@@ -279,7 +290,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
         {notPrivateNow && <Text testID="not-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.free.notPrivate'))]}>{t('chat.free.notPrivate')}</Text>}
         {!paid && firstPrivate && <Text testID="first-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.firstPrivate'))]}>{t('chat.firstPrivate')}</Text>}
       </View>
-      <Pressable accessibilityRole="button" testID="chat-new" onPress={() => { setConversation(randomUUID()); setEntries([]); }} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' }}><Text maxFontSizeMultiplier={NAME_SCALE} style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>
+      {/* Closed here and now: a new chat would clear the reply and its help lines, and there is nothing more to write. */}
+      {!childNow && <Pressable accessibilityRole="button" testID="chat-new" onPress={() => { setConversation(randomUUID()); setEntries([]); }} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' }}><Text maxFontSizeMultiplier={NAME_SCALE} style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>}
     </View>
     {entries.length === 0 && <Text style={[s.body, { color: c.muted, marginTop: 16 }]}>{t(mind ? 'chat.empty.mindset' : 'chat.empty.faith')}</Text>}
     {/* The paid card waits under the empty chat only: once she writes, the conversation is all there is. */}
@@ -295,7 +307,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           {e.res.ai && <Text testID="ai-label" style={[s.ai, { color: c.muted }]}>{t('chat.ai.tag')}</Text>}
           {e.res.notPrivate && <Text testID="answer-not-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.free.notPrivate'))]}>{t('chat.free.notPrivate')}</Text>}
           {/* The server says when. An adult gets the short line; a teen, or an age not known, the break line too. */}
-          {e.res.reminder && <Text testID="chat-reminder" style={[settings.age === 'adult' ? s.note : s.body, { color: c.ink }]}>{t(settings.age === 'adult' ? 'chat.reminderAdult' : 'chat.reminder')}</Text>}
+          {e.res.reminder && <Text testID="chat-reminder" style={[age === 'adult' ? s.note : s.body, { color: c.ink }]}>{t(age === 'adult' ? 'chat.reminderAdult' : 'chat.reminder')}</Text>}
           {e.res.checkIn && <>
             {e.res.checkIn.ai && <Text testID="ai-label" style={[s.ai, { color: c.muted }]}>{t('chat.ai.tag')}</Text>}
             <Text testID="check-in" style={[s.body, { color: c.ink, fontFamily: 'Figtree_600SemiBold' }]}>{e.res.checkIn.text}</Text>
@@ -312,14 +324,14 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           </Pressable>)}
           {/* Her ruling 21 Nov 2026: the free day's last message (FREE_CHAT_MESSAGES) always gets its full
               answer; under it, what a plan adds at the store's own monthly price, and when the free ones come back. */}
-          {!paid && offersPlans(settings.age) && i === entries.length - 1 && ((e.res.kind === 'limit' && (e.res.upgrade || !e.res.helpLines)) || (e.res.kind === 'answer' && e.res.remaining === 0 && !e.res.helpLines) || teenWall(e.res)) ? <View testID="limit-upgrade-card" style={{ gap: 6 }}>
+          {!paid && offersPlans(age) && i === entries.length - 1 && ((e.res.kind === 'limit' && (e.res.upgrade || !e.res.helpLines)) || (e.res.kind === 'answer' && e.res.remaining === 0 && !e.res.helpLines) || teenWall(e.res)) ? <View testID="limit-upgrade-card" style={{ gap: 6 }}>
             <Pressable accessibilityRole="button" testID="limit-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
-              <Text style={[s.linkText, { color: c.accent }]}>{e.res.firstPrivate || firstPrivate ? keepPrivate : monthly ? t('chat.limit.upgrade', { price: monthly }) : t('chat.limit.upgradeNoPrice')}</Text>
+              <Text style={[s.linkText, { color: c.accent }]}>{e.res.firstPrivate || firstPrivate ? keepPrivate : monthly ? t(teen ? 'chat.limit.upgradeTeen' : 'chat.limit.upgrade', { price: monthly }) : t(teen ? 'chat.limit.upgradeTeenNoPrice' : 'chat.limit.upgradeNoPrice')}</Text>
             </Pressable>
-            {!(e.res.firstPrivate || firstPrivate) && <UnlimitedNote age={settings.age} t={t} />}
-            <Text style={[s.body, { color: c.muted }]}>{t('chat.limit.tomorrow', { count: teenWall(e.res) ? TEEN_AI_ANSWERS_DAILY : FREE_CHAT_MESSAGES })}</Text>
+            {!(e.res.firstPrivate || firstPrivate) && <UnlimitedNote age={age} t={t} />}
+            <Text style={[s.body, { color: c.muted }]}>{teen ? t('chat.limit.tomorrowTeen') : t('chat.limit.tomorrow', { count: teenWall(e.res) ? TEEN_AI_ANSWERS_DAILY : FREE_CHAT_MESSAGES })}</Text>
           </View> : null}
-          {e.res.upgrade && e.res.kind !== 'crisis' && e.res.kind !== 'limit' && !teenWall(e.res) && !paid && offersPlans(settings.age) ? <Pressable accessibilityRole="button" testID="chat-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
+          {e.res.upgrade && e.res.kind !== 'crisis' && e.res.kind !== 'limit' && !teenWall(e.res) && !paid && offersPlans(age) ? <Pressable accessibilityRole="button" testID="chat-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
             <Text style={[s.linkText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
           </Pressable> : null}
           {e.res.kind === 'overflow_consent' && pending && i === entries.length - 1 ? <>
@@ -337,12 +349,12 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     {left && <Text style={[s.left, { color: c.muted }]}>{t('chat.left', { count: left.remaining, limit: left.limit })}</Text>}
     <TooLong text={input} helpShown={sending || entries.some(e => e.role === 'note')} c={c} t={t} />
     {/* Focus shows on the pill's border (the accent), never as the browser's rectangle inside it. */}
-    <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
+    {!childNow && <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
       <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
       <Pressable accessibilityRole="button" accessibilityLabel={t('chat.send')} disabled={sending || closed || input.trim().length > MESSAGE_MAX} onPress={() => void send()} style={[s.send, { backgroundColor: c.accent, opacity: sending || closed || input.trim().length > MESSAGE_MAX ? 0.5 : 1 }]}>
         <Text style={{ color: c.on, fontSize: 18 }}>↑</Text>
       </Pressable>
-    </View>
+    </View>}
   </View>;
 }
 

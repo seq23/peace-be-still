@@ -1,4 +1,5 @@
 // The quiet way in, under "Mark as said". Adults only; a free adult is told it comes with a plan.
+import { rulesAge } from '../model';
 import React from 'react';
 import { useCanUse } from '../purchases/provider';
 import { useSettings, useT } from '../settings';
@@ -9,7 +10,7 @@ export function OwnVoiceLink({ record, upgrade }: { record: () => void; upgrade:
   const t = useT('journey');
   const { settings } = useSettings();
   const canUse = useCanUse();
-  if (!showsOwnVoice(settings)) return null;
+  if (!showsOwnVoice({ age: rulesAge(settings) })) return null;
   return canUse('ownNight')
     ? <TextLink onPress={record}>{t('ownVoice.link')}</TextLink>
     : <TextLink onPress={upgrade}>{t('ownVoice.offer')}</TextLink>;
