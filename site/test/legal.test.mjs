@@ -34,14 +34,14 @@ const links = (t, map) => [...t.matchAll(/\]\(([^)]+)\)/g)].map((m) => (map ? to
 const SPANISH = {
   AI: /\bIA\b/, SDKs: /\bSDK\b/, "Apple-branded": /marca Apple/, Bible: /Biblia|bíblic[oa]/, God: /Dios/, Settings: /Configuración/, Payments: /Pagos/, Terms: /Condiciones/, Service: /Servicio/,
   United: /Estados Unidos|Reino Unido/, States: /Estados/, Kingdom: /Reino/, European: /Europeo/, Economic: /Económico/,
-  Area: /Espacio/, Switzerland: /Suiza/, State: /Estado/, November: /noviembre/, December: /diciembre/, Spanish: /español/, Korean: /coreano/, Chinese: /chino/, Nights: /\bNoches\b/,
+  Area: /Espacio/, Switzerland: /Suiza/, State: /Estado/, November: /noviembre/, December: /diciembre/, Spanish: /español/, Korean: /coreano/, Chinese: /chino/, Nights: /\bNoches\b/, January: /enero/,
   Scripture: /Escrituras/, Government: /Gobierno/, Today: /\bHoy\b/, Pictures: /[Ff]otos/,
   Mexico: /México/, Spain: /España/, South: /del Sur/, Korea: /Corea/, Taiwan: /Taiwán/, Hong: /Hong Kong/, Kong: /Hong Kong/, China: /China/,
 };
 // A capitalised word counts as a name when it sits mid-sentence, or when the English texts never
 // use it in lower case (RevenueCat, Apple and Cloudflare often open a sentence). The few ordinary
 // words that open a sentence and never recur in lower case are listed here.
-const SENTENCE_OPENERS = new Set(["Everything", "Manage", "Nothing", "Using", "Questions", "Listening", "Effective", "Very"]);
+const SENTENCE_OPENERS = new Set(["Everything", "Manage", "Nothing", "Using", "Questions", "Listening", "Effective", "Very", "Fasting"]);
 const lowerWords = new Set(LEGAL.map((e) => readLegal(e.en.file)).join("\n").match(/\b\p{Ll}[\p{L}'-]*/gu));
 const names = (raw) => {
   const t = raw.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
@@ -103,6 +103,22 @@ test("the Spanish privacy policy names every AI provider on the chat ladder", ()
   const es = readLegal(LEGAL.find((e) => e.key === "privacy").es.file);
   assert.ok(providers.length > 0);
   for (const p of providers) for (const n of p.disclosedAs.match(/\p{Lu}[\p{L}]*(?:\s\p{Lu}[\p{L}]*)*/gu)) assert.ok(es.includes(n), `"${n}" (${p.disclosedAs}) is not in legal/es/privacidad.md`);
+});
+
+// What the AI chat laws in force on 1 January 2027 ask of the crisis page (safety text, in both
+// languages): eating disorders, that detection can miss, that chat may not suit some minors, the
+// yearly count of crisis lines shown with the day counting began, and a link from the app.
+const CRISIS_2027 = {
+  "en": [/^## Eating disorders$/m, /No check catches everything\./, /AI chat may not be suitable for some minors\./, /In \d{4}, chat showed crisis lines \d+ times\. We began counting on [A-Z][a-z]+ \d{1,2}, \d{4}\./],
+  "es": [/^## Trastornos de la alimentación$/m, /Ningún control lo detecta todo\./, /El chat con IA puede no ser adecuado para algunos menores\./, /En \d{4}, el chat mostró líneas de crisis \d+ veces\. Empezamos a contar el \d{1,2} de [a-z]+ de \d{4}\./],
+};
+
+test("the crisis page says what the 2027 chat laws ask, in English and Spanish", () => {
+  const crisis = LEGAL.find((e) => e.key === "crisis");
+  for (const lang of ["en", "es"]) {
+    const text = readLegal(crisis[lang].file);
+    for (const line of CRISIS_2027[lang]) assert.match(text, line, `${crisis[lang].file} lacks ${line}`);
+  }
 });
 
 // Korean and Chinese carry the privacy policy only (owner 24 Dec 2026). The same clause by clause

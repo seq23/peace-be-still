@@ -2,7 +2,7 @@
 
 > Esta es una traducción al español. Si esta versión y la [versión en inglés](https://peacebestillapp.com/crisis) no dicen lo mismo, prevalece la versión en inglés.
 
-Vigente desde: 26 de diciembre de 2026
+Vigente desde: 1 de enero de 2027
 
 Peace Be Still tiene un chat que responde con IA. Esta página dice lo que hace la app cuando un mensaje del chat trata de suicidio, autolesiones, abuso o peligro. El chat no es un servicio de crisis, un consejero ni un servicio de emergencias.
 
@@ -18,6 +18,22 @@ Si está en peligro inmediato, llame al 911. En los Estados Unidos, llame o env�
 - Cada respuesta de la IA se revisa antes de que usted la vea. Un borrador que saca a relucir ayuda de crisis que usted no mencionó no se muestra tal como está escrito: usted ve líneas de crisis escritas por personas o, si es una pregunta sobre la Biblia sin señales de peligro, una respuesta escrita de nuevo.
 - Cuando se le ha preguntado "¿Estás a salvo ahora mismo?" y usted dice que no, o que no está seguro, vuelve a ver líneas de crisis.
 - Después de un mensaje de crisis, el modelo de seguridad lee cada mensaje de esa conversación hasta que lleve un tiempo en calma (como máximo 24 horas), tanto en el chat gratis como en el de pago.
+
+## Trastornos de la alimentación
+
+El mismo control de seguridad busca señales de un trastorno de la alimentación, como provocarse el vómito o dejar de comer para bajar de peso. Cuando las ve, usted ve líneas de crisis, incluido el 988, con palabras escritas por personas. El ayuno como parte de su fe no se trata como una crisis.
+
+## Cómo buscamos señales de peligro
+
+Usamos dos tipos de control: una lista de palabras y frases en nuestro propio código, y un modelo de seguridad aparte que lee el sentido del mensaje. Ningún control lo detecta todo. Si está en peligro, llame o envíe un mensaje de texto al 988, o llame al 911, aunque la app no le muestre nada.
+
+## Edades y padres
+
+El chat es para personas de 13 años o más. El chat con IA puede no ser adecuado para algunos menores. El chat no guarda memoria de las personas de 13 a 17 años. El padre, la madre o el tutor puede escribir a info@peacebestillapp.com sobre la privacidad o los ajustes de un adolescente.
+
+## Cuántas veces se mostraron líneas de crisis
+
+En 2026, el chat mostró líneas de crisis 121 veces. Empezamos a contar el 21 de noviembre de 2026. Este total incluye nuestros propios mensajes de prueba. No contiene nombres, mensajes ni nada que señale a una persona. Actualizamos esta página cada año.
 
 ## De 13 a 17 años
 
