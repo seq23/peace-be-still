@@ -2,7 +2,7 @@
 
 > 本中文译本仅为方便阅读。如内容有出入，以[英文原文](https://peacebestillapp.com/privacy)为准。
 
-生效日期：2026年12月28日
+生效日期：2027年1月1日
 
 本政策适用于 Peace Be Still 应用和网站 peacebestillapp.com。Peace Be Still 由 Spry Labs 出品，Spry Labs 是 Wyoming 州有限责任公司 Redwood Reserve Holdings LLC 的商号。有任何隐私问题或请求，请写信至 info@peacebestillapp.com。
 
@@ -102,7 +102,7 @@ Peace Be Still 在您选择门之后、任何阅读、故事或聊天之前，�
 
 ## 网站
 
-网站 peacebestillapp.com 不设置 Cookie，没有账号、广告或跟踪脚本。我们自己的服务器只保存两类按天汇总的数字：来自我们 Threads、Instagram 和 Facebook 帖子的访问次数，以及按商店和访问来源（Threads、Instagram、Facebook 或直接访问）统计的 App Store 和 Google Play 按钮点击次数。这些统计不保存 Cookie、IP 地址或浏览器信息。我们的主机 Cloudflare 会处理每次访问的基本信息，例如您的 IP 地址和浏览器类型，以传送页面并保护网站。
+网站 peacebestillapp.com 不设置 Cookie，没有账号、广告或跟踪脚本。我们自己的服务器只保存两类按天汇总的数字：来自我们 Threads、Instagram 和 Facebook 帖子的访问次数，以及按商店和访问来源（Threads、Instagram、Facebook 或直接访问）统计的 App Store 和 Google Play 按钮点击次数。如果您是通过我们某个 Facebook 主页的链接来到这里，我们还会按该主页的名称记录这次点击，应用商店链接会带上这个名称，以便 Apple 或 Google 统计来自该主页的安装量。这些统计不保存 Cookie、IP 地址或浏览器信息。我们的主机 Cloudflare 会处理每次访问的基本信息，例如您的 IP 地址和浏览器类型，以传送页面并保护网站。
 
 在 2026年11月18日之前，网站上有一个应用上线时接收通知的表单。它已关闭。对此前登记的人，我们保存邮箱地址、页面语言、所选的门（如有）、页面、日期和时间，以及同意的那句话，仅用于发送一封上线邮件。邮件发送后我们删除整个列表。想更早删除，请使用登记后看到的“Remove my email”（移除我的邮箱）链接，或上线邮件里的链接。
 

@@ -104,10 +104,11 @@ export const KO = [
   {
     ...BASE_KO, path: LANDING,
     alts: [["ko", LANDING], ["en", "/"], ["es", "/es/"], ["zh-Hans", "/zh/"]], xDefault: "/",
-    og: "og-ko.png", ogAlt: "Peace Be Still 로고와 함께 ‘새벽 5시의 기도, 미국에서도’라는 문구",
+    og: "og-ko.png", ogAlt: "Peace Be Still 로고와 함께 ‘새벽 5시의 기도, 어디에 있든’이라는 문구",
     audience: "Korean American Christians",
     title: "새벽기도와 말씀으로 여는 하루 · Peace Be Still 한국어 안내",
     ogTitle: "새벽 5시의 기도, 미국에서도 · Peace Be Still",
+    ogDescription: "교회에 가기 어려운 새벽에도 말씀 한 구절과 기도로 하루를 여세요. 개역한글 성경 전체 무료, 앱 안에 새벽기도 40일, 신년 특새 6일 말씀도 있어요.",
     description: "미국에서 새벽기도를 이어가는 한인 성도를 위한 안내예요. Peace Be Still 앱이 지금 한국어로 할 수 있는 것과 앱 안의 새벽기도 40일을 솔직하게 정리했어요. 신년 특새 6일 말씀과 기도도 지금 보실 수 있어요.",
     h1: "새벽 5시의 기도, 미국에서도 이어갈 수 있도록",
     indexLabel: "새벽기도와 Peace Be Still",

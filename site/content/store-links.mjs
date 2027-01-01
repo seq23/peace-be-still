@@ -25,12 +25,18 @@ function inStorefront(url, kind, sf) {
   return `${url}${url.includes("?") ? "&" : "?"}hl=${f.hl}&gl=${f.gl}`;
 }
 
-/** The listing URL with the page's campaign tags (Apple App Analytics reads pt + ct; Play reads the referrer's utm fields). */
-export function tagged(url, store, kind, source) {
-  if (!source) return url;
+/** The tags our Facebook Pages' links carry (?ct= on the page they open). Exact values only: anything else is ignored. */
+export const PAGE_TAGS = ["fb-peace-be-still", "fb-hush-harbor", "fb-mi-refugio", "fb-imagination-nights"];
+
+/** The listing URL with its campaign tags (Apple App Analytics reads pt + ct; Play reads the referrer's utm fields).
+ *  A Facebook Page's tag (page) is the campaign when there is one; Play keeps the site page's own campaign as
+ *  utm_content (Apple's link has room for one name only). */
+export function tagged(url, store, kind, source, page = "") {
+  const campaign = page || source;
+  if (!campaign) return url;
   const sep = url.includes("?") ? "&" : "?";
-  if (kind === "ios") return `${url}${sep}${store.app_store_pt ? `pt=${encodeURIComponent(store.app_store_pt)}&` : ""}ct=${source}&mt=8`;
-  return `${url}${sep}referrer=${encodeURIComponent(`utm_source=peacebestillapp.com&utm_medium=site&utm_campaign=${source}`)}`;
+  if (kind === "ios") return `${url}${sep}${store.app_store_pt ? `pt=${encodeURIComponent(store.app_store_pt)}&` : ""}ct=${campaign}&mt=8`;
+  return `${url}${sep}referrer=${encodeURIComponent(`utm_source=peacebestillapp.com&utm_medium=site&utm_campaign=${campaign}${page && source ? `&utm_content=${source}` : ""}`)}`;
 }
 
 const pagePath = (page) => String(page).replace(/^\/+/, "").replace(/(?:^|\/)index\.html$/, (m) => (m.startsWith("/") ? "/" : ""));
@@ -93,11 +99,11 @@ export function goHref(kind, store, source = "", page = "", door = "neutral", sf
  *  site/config/campaigns.json, or a ppid or Play listing not in store.json, is dropped: nothing typed into
  *  the request ever reaches the redirect target; an sf that is not a STOREFRONTS key opens the default storefront).
  *  null while that store has no URL. */
-export function storeTarget(kind, store, { ct = "", ppid = "", listing = "", sf = "" } = {}, campaigns = []) {
+export function storeTarget(kind, store, { ct = "", ppid = "", listing = "", sf = "", page = "" } = {}, campaigns = []) {
   const base = kind === "ios" ? store.app_store_url : kind === "play" ? store.play_url : null;
   if (!base) return null;
   const source = ct && campaigns.includes(ct) ? ct : "";
   const known = kind === "ios" && ppid && (store.custom_pages || []).some((c) => c.ppid === ppid) ? ppid : null;
   const play = kind === "play" && listing && (store.custom_pages || []).find((c) => c.play_listing && c.play_listing === listing)?.play_listing;
-  return tagged(inStorefront(kind === "ios" ? withPpid(base, known) : withListing(base, play || null), kind, sf), store, kind, source);
+  return tagged(inStorefront(kind === "ios" ? withPpid(base, known) : withListing(base, play || null), kind, sf), store, kind, source, PAGE_TAGS.includes(page) ? page : "");
 }

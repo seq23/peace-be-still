@@ -77,11 +77,14 @@ export function igStoreText(text, store) {
 
 /** Facebook posts carry a clickable link tagged utm_source=facebook (Instagram captions cannot hold a
  *  link; its bio link is peacebestillapp.com/?utm_source=instagram). The link goes just above the hashtags. */
-export const FB_LINK = 'peacebestillapp.com/?utm_source=facebook';
-export function fbText(text) {
+export const FB_LINK = 'peacebestillapp.com/best-bible-app-for-sleep/?utm_source=facebook&ct=fb-peace-be-still';
+/** The same for a Spanish post. Neither link is the home page, which names both doors. */
+export const FB_LINK_ES = 'peacebestillapp.com/es/chat-biblico-gratis/?utm_source=facebook&ct=fb-peace-be-still';
+export function fbText(text, lang = 'en') {
+  const link = lang === 'es' ? FB_LINK_ES : FB_LINK;
   const t = text.replace(/, link in bio\./g, '.');
   const i = t.lastIndexOf('\n#');
-  return i < 0 ? `${t}\n\n${FB_LINK}` : `${t.slice(0, i)}\n${FB_LINK}${t.slice(i)}`;
+  return i < 0 ? `${t}\n\n${link}` : `${t.slice(0, i)}\n${link}${t.slice(i)}`;
 }
 
 /** No italic verse words: in the King James, italics mark words the translators added. */
@@ -214,7 +217,7 @@ const imageUrl = (file, lock) => `${BASE_URL}/${SITE_DIR}/${file}.png?v=${(lock.
 
 /** The createPost input for one channel: the picture(s), or the Reel. */
 export function postInput({ post, channel, channelId, dueAt, text, lock, live = false, reel = false }) {
-  const base = { channelId, text: channel === 'facebook' ? fbText(text) : text, mode: 'customScheduled', dueAt, schedulingType: 'automatic', needsApproval: false, source: 'pbs-picture-loop' };
+  const base = { channelId, text: channel === 'facebook' ? fbText(text, post.lang) : text, mode: 'customScheduled', dueAt, schedulingType: 'automatic', needsApproval: false, source: 'pbs-picture-loop' };
   if (reel) {
     const video = { url: `${BASE_URL}/${SITE_DIR}/${post.reel.video}`, thumbnailUrl: imageUrl(`${post.id}-reel`, lock) };
     const metadata = channel === 'instagram' ? { instagram: { type: 'reel', shouldShareToFeed: true, isAiGenerated: true } } : { facebook: { type: 'reel' } };

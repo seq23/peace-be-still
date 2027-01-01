@@ -60,6 +60,7 @@ Write warmly, plainly and without pressure. On the faith door, use a Black churc
 
 - Use the existing tokens, primitives and logo files. Check light and dark, keeping sleep playback on night.
 - Keep God's Word and Mindset journeys separate. The shared home can name both plainly. Keep manifestation language on the Mindset side or in the shared home copy that introduces it.
+- **Link pictures (Sequoia, 1 Jan 2027).** Three Bible pictures carry paintings today: Hush Harbor (a Black family; English pages about Hush Harbor or for Black readers), standard English (the lamp painting), and Spanish, which is Mi Refugio (the same painting, Spanish words, one file for every Spanish Bible page). Korean and Chinese pictures get art later from a separate panel. The page lists are in [link-pictures.mjs](site/content/link-pictures.mjs).
 - Quote Scripture word for word with book, chapter and verse. Use KJV in English, Reina-Valera 1909 in Spanish, 개역한글 (1961) in Korean and the 1919 和合本 in Simplified Chinese on the site.
 - Write “Hush Harbor · Black Bible Chat & Stories” on first mention and “Morning Word · Daily Declarations” for that journey. Use “Bible stories told in a Black church voice” when describing Hush Harbor stories.
 

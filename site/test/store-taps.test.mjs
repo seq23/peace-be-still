@@ -8,6 +8,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import worker, { goTarget, tapSource, visitSource } from "../src/app.js";
 import STORE from "../config/store.json" with { type: "json" };
+import { PAGE_TAGS, storeTarget } from "../content/store-links.mjs";
 
 const MIG = new URL("../migrations/", import.meta.url);
 const migrations = () => readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort();
@@ -159,11 +160,12 @@ test("GET /api/social-visits answers the 28-day store taps: social channels in t
   ins.run(ago(27), "facebook", "ios", 1); ins.run(ago(28), "facebook", "ios", 50);
   const body = await (await hit(env, new Request("https://peacebestillapp.com/api/social-visits"))).json();
   const unverified = "sources.direct is not a count of people: a crawler with a browser's user agent is counted too";
-  assert.deepEqual(body.store, { total: 7, sources: { threads: 4, instagram: 2, facebook: 1, direct: 9 }, counting_since: today(), unverified });
+  const none = Object.fromEntries(PAGE_TAGS.map((t) => [t, { ios: 0, play: 0 }]));
+  assert.deepEqual(body.store, { total: 7, sources: { threads: 4, instagram: 2, facebook: 1, direct: 9 }, counting_since: today(), unverified, pages: none, pages_counting_since: today() });
   assert.equal(body.total, 0, "page views are counted apart from taps");
   // Empty: a real 0, with the day counting started.
   const empty = await (await hit(mkEnv(), new Request("https://peacebestillapp.com/api/social-visits"))).json();
-  assert.deepEqual(empty.store, { total: 0, sources: { threads: 0, instagram: 0, facebook: 0, direct: 0 }, counting_since: today(), unverified: empty.store.unverified });
+  assert.deepEqual(empty.store, { total: 0, sources: { threads: 0, instagram: 0, facebook: 0, direct: 0 }, counting_since: today(), unverified: empty.store.unverified, pages: none, pages_counting_since: today() });
   assert.match(empty.store.unverified, /not a count of people/);
 });
 
@@ -177,4 +179,50 @@ test("when store_taps cannot be read, the store block says why and has no number
   assert.equal(body.store.total, null);
   assert.match(body.store.why, /store_taps could not be read: .*no such table: store_taps/);
   assert.equal(body.store.sources, undefined);
+});
+
+const PLAY = "https://play.google.com/store/apps/details?id=com.peacebestill.app";
+const BOTH = { ...STORE, app_store_url: IOS, play_url: PLAY, app_store_pt: null };
+const tagRows = (env) => env.DB.db.prepare("SELECT tag, store, n FROM store_tag_taps ORDER BY tag, store").all().map((r) => ({ ...r }));
+const from = (path) => ({ Referer: `https://peacebestillapp.com${path}` });
+const location = async (env, path, headers) => (await hit(env, tap(path, headers))).headers.get("Location");
+
+test("a Facebook Page's tag goes from the landing page to both store links, and is counted under its name", async () => {
+  for (const [page, tag] of [["/black-bible-chat/", "fb-hush-harbor"], ["/es/chat-biblico-gratis/", "fb-mi-refugio"], ["/mindset/", "fb-imagination-nights"], ["/best-bible-app-for-sleep/", "fb-peace-be-still"]]) {
+    const env = mkEnv();
+    const landed = from(`${page}?utm_source=facebook&ct=${tag}`);
+    const ios = await location(env, "/api/go/app-store?ct=top-black-bible-chat", landed);
+    const play = await location(env, "/api/go/google-play?ct=top-black-bible-chat", landed);
+    assert.match(ios, new RegExp(`ct=${tag}&mt=8$`), `${tag}: ${ios}`);
+    assert.equal(new URLSearchParams(new URL(play).searchParams.get("referrer")).get("utm_campaign"), tag, play);
+    // The site page's own campaign is not lost on Google Play.
+    assert.equal(new URLSearchParams(new URL(play).searchParams.get("referrer")).get("utm_content"), "top-black-bible-chat", play);
+    assert.deepEqual(tagRows(env), [{ tag, store: "ios", n: 1 }, { tag, store: "play", n: 1 }]);
+    assert.deepEqual(rows(env).map((r) => [r.source, r.store, r.n]), [["facebook", "ios", 1], ["facebook", "play", 1]], "the channel count is as before");
+    const body = await (await hit(env, new Request("https://peacebestillapp.com/api/social-visits"))).json();
+    assert.deepEqual(body.store.pages[tag], { ios: 1, play: 1 });
+  }
+});
+
+test("a made-up tag, or a tag on another site's address, changes nothing and counts under no name", async () => {
+  const plain = async (path) => location(mkEnv(), path, from("/black-bible-chat/"));
+  for (const path of ["/api/go/app-store?ct=top-black-bible-chat", "/api/go/google-play?ct=top-black-bible-chat"]) {
+    for (const headers of [from("/black-bible-chat/?ct=fb-made-up"), from("/black-bible-chat/?ct=fb-hush-harbor%22%3E%3Cscript%3E"), { Referer: "https://evil.example/?ct=fb-hush-harbor" }]) {
+      const env = mkEnv();
+      assert.equal(await location(env, path, headers), await plain(path), `${path} ${headers.Referer}`);
+      assert.deepEqual(tagRows(env), [], headers.Referer);
+    }
+  }
+  // The link builder refuses a name that is not a Page's, whoever calls it.
+  assert.equal(storeTarget("ios", BOTH, { page: 'fb-x"><script>' }), IOS);
+  assert.equal(storeTarget("play", BOTH, { page: "fb-made-up" }), PLAY);
+});
+
+test("when the per-Page counts cannot be read, pages is null with the reason, never 0, and the totals still answer", async () => {
+  const DB = d1();
+  for (const f of migrations().filter((f) => !f.startsWith("0004"))) DB.db.exec(readFileSync(new URL(f, MIG), "utf8"));
+  const body = await (await hit(mkEnv({ DB }), new Request("https://peacebestillapp.com/api/social-visits"))).json();
+  assert.equal(body.store.total, 0);
+  assert.equal(body.store.pages, null);
+  assert.match(body.store.pages_why, /store_tag_taps could not be read: .*no such table/);
 });

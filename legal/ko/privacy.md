@@ -2,7 +2,7 @@
 
 > 이 한국어 번역본은 편의를 위해 제공됩니다. 내용이 서로 다르면 [영어 원문](https://peacebestillapp.com/privacy)이 우선합니다.
 
-시행일: 2026년 12월 28일
+시행일: 2027년 1월 1일
 
 이 방침은 Peace Be Still 앱과 웹사이트 peacebestillapp.com에 적용됩니다. Peace Be Still은 Wyoming주 유한책임회사 Redwood Reserve Holdings LLC의 상호인 Spry Labs가 만듭니다. 개인정보에 관한 질문이나 요청은 info@peacebestillapp.com으로 보내 주세요.
 
@@ -102,7 +102,7 @@ Peace Be Still은 문을 선택한 직후, 읽기, 이야기, 채팅보다 먼�
 
 ## 웹사이트
 
-웹사이트 peacebestillapp.com은 쿠키를 설정하지 않으며 계정, 광고, 추적 스크립트가 없습니다. 저희 자체 서버는 두 가지 수치를 하루 합계로만 셉니다. Threads, Instagram, Facebook 게시물에서 온 방문 수, 그리고 App Store와 Google Play 버튼을 누른 수(스토어별, 방문 경로별: Threads, Instagram, Facebook 또는 직접)입니다. 이 수치에는 쿠키, IP 주소, 브라우저 정보가 저장되지 않습니다. 저희 호스트인 Cloudflare는 페이지를 전달하고 사이트를 보호하기 위해 IP 주소와 브라우저 종류 같은 방문의 기본 정보를 처리합니다.
+웹사이트 peacebestillapp.com은 쿠키를 설정하지 않으며 계정, 광고, 추적 스크립트가 없습니다. 저희 자체 서버는 두 가지 수치를 하루 합계로만 셉니다. Threads, Instagram, Facebook 게시물에서 온 방문 수, 그리고 App Store와 Google Play 버튼을 누른 수(스토어별, 방문 경로별: Threads, Instagram, Facebook 또는 직접)입니다. 저희 Facebook 페이지의 링크를 통해 오신 경우, 누른 수를 그 페이지 이름으로도 세며, 스토어 링크에 그 이름이 담겨 Apple 또는 Google이 해당 페이지에서 온 설치 수를 셀 수 있습니다. 이 수치에는 쿠키, IP 주소, 브라우저 정보가 저장되지 않습니다. 저희 호스트인 Cloudflare는 페이지를 전달하고 사이트를 보호하기 위해 IP 주소와 브라우저 종류 같은 방문의 기본 정보를 처리합니다.
 
 2026년 11월 18일까지 사이트에는 앱 출시 알림을 받는 양식이 있었습니다. 지금은 닫혀 있습니다. 그전에 신청한 분의 이메일 주소, 페이지 언어, 선택한 문(있는 경우), 페이지, 날짜와 시각, 동의한 문장을 출시 이메일 한 통을 보내기 위해서만 보관합니다. 그 이메일을 보낸 뒤 목록 전체를 삭제합니다. 더 빨리 삭제하려면 신청 후에 본 “Remove my email”(이메일 삭제) 링크나 출시 이메일의 링크를 사용하세요.
 
