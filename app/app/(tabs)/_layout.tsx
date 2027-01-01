@@ -5,7 +5,7 @@ import React, { useEffect } from 'react';
 import { AppState, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { askForRatingOnOpen } from '../../src/askForRating';
-import { markOpened, onboarded, startRoute, tabsFor, type Tab } from '../../src/model';
+import { markOpened, onboarded, rulesAge, startRoute, tabsFor, type Tab } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { TabIcon } from '../../src/ui/art';
 import { usePalette } from '../../src/ui';
@@ -34,12 +34,12 @@ export default function TabsLayout() {
   // Native in-app review prompt: asked on a calm daytime open after a completed whispered sleep session.
   useEffect(() => {
     if (!ready || Platform.OS === 'web') return;
-    void askForRatingOnOpen(settings.age);
+    void askForRatingOnOpen(rulesAge(settings));
     const sub = AppState.addEventListener('change', next => {
-      if (next === 'active') void askForRatingOnOpen(settings.age);
+      if (next === 'active') void askForRatingOnOpen(rulesAge(settings));
     });
     return () => sub.remove();
-  }, [ready, settings.age]);
+  }, [ready, settings.age, settings.saidTeen]);
   // The tabs exist only once onboarding is done; a deep link before that goes to the first unfinished step.
   if (!ready) return <Redirect href={startRoute(settings)} />;
   return (

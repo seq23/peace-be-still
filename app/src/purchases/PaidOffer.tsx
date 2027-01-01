@@ -11,6 +11,7 @@ import { Text } from '../ui/Text';
 import { offersPlans, PAID_CHAT_MESSAGES } from '../gates';
 import type { Key } from '../i18n';
 import { madeForYou } from '../madeForYou/switch';
+import { rulesAge } from '../model';
 import { showsOwnNight } from '../ownNight/Entry';
 import { useSettings, useT } from '../settings';
 import { fonts } from '../theme/tokens';
@@ -21,7 +22,7 @@ import { usePurchases } from './provider';
 export const OFFER_HIDDEN_KEY = 'pbs-paid-offer-hidden-until';
 export const OFFER_HIDE_DAYS = 14;
 
-type Who = { age: string | null; door: string | null; language?: string };
+type Who = { age: string | null; door: string | null; language?: string; saidTeen?: boolean };
 
 /** The button's words: what paid adds on her door, verb first. Who is offered it: gates offersPlans. */
 export function offerAction(settings: Who): Key {
@@ -32,7 +33,7 @@ export function offerAction(settings: Who): Key {
 function offerWords(settings: Who): { head: Key; body: Key } {
   const on = madeForYou.offered;
   // Chat memory is for ages 18 and over: anyone else is offered the same plan without the memory words.
-  if (settings.door !== 'mindset') return { head: 'paid.offer.head.faith', body: settings.age === 'adult'
+  if (settings.door !== 'mindset') return { head: 'paid.offer.head.faith', body: rulesAge(settings) === 'adult'
     ? (on ? 'paid.offer.body.faithMadeForYou' : 'paid.offer.body.faith')
     : (on ? 'paid.offer.body.faithMadeForYouTeen' : 'paid.offer.body.faithTeen') };
   return { head: 'paid.offer.head.mindset', body: showsOwnNight(settings)
@@ -71,7 +72,7 @@ export function PaidButton() {
   if (paid) return <LinkRow label={t('paid.yours')} value={t('paid.yours.value')} onPress={() => router.push('/paid')} />;
   return <View testID="paid-button" style={{ gap: 8, marginVertical: 4 }}>
     <PillButton onPress={() => router.push('/paid')}>{t(offerAction(settings))}</PillButton>
-    <UnlimitedNote age={settings.age} t={t} />
+    <UnlimitedNote age={rulesAge(settings)} t={t} />
     <PriceLine t={t} />
   </View>;
 }
@@ -102,7 +103,7 @@ export function PaidCard() {
       <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.serif, fontSize: 19, lineHeight: 26, color: c.ink }}>{t(words.head)}</Text>
       <Body capped>{t(words.body)}</Body>
       <PillButton onPress={() => router.push('/paid')}>{t(offerAction(settings))}</PillButton>
-      <UnlimitedNote age={settings.age} t={t} />
+      <UnlimitedNote age={rulesAge(settings)} t={t} />
       <PriceLine t={t} />
       <TextLink onPress={notNow} style={{ alignSelf: 'center' }}>{t('paid.offer.notNow')}</TextLink>
     </View>

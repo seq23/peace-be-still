@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import {
   ageBand, chooseJourney, correctAge, faithContentIssues, initial, journeyLanguage, journeys, journeysFor, markOpened, migrateSettings,
-  needsBirthMonth, openedThisWeek, partOfDay, RAISE_WAIT_MS, startRoute, tabsFor, voicesFor, withAge, type Settings,
+  mayWriteOwnNight, needsBirthMonth, openedThisWeek, partOfDay, RAISE_WAIT_MS, rulesAge, startRoute, tabsFor, voicesFor, withAge, type Settings,
 } from '../src/model';
 import { t } from '../src/i18n';
 
@@ -109,4 +109,16 @@ test('faith content gate rejects banned vocabulary, marks, emoji and sparkles; G
     const text = [journey.name, journey.subtitle, journey.purpose].map(key => key ? t(key, { locale }) : '').join(' ');
     assert.deepEqual(faithContentIssues(text), [], text);
   }
+});
+
+test('what she said in chat gives an adult teen rules without changing the age she entered, and only a true flag counts', () => {
+  const said: Settings = { ...adult, door: 'mindset', language: 'en', saidTeen: true };
+  assert.equal(rulesAge(said), 'teen');
+  assert.equal(rulesAge(adult), 'adult');
+  assert.equal(rulesAge({ age: 'child', saidTeen: true }), 'child');
+  assert.equal(mayWriteOwnNight({ ...said, saidTeen: undefined }), true);
+  assert.equal(mayWriteOwnNight(said), false);
+  assert.equal(migrateSettings(said).saidTeen, true);
+  assert.equal(migrateSettings(said).age, 'adult');
+  assert.equal(migrateSettings({ ...said, saidTeen: 'yes' }).saidTeen, undefined);
 });

@@ -15,7 +15,7 @@ import { futureSelf } from './storySwitch';
 /** Who is shown the entry at all: adults on the Mindset door, on a binary that has the phone voice and microphone question. */
 // Korean and Chinese phones never see it in 1.0.1: the moment is written and read in English or Spanish only
 // (store/review notes say so). The route redirects on the same check.
-export const showsOwnNight = (settings: { age: string | null; door: string | null; language?: string }) =>
+export const showsOwnNight = (settings: { age: string | null; door: string | null; language?: string; saidTeen?: boolean }) =>
   mayWriteOwnNight(settings) && ownNightSupported();
 
 /** "Hear from your future self": off until its switch is on. A story is only ever read in her own voice, so a
