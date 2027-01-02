@@ -57,8 +57,10 @@ export async function askStore(access: boolean): Promise<StoreAnswer> {
     return bandOf(await store.requestAgeRangeAsync({ threshold1: 13, threshold2: 18 }));
   } catch (error) {
     // Closing Google's sheet is her "no", like Apple's decline: the card does not come back every day.
+    // Each code is its own platform's: TASK_CANCELLED is documented for Google's sheet only.
     const code = (error as { code?: string } | null)?.code;
-    return code === 'ERR_AGE_RANGE_USER_DECLINED' || code === 'ERR_AGE_RANGE_TASK_CANCELLED' ? 'declined' : 'unknown';
+    const no = code === 'ERR_AGE_RANGE_USER_DECLINED' || (code === 'ERR_AGE_RANGE_TASK_CANCELLED' && Platform.OS === 'android');
+    return no ? 'declined' : 'unknown';
   }
 }
 
