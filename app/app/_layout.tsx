@@ -9,7 +9,7 @@ import React from 'react';
 import { ActivityIndicator, Platform, StatusBar, View } from 'react-native';
 import { Text } from '../src/ui/Text';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { ageSettled } from '../src/chat/api';
+import { ageSettled, forgetForParent } from '../src/chat/api';
 import { crashes } from '../src/crash';
 import { PurchasesProvider } from '../src/purchases/provider';
 import { ReminderSync } from '../src/reminders';
@@ -54,6 +54,10 @@ export function Root({ fontsLoaded }: { fontsLoaded: boolean }) {
   React.useEffect(() => { if (ready) void crashes.setAge(band); }, [ready, band]);
   // Also on each start: a token made for another age is put aside and its note deleted, for a child too.
   React.useEffect(() => { if (ready) void ageSettled(age); }, [ready, age]);
+  // A parent's mark (Teens and parents) that makes her younger than the typed age deletes the chat summary too.
+  const parentAge = ready && !readFailed ? settings.parentAge : undefined;
+  const marked = parentAge === 'child' || (parentAge === 'teen' && age === 'adult');
+  React.useEffect(() => { if (marked) void forgetForParent(); }, [marked, parentAge]);
   const t = useT();
   const c = usePalette();
   // Drawn again on every move between screens, so the clock follows the app past midnight and 5 AM.

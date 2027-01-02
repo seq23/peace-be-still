@@ -28,7 +28,19 @@ const info = () => ({ entitlements: { active: entitled ? { paid: { isActive: tru
 (globalThis as any).__pbsNative = { PBSBackupExclude: { exclude: () => true } };
 const files = new Map<string, string>();
 (globalThis as any).__pbsFiles = files;
-(globalThis as any).fetch = async (url: string) => {
+// Our server's clock and the chat-note delete: set per test; with neither, the phone is offline.
+let serverDate: string | null = null;
+const clockAsks: unknown[] = [];
+let noteDeletes: string[] | null = null;
+(globalThis as any).fetch = async (url: string, init?: RequestInit) => {
+  if (url.endsWith('/review')) {
+    clockAsks.push({ url, headers: init?.headers, body: init?.body });
+    if (serverDate) return new Response('{}', { headers: { date: serverDate } });
+  }
+  if (url.endsWith('/memory') && noteDeletes) {
+    noteDeletes.push(new Headers(init!.headers).get('authorization')!);
+    return new Response(JSON.stringify({ deleted: true }));
+  }
   if (url.endsWith('/token') || url.endsWith('/token/renew')) return new Response(JSON.stringify({ token: 'aaaaaaaaaaaa.bbbbbbbbbbbb' }));
   if (url.endsWith('/chat/first')) return new Response(JSON.stringify({ private: false }));
   throw new TypeError('Network request failed');
@@ -46,6 +58,7 @@ const Tabs = require('../app/(tabs)/_layout').default;
 const Age = require('../app/(onboarding)/age').default;
 const Paid = require('../app/paid').default;
 const { PaidButton, PaidCard } = require('../src/purchases/PaidOffer');
+const { Root } = require('../app/_layout');
 
 const SETTINGS = 'peace-be-still-settings';
 const saved = () => JSON.parse(store.get(SETTINGS)!);
@@ -59,6 +72,9 @@ function reset(marks: object = {}) {
   went.length = 0;
   readFails = '';
   entitled = false;
+  serverDate = null;
+  noteDeletes = null;
+  clockAsks.length = 0;
   (globalThis as any).__pbsParams = {};
   (globalThis as any).__pbsPathname = '/';
   store.set(SETTINGS, JSON.stringify({ door: 'faith', age: 'teen', ageSetAt: 0, voice: 'teen', language: 'en', journey: 'morning-word', ...marks }));
@@ -189,6 +205,7 @@ test('the memory row is not for a child, and a plan can always be cancelled from
   reset({ age: 'adult', parentAge: 'child' });
   tree = await mount(Parent);
   assert.ok(!button(tree, words['memory.title']) && !button(tree, words['memory.teen.title']));
+  assert.ok(texts(tree).indexOf(words['parent.private']) < texts(tree).indexOf(words['parent.ai']), 'the chat promise sits with the intro, away from the saved-note row');
   await press(tree, words['parent.manage']);
   assert.match(opened.at(-1)!, /apps\.apple\.com\/account\/subscriptions/);
   reset({ age: 'teen' });
@@ -359,4 +376,105 @@ test('the first-run age screen is no way round the PIN, and a younger year never
   await typeYear(tree, String(new Date().getFullYear() - 15));
   assert.ok(!asks(tree));
   assert.equal(saved().age, 'teen');
+});
+
+// The server stamps its answers with its own clock; `daysAgo` of 0 is the phone's own today.
+const stamp = (daysAgo = 0) => new Date(Date.now() - daysAgo * 86_400_000).toUTCString();
+const dayBefore = (n: number) => { const d = new Date(Date.now() - n * 86_400_000); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const usedOn = (day: string) => {
+  reset({ chatMinutes: 15 });
+  store.set(FREE_CONSENT_KEY, 'yes');
+  store.set(DISCLOSURE_KEY, 'yes');
+  store.set(CHAT_TIME_KEY, JSON.stringify({ day, seconds: 900 }));
+};
+
+test('a phone date set forward gives no new chat time; a real midnight does', async () => {
+  // The count is from yesterday by the phone. No connection: it stays used, and nothing of hers is sent to ask.
+  usedOn(dayBefore(1));
+  let tree = await mount(ChatTab);
+  assert.equal(all(tree, 'chat-time-used').length, 1, texts(tree));
+  assert.equal(all(tree, 'composer').length, 0);
+  assert.equal(button(tree, words['chat.new']), undefined, 'nothing to start again today');
+  assert.ok(clockAsks.length > 0);
+  assert.deepEqual(clockAsks[0], { url: 'https://peacebestillapp.com/api/review', headers: undefined, body: undefined });
+
+  // The server says it is still that day: the phone was set forward.
+  usedOn(dayBefore(1));
+  serverDate = stamp(1);
+  tree = await mount(ChatTab);
+  assert.equal(all(tree, 'chat-time-used').length, 1, texts(tree));
+
+  // The server says today: a new day, and the box is back.
+  usedOn(dayBefore(1));
+  serverDate = stamp();
+  tree = await mount(ChatTab);
+  assert.equal(all(tree, 'composer').length, 1, texts(tree));
+  assert.deepEqual(JSON.parse(store.get(CHAT_TIME_KEY)!), { day: today(), seconds: 0 });
+});
+
+test('a chat left open past a real midnight reopens once the server answers, and asks only so often', async t => {
+  usedOn(dayBefore(1));
+  t.mock.timers.enable({ apis: ['setInterval', 'Date'], now: Date.now() });
+  const tick = async (times = 1) => { for (let i = 0; i < times; i++) await act(async () => { t.mock.timers.tick(TICK_MS); }); };
+  const tree = await mount(ChatTab);
+  assert.equal(all(tree, 'chat-time-used').length, 1, texts(tree));
+  const asked = clockAsks.length;
+  await tick(3);
+  assert.equal(clockAsks.length, asked, 'not asked again inside a minute');
+  serverDate = stamp();
+  await tick(12);
+  await wait();
+  await tick();
+  assert.equal(all(tree, 'composer').length, 1, texts(tree));
+});
+
+const NOTE_TOKEN = 'peace-be-still-chat-token';
+const NOTE_FORGET = 'peace-be-still-chat-forget';
+const note = (age: string) => JSON.stringify({ age, token: 'aaaaaaaaaaaa.bbbbbbbbbbbb' });
+const App = () => <><Root fontsLoaded /><Parent /></>;
+
+test('picking "Under 13" deletes the saved chat note: kept on the list offline, sent when the line is back', async () => {
+  reset({ age: 'adult' });
+  store.set(NOTE_TOKEN, note('adult'));
+  let tree = await mount(App);
+  await press(tree, words['parent.who.child']);
+  await pin(tree, '1234');
+  await pin(tree, '1234');
+  assert.equal(saved().parentAge, 'child');
+  assert.deepEqual(JSON.parse(store.get(NOTE_FORGET)!), ['aaaaaaaaaaaa.bbbbbbbbbbbb'], 'offline: waiting');
+  assert.equal(store.get(NOTE_TOKEN), note('adult'), 'the install id her plan is tied to stays');
+  await act(async () => tree.unmount());
+
+  noteDeletes = [];
+  tree = await mount(App);
+  assert.deepEqual(noteDeletes, ['Bearer aaaaaaaaaaaa.bbbbbbbbbbbb']);
+  assert.deepEqual(JSON.parse(store.get(NOTE_FORGET)!), []);
+});
+
+test('a parent mark deletes the chat note only when it makes her younger than the typed age', async () => {
+  for (const [age, parentAge, deleted] of [
+    ['teen', 'child', 1], ['adult', 'child', 1], ['adult', 'teen', 1],
+    ['teen', 'teen', 0], ['adult', undefined, 0], ['teen', undefined, 0],
+  ] as const) {
+    reset({ age, parentAge });
+    store.set(NOTE_TOKEN, note(age));
+    noteDeletes = [];
+    const tree = await mount(App);
+    assert.equal(noteDeletes.length, deleted, `typed ${age}, parent ${parentAge}`);
+    await act(async () => tree.unmount());
+  }
+});
+
+test('with chat closed Today carries the crisis line; with chat open it does not', async () => {
+  const Today = require('../app/(tabs)/today').default;
+  for (const [marks, shown] of [
+    [{ age: 'teen' }, 0], [{ age: 'teen', aiOff: true }, 1], [{ age: 'teen', door: 'mindset', aiOff: true }, 1],
+    [{ age: 'adult', parentAge: 'child' }, 1], [{ age: 'adult' }, 0],
+  ] as const) {
+    reset(marks);
+    const tree = await mount(Today);
+    assert.equal(all(tree, 'today-help').length, shown, JSON.stringify(marks));
+    if (shown) assert.match(texts(tree), /988/);
+    await act(async () => tree.unmount());
+  }
 });

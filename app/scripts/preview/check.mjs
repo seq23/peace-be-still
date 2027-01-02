@@ -118,24 +118,34 @@ async function parentControls({ section, open, shot, shows, expect }) {
         await see('parent', '/parent?paid=1', adult, page => ai(page), null, tall);
         await see('parent-locked', '/parent', { ...teen, aiOff: true, chatMinutes: 30, parentAge: 'teen' }, page => ai(page), seedLock, tall);
         await see('chat-off', '/chat', { ...teen, aiOff: true }, page => page.locator('[data-testid=chat-off-help]'));
+        await see('today-off', '/today', { ...teen, ...mindset, age: 'teen', voice: 'teen', aiOff: true }, page => page.locator('[data-testid=today-help]'));
         await see('time-used', '/chat', { ...teen, chatMinutes: 15 }, page => page.locator('[data-testid=chat-time-used]'), seedUsed);
       });
     }
   }
 
-  // The longest words: Spanish, Korean and Traditional Chinese at 320, and the PIN step itself.
+  // The longest words: Spanish, Korean and both Chinese at 320: the parent screen, the PIN step, and what she meets
+  // with chat switched off or today's time used.
   for (const language of ['es', 'ko', 'zh-Hant', 'zh-Hans']) {
     await section(`20c. teens and parents in ${language} at 320`, async () => {
-      for (const what of ['parent', 'pin']) {
-        const { page, context } = await open('/parent', { ...teen, language, aiOff: true, chatMinutes: 30, parentAge: 'teen' }, 'light', { viewport: { width: 320, height: 1700 } }, daytime, seedLock);
-        await page.getByRole('switch').first().waitFor({ timeout: 30000 });
+      const marked = { ...teen, language, aiOff: true, chatMinutes: 30, parentAge: 'teen' };
+      for (const [what, path, marks, ready, before, height] of [
+        ['parent', '/parent', marked, '[role=switch]', seedLock, 1700],
+        ['pin', '/parent', marked, '[role=switch]', seedLock, 1700],
+        ['chat-off', '/chat', { ...teen, language, aiOff: true }, '[data-testid=chat-off-help]', null, 844],
+        ['time-used', '/chat', { ...teen, language, chatMinutes: 15 }, '[data-testid=chat-time-used]', seedUsed, 844],
+        ['today-off', '/today', { ...teen, language, door: 'mindset', journey: 'imagination-nights', aiOff: true }, '[data-testid=today-help]', null, 844],
+      ]) {
+        const { page, context } = await open(path, marks, 'light', { viewport: { width: 320, height } }, daytime, before);
+        const name = `20-${what}-320-${language}`;
+        expect(await page.locator(ready).first().waitFor({ timeout: 30000 }).then(() => true, () => false), `${name}: the screen never showed`);
         if (what === 'pin') {
           await page.getByRole('switch').first().click();
           await page.locator('[data-testid=parent-pin]').waitFor({ timeout: 30000 });
         }
         const over = await cut(page);
-        expect(over.length === 0, `20-${what}-320-${language}: text runs off or is cut: ${JSON.stringify(over)}`);
-        await shot(page, `20-${what}-320-${language}`);
+        expect(over.length === 0, `${name}: text runs off or is cut: ${JSON.stringify(over)}`);
+        await shot(page, name);
         await context.close();
       }
     });

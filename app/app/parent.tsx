@@ -77,6 +77,7 @@ export default function ParentScreen() {
       {ask ? <PinEntry key={ask.mode} mode={ask.mode} onDone={() => void done(ask)} /> : lock === null ? null : (
         <>
           <Body>{t('parent.body')}</Body>
+          <Body size={14}>{t('parent.private')}</Body>
           {lock !== 'none' ? <Body muted={false}>{t('parent.locked')}</Body> : null}
           <SwitchRow title={t('parent.ai')} detail={t(settings.aiOff ? 'parent.ai.off' : 'parent.ai.on')} value={!settings.aiOff}
             onChange={on => change({ aiOff: on ? undefined : true }, on)} />
@@ -98,7 +99,6 @@ export default function ParentScreen() {
             ? <LinkRow label={t('parent.lock')} onPress={() => { setFailed(null); setAsk({ mode: 'choose' }); }} />
             : <TextLink onPress={() => { setFailed(null); setAsk({ mode: 'enter', remove: true }); }}>{t('parent.pin.remove')}</TextLink>}
           {band !== 'child' && <LinkRow label={t(band === 'adult' ? 'memory.title' : 'memory.teen.title')} onPress={() => router.push('/chat-memory')} />}
-          <Body size={14}>{t('parent.private')}</Body>
           <Body>{t('parent.reinstall')}</Body>
           {plan ? (
             <>

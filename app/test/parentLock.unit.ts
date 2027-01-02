@@ -173,14 +173,16 @@ test('the web preview keeps it in the browser, by the same rules', async () => {
   assert.equal(await readLockState(), 'none');
 });
 
-test('chat time starts clean at midnight, never because the clock went back', () => {
+test('only the server\'s day starts a new count: a phone set forward or back gives none', () => {
   const used = { day: '2027-01-01', seconds: 900 };
-  assert.deepEqual(onDay(null, '2027-01-01'), { day: '2027-01-01', seconds: 0 });
-  assert.deepEqual(onDay(used, '2027-01-01'), used);
-  assert.deepEqual(onDay(used, '2027-01-02'), { day: '2027-01-02', seconds: 0 });
-  assert.deepEqual(onDay(used, '2026-12-31'), used);
-  assert.deepEqual(onDay(used, '2026-12-30'), used);
-  assert.deepEqual(onDay(used, '2026-12-29'), { day: '2026-12-29', seconds: 900 });
+  assert.deepEqual(onDay(null, '2027-01-01', null), { day: '2027-01-01', seconds: 0 });
+  assert.deepEqual(onDay(used, '2027-01-02', null), used, 'no connection: the count stays');
+  assert.deepEqual(onDay(used, '2027-03-01', '2027-01-01'), used, 'set forward: the server says it is still that day');
+  assert.deepEqual(onDay(used, '2027-01-02', '2027-01-02'), { day: '2027-01-02', seconds: 0 }, 'a real midnight');
+  // A saved day up to two days past the server's keeps its count (she flew west); further past is brought back.
+  assert.deepEqual(onDay(used, '2026-12-31', '2026-12-31'), used);
+  assert.deepEqual(onDay(used, '2026-12-30', '2026-12-30'), used);
+  assert.deepEqual(onDay(used, '2026-12-29', '2026-12-29'), { day: '2026-12-29', seconds: 900 });
   assert.ok(!timeUsedUp({ day: 'd', seconds: 899 }, 15));
   assert.ok(timeUsedUp({ day: 'd', seconds: 900 }, 15));
 });

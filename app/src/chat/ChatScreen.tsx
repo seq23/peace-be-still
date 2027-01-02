@@ -21,7 +21,7 @@ import { usePlanPrices } from '../purchases/prices';
 import { PaidCard, UnlimitedNote } from '../purchases/PaidOffer';
 import { useSettings, useT } from '../settings';
 import { usePalette } from '../ui';
-import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, sendErrorKey, STILL_WRITING_MS, type ReportReason } from './api';
+import { askFirstPrivate, ChatError, DISCLOSURE_KEY, reportAnswer, sendChat, sendErrorKey, serverDay, STILL_WRITING_MS, type ReportReason } from './api';
 import { disclosureWords, type ChatResponse, type ChatTurn } from './contract';
 import { MESSAGE_MAX, TooLong } from './TooLong';
 
@@ -105,7 +105,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const verseInset = 0.08 * (Math.min(width, ui.wrap.maxWidth) - 2 * ui.wrap.paddingHorizontal) + 2 * (s.bot.padding + s.bot.borderWidth) + 2 * s.verse.padding;
   const router = useRouter();
   // The day's chat time, when a parent set one (Teens and parents).
-  const chatTime = useChatTime(settings.chatMinutes, useIsFocused());
+  const chatTime = useChatTime(settings.chatMinutes, useIsFocused(), serverDay);
   // accepted: she read that answers are AI (every lane). freeOk: her yes to the free lane's data use.
   const [accepted, setAccepted] = useState<boolean | null>(null);
   const [freeOk, setFreeOk] = useState<boolean | null>(null);
@@ -298,7 +298,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
         {!paid && firstPrivate && <Text testID="first-private" style={[s.ai, { color: c.accent }, noTracking(t('chat.firstPrivate'))]}>{t('chat.firstPrivate')}</Text>}
       </View>
       {/* Closed here and now: a new chat would clear the reply and its help lines, and there is nothing more to write. */}
-      {!childNow && <Pressable accessibilityRole="button" testID="chat-new" onPress={() => { setConversation(randomUUID()); setEntries([]); }} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' }}><Text maxFontSizeMultiplier={NAME_SCALE} style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>}
+      {!childNow && !timeUp && <Pressable accessibilityRole="button" testID="chat-new" onPress={() => { setConversation(randomUUID()); setEntries([]); }} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' }}><Text maxFontSizeMultiplier={NAME_SCALE} style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>}
     </View>
     {!timeUp && entries.length === 0 && <Text style={[s.body, { color: c.muted, marginTop: 16 }]}>{t(mind ? 'chat.empty.mindset' : 'chat.empty.faith')}</Text>}
     {/* The paid card waits under the empty chat only: once she writes, the conversation is all there is. */}

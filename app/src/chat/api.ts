@@ -2,7 +2,7 @@
 // The base URL is ONE config value. Under 13 no chat call is ever made (buildChatRequest is null and the Chat tab is
 // hidden) and no install id is made. The one call for a child is a delete: a note saved before her age was corrected.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { aiOpen, type Age, type Settings } from '../model';
+import { aiOpen, dayKey, type Age, type Settings } from '../model';
 import { CALL_WAIT_MS, CHAT_WAIT_MS, ChatError, within } from '../net';
 import { savedRules } from '../parent/aiGate';
 import { buildChatRequest, type ChatResponse, type ChatTurn } from './contract';
@@ -19,6 +19,7 @@ export { CALL_WAIT_MS, CHAT_WAIT_MS, ChatError };
 
 /** The token request has no model in it: it gives up sooner, and every other signed call shares this limit. */
 export const TOKEN_WAIT_MS = 45_000;
+export const CLOCK_WAIT_MS = 4_000;
 /** From here a wait shows the "still writing" line, and a failure is no longer called a connection problem. */
 export const STILL_WRITING_MS = 15_000;
 
@@ -107,6 +108,17 @@ export async function ageSettled(age: Age | null, fetcher: typeof fetch = fetch)
   phoneAge = age;
   if (!age) return;
   await useOnly(age).catch(() => {}); // storage failed: the next start does it
+  await forgetOldNotes(fetcher);
+}
+
+/** A parent's mark that makes her younger is an age correction for the chat summary (privacy policy): the note saved
+ *  so far goes on the delete list, on the change and on each start, and is retried like any other. The token stays:
+ *  her paid plan is tied to its install id. */
+export async function forgetForParent(fetcher: typeof fetch = fetch): Promise<void> {
+  await storeTurn(async () => {
+    const token = (await saved())?.token;
+    if (token) await AsyncStorage.setItem(FORGET_KEY, JSON.stringify([...new Set([...(await toForget()), token])]));
+  }).catch(() => {}); // storage failed: the next start does it
   await forgetOldNotes(fetcher);
 }
 
@@ -290,6 +302,15 @@ export async function installId(age?: Age): Promise<string | null> {
   if (existing?.age === age && existing.installId) return existing.installId;
   await token(age, fetch);
   return (await saved())?.installId ?? null;
+}
+
+/** The day it truly is, in the phone's time zone, from the date our server stamps on an answer. Nothing of hers is
+ *  sent. null: no answer. */
+export async function serverDay(fetcher: typeof fetch = fetch): Promise<string | null> {
+  return within(CLOCK_WAIT_MS, async signal => {
+    const at = Date.parse((await fetcher(`${CHAT_API}/review`, { cache: 'no-store', signal })).headers.get('date') ?? '');
+    return Number.isFinite(at) ? dayKey(new Date(at)) : null;
+  }).catch(() => null);
 }
 
 /** Store review access (worker/src/review.ts): true only while a store review window is open on the server. */

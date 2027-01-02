@@ -4,10 +4,11 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, View } from 'react-native';
 import { Text } from '../../src/ui/Text';
-import { dayKey, journeyById } from '../../src/model';
+import { aiOpen, dayKey, journeyById } from '../../src/model';
+import { HelpLine, phoneRegion } from '../../src/chat/HelpLine';
 import { useSettings, useT } from '../../src/settings';
 import { Body, Card, Chevron, Label, NAME_SCALE, Screen, SpokenWords, TextLink, hangulWords, styles, useBigText, usePalette } from '../../src/ui';
-import { fonts } from '../../src/theme/tokens';
+import { fonts, night } from '../../src/theme/tokens';
 import { useCanUse } from '../../src/purchases/provider';
 import { daily, pages, useDeclaration, useStories, type DailyPage } from '../../src/screens/daily/Daily';
 import { DeclarationVerse } from '../../src/screens/daily/DeclarationVerse';
@@ -70,12 +71,17 @@ export default function Today() {
 
   const openNights = <TextLink onPress={() => router.navigate('/nights')}>{`${t('today.open')}  ›`}</TextLink>;
 
-  if (hush && !held) return <BackToSleep track={hush} showAll={hold} />;
+  // With chat closed (switched off, or under 13) the crisis line is on Today itself, in the small hours too.
+  const help = (color: string, link: string) => !aiOpen(settings) && <HelpLine testID="today-help" region={phoneRegion()} t={t}
+    style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color }} link={link} />;
+
+  if (hush && !held) return <BackToSleep track={hush} showAll={hold} foot={help(night.muted, night.glow)} />;
 
   return (
     <Screen onTouch={hold} edges={['top']}>
       <HomeLink />
       <JourneyRow />
+      {help(c.muted, c.accent)}
       {canUse('streak') && <WeekStrip />}
       <ReminderOffer />
       {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t(prayer ? 'daily.title.prayer' : 'today.declaration.label'), word.key ? t(word.key) : word.text!, <>
