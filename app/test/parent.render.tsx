@@ -246,6 +246,18 @@ test('a count that cannot be read is used up, not free', async () => {
   const tree = await mount(ChatTab);
   assert.equal(all(tree, 'chat-time-used').length, 1, texts(tree));
   assert.equal(all(tree, 'composer').length, 0);
+  await act(async () => tree.unmount());
+  // The same for a count that reads but says nothing usable: spoiled text, or less than none.
+  for (const spoiled of ['{not json', JSON.stringify({ day: today(), seconds: -1 })]) {
+    reset({ chatMinutes: 60 });
+    store.set(FREE_CONSENT_KEY, 'yes');
+    store.set(DISCLOSURE_KEY, 'yes');
+    store.set(CHAT_TIME_KEY, spoiled);
+    const again = await mount(ChatTab);
+    assert.equal(all(again, 'chat-time-used').length, 1, `${spoiled}: ${texts(again)}`);
+    assert.equal(all(again, 'composer').length, 0, spoiled);
+    await act(async () => again.unmount());
+  }
 });
 
 test('open chat counts down to the limit; a chat behind another screen or app does not', async t => {
