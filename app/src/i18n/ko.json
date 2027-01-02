@@ -1166,7 +1166,7 @@
   "parent.lock": "부모 PIN으로 잠그기",
   "parent.private": "이 화면에는 대화에 입력한 내용이 절대 표시되지 않아요.",
   "parent.reinstall": "앱을 다시 설치하면 이 잠금이 지워져요. iPhone의 스크린 타임과 Android의 Family Link로 앱 설치를 관리할 수 있어요.",
-  "parent.plan": "대화를 꺼도 요금제는 해지되지 않아요.",
+  "parent.plan": "대화를 꺼도 유료 플랜은 해지되지 않아요.",
   "parent.manage": "구독 관리",
   "parent.locked": "잠겼어요. 이 설정을 바꾸려면 PIN이 필요해요.",
   "parent.pin.choose": "4자리 PIN을 정하세요",

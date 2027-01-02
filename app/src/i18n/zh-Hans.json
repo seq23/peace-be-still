@@ -1166,7 +1166,7 @@
   "parent.lock": "用家长 PIN 码锁定",
   "parent.private": "此页面绝不会显示聊天中输入过的内容。",
   "parent.reinstall": "重新安装应用会清除此锁定。iPhone 的“屏幕使用时间”和 Android 的 Family Link 可以帮助你管理应用安装。",
-  "parent.plan": "关闭聊天不会取消订阅方案。",
+  "parent.plan": "关闭聊天不会取消付费方案。",
   "parent.manage": "管理订阅",
   "parent.locked": "已锁定。更改这些设置需要此 PIN 码。",
   "parent.pin.choose": "设置一个 4 位 PIN 码",
