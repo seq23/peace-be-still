@@ -94,6 +94,8 @@ export type Settings = {
   chatMinutes?: ChatMinutes;
 };
 
+/** Where her settings are saved on the phone. */
+export const SETTINGS_KEY = 'peace-be-still-settings';
 export const CHAT_MINUTES = [15, 30, 60] as const;
 export type ChatMinutes = (typeof CHAT_MINUTES)[number];
 

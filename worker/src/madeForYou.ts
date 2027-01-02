@@ -990,7 +990,7 @@ export function createMadeForYou<CrisisKind>(deps: MadeForYouDependencies<Crisis
     if (!input || !isKind(input.kind) || !isLang(input.lang) || typeof input.text !== 'string' ||
         input.text.length > 500 || !input.text.trim() ||
         (input.kind === 'psalm' ? input.door !== 'faith' : input.door !== 'mindset')) return error(400, 'BAD_REQUEST');
-    const note = { kind: input.kind, lang: input.lang, text: input.text.trim(), teen: who.age !== 'adult' };
+    const note = { kind: input.kind, lang: input.lang, text: input.text.trim(), teen: who.age !== 'adult' || input.age === 'teen' };
     // The chat's own crisis floor and safety read, before anything is stored.
     const safety = await deps.detectCrisis([{ role: 'user', text: note.text }]);
     // The crisis lines are read in her screen language (a Korean phone's sessions are English; its crisis text is not).

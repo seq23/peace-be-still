@@ -2,8 +2,9 @@
 // The base URL is ONE config value. Under 13 no chat call is ever made (buildChatRequest is null and the Chat tab is
 // hidden) and no install id is made. The one call for a child is a delete: a note saved before her age was corrected.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Age, Settings } from '../model';
+import { aiOpen, type Age, type Settings } from '../model';
 import { CALL_WAIT_MS, CHAT_WAIT_MS, ChatError, within } from '../net';
+import { savedRules } from '../parent/aiGate';
 import { buildChatRequest, type ChatResponse, type ChatTurn } from './contract';
 import { deviceCheckToken } from './devicecheck';
 
@@ -159,7 +160,7 @@ async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean, sig
 export async function sendChat(settings: Settings, conversation: string, messages: ChatTurn[], fetcher: typeof fetch = fetch, freeConsent = false, region: string | null = null, overflowConsent = false, waitMs = CHAT_WAIT_MS): Promise<ChatResponse> {
   const body = buildChatRequest(settings, conversation, messages, freeConsent, region, overflowConsent);
   const age = settings.age;
-  if (!body || !age) throw new ChatError('chat closed');
+  if (!body || !age || !(await savedRules()).open) throw new ChatError('chat closed');
   return within(waitMs, async signal => {
     for (const refresh of [false, true]) {
       const res = await fetcher(`${CHAT_API}/chat`, {
@@ -181,6 +182,11 @@ export async function sendChat(settings: Settings, conversation: string, message
  *  for the same install id. Throws on a network failure or after waitMs; the caller reads the status. */
 export async function authorizedPost(age: Age, path: string, body: unknown, fetcher: typeof fetch = fetch, waitMs = CHAT_WAIT_MS): Promise<Response> {
   if (age === 'child') throw new ChatError('closed');
+  // The one route here that makes AI write: adults only, and never with AI switched off. Reports stay open.
+  if (path === '/own-night/scene') {
+    const rules = await savedRules();
+    if (!rules.open || (rules.age !== null && rules.age !== 'adult')) throw new ChatError('closed');
+  }
   return within(waitMs, async signal => {
     for (const refresh of [false, true]) {
       const res = await fetcher(`${CHAT_API}${path}`, {
@@ -210,9 +216,10 @@ export async function ageMarkCleared(age: Age, fetcher: typeof fetch = fetch): P
 /** Whether this conversation is the install's private first chat. The Worker decides (Apple DeviceCheck,
  *  per-network and daily caps); any failure or slowness is "no": the normal free chat, with its consent. */
 export async function askFirstPrivate(settings: Settings, conversation: string, fetcher: typeof fetch = fetch, waitMs = 6000): Promise<boolean> {
-  if (settings.age !== 'adult' && settings.age !== 'teen') return false;
+  if ((settings.age !== 'adult' && settings.age !== 'teen') || !aiOpen(settings)) return false;
   const age = settings.age;
   return within(waitMs, async () => {
+    if (!(await savedRules()).open) return false;
     const deviceCheck = await deviceCheckToken();
     const res = await fetcher(`${CHAT_API}/chat/first`, {
       method: 'POST',

@@ -1,6 +1,7 @@
 import type { Language } from '../i18n';
 import type { Age, Door } from '../model';
 import { CALL_WAIT_MS, CHAT_WAIT_MS, within } from '../net';
+import { savedRules } from '../parent/aiGate';
 import { madeForYouToken } from './paidStub';
 
 export type Kind = 'psalm' | 'imagination';
@@ -34,9 +35,14 @@ const base = () => process.env.EXPO_PUBLIC_CHAT_API ?? 'https://peacebestillapp.
 
 export const madeForYouApi = {
   list: (context: SessionContext, signal?: AbortSignal) => request<Shelf>(context, { signal }),
-  submit: (context: SessionContext, text: string) => request<Submission>(context, {
-    method: 'POST', body: JSON.stringify({ kind: context.kind, lang: context.lang, door: context.door, text, ...(context.shown ? { shown: context.shown } : {}) }),
-  }, {}, CHAT_WAIT_MS),
+  submit: async (context: SessionContext, text: string) => {
+    const rules = await savedRules();
+    if (!rules.open) throw new SessionError('NOT_AVAILABLE');
+    return request<Submission>(context, {
+      // `age` can only tighten: a parent's 13 to 17 on an adult's birth year.
+      method: 'POST', body: JSON.stringify({ kind: context.kind, lang: context.lang, door: context.door, text, ...(context.shown ? { shown: context.shown } : {}), ...(rules.age === 'teen' ? { age: 'teen' } : {}) }),
+    }, {}, CHAT_WAIT_MS);
+  },
   play: (context: SessionContext, id: string, signal?: AbortSignal) => request<{ url: string }>(context, { signal }, { play: id }),
   /** One session, or every session she has when no id is given. */
   remove: (context: Pick<SessionContext, 'age'>, id?: string) =>

@@ -3,6 +3,7 @@
 // refusal of who she is, a reply that is not one of the known shapes) is "write it yourself", never a blank scene.
 import { Platform } from 'react-native';
 import { authorizedPost, CALL_WAIT_MS } from '../chat/api';
+import { ChatError } from '../net';
 import type { Age } from '../model';
 import { previewCrisisText } from '../madeForYou/crisis';
 import { refusedText, type SceneReply, type SceneRequest } from './contract';
@@ -31,8 +32,8 @@ export async function writeScene(age: Age | null, input: SceneRequest, fetcher: 
   let res: Response;
   try {
     res = await authorizedPost(age, '/own-night/scene', { wish, ...(who ? { who } : {}), lang: input.lang, ...(input.region ? { region: input.region } : {}) }, fetcher);
-  } catch {
-    return { kind: 'unavailable', reason: 'offline' };
+  } catch (error) {
+    return { kind: 'unavailable', reason: error instanceof ChatError && error.message === 'closed' ? 'locked' : 'offline' };
   }
   if (res.status === 402 || res.status === 403) return { kind: 'unavailable', reason: 'locked' };
   if (!res.ok) return { kind: 'unavailable', reason: 'busy' };

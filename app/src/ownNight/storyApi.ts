@@ -35,6 +35,7 @@ async function send(age: Age | null, body: StoryRequest | StoryCheckRequest, ask
   try {
     res = await authorizedPost(age, '/own-night/scene', body, fetcher, STORY_WAIT_MS);
   } catch (error) {
+    if (error instanceof ChatError && error.message === 'closed') return { kind: 'unavailable', reason: 'locked' };
     // Waited too long is "not written"; only a call that never went is "you are offline".
     return error instanceof ChatError && error.message === 'timeout' ? unsure : { kind: 'unavailable', reason: 'offline' };
   }
