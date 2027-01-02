@@ -128,6 +128,8 @@ opened with `?paid=1` and checked by words the free screen does not show: the pr
 (`/today/stories`), day 30 of a 30-day plan (`/today/plans?id=psalms-30`), declaration topics
 (`/today/declaration`) and the Download button on a night. Made for you is open to everyone on the web
 preview (`app/src/madeForYou/paidStub.ts`), so its check types a test note (never sent) and sees its "Make my session" button, which proves the form works, not that it is paid-only.
+Teens and parents (`tap-through-moments.json`: the Settings row, the screen, the PIN step, and the chat with AI off)
+is walked there too. The PIN itself is typed on the PR, by section 20 of `app/scripts/preview/check.mjs`.
 The one line with no screen is "The chat remembers what you share.": chat memory lives in the Worker
 (`worker/test/memory.test.ts`) and the run never sends a chat, so it is listed under `native_only` as not run on the preview. It fails by name
 on a dead button, a console error, an error screen, an unreachable step or a paid-plan line with no screen

@@ -11,6 +11,7 @@
 // Usage: node scripts/preview/check.mjs <dist folder | https://preview url>. Needs playwright-core (PW_DIR, the
 // folder it was installed into, or this app's node_modules) and Chrome (CI) or Playwright's Chromium (CHROME_PATH).
 // Exits 1 with every failure listed; prints "OUTPUT preview-check: N checks passed" on success.
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
@@ -33,6 +34,110 @@ export function serve(directory) {
 
 const adult = { door: 'faith', age: 'adult', ageSetAt: 0, voice: 'plain', language: 'en', journey: 'psalm-nights' };
 const mindset = { ...adult, door: 'mindset', journey: 'imagination-nights' };
+
+// 20. Teens and parents, by real taps: a parent turns the AI off, sets a PIN and a time limit; every loosening asks
+// for the PIN; the lock outlasts a reload; then each of its screens is captured at 320, 390 and iPad, light and dark.
+const LOCK = 'peace-be-still-parent-lock';
+const TIME = 'peace-be-still-chat-time';
+const teen = { ...adult, age: 'teen', voice: 'teen' };
+const PIN = '2468';
+const lockText = JSON.stringify({ salt: 'preview', hash: createHash('sha256').update(`preview:${PIN}`).digest('hex'), tries: 0, wait: null });
+const seedLock = context => context.addInitScript(([key, value]) => { localStorage.setItem(key, value); }, [LOCK, lockText]);
+const seedUsed = context => context.addInitScript(key => {
+  const d = new Date();
+  localStorage.setItem(key, JSON.stringify({ day: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, seconds: 900 }));
+}, TIME);
+// Text that runs past the screen's edge or out of its own box.
+const cut = page => page.evaluate(() => [...document.querySelectorAll('div, span, input')]
+  .filter(el => el.childElementCount === 0 && (el.textContent || '').trim() && el.getClientRects().length)
+  .filter(el => el.getBoundingClientRect().right > window.innerWidth + 1 || el.getBoundingClientRect().left < -1 || (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1))
+  .map(el => el.textContent.trim().slice(0, 60)));
+
+async function parentControls({ section, open, shot, shows, expect }) {
+  const settings = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)), KEY);
+  const pin = async (page, digits) => { await page.locator('[data-testid=parent-pin]').fill(digits); await page.waitForTimeout(600); };
+  const asks = page => page.locator('[data-testid=parent-pin]').count().then(n => n > 0);
+  const ai = page => page.getByRole('switch', { name: 'AI chat' });
+  const radio = (page, name) => page.getByRole('radio', { name: new RegExp(`^${name}(\\.|$)`) });
+
+  await section('20. teens and parents, by taps', async () => {
+    const { page, context } = await open('/settings', teen);
+    await page.getByRole('button', { name: /^Teens and parents/ }).click({ timeout: 30000 });
+    await ai(page).click({ timeout: 30000 });
+    await page.waitForTimeout(300);
+    expect((await settings(page)).aiOff === true && !await asks(page), 'parent: turning the AI off with no PIN asked for one or did not save');
+    await page.getByRole('button', { name: /^Lock with a parent PIN/ }).click();
+    await pin(page, PIN);
+    await pin(page, PIN);
+    expect(await shows(page, 'Locked. You\'ll need this PIN to change these settings.'), 'parent: the screen does not say it is locked after the PIN');
+    await radio(page, '15 minutes').click();
+    await page.waitForTimeout(300);
+    expect((await settings(page)).chatMinutes === 15 && !await asks(page), 'parent: a stricter time limit asked for the PIN or did not save');
+    await radio(page, 'No time limit').click();
+    expect(await asks(page) && (await settings(page)).chatMinutes === 15, 'parent: lifting the time limit did not ask for the PIN');
+    await page.getByRole('link', { name: 'Back', exact: false }).first().click();
+    await page.reload({ waitUntil: 'commit' });
+    await ai(page).click({ timeout: 30000 });
+    await page.waitForTimeout(300);
+    expect(await asks(page), 'parent: after a reload the AI went back on without the PIN');
+    await pin(page, '0000');
+    expect(await shows(page, 'That PIN isn\'t right.') && (await settings(page)).aiOff === true, 'parent: a wrong PIN was not refused');
+    await shot(page, '20-pin-wrong-390-light');
+    await page.goto(new URL('/chat', page.url()).href, { waitUntil: 'commit' });
+    expect(await page.locator('[data-testid=chat-off-help]').waitFor({ timeout: 30000 }).then(() => true, () => false), 'AI off: the chat shows no help line');
+    expect(await page.locator('textarea:visible').count() === 0, 'AI off: there is still a box to write in');
+    await page.goto(new URL('/age?correct=1', page.url()).href, { waitUntil: 'commit' });
+    await page.locator('input').last().fill('1980', { timeout: 30000 });
+    await page.getByRole('button', { name: 'Continue', exact: false }).first().click();
+    expect(await page.locator('[data-testid=parent-pin]').waitFor({ timeout: 30000 }).then(() => true, () => false) && (await settings(page)).age === 'teen', 'age: an older year saved without the PIN');
+    await pin(page, PIN);
+    expect((await settings(page)).age === 'adult', 'age: the right PIN did not save the year');
+    await context.close();
+  });
+
+  for (const width of [320, 390, 820]) {
+    for (const scheme of ['light', 'dark']) {
+      await section(`20b. teens and parents at ${width} ${scheme}`, async () => {
+        const size = { viewport: { width, height: width === 820 ? 1180 : 844 } };
+        // The parent screen is longer than a phone: a tall window puts all of it in one picture.
+        const tall = { viewport: { width, height: 1700 } };
+        const name = what => `20-${what}-${width}-${scheme}`;
+        const see = async (what, path, marks, ready, before = null, view = size) => {
+          const { page, context } = await open(path, marks, scheme, view, null, before);
+          expect(await ready(page).first().waitFor({ timeout: 30000 }).then(() => true, () => false), `${name(what)}: the screen never showed`);
+          await page.waitForTimeout(400);
+          const over = await cut(page);
+          expect(over.length === 0, `${name(what)}: text runs off or is cut: ${JSON.stringify(over)}`);
+          await shot(page, name(what));
+          await context.close();
+        };
+        await see('settings-row', '/settings', teen, page => page.getByRole('button', { name: /^Teens and parents/ }));
+        await see('parent', '/parent?paid=1', adult, page => ai(page), null, tall);
+        await see('parent-locked', '/parent', { ...teen, aiOff: true, chatMinutes: 30, parentAge: 'teen' }, page => ai(page), seedLock, tall);
+        await see('chat-off', '/chat', { ...teen, aiOff: true }, page => page.locator('[data-testid=chat-off-help]'));
+        await see('time-used', '/chat', { ...teen, chatMinutes: 15 }, page => page.locator('[data-testid=chat-time-used]'), seedUsed);
+      });
+    }
+  }
+
+  // The longest words: Spanish, Korean and Traditional Chinese at 320, and the PIN step itself.
+  for (const language of ['es', 'ko', 'zh-Hant', 'zh-Hans']) {
+    await section(`20c. teens and parents in ${language} at 320`, async () => {
+      for (const what of ['parent', 'pin']) {
+        const { page, context } = await open('/parent', { ...teen, language, aiOff: true, chatMinutes: 30, parentAge: 'teen' }, 'light', { viewport: { width: 320, height: 1700 } }, null, seedLock);
+        await page.getByRole('switch').first().waitFor({ timeout: 30000 });
+        if (what === 'pin') {
+          await page.getByRole('switch').first().click();
+          await page.locator('[data-testid=parent-pin]').waitFor({ timeout: 30000 });
+        }
+        const over = await cut(page);
+        expect(over.length === 0, `20-${what}-320-${language}: text runs off or is cut: ${JSON.stringify(over)}`);
+        await shot(page, `20-${what}-320-${language}`);
+        await context.close();
+      }
+    });
+  }
+}
 
 export async function check(target) {
   const require = createRequire(join(resolve(process.env.PW_DIR ?? '.'), 'node_modules', 'x.js'));
@@ -389,6 +494,7 @@ export async function check(target) {
         await context.close();
       });
     }
+    await parentControls({ section, open, shot, shows, expect });
   } finally {
     await browser.close();
     local?.server.close();
