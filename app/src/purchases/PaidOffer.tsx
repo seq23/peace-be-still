@@ -61,7 +61,8 @@ function PriceLine({ t }: { t: ReturnType<typeof useT> }) {
   </View>;
 }
 
-/** Settings: the one button for anyone 13 and over on the free lane; "Your plan" for someone paid. Settings is
+/** Settings: the one button for anyone 13 and over on the free lane; "Your plan" for someone paid. Neither the
+ * button nor the card below sells chat while the AI is switched off (Teens and parents). Settings is
  * app-level, so it speaks the app language (like the rest of Settings), even inside Mi Refugio. */
 export function PaidButton() {
   const { settings } = useSettings();
@@ -70,6 +71,7 @@ export function PaidButton() {
   const router = useRouter();
   if (rulesAge(settings) === 'child') return null;
   if (paid) return <LinkRow label={t('paid.yours')} value={t('paid.yours.value')} onPress={() => router.push('/paid')} />;
+  if (settings.aiOff) return null;
   return <View testID="paid-button" style={{ gap: 8, marginVertical: 4 }}>
     <PillButton onPress={() => router.push('/paid')}>{t(offerAction(settings))}</PillButton>
     <UnlimitedNote age={rulesAge(settings)} t={t} />
@@ -90,7 +92,7 @@ export function PaidCard() {
     AsyncStorage.getItem(OFFER_HIDDEN_KEY).then(v => { if (live) setHiddenUntil(Number(v) || 0); }, () => { if (live) setHiddenUntil(0); });
     return () => { live = false; };
   }, []);
-  if (!offersPlans(rulesAge(settings)) || paid || !known || hiddenUntil === null || Date.now() < hiddenUntil) return null;
+  if (settings.aiOff || !offersPlans(rulesAge(settings)) || paid || !known || hiddenUntil === null || Date.now() < hiddenUntil) return null;
   const words = offerWords(settings);
   const notNow = () => {
     const until = Date.now() + OFFER_HIDE_DAYS * 86_400_000;

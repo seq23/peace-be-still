@@ -45,6 +45,7 @@ const ChatTab = require('../app/(tabs)/chat').default;
 const Tabs = require('../app/(tabs)/_layout').default;
 const Age = require('../app/(onboarding)/age').default;
 const Paid = require('../app/paid').default;
+const { PaidButton, PaidCard } = require('../src/purchases/PaidOffer');
 
 const SETTINGS = 'peace-be-still-settings';
 const saved = () => JSON.parse(store.get(SETTINGS)!);
@@ -297,6 +298,22 @@ test('AI off: the plans screen offers no chat', async () => {
   assert.ok(texts(tree).includes(words['paid.intro']));
   assert.ok(!texts(tree).includes(words['paid.chat']), texts(tree));
   assert.ok(!texts(tree).includes(words['paid.chatHeadline']));
+});
+
+test('AI off: neither the Settings button nor the card sells chat; a payer keeps "Your plan"', async () => {
+  const Offers = () => <><PaidButton /><PaidCard /></>;
+  reset({ age: 'teen' });
+  let tree = await mount(Offers);
+  assert.equal(all(tree, 'paid-button').length, 1, texts(tree));
+  assert.equal(all(tree, 'paid-card').length, 1, texts(tree));
+  reset({ age: 'teen', aiOff: true });
+  tree = await mount(Offers);
+  assert.equal(all(tree, 'paid-button').length, 0, texts(tree));
+  assert.equal(all(tree, 'paid-card').length, 0, texts(tree));
+  reset({ age: 'teen', aiOff: true });
+  entitled = true;
+  tree = await mount(Offers);
+  assert.ok(texts(tree).includes(words['paid.yours']), texts(tree));
 });
 
 async function typeYear(tree: ReactTestRenderer, year: string) {
