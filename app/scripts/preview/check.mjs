@@ -98,6 +98,16 @@ async function parentControls({ section, open, shot, shows, expect }) {
   // Captured at a fixed mid-afternoon: from midnight to 5 AM the app is dark whatever the phone says, so a run
   // after midnight UTC took "light" pictures that were dark.
   const daytime = new Date(); daytime.setHours(14, 0, 0, 0);
+  // What a store's age answer puts in front of her: both notices, Google's "confirm first" and the line on Teens and
+  // parents. The two cards that ask for the age need the phone's store library, so the web build cannot open them.
+  const words = (language, key) => JSON.parse(readFileSync(new URL(`../../src/i18n/${language}.json`, import.meta.url), 'utf8'))[key].replaceAll('%{store}', 'Google');
+  const told = (storeAge, storeNotice, storeAsk = 'answered') => ({ ...adult, storeAge, storeNotice, storeAsk, storeChecked: '2027-01-02' });
+  const storeScreens = [
+    ['store-teen', '/chat', told('teen', 'teen'), 'store.teen.title'],
+    ['store-child', '/today', told('child', 'child'), 'store.child.title'],
+    ['store-verify', '/chat', told(undefined, 'verify', 'verify'), 'store.verify'],
+    ['store-line', '/parent', told('teen'), 'store.shows.teen'],
+  ];
   for (const width of [320, 390, 820]) {
     for (const scheme of ['light', 'dark']) {
       await section(`20b. teens and parents at ${width} ${scheme}`, async () => {
@@ -125,6 +135,7 @@ async function parentControls({ section, open, shot, shows, expect }) {
         const night = await open('/today?hour=3', { ...teen, aiOff: true }, scheme, size, daytime);
         expect(await night.page.locator('[data-testid=today-help]').waitFor({ timeout: 30000 }).then(() => true, () => false), `${name('small-hours')}: no help line at 3 AM`);
         await night.context.close();
+        for (const [what, path, marks, key] of storeScreens) await see(what, path, marks, page => page.getByText(words('en', key), { exact: true }), null, tall);
       });
     }
   }
@@ -141,10 +152,12 @@ async function parentControls({ section, open, shot, shows, expect }) {
         ['time-used', '/chat', { ...teen, language, chatMinutes: 15 }, '[data-testid=chat-time-used]', seedUsed, 844],
         ['today-off', '/today', { ...teen, language, door: 'mindset', journey: 'imagination-nights', aiOff: true }, '[data-testid=today-help]', null, 844],
         ['small-hours', '/today?hour=3', { ...teen, language, aiOff: true }, '[data-testid=today-help]', null, 844],
+        ...storeScreens.map(([what, path, marks, key]) => [what, path, { ...marks, language }, page => page.getByText(words(language, key), { exact: true }), null, 1700]),
       ]) {
         const { page, context } = await open(path, marks, 'light', { viewport: { width: 320, height } }, daytime, before);
         const name = `20-${what}-320-${language}`;
-        expect(await page.locator(ready).first().waitFor({ timeout: 30000 }).then(() => true, () => false), `${name}: the screen never showed`);
+        const seen = typeof ready === 'function' ? ready(page) : page.locator(ready);
+        expect(await seen.first().waitFor({ timeout: 30000 }).then(() => true, () => false), `${name}: the screen never showed`);
         if (what === 'pin') {
           await page.getByRole('switch').first().click();
           await page.locator('[data-testid=parent-pin]').waitFor({ timeout: 30000 });
