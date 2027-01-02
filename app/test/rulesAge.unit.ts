@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { JOURNEYS, aiOpen, allowedFor, chooseJourney, correctAge, mayWriteOwnNight, migrateSettings, rulesAge, tabsFor, type Settings } from '../src/model';
+import { aiOpen, allowedFor, chooseJourney, correctAge, journeys, mayWriteOwnNight, migrateSettings, rulesAge, tabsFor, type Settings } from '../src/model';
 
 const adult: Settings = { door: 'mindset', age: 'adult', ageSetAt: 0, voice: 'plain', language: 'en' };
 
@@ -26,7 +26,8 @@ test('under 13 or AI chat off closes chat and writing; the switch alone leaves t
     assert.equal(aiOpen(s), false, JSON.stringify(marks));
     assert.equal(mayWriteOwnNight(s), false, JSON.stringify(marks));
   }
-  assert.equal(rulesAge({ ...adult, aiOff: true }), 'adult');
+  const off: Settings = { ...adult, aiOff: true };
+  assert.equal(rulesAge(off), 'adult');
   assert.equal(mayWriteOwnNight({ ...adult, parentAge: 'teen' }), false);
   assert.ok(tabsFor({ ...adult, parentAge: 'teen' }).includes('chat'), '13 to 17 keeps chat, on teen rules');
 });
@@ -48,7 +49,7 @@ test('correcting the birth year never clears a parent setting, and neither skips
 });
 
 test('a journey outside the rules age cannot be picked', () => {
-  const grown = JOURNEYS.find(j => j.door === 'mindset' && !allowedFor(j, 'child'));
+  const grown = journeys.find(j => !allowedFor(j, 'child') && allowedFor(j, 'adult'));
   assert.ok(grown, 'there is a journey an under-13 may not take');
   assert.equal(chooseJourney(adult, grown.id).journey, grown.id);
   assert.equal(chooseJourney({ ...adult, parentAge: 'child' }, grown.id).journey, undefined);

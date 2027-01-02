@@ -59,7 +59,7 @@ for (const [name, over] of [['AI chat is off', { aiOff: true }], ['a parent set 
     assert.deepEqual(await story(), locked);
     assert.deepEqual(await check(), locked);
     await assert.rejects(submit, { name: 'SessionError', code: 'NOT_AVAILABLE' });
-    assert.deepEqual(calls, []);
+    assert.equal(calls.length, 0);
   });
 }
 
@@ -71,7 +71,7 @@ test('a settings read that fails refuses every one of them', async () => {
   assert.notEqual((await story()).kind, 'story');
   assert.notEqual((await check()).kind, 'clear');
   await assert.rejects(submit, /disk/);
-  assert.deepEqual(calls, []);
+  assert.equal(calls.length, 0);
 });
 
 test('nothing closed: the calls do go out, so the refusals above are the switch and not a dead test', async () => {
@@ -89,7 +89,7 @@ test('a parent set 13 to 17: no AI writing for adults only, and chat and Made fo
   save({ parentAge: 'teen' });
   assert.deepEqual(await scene(), locked);
   assert.deepEqual(await story(), locked);
-  assert.deepEqual(calls, []);
+  assert.equal(calls.length, 0);
   await sendChat({ ...open, parentAge: 'teen' }, 'c1', [{ role: 'user', text: 'hello' }], fetcher);
   await submit();
   assert.deepEqual(calls.map(call => call.body.age), ['teen', 'teen']);
