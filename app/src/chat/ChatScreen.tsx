@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { randomUUID } from 'expo-crypto';
 import { useIsFocused, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Keyboard, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text, TextInput } from '../ui/Text';
 import { parseReference, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core';
 import { ScriptureText } from '../ui/scripture';
@@ -91,8 +91,8 @@ export const FIRST_HAD_KEY = 'peace-be-still-first-private-had';
 const today = () => new Date().toDateString();
 
 /** `seed`: her first words from a "For when…" moment's "Talk it through", put in the box for her to send or change (never sent for her). */
-export default function ChatScreen({ seed }: { seed?: string } = {}) {
-  const { settings, save } = useSettings();
+export default function ChatScreen({ seed, held, covered }: { seed?: string; held?: { current: boolean }; covered?: boolean } = {}) {
+  const { settings, save, update } = useSettings();
   const { paid } = usePurchases();
   // The monthly price for the free day's last message, from the store product (never hard-coded).
   const monthly = usePlanPrices()?.monthly ?? null;
@@ -105,7 +105,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const verseInset = 0.08 * (Math.min(width, ui.wrap.maxWidth) - 2 * ui.wrap.paddingHorizontal) + 2 * (s.bot.padding + s.bot.borderWidth) + 2 * s.verse.padding;
   const router = useRouter();
   // The day's chat time, when a parent set one (Teens and parents).
-  const chatTime = useChatTime(settings.chatMinutes, useIsFocused(), serverDay);
+  const chatTime = useChatTime(settings.chatMinutes, useIsFocused() && !covered, serverDay);
   // accepted: she read that answers are AI (every lane). freeOk: her yes to the free lane's data use.
   const [accepted, setAccepted] = useState<boolean | null>(null);
   const [freeOk, setFreeOk] = useState<boolean | null>(null);
@@ -144,6 +144,13 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     return () => { live = false; };
   }, [paid, conversation]);
   useEffect(() => { if (seed) setInput(seed); }, [seed]);
+  // A notice laid over the chat hides the box but not its keyboard, which would sit over the notice's OK.
+  useEffect(() => { if (covered) Keyboard.dismiss(); }, [covered]);
+  // Tells the screen above whether there is anything here that must not be taken off the screen.
+  useEffect(() => {
+    if (held) held.current = entries.length > 0 || input.trim() !== '';
+    return () => { if (held) held.current = false; };
+  }, [held, entries, input]);
   // A plan drops her earlier yes to free chat, so the end of the plan asks again before the first free message.
   useEffect(() => {
     if (!paid || !freeOk) return;
@@ -154,8 +161,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const saidNow = entries.some(e => e.role === 'reply' && e.res.teenRules);
   const childNow = entries.some(e => e.role === 'reply' && e.res.chatClosed);
   useEffect(() => {
-    if (childNow ? !settings.saidChild : saidNow && !settings.saidTeen) save({ ...settings, saidTeen: true, saidChild: childNow || settings.saidChild });
-  }, [saidNow, childNow, settings, save]);
+    if (childNow ? !settings.saidChild : saidNow && !settings.saidTeen) update(now => ({ ...now, saidTeen: true, saidChild: childNow || now.saidChild }));
+  }, [saidNow, childNow, settings, update]);
   if (accepted === null || freeOk === null || !chatTime.ready) return null;
   // Today's time is up: the chat stays to read, nothing more is sent, and the help line stays. No screen before
   // it asks for a yes that would lead nowhere today.
@@ -175,7 +182,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const remember = (key: string) => AsyncStorage.setItem(key, 'yes').catch(() => undefined);
   // What she just had, at the store's monthly price.
   const count = PAID_CHAT_MESSAGES;
-  const age = rulesAge({ age: settings.age, saidTeen: saidNow || settings.saidTeen, saidChild: childNow || settings.saidChild, parentAge: settings.parentAge });
+  const age = rulesAge({ age: settings.age, saidTeen: saidNow || settings.saidTeen, saidChild: childNow || settings.saidChild, parentAge: settings.parentAge, storeAge: settings.storeAge });
   const teen = age === 'teen' || age === 'child';
   // A teen's words are never training data on any route, so her card never says a free service may use them.
   const keepPrivate = monthly ? t(teen ? 'chat.teen.plan' : 'chat.limit.firstPrivate', { price: monthly, count }) : t(teen ? 'chat.teen.planNoPrice' : 'chat.limit.firstPrivateNoPrice', { count });

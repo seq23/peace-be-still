@@ -54,10 +54,12 @@ export function Root({ fontsLoaded }: { fontsLoaded: boolean }) {
   React.useEffect(() => { if (ready) void crashes.setAge(band); }, [ready, band]);
   // Also on each start: a token made for another age is put aside and its note deleted, for a child too.
   React.useEffect(() => { if (ready) void ageSettled(age); }, [ready, age]);
-  // A parent's mark (Teens and parents) that makes her younger than the typed age deletes the chat summary too.
+  // A parent's mark (Teens and parents) or the app store's answer that makes her younger than the typed age deletes
+  // the chat summary too.
   const parentAge = ready && !readFailed ? settings.parentAge : undefined;
-  const marked = parentAge === 'child' || (parentAge === 'teen' && age === 'adult');
-  React.useEffect(() => { if (marked) void forgetForParent(); }, [marked, parentAge]);
+  const storeAge = ready && !readFailed ? settings.storeAge : undefined;
+  const marked = parentAge === 'child' || storeAge === 'child' || ((parentAge === 'teen' || storeAge === 'teen') && age === 'adult');
+  React.useEffect(() => { if (marked) void forgetForParent(); }, [marked, parentAge, storeAge]);
   const t = useT();
   const c = usePalette();
   // Drawn again on every move between screens, so the clock follows the app past midnight and 5 AM.

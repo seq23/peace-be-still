@@ -21,9 +21,9 @@ export default function OwnNightPlayRoute() {
   const close = () => router.canGoBack() ? router.back() : router.replace('/own-night');
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
   // The same readers as the screen before it: 18 and over, Mindset door, English or Spanish only. By the age she
-  // entered: a night she already kept stays hers to play after chat or a parent moves her to teen rules or turns AI off
+  // entered: a night she already kept stays hers to play after chat, a parent or her app store moves her to teen rules or turns AI off
   // (no new ones are written).
-  if (!showsOwnNight({ ...settings, saidTeen: undefined, parentAge: undefined, aiOff: undefined })) return <Redirect href="/nights" />;
+  if (!showsOwnNight({ ...settings, saidTeen: undefined, parentAge: undefined, storeAge: undefined, aiOff: undefined })) return <Redirect href="/nights" />;
   if (!canUse('ownNight')) return <Redirect href="/own-night" />;
   if (night === undefined) return null;
   if (!night) return <Screen><BackLink onPress={close}>{t('common.back')}</BackLink><Body>{t(unread ? 'ownNight.readFailed' : 'ownNight.notFound')}</Body></Screen>;

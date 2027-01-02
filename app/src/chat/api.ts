@@ -111,7 +111,7 @@ export async function ageSettled(age: Age | null, fetcher: typeof fetch = fetch)
   await forgetOldNotes(fetcher);
 }
 
-/** A parent's mark that makes her younger is an age correction for the chat summary (privacy policy): the note saved
+/** A parent's mark, or the store's age range, that makes her younger is an age correction for the chat summary (privacy policy): the note saved
  *  so far goes on the delete list, on the change and on each start, and is retried like any other. The token stays:
  *  her paid plan is tied to its install id. */
 export async function forgetForParent(fetcher: typeof fetch = fetch): Promise<void> {

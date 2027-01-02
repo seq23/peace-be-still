@@ -2,12 +2,13 @@
 // time and older once, 7 days after the first entry; under-13s never move up. With a parent PIN set (Teens and
 // parents), an older birth year needs the PIN as well.
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React, { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Platform, Pressable, View } from 'react-native';
 import { Text, TextInput } from '../../src/ui/Text';
-import { ageBand, correctAge, needsBirthMonth, raisesAge, withAge, type Settings } from '../../src/model';
+import { ageBand, correctAge, needsBirthMonth, raisesAge, withAge, type Age, type Settings } from '../../src/model';
 import { readLockState } from '../../src/parent/lock';
 import { PinEntry } from '../../src/parent/PinEntry';
+import { ANSWER_WAIT_MS, askStore, mayAsk, sayWhy, storeName, withStoreAnswer } from '../../src/parent/storeAge';
 import { useSettings, useT } from '../../src/settings';
 import { BackLink, Body, Label, PillButton, Screen, Title, usePalette } from '../../src/ui';
 import { fonts } from '../../src/theme/tokens';
@@ -15,7 +16,7 @@ import { fonts } from '../../src/theme/tokens';
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export default function AgeScreen() {
-  const { settings, save } = useSettings();
+  const { settings, update } = useSettings();
   const t = useT();
   const c = usePalette();
   const router = useRouter();
@@ -26,8 +27,40 @@ export default function AgeScreen() {
   // line with the date (or the reason) in muted ink, so the rule is said once.
   const [problem, setProblem] = useState<string | null>(null);
   const [refusal, setRefusal] = useState<string | null>(null);
-  // The save that waits for the parent PIN.
-  const [locked, setLocked] = useState<Settings | null>(null);
+  // The year that waits for the parent PIN.
+  const [locked, setLocked] = useState<Age | null>(null);
+  // First run only: the phone's store is asked as the screen opens. A shared 18 or over skips the question; anything
+  // else leaves the year box, with an under-18 mark kept on top of whatever she types. Nothing shared within
+  // ANSWER_WAIT_MS shows the box, and an answer that comes later still applies. Once she is typing, or has left, her
+  // own answer stands: a late 'adult' moves nothing.
+  const [asking, setAsking] = useState(() => !settings.age && !!storeName());
+  const first = useRef(asking);
+  const now = useRef({ age: settings.age, year });
+  now.current = { age: settings.age, year };
+  const here = useRef(true);
+  useEffect(() => {
+    here.current = true;
+    return () => { here.current = false; };
+  }, []);
+  useEffect(() => {
+    if (!first.current) return;
+    first.current = false;
+    const timer = setTimeout(() => setAsking(false), ANSWER_WAIT_MS);
+    void (async () => {
+      if (!(await mayAsk())) return 'unknown';
+      // Google's own request shows a sheet of its own and waits for the card on Chat: here it is only read.
+      const answer = await askStore(Platform.OS === 'ios');
+      if (answer === 'unknown' && Platform.OS === 'android') return answer;
+      update(s => withStoreAnswer(s, answer));
+      return answer;
+    })().then(answer => {
+      clearTimeout(timer);
+      setAsking(false);
+      if (answer !== 'adult' || !here.current || now.current.age || now.current.year) return;
+      update(s => withAge(s, 'adult'));
+      router.push('/journeys');
+    });
+  }, [update, router]);
   const boundary = needsBirthMonth(Number(year));
   const monthName = (m: number) => new Intl.DateTimeFormat(t.locale, { month: 'short' }).format(new Date(2000, m - 1, 15));
 
@@ -49,12 +82,19 @@ export default function AgeScreen() {
         : t(result.reason === 'child' ? 'age.blocked.child' : 'age.blocked.used'));
       return;
     }
-    if (raisesAge(settings.age, age) && await readLockState() !== 'none') { setLocked(result.settings); return; }
-    apply(result.settings);
+    if (raisesAge(settings.age, age) && await readLockState() !== 'none') { setLocked(age); return; }
+    apply(age);
   }
 
-  function apply(next: Settings) {
-    save(next);
+  /** The year goes onto the settings as they are when it is saved, so a store answer that landed meanwhile stays.
+   *  Where the store's range is younger than the year, the app then says why. */
+  function apply(age: Age) {
+    const change = (was: Settings) => {
+      const result = correcting ? correctAge(was, age) : { ok: true as const, settings: withAge(was, age) };
+      return result.ok ? sayWhy(result.settings) : was;
+    };
+    const next = change(settings);
+    update(change);
     if (!correcting) router.push('/journeys');
     else if (next.journey) router.back();
     else router.replace('/journeys');
@@ -83,6 +123,7 @@ export default function AgeScreen() {
         <Label>{t('age.label')}</Label>
         <Title>{t('age.title')}</Title>
         <Body>{t('age.intro')}</Body>
+        {asking ? <Body muted={false}>{t('age.checking')}</Body> : null}
       </View>
       <TextInput accessibilityLabel={t('age.year')} placeholder={t('age.year')} placeholderTextColor={c.muted}
         keyboardType="number-pad" inputMode="numeric" maxLength={4} value={year} onChangeText={changeYear} onSubmitEditing={next}

@@ -57,7 +57,7 @@ test('a journey outside the rules age cannot be picked', () => {
 
 // Where the typed age may still be read, and why. Anything else must read rulesAge(settings).
 const TYPED_AGE_READS: Record<string, { count: number; why: string }> = {
-  'app/(onboarding)/age.tsx': { count: 3, why: 'the birth-year screen itself, and whether a new year would raise the age while a PIN is set' },
+  'app/(onboarding)/age.tsx': { count: 6, why: 'the birth-year screen itself, whether a new year would raise the age while a PIN is set, and whether a year was already entered or typed before a late store answer' },
   'app/(onboarding)/door.tsx': { count: 1, why: 'only whether a birth year was entered' },
   'app/(tabs)/_layout.tsx': { count: 1, why: 'effect dependency list' },
   'app/_layout.tsx': { count: 1, why: 'the chat token is made for the typed age' },
@@ -73,7 +73,6 @@ const TYPED_AGE_READS: Record<string, { count: number; why: string }> = {
   'src/purchases/provider.tsx': { count: 1, why: 'the install id is named for the typed age' },
   'src/chat/api.ts': { count: 4, why: 'the chat token is made for the typed age' },
   'src/chat/ChatScreen.tsx': { count: 1, why: 'fed straight into rulesAge' },
-  'src/chat/contract.ts': { count: 1, why: 'only tells the server a parent set teen on an adult token' },
 };
 
 const ROOT = join(__dirname, '..');

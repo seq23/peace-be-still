@@ -131,12 +131,12 @@ export function Card({ children, onPress, label, selected, expanded, role, style
  * An on/off row: the whole row is the one switch (role, state and label on it, 44 pt tall at least), and the
  * drawn track inside it is decoration. The off track is muted ink, so it stands out from the card (3:1 and up).
  */
-export function SwitchRow({ title, detail, value, onChange }: { title: string; detail?: string; value: boolean; onChange: (value: boolean) => void }) {
+export function SwitchRow({ title, detail, value, onChange, disabled = false }: { title: string; detail?: string; value: boolean; onChange: (value: boolean) => void; disabled?: boolean }) {
   const c = usePalette();
   // At large text the switch goes under its words, so they get the row's whole width (useBigText).
   const big = useBigText();
   return (
-    <Pressable role="switch" aria-checked={value} aria-label={title} accessibilityHint={detail} onPress={() => onChange(!value)}
+    <Pressable role="switch" aria-checked={value} aria-label={title} accessibilityHint={detail} disabled={disabled} aria-disabled={disabled || undefined} onPress={disabled ? undefined : () => onChange(!value)}
       style={({ pressed }) => [styles.card, styles.row, { gap: 12, minHeight: 44, backgroundColor: c.card, borderColor: c.line, borderWidth: 1 }, big && styles.stack, pressed && { opacity: 0.85 }]}>
       <View testID="row-words" style={big ? styles.under : styles.grow}>
         <Text maxFontSizeMultiplier={NAME_SCALE} style={{ fontFamily: fonts.strong, fontSize: 16, color: c.ink }}>{title}</Text>
@@ -144,7 +144,7 @@ export function SwitchRow({ title, detail, value, onChange }: { title: string; d
         {detail ? <Body size={14} capped>{detail}</Body> : null}
       </View>
       <View testID="switch-track" aria-hidden importantForAccessibility="no-hide-descendants"
-        style={{ width: 51, height: 31, borderRadius: 16, padding: 2, justifyContent: 'center', alignItems: value ? 'flex-end' : 'flex-start', backgroundColor: value ? c.accent : c.muted }}>
+        style={{ width: 51, height: 31, borderRadius: 16, padding: 2, justifyContent: 'center', alignItems: value ? 'flex-end' : 'flex-start', backgroundColor: value ? c.accent : c.muted, opacity: disabled ? 0.45 : 1 }}>
         <View style={{ width: 27, height: 27, borderRadius: 14, backgroundColor: value ? c.on : c.card }} />
       </View>
     </Pressable>

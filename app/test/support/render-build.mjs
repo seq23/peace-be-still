@@ -12,12 +12,13 @@ const host = names => names.map(name => `exports[${JSON.stringify(name)}] = ${JS
 const MOCKS = {
   'react-native': `${host(['ActivityIndicator', 'FlatList', 'Image', 'KeyboardAvoidingView', 'Modal', 'Pressable', 'ScrollView', 'StatusBar', 'Switch', 'Text', 'TextInput', 'View'])}
     exports.StyleSheet = { create: x => x, flatten: function flatten(s) { return Array.isArray(s) ? Object.assign({}, ...s.map(flatten)) : s || {}; } };
+    exports.Keyboard = { dismiss: () => { globalThis.__pbsKeyboardDismissed = (globalThis.__pbsKeyboardDismissed ?? 0) + 1; } };
     exports.AccessibilityInfo = { announceForAccessibility: words => globalThis.__pbsAnnounced?.push(words) };
     exports.AppState = { currentState: 'active', addEventListener: (type, fn) => { const all = (globalThis.__pbsAppState ??= new Set()); all.add(fn); return { remove() { all.delete(fn); } }; } };
     // The phone's share sheet for words: the test's fake keeps what she handed to it, or has no sheet.
     exports.Share = { share: async content => { if (!globalThis.__pbsSharing) throw new Error('no share sheet'); globalThis.__pbsSharing.shared.push(content); return { action: 'sharedAction' }; } };
     exports.Linking = { openURL: async url => globalThis.__pbsOpenURL?.(url), openSettings: async () => globalThis.__pbsOpenURL?.('app-settings:') };
-    exports.Platform = { get OS() { return globalThis.__pbsPlatform ?? 'web'; }, select: o => o.web ?? o.default };
+    exports.Platform = { get OS() { return globalThis.__pbsPlatform ?? 'web'; }, get Version() { return globalThis.__pbsOSVersion ?? 26; }, select: o => o.web ?? o.default };
     exports.useColorScheme = () => globalThis.__pbsScheme || 'light';
     exports.useWindowDimensions = () => ({ width: globalThis.__pbsWidth ?? 390, height: 844, scale: 3, fontScale: globalThis.__pbsFontScale ?? 1 });`,
   'react-native-safe-area-context': `${host(['SafeAreaView'])}
@@ -74,7 +75,7 @@ const MOCKS = {
     exports.useRouter = () => r();
     exports.useLocalSearchParams = () => globalThis.__pbsParams || {};
     exports.useIsFocused = () => globalThis.__pbsFocused ?? true;
-    exports.useFocusEffect = fn => React.useEffect(fn, [fn]);
+    exports.useFocusEffect = fn => React.useEffect(() => { const focus = (globalThis.__pbsFocus ??= new Set()); focus.add(fn); const done = fn(); return () => { focus.delete(fn); done?.(); }; }, [fn]);
     exports.usePathname = () => globalThis.__pbsPathname ?? '/';
     exports.useGlobalSearchParams = () => globalThis.__pbsParams || {};
     exports.useSegments = () => globalThis.__pbsSegments || [];
@@ -132,6 +133,12 @@ const MOCKS = {
     };`,
   'expo-modules-core': `exports.requireOptionalNativeModule = name => globalThis.__pbsNative?.[name] ?? null;`,
   'expo-updates': `exports.__esModule = true; exports.updateId = undefined;`,
+  // The store's age range: a test answers through globalThis.__pbsAge, and sets __pbsNative.ExpoAgeRange.
+  'expo-age-range': `const age = () => globalThis.__pbsAge ?? {};
+    const call = name => age().calls?.push(name);
+    exports.requestAgeRangeAsync = async () => { call('range'); return age().answer ? age().answer() : {}; };
+    exports.requestAgeSignalsAccessAsync = async () => { call('access'); const access = age().access ?? 'SHARED'; return typeof access === 'function' ? access() : access; };
+    exports.isEligibleForAgeFeaturesAsync = async () => age().eligible ?? null;`,
   'expo-font': `exports.useFonts = () => globalThis.__pbsFonts || [true, null];`,
   'expo-localization': `exports.getLocales = () => [{ languageCode: globalThis.__pbsLocale || 'en', regionCode: globalThis.__pbsRegion ?? 'US' }];`,
   '@react-native-async-storage/async-storage': `module.exports = { __esModule: true, default: globalThis.__pbsStorage };`,
@@ -188,7 +195,7 @@ for (const file of files) await build({
     b.onResolve({ filter: /\/player\/usePlayer$/ }, () => ({ path: 'player-hook', namespace: 'mock' }));
     b.onResolve({ filter: /\.(db|wasm|mp3)$/ }, args => ({ path: args.path.split('/').at(-1), namespace: 'bible-asset' }));
     b.onLoad({ filter: /.*/, namespace: 'bible-asset' }, args => ({ contents: `module.exports = ${JSON.stringify(args.path)}` }));
-    b.onResolve({ filter: /^(expo|expo-image|expo-keep-awake|expo-image-picker|expo-image-manipulator|expo-video|expo-updates|expo-modules-core|@react-native-community\/datetimepicker|expo-notifications|expo-audio|expo-speech|expo-brightness|expo-sharing|expo-store-review|expo-asset|expo-file-system|sql\.js|react-native|react-native-safe-area-context|react-native-svg|expo-router|expo-constants|expo-font|expo-localization|expo-crypto|@react-native-async-storage\/async-storage|react-native-purchases|@expo-google-fonts\/.*)$/ }, args => ({ path: args.path, namespace: 'mock' }));
+    b.onResolve({ filter: /^(expo|expo-image|expo-keep-awake|expo-image-picker|expo-image-manipulator|expo-video|expo-updates|expo-modules-core|expo-age-range|@react-native-community\/datetimepicker|expo-notifications|expo-audio|expo-speech|expo-brightness|expo-sharing|expo-store-review|expo-asset|expo-file-system|sql\.js|react-native|react-native-safe-area-context|react-native-svg|expo-router|expo-constants|expo-font|expo-localization|expo-crypto|@react-native-async-storage\/async-storage|react-native-purchases|@expo-google-fonts\/.*)$/ }, args => ({ path: args.path, namespace: 'mock' }));
     b.onLoad({ filter: /.*/, namespace: 'mock' }, args => ({
       contents: MOCKS[args.path] ?? `module.exports = new Proxy({}, { get: (_, key) => key === '__esModule' ? false : String(key) });`,
       loader: 'js', resolveDir: process.cwd(),

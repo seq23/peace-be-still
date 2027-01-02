@@ -7,6 +7,7 @@ import { Linking, Platform, View } from 'react-native';
 import { CHAT_MINUTES, onboarded, rulesAge, startRoute, type Settings } from '../src/model';
 import { readLockState, removeLock, type LockState } from '../src/parent/lock';
 import { PinEntry } from '../src/parent/PinEntry';
+import { StoreShows } from '../src/parent/StoreScreens';
 import { usePurchases } from '../src/purchases/provider';
 import { APPLE_SUBSCRIPTIONS, PLAY_SUBSCRIPTIONS } from '../src/purchases/subscriptions';
 import { useSettings, useT } from '../src/settings';
@@ -79,7 +80,7 @@ export default function ParentScreen() {
           <Body>{t('parent.body')}</Body>
           <Body size={14}>{t('parent.private')}</Body>
           {lock !== 'none' ? <Body muted={false}>{t('parent.locked')}</Body> : null}
-          <SwitchRow title={t('parent.ai')} detail={t(settings.aiOff ? 'parent.ai.off' : 'parent.ai.on')} value={!settings.aiOff}
+          <SwitchRow title={t('parent.ai')} detail={t(band === 'child' ? 'store.child.title' : settings.aiOff ? 'parent.ai.off' : 'parent.ai.on')} value={band !== 'child' && !settings.aiOff} disabled={band === 'child'}
             onChange={on => change({ aiOff: on ? undefined : true }, on)} />
 
           <View role="radiogroup" style={{ gap: 10, marginTop: 10 }}>
@@ -100,7 +101,8 @@ export default function ParentScreen() {
             : <TextLink onPress={() => { setFailed(null); setAsk({ mode: 'enter', remove: true }); }}>{t('parent.pin.remove')}</TextLink>}
           {band !== 'child' && <LinkRow label={t(band === 'adult' ? 'memory.title' : 'memory.teen.title')} onPress={() => router.push('/chat-memory')} />}
           <Body>{t('parent.reinstall')}</Body>
-          {plan ? (
+          <StoreShows t={t} />
+          {plan && !settings.storeAge ? (
             <>
               <Body size={14}>{t('parent.plan')}</Body>
               <TextLink onPress={manage}>{t('parent.manage')}</TextLink>

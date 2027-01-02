@@ -153,5 +153,12 @@ On since 1.0.4 (`boardRelease.boardWordsPublic`, app/src/board/open.ts), offered
 - **Store privacy answers:** nothing from the board leaves the phone, so no new collected data type on Apple's App Privacy or Google's Data safety. Recheck the answers against the build before submitting.
 - **Check on real phones before submitting:** an iPhone with limited photo access, a HEIC and a very large photo, an app update (pictures still there), dark mode and the largest text.
 
+## Store age range and Teens and parents: what the next app build needs
+`app/src/parent/storeAge.ts` reads the age range the phone's store will share (expo-age-range: Apple Declared Age Range on iOS 26+, Google Play Age Signals). Only the band `teen` or `child` is kept, on the phone, and it only closes things.
+- **A new store version, not an over-the-air update.** It adds a native package and an iOS entitlement.
+- **The ask never takes a conversation away:** once chat holds messages or typed words, the store's card and Google's confirm wait for an empty chat, and a teen notice lies over the chat (today's time stops counting under it). An under-13 answer still closes chat.
+- **Before the iOS build (owner's Apple account):** the App ID `com.peacebestillapp.mobile` needs the Declared Age Range capability switched on in the Apple developer portal. EAS cannot switch it on.
+- **Check on real phones before submitting:** today's chat time resets at local midnight, and a changed date or time zone does not hand back a used day; the age card, a shared range and a declined one on iOS 26 and on Android; a parent PIN and its settings still there after updating from the store build before.
+
 ## Live library
 - The app lists every Bible chapter, psalm, story and night that audio/publish.py has served on R2 (`manifest.jsonl`), not only what was bundled at build time. Stories and nights are listed live only with their title (and key verse, journey and call-and-response pauses) served on the row; a row without a title waits for the next build. Failed or held recordings are never in the served manifest.
