@@ -1,7 +1,7 @@
 // Teens and parents, by real presses: stricter is free, every loosening asks for the PIN, a lock that cannot be read
 // stays locked, today's chat time and the AI switch hold on the chat, and an older birth year needs the PIN too.
 import React from 'react';
-import { test } from 'node:test';
+import { test, afterEach } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { create, act, ReactTestRenderer } from 'react-test-renderer';
 import en from '../src/i18n/en.json';
@@ -22,7 +22,7 @@ const went: string[] = [];
 (globalThis as any).__pbsRouter = { push: (to: string) => went.push(to), replace: (to: string) => went.push(to), navigate() {}, back: () => went.push('back'), canGoBack: () => false };
 (globalThis as any).__pbsExpoConfig = { version: '99.0.0', extra: { revenueCatIosKey: 'render-test-key' } };
 let entitled = false;
-const info = () => ({ entitlements: { active: entitled ? { plus: {} } : {} } });
+const info = () => ({ entitlements: { active: entitled ? { paid: { isActive: true } } : {} } });
 (globalThis as any).__pbsPurchases = { configure() {}, getAppUserID: async () => 'iid-1', logIn: async () => ({ customerInfo: info() }), getOfferings: async () => ({ current: null }), getCustomerInfo: async () => info(), addCustomerInfoUpdateListener() {}, removeCustomerInfoUpdateListener() {} };
 (globalThis as any).__pbsPlatform = 'ios';
 (globalThis as any).__pbsNative = { PBSBackupExclude: { exclude: () => true } };
@@ -62,10 +62,14 @@ function reset(marks: object = {}) {
   (globalThis as any).__pbsPathname = '/';
   store.set(SETTINGS, JSON.stringify({ door: 'faith', age: 'teen', ageSetAt: 0, voice: 'teen', language: 'en', journey: 'morning-word', ...marks }));
 }
+// Every screen is taken down after its test: a chat with a time limit keeps a clock running, and the run never ended.
+const mounted: ReactTestRenderer[] = [];
+afterEach(async () => { for (const tree of mounted.splice(0)) await act(async () => tree.unmount()); });
 async function mount(Screen: React.ComponentType) {
   const Ready = () => (useSettings().ready ? <PurchasesProvider><Screen /></PurchasesProvider> : null);
   let tree!: ReactTestRenderer;
   await act(async () => { tree = create(<SettingsProvider><Ready /></SettingsProvider>); });
+  mounted.push(tree);
   await wait();
   return tree;
 }
