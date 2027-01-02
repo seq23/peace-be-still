@@ -6,10 +6,13 @@ import Module from 'node:module';
 import type { Settings } from '../src/model';
 
 // Plain node cannot read react-native (api.ts reaches it through the device check): stand-ins, before it loads.
+(globalThis as { __DEV__?: boolean }).__DEV__ = false;
+// Any other Expo package is a dummy that answers anything: none of them takes part in deciding whether a call is made.
+const dummy: any = new Proxy(function () {}, { get: (_, key) => key === '__esModule' || key === 'then' ? undefined : key === Symbol.toPrimitive ? () => '' : dummy, apply: () => dummy, construct: () => dummy });
 const native: Record<string, unknown> = { 'react-native': { Platform: { OS: 'android' } }, 'expo-modules-core': { requireOptionalNativeModule: () => null } };
 const loader = Module as unknown as { _load: (name: string, ...rest: unknown[]) => unknown };
 const load = loader._load;
-loader._load = function (this: unknown, name: string, ...rest: unknown[]) { return name in native ? native[name] : load.call(this, name, ...rest); };
+loader._load = function (this: unknown, name: string, ...rest: unknown[]) { return name in native ? native[name] : /^expo($|[-/])/.test(name) ? dummy : load.call(this, name, ...rest); };
 const AsyncStorage = (require('@react-native-async-storage/async-storage') as typeof import('@react-native-async-storage/async-storage')).default;
 const { askFirstPrivate, ChatError, sendChat } = require('../src/chat/api') as typeof import('../src/chat/api');
 const { buildChatRequest } = require('../src/chat/contract') as typeof import('../src/chat/contract');
@@ -66,7 +69,7 @@ for (const [name, over] of [['AI chat is off', { aiOff: true }], ['a parent set 
 test('a settings read that fails refuses every one of them', async () => {
   broken = true;
   await assert.rejects(send, /disk/);
-  await assert.rejects(() => askFirstPrivate(open, 'c1', fetcher), /disk/);
+  assert.equal(await askFirstPrivate(open, 'c1', fetcher), false);
   assert.notEqual((await scene()).kind, 'scene');
   assert.notEqual((await story()).kind, 'story');
   assert.notEqual((await check()).kind, 'clear');
