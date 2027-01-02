@@ -205,7 +205,8 @@ test('the memory row is not for a child, and a plan can always be cancelled from
   reset({ age: 'adult', parentAge: 'child' });
   tree = await mount(Parent);
   assert.ok(!button(tree, words['memory.title']) && !button(tree, words['memory.teen.title']));
-  assert.ok(texts(tree).indexOf(words['parent.private']) < texts(tree).indexOf(words['parent.ai']), 'the chat promise sits with the intro, away from the saved-note row');
+  const promise = texts(tree).indexOf(words['parent.private']);
+  assert.ok(promise >= 0 && promise < texts(tree).indexOf(words['parent.ai']), 'the chat promise sits with the intro, away from the saved-note row');
   await press(tree, words['parent.manage']);
   assert.match(opened.at(-1)!, /apps\.apple\.com\/account\/subscriptions/);
   reset({ age: 'teen' });
