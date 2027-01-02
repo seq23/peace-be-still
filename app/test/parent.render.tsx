@@ -467,6 +467,19 @@ test('a parent mark deletes the chat note only when it makes her younger than th
   }
 });
 
+test("the store's age range deletes the chat note the same way: only when it makes her younger", async () => {
+  for (const [age, storeAge, deleted] of [
+    ['teen', 'child', 1], ['adult', 'child', 1], ['adult', 'teen', 1], ['teen', 'teen', 0], ['adult', undefined, 0],
+  ] as const) {
+    reset({ age, storeAge });
+    store.set(NOTE_TOKEN, note(age));
+    noteDeletes = [];
+    const tree = await mount(App);
+    assert.equal(noteDeletes.length, deleted, `typed ${age}, store ${storeAge}`);
+    await act(async () => tree.unmount());
+  }
+});
+
 test('with chat closed Today carries the crisis line; with chat open it does not', async () => {
   const Today = require('../app/(tabs)/today').default;
   for (const [marks, shown] of [
