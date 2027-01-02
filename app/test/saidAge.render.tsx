@@ -165,7 +165,8 @@ test('a parent setting of under 13 closes chat, plans and the purchase SDK; the 
   purchases.getAppUserID = async () => { asked++; return 'iid-1'; };
   try {
     store.delete('pbs-paid-offer-hidden-until');
-    store.delete('peace-be-still-chat-token');
+    // The provider only asks the SDK who this is once the phone holds an install id.
+    store.set('peace-be-still-chat-token', JSON.stringify({ token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', age: 'adult', installId: 'marked-install-id' }));
     await mount(PaidCard, 'en', {});
     assert.ok(asked > 0, 'the unmarked adult reaches the purchase SDK');
     asked = 0;
