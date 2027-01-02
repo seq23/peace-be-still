@@ -36,7 +36,7 @@ const Age = require('../app/(onboarding)/age').default;
 
 const SETTINGS = 'peace-be-still-settings';
 const saved = () => JSON.parse(store.get(SETTINGS)!);
-const words = en as Record<string, string>;
+const words = en as Record<string, any>;
 const say = (key: string, name = 'Apple') => words[key].replaceAll('%{store}', name);
 const wait = (ms = 20) => act(async () => { await new Promise(done => setTimeout(done, ms)); });
 
