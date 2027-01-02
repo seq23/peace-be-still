@@ -226,7 +226,7 @@ test('first run: a shared under-18 keeps the question, and an older year typed d
   const tree = await mount(Age);
   assert.deepEqual(went, []);
   assert.equal(saved().storeAge, 'teen');
-  assert.equal(saved().age, undefined);
+  assert.equal(saved().age, null);
   const [box] = tree.root.findAll(n => (n.type as unknown) === 'TextInput');
   await act(async () => { box.props.onChangeText('1980'); });
   await press(tree, words['age.continue']);
@@ -245,7 +245,7 @@ test('first run: an adult answer that arrives while she is typing moves nothing'
   await act(async () => { answer(range.adult); });
   await wait();
   assert.deepEqual(went, []);
-  assert.equal(saved().age, undefined);
+  assert.equal(saved().age, null);
 });
 
 test('first run on a phone that cannot be asked: the year box alone, as before', async () => {
@@ -255,5 +255,5 @@ test('first run on a phone that cannot be asked: the year box alone, as before',
   assert.ok(!shows(tree, 'age.checking'), texts(tree));
   assert.deepEqual(calls, []);
   assert.deepEqual(went, []);
-  assert.equal(saved().age, undefined);
+  assert.equal(saved().age, null);
 });
