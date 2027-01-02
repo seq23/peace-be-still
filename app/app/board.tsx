@@ -52,7 +52,7 @@ function BoardScreen() {
   </Screen>;
   if (!photos) return null;
 
-  const max = canUse('bigBoard', { paid, age: settings.age }) ? Infinity : FREE_BOARD;
+  const max = canUse('bigBoard', { paid, age: rulesAge(settings) }) ? Infinity : FREE_BOARD;
   const full = photos.length >= max;
   const canAdd = boardOffered(settings, boardCanRun());
   const say = (photo: Photo) => t('board.picture', { n: photos.indexOf(photo) + 1, total: photos.length });

@@ -25,7 +25,7 @@ export default function SettingsScreen() {
   const router = useRouter();
   const [linkFailed, setLinkFailed] = useState(false);
   // The chat voice list follows the teen mark; a mark under 13 closes chat, not the voices of her reading.
-  const voices = voicesFor(settings.saidTeen && settings.age === 'adult' ? 'teen' : settings.age);
+  const voices = voicesFor(rulesAge(settings));
   if (!onboarded(settings)) return <Redirect href={startRoute(settings)} />;
   const links = siteLinks(settings.language);
   const open = (url: string) => {

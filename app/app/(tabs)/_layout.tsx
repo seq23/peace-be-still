@@ -46,7 +46,7 @@ export default function TabsLayout() {
       if (next === 'active') void askForRatingOnOpen(rulesAge(settings));
     });
     return () => sub.remove();
-  }, [ready, settings.age, settings.saidTeen, settings.saidChild]);
+  }, [ready, settings.age, settings.saidTeen, settings.saidChild, settings.parentAge]);
   // Support can clear an age mark set in chat; asked once as the app opens. No answer keeps the mark.
   const latest = useRef(settings);
   latest.current = settings;

@@ -18,13 +18,14 @@ import { BackToSleep, useHushHold, useSmallHours } from '../../src/screens/liste
 import { fonts } from '../../src/theme/tokens';
 import { backToSleepTrack } from '../../src/screens/listen/hush';
 import { clock } from '../../src/clock';
+import { rulesAge } from '../../src/model';
 
 export default function Nights() {
   const { settings } = useSettings();
   const t = useT('journey');
   const router = useRouter();
   const { published, failed, loading, retry } = useAudioList();
-  const user = useOffline(settings.age);
+  const user = useOffline(rulesAge(settings));
   const playable = (track: Track) => isPreviewSample(track) || published?.get(track.file) === track.sha256 || downloadAvailable(track, user);
   // One row per script: a re-voiced night or story shows its newest playable file, falling back to the older one.
   // The voiced library is English and Spanish: a Korean or Chinese phone lists the English audio and says so.

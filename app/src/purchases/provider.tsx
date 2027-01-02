@@ -5,6 +5,7 @@ import { installId, redeemReviewCode, type ReviewResult } from '../chat/api';
 import { canUse, type Feature, type User } from '../gates';
 import { useSettings } from '../settings';
 import { connectStore, hasPaid, previewStore, type PurchaseStore } from './revenuecat';
+import { rulesAge } from '../model';
 
 type Status = 'idle' | 'buying' | 'restoring' | 'pending' | 'failed' | 'unconfirmed' | 'nothingToRestore' | 'restoreFailed';
 type State = {
@@ -40,7 +41,10 @@ function previewPaid(): boolean {
 }
 
 export function PurchasesProvider({ children }: { children: React.ReactNode }) {
-  const { settings: { age } } = useSettings();
+  const { settings } = useSettings();
+  // The typed age names the store account (installId); the age whose rules apply decides whether the store is used.
+  const age = settings.age;
+  const child = !age || rulesAge(settings) === 'child';
   const preview = Platform.OS === 'web' && process.env.EXPO_PUBLIC_PBS_PREVIEW === '1' ? previewStore : null;
   const [store, setStore] = useState<PurchaseStore | null>(null);
   const [paid, setPaid] = useState(() => !!preview && previewPaid());
@@ -50,7 +54,7 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
   const pending = useRef(false);
 
   useEffect(() => {
-    if (preview || !age || age === 'child') return;
+    if (preview || child) return;
     let live = true;
     let cleanup = () => {};
     void connectStore().then(async sdk => {
@@ -88,10 +92,10 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
       refresh();
     }).catch(() => { if (live) { setStatus('failed'); setAnswered(true); } });
     return () => { live = false; cleanup(); };
-  }, [age, preview]);
+  }, [child, preview]);
 
   async function transact(pkg?: PurchasesPackage) {
-    if (!store || !age || age === 'child' || inFlight.current || (pkg && (paid || pending.current))) return;
+    if (!store || !age || child || inFlight.current || (pkg && (paid || pending.current))) return;
     inFlight.current = true;
     setStatus(pkg ? 'buying' : 'restoring');
     try {
@@ -124,7 +128,7 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
   }
 
   async function redeem(code: string): Promise<ReviewResult> {
-    if (!store || !age || age === 'child') return 'failed';
+    if (!store || !age || child) return 'failed';
     try {
       // The grant goes to the install id, so the store must be logged in as it first (as at checkout).
       const id = await installId(age);
@@ -141,7 +145,7 @@ export function PurchasesProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
-  const allowed = !!age && age !== 'child';
+  const allowed = !child;
   return <Context.Provider value={{ store: allowed ? store : null, preview: allowed ? preview : null, paid: allowed && paid, known: !allowed || !!preview || answered, status, buy: transact, restore: transact, redeem }}>{children}</Context.Provider>;
 }
 
@@ -154,6 +158,6 @@ export function usePurchases() {
 /** Bind the existing gates to the same entitlement all screens observe. */
 export function useCanUse() {
   const { paid } = usePurchases();
-  const { settings: { age } } = useSettings();
-  return (feature: Feature, usage: Omit<User, 'paid' | 'age'> = {}) => canUse(feature, { ...usage, paid, age });
+  const { settings } = useSettings();
+  return (feature: Feature, usage: Omit<User, 'paid' | 'age'> = {}) => canUse(feature, { ...usage, paid, age: rulesAge(settings) });
 }

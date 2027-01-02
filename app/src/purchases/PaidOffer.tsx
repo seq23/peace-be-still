@@ -22,7 +22,7 @@ import { usePurchases } from './provider';
 export const OFFER_HIDDEN_KEY = 'pbs-paid-offer-hidden-until';
 export const OFFER_HIDE_DAYS = 14;
 
-type Who = { age: string | null; door: string | null; language?: string; saidTeen?: boolean; saidChild?: boolean };
+type Who = { age: string | null; door: string | null; language?: string; saidTeen?: boolean; saidChild?: boolean; parentAge?: 'teen' | 'child'; aiOff?: boolean };
 
 /** The button's words: what paid adds on her door, verb first. Who is offered it: gates offersPlans. */
 export function offerAction(settings: Who): Key {

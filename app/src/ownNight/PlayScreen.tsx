@@ -17,6 +17,7 @@ import { useSettings, useT } from '../settings';
 import { fonts, night as colors } from '../theme/tokens';
 import type { OwnNightMinutes } from './limits';
 import type { Night } from './night';
+import { rulesAge } from '../model';
 
 const CLOCKS = { en: 'en-US', es: 'es-MX', ko: 'ko-KR', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' } as const;
 
@@ -49,7 +50,7 @@ export function NightScreen({ runner, minutes, close, tag, title, meta, children
     return () => { sub.remove(); runner.stop(); void dimmer.release(); };
   }, [runner, dimmer]);
   // The one sleep-session gate (paid: every night). Nothing is granted until the store and the night log have answered.
-  const user = { paid, age: settings.age, ...sleepUsage(nights.log, new Date()) };
+  const user = { paid, age: rulesAge(settings), ...sleepUsage(nights.log, new Date()) };
   const allowed = known && nights.ready && canUse('ownNight', user) && canUse('sleepSession', user);
   const endsAt = useMemo(() => state.endsAt ? new Intl.DateTimeFormat(CLOCKS[t.locale], { hour: 'numeric', minute: '2-digit' }).format(state.endsAt) : null, [state.endsAt, t.locale]);
 

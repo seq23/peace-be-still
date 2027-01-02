@@ -19,6 +19,7 @@ import { WidgetSync } from '../src/widget/Sync';
 import { LetterSync } from '../src/wish/LetterSync';
 import { ErrorScreen } from '../src/ui/ErrorScreen';
 import { fonts } from '../src/theme/tokens';
+import { rulesAge } from '../src/model';
 
 /** Any screen that throws lands here (expo-router's route error boundary), never on a white screen. */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
@@ -48,7 +49,9 @@ export function Root({ fontsLoaded }: { fontsLoaded: boolean }) {
   const { settings, ready, readFailed, saveFailed } = useSettings();
   // Unknown until the settings are read, and unknown sends nothing.
   const age = ready && !readFailed ? settings.age ?? null : null;
-  React.useEffect(() => { if (ready) void crashes.setAge(age); }, [ready, age]);
+  // Crash reports follow the rules age; the chat token below is made for the typed one.
+  const band = ready && !readFailed ? rulesAge(settings) : null;
+  React.useEffect(() => { if (ready) void crashes.setAge(band); }, [ready, band]);
   // Also on each start: a token made for another age is put aside and its note deleted, for a child too.
   React.useEffect(() => { if (ready) void ageSettled(age); }, [ready, age]);
   const t = useT();
