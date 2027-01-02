@@ -42,6 +42,7 @@ const { CHAT_TIME_KEY, TICK_MS } = require('../src/parent/chatTime');
 const { setPin } = require('../src/parent/lock');
 const Parent = require('../app/parent').default;
 const ChatTab = require('../app/(tabs)/chat').default;
+const Tabs = require('../app/(tabs)/_layout').default;
 const Age = require('../app/(onboarding)/age').default;
 const Paid = require('../app/paid').default;
 
@@ -58,6 +59,7 @@ function reset(marks: object = {}) {
   readFails = '';
   entitled = false;
   (globalThis as any).__pbsParams = {};
+  (globalThis as any).__pbsPathname = '/';
   store.set(SETTINGS, JSON.stringify({ door: 'faith', age: 'teen', ageSetAt: 0, voice: 'teen', language: 'en', journey: 'morning-word', ...marks }));
 }
 async function mount(Screen: React.ComponentType) {
@@ -198,6 +200,14 @@ test('AI off: the chat says so, keeps the help line, and shows no box to write i
   assert.ok(texts(tree).includes(words['parent.chatOff.title']), texts(tree));
   assert.equal(all(tree, 'chat-off-help').length, 1);
   assert.equal(all(tree, 'composer').length, 0);
+});
+
+test('AI off: a link to chat is not bounced away by the tabs, and there is no chat tab anywhere else', async () => {
+  reset({ aiOff: true });
+  const chat = (tree: ReactTestRenderer) => tree.root.findAll(n => (n.type as unknown) === 'Tabs.Screen' && n.props.name === 'chat')[0].props.options.href;
+  assert.equal(chat(await mount(Tabs)), null);
+  (globalThis as any).__pbsPathname = '/chat';
+  assert.equal(chat(await mount(Tabs)), undefined);
 });
 
 test('no limit set: nothing is counted or kept', async () => {

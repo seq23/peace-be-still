@@ -27,7 +27,8 @@ export default function TabsLayout() {
   const shown = tabsFor(settings);
   // A chat that closes while it is being read keeps its tab until she leaves: expo-router sends a focused tab that
   // turns hidden (href: null) straight to Today, and the closing message and its help lines were never read. Set
-  // while rendering, because the navigator's own redirect runs before any effect here could.
+  // while rendering, because the navigator's own redirect runs before any effect here could. With AI off under Teens
+  // and parents the route stays too while she is on it: a link to chat says it is off, with the crisis line.
   const onChat = usePathname() === '/chat';
   const reading = useRef(false);
   reading.current = onChat && (reading.current || shown.includes('chat'));
@@ -74,7 +75,7 @@ export default function TabsLayout() {
       {ALL.map(tab => (
         <Tabs.Screen key={tab} name={tab} options={{
           title: t(`tabs.${tab}`),
-          href: shown.includes(tab) || (tab === 'chat' && reading.current) ? undefined : null,
+          href: shown.includes(tab) || (tab === 'chat' && (reading.current || (onChat && !!settings.aiOff))) ? undefined : null,
           tabBarIcon: ({ color }) => <TabIcon tab={tab} color={String(color)} />,
         }} />
       ))}

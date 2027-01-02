@@ -57,7 +57,7 @@ test('a journey outside the rules age cannot be picked', () => {
 
 // Where the typed age may still be read, and why. Anything else must read rulesAge(settings).
 const TYPED_AGE_READS: Record<string, { count: number; why: string }> = {
-  'app/(onboarding)/age.tsx': { count: 2, why: 'the birth-year screen itself' },
+  'app/(onboarding)/age.tsx': { count: 3, why: 'the birth-year screen itself, and whether a new year would raise the age while a PIN is set' },
   'app/(onboarding)/door.tsx': { count: 1, why: 'only whether a birth year was entered' },
   'app/(tabs)/_layout.tsx': { count: 1, why: 'effect dependency list' },
   'app/_layout.tsx': { count: 1, why: 'the chat token is made for the typed age' },
@@ -65,6 +65,7 @@ const TYPED_AGE_READS: Record<string, { count: number; why: string }> = {
   'app/listen/[track].tsx': { count: 3, why: 'plays a recording already made, with the typed-age token' },
   'app/made-for-you/index.tsx': { count: 2, why: 'whether a birth year was entered, and the token; the gate is aiOpen' },
   'app/own-night/index.tsx': { count: 7, why: 'passed to the token; the route and api gate by rulesAge' },
+  'app/parent.tsx': { count: 1, why: 'a plan bought before a parent chose Under 13 can still be cancelled' },
   'app/settings.tsx': { count: 1, why: 'the install id is named for the typed age' },
   'src/madeForYou/Entry.tsx': { count: 1, why: 'only whether a birth year was entered' },
   'src/madeForYou/Settings.tsx': { count: 1, why: 'the token and the delete control' },

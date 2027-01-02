@@ -327,8 +327,9 @@ test('the price screen, legal pages and site say "up to" the paid count, never a
 });
 
 test('one word for the paid plan in each language; only the store\'s own lines say "subscription"', () => {
-  // paid.apple and paid.play.* quote the stores' terms; the night consent names Google's own paid tier.
-  const theirs = /^paid\.(apple|play\.)|nothingToRestore$|^ownNight\.consent\.body$/;
+  // paid.apple and paid.play.* quote the stores' terms; parent.manage is the store's own name for its page the
+  // link opens; the night consent names Google's own paid tier.
+  const theirs = /^paid\.(apple|play\.)|nothingToRestore$|^parent\.manage$|^ownNight\.consent\.body$/;
   const other: Record<string, RegExp> = { en: /subscri|\bmembers?\b/i, es: /suscri|membres/i, ko: /구독|요금제|멤버십/, 'zh-Hans': /订阅|会员/, 'zh-Hant': /訂閱|會員/ };
   for (const [lang, word] of Object.entries(other)) {
     // A counted line is an object (one, other): read all of its words.
