@@ -101,7 +101,12 @@ const config: ExpoConfig = {
   updates: { url: `https://u.expo.dev/${PROJECT_ID}`, checkAutomatically: 'ON_LOAD', fallbackToCacheTimeout: 0 },
   icon: './assets/icon.png',
   // Only HTTPS and Apple's own encryption: exempt, so no export-compliance question on each upload.
-  ios: { bundleIdentifier: 'com.peacebestillapp.mobile', infoPlist: { ITSAppUsesNonExemptEncryption: false, CFBundleAllowMixedLocalizations: true } },
+  ios: {
+    bundleIdentifier: 'com.peacebestillapp.mobile',
+    infoPlist: { ITSAppUsesNonExemptEncryption: false, CFBundleAllowMixedLocalizations: true },
+    // Apple's Declared Age Range. The same box has to be on for the App ID: Expo's build service does not switch it on.
+    entitlements: { 'com.apple.developer.declared-age-range': true },
+  },
   // The Spanish Info.plist strings (the microphone question), so a Spanish iPhone asks in Spanish.
   locales: { es: './locales/es.json', ko: './locales/ko.json', 'zh-Hans': './locales/zh-Hans.json', 'zh-Hant': './locales/zh-Hant.json' },
   android: {

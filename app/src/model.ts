@@ -87,6 +87,14 @@ export type Settings = {
   saidChild?: boolean;
   /** Settings > Teens and parents: who the parent says uses this phone. Only ever stricter than the birth year. */
   parentAge?: 'teen' | 'child';
+  /** The band her app store shared, when it is under 18. Never a birthday or a range, and an 18+ answer removes it. */
+  storeAge?: 'teen' | 'child';
+  /** How the last question to the store ended; unset until it has answered once. */
+  storeAsk?: 'answered' | 'declined' | 'verify';
+  /** The local day the store was last asked. */
+  storeChecked?: string;
+  /** The card about the store's answer that she has not closed yet. */
+  storeNotice?: 'teen' | 'child' | 'verify';
   /** The AI chat switch on that screen, off: chat and everything else AI writes. */
   aiOff?: boolean;
   /** Chat time each day, in minutes. The parent PIN is not here: phones back settings up and a reinstall would
@@ -117,7 +125,8 @@ export function migrateSettings(raw: unknown, now = Date.now()): Settings {
   const parentAge = saved.parentAge === 'teen' || saved.parentAge === 'child' ? saved.parentAge : undefined;
   const saidTeen = saved.saidTeen === true || undefined;
   const saidChild = saved.saidChild === true || undefined;
-  const band = rulesAge({ age, saidTeen, saidChild, parentAge });
+  const storeAge = saved.storeAge === 'teen' || saved.storeAge === 'child' ? saved.storeAge : undefined;
+  const band = rulesAge({ age, saidTeen, saidChild, parentAge, storeAge });
   return {
     door, age,
     ageSetAt: age ? (typeof saved.ageSetAt === 'number' ? saved.ageSetAt : now) : undefined,
@@ -129,7 +138,10 @@ export function migrateSettings(raw: unknown, now = Date.now()): Settings {
     dawnStart: typeof saved.dawnStart === 'string' && DAY.test(saved.dawnStart) ? saved.dawnStart : undefined,
     scripture: saved.scripture === true || undefined,
     widgetWish: typeof saved.widgetWish === 'string' && saved.widgetWish ? saved.widgetWish : undefined,
-    saidTeen, saidChild, parentAge,
+    saidTeen, saidChild, parentAge, storeAge,
+    storeAsk: saved.storeAsk === 'answered' || saved.storeAsk === 'declined' || saved.storeAsk === 'verify' ? saved.storeAsk : undefined,
+    storeChecked: typeof saved.storeChecked === 'string' ? saved.storeChecked : undefined,
+    storeNotice: saved.storeNotice === 'teen' || saved.storeNotice === 'child' || saved.storeNotice === 'verify' ? saved.storeNotice : undefined,
     aiOff: saved.aiOff === true || undefined,
     chatMinutes: CHAT_MINUTES.find(minutes => minutes === saved.chatMinutes),
   };
@@ -237,12 +249,13 @@ export function tabsFor(settings: Settings): Tab[] {
     !(tab === 'chat' && !aiOpen(settings)) && !(tab === 'bible' && settings.door === 'mindset'));
 }
 
-/** What else beats the birth year she typed: what she said in chat, and what a parent set. */
-type AgeMarks = { saidTeen?: boolean; saidChild?: boolean; parentAge?: 'teen' | 'child' };
+/** What else beats the birth year she typed: what she said in chat, what a parent set, and what her app store shared. */
+type AgeMarks = { saidTeen?: boolean; saidChild?: boolean; parentAge?: 'teen' | 'child'; storeAge?: 'teen' | 'child' };
 
 /** The age whose rules and words she gets: the younger of the birth year and every mark. Never older than typed. */
 export const rulesAge = <A extends string | null>(s: { age: A } & AgeMarks): A | 'teen' | 'child' =>
-  s.saidChild || s.parentAge === 'child' ? 'child' : (s.saidTeen || s.parentAge === 'teen') && s.age === 'adult' ? 'teen' : s.age;
+  s.saidChild || s.parentAge === 'child' || s.storeAge === 'child' ? 'child'
+    : (s.saidTeen || s.parentAge === 'teen' || s.storeAge === 'teen') && s.age === 'adult' ? 'teen' : s.age;
 
 /** Whether anything AI writes may be asked for: not with the parent's switch off, and not under 13. */
 export const aiOpen = (s: { age: string | null; aiOff?: boolean } & AgeMarks) => !s.aiOff && rulesAge(s) !== 'child';

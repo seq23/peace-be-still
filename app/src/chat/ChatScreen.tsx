@@ -175,7 +175,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const remember = (key: string) => AsyncStorage.setItem(key, 'yes').catch(() => undefined);
   // What she just had, at the store's monthly price.
   const count = PAID_CHAT_MESSAGES;
-  const age = rulesAge({ age: settings.age, saidTeen: saidNow || settings.saidTeen, saidChild: childNow || settings.saidChild, parentAge: settings.parentAge });
+  const age = rulesAge({ age: settings.age, saidTeen: saidNow || settings.saidTeen, saidChild: childNow || settings.saidChild, parentAge: settings.parentAge, storeAge: settings.storeAge });
   const teen = age === 'teen' || age === 'child';
   // A teen's words are never training data on any route, so her card never says a free service may use them.
   const keepPrivate = monthly ? t(teen ? 'chat.teen.plan' : 'chat.limit.firstPrivate', { price: monthly, count }) : t(teen ? 'chat.teen.planNoPrice' : 'chat.limit.firstPrivateNoPrice', { count });

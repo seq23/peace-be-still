@@ -76,7 +76,7 @@ export function buildChatRequest(settings: Settings, conversation: string, messa
     messages: messages.slice(-12),
     door: settings.door,
     voice: age === 'teen' || settings.saidTeen ? 'teen' : settings.voice,
-    ...(settings.parentAge === 'teen' && settings.age === 'adult' ? { age: 'teen' as const } : {}),
+    ...(rulesAge(settings) === 'teen' ? { age: 'teen' as const } : {}),
     // The screen language: chat answers in it, quoting that language's Bible (KJV, RV1909, 개역한글, 1919 和合本).
     language: settings.language,
     ...(settings.journey ? { journey: settings.journey } : {}),
