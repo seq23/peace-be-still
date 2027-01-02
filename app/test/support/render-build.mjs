@@ -74,7 +74,7 @@ const MOCKS = {
     exports.useRouter = () => r();
     exports.useLocalSearchParams = () => globalThis.__pbsParams || {};
     exports.useIsFocused = () => globalThis.__pbsFocused ?? true;
-    exports.useFocusEffect = fn => React.useEffect(fn, [fn]);
+    exports.useFocusEffect = fn => React.useEffect(() => { const focus = (globalThis.__pbsFocus ??= new Set()); focus.add(fn); const done = fn(); return () => { focus.delete(fn); done?.(); }; }, [fn]);
     exports.usePathname = () => globalThis.__pbsPathname ?? '/';
     exports.useGlobalSearchParams = () => globalThis.__pbsParams || {};
     exports.useSegments = () => globalThis.__pbsSegments || [];
@@ -136,7 +136,7 @@ const MOCKS = {
   'expo-age-range': `const age = () => globalThis.__pbsAge ?? {};
     const call = name => age().calls?.push(name);
     exports.requestAgeRangeAsync = async () => { call('range'); return age().answer ? age().answer() : {}; };
-    exports.requestAgeSignalsAccessAsync = async () => { call('access'); return age().access ?? 'SHARED'; };
+    exports.requestAgeSignalsAccessAsync = async () => { call('access'); const access = age().access ?? 'SHARED'; return typeof access === 'function' ? access() : access; };
     exports.isEligibleForAgeFeaturesAsync = async () => age().eligible ?? null;`,
   'expo-font': `exports.useFonts = () => globalThis.__pbsFonts || [true, null];`,
   'expo-localization': `exports.getLocales = () => [{ languageCode: globalThis.__pbsLocale || 'en', regionCode: globalThis.__pbsRegion ?? 'US' }];`,

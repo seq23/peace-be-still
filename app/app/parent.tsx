@@ -80,7 +80,7 @@ export default function ParentScreen() {
           <Body>{t('parent.body')}</Body>
           <Body size={14}>{t('parent.private')}</Body>
           {lock !== 'none' ? <Body muted={false}>{t('parent.locked')}</Body> : null}
-          <SwitchRow title={t('parent.ai')} detail={t(settings.aiOff ? 'parent.ai.off' : 'parent.ai.on')} value={!settings.aiOff}
+          <SwitchRow title={t('parent.ai')} detail={t(band === 'child' ? 'store.child.title' : settings.aiOff ? 'parent.ai.off' : 'parent.ai.on')} value={band !== 'child' && !settings.aiOff} disabled={band === 'child'}
             onChange={on => change({ aiOff: on ? undefined : true }, on)} />
 
           <View role="radiogroup" style={{ gap: 10, marginTop: 10 }}>

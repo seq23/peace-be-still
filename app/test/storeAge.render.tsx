@@ -44,7 +44,7 @@ const wait = (ms = 20) => act(async () => { await new Promise(done => setTimeout
 const range = { adult: { lowerBound: 18, upperBound: null }, teen: { lowerBound: 13, upperBound: 17 }, child: { lowerBound: null, upperBound: 12 } };
 let calls: string[] = [];
 /** The phone for one test: an iPhone on iOS 26 in the US, answering with this range. */
-function phone(answer: () => unknown, more: { os?: 'ios' | 'android'; version?: number; region?: string; access?: string; eligible?: boolean } = {}) {
+function phone(answer: () => unknown, more: { os?: 'ios' | 'android'; version?: number; region?: string; access?: string | (() => unknown); eligible?: boolean } = {}) {
   calls = [];
   (globalThis as any).__pbsPlatform = more.os ?? 'ios';
   (globalThis as any).__pbsOSVersion = more.version ?? 26;
@@ -81,6 +81,16 @@ async function press(tree: ReactTestRenderer, name: string) {
 }
 const shows = (tree: ReactTestRenderer, key: string, name = 'Apple') => texts(tree).includes(say(key, name));
 const chatting = (tree: ReactTestRenderer) => tree.root.findAllByType(ChatScreen).length === 1;
+/** Coming back to the screens that are open, as a tab does. */
+async function visit() {
+  await act(async () => { for (const focus of [...(globalThis as any).__pbsFocus]) focus(); });
+  await wait();
+}
+const yearBox = (tree: ReactTestRenderer) => tree.root.findAll(n => (n.type as unknown) === 'TextInput')[0];
+async function typeYear(tree: ReactTestRenderer, year: string) {
+  await act(async () => { yearBox(tree).props.onChangeText(year); });
+  await press(tree, words['age.continue']);
+}
 const redirects = (tree: ReactTestRenderer) => tree.root.findAll(n => (n.type as unknown) === 'Redirect').map(n => n.props.href);
 
 test('before the first question: a card, nothing asked until she taps, and the crisis line on it', async () => {
@@ -109,7 +119,7 @@ test('the store says 13 to 17: the notice says how to cancel and who refunds, th
   await press(tree, say('store.refund'));
   await press(tree, words['parent.manage']);
   await press(tree, say('store.fix'));
-  assert.deepEqual(opened, ['https://reportaproblem.apple.com', 'https://apps.apple.com/account/subscriptions', 'https://support.apple.com/122770']);
+  assert.deepEqual(opened, ['https://reportaproblem.apple.com', 'https://apps.apple.com/account/subscriptions', 'https://support.apple.com/102473']);
   await press(tree, words['store.ok']);
   assert.ok(chatting(tree));
   assert.equal(saved().storeAge, 'teen');
@@ -182,14 +192,18 @@ test('declined, failed or empty changes no rule and shows no notice', async () =
   }
 });
 
-test('no answer in four seconds: chat carries on, and the late answer still applies', async () => {
+test("no four-second limit while she reads the store's sheet; a store that never answers is given up on, and a late answer still applies", async t => {
   reset();
   let answer!: (value: unknown) => void;
   phone(() => new Promise(done => { answer = done; }));
   const tree = await mount(ChatTab);
-  await press(tree, words['store.card.continue']);
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  await act(async () => { button(tree, words['store.card.continue']).props.onPress(); });
+  await act(async () => { t.mock.timers.tick(60_000); });
   assert.ok(shows(tree, 'age.checking'), texts(tree));
-  await wait(4100);
+  assert.ok(!chatting(tree), texts(tree));
+  await act(async () => { t.mock.timers.tick(60_000); });
+  t.mock.timers.reset();
   assert.ok(chatting(tree), texts(tree));
   await act(async () => { answer(range.teen); });
   await wait();
@@ -232,6 +246,77 @@ test('Teens and parents says what the store shares, with cancel and refund, and 
   await press(tree, words['store.again']);
   assert.equal(all(tree, 'store-shows').length, 0);
   assert.equal(saved().storeAge, undefined);
+  assert.equal(all(tree, 'store-checked').length, 1);
+  assert.ok(shows(tree, 'store.checked.adult'), texts(tree));
+});
+
+test('Check again always says something when nothing changed: same answer, declined, failed or empty', async () => {
+  const declined = () => { throw Object.assign(new Error('no'), { code: 'ERR_AGE_RANGE_USER_DECLINED' }); };
+  for (const answer of [() => range.teen, declined, () => { throw new Error('store down'); }, () => ({})]) {
+    for (const Screen of [Parent, ChatTab]) {
+      reset({ storeAsk: 'answered', storeAge: 'teen', storeNotice: 'teen' });
+      phone(answer);
+      const tree = await mount(Screen);
+      assert.equal(all(tree, 'store-checked').length, 0);
+      await press(tree, words['store.again']);
+      assert.equal(all(tree, 'store-checked').length, 1, texts(tree));
+      assert.ok(shows(tree, 'store.checked.same'), texts(tree));
+      assert.ok(shows(tree, 'store.checked.apple'), texts(tree));
+      assert.equal(saved().storeAge, 'teen');
+    }
+  }
+});
+
+test('Check again with Google: no iPhone line, and an age still to confirm is said', async () => {
+  reset({ storeAsk: 'answered', storeAge: 'teen' });
+  phone(() => range.teen, { os: 'android' });
+  const same = await mount(Parent);
+  await press(same, words['store.again']);
+  assert.ok(shows(same, 'store.checked.same', 'Google'), texts(same));
+  assert.ok(!shows(same, 'store.checked.apple'), texts(same));
+  reset({ storeAsk: 'answered', storeAge: 'teen' });
+  phone(() => range.adult, { os: 'android', access: 'VERIFICATION_REQUIRED' });
+  const verify = await mount(Parent);
+  await press(verify, words['store.again']);
+  assert.ok(shows(verify, 'store.verify', 'Google'), texts(verify));
+  assert.equal(saved().storeAge, 'teen');
+});
+
+test("closing Google's sheet is her no: asked once, not every day", async () => {
+  reset();
+  phone(() => range.teen, { os: 'android', access: () => { throw Object.assign(new Error('closed'), { code: 'ERR_AGE_RANGE_TASK_CANCELLED' }); } });
+  const tree = await mount(ChatTab);
+  await press(tree, words['store.card.continue']);
+  assert.equal(saved().storeAsk, 'declined');
+  assert.equal(saved().storeAge, undefined);
+  assert.ok(chatting(tree), texts(tree));
+});
+
+test('a first ask that failed is asked again the next day, on the next visit to a Chat still in memory', async () => {
+  reset();
+  phone(() => { throw new Error('store down'); });
+  let change!: (to: (now: any) => any) => void;
+  const Held = () => { change = useSettings().update; return <ChatTab />; };
+  const tree = await mount(Held);
+  await press(tree, words['store.card.continue']);
+  await visit();
+  assert.ok(chatting(tree), `the same day: ${texts(tree)}`);
+  await act(async () => { change(now => ({ ...now, storeChecked: '2020-1-1' })); });
+  await visit();
+  assert.ok(shows(tree, 'store.card.title'), texts(tree));
+});
+
+test('under a store under-13 mark, Teens and parents shows AI chat off and it cannot be switched', async () => {
+  for (const [marks, off] of [[{ storeAge: 'child' }, true], [{ parentAge: 'child' }, true], [{ storeAge: 'teen' }, false]] as const) {
+    reset({ storeAsk: 'answered', ...marks });
+    phone(() => range.adult);
+    const tree = await mount(Parent);
+    const row = button(tree, words['parent.ai']);
+    assert.equal(row.props['aria-checked'], !off, JSON.stringify(marks));
+    assert.equal(!!row.props.disabled, off, JSON.stringify(marks));
+    assert.equal(!row.props.onPress, off, JSON.stringify(marks));
+    assert.equal(row.props.accessibilityHint, words[off ? 'store.child.title' : 'parent.ai.on'], JSON.stringify(marks));
+  }
 });
 
 test('first run: a shared 18 or over skips the birth year', async () => {
@@ -254,6 +339,41 @@ test('first run: a shared under-18 keeps the question, and an older year typed d
   await press(tree, words['age.continue']);
   assert.equal(saved().age, 'adult');
   assert.equal(saved().storeAge, 'teen');
+  assert.equal(saved().storeNotice, 'teen');
+});
+
+test('first run: an under-13 range over a year typed 1980 says why and how to fix it; a year that agrees says nothing', async () => {
+  newcomer();
+  phone(() => range.child);
+  await typeYear(await mount(Age), '1980');
+  assert.equal(saved().storeNotice, 'child');
+  store.set(SETTINGS, JSON.stringify({ ...saved(), door: 'faith', journey: 'morning-word' }));
+  const today = await mount(Today);
+  assert.ok(shows(today, 'store.child.body'), texts(today));
+  assert.ok(button(today, say('store.fix')), texts(today));
+  newcomer();
+  phone(() => range.teen);
+  await typeYear(await mount(Age), String(new Date().getFullYear() - 15));
+  assert.equal(saved().age, 'teen');
+  assert.equal(saved().storeNotice, undefined);
+});
+
+test('a store answer that lands while the year is being saved is not wiped', async () => {
+  reset({ age: 'teen' });
+  phone(() => range.adult, { version: 18 });
+  (globalThis as any).__pbsParams = { correct: '1' };
+  let change!: (to: (now: any) => any) => void;
+  const Held = () => { change = useSettings().update; return <Age />; };
+  const tree = await mount(Held);
+  await act(async () => { yearBox(tree).props.onChangeText('1980'); });
+  await act(async () => {
+    button(tree, words['age.continue']).props.onPress();
+    change(now => ({ ...now, storeAge: 'teen', storeAsk: 'answered' }));
+  });
+  await wait();
+  assert.equal(saved().age, 'adult');
+  assert.equal(saved().storeAge, 'teen');
+  assert.equal(saved().storeNotice, 'teen');
 });
 
 test('first run: an adult answer that arrives while she is typing moves nothing', async () => {

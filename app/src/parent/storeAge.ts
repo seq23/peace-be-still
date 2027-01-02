@@ -13,6 +13,8 @@ type Library = typeof import('expo-age-range');
 
 /** How long a screen waits before it carries on. A later answer still applies. */
 export const ANSWER_WAIT_MS = 4000;
+/** After her tap the store shows its own sheet, which she reads. Only a store that never answers reaches this. */
+export const SHEET_WAIT_MS = 120_000;
 
 /** null where there is no store to ask: the web, an iPhone before iOS 26, or a build made without the library. */
 function library(): Library | null {
@@ -54,7 +56,9 @@ export async function askStore(access: boolean): Promise<StoreAnswer> {
     }
     return bandOf(await store.requestAgeRangeAsync({ threshold1: 13, threshold2: 18 }));
   } catch (error) {
-    return (error as { code?: string } | null)?.code === 'ERR_AGE_RANGE_USER_DECLINED' ? 'declined' : 'unknown';
+    // Closing Google's sheet is her "no", like Apple's decline: the card does not come back every day.
+    const code = (error as { code?: string } | null)?.code;
+    return code === 'ERR_AGE_RANGE_USER_DECLINED' || code === 'ERR_AGE_RANGE_TASK_CANCELLED' ? 'declined' : 'unknown';
   }
 }
 
@@ -75,6 +79,10 @@ export function withStoreAnswer(s: Settings, answer: StoreAnswer, now = new Date
     : s.storeNotice === band ? s.storeNotice : undefined;
   return next;
 }
+
+/** A birth year just saved that is older than the store's range: the rules it gets are the store's, so say why. */
+export const sayWhy = (s: Settings): Settings =>
+  s.storeAge && s.storeAge === rulesAge(s) && s.age !== s.storeAge ? { ...s, storeNotice: s.storeAge } : s;
 
 /** Whether the card that comes before the question is due: never answered, and not already tried today. */
 export const cardDue = (s: Settings, now = new Date()) => !!s.age && !s.storeAsk && s.storeChecked !== today(now);
