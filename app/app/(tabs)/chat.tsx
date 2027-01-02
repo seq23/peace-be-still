@@ -5,7 +5,7 @@ import { HelpLine, phoneRegion } from '../../src/chat/HelpLine';
 import type { Key } from '../../src/i18n';
 import { onboarded, rulesAge, tabsFor } from '../../src/model';
 import { momentById } from '../../src/moments';
-import { StoreCard, StoreNotice, useStoreCard } from '../../src/parent/StoreAge';
+import { StoreCard, StoreNotice, useStoreCard } from '../../src/parent/StoreScreens';
 import { useSettings, useT } from '../../src/settings';
 import { fonts } from '../../src/theme/tokens';
 import { Body, Screen, Title, usePalette } from '../../src/ui';

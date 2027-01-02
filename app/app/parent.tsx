@@ -7,7 +7,7 @@ import { Linking, Platform, View } from 'react-native';
 import { CHAT_MINUTES, onboarded, rulesAge, startRoute, type Settings } from '../src/model';
 import { readLockState, removeLock, type LockState } from '../src/parent/lock';
 import { PinEntry } from '../src/parent/PinEntry';
-import { StoreShows } from '../src/parent/StoreAge';
+import { StoreShows } from '../src/parent/StoreScreens';
 import { usePurchases } from '../src/purchases/provider';
 import { APPLE_SUBSCRIPTIONS, PLAY_SUBSCRIPTIONS } from '../src/purchases/subscriptions';
 import { useSettings, useT } from '../src/settings';
