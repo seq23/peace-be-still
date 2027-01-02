@@ -276,7 +276,7 @@
       "storage": {"peace-be-still-settings": {"door": "faith", "age": "teen", "ageSetAt": 0, "voice": "church", "language": "en", "journey": "hush-harbor"}, "pbs-preview-hour": "21"},
       "steps": [
         {"see": "Teens and parents", "id": "row"},
-        {"tap": "Teens and parents", "then": "Choose how AI works on this phone", "id": "screen"},
+        {"tap": "Teens and parents", "then": "/Choose how AI works on this phone/i", "id": "screen"},
         {"tap": "Lock with a parent PIN", "then": "Choose a 4-digit PIN", "id": "pin"}
       ]
     },
