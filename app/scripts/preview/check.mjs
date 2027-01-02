@@ -120,6 +120,11 @@ async function parentControls({ section, open, shot, shows, expect }) {
         await see('chat-off', '/chat', { ...teen, aiOff: true }, page => page.locator('[data-testid=chat-off-help]'));
         await see('today-off', '/today', { ...teen, ...mindset, age: 'teen', voice: 'teen', aiOff: true }, page => page.locator('[data-testid=today-help]'));
         await see('time-used', '/chat', { ...teen, chatMinutes: 15 }, page => page.locator('[data-testid=chat-time-used]'), seedUsed);
+        // 3 AM with chat closed: Today is the back-to-sleep button, and the crisis line has to be on it too.
+        await see('small-hours', '/today?hour=3', { ...teen, aiOff: true }, page => page.getByText('Go back to sleep'));
+        const night = await open('/today?hour=3', { ...teen, aiOff: true }, scheme, size, daytime);
+        expect(await night.page.locator('[data-testid=today-help]').waitFor({ timeout: 30000 }).then(() => true, () => false), `${name('small-hours')}: no help line at 3 AM`);
+        await night.context.close();
       });
     }
   }
@@ -135,6 +140,7 @@ async function parentControls({ section, open, shot, shows, expect }) {
         ['chat-off', '/chat', { ...teen, language, aiOff: true }, '[data-testid=chat-off-help]', null, 844],
         ['time-used', '/chat', { ...teen, language, chatMinutes: 15 }, '[data-testid=chat-time-used]', seedUsed, 844],
         ['today-off', '/today', { ...teen, language, door: 'mindset', journey: 'imagination-nights', aiOff: true }, '[data-testid=today-help]', null, 844],
+        ['small-hours', '/today?hour=3', { ...teen, language, aiOff: true }, '[data-testid=today-help]', null, 844],
       ]) {
         const { page, context } = await open(path, marks, 'light', { viewport: { width: 320, height } }, daytime, before);
         const name = `20-${what}-320-${language}`;

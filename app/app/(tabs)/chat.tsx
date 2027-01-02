@@ -5,6 +5,7 @@ import { HelpLine, phoneRegion } from '../../src/chat/HelpLine';
 import type { Key } from '../../src/i18n';
 import { onboarded, rulesAge, tabsFor } from '../../src/model';
 import { momentById } from '../../src/moments';
+import { StoreCard, StoreNotice, useStoreCard } from '../../src/parent/StoreAge';
 import { useSettings, useT } from '../../src/settings';
 import { fonts } from '../../src/theme/tokens';
 import { Body, Screen, Title, usePalette } from '../../src/ui';
@@ -33,8 +34,15 @@ export default function Chat() {
   // lines on screen (the server answers nothing more than those).
   const open = tabsFor(settings).includes('chat');
   const opened = useRef(open);
+  const store = useStoreCard();
   // Switched off under Teens and parents: a link says so, with the crisis line, instead of landing somewhere else.
   if (settings.aiOff && onboarded(settings) && rulesAge(settings) !== 'child') return <ChatOff />;
+  // The store's answer changed the rules, or Google wants her age confirmed: said here first, even where that closes
+  // chat.
+  if (settings.storeNotice) return <StoreNotice t={t} notice={settings.storeNotice} />;
   if (!open && !(opened.current && settings.saidChild)) return <Redirect href="/today" />;
+  // Before the first question, the card that says what the phone is about to be asked.
+  if (store.gate === 'card') return <StoreCard t={t} onDone={store.open} />;
+  if (store.gate === 'checking') return <Screen edges={['top']}><HomeLink /></Screen>;
   return <Screen edges={['top']}><HomeLink /><ChatScreen seed={from ? t(`moment.${from.id}.chat` as Key) : undefined} /></Screen>;
 }

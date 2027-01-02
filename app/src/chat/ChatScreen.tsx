@@ -92,7 +92,7 @@ const today = () => new Date().toDateString();
 
 /** `seed`: her first words from a "For when…" moment's "Talk it through", put in the box for her to send or change (never sent for her). */
 export default function ChatScreen({ seed }: { seed?: string } = {}) {
-  const { settings, save } = useSettings();
+  const { settings, save, update } = useSettings();
   const { paid } = usePurchases();
   // The monthly price for the free day's last message, from the store product (never hard-coded).
   const monthly = usePlanPrices()?.monthly ?? null;
@@ -154,8 +154,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const saidNow = entries.some(e => e.role === 'reply' && e.res.teenRules);
   const childNow = entries.some(e => e.role === 'reply' && e.res.chatClosed);
   useEffect(() => {
-    if (childNow ? !settings.saidChild : saidNow && !settings.saidTeen) save({ ...settings, saidTeen: true, saidChild: childNow || settings.saidChild });
-  }, [saidNow, childNow, settings, save]);
+    if (childNow ? !settings.saidChild : saidNow && !settings.saidTeen) update(now => ({ ...now, saidTeen: true, saidChild: childNow || now.saidChild }));
+  }, [saidNow, childNow, settings, update]);
   if (accepted === null || freeOk === null || !chatTime.ready) return null;
   // Today's time is up: the chat stays to read, nothing more is sent, and the help line stays. No screen before
   // it asks for a yes that would lead nowhere today.
