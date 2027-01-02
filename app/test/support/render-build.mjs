@@ -12,6 +12,7 @@ const host = names => names.map(name => `exports[${JSON.stringify(name)}] = ${JS
 const MOCKS = {
   'react-native': `${host(['ActivityIndicator', 'FlatList', 'Image', 'KeyboardAvoidingView', 'Modal', 'Pressable', 'ScrollView', 'StatusBar', 'Switch', 'Text', 'TextInput', 'View'])}
     exports.StyleSheet = { create: x => x, flatten: function flatten(s) { return Array.isArray(s) ? Object.assign({}, ...s.map(flatten)) : s || {}; } };
+    exports.Keyboard = { dismiss: () => { globalThis.__pbsKeyboardDismissed = (globalThis.__pbsKeyboardDismissed ?? 0) + 1; } };
     exports.AccessibilityInfo = { announceForAccessibility: words => globalThis.__pbsAnnounced?.push(words) };
     exports.AppState = { currentState: 'active', addEventListener: (type, fn) => { const all = (globalThis.__pbsAppState ??= new Set()); all.add(fn); return { remove() { all.delete(fn); } }; } };
     // The phone's share sheet for words: the test's fake keeps what she handed to it, or has no sheet.

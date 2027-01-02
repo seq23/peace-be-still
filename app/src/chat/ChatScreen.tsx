@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { randomUUID } from 'expo-crypto';
 import { useIsFocused, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Keyboard, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text, TextInput } from '../ui/Text';
 import { parseReference, TRANSLATION_CREDIT, TRANSLATION_NAME } from '../bible/core';
 import { ScriptureText } from '../ui/scripture';
@@ -144,6 +144,8 @@ export default function ChatScreen({ seed, held, covered }: { seed?: string; hel
     return () => { live = false; };
   }, [paid, conversation]);
   useEffect(() => { if (seed) setInput(seed); }, [seed]);
+  // A notice laid over the chat hides the box but not its keyboard, which would sit over the notice's OK.
+  useEffect(() => { if (covered) Keyboard.dismiss(); }, [covered]);
   // Tells the screen above whether there is anything here that must not be taken off the screen.
   useEffect(() => {
     if (held) held.current = entries.length > 0 || input.trim() !== '';

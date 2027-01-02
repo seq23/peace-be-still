@@ -401,8 +401,10 @@ test("Google's confirm card waits for an empty chat: it never replaces a convers
 });
 
 test('a teen answer is said at once, and the words she was typing are still there after it', async () => {
+  (globalThis as any).__pbsKeyboardDismissed = 0;
   const tree = await midway(() => range.teen);
   assert.ok(shows(tree, 'store.teen.title', 'Google'), texts(tree));
+  assert.equal((globalThis as any).__pbsKeyboardDismissed, 1, 'the keyboard is put away, so OK is not under it');
   assert.equal(all(tree, 'store-help').length, 1);
   await press(tree, words['store.ok']);
   assert.equal(typed(tree), 'half a thought');
