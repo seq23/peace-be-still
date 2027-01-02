@@ -62,14 +62,16 @@ const TYPED_AGE_READS: Record<string, { count: number; why: string }> = {
   'app/_layout.tsx': { count: 1, why: 'the chat token is made for the typed age' },
   'app/chat-memory.tsx': { count: 2, why: 'the chat token is made for the typed age' },
   'app/listen/[track].tsx': { count: 3, why: 'plays a recording already made, with the typed-age token' },
-  'app/made-for-you/index.tsx': { count: 1, why: 'only whether a birth year was entered' },
+  'app/made-for-you/index.tsx': { count: 2, why: 'whether a birth year was entered, and the token; the gate is aiOpen' },
   'app/own-night/index.tsx': { count: 7, why: 'passed to the token; the route and api gate by rulesAge' },
   'app/settings.tsx': { count: 1, why: 'the install id is named for the typed age' },
   'src/madeForYou/Entry.tsx': { count: 1, why: 'only whether a birth year was entered' },
   'src/madeForYou/Settings.tsx': { count: 1, why: 'the token and the delete control' },
   'src/ownNight/Entry.tsx': { count: 1, why: 'an adult keeps the list of nights she saved, to delete them' },
   'src/purchases/provider.tsx': { count: 1, why: 'the install id is named for the typed age' },
-  'src/chat/api.ts': { count: 3, why: 'the chat token is made for the typed age' },
+  'src/chat/api.ts': { count: 4, why: 'the chat token is made for the typed age' },
+  'src/chat/ChatScreen.tsx': { count: 1, why: 'fed straight into rulesAge' },
+  'src/chat/contract.ts': { count: 1, why: 'only tells the server a parent set teen on an adult token' },
 };
 
 const ROOT = join(__dirname, '..');
