@@ -31,6 +31,7 @@ const { SettingsProvider, useSettings } = require('../src/settings');
 const { PurchasesProvider } = require('../src/purchases/provider');
 const ChatScreen = require('../src/chat/ChatScreen').default;
 const ChatTab = require('../app/(tabs)/chat').default;
+const Today = require('../app/(tabs)/today').default;
 const Parent = require('../app/parent').default;
 const Age = require('../app/(onboarding)/age').default;
 
@@ -127,6 +128,27 @@ test('the store says under 13: the notice first, and after it chat is closed', a
   await press(tree, words['store.ok']);
   assert.deepEqual(redirects(tree), ['/today']);
   assert.ok(!chatting(tree));
+});
+
+test('under 13 and not on Chat when the store answered: Today says it, with cancel and refund', async () => {
+  reset({ storeAge: 'child', storeNotice: 'child', storeAsk: 'answered' });
+  phone(() => range.child);
+  const tree = await mount(Today);
+  assert.ok(shows(tree, 'store.child.title'), texts(tree));
+  assert.ok(shows(tree, 'store.plan'));
+  assert.ok(button(tree, say('store.refund')));
+  await press(tree, words['store.ok']);
+  assert.ok(!shows(tree, 'store.child.title'), texts(tree));
+  assert.equal(saved().storeNotice, undefined);
+});
+
+test('a teen notice waits on Chat, whose tab is still there: Today stays Today', async () => {
+  reset({ storeAge: 'teen', storeNotice: 'teen', storeAsk: 'answered' });
+  phone(() => range.teen);
+  const tree = await mount(Today);
+  assert.ok(!shows(tree, 'store.teen.title'), texts(tree));
+  assert.ok(all(tree, 'today-item').length > 0, texts(tree));
+  assert.equal(saved().storeNotice, 'teen');
 });
 
 test('a phone that cannot be asked sees no card and is not asked', async () => {

@@ -38,7 +38,7 @@ export default function Chat() {
   // Switched off under Teens and parents: a link says so, with the crisis line, instead of landing somewhere else.
   if (settings.aiOff && onboarded(settings) && rulesAge(settings) !== 'child') return <ChatOff />;
   // The store's answer changed the rules, or Google wants her age confirmed: said here first, even where that closes
-  // chat.
+  // chat. Under 13 the tab itself goes, so when she was not on this screen Today says it.
   if (settings.storeNotice) return <StoreNotice t={t} notice={settings.storeNotice} />;
   if (!open && !(opened.current && settings.saidChild)) return <Redirect href="/today" />;
   // Before the first question, the card that says what the phone is about to be asked.

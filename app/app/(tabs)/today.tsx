@@ -7,6 +7,7 @@ import { Text } from '../../src/ui/Text';
 import { aiOpen, dayKey, journeyById } from '../../src/model';
 import { HelpLine, phoneRegion } from '../../src/chat/HelpLine';
 import { useSettings, useT } from '../../src/settings';
+import { StoreNotice } from '../../src/parent/StoreScreens';
 import { Body, Card, Chevron, Label, NAME_SCALE, Screen, SpokenWords, TextLink, hangulWords, styles, useBigText, usePalette } from '../../src/ui';
 import { fonts, night } from '../../src/theme/tokens';
 import { useCanUse } from '../../src/purchases/provider';
@@ -76,6 +77,8 @@ export default function Today() {
     style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color }} link={link} />;
 
   if (hush && !held) return <BackToSleep track={hush} showAll={hold} foot={help(night.muted, night.glow)} />;
+  // Under 13 the Chat tab is gone, so what the store's answer changed is said here: never over the back-to-sleep screen.
+  if (settings.storeNotice === 'child') return <StoreNotice t={t} notice="child" />;
 
   return (
     <Screen onTouch={hold} edges={['top']}>
