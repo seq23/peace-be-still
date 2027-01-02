@@ -1,10 +1,13 @@
 // The birth-year step. First run: sets the band. From Settings (?correct=1): a re-entry that may go younger any
-// time and older once, 7 days after the first entry; under-13s never move up.
+// time and older once, 7 days after the first entry; under-13s never move up. With a parent PIN set (Teens and
+// parents), an older birth year needs the PIN as well.
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Text, TextInput } from '../../src/ui/Text';
-import { ageBand, correctAge, needsBirthMonth, withAge } from '../../src/model';
+import { ageBand, correctAge, needsBirthMonth, raisesAge, withAge, type Settings } from '../../src/model';
+import { readLockState } from '../../src/parent/lock';
+import { PinEntry } from '../../src/parent/PinEntry';
 import { useSettings, useT } from '../../src/settings';
 import { BackLink, Body, Label, PillButton, Screen, Title, usePalette } from '../../src/ui';
 import { fonts } from '../../src/theme/tokens';
@@ -23,6 +26,8 @@ export default function AgeScreen() {
   // line with the date (or the reason) in muted ink, so the rule is said once.
   const [problem, setProblem] = useState<string | null>(null);
   const [refusal, setRefusal] = useState<string | null>(null);
+  // The save that waits for the parent PIN.
+  const [locked, setLocked] = useState<Settings | null>(null);
   const boundary = needsBirthMonth(Number(year));
   const monthName = (m: number) => new Intl.DateTimeFormat(t.locale, { month: 'short' }).format(new Date(2000, m - 1, 15));
 
@@ -33,26 +38,36 @@ export default function AgeScreen() {
     setRefusal(null);
   }
 
-  function next() {
+  async function next() {
     // Skipping the month keeps the younger band (the birthday is treated as not yet passed).
     const age = ageBand(Number(year), undefined, boundary && typeof month === 'number' ? month : undefined);
     if (!age || year.length !== 4) { setProblem(t('age.invalid')); return; }
-    if (!correcting) {
-      save(withAge(settings, age));
-      router.push('/journeys');
-      return;
-    }
-    const result = correctAge(settings, age);
+    const result = correcting ? correctAge(settings, age) : { ok: true as const, settings: withAge(settings, age) };
     if (!result.ok) {
       setRefusal(result.reason === 'wait'
         ? t('age.blocked.wait', { date: new Intl.DateTimeFormat(t.locale, { day: 'numeric', month: 'long' }).format(new Date(result.until)) })
         : t(result.reason === 'child' ? 'age.blocked.child' : 'age.blocked.used'));
       return;
     }
-    save(result.settings);
-    if (result.settings.journey) router.back();
+    if (raisesAge(settings.age, age) && await readLockState() !== 'none') { setLocked(result.settings); return; }
+    apply(result.settings);
+  }
+
+  function apply(next: Settings) {
+    save(next);
+    if (!correcting) router.push('/journeys');
+    else if (next.journey) router.back();
     else router.replace('/journeys');
   }
+
+  if (locked) return (
+    <Screen>
+      <BackLink onPress={() => setLocked(null)}>{t('common.back')}</BackLink>
+      <Title>{t('age.title')}</Title>
+      <Body muted={false}>{t('parent.locked')}</Body>
+      <PinEntry mode="enter" onDone={() => apply(locked)} />
+    </Screen>
+  );
 
   const chip = (key: string, text: string, selected: boolean, onPress: () => void) => (
     <Pressable key={key} role="radio" aria-checked={selected} onPress={onPress}

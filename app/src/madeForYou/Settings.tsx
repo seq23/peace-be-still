@@ -8,6 +8,7 @@ import { Body, Label, TextLink, usePalette } from '../ui';
 import { madeForYouApi } from './api';
 import { madeForYouCopy } from './copy';
 import { madeForYou } from './switch';
+import { rulesAge } from '../model';
 
 /** Settings: "Delete my made-for-you sessions" (privacy policy: delete them in Settings at any time). */
 export function MadeForYouSettings({ api = madeForYouApi }: { api?: Pick<typeof madeForYouApi, 'remove' | 'list'> }) {
@@ -16,9 +17,9 @@ export function MadeForYouSettings({ api = madeForYouApi }: { api?: Pick<typeof 
   const palette = usePalette();
   const [step, setStep] = useState<'idle' | 'confirm' | 'deleting' | 'done' | 'failed'>('idle');
   const age = settings.age;
-  // Said in chat they are under 13: no look at the shelf, no way into it. The delete control below stays: the
+  // Under 13 by a mark (said in chat, or set by a parent): no look at the shelf, no way into it. The delete control below stays: the
   // server still takes a delete, and it is the one way to remove what was made before.
-  const child = !!settings.saidChild;
+  const child = rulesAge(settings) === 'child';
   const door = settings.door;
   const router = useRouter();
   const [hasSessions, setHasSessions] = useState(false);

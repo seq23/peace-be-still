@@ -269,6 +269,34 @@
           "id": "shelf"
         }
       ]
+    },
+    {
+      "name": "teens-and-parents",
+      "start": "/settings",
+      "storage": {"peace-be-still-settings": {"door": "faith", "age": "teen", "ageSetAt": 0, "voice": "church", "language": "en", "journey": "hush-harbor"}, "pbs-preview-hour": "21"},
+      "steps": [
+        {"see": "Teens and parents", "id": "row"},
+        {"tap": "Teens and parents", "then": "/Choose how AI works on this phone/i", "id": "screen"},
+        {"tap": "Lock with a parent PIN", "then": "Choose a 4-digit PIN", "id": "pin"}
+      ]
+    },
+    {
+      "name": "ai-chat-off",
+      "start": "/chat",
+      "storage": {"peace-be-still-settings": {"door": "faith", "age": "teen", "ageSetAt": 0, "voice": "church", "language": "en", "journey": "hush-harbor", "aiOff": true}, "pbs-preview-hour": "21"},
+      "steps": [
+        {"see": "AI chat is off on this phone", "id": "off"},
+        {"sweep": true}
+      ]
+    },
+    {
+      "name": "ai-off-help-on-today",
+      "start": "/today",
+      "storage": {"peace-be-still-settings": {"door": "mindset", "age": "teen", "ageSetAt": 0, "voice": "church", "language": "en", "journey": "imagination-nights", "aiOff": true}, "pbs-preview-hour": "10"},
+      "steps": [
+        {"see": "Call 988", "id": "call"},
+        {"see": "Text 988", "id": "text"}
+      ]
     }
   ],
   "promises": [

@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { Text } from '../../src/ui/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { startRoute } from '../../src/model';
+import { rulesAge, startRoute } from '../../src/model';
 import { usePlanPrices } from '../../src/purchases/prices';
 import { usePurchases } from '../../src/purchases/provider';
 import { useStories } from '../../src/screens/daily/Daily';
@@ -515,7 +515,7 @@ export default function ShortsFeedScreen() {
 
   if (!items.length) return <Redirect href="/today" />;
 
-  const isTeen = settings.age !== 'adult';
+  const isTeen = rulesAge(settings) !== 'adult';
 
   return (
     <View style={{ flex: 1, backgroundColor: night.bg }}>
@@ -543,7 +543,7 @@ export default function ShortsFeedScreen() {
                 height={height}
                 topInset={insets.top}
                 bottomInset={insets.bottom}
-                offers={offersPlans(settings.age)}
+                offers={offersPlans(rulesAge(settings))}
                 onClose={close}
                 onUpgrade={upgrade}
               />

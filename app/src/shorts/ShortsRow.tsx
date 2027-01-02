@@ -57,7 +57,7 @@ export function ShortsRow({ todayStoryId }: { todayStoryId?: string }) {
               key={item.id}
               testID={`story-short-card-${item.id}`}
               accessibilityRole="button"
-              accessibilityLabel={`${item.title}, ${duration}${free ? '' : `, ${t(offersPlans(settings.age) ? 'shorts.lockedLabel' : 'free.locked')}`}`}
+              accessibilityLabel={`${item.title}, ${duration}${free ? '' : `, ${t(offersPlans(rulesAge(settings)) ? 'shorts.lockedLabel' : 'free.locked')}`}`}
               onPress={() => router.push({ pathname: '/shorts/[id]', params: { id: item.id } })}
               style={({ pressed }) => ({
                 width: coverWidth,

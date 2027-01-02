@@ -48,7 +48,7 @@ export function useHushHold(loading: boolean): [held: boolean, hold: () => void]
   return [heldOn === dayKey(clock.now()), hold];
 }
 
-export function BackToSleep({ track, showAll }: { track: Track; showAll: () => void }) {
+export function BackToSleep({ track, showAll, foot }: { track: Track; showAll: () => void; foot?: React.ReactNode }) {
   const t = useT('journey');
   const router = useRouter();
   const minutes = Math.max(1, Math.round(track.seconds / 60));
@@ -65,6 +65,7 @@ export function BackToSleep({ track, showAll }: { track: Track; showAll: () => v
         </Pressable>
         <Text style={styles.detail}>{detail}</Text>
       </View>
+      {foot}
       <Pressable accessibilityRole="button" onPress={showAll} style={styles.more}>
         <Text style={styles.moreText}>{t('hush.showAll')}</Text>
       </Pressable>

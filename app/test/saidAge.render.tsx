@@ -147,3 +147,39 @@ test('the marks are dropped only when the server says support cleared them', asy
     assert.deepEqual([saved().saidTeen, saved().saidChild], answer === true ? [undefined, undefined] : [true, true], String(answer));
   }
 });
+
+// A parent's setting on a phone whose birth year says adult: the same rules as that age, and no adult promise left.
+test('a parent setting of 13 to 17 gives teen rules: chat stays, chat memory is never promised', async () => {
+  const words = require('../src/i18n/en.json') as Record<string, string>;
+  const marks = { parentAge: 'teen' };
+  assert.notEqual(chatTab(await mount(Tabs, 'en', marks)), null);
+  assert.ok(!texts(await mount(Paid, 'en', marks)).includes(words['paid.chat']));
+  assert.ok(texts(await mount(Settings, 'en', marks)).split(' | ').includes(words['memory.teen.title']));
+});
+
+test('a parent setting of under 13 closes chat, plans and the purchase SDK; the switch closes chat', async () => {
+  const Route = require('../app/made-for-you/index').default;
+  const purchases = (globalThis as any).__pbsPurchases;
+  const real = purchases.getAppUserID;
+  let asked = 0;
+  purchases.getAppUserID = async () => { asked++; return 'iid-1'; };
+  try {
+    store.delete('pbs-paid-offer-hidden-until');
+    // The provider only asks the SDK who this is once the phone holds an install id.
+    store.set('peace-be-still-chat-token', JSON.stringify({ token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', age: 'adult', installId: 'marked-install-id' }));
+    await mount(PaidCard, 'en', {});
+    assert.ok(asked > 0, 'the unmarked adult reaches the purchase SDK');
+    asked = 0;
+    const marks = { parentAge: 'child' };
+    assert.equal(chatTab(await mount(Tabs, 'en', marks)), null);
+    assert.equal(redirect(await mount(ChatTab, 'en', marks)), '/today');
+    assert.equal((await mount(PaidCard, 'en', marks)).toJSON(), null);
+    assert.equal(redirect(await mount(Paid, 'en', marks)), '/settings');
+    assert.equal(redirect(await mount(Route, 'en', marks)), '/nights');
+    assert.equal(asked, 0, 'the purchase SDK is never asked who this is');
+    assert.equal(chatTab(await mount(Tabs, 'en', { aiOff: true })), null);
+    assert.equal(redirect(await mount(Route, 'en', { aiOff: true })), '/nights');
+  } finally {
+    purchases.getAppUserID = real;
+  }
+});

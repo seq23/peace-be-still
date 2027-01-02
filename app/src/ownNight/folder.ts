@@ -8,6 +8,8 @@ import { Platform } from 'react-native';
 export const WISH_FILE = 'my-wish.json';
 /** Her counts for the counted ways, beside her wish (../wish/ways.ts). */
 export const WAYS_FILE = 'my-wish-ways.json';
+/** The parent PIN's lock (../parent/lock.ts). */
+export const LOCK_FILE = 'parent-lock.json';
 export const BOARD_FOLDER = 'board';
 /** The declarations she recorded (../ownVoice), in their own folder so no clean-up of nights reaches them. */
 export const DECLARATIONS_FOLDER = 'declarations';
@@ -27,12 +29,12 @@ export function excludeKeptFolder() {
   return !!native && native.exclude(keptFolder().uri) === true;
 }
 
-/** Deletes her saved nights and their recordings; her wish, pages, counts, board and recorded declarations, kept beside
+/** Deletes her saved nights and their recordings; her wish, pages, counts, board, recorded declarations and the parent lock, kept beside
  *  them, are not theirs to delete. */
 export function emptyNightsFolder() {
   const dir = keptFolder();
   if (!dir.exists) return;
   for (const entry of dir.list()) {
-    if (!entry.name.startsWith(WISH_FILE) && !entry.name.startsWith(WAYS_FILE) && entry.name !== BOARD_FOLDER && entry.name !== DECLARATIONS_FOLDER) entry.delete();
+    if (!entry.name.startsWith(WISH_FILE) && !entry.name.startsWith(WAYS_FILE) && !entry.name.startsWith(LOCK_FILE) && entry.name !== BOARD_FOLDER && entry.name !== DECLARATIONS_FOLDER) entry.delete();
   }
 }

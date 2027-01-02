@@ -9,7 +9,7 @@ import { Text } from '../../ui/Text';
 import { citation, formatReference, parseReference, translationFor } from '../../bible/core';
 import { momentLines, type MomentLine } from '../../content';
 import type { Key } from '../../i18n';
-import { tabsFor } from '../../model';
+import { rulesAge, tabsFor } from '../../model';
 import { momentNights, type Moment as MomentEntry } from '../../moments';
 import { onePerScript, trackTitle, type Track } from '../../player/library';
 import { useSettings, useT } from '../../settings';
@@ -29,7 +29,7 @@ export function Moment({ moment, back, listen, talk }: { moment: MomentEntry; ba
   const c = usePalette();
   const { settings } = useSettings();
   const published = usePublishedAudio();
-  const user = useOffline(settings.age);
+  const user = useOffline(rulesAge(settings));
   const playable = (track: Track) => isPreviewSample(track) || published?.get(track.file) === track.sha256 || downloadAvailable(track, user);
   const mine = listenTracks().filter(track => track.lang === contentLanguage(t.locale) && trackBelongsToDoor(track, settings.door));
   const nights = onePerScript(momentNights(moment, mine), playable).filter(playable);

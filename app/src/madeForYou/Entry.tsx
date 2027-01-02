@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { rulesAge } from '../model';
+import { aiOpen } from '../model';
 import React from 'react';
 import { View } from 'react-native';
 import { useSettings, useT } from '../settings';
@@ -11,7 +11,7 @@ export function MadeForYouEntry() {
   const { settings } = useSettings();
   const { locale } = useT('journey');
   const router = useRouter();
-  if (!madeForYou.offered || !settings.age || rulesAge(settings) === 'child') return null;
+  if (!madeForYou.offered || !settings.age || !aiOpen(settings)) return null;
   return <Card onPress={() => router.push('/made-for-you')}>
     <View style={styles.row}>
       <View style={styles.grow}><Body capped muted={false}>{madeForYouCopy(locale)('title')}</Body></View>

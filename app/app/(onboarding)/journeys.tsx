@@ -5,7 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import { Text } from '../../src/ui/Text';
-import { chooseJourney, journeysFor, type Door, type JourneyId } from '../../src/model';
+import { rulesAge, chooseJourney, journeysFor, type Door, type JourneyId } from '../../src/model';
 import { useSettings, useT } from '../../src/settings';
 import { asksForWish, wishAsk } from '../../src/wish/ask';
 import { clock } from '../../src/clock';
@@ -21,7 +21,7 @@ export default function JourneysScreen() {
   const param = params.door;
   const changing = params.change === '1';
   const door: Door = param === 'faith' || param === 'mindset' ? param : settings.door ?? 'faith';
-  const options = journeysFor(door, settings.age, settings.language);
+  const options = journeysFor(door, rulesAge(settings), settings.language);
   const [tapped, setPicked] = useState<JourneyId>();
   const picked = [tapped, settings.journey].find(id => options.some(j => j.id === id));
   const [scripture, setScripture] = useState(!!settings.scripture);

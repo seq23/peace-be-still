@@ -85,7 +85,19 @@ export type Settings = {
   /** She said in chat that she is under 13: chat closes as it does for a typed age under 13. Only support clears
    * this and saidTeen (chat/api ageMarkCleared). */
   saidChild?: boolean;
+  /** Settings > Teens and parents: who the parent says uses this phone. Only ever stricter than the birth year. */
+  parentAge?: 'teen' | 'child';
+  /** The AI chat switch on that screen, off: chat and everything else AI writes. */
+  aiOff?: boolean;
+  /** Chat time each day, in minutes. The parent PIN is not here: phones back settings up and a reinstall would
+   *  bring it back, so it lives in the folder kept out of backups (parent/lock.ts). */
+  chatMinutes?: ChatMinutes;
 };
+
+/** Where her settings are saved on the phone. */
+export const SETTINGS_KEY = 'peace-be-still-settings';
+export const CHAT_MINUTES = [15, 30, 60] as const;
+export type ChatMinutes = (typeof CHAT_MINUTES)[number];
 
 export const initial: Settings = { door: null, age: null, voice: 'plain', language: 'en' };
 
@@ -102,19 +114,24 @@ export function migrateSettings(raw: unknown, now = Date.now()): Settings {
   const name = saved.journey;
   const id = name === 'Morning Word' ? (door === 'mindset' ? 'morning-word-mindset' : 'morning-word') : name && (LEGACY_NAMES[name] ?? name);
   const journey = journeyById(id);
+  const parentAge = saved.parentAge === 'teen' || saved.parentAge === 'child' ? saved.parentAge : undefined;
+  const saidTeen = saved.saidTeen === true || undefined;
+  const saidChild = saved.saidChild === true || undefined;
+  const band = rulesAge({ age, saidTeen, saidChild, parentAge });
   return {
     door, age,
     ageSetAt: age ? (typeof saved.ageSetAt === 'number' ? saved.ageSetAt : now) : undefined,
     ageRaised: saved.ageRaised === true || undefined,
     voice: saved.voice === 'church' || saved.voice === 'teen' || saved.voice === 'spanish' ? saved.voice : 'plain',
     language: isLanguage(saved.language) ? saved.language : 'en',
-    journey: journey && journey.door === door && allowedFor(journey, age) ? journey.id : undefined,
+    journey: journey && journey.door === door && (allowedFor(journey, age) || allowedFor(journey, band)) ? journey.id : undefined,
     opened: Array.isArray(saved.opened) ? saved.opened.filter(day => typeof day === 'string' && DAY.test(day)) : undefined,
     dawnStart: typeof saved.dawnStart === 'string' && DAY.test(saved.dawnStart) ? saved.dawnStart : undefined,
     scripture: saved.scripture === true || undefined,
     widgetWish: typeof saved.widgetWish === 'string' && saved.widgetWish ? saved.widgetWish : undefined,
-    saidTeen: saved.saidTeen === true || undefined,
-    saidChild: saved.saidChild === true || undefined,
+    saidTeen, saidChild, parentAge,
+    aiOff: saved.aiOff === true || undefined,
+    chatMinutes: CHAT_MINUTES.find(minutes => minutes === saved.chatMinutes),
   };
 }
 
@@ -148,6 +165,8 @@ export function withAge(settings: Settings, age: Age, now = Date.now()): Setting
 
 export const RAISE_WAIT_MS = 7 * 24 * 60 * 60 * 1000;
 const RANK: Record<Age, number> = { child: 0, teen: 1, adult: 2 };
+/** A birth year that would loosen the rules (or one given where none is kept): what a parent PIN guards. */
+export const raisesAge = (from: Age | null, to: Age) => RANK[to] > (from ? RANK[from] : 0);
 
 export type Correction =
   | { ok: true; settings: Settings }
@@ -172,9 +191,10 @@ export function correctAge(settings: Settings, age: Age, now = Date.now()): Corr
  * today; picking it again while on it keeps her day. */
 export function chooseJourney(settings: Settings, id: JourneyId, now = new Date()): Settings {
   const journey = journeyById(id);
-  if (!journey || !settings.age || !allowedFor(journey, settings.age)) return settings;
+  const band = rulesAge(settings);
+  if (!journey || !band || !allowedFor(journey, band)) return settings;
   const dawnStart = journey.id === 'saebyeok' && (settings.journey !== 'saebyeok' || !settings.dawnStart) ? dayKey(now) : settings.dawnStart;
-  return { ...settings, door: journey.door, journey: journey.id, voice: voiceFor(settings.age, journey, settings.voice), ...(dawnStart ? { dawnStart } : {}) };
+  return { ...settings, door: journey.door, journey: journey.id, voice: voiceFor(band, journey, settings.voice), ...(dawnStart ? { dawnStart } : {}) };
 }
 
 /** Under-13s have no chat, so no chat voice. */
@@ -211,20 +231,26 @@ export function onboardingRoute(settings: Settings, step: string | undefined, fr
 
 export type Tab = 'today' | 'chat' | 'bible' | 'nights' | 'more';
 
-/** The tab bar follows the door and the age: no Chat under 13, no Bible on the Mindset door. */
+/** The tab bar follows the door and the age: no Chat under 13 or with AI chat off, no Bible on the Mindset door. */
 export function tabsFor(settings: Settings): Tab[] {
   return (['today', 'chat', 'bible', 'nights', 'more'] as const).filter(tab =>
-    !(tab === 'chat' && rulesAge(settings) === 'child') && !(tab === 'bible' && settings.door === 'mindset'));
+    !(tab === 'chat' && !aiOpen(settings)) && !(tab === 'bible' && settings.door === 'mindset'));
 }
 
-/** The age whose rules and words she gets: what she said in chat beats an older age she typed. */
-export const rulesAge = <A extends string | null>(s: { age: A; saidTeen?: boolean; saidChild?: boolean }): A | 'teen' | 'child' =>
-  s.saidChild ? 'child' : s.saidTeen && s.age === 'adult' ? 'teen' : s.age;
+/** What else beats the birth year she typed: what she said in chat, and what a parent set. */
+type AgeMarks = { saidTeen?: boolean; saidChild?: boolean; parentAge?: 'teen' | 'child' };
+
+/** The age whose rules and words she gets: the younger of the birth year and every mark. Never older than typed. */
+export const rulesAge = <A extends string | null>(s: { age: A } & AgeMarks): A | 'teen' | 'child' =>
+  s.saidChild || s.parentAge === 'child' ? 'child' : (s.saidTeen || s.parentAge === 'teen') && s.age === 'adult' ? 'teen' : s.age;
+
+/** Whether anything AI writes may be asked for: not with the parent's switch off, and not under 13. */
+export const aiOpen = (s: { age: string | null; aiOff?: boolean } & AgeMarks) => !s.aiOff && rulesAge(s) !== 'child';
 
 /** Who may see "Write your own night", the one screen that can send her saved wish off the phone: adults on the Mindset
  *  door, and never a Korean or Chinese phone, which has no notice of that in its language (test/wishStays.unit.ts). */
-export const mayWriteOwnNight = (settings: { age: string | null; door: string | null; language?: string; saidTeen?: boolean }) =>
-  rulesAge(settings) === 'adult' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
+export const mayWriteOwnNight = (settings: { age: string | null; door: string | null; language?: string; aiOff?: boolean } & AgeMarks) =>
+  !settings.aiOff && rulesAge(settings) === 'adult' && settings.door === 'mindset' && (settings.language === undefined || !isCjk(settings.language as Language));
 
 /** Screens inside a journey speak its language (Mi Refugio is Spanish); the rest follow the app language. */
 export function journeyLanguage(settings: Settings): Language {

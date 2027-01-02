@@ -75,7 +75,7 @@ const MOCKS = {
     exports.useLocalSearchParams = () => globalThis.__pbsParams || {};
     exports.useIsFocused = () => globalThis.__pbsFocused ?? true;
     exports.useFocusEffect = fn => React.useEffect(fn, [fn]);
-    exports.usePathname = () => '/';
+    exports.usePathname = () => globalThis.__pbsPathname ?? '/';
     exports.useGlobalSearchParams = () => globalThis.__pbsParams || {};
     exports.useSegments = () => globalThis.__pbsSegments || [];
     exports.Redirect = props => React.createElement('Redirect', props);
@@ -173,7 +173,7 @@ const MOCKS = {
       const state = React.useSyncExternalStore(player.subscribe, player.getState);
       return { player, state, stop: globalThis.__pbsAudioStop || null };
     };`,
-  'expo-crypto': `let n = 0; exports.randomUUID = () => '00000000-0000-4000-8000-' + String(++n).padStart(12, '0');`,
+  'expo-crypto': `const node = require('node:crypto'); let n = 0; exports.randomUUID = () => '00000000-0000-4000-8000-' + String(++n).padStart(12, '0');\n    exports.CryptoDigestAlgorithm = { SHA256: 'sha256' }; exports.getRandomBytes = size => node.randomBytes(size);\n    exports.digestStringAsync = async (name, text) => node.createHash(name).update(text).digest('hex');`,
   'react-native-purchases': `exports.__esModule = true; exports.default = globalThis.__pbsPurchases;
     exports.PURCHASES_ERROR_CODE = { PAYMENT_PENDING_ERROR: '20', PURCHASE_CANCELLED_ERROR: '1' };`,
 };

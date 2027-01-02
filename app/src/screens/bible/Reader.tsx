@@ -10,6 +10,7 @@ import { BackLink, Body, Card, Label, PillButton, Screen, TextLink, Title, hangu
 import { HomeLink } from '../../ui/home';
 import { localRecord } from '../daily/local';
 import { ShareCard } from '../../share/ShareCard';
+import { rulesAge } from '../../model';
 
 export type BiblePage = 'chapter' | 'books' | 'search' | 'saved';
 export type BibleLocation = { book: string; chapter: number; verse?: number };
@@ -39,7 +40,7 @@ export function Reader({ page, location = home, open, go, back }: {
   const t = useT('journey');
   const c = usePalette();
   const { settings } = useSettings();
-  const user = { age: settings.age, paid: false };
+  const user = { age: rulesAge(settings), paid: false };
   const translation = translationFor(t.locale);
   const { book, chapter, verse: target } = location;
   const data = marks.useRecord();

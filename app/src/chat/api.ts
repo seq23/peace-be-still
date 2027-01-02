@@ -2,8 +2,9 @@
 // The base URL is ONE config value. Under 13 no chat call is ever made (buildChatRequest is null and the Chat tab is
 // hidden) and no install id is made. The one call for a child is a delete: a note saved before her age was corrected.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Age, Settings } from '../model';
+import { aiOpen, dayKey, type Age, type Settings } from '../model';
 import { CALL_WAIT_MS, CHAT_WAIT_MS, ChatError, within } from '../net';
+import { savedRules } from '../parent/aiGate';
 import { buildChatRequest, type ChatResponse, type ChatTurn } from './contract';
 import { deviceCheckToken } from './devicecheck';
 
@@ -18,6 +19,7 @@ export { CALL_WAIT_MS, CHAT_WAIT_MS, ChatError };
 
 /** The token request has no model in it: it gives up sooner, and every other signed call shares this limit. */
 export const TOKEN_WAIT_MS = 45_000;
+export const CLOCK_WAIT_MS = 4_000;
 /** From here a wait shows the "still writing" line, and a failure is no longer called a connection problem. */
 export const STILL_WRITING_MS = 15_000;
 
@@ -109,6 +111,17 @@ export async function ageSettled(age: Age | null, fetcher: typeof fetch = fetch)
   await forgetOldNotes(fetcher);
 }
 
+/** A parent's mark that makes her younger is an age correction for the chat summary (privacy policy): the note saved
+ *  so far goes on the delete list, on the change and on each start, and is retried like any other. The token stays:
+ *  her paid plan is tied to its install id. */
+export async function forgetForParent(fetcher: typeof fetch = fetch): Promise<void> {
+  await storeTurn(async () => {
+    const token = (await saved())?.token;
+    if (token) await AsyncStorage.setItem(FORGET_KEY, JSON.stringify([...new Set([...(await toForget()), token])]));
+  }).catch(() => {}); // storage failed: the next start does it
+  await forgetOldNotes(fetcher);
+}
+
 let queued: Promise<void> | null = null;
 /** Deletes the notes left under her earlier install ids. It never throws and no message waits for it: one the server did
  *  not confirm stays on the list for the next start or send. A 401 is final (the server will never take that token),
@@ -161,6 +174,7 @@ export async function sendChat(settings: Settings, conversation: string, message
   const age = settings.age;
   if (!body || !age) throw new ChatError('chat closed');
   return within(waitMs, async signal => {
+    if (!(await savedRules()).open) throw new ChatError('chat closed'); // inside the limit: a stuck read ends too
     for (const refresh of [false, true]) {
       const res = await fetcher(`${CHAT_API}/chat`, {
         method: 'POST',
@@ -182,6 +196,11 @@ export async function sendChat(settings: Settings, conversation: string, message
 export async function authorizedPost(age: Age, path: string, body: unknown, fetcher: typeof fetch = fetch, waitMs = CHAT_WAIT_MS): Promise<Response> {
   if (age === 'child') throw new ChatError('closed');
   return within(waitMs, async signal => {
+    // The one route here that makes AI write: adults only, and never with AI switched off. Reports stay open.
+    if (path === '/own-night/scene') {
+      const rules = await savedRules();
+      if (!rules.open || (rules.age !== null && rules.age !== 'adult')) throw new ChatError('closed');
+    }
     for (const refresh of [false, true]) {
       const res = await fetcher(`${CHAT_API}${path}`, {
         method: 'POST',
@@ -210,9 +229,10 @@ export async function ageMarkCleared(age: Age, fetcher: typeof fetch = fetch): P
 /** Whether this conversation is the install's private first chat. The Worker decides (Apple DeviceCheck,
  *  per-network and daily caps); any failure or slowness is "no": the normal free chat, with its consent. */
 export async function askFirstPrivate(settings: Settings, conversation: string, fetcher: typeof fetch = fetch, waitMs = 6000): Promise<boolean> {
-  if (settings.age !== 'adult' && settings.age !== 'teen') return false;
+  if ((settings.age !== 'adult' && settings.age !== 'teen') || !aiOpen(settings)) return false;
   const age = settings.age;
   return within(waitMs, async () => {
+    if (!(await savedRules()).open) return false;
     const deviceCheck = await deviceCheckToken();
     const res = await fetcher(`${CHAT_API}/chat/first`, {
       method: 'POST',
@@ -282,6 +302,15 @@ export async function installId(age?: Age): Promise<string | null> {
   if (existing?.age === age && existing.installId) return existing.installId;
   await token(age, fetch);
   return (await saved())?.installId ?? null;
+}
+
+/** The day it truly is, in the phone's time zone, from the date our server stamps on an answer. Nothing of hers is
+ *  sent. null: no answer. */
+export async function serverDay(fetcher: typeof fetch = fetch): Promise<string | null> {
+  return within(CLOCK_WAIT_MS, async signal => {
+    const at = Date.parse((await fetcher(`${CHAT_API}/review`, { cache: 'no-store', signal })).headers.get('date') ?? '');
+    return Number.isFinite(at) ? dayKey(new Date(at)) : null;
+  }).catch(() => null);
 }
 
 /** Store review access (worker/src/review.ts): true only while a store review window is open on the server. */

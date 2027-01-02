@@ -21,6 +21,7 @@ import { isListenPreview, isPreviewSample } from './preview';
 import { usePurchases } from '../../purchases/provider';
 import { isSleepSession, nextFreeNight, sleepUsage, useSleepNights } from './nights';
 import { isBackToSleep } from './hush';
+import { rulesAge } from '../../model';
 
 /** The 3 AM back-to-sleep night goes dark 3 s after the last touch, not 15. */
 const HUSH_DIM_AFTER_MS = 3_000;
@@ -48,7 +49,7 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
 }) {
   const t = useT('journey');
   const { settings } = useSettings();
-  const user = useOffline(settings.age);
+  const user = useOffline(rulesAge(settings));
   const { player, state, stop } = usePlayer();
   const router = useRouter();
   const nights = useSleepNights(isListenPreview());
@@ -98,7 +99,7 @@ export function NowPlaying({ track, close, privateStream, autoplay = false }: {
   const nightAllowed = !sleep || (nightsKnown && canUse('sleepSession', { ...user, ...usage }));
   const nightLocked = sleep && nightsKnown && !nightAllowed && !current;
   const nextNight = freeNightLabel(nextFreeNight(nights.log, new Date()), t.locale);
-  const offers = offersPlans(settings.age);
+  const offers = offersPlans(rulesAge(settings));
   const protectedPauses = hasCallAndResponse(track);
   const untimedResponses = protectedPauses && !track.responsePauses;
   const translation = track.lang === 'es' ? 'RV1909' : 'KJV';

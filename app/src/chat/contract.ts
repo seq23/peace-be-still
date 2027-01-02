@@ -1,7 +1,7 @@
 // The one chat contract between the app and the Worker (worker/src/index.ts imports these types).
 // A request is built from phase 1's Settings, so the door, voice and language ids cannot drift.
 import type { Translation } from '../bible/core';
-import type { Settings } from '../model';
+import { aiOpen, rulesAge, type Settings } from '../model';
 
 /** The privacy words on the first "answers are AI" card, true for who reads it: a plan, the private first
  *  chat, or the free chat already agreed to. A teen gets one sentence for all three: no route that takes a teen's
@@ -25,6 +25,8 @@ export type ChatRequest = {
   overflowConsent?: boolean;
   /** The phone's region (ISO alpha-2, from its settings): which crisis lines reach her. */
   region?: string;
+  /** A parent set 13 to 17 on an adult's birth year: the Worker applies teen rules. It can only tighten. */
+  age?: 'teen';
 };
 export type ChatScripture = { ref: string; translation: Translation; text: string; book: string; chapter: number; verse: number; endVerse?: number };
 // consent: free chat needs her one-time yes first. paused: chat is paused on this install (operator or
@@ -65,14 +67,16 @@ export type ChatResponse = {
   chatClosed?: boolean;
 };
 
-/** Null when chat is closed to her (under 13, or no door chosen yet). Only the last 12 turns travel. */
+/** Null when chat is closed to her (under 13, AI chat switched off, or no door chosen yet). Only the last 12 turns travel. */
 export function buildChatRequest(settings: Settings, conversation: string, messages: ChatTurn[], freeConsent = false, region?: string | null, overflowConsent = false): ChatRequest | null {
-  if (!settings.door || settings.age === 'child' || settings.age === null) return null;
+  const age = rulesAge(settings);
+  if (!settings.door || !aiOpen(settings) || age === null) return null;
   return {
     conversation,
     messages: messages.slice(-12),
     door: settings.door,
-    voice: settings.age === 'teen' || settings.saidTeen ? 'teen' : settings.voice,
+    voice: age === 'teen' || settings.saidTeen ? 'teen' : settings.voice,
+    ...(settings.parentAge === 'teen' && settings.age === 'adult' ? { age: 'teen' as const } : {}),
     // The screen language: chat answers in it, quoting that language's Bible (KJV, RV1909, 개역한글, 1919 和合本).
     language: settings.language,
     ...(settings.journey ? { journey: settings.journey } : {}),

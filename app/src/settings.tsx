@@ -4,9 +4,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { deviceLanguage } from './i18n/device';
 import { t as translate, type Key } from './i18n';
-import { initial, journeyLanguage, migrateSettings, type Language, type Settings } from './model';
+import { SETTINGS_KEY, initial, journeyLanguage, migrateSettings, type Language, type Settings } from './model';
 
-export const STORAGE_KEY = 'peace-be-still-settings';
+export const STORAGE_KEY = SETTINGS_KEY;
 
 type State = {
   settings: Settings;

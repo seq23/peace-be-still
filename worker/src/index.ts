@@ -483,7 +483,8 @@ async function chat(request: Request, env: Env, ctx: ExecutionContext, deps: Dep
   if (raw && (raw.age === 'child' || raw.ageBand === 'child')) return json({ kind: 'blocked' }, 403);
   const req = parseChat(raw);
   if (!req) return fail('BAD_REQUEST', 400);
-  const v = voiceFor(req, who);
+  // A teen age field (a parent's setting) tightens the words she gets too, never only the route.
+  const v = voiceFor(req, teenByAge(who, raw) ? { ...who, age: 'teen' } : who);
   // Teens' words only ever reach rungs that never train (13-17 and unknown age; teenRoute above).
   const teenOnly = teenRoute(who, raw, req);
   const consentWords = (teenOnly ? teenConsentText : consentText)[v.lang];

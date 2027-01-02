@@ -11,7 +11,7 @@ import { useSettings, useT } from '../../settings';
 import { fonts } from '../../theme/tokens';
 import { BackLink, Body, Card, Label, PillButton, Screen, SpokenWords, TextLink, Title, usePalette } from '../../ui';
 import { ShareCard } from '../../share/ShareCard';
-import { dayKey, type Settings } from '../../model';
+import { rulesAge, dayKey, type Settings } from '../../model';
 import type { Key } from '../../i18n';
 import { OwnVoiceLink } from '../../ownVoice/Link';
 import { DeclarationVerse } from './DeclarationVerse';
@@ -49,7 +49,7 @@ export const topicsFor = (door: Settings['door']): TopicId[] => door === 'mindse
 export function useStories(now: Date) {
   const t = useT('journey');
   const { settings } = useSettings();
-  const list = shelf(tellingFor(t.locale, settings.journey), settings.age);
+  const list = shelf(tellingFor(t.locale, settings.journey), rulesAge(settings));
   return { list, today: storyFor(list, now) };
 }
 
@@ -123,7 +123,7 @@ export function Daily({ page, back, read, upgrade, open, record, id, now = new D
     return ref && <TextLink onPress={() => read(ref.book, ref.chapter, ref.verse)}>{label ?? formatReference(ref, t.locale)}</TextLink>;
   };
   const faith = settings.door === 'faith';
-  const offers = offersPlans(settings.age);
+  const offers = offersPlans(rulesAge(settings));
   if (!faith && faithOnly.includes(page)) return null;
   if (page !== 'stories' && !canUse(pages[page].feature)) return null;
 
