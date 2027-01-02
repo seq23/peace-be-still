@@ -91,7 +91,7 @@ export const FIRST_HAD_KEY = 'peace-be-still-first-private-had';
 const today = () => new Date().toDateString();
 
 /** `seed`: her first words from a "For when…" moment's "Talk it through", put in the box for her to send or change (never sent for her). */
-export default function ChatScreen({ seed }: { seed?: string } = {}) {
+export default function ChatScreen({ seed, held, covered }: { seed?: string; held?: { current: boolean }; covered?: boolean } = {}) {
   const { settings, save, update } = useSettings();
   const { paid } = usePurchases();
   // The monthly price for the free day's last message, from the store product (never hard-coded).
@@ -105,7 +105,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const verseInset = 0.08 * (Math.min(width, ui.wrap.maxWidth) - 2 * ui.wrap.paddingHorizontal) + 2 * (s.bot.padding + s.bot.borderWidth) + 2 * s.verse.padding;
   const router = useRouter();
   // The day's chat time, when a parent set one (Teens and parents).
-  const chatTime = useChatTime(settings.chatMinutes, useIsFocused(), serverDay);
+  const chatTime = useChatTime(settings.chatMinutes, useIsFocused() && !covered, serverDay);
   // accepted: she read that answers are AI (every lane). freeOk: her yes to the free lane's data use.
   const [accepted, setAccepted] = useState<boolean | null>(null);
   const [freeOk, setFreeOk] = useState<boolean | null>(null);
@@ -144,6 +144,11 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
     return () => { live = false; };
   }, [paid, conversation]);
   useEffect(() => { if (seed) setInput(seed); }, [seed]);
+  // Tells the screen above whether there is anything here that must not be taken off the screen.
+  useEffect(() => {
+    if (held) held.current = entries.length > 0 || input.trim() !== '';
+    return () => { if (held) held.current = false; };
+  }, [held, entries, input]);
   // A plan drops her earlier yes to free chat, so the end of the plan asks again before the first free message.
   useEffect(() => {
     if (!paid || !freeOk) return;

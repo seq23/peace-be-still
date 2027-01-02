@@ -1,5 +1,6 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import React, { useRef } from 'react';
+import { View } from 'react-native';
 import ChatScreen from '../../src/chat/ChatScreen';
 import { HelpLine, phoneRegion } from '../../src/chat/HelpLine';
 import type { Key } from '../../src/i18n';
@@ -34,15 +35,31 @@ export default function Chat() {
   // lines on screen (the server answers nothing more than those).
   const open = tabsFor(settings).includes('chat');
   const opened = useRef(open);
-  const store = useStoreCard();
+  // True while chat holds a conversation or words in the box. The store never takes those off the screen.
+  const held = useRef(false);
+  const store = useStoreCard(held);
   // Switched off under Teens and parents: a link says so, with the crisis line, instead of landing somewhere else.
   if (settings.aiOff && onboarded(settings) && rulesAge(settings) !== 'child') return <ChatOff />;
   // The store's answer changed the rules, or Google wants her age confirmed: said here first, even where that closes
-  // chat. Under 13 the tab itself goes, so when she was not on this screen Today says it.
-  if (settings.storeNotice) return <StoreNotice t={t} notice={settings.storeNotice} />;
-  if (!open && !(opened.current && settings.saidChild)) return <Redirect href="/today" />;
-  // Before the first question, the card that says what the phone is about to be asked.
-  if (store.gate === 'card') return <StoreCard t={t} onDone={store.open} />;
-  if (store.gate === 'checking') return <Screen edges={['top']}><HomeLink /></Screen>;
-  return <Screen edges={['top']}><HomeLink /><ChatScreen seed={from ? t(`moment.${from.id}.chat` as Key) : undefined} /></Screen>;
+  // chat. Under 13 the tab itself goes, so when she was not on this screen Today says it. Google's confirm is an
+  // ask, so it waits for an empty chat.
+  const notice = settings.storeNotice === 'verify' && held.current ? undefined : settings.storeNotice;
+  const over = notice ? <StoreNotice t={t} notice={notice} /> : null;
+  // Over a conversation, a notice lies on top and she has it back after OK. Where the answer closed chat, nothing
+  // is kept under it.
+  if (over && (!open || !held.current)) return over;
+  if (!over) {
+    if (!open && !(opened.current && settings.saidChild)) return <Redirect href="/today" />;
+    // Before the first question, the card that says what the phone is about to be asked.
+    if (store.gate === 'card') return <StoreCard t={t} onDone={store.open} />;
+    if (store.gate === 'checking') return <Screen edges={['top']}><HomeLink /></Screen>;
+  }
+  return (
+    <>
+      {over}
+      <View style={{ flex: 1, display: over ? 'none' : 'flex' }}>
+        <Screen edges={['top']}><HomeLink /><ChatScreen held={held} covered={!!over} seed={from ? t(`moment.${from.id}.chat` as Key) : undefined} /></Screen>
+      </View>
+    </>
+  );
 }

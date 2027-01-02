@@ -61,7 +61,7 @@ function useCheckAgain() {
 }
 
 /** What Chat shows before itself: 'checking' (whether this phone is one to ask), 'card', or nothing. */
-export function useStoreCard() {
+export function useStoreCard(held: { current: boolean }) {
   const { settings, update } = useSettings();
   const [gate, setGate] = useState<'checking' | 'card' | 'open'>(() => (cardDue(settings) && storeName() ? 'checking' : 'open'));
   useEffect(() => {
@@ -73,12 +73,13 @@ export function useStoreCard() {
     return () => { live = false; clearTimeout(timer); };
   }, [gate]);
   // Chat stays open behind the other tabs, so each visit looks again: a first ask that failed is tried the next day.
+  // Never over a conversation or words in the box: then the card waits for an empty chat.
   const [visits, setVisits] = useState(0);
   useFocusEffect(useCallback(() => { setVisits(n => n + 1); }, []));
   useEffect(() => {
     if (!visits || gate !== 'open' || !cardDue(settings) || !storeName()) return;
     let live = true;
-    void mayAsk().then(yes => { if (live && yes) setGate('card'); });
+    void mayAsk().then(yes => { if (live && yes && !held.current) setGate('card'); });
     return () => { live = false; };
     // Only a visit looks again, never a change made on this screen.
   }, [visits]);

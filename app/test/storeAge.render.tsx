@@ -306,6 +306,129 @@ test('a first ask that failed is asked again the next day, on the next visit to 
   assert.ok(shows(tree, 'store.card.title'), texts(tree));
 });
 
+// A conversation she has open is never taken off the screen by the store's ask.
+const box = (tree: ReactTestRenderer) => tree.root.findAll(n => (n.type as unknown) === 'TextInput' && n.props.accessibilityLabel === words['chat.input'])[0];
+const typed = (tree: ReactTestRenderer) => box(tree).props.value;
+const type = (tree: ReactTestRenderer, text: string) => act(async () => { box(tree).props.onChangeText(text); });
+const dayNow = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+let change!: (to: (now: any) => any) => void;
+const Changing = () => { change = useSettings().update; return <ChatTab />; };
+/** A day passes, and she leaves Chat and comes back. */
+async function nextDay() {
+  await act(async () => { change(now => ({ ...now, storeChecked: '2020-1-1' })); });
+  await wait();
+  await visit();
+}
+/** Past the consent cards, as someone who has chatted before. */
+function beenHere(marks: object = {}) {
+  reset(marks);
+  store.set(require('../src/chat/ChatScreen').FREE_CONSENT_KEY, 'yes');
+  store.set(require('../src/chat/api').DISCLOSURE_KEY, 'yes');
+}
+async function send(tree: ReactTestRenderer, text: string) {
+  const offline = (globalThis as any).fetch;
+  (globalThis as any).fetch = async (url: string) => new Response(JSON.stringify(url.endsWith('/token') ? { token: 'aaaaaaaaaaaa.bbbbbbbbbbbb', installId: 'iid-1' }
+    : url.endsWith('/chat/first') ? { private: false }
+      : { kind: 'answer', ai: true, text: 'A made-up reply.', scripture: [], remaining: 9, limit: 10, reminder: false }));
+  await type(tree, text);
+  await press(tree, words['chat.send']);
+  await wait(50);
+  (globalThis as any).fetch = offline;
+}
+
+test('the ask never replaces an open conversation: typed words and the reply survive leaving and coming back', async () => {
+  beenHere();
+  phone(() => { throw new Error('store down'); });
+  const tree = await mount(Changing);
+  await press(tree, words['store.card.continue']);
+  await type(tree, 'half a thought');
+  await nextDay();
+  assert.ok(!shows(tree, 'store.card.title'), texts(tree));
+  assert.equal(typed(tree), 'half a thought');
+  await send(tree, 'a first question');
+  assert.equal(typed(tree), '');
+  await nextDay();
+  assert.ok(!shows(tree, 'store.card.title'), texts(tree));
+  assert.ok(texts(tree).includes('A made-up reply.'), texts(tree));
+  // A new, empty chat holds nothing: the ask is tried again.
+  await act(async () => { all(tree, 'chat-new')[0].props.onPress(); });
+  await visit();
+  assert.ok(shows(tree, 'store.card.title'), texts(tree));
+  assert.equal(all(tree, 'store-help').length, 1);
+});
+
+test('a slow check for whether the phone can be asked does not replace what she started typing meanwhile', async () => {
+  beenHere();
+  phone(() => range.adult, { region: 'FR', eligible: false });
+  const tree = await mount(ChatTab);
+  let answer!: (yes: boolean) => void;
+  phone(() => range.adult, { region: 'FR', eligible: new Promise<boolean>(done => { answer = done; }) as unknown as boolean });
+  await visit();
+  await type(tree, 'half a thought');
+  await act(async () => { answer(true); });
+  await wait();
+  assert.ok(!shows(tree, 'store.card.title'), texts(tree));
+  assert.equal(typed(tree), 'half a thought');
+});
+
+/** An Android phone whose daily check runs while Chat is open, with half a thought in the box. */
+async function midway(answer: () => unknown, more: Parameters<typeof phone>[1] = {}, marks: object = {}, also = () => {}) {
+  beenHere({ storeAsk: 'answered', storeChecked: dayNow(), ...marks });
+  also();
+  phone(answer, { os: 'android', ...more });
+  const tree = await mount(Changing);
+  await type(tree, 'half a thought');
+  await act(async () => { change(now => ({ ...now, storeChecked: '2020-1-1' })); });
+  await wait();
+  await visit();
+  return tree;
+}
+
+test("Google's confirm card waits for an empty chat: it never replaces a conversation", async () => {
+  // The daily check never asks for access, so this card arrives mid-chat from "Check again" under Teens and parents:
+  // written here as that screen writes it.
+  const tree = await midway(() => range.adult);
+  const { withStoreAnswer } = require('../src/parent/storeAge');
+  await act(async () => { change(now => withStoreAnswer(now, 'verify')); });
+  await visit();
+  assert.equal(saved().storeNotice, 'verify');
+  assert.ok(!shows(tree, 'store.verify'), texts(tree));
+  assert.equal(typed(tree), 'half a thought');
+  await type(tree, '');
+  await visit();
+  assert.ok(shows(tree, 'store.verify'), texts(tree));
+  assert.equal(all(tree, 'store-help').length, 1);
+});
+
+test('a teen answer is said at once, and the words she was typing are still there after it', async () => {
+  const tree = await midway(() => range.teen);
+  assert.ok(shows(tree, 'store.teen.title', 'Google'), texts(tree));
+  assert.equal(all(tree, 'store-help').length, 1);
+  await press(tree, words['store.ok']);
+  assert.equal(typed(tree), 'half a thought');
+});
+
+test('the day’s chat time is not counted while a notice covers the chat', async t => {
+  const { CHAT_TIME_KEY, TICK_MS } = require('../src/parent/chatTime');
+  t.mock.timers.enable({ apis: ['setInterval', 'Date'], now: Date.now() });
+  const day = require('../src/model').dayKey(new Date());
+  const tree = await midway(() => range.teen, {}, { chatMinutes: 15 }, () => store.set(CHAT_TIME_KEY, JSON.stringify({ day, seconds: 890 })));
+  assert.ok(shows(tree, 'store.teen.title', 'Google'), texts(tree));
+  for (let n = 0; n < 4; n++) await act(async () => { t.mock.timers.tick(TICK_MS); });
+  await press(tree, words['store.ok']);
+  assert.equal(typed(tree), 'half a thought');
+});
+
+test('an under-13 answer closes chat even mid-conversation, and says so plainly', async () => {
+  const tree = await midway(() => range.child);
+  assert.ok(shows(tree, 'store.child.title', 'Google'), texts(tree));
+  assert.equal(all(tree, 'store-help').length, 1);
+  assert.ok(!chatting(tree), 'chat is closed under the notice');
+  await press(tree, words['store.ok']);
+  assert.ok(!chatting(tree));
+  assert.deepEqual(tree.root.findAll(n => (n.type as unknown) === 'Redirect').map(n => n.props.href), ['/today']);
+});
+
 test('under a store under-13 mark, Teens and parents shows AI chat off and it cannot be switched', async () => {
   for (const [marks, off] of [[{ storeAge: 'child' }, true], [{ parentAge: 'child' }, true], [{ storeAge: 'teen' }, false]] as const) {
     reset({ storeAsk: 'answered', ...marks });
