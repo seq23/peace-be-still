@@ -10,8 +10,8 @@ on:
 permissions:
   contents: read
 env:
-  # seq-bin at the commit that has the scroll check, --viewports and --shard (seq-bin #473).
-  JOURNEYS_REF: 2c3e0517d616452d474ad23ed4d53712f0e01843
+  # seq-bin at the commit whose scroll check waits for a late scroll and reads a tall page to its end (seq-bin #546, #548).
+  JOURNEYS_REF: 02f776aec71aa3bf778f7e5a43cc5f9dae4a7849
 jobs:
   walk:
     runs-on: ubuntu-latest
