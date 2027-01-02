@@ -42,7 +42,7 @@ test('a server that never answers: the send gives up at 90 seconds, not before, 
   let ended: unknown = 'waiting';
   const sending = send((async (_url: string, init: RequestInit) => { stopped = init.signal; return silence(init.signal); }) as typeof fetch)
     .then(() => { ended = 'answered'; }, error => { ended = error; });
-  const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
+  const flush = async () => { for (let i = 0; i < 100; i++) await Promise.resolve(); };
   await flush();
   t.mock.timers.tick(CHAT_WAIT_MS - 1); await flush();
   assert.equal(ended, 'waiting');
@@ -62,7 +62,7 @@ test('a good answer at 55 seconds still reaches her', async t => {
   })) as typeof fetch;
   const sending = send(slow);
   sending.catch(() => undefined);
-  for (let i = 0; i < 20; i++) await Promise.resolve();
+  for (let i = 0; i < 100; i++) await Promise.resolve();
   t.mock.timers.tick(55_000);
   assert.equal((await sending).text, 'Here.');
 });
@@ -73,7 +73,7 @@ test('a token that never comes is given up on at 45 seconds, well before the ans
   let ended: unknown = 'waiting';
   const sending = send((async () => new Promise<Response>(() => undefined)) as unknown as typeof fetch)
     .then(() => { ended = 'answered'; }, error => { ended = error; });
-  const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
+  const flush = async () => { for (let i = 0; i < 100; i++) await Promise.resolve(); };
   await flush();
   t.mock.timers.tick(TOKEN_WAIT_MS - 1); await flush();
   assert.equal(ended, 'waiting');
@@ -111,7 +111,7 @@ test('a token that never comes does not hold the other signed calls (own night) 
   let ended: unknown = 'waiting';
   authorizedPost('adult', '/own', {}, (() => new Promise<Response>(() => undefined)) as typeof fetch)
     .catch(error => { ended = error; });
-  const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
+  const flush = async () => { for (let i = 0; i < 100; i++) await Promise.resolve(); };
   await flush();
   t.mock.timers.tick(CHAT_WAIT_MS); await flush();
   assert.ok(timedOut(ended), String(ended));

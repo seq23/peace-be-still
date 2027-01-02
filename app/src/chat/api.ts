@@ -160,8 +160,9 @@ async function fetchToken(age: Age, fetcher: typeof fetch, refresh: boolean, sig
 export async function sendChat(settings: Settings, conversation: string, messages: ChatTurn[], fetcher: typeof fetch = fetch, freeConsent = false, region: string | null = null, overflowConsent = false, waitMs = CHAT_WAIT_MS): Promise<ChatResponse> {
   const body = buildChatRequest(settings, conversation, messages, freeConsent, region, overflowConsent);
   const age = settings.age;
-  if (!body || !age || !(await savedRules()).open) throw new ChatError('chat closed');
+  if (!body || !age) throw new ChatError('chat closed');
   return within(waitMs, async signal => {
+    if (!(await savedRules()).open) throw new ChatError('chat closed'); // inside the limit: a stuck read ends too
     for (const refresh of [false, true]) {
       const res = await fetcher(`${CHAT_API}/chat`, {
         method: 'POST',
@@ -182,12 +183,12 @@ export async function sendChat(settings: Settings, conversation: string, message
  *  for the same install id. Throws on a network failure or after waitMs; the caller reads the status. */
 export async function authorizedPost(age: Age, path: string, body: unknown, fetcher: typeof fetch = fetch, waitMs = CHAT_WAIT_MS): Promise<Response> {
   if (age === 'child') throw new ChatError('closed');
-  // The one route here that makes AI write: adults only, and never with AI switched off. Reports stay open.
-  if (path === '/own-night/scene') {
-    const rules = await savedRules();
-    if (!rules.open || (rules.age !== null && rules.age !== 'adult')) throw new ChatError('closed');
-  }
   return within(waitMs, async signal => {
+    // The one route here that makes AI write: adults only, and never with AI switched off. Reports stay open.
+    if (path === '/own-night/scene') {
+      const rules = await savedRules();
+      if (!rules.open || (rules.age !== null && rules.age !== 'adult')) throw new ChatError('closed');
+    }
     for (const refresh of [false, true]) {
       const res = await fetcher(`${CHAT_API}${path}`, {
         method: 'POST',

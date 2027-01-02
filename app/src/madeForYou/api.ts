@@ -36,7 +36,7 @@ const base = () => process.env.EXPO_PUBLIC_CHAT_API ?? 'https://peacebestillapp.
 export const madeForYouApi = {
   list: (context: SessionContext, signal?: AbortSignal) => request<Shelf>(context, { signal }),
   submit: async (context: SessionContext, text: string) => {
-    const rules = await savedRules();
+    const rules = await within(CALL_WAIT_MS, () => savedRules());
     if (!rules.open) throw new SessionError('NOT_AVAILABLE');
     return request<Submission>(context, {
       // `age` can only tighten: a parent's 13 to 17 on an adult's birth year.
