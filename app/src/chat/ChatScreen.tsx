@@ -4,7 +4,7 @@
 // Every AI answer has "Report this answer" (Apple Guideline 1.2): the answer and a reason are sent.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { randomUUID } from 'expo-crypto';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text, TextInput } from '../ui/Text';
@@ -14,6 +14,7 @@ import { NAME_SCALE, noTracking, styles as ui, useBigText } from '../ui';
 import { rulesAge } from '../model';
 import type { Key, Language } from '../i18n';
 import { crisisLinks as linksFor, type HelpLink } from './crisisLines';
+import { useChatTime } from '../parent/chatTime';
 import { FREE_CHAT_MESSAGES, offersPlans, PAID_CHAT_MESSAGES, TEEN_AI_ANSWERS_DAILY } from '../gates';
 import { usePurchases } from '../purchases/provider';
 import { usePlanPrices } from '../purchases/prices';
@@ -103,6 +104,8 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   const { width } = useWindowDimensions();
   const verseInset = 0.08 * (Math.min(width, ui.wrap.maxWidth) - 2 * ui.wrap.paddingHorizontal) + 2 * (s.bot.padding + s.bot.borderWidth) + 2 * s.verse.padding;
   const router = useRouter();
+  // The day's chat time, when a parent set one (Teens and parents).
+  const chatTime = useChatTime(settings.chatMinutes, useIsFocused());
   // accepted: she read that answers are AI (every lane). freeOk: her yes to the free lane's data use.
   const [accepted, setAccepted] = useState<boolean | null>(null);
   const [freeOk, setFreeOk] = useState<boolean | null>(null);
@@ -153,14 +156,17 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   useEffect(() => {
     if (childNow ? !settings.saidChild : saidNow && !settings.saidTeen) save({ ...settings, saidTeen: true, saidChild: childNow || settings.saidChild });
   }, [saidNow, childNow, settings, save]);
-  if (accepted === null || freeOk === null) return null;
+  if (accepted === null || freeOk === null || !chatTime.ready) return null;
+  // Today's time is up: the chat stays to read, nothing more is sent, and the help line stays. No screen before
+  // it asks for a yes that would lead nowhere today.
+  const timeUp = chatTime.usedUp;
   const disclosure = <>
     <Text style={[s.title, { color: c.ink }]}>{t('chat.disclosure.title')}</Text>
     <Text style={[s.body, { color: c.ink }]}>{t(mind ? 'chat.disclosure.mindset' : 'chat.disclosure.faith')}</Text>
   </>;
   // Waiting for the Worker's word before the free-chat screen: a private first chat never shows it.
   // What chat is stays up while it answers, so opening chat is never blank.
-  if (!paid && !freeOk && firstPrivate === null) {
+  if (!timeUp && !paid && !freeOk && firstPrivate === null) {
     return <View testID="chat-loading" style={[s.card, { backgroundColor: c.card, borderColor: c.line }]}>
       {disclosure}
       <ActivityIndicator color={c.accent} />
@@ -176,7 +182,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
 
   // Free chat: one screen, once, before the first free chat: what free chat does with her words, and
   // the private way. No free chat without it (the Worker refuses one too: kind 'consent').
-  if (!paid && !freeOk && !firstPrivate) {
+  if (!timeUp && !paid && !freeOk && !firstPrivate) {
     return <View testID="free-consent" style={[s.card, { backgroundColor: c.card, borderColor: c.line }]}>
       <Text style={[s.label, { color: c.muted }, noTracking(t('chat.free.label'))]}>{t('chat.free.label')}</Text>
       {disclosure}
@@ -197,7 +203,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       <Text testID="chat-minors" style={[s.note, { color: c.muted }]}>{t('chat.minors')}</Text>
     </View>;
   }
-  if (!accepted) {
+  if (!timeUp && !accepted) {
     return <View style={[s.card, { backgroundColor: c.card, borderColor: c.line }]}>
       <Text style={[s.label, { color: c.muted }, noTracking(t('chat.disclosure.label'))]}>{t('chat.disclosure.label')}</Text>
       {disclosure}
@@ -213,7 +219,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
 
   async function send() {
     const text = input.trim();
-    if (!text || text.length > MESSAGE_MAX || sending || closed) return;
+    if (!text || text.length > MESSAGE_MAX || sending || closed || timeUp) return;
     const carried = teen ? entries.filter(e => e.role !== 'note' && Date.now() - e.at < TEEN_CARRY_MS) : entries;
     const history: ChatTurn[] = [...carried.flatMap((e): ChatTurn[] => e.role === 'user' ? [{ role: 'user', text: e.text }] : e.role === 'reply' && e.res.ai ? [{ role: 'assistant', text: e.res.text }] : e.role === 'reply' && e.res.checkIn ? [{ role: 'assistant', text: e.res.checkIn.text }] : []), { role: 'user', text }];
     setInput('');
@@ -271,6 +277,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
   // Her choice after her private messages: free chat (not private) for the rest of today, sending the
   // message she already wrote; or wait, and nothing is sent.
   const keepChatting = async () => {
+    if (timeUp) return;
     const turns = pending;
     setPending(null);
     setOverflowDay(today());
@@ -293,9 +300,9 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
       {/* Closed here and now: a new chat would clear the reply and its help lines, and there is nothing more to write. */}
       {!childNow && <Pressable accessibilityRole="button" testID="chat-new" onPress={() => { setConversation(randomUUID()); setEntries([]); }} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'flex-end' }}><Text maxFontSizeMultiplier={NAME_SCALE} style={[s.small, { color: c.accent }]}>{t('chat.new')}</Text></Pressable>}
     </View>
-    {entries.length === 0 && <Text style={[s.body, { color: c.muted, marginTop: 16 }]}>{t(mind ? 'chat.empty.mindset' : 'chat.empty.faith')}</Text>}
+    {!timeUp && entries.length === 0 && <Text style={[s.body, { color: c.muted, marginTop: 16 }]}>{t(mind ? 'chat.empty.mindset' : 'chat.empty.faith')}</Text>}
     {/* The paid card waits under the empty chat only: once she writes, the conversation is all there is. */}
-    {entries.length === 0 && <View style={{ marginTop: 16 }}><PaidCard /></View>}
+    {!timeUp && entries.length === 0 && <View style={{ marginTop: 16 }}><PaidCard /></View>}
     {entries.map((e, i) => e.role === 'user'
       ? <Text key={i} style={[s.me, { backgroundColor: c.accent, color: c.on }]}>{e.text}</Text>
       : e.role === 'note'
@@ -334,7 +341,7 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
           {e.res.upgrade && e.res.kind !== 'crisis' && e.res.kind !== 'limit' && !teenWall(e.res) && !paid && offersPlans(age) ? <Pressable accessibilityRole="button" testID="chat-upgrade" onPress={() => router.push('/paid')} style={[s.link, { borderColor: c.accent }]}>
             <Text style={[s.linkText, { color: c.accent }]}>{t('chat.free.makePrivate')}</Text>
           </Pressable> : null}
-          {e.res.kind === 'overflow_consent' && pending && i === entries.length - 1 ? <>
+          {e.res.kind === 'overflow_consent' && pending && !timeUp && i === entries.length - 1 ? <>
             <Pressable accessibilityRole="button" testID="overflow-continue" onPress={() => void keepChatting()} style={[s.button, { backgroundColor: c.accent }]}>
               <Text style={[s.buttonText, { color: c.on }]}>{t('chat.overflow.continue')}</Text>
             </Pressable>
@@ -346,10 +353,14 @@ export default function ChatScreen({ seed }: { seed?: string } = {}) {
         </View>)}
     {/* While a reply is on its way the help line is already here: no waiting for a send to fail, no network needed. */}
     {sending && <View testID="chat-pending" style={{ marginTop: 12 }}><StillWriting c={c} t={t} /><NoteHelp region={phoneRegion()} c={c} t={t} /></View>}
-    {left && <Text style={[s.left, { color: c.muted }]}>{t('chat.left', { count: left.remaining, limit: left.limit })}</Text>}
-    <TooLong text={input} helpShown={sending || entries.some(e => e.role === 'note')} c={c} t={t} />
+    {left && !timeUp && <Text style={[s.left, { color: c.muted }]}>{t('chat.left', { count: left.remaining, limit: left.limit })}</Text>}
+    {!timeUp && <TooLong text={input} helpShown={sending || entries.some(e => e.role === 'note')} c={c} t={t} />}
+    {timeUp && <View testID="chat-time-used" style={[s.card, { backgroundColor: c.card, borderColor: c.line, marginTop: 16 }]}>
+      <Text style={[s.body, { color: c.ink }]}>{t('parent.timeUsed')}</Text>
+      <HelpLine region={phoneRegion()} t={t} style={[s.body, { color: c.ink }]} link={c.accent} />
+    </View>}
     {/* Focus shows on the pill's border (the accent), never as the browser's rectangle inside it. */}
-    {!childNow && <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
+    {!childNow && !timeUp && <View testID="composer" style={[s.input, { borderColor: focused ? c.accent : c.line, backgroundColor: c.card }]}>
       <TextInput accessibilityLabel={t('chat.input')} placeholder={t('chat.input')} placeholderTextColor={c.muted} value={input} onChangeText={setInput} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} editable={!closed} multiline style={[s.field, { color: c.ink }, Platform.OS === 'web' && s.noOutline]} />
       <Pressable accessibilityRole="button" accessibilityLabel={t('chat.send')} disabled={sending || closed || input.trim().length > MESSAGE_MAX} onPress={() => void send()} style={[s.send, { backgroundColor: c.accent, opacity: sending || closed || input.trim().length > MESSAGE_MAX ? 0.5 : 1 }]}>
         <Text style={{ color: c.on, fontSize: 18 }}>↑</Text>

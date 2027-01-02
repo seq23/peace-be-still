@@ -165,6 +165,8 @@ export function withAge(settings: Settings, age: Age, now = Date.now()): Setting
 
 export const RAISE_WAIT_MS = 7 * 24 * 60 * 60 * 1000;
 const RANK: Record<Age, number> = { child: 0, teen: 1, adult: 2 };
+/** A birth year that would loosen the rules (or one given where none is kept): what a parent PIN guards. */
+export const raisesAge = (from: Age | null, to: Age) => RANK[to] > (from ? RANK[from] : 0);
 
 export type Correction =
   | { ok: true; settings: Settings }

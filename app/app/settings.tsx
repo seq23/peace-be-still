@@ -56,6 +56,7 @@ export default function SettingsScreen() {
       {grown && <LinkRow label={t(band === 'adult' ? 'memory.title' : 'memory.teen.title')} onPress={() => router.push('/chat-memory')} />}
       <LinkRow label={t('settings.door')} value={settings.door ? t(`doorName.${settings.door}`) : null} onPress={() => router.push({ pathname: '/door', params: { change: '1' } })} />
       <LinkRow label={t('settings.birthYear')} onPress={() => router.push({ pathname: '/age', params: { correct: '1' } })} />
+      <LinkRow label={t('parent.title')} onPress={() => router.push('/parent')} />
       {settings.saidTeen || settings.saidChild ? <TextLink onPress={() => void askToCorrect()}>{t('settings.ageMark')}</TextLink> : null}
       {settings.door === 'mindset' ? (
         <SwitchRow title={t('journeys.scripture.title')} detail={t('journeys.scripture.detail')} value={!!settings.scripture}

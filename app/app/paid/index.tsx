@@ -5,7 +5,7 @@ import { Text, TextInput } from '../../src/ui/Text';
 import type { PurchasesPackage } from 'react-native-purchases';
 import { reviewOpen, type ReviewResult } from '../../src/chat/api';
 import { PAID_CHAT_MESSAGES } from '../../src/gates';
-import { onboarded, rulesAge, startRoute } from '../../src/model';
+import { aiOpen, onboarded, rulesAge, startRoute } from '../../src/model';
 import { usePurchases } from '../../src/purchases/provider';
 import { plansFrom, type Plan } from '../../src/purchases/revenuecat';
 import { yearlySaving } from '../../src/purchases/saving';
@@ -95,6 +95,8 @@ export default function PaidScreen() {
   const busy = status === 'buying' || status === 'restoring';
   // A teen's words are never training data on any route (see chat/contract disclosureWords).
   const teen = rulesAge(settings) === 'teen';
+  // A parent turned the AI off (Teens and parents): nothing on this screen offers chat or Made for you.
+  const ai = aiOpen(settings);
   const offers = plans?.preview ?? plans?.live;
   const pkg = plans?.live?.[selected];
   const values = { price: offers?.[selected].product.priceString ?? '' };
@@ -115,23 +117,25 @@ export default function PaidScreen() {
         <Body size={15}>{t('paid.intro')}</Body>
       </View>
       <View style={{ gap: 8 }}>
-        {/* Her ruling 24 Nov 2026: "Unlimited" is the headline, like the competitors; the private limit is the small
-            print right under it (smaller, muted, from PAID_CHAT_MESSAGES), then the training promise. */}
-        <Body size={16} muted={false}>{t(settings.door === 'mindset' ? 'paid.chatHeadlineMindset' : 'paid.chatHeadline')}</Body>
-        <Body size={13}>{t(teen ? 'paid.fairUseTeen' : 'paid.fairUse', { count: PAID_CHAT_MESSAGES })}</Body>
-        {/* A teen's line. An adult's training words are the fair-use sentence above (main, 24 Dec 2026: the second
-            line repeated it). It says "not used to train AI", not "not kept": Google's Gemini API Additional Terms
-            (effective 23 Mar 2026, aistudio.google.com/docs/terms, read 21 Nov 2026) say that for Paid Services
-            "Google logs prompts and responses for a limited period of time" for abuse monitoring, and "doesn't use
-            your prompts ... or responses to improve our products". Gemini is the paid backup and the crisis model. */}
-        {teen && <Body size={14} muted={false}>{t('paid.noTrainingTeen')}</Body>}
+        {ai && <>
+          {/* Her ruling 24 Nov 2026: "Unlimited" is the headline, like the competitors; the private limit is the small
+              print right under it (smaller, muted, from PAID_CHAT_MESSAGES), then the training promise. */}
+          <Body size={16} muted={false}>{t(settings.door === 'mindset' ? 'paid.chatHeadlineMindset' : 'paid.chatHeadline')}</Body>
+          <Body size={13}>{t(teen ? 'paid.fairUseTeen' : 'paid.fairUse', { count: PAID_CHAT_MESSAGES })}</Body>
+          {/* A teen's line. An adult's training words are the fair-use sentence above (main, 24 Dec 2026: the second
+              line repeated it). It says "not used to train AI", not "not kept": Google's Gemini API Additional Terms
+              (effective 23 Mar 2026, aistudio.google.com/docs/terms, read 21 Nov 2026) say that for Paid Services
+              "Google logs prompts and responses for a limited period of time" for abuse monitoring, and "doesn't use
+              your prompts ... or responses to improve our products". Gemini is the paid backup and the crisis model. */}
+          {teen && <Body size={14} muted={false}>{t('paid.noTrainingTeen')}</Body>}
+        </>}
         {/* "Private" is the chat's promise, not Made for you's: its notes go to free models first (her ruling 21 Nov
             2026), said in small print directly under the bullet it explains. */}
         {/* Chat memory is for ages 18 and over: only an adult is told the chat remembers. */}
-        {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].filter(key => key !== 'paid.chat' || rulesAge(settings) === 'adult').map(key => (
+        {benefits[settings.door === 'mindset' ? 'mindset' : 'faith'].filter(key => key !== 'paid.chat' || (ai && rulesAge(settings) === 'adult')).map(key => (
           <View key={key}>
-            <Body size={15} muted={false}>{t(key === 'paid.nights' && madeForYou.offered ? 'paid.nightsMadeForYou' : key)}</Body>
-            {key === 'paid.nights' && madeForYou.offered && <Body size={13}>{t(teen ? 'paid.madeForYouNoteTeen' : 'paid.madeForYouNote')}</Body>}
+            <Body size={15} muted={false}>{t(key === 'paid.nights' && madeForYou.offered && ai ? 'paid.nightsMadeForYou' : key)}</Body>
+            {key === 'paid.nights' && madeForYou.offered && ai && <Body size={13}>{t(teen ? 'paid.madeForYouNoteTeen' : 'paid.madeForYouNote')}</Body>}
           </View>
         ))}
         {/* Write your own night: Mindset door, 18 and over, on a binary that has it (a teen is never sold what a teen never gets). */}
