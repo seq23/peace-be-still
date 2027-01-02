@@ -4,8 +4,8 @@
 diff --git a/app/app/(tabs)/today.tsx b/app/app/(tabs)/today.tsx
 --- a/app/app/(tabs)/today.tsx
 +++ b/app/app/(tabs)/today.tsx
-@@ -78,7 +78,7 @@ export default function Today() {
-       <JourneyRow />
+@@ -84,7 +84,7 @@ export default function Today() {
+       {help(c.muted, c.accent)}
        {canUse('streak') && <WeekStrip />}
        <ReminderOffer />
 -      {canUse(pages.declaration.feature) && item(word.dawn ? dawnLabel(t, word.dawn) : t(prayer ? 'daily.title.prayer' : 'today.declaration.label'), word.key ? t(word.key) : word.text!, <>

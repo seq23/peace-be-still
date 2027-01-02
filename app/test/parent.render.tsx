@@ -395,7 +395,7 @@ test('a phone date set forward gives no new chat time; a real midnight does', as
   let tree = await mount(ChatTab);
   assert.equal(all(tree, 'chat-time-used').length, 1, texts(tree));
   assert.equal(all(tree, 'composer').length, 0);
-  assert.equal(button(tree, words['chat.new']), undefined, 'nothing to start again today');
+  assert.equal(all(tree, 'chat-new').length, 0, 'no New chat: nothing to start again today');
   assert.ok(clockAsks.length > 0);
   assert.deepEqual(clockAsks[0], { url: 'https://peacebestillapp.com/api/review', headers: undefined, body: undefined });
 
@@ -410,6 +410,7 @@ test('a phone date set forward gives no new chat time; a real midnight does', as
   serverDate = stamp();
   tree = await mount(ChatTab);
   assert.equal(all(tree, 'composer').length, 1, texts(tree));
+  assert.equal(all(tree, 'chat-new').length, 1, 'New chat is back with the box');
   assert.deepEqual(JSON.parse(store.get(CHAT_TIME_KEY)!), { day: today(), seconds: 0 });
 });
 

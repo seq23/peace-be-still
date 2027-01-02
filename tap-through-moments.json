@@ -292,7 +292,7 @@
     {
       "name": "ai-off-help-on-today",
       "start": "/today",
-      "storage": {"peace-be-still-settings": {"door": "mindset", "age": "teen", "ageSetAt": 0, "voice": "church", "language": "en", "journey": "hush-harbor", "aiOff": true}, "pbs-preview-hour": "10"},
+      "storage": {"peace-be-still-settings": {"door": "mindset", "age": "teen", "ageSetAt": 0, "voice": "church", "language": "en", "journey": "imagination-nights", "aiOff": true}, "pbs-preview-hour": "10"},
       "steps": [
         {"see": "Call 988", "id": "call"},
         {"see": "Text 988", "id": "text"}
