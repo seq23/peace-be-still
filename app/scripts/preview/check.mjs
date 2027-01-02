@@ -95,6 +95,9 @@ async function parentControls({ section, open, shot, shows, expect }) {
     await context.close();
   });
 
+  // Captured at a fixed mid-afternoon: from midnight to 5 AM the app is dark whatever the phone says, so a run
+  // after midnight UTC took "light" pictures that were dark.
+  const daytime = new Date(); daytime.setHours(14, 0, 0, 0);
   for (const width of [320, 390, 820]) {
     for (const scheme of ['light', 'dark']) {
       await section(`20b. teens and parents at ${width} ${scheme}`, async () => {
@@ -103,7 +106,7 @@ async function parentControls({ section, open, shot, shows, expect }) {
         const tall = { viewport: { width, height: 1700 } };
         const name = what => `20-${what}-${width}-${scheme}`;
         const see = async (what, path, marks, ready, before = null, view = size) => {
-          const { page, context } = await open(path, marks, scheme, view, null, before);
+          const { page, context } = await open(path, marks, scheme, view, daytime, before);
           expect(await ready(page).first().waitFor({ timeout: 30000 }).then(() => true, () => false), `${name(what)}: the screen never showed`);
           await page.waitForTimeout(400);
           const over = await cut(page);
@@ -124,7 +127,7 @@ async function parentControls({ section, open, shot, shows, expect }) {
   for (const language of ['es', 'ko', 'zh-Hant', 'zh-Hans']) {
     await section(`20c. teens and parents in ${language} at 320`, async () => {
       for (const what of ['parent', 'pin']) {
-        const { page, context } = await open('/parent', { ...teen, language, aiOff: true, chatMinutes: 30, parentAge: 'teen' }, 'light', { viewport: { width: 320, height: 1700 } }, null, seedLock);
+        const { page, context } = await open('/parent', { ...teen, language, aiOff: true, chatMinutes: 30, parentAge: 'teen' }, 'light', { viewport: { width: 320, height: 1700 } }, daytime, seedLock);
         await page.getByRole('switch').first().waitFor({ timeout: 30000 });
         if (what === 'pin') {
           await page.getByRole('switch').first().click();
